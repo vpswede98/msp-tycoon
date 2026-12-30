@@ -1,0 +1,66 @@
+{
+	"id": "ping",
+	"title": "What ping does",
+	"in_game": "You type ping and an address. The PC sends a small question to that address and waits for the answer.\n\nThe question has to get there, and the answer has to get back. Both ways must work.\n\nIf it works you see four reply lines. If it fails, the game tells you where it stopped and why, and the trace sheet lists every device the ping passed on the way.\n\nWith -c and a number the PC asks that many times and then counts for you: how many it sent, how many came back and how many per cent were lost. Four in a row can get through a bad cable. Fifty rarely do. Ctrl+C stops it early, and you still get the count.",
+	"cisco": {
+		"text": "Ping uses ICMP. The question is an echo request and the answer is an echo reply.\n\nA Cisco device sends five and prints one character for each: an exclamation mark for a reply, a full stop for no answer in time, a U when a router reports that the target cannot be reached. It ends with a success rate.\n\nIt does not tell you why something failed. You work that out by pinging one step at a time and looking at the tables the device keeps.",
+		"commands": [
+			{
+				"cmd": "ping 192.168.1.20",
+				"does": "Sends five echo requests to the address and prints the result."
+			},
+			{
+				"cmd": "show ip interface brief",
+				"does": "Checks that your own port is up and has an address. Start here."
+			},
+			{
+				"cmd": "show ip route",
+				"does": "Shows whether the device knows a way to the target's network."
+			},
+			{
+				"cmd": "show ip arp",
+				"does": "Shows the ARP cache: which addresses on the local network go with which hardware addresses."
+			}
+		]
+	},
+	"linux": {
+		"text": "Give Linux ping a count and it stops after that many questions, then prints a short summary with the packet loss in it. If you stop it early with Ctrl+C, you still get the summary. It waits one second between the questions, so fifty take most of a minute. Like the Cisco one, it does not tell you why an answer is missing.",
+		"commands": [
+			{
+				"cmd": "ping -c 4 192.168.1.20",
+				"does": "Sends four echo requests, then stops and prints a summary."
+			},
+			{
+				"cmd": "ping -c 50 -O 192.168.1.20",
+				"does": "Sends fifty. With -O it also tells you when an answer hasn't come, before it sends the next question."
+			},
+			{
+				"cmd": "ip route show",
+				"does": "Shows the routing table."
+			},
+			{
+				"cmd": "ip neigh show",
+				"does": "Shows the neighbour table, which Linux also calls the ARP table. It pairs addresses on the local network with hardware addresses."
+			}
+		]
+	},
+	"left_out": "The trace sheet is the big simplification. No real tool shows the whole path there and back with the reason for the failure. Real ping gives you replies or silence, and the rest is your own detective work.\n\nThe game sends a long count faster than one a second, so you don't have to sit and wait. Windows writes the count in another way: ping /n 50 and the address. Without it, Windows sends four.\n\nThe game also leaves out reply times that mean anything, lost packets on a working link, and the step where a PC first asks who owns an address on the local network (ARP). In the game that step happens unseen. It is why a ping to an address nobody has fails on the last network, not at the start.",
+	"read_more": [
+		{
+			"title": "Cisco: the ping and traceroute commands explained, with their output",
+			"url": "https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-software-releases-121-mainline/12778-ping-traceroute.html"
+		},
+		{
+			"title": "The Linux manual page for ping",
+			"url": "https://man7.org/linux/man-pages/man8/ping.8.html"
+		},
+		{
+			"title": "Microsoft: the ping command in Windows",
+			"url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping"
+		},
+		{
+			"title": "The Linux manual page for ip, with short examples",
+			"url": "https://man7.org/linux/man-pages/man8/ip.8.html"
+		}
+	]
+}

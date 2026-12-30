@@ -1,0 +1,44 @@
+{
+	"id": "getting_online",
+	"title": "Getting online",
+	"in_game": "You order fibre from the town's network on a paper slip. An installer puts a box on the wall. The box turns the light in the fibre into ordinary network signals, and its one socket is your way out. The company that sells you the connection is your ISP, short for internet service provider.\n\nThe router's internet side needs three things from the ISP: an address, a mask and a gateway. The gateway is the ISP's own router, the first stop on the way out.\n\nOn the plan with a fixed address you type the three values from the ISP's letter, and they stay the same. On the other plans you choose \"Get the address from the ISP\". The router asks, and the ISP answers with an address, a mask and a gateway. That asking and answering is called DHCP. An address you get that way is lent to you, and next time it can be another one.",
+	"cisco": {
+		"text": "On a Cisco router the port that faces the ISP is a port like any other. With a fixed address you type the address in, as on the bench, and add a default route that points at the ISP's gateway. To take the address from the ISP instead, you give one command on that port.",
+		"commands": [
+			{
+				"cmd": "configure terminal",
+				"does": "Enters global configuration mode."
+			},
+			{
+				"cmd": "interface FastEthernet0/1",
+				"does": "Picks the port that faces the ISP."
+			},
+			{
+				"cmd": "ip address dhcp",
+				"does": "Makes this port ask for its address with DHCP."
+			},
+			{
+				"cmd": "ip address 203.0.113.58 255.255.255.0",
+				"does": "The other way: sets a fixed address and mask on the port."
+			},
+			{
+				"cmd": "ip route 0.0.0.0 0.0.0.0 203.0.113.1",
+				"does": "With a fixed address: sends everything unknown to the ISP's gateway."
+			}
+		]
+	},
+	"linux": {
+		"text": "A Linux machine asks for an address with a small program called a DHCP client. Which program that is differs from one system to the next, so no command is given here. A fixed address is set by hand with the same two commands as on any network card.",
+		"commands": [
+			{
+				"cmd": "ip address add 203.0.113.58/24 dev eth0",
+				"does": "Sets the fixed address and mask on the card that faces the ISP."
+			},
+			{
+				"cmd": "ip route add default via 203.0.113.1 dev eth0",
+				"does": "Sets the default gateway: send everything else to the ISP."
+			}
+		]
+	},
+	"left_out": "On the plans without a fixed address, the game's ISP can give you another one overnight. It can also change when the router's internet port has lost its link, or when you ask again.\n\nA real ISP lends an address for a set time, called a lease, and the router asks to keep it before the time runs out. The game has no lease time.\n\nA real ISP may also want a login, a registered hardware address or a certain number on the traffic, called a VLAN tag, before anything works. The game wants none of that.\n\nSome real fibre boxes are routers themselves. This one only passes traffic through. The ISP's addresses in the game are from ranges set aside for examples, so they belong to nobody."
+}

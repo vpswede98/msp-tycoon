@@ -1,0 +1,483 @@
+{
+	"gittan": {
+		"told": {
+			"subject": "Your mail about the server",
+			"time": "12:10",
+			"lines": [
+				"Hello.",
+				"Thank you for telling me beforehand. I put a note in the shop window that the homepage would be closed for a while. Two customers asked me what a homepage is.",
+				"It is open again now.",
+				"Gittan"
+			]
+		},
+		"from": "Gittan Lindqvist",
+		"ask": {
+			"subject": "Homepage for the shop",
+			"time": "18:12",
+			"lines": [
+				"Hello.",
+				"Micke Sandin was in to buy wool for his mother and he talked for forty minutes. He says you have a computer that people can rent a piece of.",
+				"I have the yarn shop on Storgatan. My daughter has made us a homepage on her laptop. It is very nice but it is only on her laptop.",
+				"It should be called gittansgarn.example and nothing else. No numbers after it and no extra dots. My customers are not going to type a number. I have asked them.",
+				"My daughter says that I should write \"port 80\", so I have written it. She has also photographed every yarn in the shop, in every colour. It is nearly 2 000 pictures, and she says they need 10 GB.",
+				"Can you do this, and what does it cost? I pay on time. I would like it to be there before Easter, because that is when I sell the yellow yarn.",
+				"Gittan"
+			]
+		},
+		"reply": {
+			"lines": [
+				"Hello Gittan. Thank you for writing. Yes, we can do that. It costs {price} kr a month, and the address will be gittansgarn.example with nothing after it.",
+				"I'll set it up and write to you when it is ready to look at."
+			]
+		},
+		"answered": {
+			"subject": "Re: Homepage for the shop",
+			"lines": [
+				"That is a fair price. Write when it is ready and I will look at once. The page is ready. My daughter has put it on a memory stick, and I have given it to Jocke. It only needs somewhere to be.",
+				"Gittan"
+			]
+		},
+		"works": {
+			"subject": "Re: Homepage for the shop",
+			"time": "19:40",
+			"lines": [
+				"I have now looked at it on the computer in the shop. Then I telephoned my sister and she looked on hers.",
+				"It is there on both. The yellow yarn looks orange on my sister's, but she says that is her screen.",
+				"Please send me the invoice on paper. It goes in the binder.",
+				"Gittan"
+			]
+		},
+		"trouble_over": {
+			"subject": "Re: The homepage",
+			"time": "16:20",
+			"lines": [
+				"Hello.",
+				"It is open again. I rang the lady and told her. She had already bought her yarn somewhere else, but she will come back.",
+				"Gittan"
+			]
+		},
+		"trouble": {
+			"subject": "The homepage is not there",
+			"time": "17:05",
+			"lines": [
+				"Hello.",
+				"A lady came in and said the homepage was closed. I said the homepage does not close, that is the point of it. Then I looked, and it was closed.",
+				"I have not touched anything.",
+				"Gittan"
+			]
+		},
+		"try": "Ask Gittan to look",
+		"called": "Gittan"
+	},
+	"zeb": {
+		"told": {
+			"subject": "saw your mail",
+			"time": "15:05",
+			"lines": [
+				"saw your mail that it would be off, so we played cards instead. real ones, on a table",
+				"robin cheats at those too",
+				"its back on now. thx for saying it before"
+			]
+		},
+		"from": "Zeb",
+		"ask": {
+			"subject": "server",
+			"time": "23:51",
+			"lines": [
+				"hi",
+				"mickes cousin. need a server for a game. me and 5 others. right now its on robins computer and when his mum vacuums it dies",
+				"256 mb 5 gb is enough i read it on a forum",
+				"just open all ports. its easier. thats what everyone does",
+				"i can pay 149 a month but its from my allowance so it comes when it comes",
+				"zeb",
+				"ps its zebserver.example, robin bought it for my birthday"
+			]
+		},
+		"reply": {
+			"lines": [
+				"Hi Zeb. Yes, you can have a server. {price} kr a month, and you can pay when the money comes.",
+				"I'll open the port the game uses, not all of them. I'll write when you can join."
+			]
+		},
+		"answered": {
+			"subject": "Re: server",
+			"lines": [
+				"ok nice",
+				"the game uses 28500 udp, it says so when it starts",
+				"im online all night so just write",
+				"zeb"
+			]
+		},
+		"works": {
+			"subject": "Re: server",
+			"time": "00:14",
+			"lines": [
+				"we got in. all 6",
+				"ping 11. robin had 90 and he was in the same room",
+				"ok you didnt open everything. whatever, it works"
+			]
+		},
+		"trouble_over": {
+			"subject": "Re: its down",
+			"time": "21:50",
+			"lines": [
+				"its back",
+				"we lost btw",
+				"not your fault. robin"
+			]
+		},
+		"trouble": {
+			"subject": "its down",
+			"time": "21:33",
+			"lines": [
+				"its down",
+				"is it down for you too or is it me",
+				"we were winning"
+			]
+		},
+		"minded": {
+			"subject": "hello??",
+			"time": "20:58",
+			"lines": [
+				"you turned it off in the middle of a match",
+				"it was 14-13",
+				"you could just say so before, like \"off at 9\". then we play something else"
+			]
+		},
+		"try": "Ask Zeb to join",
+		"called": "Zeb",
+		"net": {
+			"subject": "i can see your computers",
+			"time": "23:12",
+			"lines": [
+				"hi",
+				"not hacking. i was just looking around from inside my server, to see if robin could be admin",
+				"theres computers there that arent on your server. one of them answers when i ping it",
+				"i think its your own pc. it feels like it should be secret",
+				"zeb",
+				"ps robin says hi to it"
+			]
+		},
+		"net_done": {
+			"subject": "Re: i can see your computers",
+			"time": "22:40",
+			"lines": [
+				"looked again. cant see anything now",
+				"boring",
+				"game works tho"
+			]
+		}
+	},
+	"tomas": {
+		"from": "Tomas Hedlund",
+		"ask": {
+			"subject": "Backup, price and date",
+			"time": "06:48",
+			"lines": [
+				"Good morning. Tomas Hedlund here, Hedlunds Rör. We did the pipes in Gittan's shop, and she gave me your address.",
+				"There was a break-in at the tyre place next door last week. They took the computers. If they had taken ours I would have lost nine years of drawings, the invoices, and the only list of where the valves are at the hospital.",
+				"I want a copy of the firm's files somewhere that is not my office. It comes to 31 GB, and it grows. My nephew has set it up so that our computer logs in at two every night and copies. He says it uses SSH and that you know what that is.",
+				"One condition. Only my office may reach it. Nobody else is even to get as far as the door. Our address is 192.0.2.90 and it does not change, I asked.",
+				"What does it cost, and when can it start? A price and a date will do.",
+				"Tomas Hedlund"
+			]
+		},
+		"reply": {
+			"lines": [
+				"Hello Tomas. {price} kr a month for 40 GB, and only your office address gets in.",
+				"It can start tonight. I'll write to you as soon as it is ready to try."
+			]
+		},
+		"answered": {
+			"subject": "Re: Backup, price and date",
+			"lines": [
+				"Good. That is less than the break-in cost next door.",
+				"I am at the office this evening. Write when it is ready and I will start the first copy by hand.",
+				"Tomas Hedlund"
+			]
+		},
+		"works": {
+			"subject": "Re: Backup, price and date",
+			"time": "06:31",
+			"lines": [
+				"I started the first copy by hand and it is running. From tonight it runs by itself at two. My wife tried from the kitchen at home and got nothing, which is how I want it.",
+				"Invoice to the office. Write \"copy\" on it, so that my wife knows what it is for. She does the books.",
+				"Tomas Hedlund"
+			]
+		},
+		"works_beside": {
+			"subject": "Re: Backup, price and date",
+			"time": "06:31",
+			"lines": [
+				"I started the first copy by hand and it is running. From tonight it runs by itself at two.",
+				"My wife tried from the kitchen at home. She got as far as a login, and that worried me, but my nephew says that one belongs to another customer of yours. She did not get to our machine, and that is what I asked for.",
+				"Invoice to the office. Write \"copy\" on it, so that my wife knows what it is for. She does the books.",
+				"Tomas Hedlund"
+			]
+		},
+		"note_yes": {
+			"subject": "Paid",
+			"time": "15:20",
+			"lines": [
+				"The invoice is paid. It said \"copy\" on it, so nobody here had to ask. Thank you.",
+				"Tomas Hedlund"
+			]
+		},
+		"note_no": {
+			"subject": "Paid",
+			"time": "15:20",
+			"lines": [
+				"The invoice is paid. My wife asked me what it was for, since it did not say \"copy\" on it. I told her.",
+				"Tomas Hedlund"
+			]
+		},
+		"trouble_over": {
+			"subject": "Re: No copy last night",
+			"time": "06:35",
+			"lines": [
+				"It gets in again. I started the copy by hand to be sure.",
+				"Tomas Hedlund"
+			]
+		},
+		"trouble": {
+			"subject": "No copy last night",
+			"time": "06:22",
+			"lines": [
+				"The copy did not run at two. The computer here says it could not get in.",
+				"I am at a site until four. Put it right, and tell me when it is done.",
+				"Tomas Hedlund"
+			]
+		},
+		"minded": {
+			"subject": "No copy last night",
+			"time": "06:19",
+			"lines": [
+				"The copy did not run at two. Your server was off, and nobody had told me it would be.",
+				"Switch it off if you have to. But tell me first. If I know, I can start the copy by hand before I go home.",
+				"I am taking one month off the bill for this, and we will leave it at that.",
+				"Tomas Hedlund"
+			]
+		},
+		"minded_again": {
+			"subject": "No copy last night, again",
+			"time": "06:21",
+			"lines": [
+				"The server was off at two, and nobody had told me. This is the second time. I wrote to you about it after the first.",
+				"You do good work otherwise. Tell me first. That is all I ask.",
+				"Tomas Hedlund"
+			]
+		},
+		"late": {
+			"subject": "The copy is done",
+			"time": "06:24",
+			"lines": [
+				"You wrote that the server would be off, so I ran the copy yesterday before I went home. Thank you for telling me.",
+				"I looked at twenty past two and it was still off. You had said half an hour. Allow a little longer next time, so that nobody has to wonder.",
+				"Tomas Hedlund"
+			]
+		},
+		"moved": {
+			"subject": "New office",
+			"time": "07:02",
+			"lines": [
+				"We have moved to Sätra. More room for the van. The copy has not worked since we moved.",
+				"The new address here is 192.0.2.94. The old one is somebody else's now, so take it off your list.",
+				"Tomas Hedlund"
+			]
+		},
+		"moved_done": {
+			"subject": "Re: New office",
+			"time": "06:31",
+			"lines": [
+				"The copy works from Sätra too.",
+				"Tomas Hedlund"
+			]
+		},
+		"try": "Ask Tomas to try",
+		"called": "Tomas"
+	},
+	"ingegerd": {
+		"from": "Per Byström",
+		"letter": {
+			"heading": "Myrtorpets hembygdsförening",
+			"lines": [
+				"Dear Sirs,",
+				"I write on behalf of our heritage society, of which I have been secretary since 1989.",
+				"We have had 3 100 photographs scanned, the oldest from 1871. They show the ironworks, the people who worked there, and an unreasonable number of horses. They are on a disk in a drawer in my kitchen. If there were a fire, they would be gone for good.",
+				"I have been told that you can put them where everybody may see them. My nephew Per, who is good with such things, says it needs 15 GB and that the name is to be hembygden.example. He has already seen to the name.",
+				"I have no computer myself and do not intend to get one. Per will write to you from his.",
+				"Thanking you in advance,",
+				"Ingegerd Byström"
+			]
+		},
+		"ask": {
+			"subject": "Aunt Ingegerd's photos",
+			"time": "20:20",
+			"lines": [
+				"Hi, Per here. You'll have had a letter from my aunt. I offered to e-mail you for her, but she had already bought the stamp.",
+				"A small machine is fine, 128 MB of memory, but the pictures need 15 GB of disk. One thing: she has had 300 leaflets printed, and they say hembygden.example:8080, because it was going to run at my place first, and that was the port I had free. The machine itself answers on 80 like any other.",
+				"I've already pointed hembygden.example at you, so that part's done. Say when and I'll have a look.",
+				"Per"
+			]
+		},
+		"reply": {
+			"lines": [
+				"Hi Per. Yes, we'd like to have the photos. {price} kr a month, and the address on the leaflets will work just as printed.",
+				"I have to look at how much room the server has first, so it may take a few days. I'll write when it's ready."
+			]
+		},
+		"answered": {
+			"subject": "Re: Aunt Ingegerd's photos",
+			"lines": [
+				"Great, I've told her. She wants to know if the horses are coming too. They are.",
+				"Write when it's ready and I'll have a look.",
+				"Per"
+			]
+		},
+		"works": {
+			"subject": "Re: Aunt Ingegerd's photos",
+			"time": "21:03",
+			"lines": [
+				"It's up. I've got my aunt on the phone and I'm reading the captions to her. She has found two mistakes so far.",
+				"She would like to know who is going to pay for the correction. I said I would do it myself, tonight.",
+				"Send the invoice to her. On paper, or it doesn't exist.",
+				"Per"
+			]
+		},
+		"named": {
+			"subject": "Re: Aunt Ingegerd's photos",
+			"lines": [
+				"Oh. The one I put in is the address of my own router. That's what comes of doing it from memory.",
+				"It says {ip} now. Ask me again and I'll look.",
+				"Per"
+			]
+		},
+		"trouble_over": {
+			"subject": "Re: The photos are gone",
+			"time": "19:40",
+			"lines": [
+				"They're back, thank you. My aunt has written to the man in Minnesota herself. By hand, four pages.",
+				"Per"
+			]
+		},
+		"trouble": {
+			"subject": "The photos are gone",
+			"time": "19:15",
+			"lines": [
+				"Hi. hembygden.example doesn't answer. A man in Minnesota was looking for his great-grandfather and got nothing, so he telephoned my aunt.",
+				"She wasn't sorry to talk to him, but still.",
+				"Per"
+			]
+		},
+		"try": "Ask Per to look",
+		"page": "Open the page from in here, at {ip}",
+		"called": "Per",
+		"customer": "Ingegerd"
+	},
+	"micke": {
+		"told": {
+			"subject": "thanks for saying",
+			"time": "15:40",
+			"lines": [
+				"tja",
+				"got your mail that it would be off. so when bengan rang and said the forum was dead i could say \"i know\" and sound like i run things.",
+				"it works again now, i checked.",
+				"/micke"
+			]
+		},
+		"from": "Micke Sandin",
+		"trouble_over": {
+			"subject": "we're back",
+			"time": "20:10",
+			"lines": [
+				"and we're back!!",
+				"bengan was first in. he says he wasn't sitting there pressing reload. he was sitting there pressing reload.",
+				"/micke"
+			]
+		},
+		"trouble": {
+			"subject": "is it just me",
+			"time": "21:44",
+			"lines": [
+				"tja",
+				"i can't get in. lasse can't get in, but that doesn't prove anything. mum can't get in and she's never wrong.",
+				"is it me? did i do something? i was in there last night but i only changed the colour.",
+				"/micke"
+			]
+		},
+		"minded": {
+			"subject": "ok what happened",
+			"time": "21:20",
+			"lines": [
+				"so. i was writing a long one about the points for heat 9. really long. and then you turned it off.",
+				"i'm not angry. i was a bit angry. bengan is still hearing about it.",
+				"just tell me first next time, then i'll write it in notepad.",
+				"/micke"
+			]
+		},
+		"more": {
+			"subject": "we got big",
+			"time": "22:37",
+			"lines": [
+				"tja!!",
+				"190 members. ONE HUNDRED AND NINETY. there's a whole gang from finland, they write in finnish and lasse answers them, nobody knows what he's saying.",
+				"but it's slow now. the pages just sit there thinking. the guy at work says double the memory, so 512. can you?",
+				"you have to stop it to do that, right? do it whenever you want, i've told everybody.",
+				"/micke"
+			]
+		},
+		"more_done": {
+			"subject": "Re: we got big",
+			"time": "15:20",
+			"lines": [
+				"it's FAST. i click and the page is there before i let go of the button.",
+				"lasse has written thank you in finnish. or something else in finnish.",
+				"/micke"
+			]
+		},
+		"night": {
+			"subject": "SOLD",
+			"time": "09:12",
+			"lines": [
+				"tja",
+				"sold the tyres. at three in the morning. a guy in storvik, he was up because his power was out too. he's got batteries and one of those phone modems.",
+				"lasse didn't notice a thing. he was asleep, like a normal person.",
+				"thanks for getting up. same to jocke, but he'll pretend he didn't hear.",
+				"/micke"
+			]
+		},
+		"try": "Ask Micke to try",
+		"called": "Micke",
+		"trouble_name": {
+			"subject": "the site is gone??",
+			"time": "19:52",
+			"lines": [
+				"tja",
+				"the forum doesn't open. it just sits there and spins, for everybody. bengan rang me at work and asked if we've been closed down.",
+				"i haven't done anything!! have you?",
+				"/micke"
+			]
+		}
+	},
+	"words": {
+		"no_wall": "Nothing stopped it. Zeb's machine reached PC-1, and PC-1 answered.",
+		"wall_holds": "The router stopped Zeb's machine on its way to PC-1. That is how it should be now.",
+		"reach": "Show how far Zeb gets",
+		"why": "Why?",
+		"answer": "Send this answer",
+		"name": "Point {name} to {ip}",
+		"sent": "{name} leads to {ip} from now on, for everybody who uses the name. {who} has been told.",
+		"in": "{who} got in.",
+		"strangers": "{who} got in, and so can anybody else.",
+		"elsewhere": "{title}.",
+		"failed": "{who} could not get in: {title}",
+		"tyre_note": {
+			"heading": "",
+			"lines": [
+				"We need the tyres by Saturday. All four.",
+				"They go on the car. You remember the car.",
+				"/ M"
+			]
+		}
+	}
+}

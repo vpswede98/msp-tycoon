@@ -1,0 +1,27 @@
+name: Playtest feedback
+description: Share where you got stuck, what felt boring, which line you read twice, or what you liked.
+title: "[Playtest] "
+labels: ["playtest"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Playtest notes help more than anything else. You do not need to know anything about code or networks.
+  - type: input
+    id: game_date
+    attributes:
+      label: How far did you play?
+      placeholder: "e.g. First evening in the garage, or up to the dentist's clinic"
+  - type: textarea
+    id: notes
+    attributes:
+      label: What worked, what confused you, and where did you get stuck?
+      placeholder: "Write as much or as little as you like."
+    validations:
+      required: true
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Screenshots or save file (optional)
+      description: |
+        Drag screenshots or `save.json` (zipped if needed) from `%APPDATA%\Godot\app_userdata\MSP-Tycoon\`.

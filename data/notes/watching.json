@@ -1,0 +1,86 @@
+{
+	"id": "watching",
+	"title": "Watching: who tells you it has stopped",
+	"in_game": "Without somebody watching, you hear of a fault when the customer calls. A watch asks for you. You choose who asks, which address, and what to ask.\n\nA ping asks an address whether it is there. A port asks whether a program answers on that number. A lamp shows the answer, red or green. It stays dark when the server that asks is off or cannot get out, or when the office has no internet.\n\nThe answer is only about what you asked. A router answers for its own address even when everything behind it is off. To know about one machine, you have to ask that machine, and there has to be a way in to it.\n\nA private address, such as one that begins with 192.168 or 10, cannot be asked from another building. Look at what answers, too. The same number can belong to a machine of your own.\n\nThe server that watches cannot tell you that it has died itself.",
+	"cisco": {
+		"text": "A Cisco router can ask by itself. This is called IP SLA. You give each question a number, say what to ask and how often, and then start it. The router keeps the results, and you have to look at them.\n\nA box can also send word on its own when a port goes down. That is SNMP. The message is called a trap. The word after community works as a password. In versions 1 and 2c it is sent as plain text. Version 3 can do better.",
+		"commands": [
+			{
+				"cmd": "ip sla 1",
+				"does": "Starts question number 1."
+			},
+			{
+				"cmd": "icmp-echo 203.0.113.71",
+				"does": "The question is a ping to this address."
+			},
+			{
+				"cmd": "tcp-connect 203.0.113.71 443 control disable",
+				"does": "Or the question is whether port 443 answers. The last two words are for a target that is not set up to help with the test."
+			},
+			{
+				"cmd": "frequency 60",
+				"does": "Asks again every 60 seconds."
+			},
+			{
+				"cmd": "ip sla schedule 1 life forever start-time now",
+				"does": "Starts it now and lets it run for good."
+			},
+			{
+				"cmd": "show ip sla statistics",
+				"does": "Shows the results."
+			},
+			{
+				"cmd": "snmp-server community n7Rk2wQz ro",
+				"does": "Lets somebody who knows this word read from the box, but not change anything. Choose your own word."
+			},
+			{
+				"cmd": "snmp-server host 192.0.2.10 version 2c n7Rk2wQz",
+				"does": "Says where the box sends its messages."
+			},
+			{
+				"cmd": "snmp-server enable traps snmp linkup linkdown",
+				"does": "Sends a message when a port comes up or goes down."
+			}
+		]
+	},
+	"linux": {
+		"text": "On Linux you can ask by hand with ping and nc. A watching program such as Nagios does the same on a timer. It runs small programs, here check_ping and check_tcp, and reads what they say. The snmp commands ask a box how it is, if the box has SNMP switched on.",
+		"commands": [
+			{
+				"cmd": "ping -c 1 -W 2 203.0.113.71",
+				"does": "Asks once and waits two seconds for the answer."
+			},
+			{
+				"cmd": "nc -zv 203.0.113.71 443",
+				"does": "Tries port 443 and says whether it got in. It sends nothing."
+			},
+			{
+				"cmd": "check_ping -H 203.0.113.71 -w 200,20% -c 500,60%",
+				"does": "Pings several times. Warns at 200 ms or 20 percent lost, and calls it critical at 500 ms or 60 percent."
+			},
+			{
+				"cmd": "check_tcp -H 203.0.113.71 -p 443",
+				"does": "Says whether port 443 takes a connection."
+			},
+			{
+				"cmd": "snmpget -v 2c -c n7Rk2wQz 192.0.2.1 sysUpTime.0",
+				"does": "Asks a box how long its SNMP service has been running."
+			},
+			{
+				"cmd": "snmpwalk -v 2c -c n7Rk2wQz 192.0.2.1 system",
+				"does": "Reads the whole group of facts about the box."
+			}
+		]
+	},
+	"left_out": "A ping or an open port says that something answers. It does not say that it works.\n\nA real watching program asks at intervals and often checks several times before it raises the alarm. Your lamp knows at once.\n\nSome machines are set not to answer ping.\n\nHow word gets from the server to a lamp in another building is left out.",
+	"read_more": [
+		{
+			"title": "Cisco: a ping that the router sends by itself",
+			"url": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_sla_icmp_echo.html"
+		},
+		{
+			"title": "Nagios: why it checks again before it believes a fault",
+			"url": "https://assets.nagios.com/downloads/nagioscore/docs/nagioscore/4/en/statetypes.html"
+		}
+	]
+}

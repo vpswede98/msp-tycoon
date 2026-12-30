@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://game/materials/shaders/surface.gdshader" id="1"]
+
+[resource]
+resource_name = "KeyLight"
+shader = ExtResource("1")
+shader_parameter/albedo = Color(0.8118, 0.7922, 0.7255, 1)
+shader_parameter/roughness = 0.55
+shader_parameter/metallic = 0.0
+shader_parameter/grain_depth = 5e-05
+shader_parameter/dust = 0.15
+shader_parameter/rough_var = 0.25

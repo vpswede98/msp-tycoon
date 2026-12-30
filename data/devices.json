@@ -1,0 +1,33 @@
+{
+	"models": {
+		"s24": {"kind": "switch", "managed": false, "vlans": 1},
+		"s24v": {"kind": "switch", "managed": true, "vlans": 24},
+		"k24": {"kind": "switch", "managed": true, "vlans": 24},
+		"s8": {"kind": "switch", "managed": false, "vlans": 1},
+		"s8v": {"kind": "switch", "managed": true, "vlans": 8},
+		"r3": {"kind": "nat_router", "nets": 1},
+		"mc1": {"kind": "switch", "managed": false, "vlans": 1},
+		"r5": {"kind": "nat_router", "nets": 1},
+		"w4": {"kind": "nat_router", "nets": 1, "saves": "button"},
+		"r8": {"kind": "nat_router", "nets": 16}
+	},
+	"devices": [
+		{"id": "pc1", "name": "PC-1", "kind": "pc", "office": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+		{"id": "pc2", "name": "PC-2", "kind": "pc", "office": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+		{"id": "switch", "name": "Switch", "kind": "switch", "model": "s24", "vlan_name": "Office", "port_count": 24, "label_prefix": "port "},
+		{"id": "router", "name": "Router", "kind": "router", "ports": ["eth0", "eth1"], "labels": {"eth0": "ETH 0", "eth1": "ETH 1"}},
+		{"id": "fibre", "name": "Fibre box", "kind": "fibrebox", "present": false, "ports": ["lan"], "labels": {"lan": "network port"}},
+		{
+			"id": "router5", "name": "Tallnet R5", "kind": "nat_router", "model": "r5", "present": false,
+			"ports": ["wan", "lan1", "lan2", "lan3", "lan4"],
+			"labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"},
+			"lan_label": "LAN ports",
+			"lan": {"name": "Office", "ip": "192.168.0.1", "mask": "255.255.255.0"},
+			"nat": true
+		},
+		{"id": "switch8", "name": "Tallnet S8", "kind": "switch", "model": "s8", "present": false, "port_count": 8, "label_prefix": "port "},
+		{"id": "server", "name": "Bergfors G140", "kind": "server", "present": false, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+		{"id": "server2", "name": "Bergfors G240", "kind": "server", "visitor": true, "present": false, "ports": ["eth0", "eth1"], "labels": {"eth0": "port 1", "eth1": "port 2"}},
+		{"id": "laptop", "name": "Micke's laptop", "kind": "pc", "present": false, "auto": true, "ports": ["eth0"], "labels": {"eth0": "network port"}}
+	]
+}

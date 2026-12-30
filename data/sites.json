@@ -1,0 +1,352 @@
+{
+	"garage": {
+		"name": "the garage",
+		"line": {"box": "fibre"},
+		"names_by_hand": true
+	},
+	"clinic": {
+		"name": "the clinic",
+		"open": {"weekdays": [0, 1, 2, 3], "until": "20:00"},
+		"line": {"box": "k_fibre", "label": "line to the clinic", "start": {"plan": "foretag", "ip": "203.0.113.71"}},
+		"started": "06:31",
+		"services": [
+			{"proto": "tcp", "port": 104, "name": "X-ray pictures"},
+			{"proto": "tcp", "port": 8400, "name": "journal"}
+		],
+		"devices": [
+			{"id": "k_fibre", "name": "Clinic's fibre box", "kind": "fibrebox", "ports": ["lan"], "labels": {"lan": "network port"}},
+			{
+				"id": "k_router", "name": "Clinic's Tallnet R5", "kind": "nat_router", "model": "r5",
+				"ports": ["wan", "lan1", "lan2", "lan3", "lan4"],
+				"labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"},
+				"lan_label": "LAN ports",
+				"lan": {
+					"name": "Clinic", "ip": "192.168.1.1", "mask": "255.255.255.0",
+					"dhcp": {"first": "192.168.1.100", "last": "192.168.1.150", "leases": {"k_treat": "192.168.1.102"}}
+				},
+				"wan": {"ip": "203.0.113.71", "mask": "255.255.255.0", "gateway": "203.0.113.1"},
+				"dns": "198.51.100.53"
+			},
+			{"id": "k_switch", "name": "Clinic's Tallnet S24", "kind": "switch", "model": "s24", "vlan_name": "Clinic", "port_count": 24, "label_prefix": "port "},
+			{
+				"id": "k_panel", "name": "Wall sockets", "kind": "panel",
+				"ports": ["c1", "c2", "c3", "c4", "c5", "r1", "r2", "r3", "r4", "r5"],
+				"labels": {
+					"c1": "socket 1 in the cupboard", "c2": "socket 2 in the cupboard", "c3": "socket 3 in the cupboard", "c4": "socket 4 in the cupboard", "c5": "socket 5 in the cupboard",
+					"r1": "wall socket 1", "r2": "wall socket 2", "r3": "wall socket 3", "r4": "wall socket 4", "r5": "wall socket 5"
+				},
+				"pairs": {"c1": "r1", "c2": "r2", "c3": "r3", "c4": "r4", "c5": "r5"}
+			},
+			{"id": "k_desk", "name": "Tallnet S8 under the desk", "kind": "switch", "model": "s8", "vlan_name": "Clinic", "port_count": 8, "label_prefix": "port "},
+			{
+				"id": "k_air", "name": "Tallnet W4", "kind": "nat_router", "model": "w4",
+				"ports": ["wan", "lan1", "lan2", "lan3", "lan4", "air"],
+				"labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4", "air": "wireless side"},
+				"lan_label": "LAN ports",
+				"wireless": "air", "wireless_name": "tallnet",
+				"lan": {
+					"name": "", "ip": "192.168.0.1", "mask": "255.255.255.0",
+					"dhcp": {"first": "192.168.0.100", "last": "192.168.0.150"}
+				}
+			},
+			{
+				"id": "k_rec", "name": "Reception PC", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"},
+				"listens": [{"proto": "tcp", "port": 8400}]
+			},
+			{"id": "k_card", "name": "Card machine", "kind": "card", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "k_treat", "name": "Treatment room PC", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{
+				"id": "k_xray", "name": "X-ray computer", "kind": "pc", "ports": ["eth0"], "labels": {"eth0": "network port"},
+				"ip": "192.168.1.20", "mask": "255.255.255.0",
+				"listens": [{"proto": "tcp", "port": 104}]
+			},
+			{"id": "k_guest", "name": "Zeb's laptop", "kind": "pc", "auto": true, "theirs": true, "ports": ["wlan"], "labels": {"wlan": "wireless"}, "wireless": "wlan"},
+			{
+				"id": "k_r5", "name": "Tallnet R5 from the attic", "kind": "nat_router", "model": "r5", "present": false,
+				"ports": ["wan", "lan1", "lan2", "lan3", "lan4"],
+				"labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"},
+				"lan_label": "LAN ports",
+				"lan": {"name": "Office", "ip": "192.168.0.1", "mask": "255.255.255.0"},
+				"dns": "198.51.100.53"
+			},
+			{
+				"id": "k_r8", "name": "Tallnet R8", "kind": "nat_router", "model": "r8", "present": false,
+				"ports": ["wan", "lan1", "lan2", "lan3", "lan4"],
+				"labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"},
+				"lan_label": "LAN ports",
+				"lan": {"name": "Clinic", "ip": "192.168.0.1", "mask": "255.255.255.0"},
+				"dns": "198.51.100.53"
+			},
+			{"id": "k_s24v", "name": "Tallnet S24V", "kind": "switch", "model": "s24v", "present": false, "vlan_name": "Clinic", "port_count": 24, "label_prefix": "port "}
+		],
+		"cables": [
+			["k_fibre/lan", "k_router/wan"],
+			["k_router/lan1", "k_switch/1"],
+			["k_switch/4", "k_panel/c1"],
+			["k_panel/r1", "k_treat/eth0"],
+			["k_switch/5", "k_panel/c2"],
+			["k_panel/r2", "k_xray/eth0"],
+			["k_switch/9", "k_panel/c3"],
+			["k_panel/r3", "k_desk/1"],
+			["k_desk/2", "k_rec/eth0"],
+			["k_desk/3", "k_card/eth0"],
+			["k_desk/5", "k_air/lan1"],
+			["k_switch/10", "k_panel/c4"],
+			["k_panel/r4", "k_air/wan"],
+			["k_air/air", "k_guest/wlan"]
+		],
+		"takes": {
+			"r5_attic": {"device": "k_r5"},
+			"r8": {"device": "k_r8", "instead_of": "k_router"},
+			"s24v": {"device": "k_s24v", "instead_of": "k_switch"}, "r5w": {"device": "k_r5"}, "disk_usb": {"device": "disk_usb"}, "disk_usb_2": {"device": "disk_usb_2"}
+		},
+		"needs": [
+			{"id": "pictures", "from": "k_treat", "to": "k_xray", "port": 104},
+			{"id": "journal", "from": "k_treat", "to": "k_rec", "port": 8400},
+			{"id": "rec_out", "from": "k_rec", "address": "198.51.100.10", "port": 80},
+			{"id": "card_out", "from": "k_card", "address": "198.51.100.80", "port": 443},
+			{"id": "guest_out", "from": "k_guest", "address": "198.51.100.10", "port": 80}
+		],
+		"guest": "k_guest",
+		"own": ["k_rec", "k_card", "k_treat", "k_xray"]
+	},
+	"school": {
+		"name": "the school",
+		"open": {"weekdays": [0, 1, 2, 3, 4], "until": "21:00"},
+		"line": {"box": "s_fibre", "label": "line to the school", "start": {"plan": "foretag", "ip": "203.0.113.82"}},
+		"room": ["s_pc01", "s_pc02", "s_pc03", "s_pc04", "s_pc05", "s_pc06", "s_pc07", "s_pc08", "s_pc09", "s_pc10", "s_pc11", "s_pc12", "s_pc13", "s_pc14", "s_pc15", "s_pc16"],
+		"always_on": ["s_office"],
+		"devices": [
+			{"id": "s_fibre", "name": "School's fibre box", "kind": "fibrebox", "ports": ["lan"], "labels": {"lan": "network port"}},
+			{
+				"id": "s_box", "name": "School's Tallnet R3", "kind": "nat_router", "model": "r3",
+				"ports": ["wan", "lan1", "lan2", "lan3", "lan4"],
+				"labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"},
+				"lan_label": "LAN ports",
+				"lan": {
+					"name": "School", "ip": "192.168.10.1", "mask": "255.255.255.0",
+					"dhcp": {"first": "192.168.10.100", "last": "192.168.10.149", "minutes": 11520}
+				},
+				"wan": {"ip": "203.0.113.82", "mask": "255.255.255.0", "gateway": "203.0.113.1"},
+				"dns": "198.51.100.53"
+			},
+			{"id": "s_switch", "name": "Tallnet S24 in the computer room", "kind": "switch", "model": "s24", "vlan_name": "School", "port_count": 24, "label_prefix": "port "},
+			{
+				"id": "s_panel", "name": "Wall sockets", "kind": "panel",
+				"ports": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c12", "c13", "c14", "c15", "c16", "c17", "c18", "c24", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "r15", "r16", "r17", "r18", "r24"],
+				"labels": {"c1": "socket 1 in the cabinet", "c2": "socket 2 in the cabinet", "c3": "socket 3 in the cabinet", "c4": "socket 4 in the cabinet", "c5": "socket 5 in the cabinet", "c6": "socket 6 in the cabinet", "c7": "socket 7 in the cabinet", "c8": "socket 8 in the cabinet", "c9": "socket 9 in the cabinet", "c10": "socket 10 in the cabinet", "c11": "socket 11 in the cabinet", "c12": "socket 12 in the cabinet", "c13": "socket 13 in the cabinet", "c14": "socket 14 in the cabinet", "c15": "socket 15 in the cabinet", "c16": "socket 16 in the cabinet", "c17": "socket 17 in the cabinet", "c18": "socket 18 in the cabinet", "c24": "socket 24 in the cabinet, staff room", "r1": "wall socket 1", "r2": "wall socket 2", "r3": "wall socket 3", "r4": "wall socket 4", "r5": "wall socket 5", "r6": "wall socket 6", "r7": "wall socket 7", "r8": "wall socket 8", "r9": "wall socket 9", "r10": "wall socket 10", "r11": "wall socket 11", "r12": "wall socket 12", "r13": "wall socket 13", "r14": "wall socket 14", "r15": "wall socket 15", "r16": "wall socket 16", "r17": "wall socket 17", "r18": "wall socket 18", "r24": "wall socket in the staff room"},
+				"pairs": {"c1": "r1", "c2": "r2", "c3": "r3", "c4": "r4", "c5": "r5", "c6": "r6", "c7": "r7", "c8": "r8", "c9": "r9", "c10": "r10", "c11": "r11", "c12": "r12", "c13": "r13", "c14": "r14", "c15": "r15", "c16": "r16", "c17": "r17", "c18": "r18", "c24": "r24"}
+			},
+			{"id": "s_hall", "name": "Tallnet S8 in the staff room", "kind": "switch", "model": "s8", "vlan_name": "School", "port_count": 8, "label_prefix": "port "},
+			{"id": "s_pc01", "name": "Computer 1", "kind": "pc", "auto": true, "chooses": true, "sleeps": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "s_pc02", "name": "Computer 2", "kind": "pc", "auto": true, "chooses": true, "sleeps": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "s_pc03", "name": "Computer 3", "kind": "pc", "auto": true, "chooses": true, "sleeps": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "s_pc04", "name": "Computer 4", "kind": "pc", "auto": true, "chooses": true, "sleeps": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "s_pc05", "name": "Computer 5", "kind": "pc", "auto": true, "chooses": true, "sleeps": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "s_pc06", "name": "Computer 6", "kind": "pc", "auto": true, "chooses": true, "sleeps": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "s_pc07", "name": "Computer 7", "kind": "pc", "auto": true, "chooses": true, "sleeps": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "s_pc08", "name": "Computer 8", "kind": "pc", "auto": true, "chooses": true, "sleeps": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "s_pc09", "name": "Computer 9", "kind": "pc", "auto": true, "chooses": true, "sleeps": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "s_pc10", "name": "Computer 10", "kind": "pc", "auto": true, "chooses": true, "sleeps": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "s_pc11", "name": "Computer 11", "kind": "pc", "auto": true, "chooses": true, "sleeps": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "s_pc12", "name": "Computer 12", "kind": "pc", "auto": true, "chooses": true, "sleeps": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "s_pc13", "name": "Computer 13", "kind": "pc", "auto": true, "chooses": true, "sleeps": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "s_pc14", "name": "Computer 14", "kind": "pc", "auto": true, "chooses": true, "sleeps": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "s_pc15", "name": "Computer 15", "kind": "pc", "auto": true, "chooses": true, "sleeps": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "s_pc16", "name": "Computer 16", "kind": "pc", "auto": true, "chooses": true, "sleeps": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "s_office", "name": "School office PC", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "s_copier", "name": "Copier", "kind": "pc", "ip": "192.168.10.20", "mask": "255.255.255.0", "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{
+				"id": "s_r5", "name": "Tallnet R5", "kind": "nat_router", "model": "r5", "present": false,
+				"ports": ["wan", "lan1", "lan2", "lan3", "lan4"],
+				"labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"},
+				"lan_label": "LAN ports",
+				"lan": {"name": "Computer room", "ip": "192.168.0.1", "mask": "255.255.255.0"},
+				"dns": "198.51.100.53"
+			},
+			{
+				"id": "s_r8", "name": "Tallnet R8", "kind": "nat_router", "model": "r8", "present": false,
+				"ports": ["wan", "lan1", "lan2", "lan3", "lan4"],
+				"labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"},
+				"lan_label": "LAN ports",
+				"lan": {"name": "Computer room", "ip": "192.168.0.1", "mask": "255.255.255.0"},
+				"dns": "198.51.100.53"
+			},
+			{"id": "s_s24v", "name": "Tallnet S24V", "kind": "switch", "model": "s24v", "present": false, "vlan_name": "School", "port_count": 24, "label_prefix": "port "}
+		],
+		"cables": [
+			["s_fibre/lan", "s_box/wan"],
+			["s_box/lan1", "s_switch/24"],
+			["s_box/lan2", "s_panel/c24"],
+			["s_panel/r24", "s_hall/1"],
+			["s_switch/1", "s_panel/c1"],
+			["s_panel/r1", "s_pc01/eth0"],
+			["s_switch/2", "s_panel/c2"],
+			["s_panel/r2", "s_pc02/eth0"],
+			["s_switch/3", "s_panel/c3"],
+			["s_panel/r3", "s_pc03/eth0"],
+			["s_switch/4", "s_panel/c4"],
+			["s_panel/r4", "s_pc04/eth0"],
+			["s_switch/5", "s_panel/c13"],
+			["s_panel/r13", "s_pc05/eth0"],
+			["s_switch/6", "s_panel/c5"],
+			["s_panel/r5", "s_pc06/eth0"],
+			["s_switch/7", "s_panel/c9"],
+			["s_panel/r9", "s_pc07/eth0"],
+			["s_switch/8", "s_panel/c14"],
+			["s_panel/r14", "s_pc08/eth0"],
+			["s_switch/9", "s_panel/c15"],
+			["s_panel/r15", "s_pc09/eth0"],
+			["s_switch/10", "s_panel/c7"],
+			["s_panel/r7", "s_pc10/eth0"],
+			["s_switch/11", "s_panel/c8"],
+			["s_panel/r8", "s_pc11/eth0"],
+			["s_switch/12", "s_panel/c6"],
+			["s_panel/r6", "s_pc12/eth0"],
+			["s_switch/13", "s_panel/c10"],
+			["s_panel/r10", "s_pc13/eth0"],
+			["s_switch/14", "s_panel/c16"],
+			["s_panel/r16", "s_pc14/eth0"],
+			["s_switch/15", "s_panel/c17"],
+			["s_panel/r17", "s_pc15/eth0"],
+			["s_switch/16", "s_panel/c18"],
+			["s_panel/r18", "s_pc16/eth0"],
+			["s_hall/2", "s_office/eth0"],
+			["s_hall/3", "s_copier/eth0"]
+		],
+		"takes": {
+			"r5": {"device": "s_r5"},
+			"r5g": {"device": "s_r5"},
+			"r8": {"device": "s_r8", "instead_of": "s_box"},
+			"s24v": {"device": "s_s24v", "instead_of": "s_switch"}
+		}
+	},
+	"office": {
+		"name": "our office",
+		"address": "Storgatan 18",
+		"rented": true,
+		"line": {"box": "o_fibre", "label": "line to our office", "fixed_address": "203.0.113.72", "extra_address": "203.0.113.74"},
+		"devices": [
+			{"id": "o_fibre", "name": "Fibre box at our office", "kind": "fibrebox", "ports": ["lan"], "labels": {"lan": "network port"}},
+			{
+				"id": "o_router", "name": "Tallnet R5", "kind": "nat_router", "model": "r5", "present": false,
+				"ports": ["wan", "lan1", "lan2", "lan3", "lan4"],
+				"labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"},
+				"lan_label": "LAN ports",
+				"lan": {"name": "Office", "ip": "192.168.0.1", "mask": "255.255.255.0"},
+				"dns": "198.51.100.53"
+			},
+			{"id": "o_pc", "name": "Office PC", "kind": "pc", "auto": true, "chooses": true, "present": false, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{
+				"id": "b_pc", "name": "Barbro's computer", "kind": "pc", "visitor": true, "auto": false, "chooses": true, "present": false,
+				"ip": "10.0.0.34", "mask": "255.255.255.0", "gateway": "10.0.0.1", "dns": "10.0.0.1", "ports": ["eth0"], "labels": {"eth0": "network port"}
+			},
+			{"id": "o_k24", "name": "Tallnet K24", "kind": "switch", "model": "k24", "visitor": true, "unseen": true, "present": false, "port_count": 24, "label_prefix": "port "}
+		],
+		"takes": {
+			"k24": {"device": "o_k24"},
+			"r5_attic": {"device": "o_router"},
+			"r5": {"device": "o_router"},
+			"r5g": {"device": "o_router"}
+		},
+		"cables": []
+	},
+	"mill": {
+		"name": "the sawmill",
+		"room": "sawmill",
+		"line": {"box": "m_fibre", "label": "line to the sawmill", "start": {"plan": "foretag", "ip": "203.0.113.73"}},
+		"services": [
+			{"proto": "tcp", "port": 5150, "name": "order list"}
+		],
+		"distances": {"office": {"shed": 71, "saw": 140}, "shed": {"saw": 69}},
+		"glass": {
+			"box_half": [35, 94], "lead": 1500, "slack": 4000, "by_the_hole": 4500, "drum_ends": [37500, -45700],
+			"walls": {
+				"office_east": {"side": "office", "x": 4800, "z": -2800, "dx": 0, "dz": 1, "long": 1540, "low": 300, "high": 2000, "turn": -90,
+					"taken": [[1000, 1200, 940, 1060, "GLASS_IN_THE_WAY"], [1015, 1043, 1040, 2100, "GLASS_IN_THE_WAY"], [135, 385, 1040, 2320], [480, 1000, 980, 1800]]},
+				"office_north": {"side": "office", "x": 2960, "z": -2800, "dx": 1, "dz": 0, "long": 1840, "low": 900, "high": 2000, "turn": 0, "taken": [[1262, 1272, 900, 2000, "GLASS_IN_THE_WAY"], [0, 130, 900, 1300], [150, 690, 980, 1140]]},
+				"office_south": {"side": "office", "x": 4470, "z": 0, "dx": -1, "dz": 0, "long": 2100, "low": 300, "high": 2000, "turn": 180, "taken": [[250, 450, 300, 360, "GLASS_IN_THE_WAY"], [265, 293, 300, 1400, "GLASS_IN_THE_WAY"], [532, 548, 330, 2300, "GLASS_IN_THE_WAY"], [460, 620, 300, 420], [600, 1530, 1350, 1900], [690, 1540, 300, 1000]]},
+				"saw_east": {"side": "saw", "x": 37400, "z": -49200, "dx": 0, "dz": 1, "long": 2200, "low": 300, "high": 2100, "turn": -90, "taken": [[0, 850, 300, 2100, "GLASS_BY_THE_DOOR"], [120, 640, 560, 820], [850, 1510, 300, 1950], [1700, 1830, 300, 2500], [1930, 2070, 1080, 1230], [1915, 1943, 1150, 2260, "GLASS_IN_THE_WAY"], [1478, 1582, 300, 1960, "GLASS_IN_THE_WAY"]]},
+				"saw_front": {"side": "saw", "x": 37400, "z": -47000, "dx": -1, "dz": 0, "long": 1000, "low": 300, "high": 2100, "turn": 180, "taken": []},
+				"saw_west": {"side": "saw", "x": 35000, "z": -47000, "dx": 0, "dz": -1, "long": 2150, "low": 300, "high": 2100, "turn": 90, "taken": []}
+			},
+			"sockets": {
+				"strip": {"side": "office", "at": [3510, 1060, -2770], "seat": [3558, 1054, -2760], "free": 54, "under": 110, "turn": 0}, "wall_box": {"side": "office", "at": [4780, 1040, -1980], "seat": [4764, 1000, -1700], "free": 62, "under": 110, "turn": -90}, "printer": {"side": "office", "at": [3930, 300, -40], "seat": [4120, 300, -36], "free": 26, "under": 165, "turn": 180},
+				"saw": {"side": "saw", "at": [37380, 1150, -47200], "seat": [37364, 1150, -47200], "free": 30, "under": 110, "turn": -90}
+			},
+			"usual": {"office": {"wall": "office_east", "along": 425, "up": 1500}, "saw": {"wall": "saw_east", "along": 1980, "up": 1500}},
+			"holes": {"office": [5400, -2500], "saw": [36800, -46300]},
+			"hooks": [{"id": "hut", "foot": [6100, -2100]}, {"id": "shed", "foot": [12400, -19220]}, {"id": "sawhouse", "foot": [37000, -46000]}],
+			"way": [[5400, -2530], [6800, -4600], [11800, -13800], [12050, -19300], [12700, -22700], [15500, -24200], [31000, -34000], [33600, -43400], [36300, -45700], [36650, -46400]]
+		},
+		"marks": {"mark_office": 12, "mark_shed": 83, "mark_saw": 152},
+		"in_the_shed": {"old_cable": 80, "old_lists": -1, "cat_bowl": -1},
+		"devices": [
+			{"id": "m_fibre", "name": "Sawmill's fibre box", "kind": "fibrebox", "spot": "office", "ports": ["lan"], "labels": {"lan": "network port"}},
+			{
+				"id": "m_router", "name": "Sawmill's Tallnet R5", "kind": "nat_router", "model": "r5", "spot": "office",
+				"ports": ["wan", "lan1", "lan2", "lan3", "lan4"],
+				"labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"},
+				"lan_label": "LAN ports",
+				"lan": {
+					"name": "Sawmill", "ip": "192.168.0.1", "mask": "255.255.255.0",
+					"dhcp": {"first": "192.168.0.100", "last": "192.168.0.150"}
+				},
+				"wan": {"ip": "203.0.113.73", "mask": "255.255.255.0", "gateway": "203.0.113.1"},
+				"dns": "198.51.100.53"
+			},
+			{"id": "m_office", "name": "Tallnet S8 in the office", "kind": "switch", "model": "s8", "vlan_name": "Sawmill", "spot": "office", "port_count": 8, "label_prefix": "port "},
+			{
+				"id": "m_pc", "name": "Rolf's office PC", "kind": "pc", "chooses": true, "spot": "office", "ports": ["eth0"], "labels": {"eth0": "network port"},
+				"ip": "192.168.0.10", "mask": "255.255.255.0", "gateway": "192.168.0.1", "dns": "198.51.100.53",
+				"listens": [{"proto": "tcp", "port": 5150}]
+			},
+			{
+				"id": "m_saw", "name": "Saw house PC", "kind": "pc", "chooses": true, "spot": "saw", "ports": ["eth0"], "labels": {"eth0": "network port"},
+				"ip": "192.168.0.20", "mask": "255.255.255.0", "gateway": "192.168.0.1", "dns": "198.51.100.53"
+			},
+			{"id": "m_half", "name": "Rolf's old switch", "kind": "switch", "model": "s8", "present": false, "vlan_name": "Sawmill", "spot": "shed", "port_count": 8, "label_prefix": "port "},
+			{"id": "m_new", "name": "Tallnet S8", "kind": "switch", "model": "s8", "present": false, "vlan_name": "Sawmill", "spot": "shed", "port_count": 8, "label_prefix": "port "},
+			{
+				"id": "m_r5", "name": "Tallnet R5", "kind": "nat_router", "model": "r5", "present": false, "spot": "shed",
+				"ports": ["wan", "lan1", "lan2", "lan3", "lan4"],
+				"labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"},
+				"lan_label": "LAN ports",
+				"lan": {"name": "Shed", "ip": "192.168.0.1", "mask": "255.255.255.0"},
+				"dns": "198.51.100.53"
+			},
+			{
+				"id": "m_fo", "name": "Tallnet MC1 in the office", "kind": "switch", "model": "mc1", "present": false, "vlan_name": "Sawmill", "spot": "office",
+				"ports": ["lan", "fibre"], "labels": {"lan": "LAN", "fibre": "FIBER"}, "fibre_ports": ["fibre"]
+			},
+			{
+				"id": "m_fs", "name": "Tallnet MC1 in the saw house", "kind": "switch", "model": "mc1", "present": false, "vlan_name": "Sawmill", "spot": "saw",
+				"ports": ["lan", "fibre"], "labels": {"lan": "LAN", "fibre": "FIBER"}, "fibre_ports": ["fibre"]
+			}
+		],
+		"cables": [
+			["m_fibre/lan", "m_router/wan"],
+			["m_router/lan1", "m_office/1"],
+			["m_office/2", "m_pc/eth0"],
+			["m_office/5", "m_saw/eth0"]
+		],
+		"takes": {
+			"s8_rolf": {"device": "m_half", "room": "post"},
+			"s8": {"device": "m_new", "room": "post"},
+			"r5": {"device": "m_r5", "room": "post"},
+			"fibre_set": {"device": "m_fo", "also": ["m_fs"]},
+			"drum": {"device": "yard_cable", "cable": true}
+		},
+		"needs": [
+			{"id": "orders", "from": "m_saw", "to": "m_pc", "port": 5150},
+			{"id": "internet", "from": "m_pc", "address": "198.51.100.10", "port": 80}
+		],
+		"guest": "",
+		"own": []
+	},
+	"auction": {
+		"name": "the auction in Gävle",
+		"devices": [],
+		"cables": []
+	}
+}

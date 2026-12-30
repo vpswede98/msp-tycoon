@@ -1,0 +1,38 @@
+{
+	"id": "dns",
+	"title": "Names and numbers: DNS",
+	"in_game": "People use names. Networks use numbers. DNS, the domain name system, turns one into the other.\n\nYour PC has a field called DNS server. It holds the address of a name server, a machine that answers one kind of question: what number does this name have?\n\nWhen you ping a name, the PC first sends that question to the name server. With the answer in hand it pings the number, as before. So a ping to a name can fail in two places: on the way to the name server, or on the way to the target.\n\nWith no name server set, the PC has nobody to ask and stops at once. The command nslookup asks the question and shows the answer, and pings nothing.",
+	"cisco": {
+		"text": "A Cisco device can look names up too. You tell it which name servers to ask.\n\nLooking names up is switched on from the start. One command switches it on again if somebody has switched it off.",
+		"commands": [
+			{
+				"cmd": "ip name-server 198.51.100.53",
+				"does": "Sets the name server to ask. Up to six can be listed."
+			},
+			{
+				"cmd": "ip domain lookup",
+				"does": "Switches name lookups on. They are on by default."
+			}
+		]
+	},
+	"linux": {
+		"text": "On Linux the name servers are listed in a text file, /etc/resolv.conf. Each line that starts with the word nameserver holds one address, and up to three may be listed. On a system that runs the systemd resolver, one command looks a name up.",
+		"commands": [
+			{
+				"cmd": "nameserver 198.51.100.53",
+				"does": "Not a command. A line in the file /etc/resolv.conf that names one server to ask."
+			},
+			{
+				"cmd": "resolvectl query stadsnat.example",
+				"does": "Looks the name up and prints its address. Works where the systemd resolver service is running."
+			}
+		]
+	},
+	"left_out": "The game has one name server, and it knows every name the game has. Real DNS is a hierarchy. No server knows everything. A question goes first to the root servers, then to the servers for the ending, such as .se, and last to the servers for the name itself.\n\nReal PCs and name servers remember an answer for a while, which is called caching. The game asks every time.\n\nA real name can hold many kinds of records: for mail, for other names, for IPv6 addresses. The game has the one kind that gives an IPv4 address.\n\nNames in the game end in .example. That ending is kept free for examples, so it never leads to a real site.",
+	"read_more": [
+		{
+			"title": "The Linux manual page for the file resolv.conf",
+			"url": "https://man7.org/linux/man-pages/man5/resolv.conf.5.html"
+		}
+	]
+}

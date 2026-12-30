@@ -1,0 +1,27 @@
+{
+	"first": ["Cheap", "Good", "Honest", "Nearly New", "Second-hand", "Fairly Fast", "Reasonable", "Decent", "Careful", "Plain", "Weekday", "Garage", "Sober", "Tidy"],
+	"second": ["IT", "Networking", "Cables", "Computers", "Data Service", "Servers", "Support", "Systems", "Machines", "Internet", "Wiring", "Connections", "Telecom", "Electronics"],
+	"words": {
+		"title": "The firm's registration",
+		"form": "Registration of a sole trader",
+		"form_line": "The owner's copy. Fill in with a pen that does not smudge.",
+		"rows": [
+			["1", "Started", "7 January 2008"],
+			["2", "Where", "The garage, Skogsvägen 12, Sandviken"],
+			["3", "What the firm does", "IT"]
+		],
+		"name_number": "4",
+		"name": "The firm's name",
+		"count": "{count} of {max}",
+		"rule": "One character in each box, {min} to {max}. Letters, digits, spaces and - & . '",
+		"sign": "{sign} does not go in a box. Letters, digits, spaces and - & . ' do.",
+		"full": "That was the last box. The name has to fit in {max}.",
+		"short": "The name needs at least {min} characters.",
+		"no_letter": "A firm's name needs at least one letter.",
+		"draw": "Suggest a name",
+		"write": "Write it in",
+		"written": "Written in: {name}. It can be changed until the first invoice has been sent.",
+		"min": 2,
+		"max": 24
+	}
+}

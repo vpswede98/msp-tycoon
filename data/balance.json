@@ -1,0 +1,59 @@
+{
+	"ping": {
+		"count": 4,
+		"most": 1000,
+		"base_ms": 1,
+		"per_router_ms": 1,
+		"internet_ms": 6,
+		"jitter_ms": 1,
+		"first_extra_ms_max": 3,
+		"max_hops": 12
+	},
+	"cables": {"period": 10, "turn_seconds": [3.2, 4.6, 3.8, 5.0, 3.4, 4.4, 3.9], "copper": {"good": 100, "gone": 200}, "fibre": {"good": 550, "gone": 550}},
+	"networks": {"name_max": 20, "widest": 8, "lease_min": 2, "lease_max": 525600},
+	"calendar": {
+		"start": {"year": 2008, "month": 1, "day": 28},
+		"holidays": {"fixed": ["01-01", "01-06", "05-01", "06-06", "12-25", "12-26"], "after_easter": [-2, 0, 1, 39, 49]}
+	},
+	"clock": {
+		"start": 970,
+		"last": 1439,
+		"last_in_the_night": 1919,
+		"night": 1380,
+		"reply": 6,
+		"minutes": {
+			"connect_cable": 2, "disconnect_cable": 1, "set_pc_address": 3, "set_router_port": 3, "ping": 1, "lookup": 1, "connect": 1,
+			"order_fibre": 4, "change_plan": 4, "order_item": 4, "return_item": 4, "order_extra_address": 4, "buy_server": 6,
+			"place_device": 5, "store_device": 2, "level_server": 4, "set_power": 1, "do_stop": 1, "set_server_address": 3,
+			"set_router_lan": 3, "set_internet": 3, "set_nat": 1, "set_dhcp": 3, "set_extra_address": 2,
+			"set_firm_name": 2, "create_machine": 10, "set_machine": 3, "set_machine_power": 1, "delete_machine": 1,
+			"add_rule": 3, "change_rule": 3, "dictate_rule": 4, "move_rule": 1, "remove_rule": 1,
+			"set_vlan": 2, "remove_vlan": 1, "set_port_vlan": 1, "set_router_net": 4, "remove_router_net": 1, "set_reach": 1,
+			"go": 15, "swap_device": 10, "save_settings": 1, "free_lease": 1, "ring_errand": 5, "say": 2, "hang_note": 3, "meet": 20, "hire": 5, "write_paper": 10, "answer_staff": 5, "buy_for_staff": 3, "set_hours": 2, "give_notice": 5, "set_pc_auto": 2, "set_card_machine": 3,
+			"answer_customer": 6, "ask_customer": 6, "ask_micke": 6, "point_name": 2, "send_invoice": 5,
+			"answer_phone": 1, "talk": 1, "ask_pause": 3, "ask_guest": 2, "show_work": 5, "send_offer": 8, "reply_mail": 6,
+			"invoice_clinic": 5, "rent": 4, "set_desk": 12, "take_paper": 2, "set_sign": 3, "plug_hood": 1, "unplace_device": 3, "cut_cable": 12, "yard_plug": 2, "invoice_mill": 5,
+			"ask_stellan": 1, "care_say": 2, "mark_log": 0, "set_password": 2, "set_copy": 15, "stop_copy": 1, "copy_now": 10, "try_copy_back": 5,
+			"set_reach_ports": 2, "set_picture_address": 2, "install_update": 25, "restart_pc": 4, "put_label": 3, "invoice_care": 5, "send_errand": 10,
+			"set_guard": 2, "undo_update": 15, "plan_updates": 5, "write_slips": 5, "pc_power": 1, "night_drive": 15, "wipe_pc": 50, "put_back": 20, "put_candle": 1,
+			"set_watch": 2, "hang_lamp": 5, "call_clinic": 2
+		}
+	},
+	"rest_max": 60,
+	"invoice_note_max": 40,
+	"money": {
+		"start": 8000,
+		"loan_step": 500,
+		"keep_on_repay_day": 1500,
+		"repay_day": 25
+	},
+	"firm_name": {
+		"min": 2,
+		"max": 24
+	},
+	"book": {
+		"start": "In the account at the start",
+		"lent": "Lent by Jocke",
+		"repaid": "Paid back to Jocke"
+	}
+}

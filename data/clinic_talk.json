@@ -1,0 +1,460 @@
+{
+	"phone_eva": {
+		"who": "Eva Norling",
+		"ringing": "It's ringing.",
+		"opening": [
+			"Hello, this is Eva Norling. I'm the dentist at Kvarnbacken. We haven't met, but Gittan Lindqvist is one of my patients, and she says you kept a whole server running through the power cut.",
+			"We were not so lucky. The computer at the reception and the card machine have not worked since that night. I think the power cut has burnt them out. What does a new computer cost?"
+		],
+		"opening_own": [
+			"Hello, this is Eva Norling. I'm the dentist at Kvarnbacken. We haven't met, but Gittan Lindqvist is one of my patients, and she says you once kept a whole server running through a power cut.",
+			"We have just had a power cut here at Kvarnbacken, and we were not so lucky. The computer at the reception and the card machine have not worked since that night. I think the power cut has burnt them out. What does a new computer cost?"
+		],
+		"say": [
+			{
+				"id": "screen",
+				"you": "What does the screen say?",
+				"answer": "Wait, I'll ask. Birgitta, what does the screen say? She says it starts, and then it says that it has no contact. It doesn't say with what."
+			},
+			{
+				"id": "else",
+				"you": "Is anything else not working?",
+				"answer": "The computer in my treatment room works, and so do the X-ray pictures. But I can't open the patient records from there, because they are on the reception computer. So only the things we need most have stopped working."
+			},
+			{
+				"id": "come",
+				"you": "I'll come and look before you buy anything. It's 450 kr an hour, and never less than two hours, because the drive counts too.",
+				"answer": "That is less than a new computer. Can you come now? We are open until eight tonight. Ask for Birgitta at the reception. I will probably have a patient.",
+				"ends": true
+			}
+		],
+		"not_answered": "They hung up. Click the phone to call them back."
+	},
+	"birgitta": {
+		"name": "Birgitta",
+		"evening_1": {
+			"first": [
+				"Good evening. You must be the one Eva telephoned. My name is Birgitta Åslund, and I have worked here since 1984.",
+				"I will tell you what happened, in order. The power went in the night between {night_before} and {night_day}. {that_day}When I came in at ten past six in the morning, it was still off. The lights came back at half past six. I put the coffee on, and then I started the computer.",
+				"The computer starts, but it says that it has no contact. The card machine says the same. All the patient records are on my computer, and Eva can't open them from the treatment room any more. Nobody has touched them. I have asked everybody who works here, and that is Eva and me.",
+				"I have written down the times in my notebook. You are welcome to read it. You may use my computer too. I have closed what I was doing."
+			],
+			"nothing_yet": [
+				"You have only just come, so take the time you need. My computer is here, and the notebook is beside it.",
+				"Eva has a patient in the treatment room, so please leave that one until she opens the door."
+			],
+			"seen_rec": [
+				"Did it tell you anything? I only see that it has no contact.",
+				"The computer in the treatment room is the same age as this one, and it works. You can look at it when Eva's door is open."
+			],
+			"treat_open": [
+				"Eva has finished with her patient, so you can go into the treatment room now."
+			],
+			"seen_both": [
+				"You have looked at both computers now. I hope they do not both have to be replaced.",
+				"If you need to see more, there is a cupboard in the passage with boxes and cables in it."
+			],
+			"seen_air": [
+				"That box on the filing cabinet? It is the wireless for the waiting room. It belongs to Viktor, Eva's son. He put it there in 2006, so that the patients could have the internet while they wait.",
+				"The tape says that nobody may touch it, so I have only dusted round it."
+			],
+			"you_mended": "It's fixed. Would you like to try it?",
+			"mended": [
+				"The card machine has just printed a receipt, and I was not even near it. So it must have contact again.",
+				"I will try the computer. Yes, it opens the bank's page. Eva can open the patient records in her room too. I have written down the time, {time}.",
+				"Thank you. I had already taken out the old appointment book, the one on paper."
+			],
+			"mended_guest_off": [
+				"The card machine has printed a receipt, and the computer works. Eva can open the patient records in her room too. I have written down the time, {time}.",
+				"The patients have no internet in the waiting room now. Zeb has told me twice. We can manage without it tonight, but some of them will ask."
+			],
+			"after": [
+				"Everything still works. I tried the card machine again a moment ago, to be sure."
+			],
+			"that_day": {
+				"saturday": "We see patients on Saturday mornings twice a month, and this was one of them.",
+				"closed": "We were closed that day, but I came in early to do the accounts."
+			}
+		},
+		"not_yet": {
+			"rec_out": "I am afraid my computer still says that it has no contact.",
+			"card_out": "The card machine still says NO CONTACT on its display.",
+			"journal": "Eva says that she still cannot open the patient records on my computer from the treatment room.",
+			"pictures": "Eva says that the X-ray pictures do not open.",
+			"guest_out": "Zeb says that he has no internet.",
+			"guest_out_herself": "There is still no internet in the waiting room.",
+			"reaches": "Zeb says that he can still reach {thing}. I understood that he should not be able to do that.",
+			"arrives": "Zeb gets no answer from the X-ray computer. But your colleague says on the telephone that what Zeb sends still gets there.",
+			"end": "I will not write it in the notebook until that works.",
+			"same_cables": "Zeb gets no answer from {thing}. But your colleague says on the telephone that they are still on the same cables, and that anybody who types in the right number can reach it.",
+			"arrives_other": "Zeb gets no answer from {thing}. But your colleague says on the telephone that what Zeb sends still gets there."
+		},
+		"evening_2_back": {
+			"nothing_to_do": [
+				"Good evening. Were you coming today? There is nothing about it in my notebook.",
+				"Everything has worked since you were here."
+			],
+			"before_boxes": [
+				"Good evening. Eva says that you are coming on {date}, when what you ordered is here. It has not come yet.",
+				"Everything works in the meantime."
+			]
+		},
+		"evening_3": {
+			"first": [
+				"Good evening. Two boxes have come for you, and I have put them in the cupboard.",
+				"We have patients until half past seven. If you have to switch something off, please tell me first. Then I will finish what I am doing and write it down."
+			],
+			"first_one_box": [
+				"Good evening. A box has come for you, and I have put it in the cupboard.",
+				"We have patients until half past seven. If you have to switch something off, please tell me first. Then I will finish what I am doing and write it down."
+			],
+			"first_own_box": [
+				"Good evening. I see that you have brought a box of your own. There is room for it in the cupboard.",
+				"We have patients until half past seven. If you have to switch something off, please tell me first. Then I will finish what I am doing and write it down."
+			],
+			"first_nothing": [
+				"Good evening. No boxes have come. Eva says that is as it should be, and that you are going to use what we have.",
+				"We have patients until half past seven. If you have to switch something off, please tell me first. Then I will finish what I am doing and write it down."
+			],
+			"nothing_yet": [
+				"Everything is still on, so you have not begun. Take the time you need. We are open until eight."
+			],
+			"working": [
+				"How is it going? I can still take cards, and my computer works."
+			],
+			"working_paused": [
+				"I have pen and paper ready. Tell me when you are finished."
+			],
+			"sockets": [
+				"If you need a socket in the wall, there is one behind the aquarium that has never been used. The one behind my desk is for Viktor's box. All of them go to the cupboard.",
+				"There is a list on the inside of the cupboard door. It is from 1998, and two of the rooms have other names now."
+			],
+			"you_finished": "I'm finished. Would you like to try everything?",
+			"finished": [
+				"Then I will try one thing at a time. My computer, yes. The card machine, yes. The patient records in the treatment room, yes. The X-ray pictures, yes.",
+				"And Zeb has the internet, and nothing else. I have ticked everything. It is {time}."
+			],
+			"after": [
+				"Everything is ticked in the notebook. You can go home now, if you like."
+			],
+			"say": [
+				{
+					"id": "sockets",
+					"you": "Are there any sockets in the walls that nobody uses?",
+					"answer": [
+						"Yes, there is one behind the aquarium that has never been used. The one behind my desk is for Viktor's box. All of them go to the cupboard.",
+						"There is a list on the inside of the cupboard door. It is from 1998, and two of the rooms have other names now."
+					]
+				}
+			]
+		},
+		"pause": {
+			"you_ask": "Can you do without the network for a few minutes?",
+			"restart": {
+				"you": {
+					"k_rec": "I have to restart your computer. Can you do without it for a few minutes?",
+					"k_treat": "I have to restart the computer in the treatment room. Can Eva do without it for a few minutes?",
+					"both": "I have to restart both computers, one at a time. Is that all right?"
+				},
+				"you_wait": "It can wait. I'm not restarting anything just now.",
+				"k_rec": [
+					"I am just writing out a receipt. One moment.",
+					"There, it is saved. You can restart mine. It is {time}."
+				],
+				"k_treat": [
+					"I will ask her. One moment.",
+					"She has closed the records in there. You can restart it. It is {time}."
+				],
+				"both": [
+					"Good, then one of them always works. I will save what I am doing and tell Eva. One moment.",
+					"There. You can begin. It is {time}."
+				]
+			},
+			"already_off": [
+				"The computer and the card machine do not work anyway, so you may switch them off as you please. I will tell Eva that the treatment room may be off for a while too.",
+				"There, I have told her. It is {time}."
+			],
+			"yes": [
+				[
+					"I am just writing out a receipt. One moment.",
+					"There. Now you can switch it off. It is {time}."
+				],
+				[
+					"I am just booking an appointment for somebody. One moment.",
+					"That is done, and I have told Eva. You can begin. It is {time}."
+				],
+				[
+					"Yes, that is fine now. Nobody is waiting to pay.",
+					"I have written down that you may begin. It is {time}."
+				]
+			],
+			"already": "I have already written it down. Tell me when you are finished.",
+			"you_end": "Everything is back now.",
+			"end_ok": [
+				"Let me see. Yes, everything I had before is back. It is {time}. Thank you for telling me."
+			],
+			"you_did_not": "It can wait. I'm not switching anything off just now.",
+			"end_none": [
+				"Good. I have written that down. It is {time}. Tell me first if you have to switch something off later."
+			],
+			"end_not": "Not quite. {what} Tell me again when it works."
+		},
+		"cut": {
+			"rec_out": "Excuse me, my computer has just lost its contact. Was that you? I was in the middle of a booking.",
+			"card_out": "Now the card machine says NO CONTACT, and the next patient always pays by card. Did you unplug something?",
+			"journal": "Eva is calling from the treatment room. The patient records have gone from her screen. Did you know that would happen?",
+			"pictures": "Eva is calling from the treatment room. She was looking at an X-ray picture, and it has gone. Did you know that would happen?",
+			"guest_out": "Zeb says that the internet has gone. He does not mind, but I would have liked to know.",
+			"guest_out_herself": "The internet in the waiting room has gone. I would have liked to know beforehand.",
+			"several": "Several things stopped at once. Next time I would like to know beforehand.",
+			"back": "It is back now. Thank you. I have written down the time."
+		},
+		"evening_6": {
+			"first": [
+				"Good evening. It happened when they changed the meter this morning, just as I wrote to you.",
+				"I have only looked at the box on the filing cabinet, and not touched it. Its lamp is on, so I could not see that anything was wrong with it."
+			],
+			"nothing_yet": [
+				"It is still the same as this morning. {what}"
+			],
+			"mended": [
+				"Now it works. I have written down what it was, so that I know it next time.",
+				"Eva says that you are not charging for this. That is good of you."
+			],
+			"visit_ok": [
+				"Good evening. The meter was changed at six this morning, and everything came back by itself. There is nothing for you to do."
+			],
+			"mended_guest_off": [
+				"Now it works. I have written down what it was, so that I know it next time.",
+				"The patients still have no internet in the waiting room, but they had none before the meter was changed either."
+			]
+		},
+		"card": {
+			"first": [
+				"Good evening. The card machine says NO CONTACT. It worked until the floor was cleaned one evening.",
+				"I take cash in the meantime. You are welcome to look behind the counter."
+			],
+			"after": [
+				"I have tried the card machine, and it takes cards again. Thank you for coming."
+			]
+		},
+		"off": [
+			"Good evening. Not everything works here now. {what}"
+		],
+		"other_evening": [
+			"Good evening. Everything works, and there is nothing new in the notebook. Was there something you wanted to look at?"
+		],
+		"notebook": {
+			"morning": [
+				"06.10 Came in. The power is off in the whole street.",
+				"06.30 The lights came back.",
+				"06.35 Put the coffee on.",
+				"06.40 Started the computer. It says that it has no contact.",
+				"06.45 The card machine says NO CONTACT."
+			],
+			"morning_open": [
+				"07.10 Told Eva.",
+				"08.00 The first patient paid in cash."
+			],
+			"morning_closed": [
+				"07.10 Telephoned Eva at home.",
+				"07.30 Did the accounts on paper and went home."
+			],
+			"visit": "{firm} is here to look at it.",
+			"mended": "The computer and the card machine work again.",
+			"pause": "{firm} may switch things off now. They asked first.",
+			"pause_over": "Everything is back.",
+			"pause_none": "They are finished with that for now.",
+			"cut": "{thing} stopped working. Nobody had told me.",
+			"no_card": "The card machine says NO CONTACT. It worked last night.",
+			"back": "{thing} started working again.",
+			"tick_rec_out": "My computer has contact",
+			"tick_card_out": "The card machine takes cards",
+			"tick_journal": "Eva can open the patient records",
+			"tick_pictures": "Eva can open the X-ray pictures",
+			"tick_guest_out": "The waiting room has the internet",
+			"tick_apart": "The waiting room reaches nothing of ours",
+			"meter": "The electricity company changes the meter at six in the morning.",
+			"meter_over": "Everything works again.",
+			"things": {
+				"rec_out": "My computer",
+				"card_out": "The card machine",
+				"journal": "The patient records",
+				"pictures": "The X-ray pictures",
+				"guest_out": "The internet in the waiting room"
+			}
+		}
+	},
+	"eva": {
+		"name": "Eva",
+		"evening_1": {
+			"door_shut": "I have a patient, so you will have to wait a few minutes. Birgitta can show you the reception.",
+			"comes_out": [
+				"So you are the one with the server. I'm Eva. Good that you could come tonight.",
+				"Take the time you need in my room. My next patient has called to say that he'll be late."
+			],
+			"treat": [
+				"This computer works, and the X-ray pictures come up as they should. But the patient records are on Birgitta's computer, and I haven't been able to open them from here since the power cut. She carries them in to me on paper.",
+				"The computer on the trolley belongs to the X-ray machine. The people who made it have put a sticker on it, and I do what the sticker says."
+			],
+			"nothing_yet": [
+				"Ask Birgitta if you need to know where something is. She knows this place better than I do."
+			],
+			"looking": [
+				"Tell me if I have to buy a new computer. I would like to know before I go home."
+			],
+			"not_mended": [
+				"Birgitta says that it doesn't work yet. I'll leave you to it."
+			],
+			"asks": "It works again, and I haven't bought anything. What was it?",
+			"say": [
+				{
+					"id": "son",
+					"you": "Your son's wireless box. It forgot its settings when the power went.",
+					"answer": "Viktor's box? He put it up before he moved to Umeå, and he never said that it could forget things. He calls me every Sunday, so I'll tell him then."
+				},
+				{
+					"id": "setting",
+					"you": "A setting was wrong. It's fixed now.",
+					"answer": "One setting, and we have written receipts by hand since the power cut? Well, I'm glad it wasn't the computer."
+				}
+			],
+			"after": [
+				"Send me the invoice. I pay on time. Good night, and thank you for coming so quickly."
+			]
+		},
+		"evening_2_back": [
+			"I don't think we said today. Ask Birgitta, she knows when everybody is coming."
+		],
+		"evening_3": {
+			"first": [
+				"So you're starting now. I have to go on working while you do it, because my next patient will be here soon."
+			],
+			"nothing_yet": [
+				"Everything still works in here. I suppose you haven't started."
+			],
+			"working": [
+				"Please don't stop until you're sure that nobody in the waiting room can reach my computers."
+			],
+			"off": {
+				"journal": [
+					"The patient records have just gone from my screen. I suppose that's you. I hope it won't take long."
+				],
+				"pictures": [
+					"The X-ray picture has just gone from my screen. I suppose that's you. I hope it won't take long."
+				]
+			},
+			"finished": [
+				"Birgitta has ticked everything, so it's finished. I don't notice any difference, and I'm glad.",
+				"Send me the invoice, and I'll pay it within a week."
+			],
+			"after": [
+				"I think that was everything. Good night."
+			]
+		},
+		"evening_6": [
+			"Birgitta thinks it was the same box again. If it can be stopped from forgetting, please do it."
+		],
+		"evening_6_after": [
+			"Good. Then I don't have to think about it any more. Thank you."
+		],
+		"off": [
+			"Birgitta can tell you what doesn't work. I hope it can be done this evening."
+		],
+		"other_evening": [
+			"Is something wrong? If not, I'll get on with my work."
+		],
+		"evening_6_after_unsaved": [
+			"It works again. But Birgitta says that the box can still forget, and then it will happen again. Please save it before you go."
+		]
+	},
+	"zeb": {
+		"name": "Zeb",
+		"evening_1": {
+			"first": [
+				"hi. birgitta said who you are. im zeb, i have the game server at your place",
+				"are you a dentist now"
+			],
+			"no_internet": [
+				"the internet doesnt work here. it did last time. im connected to the wireless, the one called tallnet, but nothing opens",
+				"i have two cavities, so ill be here for a while"
+			],
+			"nothing_yet": [
+				"still nothing. did you do something? it looks the same"
+			],
+			"reaches_xray": [
+				"its working now. its faster than at robins",
+				"there was something else on here too. i pinged some numbers and 192.168.1.20 answers. what is that"
+			],
+			"reaches_xray_again": [
+				"192.168.1.20 still answers. i didnt do anything to it, i only pinged"
+			],
+			"works": [
+				"its working now",
+				"last time i was here, before the power cut, i pinged some numbers and 192.168.1.20 answered. it doesnt answer now. what was that"
+			],
+			"still_off": [
+				"birgitta says her computer works now. my internet still doesnt. when is it coming back",
+				"last time i was here, before the power cut, i pinged some numbers and 192.168.1.20 answered. what was that"
+			],
+			"still_off_again": [
+				"still no internet here. i play better at home anyway"
+			],
+			"say_xray": [
+				{
+					"id": "dentist",
+					"you": "What the fuck, Zeb. No.",
+					"answer": []
+				},
+				{
+					"id": "tell",
+					"you": "That's the X-ray computer. You shouldn't be able to reach it.",
+					"answer": "ok. then somebody should fix that. ill tell eva, shes going to be looking at my teeth anyway"
+				},
+				{
+					"id": "later",
+					"you": "I'll find out. Please don't ping it any more.",
+					"answer": "ok. i was finished anyway. eva might want to know tho"
+				}
+			]
+		},
+		"evening_3": {
+			"first": [
+				"hi. im not a patient today. its just faster here than at home",
+				"birgitta says i can stay if im quiet"
+			],
+			"first_off": [
+				"hi. im not a patient today. birgitta said youd be here to fix the internet",
+				"she says i can stay if im quiet"
+			],
+			"you_ask": "Can you reach anything from there?",
+			"xray": "192.168.1.20 answers. thats the xray computer",
+			"rec": "{ip} answers. birgitta looked, its her computer",
+			"card": "{ip} answers. birgitta says its the card machine",
+			"treat": "{ip} answers. its the computer in the room with the chair",
+			"xray_silent": "192.168.1.20 doesnt answer. it just says no reply",
+			"internet_too": "the internet works too",
+			"no_internet": "the internet doesnt work. nothing opens",
+			"no_address": "it says i have no address. i cant reach anything",
+			"no_wireless": "the wireless is gone. i cant even see it in the list",
+			"only_internet": [
+				"the internet works. i tried all the other addresses in here and nothing answers",
+				"i cant see anything now. its boring again"
+			],
+			"same_as_before": "its the same as last time",
+			"after": [
+				"im going home when my match is over. its 9-7"
+			],
+			"xray_other": "{ip} answers. thats the xray computer, it had another number before"
+		},
+		"off": [
+			"theres no internet in here now. birgitta knows about it"
+		],
+		"other_evening": [
+			"hi. no, nothing is wrong. im just here for the internet"
+		],
+		"evening_6": [
+			"the internet stopped this morning, birgitta says. i was in school so it wasnt me"
+		]
+	}
+}

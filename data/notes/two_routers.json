@@ -1,0 +1,46 @@
+{
+	"id": "two_routers",
+	"title": "Two routers in a row",
+	"in_game": "You can plug one router's INTERNET port into a LAN port on another router. The first router treats the second as any machine on its network, and gives it a private address. The second router does the same for the machines behind it. When one of them talks to the internet, its address is changed twice, once in each router. This is called double NAT. Opening a web page works as usual, because each router remembers who asked.\n\nWhat starts from outside is harder. A visitor who comes to the public address meets the first router. The rule there can only send them on to the second router. The second router needs a rule of its own, which sends them on to the right machine.\n\nThe two networks must be different. If both routers use 192.168.1 on the inside, the second one has the same network on both sides, and does not know which way to send. Change one of them.\n\nThe order also matters. The inner router stops what comes from the outer network, just as it stops the internet. It does not stop the other direction. Those who sit behind the inner router can reach machines on the outer network. So the ones you want to protect go behind the inner router, and guests go on the outer one.",
+	"cisco": {
+		"text": "From a Cisco router you can see the way out, one router at a time. If the first two lines both show private addresses, there may be two routers that change addresses. On the router itself, look at the address on the internet side. If it is private, there is another router in front.",
+		"commands": [
+			{
+				"cmd": "traceroute 198.51.100.80",
+				"does": "Shows the routers on the way to that address, one line for each."
+			},
+			{
+				"cmd": "show ip interface brief",
+				"does": "Shows the address on each port. Look at the one towards the internet."
+			},
+			{
+				"cmd": "show ip nat translations",
+				"does": "Shows the addresses that this router is changing now. It knows nothing about the other router's list."
+			}
+		]
+	},
+	"linux": {
+		"text": "From a Linux machine it is done in the same way. A star instead of an answer means that a router did not reply in time. Some never do, and that alone does not mean that something is broken.",
+		"commands": [
+			{
+				"cmd": "traceroute -n 198.51.100.80",
+				"does": "Shows the routers on the way, with addresses only and no names."
+			},
+			{
+				"cmd": "ip route show",
+				"does": "Shows your own gateway, on the line that begins with default. That is the first router."
+			},
+			{
+				"cmd": "ip address show",
+				"does": "Shows the addresses of the machine you are at. On a Linux router, look at the port towards the internet."
+			}
+		]
+	},
+	"left_out": "In the game, two routers in a row only mean that some things have to be set twice. In real life some things can also break or get slower: online games, some calls, and programs that ask the router to open a port for them. Such a program only reaches the inner router.\n\nThe program that opens the patient records finds them by itself in the game, as soon as there is a way in. A real one has the address of the other computer typed in. If you put that computer behind another router, you have to type in the router's outside address instead.\n\nYour internet provider may also have a router that changes addresses for many customers at once. Then you share a public address, and a rule in your own router is not enough to let somebody in. The addresses from 100.64.0.0 to 100.127.255.255 are set aside for that use. If your router has one of them on its internet side, this is what has happened.\n\nIf you do not need two routers, let one be the router and set the other as an access point or in bridge mode. It then passes traffic on without changing addresses.",
+	"read_more": [
+		{
+			"title": "Google: two routers in a row, and what to do",
+			"url": "https://support.google.com/googlehome/answer/6277579?hl=en"
+		}
+	]
+}

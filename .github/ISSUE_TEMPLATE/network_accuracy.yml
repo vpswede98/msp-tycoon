@@ -1,0 +1,24 @@
+name: Wrong networking fact or reality note
+description: Report where the network simulation or a Cisco/Linux reality note disagrees with real equipment.
+title: "[Network] "
+labels: ["network-engine"]
+body:
+  - type: textarea
+    id: game_says
+    attributes:
+      label: What the game currently does or says
+      placeholder: "Name the device, rule, trace message, or data/notes/*.json file."
+    validations:
+      required: true
+  - type: textarea
+    id: reality
+    attributes:
+      label: What real equipment does instead
+      placeholder: "Explain the real-world behavior or exact Cisco / Linux command."
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official documentation link (if applicable)
+      placeholder: "https://..."

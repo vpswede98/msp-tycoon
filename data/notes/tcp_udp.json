@@ -1,0 +1,44 @@
+{
+	"id": "tcp_udp",
+	"title": "TCP and UDP: two kinds of door",
+	"in_game": "A port number alone does not name a door. There are two sets of numbers, one for TCP and one for UDP. TCP 28500 and UDP 28500 are two different doors that happen to share a number.\n\nTCP begins by agreeing on a conversation. Both ends say hello first, and what gets lost on the way is sent again. Web pages and SSH use it here.\n\nUDP just sends. Nobody says hello and nothing is sent again. A game would rather have the next position of a player than an old one that arrives late.\n\nEach rule on the From outside page says which kind it is for: TCP, UDP or both. If the program uses UDP and your rule says TCP, the visitor is stopped, even though the number is right. Choose both kinds only when the program needs both. Otherwise you have opened a door that nobody uses.",
+	"cisco": {
+		"text": "On a Cisco router every line that names a port also says tcp or udp. A line for one does nothing for the other.\n\nThe game has one rule for both jobs. Here the firewall needs its line and the forward needs its own.",
+		"commands": [
+			{
+				"cmd": "access-list 102 permit udp any host 203.0.113.58 eq 28500",
+				"does": "Anyone may send UDP to port 28500 on the public address. TCP to the same number is still stopped."
+			},
+			{
+				"cmd": "ip nat inside source static udp 192.168.1.32 28500 203.0.113.58 28500",
+				"does": "Sends UDP port 28500 on to the machine at 192.168.1.32."
+			},
+			{
+				"cmd": "show ip access-lists",
+				"does": "Shows the lists, and how many packets each line has caught. If the count for your line stands still, nothing has fitted it."
+			}
+		]
+	},
+	"linux": {
+		"text": "On the machine itself you can ask which ports have a program waiting, one kind at a time.\n\nThe last two lines are for a Linux router and are given to the tool nft. There eth0 faces the internet. They use the same tables as an ordinary forward.",
+		"commands": [
+			{
+				"cmd": "ss -l -t -n",
+				"does": "Lists the TCP ports where a program is listening, as numbers."
+			},
+			{
+				"cmd": "ss -l -u -n",
+				"does": "The same for UDP. A game server that is running should be in this list."
+			},
+			{
+				"cmd": "add rule nat prerouting iif eth0 udp dport 28500 dnat to 192.168.1.32",
+				"does": "Sends UDP port 28500 on to 192.168.1.32."
+			},
+			{
+				"cmd": "add rule filter forward iif eth0 ip daddr 192.168.1.32 udp dport 28500 accept",
+				"does": "Lets it through the filter. The address has already been changed, so the rule names the inside one."
+			}
+		]
+	},
+	"left_out": "In the game a try always tells you what happened, for UDP as well as for TCP.\n\nReal UDP is harder to test. TCP answers when a connection is made. With UDP, silence can mean that the door is shut, that the packet was lost, or that it arrived and the program had nothing to say. The surest test is the real program: start the game and try to join.\n\nThe game never loses a packet on a working link, so you do not see TCP send anything again. A program that uses UDP can also build its own way of noticing what was lost, and many do.\n\nSome services use both kinds. Name servers are an example.\n\nThere are more kinds than these two. Ping uses neither, and has no port number at all."
+}

@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://game/materials/shaders/worn_paint.gdshader" id="1"]
+
+[resource]
+resource_name = "TracAmber"
+shader = ExtResource("1")
+shader_parameter/albedo = Color(0.7059, 0.4039, 0.1098, 1)
+shader_parameter/roughness = 0.2
+shader_parameter/metallic = 0.0
+shader_parameter/wear = 0.0
+shader_parameter/dust = 0.2
+shader_parameter/dirt = 0.0

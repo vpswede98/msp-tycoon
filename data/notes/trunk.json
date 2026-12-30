@@ -1,0 +1,78 @@
+{
+	"id": "trunk",
+	"title": "Trunks: many VLANs in one cable",
+	"in_game": "With access ports, every VLAN needs its own cable to the router. A trunk carries several in one.\n\nTo keep them apart, the switch puts a small mark on what it sends, with the number of the VLAN. The mark is called a tag. The other end reads the tag, takes it off, and knows where the traffic belongs. So both ends must know about tags.\n\nOn the switch you make the port a trunk and choose which VLANs are allowed on it. One VLAN on a trunk can go without a tag. It is called the native VLAN, and whatever arrives without a tag is put there.\n\nOn the router, one port can hold several networks. Each has its own tag, address and mask.\n\nThe server can do the same, so that each machine on it is in a VLAN of its own. Then the server's port on the switch must be a trunk that allows those numbers. A machine with no tag lands in the port's native VLAN, or in its only VLAN if it is an access port.\n\nWhen something is wrong, compare three things: the tag at one end, the list of allowed VLANs on the trunk, and the tag at the other end.",
+	"cisco": {
+		"text": "The first lines are for the switch.\n\nThe rest are for the router. There one real port is split into subinterfaces, one for each VLAN. The number after the dot is only a name, but most people use the VLAN's number. The line with encapsulation decides the tag.\n\nThe native VLAN must be the same at both ends. It is VLAN 1 unless you change it. A Cisco trunk allows every VLAN until you say otherwise.",
+		"commands": [
+			{
+				"cmd": "switchport mode trunk",
+				"does": "On the switch, for the chosen port: makes it a trunk. A switch that also knows the older kind of tag, ISL, first wants the line switchport trunk encapsulation dot1q."
+			},
+			{
+				"cmd": "switchport trunk allowed vlan 1,10",
+				"does": "Only VLAN 1 and VLAN 10 may use this trunk."
+			},
+			{
+				"cmd": "switchport trunk native vlan 1",
+				"does": "VLAN 1 goes without a tag."
+			},
+			{
+				"cmd": "show interfaces trunk",
+				"does": "Shows the trunks."
+			},
+			{
+				"cmd": "interface GigabitEthernet0/0.10",
+				"does": "On the router: a subinterface on the port GigabitEthernet0/0."
+			},
+			{
+				"cmd": "encapsulation dot1Q 10",
+				"does": "It belongs to VLAN 10, with a tag."
+			},
+			{
+				"cmd": "ip address 192.168.10.1 255.255.255.0",
+				"does": "The router's address in that VLAN."
+			},
+			{
+				"cmd": "encapsulation dot1Q 1 native",
+				"does": "For the subinterface of VLAN 1: this one is native and has no tag."
+			}
+		]
+	},
+	"linux": {
+		"text": "On Linux a VLAN on a network card becomes a card of its own, with its own name and address.\n\nThe first four lines are for a router where eth1 goes to the switch. The last two are for a server with a bridge, where eth0 goes to the switch and vnet0 leads to a virtual machine. That bridge must have VLAN filtering switched on.",
+		"commands": [
+			{
+				"cmd": "ip link add link eth1 name eth1.10 type vlan id 10",
+				"does": "Makes the card eth1.10. What goes out through it gets tag 10."
+			},
+			{
+				"cmd": "ip address add 192.168.10.1/24 dev eth1.10",
+				"does": "Gives it an address in that VLAN."
+			},
+			{
+				"cmd": "ip link set eth1.10 up",
+				"does": "Switches it on."
+			},
+			{
+				"cmd": "ip link show type vlan",
+				"does": "Lists the VLAN cards."
+			},
+			{
+				"cmd": "bridge vlan add dev eth0 vid 10",
+				"does": "Lets VLAN 10 out through eth0, with its tag."
+			},
+			{
+				"cmd": "bridge vlan add dev vnet0 vid 10 pvid untagged",
+				"does": "Puts the virtual machine in VLAN 10. It never sees the tag."
+			}
+		]
+	},
+	"left_out": "The tag in the game is the common one, called 802.1Q. There are others, and the game leaves them out. One is an older kind that Cisco made, called ISL.\n\nA new trunk on the game's switch carries only what you allow. A Cisco trunk begins the other way round and carries everything, so there you have to take away what should not be there.\n\nIf the two ends disagree about the native VLAN, what is sent without a tag lands in the wrong VLAN at the other end. The game does the same, and the trace shows where it ends up. Some real switches also write a warning in their log.\n\nSome real switches agree by themselves to make a port a trunk. The game's switch does only what you tell it.\n\nLoops and the Spanning Tree Protocol are left out here too.",
+	"read_more": [
+		{
+			"title": "Cisco: a router and a switch joined by one trunk, step by step",
+			"url": "https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/14976-50.html"
+		}
+	]
+}

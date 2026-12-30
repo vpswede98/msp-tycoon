@@ -1,0 +1,1816 @@
+{
+	"pronouns": {
+		"micke": ["he", "him", "his"],
+		"gittan": ["she", "her", "her"],
+		"zeb": ["he", "him", "his"],
+		"tomas": ["he", "him", "his"],
+		"ingegerd": ["he", "him", "his"]
+	},
+	"name": "Jocke",
+	"name_on_phone": "Jocke, on the phone",
+	"pc2_on_switch": {
+		"ip": "192.168.1.20",
+		"mask": "255.255.255.0",
+		"gateway": ""
+	},
+	"pc2_on_router": {
+		"ip": "192.168.2.20",
+		"mask": "255.255.255.0",
+		"gateway": "192.168.2.1"
+	},
+	"router_eth0": "192.168.1.1",
+	"steps": {
+		"cable_pc1": {
+			"say": "Right. You're the boss, I'm the one who knows how it works. Start simple: one cable from your PC to the switch, the flat box on the bench with all the ports. A switch joins everything that's plugged into it. Any port will do.",
+			"ask": "Back of your PC, the only socket the plug fits. The other end goes in the switch on the bench.",
+			"task": "Cable: PC-1 to the switch",
+			"where": "From the network socket on the back of PC-1 to any free port on the switch. Click one end, then the other."
+		},
+		"pc1_in_router": {
+			"say": "That's the router. The sockets look the same, so it's easily done. Your PC goes in the switch, the flat box on the bench with all the ports. Pull the plug out of the router and put it in there. Any port will do.",
+			"ask": "Move your plug from the router to the switch. Any free port will do.",
+			"task": "PC-1 is in the router, not the switch",
+			"where": "Click PC-1's plug in the router to pull it out, then click any free port on the switch."
+		},
+		"cable_pc2": {
+			"say": "The small light by the plug is on. That means it's connected. Now do mine. I'm not getting up.",
+			"ask": "From the back of my PC to the switch. It's two metres. You'll live.",
+			"task": "Cable: PC-2 to the switch",
+			"where": "From the network socket on the back of PC-2, Jocke's PC, to any free port on the switch."
+		},
+		"pc2_in_router": {
+			"say": "My cable went into the router. That's for later. First you and I have to be in the same box. Move my plug from the router to the switch. Any port will do.",
+			"ask": "Move my plug from the router to the switch, where yours is.",
+			"task": "PC-2 is in the router, not the switch",
+			"where": "Click PC-2's plug in the router to pull it out, then click any free port on the switch."
+		},
+		"address_pc1": {
+			"say": "Sit down at your PC and give it an address. I'm 192.168.1.20, mask 255.255.255.0. An address is a street and a house number, and the mask says where the street ends. The first three numbers are the street, same as mine. The last one is your own.",
+			"ask": "Network settings, on your screen. 192.168.1 dot a number of your own, 1 to 254 but not 20, that's me. Mask 255.255.255.0. Then Apply.",
+			"task": "Give PC-1 an address",
+			"where": "Click your monitor to sit down. In Network settings, fill in IP address and Subnet mask, then Apply."
+		},
+		"address_pc1_again": {
+			"say": "Your PC has no address any more. Give it one that starts with {own_part}, with a last number of your own. Mask 255.255.255.0.",
+			"ask": "Your PC, Network settings. {own_part} dot a number of your own, but not {own_not}. Mask 255.255.255.0.",
+			"task": "Give PC-1 an address",
+			"where": "Click your monitor to sit down. In Network settings, fill in IP address and Subnet mask, then Apply."
+		},
+		"ping_pc2": {
+			"say": "Fine. Now see if you can reach me. Ping asks a machine if it's there. In the command prompt, type ping 192.168.1.20. That's me.",
+			"ask": "ping, space, my address. 192.168.1.20. I can't make it shorter.",
+			"task": "Ping Jocke's PC",
+			"where": "Click your monitor to sit down. Click in the Command prompt window, type ping and his address, then press Enter."
+		},
+		"pc1_to_switch": {
+			"say": "One cable straight between two PCs works, but there's no room on it for anybody else, and the router is next. Pull your cable out of my PC and put it in the switch, the flat box with all the ports.",
+			"ask": "Pull your cable out of my PC and put that end in the switch. Any port that's free.",
+			"task": "PC-1 goes in the switch now",
+			"where": "Click the plug in the back of PC-2, Jocke's PC, to pull it out, then click any free port on the switch."
+		},
+		"cable_router": {
+			"say": "Four replies. That's a network. A small, sad one. Next is the router, the black box on the shelf. A switch makes one network. A router joins several. Run a cable from the socket marked {near} to the switch.",
+			"ask": "The black box on the shelf above the switch. {near} is the {near_side} socket. Run a cable from there to any free port on the switch.",
+			"task": "Cable: router {near} to the switch",
+			"where": "From {near}, the {near_side} socket on the router on the shelf, to any free port on the switch."
+		},
+		"pc1_too_wide": {
+			"say": "That worked, so the cables are right. But soon I'm moving my PC to 192.168.2, so the router has two networks to join. With {a} and that mask, your PC thinks 192.168.2 is part of its own network. Change your address to one that starts with {own_part}, mask 255.255.255.0.",
+			"ask": "Your PC, Network settings. {own_part} dot a number of your own, but not {own_not}. Mask 255.255.255.0.",
+			"task": "PC-1 needs an address outside 192.168.2",
+			"where": "Click your monitor to sit down. In Network settings, change IP address and Subnet mask to what the note says, then Apply."
+		},
+		"pc1_mask_too_wide": {
+			"say": "That worked, so the cables are right. But soon I'm moving my PC to 192.168.2, so the router has two networks to join. With that mask, your PC thinks 192.168.2 is part of its own network. Keep the address and change the mask to 255.255.255.0.",
+			"ask": "Your PC, Network settings. Leave the address as it is and set Subnet mask to 255.255.255.0.",
+			"task": "PC-1's mask is too wide",
+			"where": "Click your monitor to sit down. In Network settings, change Subnet mask to 255.255.255.0 and leave the address as it is, then Apply."
+		},
+		"address_router_other": {
+			"say": "You used {near}. I said {far}, but it works just as well, so {near} is your side of the router and {far} is for me, later. The router has a link now. That means there's a cable with something switched on at the other end. It still doesn't know who it is, so give {near} the address {router_ip}, with the same mask as your PC.",
+			"ask": "On the router, {near}: {router_ip}, mask {mask}. {near} is your side now, and it doesn't matter which one you use.",
+			"task": "Give router {near} an address",
+			"where": "The cable to the switch is in {near}, and that works too. Click the router on the shelf, beside its sockets. In the {near} row, fill in IP address and Subnet mask, then Apply."
+		},
+		"address_router": {
+			"say": "The router has a link now. That means there's a cable with something switched on at the other end. But the router doesn't know who it is yet. Go to it and give {near} the address {router_ip}, with the same mask as your PC.",
+			"ask": "On the router, {near}: {router_ip}, mask {mask}. Routers get the first free address because people like me say so.",
+			"task": "Give router {near} an address",
+			"where": "Click the router on the shelf, beside its sockets. In the {near} row, fill in IP address and Subnet mask, then Apply."
+		},
+		"same_address_router": {
+			"say": "{near} has the same address as one of our PCs. Two machines can't share one. Give the router {router_ip} instead.",
+			"ask": "On the router, {near}: {router_ip}, mask {mask}. That one's free.",
+			"task": "The router has a PC's address",
+			"where": "Click the router on the shelf, beside its sockets. In the {near} row, change the IP address, then Apply."
+		},
+		"eth1_in_the_way": {
+			"say": "{far} has an address on the network that {near} needs. A router can't have the same network on both sides. Empty both fields for {far} and press Apply. It gets an address of its own later.",
+			"ask": "Go to the router. In the row for {far}, delete the address and the mask, then Apply.",
+			"task": "{far} has the network {near} needs",
+			"where": "Click the router on the shelf, beside its sockets. Empty both fields in the {far} row, then Apply."
+		},
+		"ping_router": {
+			"say": "Now ping the router from your PC. Its address is {router_ip}.",
+			"ask": "Your PC, command prompt, ping {router_ip}. Same as before with a different number.",
+			"task": "Ping the router",
+			"where": "Click your monitor to sit down. In the Command prompt window, type ping and the router's address, then press Enter."
+		},
+		"move_pc2": {
+			"say": "It answers. Now the real thing, two networks with the router between them. Move my cable from the switch to the router's {far}. Then I'm on a network of my own.",
+			"ask": "Pull my cable out of the switch, then put it in {far} on the router.",
+			"task": "Move PC-2's cable to the router",
+			"where": "Click the plug of PC-2's cable in the switch to pull it out, then click {far} on the router.",
+			"where_loose": "Run the cable from the network socket on the back of PC-2, Jocke's PC, to {far} on the router."
+		},
+		"eth1_taken": {
+			"say": "It answers. Next I'm moving to the router's {far}, but there's a cable in it that runs to the switch. Pull that one out and put it away.",
+			"ask": "{far}, the {far_side} socket on the router. Pull that cable out and put it away. Then mine goes there.",
+			"task": "{far} has to be free for Jocke's cable",
+			"where": "Click the plug in {far} on the router to pull it out, then right click to put the cable away."
+		},
+		"address_eth1": {
+			"say": "I'm 192.168.2.20 now, on another street. The only way out of it is the router, so I send everything to 192.168.2.1. That's my gateway. Nothing has that address yet. Give it to {far} on the router, mask 255.255.255.0.",
+			"ask": "Router, {far}: 192.168.2.1, mask 255.255.255.0. It has to be on a different network from {near}, or the router will refuse it.",
+			"task": "Give router {far} an address",
+			"where": "Click the router on the shelf, beside its sockets. In the {far} row, fill in IP address and Subnet mask, then Apply."
+		},
+		"wrong_network_eth1": {
+			"say": "My PC sends everything to {far_gw}, and that isn't what {far} is set to. Give it {far_gw}, mask 255.255.255.0.",
+			"ask": "On the router, {far}: {far_gw}, mask 255.255.255.0. That's the gateway my PC is set to.",
+			"task": "{far} isn't Jocke's gateway",
+			"where": "Click the router on the shelf, beside its sockets. In the {far} row, change the address and the mask, then Apply."
+		},
+		"eth0_too_wide": {
+			"say": "The mask on {near} is so wide that it takes in my new network, 192.168.2, as well. {far} needs that one for itself. Leave the address on {near} and change its mask to {mask}.",
+			"ask": "On the router, {near} keeps {router_ip}, but the mask has to be {mask}.",
+			"task": "The mask on {near} is too wide",
+			"where": "Click the router on the shelf, beside its sockets. In the {near} row, change Subnet mask, then Apply."
+		},
+		"gateway_pc1": {
+			"say": "The router is ready. Your PC isn't: it only knows its own street. Give it a default gateway, {router_ip}. That's the router's address on your side.",
+			"ask": "Your PC, Network settings, Default gateway: {router_ip}. Apply.",
+			"task": "Give PC-1 a default gateway",
+			"where": "Click your monitor to sit down. In Network settings, fill in Default gateway, then Apply."
+		},
+		"gateway_pc1_wrong": {
+			"say": "The router is ready. But your PC's default gateway is {gateway_now}, and that isn't the router. Change it to {router_ip}, the router's address on your side.",
+			"ask": "Your PC, Network settings, Default gateway: {router_ip}. Apply.",
+			"task": "PC-1 has the wrong default gateway",
+			"where": "Click your monitor to sit down. In Network settings, change Default gateway to {router_ip}, then Apply."
+		},
+		"ping_far": {
+			"say": "Now ping me again. I'm {far_ip} these days, and it goes through the router this time.",
+			"ask": "ping {far_ip} from your PC. If it fails, press Why and read it before you ask me.",
+			"task": "Ping Jocke through the router",
+			"where": "Click your monitor to sit down. In the Command prompt window, type ping and Jocke's new address, then press Enter."
+		},
+		"done": {
+			"say": "There. Two networks and a router between them. People bill by the hour for that. Don't get comfortable. There's a printout on the bench and it isn't from me.",
+			"ask": "The bench jobs are done. The sheet of paper on the bench is next. Read it.",
+			"task": "All three jobs are done",
+			"where": "A printed mail lies at the right end of the bench, by the back of your PC. Click it to read it."
+		},
+		"same_address_pc1": {
+			"say": "{a}. That's my address. You took my address. Two machines can't share one. Change the last number.",
+			"ask": "Same network as me, different last number. Anything from 1 to 254 except 20.",
+			"task": "PC-1 has Jocke's address",
+			"where": "At your PC, in Network settings, change the last number of the IP address, then Apply."
+		},
+		"same_address_and_mask_pc1": {
+			"say": "{a} is my address, and two machines can't share one. Change the last number. Your mask is different from mine too. It should be 255.255.255.0.",
+			"ask": "Two things: a different last number, anything from 1 to 254 except 20, and the mask 255.255.255.0.",
+			"task": "PC-1 has Jocke's address",
+			"where": "At your PC, in Network settings, change the last number of the IP address and set Subnet mask to 255.255.255.0, then Apply."
+		},
+		"wrong_network_pc1": {
+			"say": "Your address starts with {a_part}, mine starts with {b_part}. Different networks. With this mask the first three numbers have to match mine, and yours don't.",
+			"ask": "Yours starts with {a_part}, mine starts with {b_part}. Make the first three numbers the same as mine. Only the last one is yours to pick.",
+			"task": "PC-1 is on another network",
+			"where": "At your PC, in Network settings, change the IP address so it is on Jocke's network, then Apply."
+		},
+		"wrong_mask_pc1": {
+			"say": "Your mask is {a}. Mine is {b}. The mask says who counts as a neighbour, and we have to agree on that.",
+			"ask": "Subnet mask. Mine is {b}. Type the same one.",
+			"task": "PC-1's mask differs from Jocke's",
+			"where": "At your PC, in Network settings, change Subnet mask to the one Jocke gave, then Apply."
+		},
+		"wrong_address_and_mask_pc1": {
+			"say": "Two things are different from mine. My address starts with 192.168.1 and my mask is 255.255.255.0. Make both of yours match, and pick a last number of your own.",
+			"ask": "The address: 192.168.1 dot a number of your own, 1 to 254 but not 20. The mask: 255.255.255.0.",
+			"task": "PC-1 is on another network",
+			"where": "At your PC, in Network settings, change IP address and Subnet mask to what the note says, then Apply."
+		},
+		"wrong_network_router": {
+			"say": "The router's address starts with {b_part}, yours starts with {a_part}. {near} has to be on your network, or your PC will never find it. Give it {router_ip}.",
+			"ask": "Router, {near}: {router_ip}, mask {mask}. That puts it on the same network as your PC.",
+			"task": "The router is on another network",
+			"where": "Click the router on the shelf. In the {near} row, change the IP address so it is on your network, then Apply."
+		}
+	},
+	"night_things": {"fibre": "the fibre box", "router5": "the router", "router": "the old router", "switch": "the switch", "switch8": "the small switch", "server": "the server", "pc1": "your PC", "pc2": "my PC", "radiator": "the radiator"},
+	"online": {
+		"net_look": {
+			"say": "Don't take his word for it. Under his mail there's a button that shows how far his machine gets if it tries to reach your PC. Press it.",
+			"ask": "In the mail from Zeb about your computers, press \"Show how far Zeb gets\". Then you'll see what he sees.",
+			"task": "See how far Zeb gets",
+			"where": "Click your monitor to sit down. In Mail, open the one from Zeb called \"i can see your computers\" and press \"Show how far Zeb gets\"."
+		},
+		"net_over": {
+			"say": "That was the biggest job we've had, and it's finished. Before this, anybody who broke into a customer's machine could go on to your PC and mine. Now the router stops them, and the customers haven't had to change a thing. Have a look at the switch before you go home. The picture there shows which group every port is in.",
+			"ask": "There's nothing left to do tonight. Look at the switch if you like: the picture shows which group every port is in. Then go home.",
+			"task": "The two networks are apart",
+			"where": "Click the switch to see which group every port is in. When you are done, click the wall calendar left of the bench and go home."
+		},
+		"mail_first": {
+			"say": "There's a new mail from {writer}. Read it.",
+			"ask": "Your PC, Mail, {writer}. Open the mail and read it.",
+			"task": "A new mail from {writer}",
+			"where": "Click your monitor to sit down. Open Mail and click the new mail from {writer} to read it."
+		},
+		"net_proof": {
+			"say": "The two networks are apart now, and you can check that yourself. Zeb has written again, and under his mail is the button that shows how far somebody on his machine gets when they try to reach your PC. They should get no further than the router now.",
+			"ask": "Sit down at your PC and open the new mail from Zeb. Press \"Show how far Zeb gets\". It should stop at the router now.",
+			"task": "See that Zeb's machine is shut out",
+			"where": "Click your monitor to sit down. Open the new mail from Zeb and press \"Show how far Zeb gets\"."
+		},
+		"gittan_second_wrong": {
+			"say": "The router says our second address is {typed}. That one isn't ours. Gästrike Stadsnät gave us {extra}, and nothing sent to it gets in until the router has that number.",
+			"ask": "The router, the page called Internet. Change Second address from {typed} to {extra}, then Apply.",
+			"task": "Correct the second address",
+			"where": "Click the router, then Internet. Under Second address it says {typed}, which is not ours. Change it to {extra}, then press Apply."
+		},
+		"request": {
+			"say": "There. Two networks and a router between them. People bill by the hour for that. And somebody wants to pay you: Micke, a mate of mine, wants a server of his own, and I said you had a garage. I printed his mail at work and put it on the bench. Read it, then count what we don't have: internet, a router that lets all of us share it, and a machine he can have to himself.",
+			"ask": "The sheet on the bench is from Micke. Read all of it, he doesn't do short. Three things are missing here: internet, a router that can share one address, a server. In that order.",
+			"task": "Read Micke's mail",
+			"where": "A printed mail lies at the right end of the bench, by the back of your PC. Click it to read it."
+		},
+		"order_fibre": {
+			"say": "Internet first. Gästrike Stadsnät put a leaflet through the door and it's on the bench. Three plans. A server needs an address that stays put, and only the one called Företag has that. It's your money. Tick one and post the slip.",
+			"ask": "The leaflet. On Bas and Villa the address is lent to you and can change. On Företag it's yours. People have to find Micke's machine in the same place every day. Tick a box, post the slip.",
+			"task": "Order fibre",
+			"where": "Click the Gästrike Stadsnät leaflet on the bench. Tick one of the three plans, then post the order slip."
+		},
+		"wait_fibre": {
+			"say": "So the fibre and the router are both ordered. Datorhallen will bring the router {arrives} and leave it inside the door. The fibre comes on {date}, and until then the router has nothing to connect to. Go home.",
+			"ask": "The router comes {arrives}. The fibre comes on {date}, with a van and a long drill. Go home until then. The date is on the calendar by the bench.",
+			"task": "Wait for the fibre",
+			"where": "Click the wall calendar left of the bench. Go home until {date}."
+		},
+		"wait_fibre_box": {
+			"say": "The router is here, but the fibre doesn't come until {date}. Before that there's nothing to plug the router into. Go home.",
+			"ask": "We have the router. The fibre comes on {date}. Go home until then. The date is on the calendar by the bench.",
+			"task": "Wait for the fibre",
+			"where": "Click the wall calendar left of the bench. Go home until {date}."
+		},
+		"order_router": {
+			"say": "Stadsnät have your order, and they're coming on {date}. Now order a router, so it's here by then. The old one won't do. We get one internet address for the whole garage, and that router can't share it between several machines. We need one that can. Datorhallen's price list is on the bench. Phone the order in.",
+			"ask": "The old router joins two networks, but it can't share one internet address between several machines. Look in the stapled price list on the bench for one that can, and phone the order in.",
+			"task": "Order a router for the internet",
+			"where": "The old router can't share an internet address. Click Datorhallen's price list on the bench, choose a router and phone in the order."
+		},
+		"router_full": {
+			"say": "The installer's been. The grey box on the wall is our way out, but there's nowhere to plug it in. Both ports on the old router are taken: one's your network and one's me. And it couldn't do the job anyway. We get one internet address, and that router can't share it between several machines. We need one that can. Datorhallen's price list is on the bench. Phone the order in.",
+			"ask": "We need a router with one port for the internet and a few more for us. Look in the stapled price list on the bench, and read what each item is before you call.",
+			"task": "The old router is full: order a new one",
+			"where": "Both ports on the old router are taken, and it can't share an internet address. Click Datorhallen's price list on the bench, choose a router and phone in the order."
+		},
+		"router_too_simple": {
+			"say": "The installer's been. The grey box on the wall is our way out. It needs a router, and the old one can't do it. We get one internet address, and that router can't share it between several machines. We need one that can. Datorhallen's price list is on the bench. Phone the order in.",
+			"ask": "We need a router with one port for the internet and a few more for us. Look in the stapled price list on the bench, and read what each item is before you call.",
+			"task": "Order a router for the internet",
+			"where": "The old router can't share an internet address. Click Datorhallen's price list on the bench, choose a router and phone in the order."
+		},
+		"wait_router": {
+			"say": "Ordered. Datorhallen will bring it {arrives}, in the owner's own car. Nothing more tonight.",
+			"ask": "It's coming {arrives}. Go home until then, same as with the fibre.",
+			"task": "Wait for the delivery",
+			"where": "Click the wall calendar left of the bench and go home. The parcel comes {arrives}."
+		},
+		"place_router": {
+			"say": "Your parcel's here. Turn round: it's on the floor, just inside the garage door. Carry it to the shelf above the bench and unpack it next to the old router.",
+			"ask": "The brown box on the floor by the garage door, behind you. Pick it up and put it on the shelf above the bench, where the tape is. It weighs nothing.",
+			"task": "Put the new router on the shelf",
+			"where": "Turn round. Click the box on the floor just inside the garage door to pick it up. Then click the marked place on the shelf above the bench.",
+			"carried_where": "Carry the box to the shelf above the bench and click the yellow tag beside the old router. Right click puts it back by the door."
+		},
+		"place_router_first": {
+			"say": "The installer's been. The grey box on the wall is the fibre box, and that's our way out. The new router is here too. Turn round: it's on the floor, just inside the garage door. Carry it to the shelf above the bench and unpack it next to the old router.",
+			"ask": "The brown box on the floor by the garage door, behind you. Pick it up and put it on the shelf above the bench, where the tape is. It weighs nothing.",
+			"task": "Put the new router on the shelf",
+			"where": "Turn round. Click the box on the floor just inside the garage door to pick it up. Then click the marked place on the shelf above the bench.",
+			"carried_where": "Carry the box to the shelf above the bench and click the yellow tag beside the old router. Right click puts it back by the door."
+		},
+		"cable_wan": {
+			"say": "Run a cable from the fibre box to the new router. Use the port marked INTERNET, the one that sits apart from the other four. Nowhere else.",
+			"ask": "One end goes in the port under the fibre box, the other in INTERNET on the new router. Don't use 1 to 4. Those are for our side.",
+			"task": "Cable: fibre box to INTERNET",
+			"where": "From the port under the fibre box to the port marked INTERNET on the new router."
+		},
+		"cable_wan_other": {
+			"say": "The cable from the fibre box is in {fibre_in} on the new router. The four LAN ports are for our own things, so nothing from outside gets in that way. Move that plug to the port marked INTERNET.",
+			"ask": "Pull the fibre box's plug out of {fibre_in} on the new router and put it in INTERNET, the port that sits apart from the other four.",
+			"task": "The fibre cable is in the wrong port",
+			"where": "On the new router, pull the plug out of {fibre_in} and put it in the port marked INTERNET.",
+			"where_loose": "Put the plug from the fibre box in the port marked INTERNET on the new router."
+		},
+		"wan_taken": {
+			"say": "There's a cable in the port marked INTERNET, and it doesn't come from the fibre box. Pull it out and put it away. That port is for the internet and nothing else.",
+			"ask": "The port marked INTERNET, on the new router. Pull that cable out and put it away. The fibre box goes there.",
+			"task": "INTERNET has to be free",
+			"where": "Click the plug in the port marked INTERNET on the new router to pull it out, then right click to put the cable away."
+		},
+		"cable_lan": {
+			"say": "Now the switch. It's still connected to the old router. Pull that plug out of the old router and put it in port 1 on the new one. The old one is out of a job.",
+			"ask": "The switch needs a cable to port 1 on the new router. Take the one that goes to the old router and move that end over.",
+			"task": "Cable: switch to the new router",
+			"where": "Click the plug of the switch's cable in the old router to pull it out. Then click port 1 on the new router. The other end stays in the switch."
+		},
+		"cable_lan_new": {
+			"say": "Now the switch. It needs a cable to port 1 on the new router. The old one is out of a job.",
+			"ask": "One cable, from port 1 on the new router to the switch. Any free port on the switch will do.",
+			"task": "Cable: switch to the new router",
+			"where": "From port 1 on the new router to any free port on the switch."
+		},
+		"old_router_left": {
+			"say": "The old router's still in the switch, and it has the address {old_ip}. {old_why}, and two machines can't share an address. Pull its cable out and put it away.",
+			"ask": "The old router. Pull the cable that goes to the switch and put it away. It isn't needed any more.",
+			"task": "Unplug the old router",
+			"where": "Click the plug of the switch's cable in the old router to pull it out, then right click to put the cable away."
+		},
+		"cable_pc1_back": {
+			"say": "Your own PC isn't on the new router's network yet. Its cable goes in the switch, any port that's free.",
+			"ask": "Put your PC's cable in the switch. Any port that's free.",
+			"task": "Cable: PC-1 to the switch",
+			"where": "Click the far end of PC-1's cable to pull it out, then click any free port on the switch.",
+			"where_loose": "Run the cable from the network socket on the back of PC-1 to any free port on the switch."
+		},
+		"cable_pc2": {
+			"say": "Mine moves too. Pull my cable out of the old router and put it back in the switch. I'll change my address myself. We had two networks so you'd find out what a router is for. One is all a garage needs.",
+			"ask": "My cable, the one in the old router. Pull it out and put it in the switch. Any port that's free.",
+			"task": "Move PC-2's cable back to the switch",
+			"where": "Click the plug of PC-2's cable in the old router to pull it out, then click any free port on the switch.",
+			"where_loose": "Run the cable from the network socket on the back of PC-2, Jocke's PC, to any free port on the switch."
+		},
+		"cable_pc2_small": {
+			"say": "My cable is in the small switch, and nothing connects that one to the rest. So I can't reach anything. Move my plug to the big switch, any port that's free.",
+			"ask": "My cable, in the small switch. Move it to the big one. Any port that's free.",
+			"task": "PC-2 is cut off in the small switch",
+			"where": "Click the plug of PC-2's cable in the small switch to pull it out, then click any free port on the big switch."
+		},
+		"cable_pc2_loose": {
+			"say": "My PC isn't connected to anything. Put a cable from it to the switch, any port that's free. I'll change my address myself.",
+			"ask": "A cable from the back of my PC to the switch. Any port that's free.",
+			"task": "Cable: PC-2 to the switch",
+			"where": "Run the cable from the network socket on the back of PC-2, Jocke's PC, to any free port on the switch."
+		},
+		"router_inside": {
+			"say": "The new one thinks it's 192.168.0.1. They all leave the factory thinking that. Your PC is {a}, so that's the wrong network. Go to the router, and on the page called Inside, give it {inside}, mask {inside_mask}.",
+			"ask": "Go to the new router and open the page called Inside. IP address {inside}, mask {inside_mask}. That puts it on the same network as your PC.",
+			"task": "Give the new router its inside address",
+			"where": "Click the new router on the shelf. On the Inside page, fill in IP address and Subnet mask, then Apply."
+		},
+		"pc1_no_address": {
+			"say": "Your PC has no address any more. Give it one that starts with {in_part}, with a last number of your own, mask 255.255.255.0. Its gateway is {inside}, the new router.",
+			"ask": "Your PC, Network settings. The note has the numbers. Then Apply.",
+			"task": "Give PC-1 an address",
+			"where": "Click your monitor to sit down. In Network settings, fill in IP address, Subnet mask and Default gateway, then Apply."
+		},
+		"pc1_to_router": {
+			"say": "You've given the new router an address of your own, {inside_now}. That's fine. But your PC is {a}, and that's a different network. Give it an address that starts with {in_part}, mask 255.255.255.0, and set its gateway to {inside_now}.",
+			"ask": "Your PC, Network settings. {in_part} dot a number of your own, but not {in_not}. Mask 255.255.255.0, gateway {inside_now}.",
+			"task": "Move PC-1 to the router's network",
+			"where": "Click your monitor to sit down. In Network settings, change IP address, Subnet mask and Default gateway to what the note says, then Apply."
+		},
+		"router_internet": {
+			"say": "Now its other side, the one that faces everybody else. Internet page. If you paid for the fixed address, the installer taped a letter by the fibre box with three numbers on it. Type them. If you didn't, tell it to get its address from the ISP.",
+			"ask": "Router, Internet page. With the fixed plan it's the three numbers from the letter on the wall. With any other plan, choose Get the address from the ISP, then look at what arrives.",
+			"task": "Set up the router's internet side",
+			"where": "Click the new router and open the Internet page. With a fixed address, fill in IP address, Subnet mask and Gateway from the ISP's letter. Otherwise choose Get the address from the ISP. Then Apply."
+		},
+		"router_internet_fixed": {
+			"say": "Now its other side, the one that faces everybody else. The installer left a letter by the fibre box, from Stadsnät, our ISP. An ISP is the firm that sells you the internet. Go to the router, open the Internet page and choose Fixed address. Then type what the letter says: address {address}, mask {mask}, gateway {gateway}. Those are the ISP's numbers, so don't improve them.",
+			"ask": "Router, Internet page, Fixed address. {address}, mask {mask}, gateway {gateway}. They're in the letter and on your yellow note.",
+			"task": "Set up the router's internet side",
+			"where": "Click the new router and open the Internet page. Choose Fixed address. Fill in IP address, Subnet mask and Gateway from the ISP's letter, then Apply."
+		},
+		"router_internet_auto": {
+			"say": "Now the side that faces the internet. You're on {plan}, so there's nothing to type. Go to the router, open the Internet page and choose Get the address from the ISP. The ISP is Stadsnät, the firm that sells us the internet. Then read what they gave you. That's the address people outside see. It's on loan, so it can change.",
+			"ask": "Router, Internet page, Get the address from the ISP, then Apply. An address, a mask and a gateway should turn up on the page.",
+			"task": "Set up the router's internet side",
+			"where": "Click the new router and open the Internet page. Choose Get the address from the ISP, then Apply."
+		},
+		"internet_wrong": {
+			"say": "The router's internet side isn't what the ISP gave us. Compare it with the letter.",
+			"ask": "Router, Internet page. Compare it with the ISP's letter.",
+			"task": "The internet side has the wrong numbers",
+			"where": "Click the new router and open the Internet page. Put in what the ISP's letter says, then Apply."
+		},
+		"internet_wrong_fixed": {
+			"say": "The router's internet side doesn't match the letter. The ISP only answers to the address it gave us. It should be {address}, mask {mask}, gateway {gateway}. Compare them one number at a time.",
+			"ask": "Router, Internet page, Fixed address. {address}, mask {mask}, gateway {gateway}.",
+			"task": "The internet side has the wrong numbers",
+			"where": "Click the new router and open the Internet page. Correct IP address, Subnet mask and Gateway so they match the note, then Apply."
+		},
+		"internet_wrong_auto": {
+			"say": "You've typed an internet address in, but on {plan} we don't have one of our own. The ISP lends us one. Internet page, Get the address from the ISP, then Apply.",
+			"ask": "Router, Internet page, Get the address from the ISP, then Apply.",
+			"task": "On {plan} the ISP picks the address",
+			"where": "Click the new router and open the Internet page. Choose Get the address from the ISP, then Apply."
+		},
+		"pc_gateway": {
+			"say": "Your PC sends everything for the outside to its default gateway, and that has to be the new router now. Set it to {inside}.",
+			"ask": "Your PC, Network settings, Default gateway: {inside}. That's the new router's address on our side.",
+			"task": "Point PC-1's gateway at the new router",
+			"where": "Click your monitor to sit down. In Network settings, set Default gateway to {inside}, then Apply."
+		},
+		"ping_gateway": {
+			"say": "Ping 203.0.113.1, the ISP's end of the fibre. It's the first machine on the way out that isn't ours.",
+			"ask": "Your PC, command prompt, ping 203.0.113.1. That's the ISP's gateway. It sits in a cabinet somewhere in town.",
+			"task": "Ping the ISP's gateway",
+			"where": "Click your monitor to sit down. In the Command prompt window, type ping 203.0.113.1, then press Enter."
+		},
+		"nat_off": {
+			"say": "It answered, and I want you to see why. Press the button \"Show the trace\" and find the line that begins with NAT. What you send goes out in small packets, and each has the sender's address on it, like a letter. On that line you see the router take your address off and put its own there instead. Then go to the router, switch NAT off and ping the same address again.",
+			"ask": "Switch NAT off on the router's Internet page, then ping {gateway} again from your PC. It will fail. That's why you're doing it.",
+			"task": "Switch NAT off and ping again",
+			"where": "Click the new router and open the Internet page. Switch NAT off, then ping {gateway} again.",
+			"where_seated": "Press \"Show the trace\" under the ping and look for the line about NAT. Then press Esc to stand up, click the new router and switch NAT off on its Internet page."
+		},
+		"nat_off_ping": {
+			"say": "NAT is off. Ping {gateway} again and see what it was for.",
+			"ask": "Your PC, command prompt, ping {gateway}. This time no answer should come back.",
+			"task": "Ping again without NAT",
+			"where": "Click your monitor to sit down. In the Command prompt window, type ping {gateway}, then press Enter."
+		},
+		"nat_off_first": {
+			"say": "You've switched NAT off. Leave it like that for now. What you send goes out in small packets, each with the sender's address on it. NAT is when the router puts its own address there instead of yours. Ping {gateway}, the ISP's end of the fibre, and you'll see what happens without it.",
+			"ask": "Ping {gateway} from your PC while NAT is off. It will fail, and the trace shows why.",
+			"task": "Ping the ISP with NAT off",
+			"where": "Click your monitor to sit down. In the Command prompt, type ping {gateway} and press Enter."
+		},
+		"nat_on_only": {
+			"say": "That's what it looks like without NAT. Your packet went out with {a} on it as the sender. Every garage in the country uses addresses like that, so the answer has nowhere to go. Switch NAT back on. You've already pinged the internet with it on, so that's all.",
+			"ask": "Switch NAT on again, on the router's Internet page. With it on, the router puts its own address on your packets and remembers who really asked.",
+			"task": "Switch NAT on again",
+			"where": "Click the new router and open the Internet page. Switch NAT on."
+		},
+		"nat_on": {
+			"say": "That's what it looks like without NAT. Your packet went out with {a} on it as the sender. An address like that means nothing out there. Every garage in the country uses the same ones, so the answer has nowhere to go. Switch NAT back on. Then ping further out: 198.51.100.10. That's the machine with Stadsnät's web page.",
+			"ask": "Switch NAT on again, on the router's Internet page. With it on, the router signs your packets with its own address and remembers who really asked. Then ping 198.51.100.10 from your PC.",
+			"task": "Switch NAT on and ping the internet",
+			"where": "Click the new router and open the Internet page. Switch NAT on, then ping 198.51.100.10 from your PC."
+		},
+		"nat_on_ping": {
+			"say": "NAT is on again. Now ping further out: 198.51.100.10. That's the machine with Stadsnät's web page, past the ISP's gateway.",
+			"ask": "Your PC, command prompt, ping 198.51.100.10. The router signs your packet with its own address and remembers who really asked.",
+			"task": "Ping the internet",
+			"where": "Click your monitor to sit down. In the Command prompt window, type ping 198.51.100.10, then press Enter."
+		},
+		"ping_name": {
+			"say": "Nobody remembers 198.51.100.10. I've already forgotten it. Ping it by name: stadsnat.example.",
+			"ask": "ping stadsnat.example. Letters this time. Same machine as the number you just pinged.",
+			"task": "Ping a name",
+			"where": "Click your monitor to sit down. In the Command prompt window, type ping stadsnat.example, then press Enter."
+		},
+		"set_dns": {
+			"say": "A name means nothing to your PC until somebody tells it the number, and it has nobody to ask. The ISP runs a name server, {dns}. It's in the letter. Type it into DNS server, in Network settings.",
+			"ask": "Your PC, Network settings, the field called DNS server: {dns}. Apply. That's the machine it asks what a name means.",
+			"task": "Give PC-1 a DNS server",
+			"where": "Click your monitor to sit down. In Network settings, fill in DNS server with the name server from the ISP's letter, then Apply."
+		},
+		"wrong_dns": {
+			"say": "A name server is the machine your PC asks what number a name stands for. The one you've typed in isn't the ISP's. It should be {dns}. Compare it with the letter.",
+			"ask": "Your PC, Network settings, DNS server: {dns}. Apply.",
+			"task": "PC-1 asks the wrong name server",
+			"where": "Click your monitor to sit down. In Network settings, change DNS server to the name server from the ISP's letter, then Apply."
+		},
+		"ping_name_again": {
+			"say": "Now ask again. Ping the same name.",
+			"ask": "ping stadsnat.example. Your PC asks 198.51.100.53 what the name means, then pings the number it gets back.",
+			"task": "Ping the name again",
+			"where": "Click your monitor to sit down. In the Command prompt window, type ping stadsnat.example, then press Enter."
+		},
+		"ping_name_first": {
+			"say": "Nobody remembers 198.51.100.10. Ping it by name: stadsnat.example. You've already filled in DNS server. That's the ISP's name server, the machine your PC asks what number a name stands for.",
+			"ask": "ping stadsnat.example. Your PC asks 198.51.100.53 what the name means, then pings the number it gets back.",
+			"task": "Ping a name",
+			"where": "Click your monitor to sit down. In the Command prompt window, type ping stadsnat.example, then press Enter."
+		},
+		"online_done": {
+			"say": "A machine across town answered by name, so the garage is online. There's a mail from Micke too. Read it and answer him, or he'll ask me instead. We're going to promise him a machine. That's a computer that exists only as a program inside a server. It has its own address and he logs in to it like any other, and several customers can share one server that way.",
+			"ask": "On your PC, open Mail and then the one from Micke. Press Reply, then Send. After that we need a server.",
+			"task": "Answer Micke",
+			"where": "Click your monitor to sit down. In the Mail window, open the mail from Micke. Press Reply, read what you're about to send, then press Send."
+		},
+		"fibre_in_old_router": {
+			"say": "You freed a port. Fine, I'd have tried it too. It gets a link, and that's all it will ever get. That router can't ask the ISP for an address, and if you type one in it still can't share it with the rest of us. The price list is on the bench.",
+			"ask": "The old router joins two networks and nothing more. For the internet you need one that lets many machines in here share one address out there. Datorhallen sells them. The price list is on the bench.",
+			"task": "The old router can't do this job",
+			"where": "Click Datorhallen's price list on the bench and phone in an order for a router."
+		},
+		"fibre_in_switch": {
+			"say": "Straight into the switch. Now the ISP is on the same network as everything on the bench, and they've given us one address. One PC could have it and be on the internet, and the rest of us could watch. Sharing one address is a router's job.",
+			"ask": "Pull the fibre box's cable out of the switch. It belongs in a router that has a port marked INTERNET. The price list on the bench has them.",
+			"task": "The fibre box doesn't go in the switch",
+			"where": "Click the plug of the fibre box's cable in the switch to pull it out. Then click Datorhallen's price list on the bench."
+		},
+		"bought_switch": {
+			"say": "That's a switch. Eight more ports for the network we already have. A switch hands things to whoever is plugged into it. It can't join two networks and it can't share an address. They take it back within 14 days if nothing has been plugged into it.",
+			"ask": "The S8 gives you ports. Ports weren't the problem. Use the price list: send the switch back if you want the money, and order the item that says router.",
+			"task": "That is a switch, not a router",
+			"where": "Click Datorhallen's price list on the bench. Return the switch there if you want the money back, and order a router."
+		},
+		"plan_not_fixed": {
+			"say": "On {plan} the address isn't yours, it's lent to you. It works until the day it changes, and that day everybody looking for Micke's machine knocks on the wrong door. You can change plan later. They charge for it.",
+			"ask": "On {plan} the ISP can hand you a new address when the line has been down. Fine for reading mail. Bad for a server. Once the fibre is in, the leaflet lets you change plan, for a fee.",
+			"task": "The address on this plan can change",
+			"where": "Nothing to do now. When the fibre is installed, the leaflet on the bench lets you change plan."
+		},
+		"loan": {
+			"say": "You're short, so I've put in {amount} kr. It's a loan, not a share. I don't want a share. It's in your cash book, and I get it back on the 25th.",
+			"ask": "{amount} kr from me, written in your cash book. On the 25th, whatever the account can spare goes to me until we're square. No interest. I'd only have to work it out.",
+			"task": "Jocke lent the firm {amount} kr",
+			"where": "The loan is written in the cash book on the bench. It is paid back from the account on the 25th."
+		},
+		"router_same_address": {
+			"say": "The new router and your PC are both {a}. Two devices can't share an address, so they never find each other. Go to the router, and on the page called Inside, give it {inside}, mask {inside_mask}.",
+			"ask": "The router has your PC's address. Give the router {inside}, mask {inside_mask}, on its Inside page. Your PC keeps {a}.",
+			"task": "The router and PC-1 have the same address",
+			"where": "Both are {a}. Click the new router on the shelf. On the Inside page, change IP address and Subnet mask to what the note says, then Apply."
+		},
+		"router_still_factory": {
+			"say": "On the inside the new router is {inside_now}, and your PC is {a}. They have to be on the same network, with an address each. Give the router {inside}, mask {inside_mask}.",
+			"ask": "On the new router, the Inside page. {inside}, mask {inside_mask}. Until then your PC can't find its way out.",
+			"task": "The router and PC-1 don't fit together",
+			"where": "Click the new router on the shelf. On the Inside page, change IP address and Subnet mask to what the note says, then Apply."
+		},
+		"wait_plan": {
+			"say": "It's ordered. Stadsnät makes the change overnight, so the new plan counts from tomorrow.",
+			"ask": "The new plan starts tomorrow. Go home. When you're back, open the router's Internet page and see what address you have.",
+			"task": "Wait for the plan change",
+			"where": "Click the wall calendar left of the bench and go home. The new plan starts tomorrow."
+		},
+		"read_ad": {
+			"say": "Good, he'll stop calling me now. So you need a server, and a new one costs more than this garage. There's a page from the paper on top of your PC. An accountancy office is closing and selling theirs. I've put a circle round it. Call them.",
+			"ask": "The newspaper page on top of your PC, the advert with a circle round it. Eighteen hundred for a Bergfors that has spent its life adding up other people's petrol receipts. Call them.",
+			"task": "Buy the server in the advert",
+			"where": "Click the newspaper page on top of your PC, then call about the server. When you've heard enough, say that you'll take it."
+		},
+		"wait_server": {
+			"say": "Sold, then. They'll drop it off tomorrow. The office has to be empty when the lease runs out, so they're glad to see it go.",
+			"ask": "They're bringing it tomorrow. Go home.",
+			"task": "Wait for the server",
+			"where": "Click the wall calendar left of the bench and go home. The server comes tomorrow.",
+			"unread_where": "The server comes tomorrow. There's a mail from Micke on your PC that you haven't read. Read it, then click the wall calendar left of the bench to go home.",
+			"unread_seated": "There's a mail from Micke you haven't read. Click it in the list in the Mail window."
+		},
+		"place_server": {
+			"say": "It's here. Behind you, on the floor by the garage door, under the grey blanket. It's as heavy as it looks. The only flat place left in here is the stack of summer tyres, so that's where it goes. I've run an extension lead over there and hung up a lamp.",
+			"ask": "Behind you, by the garage door, under the blanket. Pick it up and put it on the stack of tyres. Yes, the tyres. No, I'm not helping, I'm holding the chair down.",
+			"task": "Put the server on the tyres",
+			"where": "Turn round. The server is on the floor by the garage door, under a grey blanket. Click it to pick it up, then carry it to the stack of summer tyres.",
+			"carried_where": "Carry the server to the stack of summer tyres and click the yellow tag there. Right click puts it back by the door."
+		},
+		"level_server": {
+			"say": "It leans. The two disks in there go round ten thousand times a minute once it's on, and they'd like to do it level. There's a hockey puck on the bench. Push it in under the low corner of the server.",
+			"ask": "The puck is on the bench. Put it under the low corner. I'm not switching on a server that's looking at the floor.",
+			"task": "Put the puck under the low corner",
+			"where": "Click the hockey puck on the bench to take it. Then go to the server and click under its low corner.",
+			"carried_where": "You have the puck. Go to the server on the tyres and click the yellow tag under its low corner. Right click puts the puck back."
+		},
+		"power_server": {
+			"say": "Level enough. I've plugged it in. Now switch it on. A little screen pulls out at the front, and it shows what the server is doing. It'll sound like a hairdryer for a minute. That's the fans finding out they're alive.",
+			"ask": "Switch on the server. The power button is on the front.",
+			"task": "Switch the server on",
+			"where": "Click the server on the tyres, then press the power button."
+		},
+		"cable_server": {
+			"say": "It runs, but nothing in here can reach it yet. Give it a network cable, from the back of it to the switch.",
+			"ask": "From the socket on the back of the server to any free port on the switch. Same as you did with your own PC.",
+			"task": "Cable: server to the switch",
+			"where": "The back of the server is the end by the window. Click the network port there to take a cable. Then click any free port on the switch."
+		},
+		"cable_server_small": {
+			"say": "The server's cable is in the small switch, and nothing connects that one to the rest. So nobody can reach the server. Move the plug to the big switch, any port that's free.",
+			"ask": "The server's cable, in the small switch. Move it to the big one. Any port that's free.",
+			"task": "The server is cut off in the small switch",
+			"where": "Click the plug of the server's cable in the small switch to pull it out, then click any free port on the big switch."
+		},
+		"server_address": {
+			"say": "Go back to the little screen at the front. Give the server {server_try}, mask {house_mask}, gateway {house_gateway}. Later the router will hand out addresses by itself, and those can change. The server's mustn't, or nobody would find it. That's why we type it in by hand.",
+			"ask": "Go to the server and type it in on the little screen at the front: {server_try}, mask {house_mask}, gateway {house_gateway}.",
+			"task": "Give the server its address",
+			"where": "Click the server and use the little screen at the front. Fill in IP address, Subnet mask and Gateway, then Apply."
+		},
+		"server_wrong_network": {
+			"say": "Your PC can't reach the server, because they're not on the same network. In here the router is {house_gateway}, and the server needs an address on the same network. {server_try} is free.",
+			"ask": "Go to the server and change it on the little screen at the front: {server_try}, mask {house_mask}.",
+			"task": "The server is on another network",
+			"where": "Click the server and use the little screen at the front. Give it an address on the same network as your PC, {server_try} for example, with the mask {house_mask}."
+		},
+		"server_same_address": {
+			"say": "The server has the same address as {twin_is}: {server}. Two machines can't share one, so a ping to it never gets to the server. Go to the server and give it {server_try} instead.",
+			"ask": "Go to the server and change its address on the little screen at the front: {server_try}, mask {house_mask}, gateway {house_gateway}.",
+			"task": "The server has somebody else's address",
+			"where": "Click the server and use the little screen at the front. Change IP address to {server_try}, which nobody has, then Apply."
+		},
+		"ping_server": {
+			"say": "Now ask it if it's there. From your PC, ping {server}.",
+			"ask": "Your PC, Command prompt, ping {server}. That's the server. If it answers, I'll tell Micke to come and have a look.",
+			"task": "Ping the server",
+			"where": "Click your monitor to sit down. In the Command prompt window, type ping {server} and press Enter."
+		},
+		"wait_micke": {
+			"say": "It answers. I've told Micke. He's coming here tomorrow after work to say what he wants, and I'm sorry in advance.",
+			"ask": "Micke's coming here tomorrow after work. Go home and get some sleep. He talks.",
+			"task": "Micke comes tomorrow",
+			"where": "Click the wall calendar left of the bench and go home. Micke comes to the garage tomorrow evening."
+		},
+		"talk_micke": {
+			"say": "That's him. Go and ask him what he wants.",
+			"ask": "Talk to Micke. He's the tall one who can't stand still.",
+			"task": "Talk to Micke",
+			"where": "Click Micke to hear what he wants."
+		},
+		"name_firm": {
+			"say": "Good question. You can't send a bill without a name on it. What's the firm called?",
+			"ask": "The firm needs a name. Micke has the form, he found it on the bench. Take it from him and fill it in.",
+			"task": "Name the firm",
+			"where": "Click Micke to get the form. Type a name, or press Suggest a name. Then press Write it in."
+		},
+		"cable_laptop": {
+			"say": "He's got his forum on that laptop, and it has to get from there to the machine we're making him. So he has to be on our network. Give him a cable.",
+			"ask": "From the side of Micke's laptop to a free port on the switch.",
+			"task": "Cable: Micke's laptop to the switch",
+			"where": "Click the network port on the side of Micke's laptop to take a cable. Then click any free port on the switch."
+		},
+		"dhcp_on": {
+			"say": "His laptop has a cable and no address, and he's not going to type one in. Visitors never do. The router can hand them out. That's called DHCP, and it's on the new router's Inside page. Let it give away {lend_from} to {lend_to}. Nobody in here has typed in any of those, so it can't give him one that's taken.",
+			"ask": "New router, Inside page. DHCP on, from {lend_from} to {lend_to}. It has no idea which addresses we typed in ourselves, so keep it away from them.",
+			"task": "Let the router hand out addresses",
+			"where": "Click the new router. On the Inside page, tick Hand out addresses to machines that ask. Fill in First address and Last address, then press the Apply button under them."
+		},
+		"dhcp_overlap": {
+			"say": "The router gave him an address that somebody in here already has. It doesn't know what we typed in by hand. Move the range out of the way: {lend_from} to {lend_to}.",
+			"ask": "New router, Inside page. {lend_from} to {lend_to}. Nobody has any of those.",
+			"task": "The router lent out a taken address",
+			"where": "Click the new router. On the Inside page, change the DHCP range so that it holds no address you have typed in by hand, then Apply."
+		},
+		"make_machine": {
+			"say": "Now his machine. He doesn't get the whole server, he gets a slice of it. There's a new window on your PC called Server. Connect to {server} there and make a new machine. Barkbåt is the system it runs. It needs an address of its own, and {machine_try} is free. The rest is on the note.",
+			"ask": "Your PC, Server window, connect to {server}. New machine, Barkbåt, 256 MB, 10 GB. Address {machine_try}, mask {house_mask}, gateway {house_gateway}. It can't share the server's address. They're two machines on the network, even if they sit in the same box.",
+			"task": "Make a machine for Micke",
+			"where": "Click your monitor to sit down. In the Server window, type {server} and press Connect. Press New machine, choose Micke under For, and fill in the rest from the yellow note. Then press Make it."
+		},
+		"machine_too_small": {
+			"say": "He asked for 256 MB and 10 GB. That one's smaller. He'd notice by Thursday.",
+			"ask": "Server window. Stop it, change it to 256 MB and 10 GB. Or throw it away and make a new one.",
+			"task": "Micke's machine is too small",
+			"where": "Click your monitor to sit down. In the Server window, change Micke's machine to at least 256 MB of memory and 10 GB of disk. It has to be off while you do it."
+		},
+		"start_machine": {
+			"say": "It's made, but it isn't on. New machines come switched off, same as real ones.",
+			"ask": "Server window, pick the machine, Start.",
+			"task": "Start Micke's machine",
+			"where": "Click your monitor to sit down. In the Server window, choose Micke's machine and press Start."
+		},
+		"micke_inside": {
+			"say": "Tell him it's running. He'll log in from the laptop.",
+			"ask": "Talk to Micke. He's been holding that laptop open for ten minutes.",
+			"task": "Let Micke log in",
+			"where": "Click Micke. He tries to log in to his machine from the laptop."
+		},
+		"micke_home": {
+			"say": "He's in, and it's his. But only from in here. At his kitchen table he can't reach it yet, and that's tomorrow's problem. Let him go home.",
+			"ask": "He can only try it from home once he is at home. Go home. Tomorrow we open the way in for him.",
+			"task": "Go home until tomorrow",
+			"where": "Click the wall calendar left of the bench and go home. Tomorrow Micke can try from his own home."
+		},
+		"open_door": {
+			"say": "He's at home and he can't get in. Nobody can. The router throws away everything from outside that nobody in here asked for. That's called a firewall, and we need two exceptions in it. Every program answers on a number of its own. That's called a port too, but it isn't a socket. 22 is for logging in and 80 is for web pages. Both use TCP, the usual way to make a connection. New router, From outside: one rule for TCP 22 and one for TCP 80, and both lead to {machine}, his machine.",
+			"ask": "New router, the page called From outside. One rule: from anyone, TCP 22, to {machine}, allow. That's Micke's machine, not the server. Then copy it and write 80 in the copy. If there's a Block above them, that one wins, because the router reads from the top.",
+			"task": "Let Micke into his machine",
+			"where": "Click the new router and open the page From outside. Add a rule that allows TCP 22 from anyone to {machine}, Micke's machine. Copy it and change the port to 80."
+		},
+		"ask_micke": {
+			"say": "We can't see our own front door from in here. So ask somebody who's standing outside. Open the mail from Micke and press Ask Micke to try.",
+			"ask": "Your PC, Mail, the one from Micke. Press Ask Micke to try. If he doesn't get in, press Why and see where it stops.",
+			"task": "Ask Micke to try",
+			"where": "Click your monitor to sit down. In the Mail window, open the newest mail from Micke and press Ask Micke to try."
+		},
+		"name_elsewhere": {
+			"say": "The ISP has given us a new address, and the name of his site still points at the old one. He's knocking on somebody else's door. Tell him the new one. And think about Företag, where the address stays the same.",
+			"ask": "Mail, Micke, send him the new address. If you're tired of this, the leaflet has a plan where the address is yours.",
+			"task": "Micke's name leads to the old address",
+			"where": "Click your monitor to sit down. Open Micke's mail in the Mail window and press Send him the new address."
+		},
+		"write_invoice": {
+			"say": "He got in from home, and so can everybody else in the club. That's a customer. There's a pad of blank invoices on top of your PC. This is where it becomes a firm.",
+			"ask": "Micke owes us 199 kronor for the first month. The blank invoices are on top of your PC. Write him one and post it, before he spends the money on a gearbox.",
+			"task": "Write invoice number 1",
+			"where": "Click the blank invoices on top of your PC. Read the invoice through, then post it to Micke.",
+			"unread_where": "There's a mail from Micke on your PC that you haven't read. Read it, then click the blank invoices on top of the PC and post one to him.",
+			"unread_seated": "There's a mail from Micke you haven't read. Click it in the list in the Mail window."
+		},
+		"wait_payment": {
+			"say": "Posted. I put the copy on the wall. Don't get sentimental, it's 199 kronor. Go home.",
+			"ask": "He pays when he gets to the bank. He's never late, he's just loud. Go home, and come back when the money's here.",
+			"task": "Wait for Micke to pay",
+			"where": "Click the wall calendar left of the bench and go home. Come back when there's news.",
+			"unread_where": "There's a mail from Micke on your PC that you haven't read. Read it, then click the wall calendar left of the bench to go home.",
+			"unread_seated": "There's a mail from Micke you haven't read. Click it in the list in the Mail window."
+		},
+		"first_stamp": {
+			"say": "The 199 kronor came today. That's the first time anybody has paid you for this. At work we stamp the copy when the money's in, so I brought an old stamp from there. The copy's on the wall to the right of the bench, next to the fibre letter. You do it, it's your firm.",
+			"ask": "The copy of invoice 1, on the wall to the right of the bench, next to the fibre letter. Take it down and stamp it. Then hang it up again, so I can look at it.",
+			"task": "Stamp invoice 1 as paid",
+			"where": "Micke has paid his 199 kronor. Click the copy of invoice 1 on the wall to the right of the bench, then press Stamp it."
+		},
+		"carried": {
+			"where": "You are carrying {thing}. Put it down at the yellow tag. Right click puts it back by the door."
+		},
+		"first_done": {
+			"say": "199 kronor, in the book. The fibre costs more than that, and the server's electricity comes on top, so you're losing money like a proper firm. One customer can't carry a garage. Luckily Micke never shuts up.",
+			"ask": "Micke's telling everybody he knows. Go home. Sooner or later one of them writes.",
+			"task": "The first customer is up and running",
+			"where": "Click the wall calendar left of the bench and go home. Come back when somebody has written.",
+			"unread_where": "There's a mail from Micke on your PC that you haven't read. Read it, then click the wall calendar left of the bench to go home.",
+			"unread_seated": "There's a mail from Micke you haven't read. Click it in the list in the Mail window."
+		},
+		"wide_open": {
+			"say": "Rule {no} opens every port to {who}'s machine. So now it isn't just {own} out there, it's everything on the machine, including whatever {he} installs next week and forgets. It works. So does leaving the car running with the keys in. {advice}",
+			"ask": "Rule {no} opens every port to {who}'s machine. So now it isn't just {own} out there, it's everything on the machine, including whatever {he} installs next week and forgets. It works. So does leaving the car running with the keys in. {advice}",
+			"task": "",
+			"where": ""
+		},
+		"micke_failed": {
+			"say": "He didn't get in. Press Why under his mail. It says how far he got, and that's where you look.",
+			"ask": "He didn't get in. Press Why under his mail. It says how far he got, and that's where you look.",
+			"task": "",
+			"where": ""
+		},
+		"next_customer": {
+			"say": "Nobody needs anything from you right now. Go home, and we'll see who writes next.",
+			"ask": "Nobody's waiting for anything. Go home. You'll be back here when somebody writes.",
+			"task": "Wait for somebody to write",
+			"where": "Click the wall calendar left of the bench and go home. You will be back when somebody writes."
+		},
+		"gittan_read": {
+			"say": "You've got mail, and it isn't from Micke. It's Gittan, who has the yarn shop.",
+			"ask": "Your PC, Mail. Gittan was my teacher when I was nine, before she got the shop. Open her mail and read all of it.",
+			"task": "A mail from the yarn shop",
+			"where": "Click your monitor to sit down. Open Mail and click the new mail from Gittan to read it."
+		},
+		"late_read": {
+			"task": "Tomas writes about the night",
+			"where": "Click your monitor to sit down. Open Mail and click the new mail from Tomas to read it.",
+			"say": "The night I moved the server, it didn't go as I said. My screws were too short for that wall, and I found out with the server already unplugged. I had to go home for longer ones, and that's why it took until twenty to four. You'd told Tomas it would be off, and he wrote to you the morning after. Read that first.",
+			"ask": "Your PC, Mail, Tomas. Open his mail and read it."
+		},
+		"minded_read_next": {
+			"say": "There's one from {writer} as well. Read that too.",
+			"ask": "Your PC, Mail, {writer}. Next time you switch something off, tick the box that tells the customers.",
+			"task": "Another mail from {writer}",
+			"where": "Click your monitor to sit down. Open Mail and click the new mail from {writer} to read it."
+		},
+		"minded_read": {
+			"task": "A mail from {writer}",
+			"where": "Click your monitor to sit down. Open Mail and click the new mail from {writer} to read it.",
+			"say": "There's a mail from {writer}. Read it before you go on with anything else.",
+			"ask": "Your PC, Mail, {writer}. You can't undo it. Next time you switch something off, tick the box that tells the customers."
+		},
+		"keep_on_after": {
+			"say": "The power came back at half past six. The generator's at my place again, with a full tank. And there's a mail from Micke. Read it.",
+			"ask": "Read the mail from Micke on your PC. After that you can go home when you like.",
+			"task": "The day after",
+			"where": "Click your monitor to sit down. Open Mail and read the one from Micke. When you want to go home after that, click the wall calendar.",
+			"unread_seated": "Click Mail and read the one from Micke, called SOLD."
+		},
+		"night_look": {
+			"say": "It's Jocke. The whole street is dark, I can see it from here. Check your garage first. Try the light switch, or your screen. If nothing lights up, it's the power and not your network. I'm on my way, and I'm bringing something.",
+			"ask": "Try the light switch by the garage door, or your screen. We need to know if anything in there has power.",
+			"task": "Everything is down",
+			"where": "Find out why. Try the light switch by the garage door, or your screen."
+		},
+		"night_wait": {
+			"say": "You can see it from the door too. There isn't a lamp lit on the whole street, so it's the power. I'm parking out here now. Stay by the door while I roll the trailer up your drive.",
+			"ask": "Wait by the door until I've got the trailer up the drive.",
+			"task": "Wait for Jocke and his trailer",
+			"where": "The whole street is dark, so it's the power and not your network. Wait by the garage door until Jocke has rolled his trailer up the drive."
+		},
+		"night_door": {
+			"say": "No light anywhere, so it's the power. There's nothing wrong with what you built. I'm outside the garage door with a generator. Open up.",
+			"ask": "I'm outside. Open the garage door.",
+			"task": "Jocke is outside",
+			"where": "Click the garage door to open it."
+		},
+		"night_roll": {
+			"say": "There it is, a diesel generator. I bought it for the day everything stops, and people laughed. It weighs more than I do, so help me roll it down. It stays out here by the trailer. Any closer and the exhaust would drift in through your door, and that can kill you.",
+			"ask": "Help me get the generator off the trailer. It stays out here on the drive, well away from the door.",
+			"task": "Get the generator down",
+			"where": "Go out to the trailer and click the generator. The two of you roll it down to its place on the drive, well away from the door."
+		},
+		"night_lead": {
+			"say": "Now the lead. I've put a second cord on your power strip, the orange one with black tape round it. It's joined to my long lead, which goes out under the door and into one of the outlets on the generator. Never plug a generator into a wall socket. That sends power back out on the line, and it can kill whoever is repairing it.",
+			"ask": "Put the lead in one of the two outlets on the generator. Either one works.",
+			"task": "Connect the power strip",
+			"where": "Click one of the outlets on the generator, out on the drive. The lead runs in under the door to the power strip above the bench."
+		},
+		"night_plugs": {
+			"say": "The generator gives {capacity} watts, and what's plugged in takes {watts}. That's too much for it, and it would switch itself off. Pull out what nobody needs tonight. The radiator takes the most.",
+			"ask": "Go to the power strip above the bench and pull plugs until the total is {capacity} watts or less. Leave the fibre box, the router, the switch and the server in.",
+			"task": "Too much is plugged in",
+			"where": "Click the power strip above the bench. Pull out plugs until the total is {capacity} watts or less. The customers need the fibre box, the router, the switch and the server."
+		},
+		"night_plugs_lead": {
+			"say": "It runs, but the lead isn't in it yet, so nothing in there has power. Don't put it in yet. What's plugged in takes {watts} watts, and the generator gives {capacity}. Pull out what nobody needs tonight, the radiator first. After that the lead goes in.",
+			"ask": "First pull plugs from the power strip until the total is {capacity} watts or less. Then put the lead in the generator.",
+			"task": "First the plugs, then the lead",
+			"where": "The generator runs, but the lead isn't in it yet. Click the power strip above the bench and pull out plugs until the total is {capacity} watts or less. Then plug in the lead."
+		},
+		"night_start": {
+			"say": "Now pull the cord. It takes a few tries when it's cold.",
+			"ask": "Pull the cord on the generator. It takes a few tries.",
+			"task": "Start the generator",
+			"where": "Click the cord on the generator, out on the drive."
+		},
+		"night_wall": {
+			"say": "Our current went backwards, out on the street, through the strip's own cord. That's the brown one. Pull its plug out of the wall socket, right above the strip. Then we start again.",
+			"ask": "Pull the strip's plug out of the wall socket, right above the strip. Then we start again.",
+			"task": "Unplug the strip from the wall",
+			"where": "Go to the bench. The wall socket is right above the left end of the power strip. The strip's plug is the brown one, on the right in that socket. Click it to pull it out. Then start the generator again."
+		},
+		"night_needed": {
+			"say": "It's running, but {missing} has no power, and nobody gets in without it.",
+			"ask": "Put the plug for {missing} back in the power strip.",
+			"task": "Put one plug back in",
+			"where": "Click the power strip above the bench and put in the plug for {missing}."
+		},
+		"night_needed_full": {
+			"say": "It's running, but {missing} has no power, and nobody gets in without it. It takes {missing_watts} watts, and there's only room for {room}. Pull out the plug for {out_said} first. Then put {missing} back in.",
+			"ask": "First pull out the plug for {out_said}. Then put in the plug for {missing}.",
+			"task": "Make room for {missing}",
+			"where": "Click the power strip above the bench. First pull out {out_tape}. Then put in the plug for {missing}. With both in, it's too much for the generator."
+		},
+		"night_needed_before": {
+			"say": "Don't start it yet. The plug for {missing} is out, and nobody gets in without it. Put it back in first.",
+			"ask": "Put the plug for {missing} back in the power strip. Then we start the generator.",
+			"task": "Put one plug back in",
+			"where": "Click the power strip above the bench and put in the plug for {missing}. The customers need it."
+		},
+		"night_needed_before_full": {
+			"say": "Don't start it yet. The plug for {missing} is out, and nobody gets in without it. It takes {missing_watts} watts, and there's only room for {room}. Pull out the plug for {out_said} first. Then put {missing} back in.",
+			"ask": "First pull out the plug for {out_said}. Then put in the plug for {missing}. After that we start the generator.",
+			"task": "Make room for {missing}",
+			"where": "Click the power strip above the bench. First pull out {out_tape}. Then put in the plug for {missing}. With both in, it's too much for the generator."
+		},
+		"night_reach": {
+			"say": "Everything has power now, but {customer} still can't get in. So it's something in the settings or the cables, not the power.",
+			"ask": "Check the cables first. Then sit down at your PC and ping {customer}'s machine. If it fails, press Why to see where it stops.",
+			"known_say": "So that's what it is. {known}. {known_check}",
+			"known_ask": "{known_check}",
+			"known_where": "{known}. {known_check}",
+			"task": "{customer} can't get in",
+			"where_loose": "A cable isn't where it was, so {customer} can't get in. Put it back in the port it came from.",
+			"where": "It's a cable or a setting. Check the cables, then sit down at your PC, ping {customer}'s machine and press Why."
+		},
+		"night_tell": {
+			"say": "The server is starting now. Look at the little screen on it. The names come up there as people get in again. Then phone Micke, before he phones you.",
+			"ask": "Your phone is on the bench. Call Micke and tell him it works.",
+			"task": "Phone Micke",
+			"where": "Look at the little screen on the server in the garage. It shows who gets in again. Then click the phone on the bench to call Micke."
+		},
+		"night_ringing": {
+			"say": "Your phone's ringing, in there on the bench. Take it. The generator isn't going anywhere.",
+			"ask": "That's your phone, on the bench. Take it.",
+			"task": "Your phone is ringing",
+			"where": "It lies on the bench. Click it to answer."
+		},
+		"night_tell_again": {
+			"say": "Everybody gets in again. Phone Micke and tell him, so he can stop staring at his screen.",
+			"ask": "Everybody gets in again. Phone Micke and tell him.",
+			"task": "Tell Micke it's up again",
+			"where": "Micke saw it go down, and he's waiting to hear from you. Click the phone on the bench to call him."
+		},
+		"night_home": {
+			"say": "The power company says it'll be fixed by morning. I'll stay and watch the generator. I have coffee. Go home and sleep.",
+			"ask": "Nothing left to do tonight. Go home.",
+			"task": "Go home and sleep",
+			"where": "Everything runs, and Jocke watches the generator. Click the wall calendar to go home."
+		},
+		"box_here_s8": {
+			"task": "Something came today",
+			"where": "The {item} you ordered is by the door. You don't need it: your new switch does the same and more. Send it back from the price list for a refund, or leave it and click the wall calendar to go home.",
+			"unread_seated": "There's a mail from {mail_from} you haven't read. Open Mail and click it.",
+			"carried_where": "Carry the box to the yellow tag on the bench and click there. Right click puts it back by the door.",
+			"unread": "There's a mail from {mail_from} you haven't read, on your PC. The {item} you ordered has come too. You don't need it, so you can send it back from the price list.",
+			"unread_where": "There's a mail from {mail_from} you haven't read, on your PC. The {item} by the door isn't needed. You can send it back from the price list.",
+			"say": "The {item} is here, by the door. You don't need it. The switch you have does everything it does, and VLANs too. The {item} only gives you more ports, and it has no settings. Send it back and they'll give you your money back.",
+			"ask": "Datorhallen's price list, {item}, Send it back. Or carry it to the bench if you want the extra ports. Plug a cable into it and it works, there's nothing to set up."
+		},
+		"box_here_g240": {
+			"task": "The new server has come",
+			"where": "The {item} you ordered is by the garage door, under the grey blanket. You don't need it tonight. To use it, pick it up and carry it to the yellow tag on the floor. Or leave it and click the wall calendar to go home.",
+			"unread_seated": "There's a mail from {mail_from} you haven't read. Open Mail and click it.",
+			"carried_where": "Carry the server to the yellow tag on the floor and click there. Right click puts it back by the door.",
+			"unread": "There's a mail from {mail_from} you haven't read, on your PC. The {item} you ordered has come too. It's by the garage door, but you don't need it tonight.",
+			"unread_where": "There's a mail from {mail_from} you haven't read, on your PC. The {item} you ordered has come too. It's by the garage door, but you don't need it tonight.",
+			"say": "The new server is here. It's on the floor by the garage door, under the grey blanket. You don't need it for anything tonight, but it's yours.",
+			"ask": "The new server is by the garage door. Carry it to the yellow tag on the floor, or leave it and go home."
+		},
+		"box_here": {
+			"task": "Something came today",
+			"where": "The {item} you ordered is by the door. You don't need it tonight. To unpack it, pick it up and carry it to the bench. Or leave it and click the wall calendar to go home.",
+			"unread_seated": "There's a mail from {mail_from} you haven't read. Open Mail and click it.",
+			"carried_where": "Carry the box to the yellow tag on the bench and click there. Right click puts it back by the door.",
+			"unread": "There's a mail from {mail_from} you haven't read, on your PC. The {item} you ordered has come too. It's by the door, but you don't need it tonight.",
+			"unread_where": "There's a mail from {mail_from} you haven't read, on your PC. The {item} you ordered has come too and is by the door, but you don't need it tonight.",
+			"say": "What you ordered is here: {item}. The box is by the door. You don't need it for anything tonight, but it's yours.",
+			"ask": "{item}, by the door. Carry it to the bench if you have a use for it, or leave it and go home."
+		},
+		"gittan_answer": {
+			"task": "Answer Gittan",
+			"where": "Click your monitor to sit down. Open the mail from Gittan and send her the answer.",
+			"say": "She wants to know if we can do it, and what it costs. We can, for 349 a month. Micke got mates' rates. Send her the answer first, then we build it.",
+			"ask": "Your PC, Mail, Gittan. Send the answer. She can't try anything until you've said it's coming."
+		},
+		"zeb_answer": {
+			"task": "Answer Zeb",
+			"where": "Click your monitor to sit down. Open the mail from Zeb and send him the answer.",
+			"say": "Tell him yes and what it costs. And tell him now that he's getting one port, not all of them.",
+			"ask": "Your PC, Mail, Zeb. Send the answer, then we make his machine."
+		},
+		"tomas_answer": {
+			"task": "Answer Tomas",
+			"where": "Click your monitor to sit down. Open the mail from Tomas and send him the answer.",
+			"say": "He asked for a price and a date. 399 a month, and it can start tonight. Send him that before you do anything else.",
+			"ask": "Your PC, Mail, Tomas. Send the answer. He gets his price, then we build it."
+		},
+		"ingegerd_answer": {
+			"task": "Answer Per",
+			"where": "Click your monitor to sit down. The Server window shows how much room is left. Then open the mail from Per and send him the answer.",
+			"say": "Per writes the mails for his aunt. Look at how much room the server has left before you answer him. We want the job, but I don't want to promise him more than we have.",
+			"ask": "The Server window on your PC shows what's left. Then open the mail from Per and send the answer. The answer already says that we may have to make room first."
+		},
+		"gittan_plan": {
+			"say": "She wants port 80, and Micke already has port 80. One address can only send a port to one machine. So you need a second address, and Stadsnät only rents those out to people on Företag. Changing plan costs 200 kronor. Our own address changes too, and Micke has to be told the new one.",
+			"ask": "The leaflet on the bench. Change to Företag, for 200 kronor. After that you can rent a second address. Our own address changes too, so Micke needs the new one afterwards.",
+			"task": "Change to the plan called Företag",
+			"where": "Click the leaflet on the bench. A second address can only be rented with Företag, the plan with an address that stays the same. Change to that plan."
+		},
+		"gittan_plan_wait": {
+			"say": "Ordered. The new plan starts tomorrow, with a new address. The first thing to do then is send Micke that address, or he can't get in. After that you can rent the second one. Go home.",
+			"ask": "The new plan starts tomorrow. Go home. The first thing tomorrow is to send Micke the new address.",
+			"task": "Wait for the new plan",
+			"where": "The new plan starts tomorrow. Click the wall calendar left of the bench and go home."
+		},
+		"gittan_address": {
+			"say": "She wants port 80, and Micke already has port 80. One address can only send a port to one machine. So you need a second address, one for him and one for her. Stadsnät rents them out for 60 kronor a month.",
+			"ask": "The leaflet on the bench, a second address, 60 a month. She could have port 81 on the address we have, but then people would have to type a number after the name, and she said no to that.",
+			"task": "Rent a second address",
+			"where": "Micke and Gittan both need port 80, and one address can only send it to one machine. Click the Gästrike Stadsnät leaflet on the bench and rent a second address."
+		},
+		"gittan_address_wait": {
+			"say": "The second address is ordered. It starts tomorrow, so go home.",
+			"ask": "The second address starts tomorrow. Go home.",
+			"task": "Wait for the second address",
+			"where": "The second address starts tomorrow. Click the wall calendar left of the bench and go home."
+		},
+		"gittan_second": {
+			"say": "The second address is ours, {extra}. The router doesn't know that yet. Until you type it in there, it won't answer when somebody calls it.",
+			"ask": "The router, the page called Internet, Second address: {extra}. Then Apply.",
+			"task": "Type the second address into the router",
+			"where": "Click the router, then Internet. Under Second address, type {extra}, the one Gästrike Stadsnät gave us. Then press Apply."
+		},
+		"gittan_work": {
+			"say": "Now her machine. The page itself is small, so {memory} MB of memory will do, but all her pictures need {disk} GB of disk. Barkbåt again. She gave me the page on a memory stick, and I'll copy it over as soon as her machine is running.",
+			"ask": "Three things. A machine: {memory} MB, {disk} GB, Barkbåt, a free address. A rule: port 80, coming in at {at}, to her machine. Last, point her name to {at}. There's a button for that in her mail. When that's done, ask her to look. If it stops, press Why and see where.",
+			"task": "A machine for Gittan's page",
+			"where": "Make her machine, then a rule on the router, then point her name to the address the rule is for."
+		},
+		"zeb_read": {
+			"say": "There's a mail from somebody called Zeb, sent at nine minutes to midnight. My guess is that he's about fourteen.",
+			"ask": "Your PC, Mail. Zeb is Micke's cousin. Open his mail and read it. After that we decide what he gets.",
+			"task": "A mail from Zeb",
+			"where": "Click your monitor to sit down. Open Mail and click the new mail from Zeb to read it."
+		},
+		"zeb_work": {
+			"say": "He wanted every port open, because he says everybody does it. The game only uses one, so he gets that one and nothing else. But first his machine. It needs {memory} MB of memory and {disk} GB of disk, and Barkbåt is enough.",
+			"ask": "A machine: {memory} MB, {disk} GB, Barkbåt, a free address. A rule: UDP 28500 from anyone, to his machine. Then ask Zeb to join. If it stops, Why shows where.",
+			"task": "A machine for Zeb's game",
+			"where": "Make his machine, then a rule on the router for UDP 28500 at {wan}, then ask him to join."
+		},
+		"tomas_read": {
+			"say": "A mail from Tomas Hedlund. He did my mother's bathroom. He doesn't write to people for fun, so read it twice.",
+			"ask": "Your PC, Mail, Tomas Hedlund. Open his mail and read all of it before you answer.",
+			"task": "A mail from Tomas Hedlund",
+			"where": "Click your monitor to sit down. Open Mail and click the new mail from Tomas Hedlund to read it."
+		},
+		"tomas_work": {
+			"say": "Tomas wants a copy of his firm's files here every night, and nobody but his own office may get in. So he needs a machine, a rule that is stricter than the others, and a name that leads to it. The numbers are in his mail.",
+			"ask": "A machine: {memory} MB, {disk} GB, Barkbåt, a free address. A rule: TCP 22, only from {only_from}, coming in at {at}, to that machine. Then his name has to lead to the same address. The button for that is in his mail.",
+			"task": "A machine for the copy of his files",
+			"where": "In the Server window on your PC, make a machine for his files and start it. Then make a rule on the router's From outside page. Last, point his name to that address, with the button in his mail."
+		},
+		"ingegerd_read": {
+			"say": "There's an actual letter for us, on paper. I put it on the bench. It's from the heritage society. There's a mail from somebody called Per as well, and I think they belong together.",
+			"ask": "Read the letter on the bench first, then the mail from Per.",
+			"task": "A letter from the heritage society",
+			"where": "Click the letter on the bench to read it. Then sit down at your PC and read the mail from Per that goes with it."
+		},
+		"ingegerd_read_mail": {
+			"say": "That was the letter. Now read the mail from Per, on your PC.",
+			"ask": "Your PC, Mail, Per. Open his mail and read it.",
+			"task": "The mail from Per",
+			"where": "Click your monitor to sit down. Open Mail and click the mail from Per to read it."
+		},
+		"ingegerd_read_letter": {
+			"say": "You've read the mail from Per. His aunt's letter is still on the bench, and it's the better of the two. Read that as well.",
+			"ask": "The letter on the bench, from the heritage society. Read it before you answer Per.",
+			"task": "The letter from the heritage society",
+			"where": "Click the letter on the bench to read it. After that you can answer Per."
+		},
+		"ingegerd_work": {
+			"say": "Now the photos. The society needs a machine like the others. What's new is the port: Per wrote about two of them, the one on the leaflets and the one the machine answers on. People will type what's on the leaflet, and it still has to work.",
+			"ask": "A machine: {memory} MB, {disk} GB, Barkbåt, a free address. A rule: TCP 8080 from anyone, to port 80 on their machine. The field for the second one is called Port there. Then ask Per to look.",
+			"task": "A machine for Ingegerd's photos",
+			"where": "In the Server window on your PC, make a machine for the photos and start it. Then make a rule on the router's From outside page. Last, ask Per to look, with the button in his mail."
+		},
+		"full_order": {
+			"say": "The server's full. The heritage society needs {memory} MB of memory and {disk} GB of disk, and all that's left is {free_memory} and {free_disk}. You can't take it from the others, because they're using theirs. So we buy parts for the server.",
+			"ask": "Datorhallen's price list has memory and disks for the server. Look at which of the two is too small, and order that. If both are, order both, so the server only has to be switched off once.",
+			"task": "The server is full",
+			"where": "Ingegerd's machine needs {memory} MB and {disk} GB. The server has {free_memory} and {free_disk} left. Click Datorhallen's price list on the bench and order what is missing."
+		},
+		"full_wait": {
+			"say": "Ordered. The parts come {arrives}.{why_days} The photos can't move in before that. If you want to get ahead, you can make the router's rule for them now. Otherwise go home.",
+			"ask": "The parts come {arrives}.{why_days} Go home until then, or make the rule for the photos first.",
+			"task": "Wait for the parts",
+			"where": "The parts come {arrives}. Click the wall calendar left of the bench and go home. If you already know which address the photos' machine will have, you can make the rule on the router first."
+		},
+		"full_fit": {
+			"say": "The parts are here, by the door. The server has to be off while they go in, and there are people using it. So it's either now or after eleven tonight. If it's tonight, we both stay and do it then. People mind less if they're told first.",
+			"ask": "The parts are by the door. Decide if they go in now or tonight, and whether to tell the customers. Zeb plays in the evenings and Tomas copies at two in the morning, so somebody notices whichever you pick.",
+			"task": "Put the new parts in the server",
+			"where": "Click the parts by the door. The server has to be off while they go in, so decide when, and who should know."
+		},
+		"fit_off": {
+			"say": "Switch the server off first. The power button's at the front, beside the little screen. All the machines on it stop at the same time.",
+			"ask": "Go to the server and press the power button at the front. Nobody opens a server that's running. If you've changed your mind, go to the parts by the door and call it off.",
+			"task": "Switch the server off",
+			"where": "Click the server and press the power button at the front. The lid can't come off while it is running."
+		},
+		"fit_in": {
+			"say": "Now it's quiet. The lid comes off with two screws, and the parts go in. I'll hold the lamp.",
+			"ask": "Go to the server and open it. It's switched off, so that's safe now.",
+			"task": "Put the parts in",
+			"where": "Click the server to open it and put the new parts in."
+		},
+		"fit_plug": {
+			"say": "The server's network cable isn't back where it was. It goes from the back of the server to {move_port}. Until it does, the customers can't get in.",
+			"ask": "Put the server's network cable back in {move_port}. It was there before you started.",
+			"task": "Plug the network cable back in",
+			"where": "Take a cable from the network port on the back of the server to {move_port}."
+		},
+		"fit_on": {
+			"say": "Everything's in and the lid's on. Switch it on again and watch the little screen at the front. It counts the memory and looks for its disks before it does anything else.",
+			"ask": "Go to the server and press the power button at the front.",
+			"task": "Start the server",
+			"where": "Click the server and press the power button at the front. The customers' machines start with it."
+		},
+		"stop_tonight": {
+			"say": "I'll do the work tonight, after eleven. Go home.",
+			"ask": "Go home. I'll do it after 23:00. If you've changed your mind, go back to where you planned it and choose Not tonight.",
+			"task": "Jocke does the work tonight",
+			"where": "Click the wall calendar to go home. Jocke does the work after 23:00."
+		},
+		"stop_started": {
+			"say": "It found all the new memory, and the customers' machines are starting by themselves. That's all for tonight. Go home.",
+			"ask": "Go home. It's running again, and it's late.",
+			"task": "Go home and sleep",
+			"where": "The server is running again. Click the wall calendar to go home."
+		},
+		"stop_started_disk": {
+			"say": "It's running, and now it's copying everything to the first new disk. That takes until about two, and then the second one goes in. I'll stay for that. I have the biscuits. You go home.",
+			"ask": "Go home. The server's copying, and I'll change the second disk when it's done.",
+			"task": "Go home, Jocke stays",
+			"where": "The server copies everything to the first new disk until about 02:00. Jocke stays and changes the second one. Click the wall calendar to go home."
+		},
+		"tyres_wait": {
+			"say": "Five customers, and all of them have paid. Nobody's waiting for anything from you tonight. Go home.",
+			"ask": "Go home. You'll be back here when something happens.",
+			"task": "Nothing to do today",
+			"where": "Five customers, and nobody is waiting. Click the wall calendar left of the bench and go home. You will be back when something happens."
+		},
+		"tyres_read": {
+			"say": "There's a note on the tyres, under the server. It's from Maria, who owns the house and the car. Read it.",
+			"ask": "The note is on the summer tyres, under the server. Maria wrote it. See what she wants.",
+			"task": "A note on the tyres",
+			"where": "There is a note from Maria on the tyres under the server. Click it to read it."
+		},
+		"shelf_order": {
+			"say": "So the server has to come off the tyres. It can't go on the floor, because in April water runs in under the garage door. It weighs 27 kilos, and that's more than the boards over the bench can hold. Look in Datorhallen's price list for something that goes on the wall.",
+			"ask": "Order the wall shelf from Datorhallen's price list, for 395 kronor. The server can't stand on the floor, because water comes in under that door in April.",
+			"task": "Order a shelf for the server",
+			"where": "The server can't stay on the tyres, and it can't stand on the floor either. Datorhallen's price list on the bench has something for the wall. Click the list and order it."
+		},
+		"shelf_wait": {
+			"say": "Ordered. The shelf comes tomorrow. Go home.",
+			"ask": "The shelf comes tomorrow. Go home.",
+			"task": "Wait for the shelf",
+			"where": "The shelf comes tomorrow. Click the wall calendar left of the bench and go home."
+		},
+		"shelf_up": {
+			"say": "The owner of Datorhallen had a shelf in the car and was driving past, so it's here already, in the flat box by the door. Put it up on the wall above the tyres. I'll tell you if it's level.",
+			"ask": "Pick up the flat box by the door and carry it to the wall above the tyres. The yellow tag shows the place.",
+			"task": "Put up the shelf",
+			"where": "Pick up the flat box by the door. Then click the yellow tag on the wall above the tyres.",
+			"carried_where": "Carry the shelf to the yellow tag on the wall above the tyres and click there. Right click puts it back by the door."
+		},
+		"move_server": {
+			"say": "The shelf's up, and it's nearly level. Now the server has to go up there, and it will be off for half an hour. We can lift it together now, or I can do it tonight after you've gone home. Think about whether the customers should be told.",
+			"ask": "Go to the shelf and say when. If it's now, we lift it together. If it's tonight, I do it. Tick the box if you want the customers told.",
+			"task": "Move the server to the shelf",
+			"where": "Click the shelf on the wall. The server has to be off while it is moved, so decide when, and who should know."
+		},
+		"move_off": {
+			"say": "Switch it off first. The power button's at the front, beside the little screen. After that, the network cable comes out.",
+			"ask": "The power button's at the front of the server. If you've changed your mind, go to the shelf and call it off.",
+			"task": "Switch the server off",
+			"where": "Click the server and press the power button at the front. It can't be carried while it is running."
+		},
+		"move_pull": {
+			"say": "Now the network cable, out of the back of the server. The other end is in {move_port}. That's where it has to go back.",
+			"ask": "Pull the network cable out of the back of the server, and remember {move_port}.",
+			"task": "Pull the network cable out",
+			"where": "Click the network cable in the back of the server to pull it out."
+		},
+		"move_lift": {
+			"say": "Put the cable away and take the other side. I'll see to the power lead. It weighs twenty-seven kilos, and it's not getting lighter.",
+			"ask": "If you still have the cable in your hand, put it away. Then go to the shelf, and we lift.",
+			"task": "Lift the server onto the shelf",
+			"where": "Right click puts the cable away. Then click the shelf on the wall, and you and Jocke lift the server up."
+		},
+		"move_plug": {
+			"say": "It's up. Now it needs its network cable, from the back of the server to {move_port}. Use that port, because another one may belong to another network.",
+			"ask": "The cable goes from the back of the server to {move_port}. It has to be the port it came from, or one in the same network.",
+			"task": "Plug the network cable back in",
+			"where": "Take a cable from the network port on the back of the server to {move_port}."
+		},
+		"move_on": {
+			"say": "The cable's in, and I've put the power lead back. Start it.",
+			"ask": "The power button's at the front of the server, the same one you switched it off with.",
+			"task": "Start the server",
+			"where": "Click the server on the shelf and press the power button at the front."
+		},
+		"month_wait": {
+			"say": "The server's on the wall and the tyres are free. There's one thing left: the month is added up on {month_end}. If more has come in than gone out, this is a real firm. Nothing to do until then, so go home.",
+			"ask": "Go home. The month is added up on {month_end}, and you'll be back here then.",
+			"task": "Wait for the end of the month",
+			"where": "Click the wall calendar left of the bench and go home. The month is added up on {month_end}."
+		},
+		"month_red": {
+			"say": "More went out than came in this month. The cash book shows where it went. If it's things you only buy once, next month will look better by itself. The next one is added up on {month_end}.",
+			"ask": "Look in the cash book on the bench. If it's parts or a fee, it won't come again. If somebody hasn't paid, it's because they couldn't get in, and there's a mail about it. Then go home until {month_end}.",
+			"task": "More went out than came in",
+			"where": "Click the cash book on the bench to see where the money went. The next month is added up on {month_end}."
+		},
+		"chapter_end": {
+			"say": "The month's added up, from {since} to {until}. The customers paid {month_in}, and the month's bills were {month_out}. What you bought comes on top of that, but you only buy it once. In January you had one cable and didn't know where it went. Look at the last page in the cash book.",
+			"ask": "Open the cash book on the bench and look at the last page. It says what came in and what went out.",
+			"task": "Read the month's page",
+			"where": "Click the cash book on the bench and look at the last page."
+		},
+		"month_page": {
+			"say": "{month} is added up. {month_left} is left after the bills, and that's {month_more} more than in {month_before}. The page is in the cash book.",
+			"ask": "Look at the last page in the cash book on the bench. It says what came in and what went out.",
+			"task": "Read the page for {month}",
+			"where": "Click the cash book on the bench. It opens at the page for {month}."
+		},
+		"month_page_first": {
+			"say": "{month} is added up, from {since} to {until}, and it's the first month with both bills and money coming in. {month_left} is left after the bills. The page is in the cash book.",
+			"ask": "Look at the last page in the cash book on the bench. It says what came in and what went out.",
+			"task": "Read the page for {month}",
+			"where": "Click the cash book on the bench. It opens at the page for {month}."
+		},
+		"month_page_down": {
+			"say": "{month} is added up. {month_left} is left after the bills, and that's {month_more} less than in {month_before}. The page in the cash book shows why.",
+			"ask": "Look at the last page in the cash book on the bench. It says what came in and what went out.",
+			"task": "Read the page for {month}",
+			"where": "Click the cash book on the bench. It opens at the page for {month}."
+		},
+		"month_page_same": {
+			"say": "{month} came to the same as {month_before}: {month_left} is left after the bills. The garage runs by itself now, so you don't have to be here every evening.",
+			"ask": "Look at the last page in the cash book on the bench. It says what came in and what went out.",
+			"task": "Read the page for {month}",
+			"where": "Click the cash book on the bench. It opens at the page for {month}."
+		},
+		"month_page_unpaid": {
+			"say": "{month} is added up, and {who} didn't pay. Nobody pays for a machine they can't get into. The page is in the cash book.",
+			"ask": "Look at the last page in the cash book on the bench. It says what came in and what went out.",
+			"task": "Read the page for {month}",
+			"where": "Click the cash book on the bench. It opens at the page for {month}."
+		},
+		"month_page_red": {
+			"say": "{month} is added up, and {month_out} went out but only {month_in} came in. The page in the cash book shows what it went to.",
+			"ask": "Look at the last page in the cash book on the bench. It says what came in and what went out.",
+			"task": "Read the page for {month}",
+			"where": "Click the cash book on the bench. It opens at the page for {month}."
+		},
+		"keep_on": {
+			"say": "Five customers, and more comes in than goes out. Nobody's waiting for anything. Change what you like in here, or go home.",
+			"unread_seated": "There's a mail from {mail_from} you haven't read. Open Mail and click it.",
+			"unread_where": "There's a mail from {mail_from} you haven't read, on your PC. Read it, then click the wall calendar to go home.",
+			"unread": "There's a mail from {mail_from} you haven't read, on your PC. Nobody's waiting for anything else.",
+			"ask": "Nothing's waiting. If somebody needs something, they'll write, and you'll have it in your mail.",
+			"task": "The firm is up and running",
+			"where": "Five customers, and nothing is waiting. Change what you like, or click the wall calendar to go home."
+		},
+		"micke_more": {
+			"brief": "Micke's machine needs {memory} MB of memory. The server has a page for that, in the Server window on your PC. A machine has to be off while its memory is changed, and on again afterwards.",
+			"say": "So Micke needs {memory} MB of memory now. Check that the server has enough left, and then give it to him.",
+			"ask": "Open the Server window on your PC and connect to {server}. Check that the server has enough memory free. Then pick his machine and {to_change}, give it {memory} MB and start it again. After that, ask Micke to try.",
+			"task": "More memory for Micke's machine",
+			"where": "Click your monitor to sit down. In the Server window, connect to {server}, pick Micke's machine and {to_change}. Set the memory to {memory} MB, save, and start it again. Then ask him to try, in his mail."
+		},
+		"tomas_moved": {
+			"brief": "Tomas comes from a new address now, and his rule on the router still has the old one as its source. Put the new one in.",
+			"say": "Tomas has moved his office, so he comes from a new address. His rule only lets in the old one, and that belongs to somebody else now. Change the rule first, then ask him to try.",
+			"ask": "On the router, open From outside. Rule {rule_no} is his, and it has the old address in it. Press Edit there, change Source to {only_from}, and leave the rest of the rule alone. Then press Save.",
+			"task": "Change the address in Tomas's rule",
+			"where": "Click the router, then From outside. Rule {rule_no} is Tomas's, and it still has the old address in it. Press Edit there, change Source to {only_from}, the new address from his mail, and press Save."
+		},
+		"trouble": {
+			"say": "So {writer} can't get in, and it worked before. Something in here has changed since then. Start with what you touched last.",
+			"ask": "Open the newest mail from {writer}, ask {him} to try, then press Why. It shows how far {he} got. Look for the fault where it stopped.",
+			"task": "{who} cannot get in",
+			"where": "Click your monitor to sit down. Read the newest mail from {writer}. Press \"{try_button}\", then Why, which shows how far it gets."
+		},
+		"gittan_invoice": {
+			"say": "So Gittan's page is up, and her sister has seen it too. Now send her the invoice. She wants it on paper.",
+			"ask": "The blank invoices, on top of your PC. One for Gittan.",
+			"task": "An invoice for Gittan",
+			"where": "Click the blank invoices on top of your PC, then post the one for Gittan."
+		},
+		"gittan_pay": {
+			"say": "Gittan's invoice is posted. She pays at once, that's how she is. Nothing else is waiting, so go home.",
+			"ask": "Nothing to do but wait. Go home. You'll be back here when somebody writes.",
+			"task": "Wait for Gittan to pay",
+			"where": "Click the wall calendar to go home."
+		},
+		"zeb_invoice": {
+			"say": "All six are in and playing. Send him an invoice. He pays when he can, so don't wait by the letterbox.",
+			"ask": "The blank invoices, on top of your PC. One for Zeb.",
+			"task": "An invoice for Zeb",
+			"where": "Click the blank invoices on top of your PC, then post the one for Zeb."
+		},
+		"zeb_pay": {
+			"say": "Zeb's invoice is posted. He pays when he gets his allowance, so it can take a week or more. There's nothing to do for him meanwhile. Go home.",
+			"ask": "He said it comes when it comes. Go home. You'll be back here when he pays or somebody writes.",
+			"task": "Wait for Zeb to pay",
+			"where": "Click the wall calendar to go home."
+		},
+		"tomas_invoice": {
+			"brief": "Write Tomas's invoice. The blank ones are on top of your PC. The word he asked for goes in the field Note.",
+			"say": "The first copy is running, so he can have his invoice. He asked for one word on it.",
+			"ask": "The blank invoices, on top of your PC. There's a line for a note on it. He asked for \"copy\".",
+			"task": "An invoice for Tomas",
+			"where": "Click the blank invoices on top of your PC. Write \"copy\" in the field Note on the invoice, on the one for Tomas. Then post it."
+		},
+		"tomas_pay": {
+			"say": "Tomas's invoice is posted. He's a man who pays a bill the day he gets it. There's nothing more to do tonight, so go home.",
+			"ask": "Nothing to do but wait. Go home. You'll be back here when somebody writes.",
+			"full_say": "Tomas's invoice is posted. He's a man who pays a bill the day he gets it. But his copy takes a lot of disk. The server has {free_disk} left, so nobody else gets a machine until we've thought of something. That's for another evening. Go home.",
+			"task": "Wait for Tomas to pay",
+			"where": "Click the wall calendar to go home."
+		},
+		"ingegerd_invoice": {
+			"brief": "Make the invoice out to Ingegerd, not to Per. The blank ones are on top of your PC.",
+			"say": "The photos are up, so Ingegerd can have her invoice. She wants it on paper.",
+			"ask": "The blank invoices, on top of your PC. One for Ingegerd.",
+			"task": "An invoice for Ingegerd",
+			"where": "Click the blank invoices on top of your PC, then post the one for Ingegerd."
+		},
+		"ingegerd_pay": {
+			"say": "Ingegerd's invoice is posted. She walks to the bank with it, so it takes a few days. Go home.",
+			"ask": "She pays over the counter at the bank. Go home.",
+			"task": "Wait for Ingegerd to pay",
+			"where": "Click the wall calendar to go home."
+		},
+		"address_moved": {
+			"say": "I know what that is. Our address is {wan} now. On the private plans Stadsnät changes it when they feel like it, and the leaflet says so. But {who}'s name still leads to the old one, and that belongs to some family in Gävle now. There are two ways out. You can send {who} the new address, and do it again next time it changes. Or you can change to Företag, where the address stays the same.",
+			"ask": "Open the newest mail from {writer} and press the button that sends the new address. That fixes it for tonight. Changing to Företag, in the leaflet, fixes it for good. That starts the day after you phone, with a new address, so {who} needs that one too.",
+			"task": "Our address has changed",
+			"where": "Click your monitor to sit down. Open the newest mail from {writer} and send the new address, {wan}. Or change to Företag in the leaflet, where the address stays the same, and send that one when the plan has started."
+		},
+		"address_try": {
+			"say": "{who}'s name leads to us again. Now ask {writer} to try, so we know it works. The button's in the mail.",
+			"ask": "Open the newest mail from {writer} on your PC and press \"{try_button}\".",
+			"task": "{try_button}",
+			"where": "Click your monitor to sit down. Click \"{try_button}\" in the newest mail from {writer}."
+		},
+		"address_waits": {
+			"say": "Ordered. Företag starts tomorrow, with a new address, and that one stays. {who} can't get in until then unless you send today's address first. It's up to you.",
+			"ask": "If you send {writer} today's address, {who} gets in tonight, and you send the new one tomorrow. If you go home now, you only have to do it once, tomorrow.",
+			"task": "The new plan starts tomorrow",
+			"where": "Click the wall calendar to go home, and send {who} the new address tomorrow. Or send today's address, {wan}, now, and once more tomorrow."
+		},
+		"address_stays": {
+			"say": "The new plan has started, and our address is {wan} now. The router has picked it up by itself, so there's nothing to type. But {who}'s name still leads to the old one, so send {who} the new one. After this it stays the same.",
+			"ask": "Open the newest mail from {writer} and send the address, {wan}. This is the last time you have to.",
+			"task": "Send {who} the new address",
+			"where": "Click your monitor to sit down. Open the newest mail from {writer} and send the new address, {wan}. Everybody whose name leads to the old one needs it."
+		},
+		"net_read": {
+			"say": "Zeb has written again. The subject is \"i can see your computers\". Read that one now.",
+			"ask": "Read the new mail from Zeb on your PC. If it's what I think, we have something to put right.",
+			"task": "Another mail from Zeb",
+			"where": "Click your monitor to sit down. Open Mail and click the new mail from Zeb to read it."
+		},
+		"net_order": {
+			"brief": "Order what we need to keep the customers' machines away from our own PCs: a switch that can keep groups of machines apart, and a router that can have more than one network. Datorhallen's price list has both.",
+			"say": "He's right, and it isn't only his machine. All the customers' machines are on the same network as our PCs. If somebody breaks into one of them, they're one step from everything we have. We need a switch that can keep groups apart, and a router that can have more than one network. Datorhallen has both.",
+			"ask": "Order this from Datorhallen's price list: {items}. The switch keeps the two groups apart, and the router decides what may pass between them. You need both.",
+			"task": "Order a better switch and router",
+			"where": "Click Datorhallen's price list and order what is missing: {items}."
+		},
+		"net_wait": {
+			"say": "Ordered. The boxes come {arrives}. Until then Zeb can still see our PCs, but he's the one who told us, so I'm not worried. Go home.",
+			"ask": "The boxes come {arrives}. Go home until then.",
+			"task": "The new boxes are on their way",
+			"where": "Click the wall calendar left of the bench and go home."
+		},
+		"net_fit": {
+			"say": "Both boxes are here, on the floor by the right-hand wall as you face the garage door, next to the snow shovel. When they go in, everybody's off for half an hour. I'll copy the old settings over and put every cable back where it was. After that comes our part of the work, and the customers will be cut off once more while we do it. You choose when the boxes go in, and whether the customers get a mail about it first.",
+			"ask": "The two boxes are on the floor, by the snow shovel. Decide if they go in now or tonight, and whether to tell the customers. I'd tell them.",
+			"task": "Put in the new switch and router",
+			"where": "Turn towards the garage door. The boxes stand on the floor by the right-hand wall, next to the snow shovel. Click them, then choose when it is done and whether to tell the customers."
+		},
+		"net_vlan": {
+			"say": "A VLAN is a group of ports on the switch. Ports in the same one can talk to each other, but not to the rest. Our server, with the customers' machines on it, gets one of its own. It also gets a network on the router, and a cable from the router to the switch. Then the server moves over, and last come the new addresses. Make the VLAN first. Don't put any ports in it yet, or they'd be cut off.",
+			"ask": "Go to the switch and make a new VLAN. It needs a number and a name. I'd take {new_vlan}, but any free number works. Nothing changes until you put ports in it.",
+			"task": "Make a VLAN for the servers",
+			"where": "Click the switch, away from its ports. Make a new VLAN with any free number and a name, for example {new_vlan}, called Servers. Leave the ports as they are for now."
+		},
+		"net_router_early": {
+			"say": "You've given out new addresses already, {early_ip} for one. That's fine, leave them. But the router has no network with those addresses yet, so nobody gets in. Add one, on {free_lan_text}. That's a port on the router, and it has nothing to do with the VLAN's number. {cable_text}",
+			"ask": "On the router, open Networks and add a new one. The router's address on it should be {new_ip}, so it fits the addresses you've given out. Leave those as they are.",
+			"task": "Add a network on the router",
+			"where": "Click the router, then Networks. Add the network for {vlan_or_text}. Give it a name, the router's address {new_ip}, mask 255.255.255.0 and {free_lan_text}. That address fits the ones you've given out. Leave \"This cable carries\" on \"only this network\"."
+		},
+		"net_router": {
+			"say": "A VLAN has no addresses of its own. So {for_them} need a network on the router as well, and a cable of their own. Put it on {free_lan_text}. That's a port on the router, and it has nothing to do with the VLAN's number. {cable_text}",
+			"ask": "On the router, open Networks and add a new one. Give the router an address on it, something like {new_ip}. That becomes the gateway for everything on that network. The address doesn't have to match the VLAN's number, but it's easier to remember if it does. Leave \"This cable carries\" on \"only this network\".",
+			"task": "Add a network on the router",
+			"where": "Click the router, then Networks. Add the network for {vlan_or_text}. Give it a name, a router's address, for example {new_ip}, mask 255.255.255.0 and {free_lan_text}. Leave \"This cable carries\" on \"only this network\"."
+		},
+		"net_cable": {
+			"say": "That makes two cables between the router and the switch, one for each network. The one that's there stays where it is. The network {net} gets a new one, from LAN {net_port} to any free port on the switch.",
+			"ask": "Run a cable from LAN {net_port} to a free port on the switch. After that we tell the switch which network the cable belongs to.",
+			"task": "A cable for the new network",
+			"where": "Click LAN {net_port} on the router, then click any free port on the switch. Leave the cable that is already there."
+		},
+		"net_link_access": {
+			"say": "Port {link_port} on the switch belongs in {vlan_text} as well. That's where the router's cable for {net} goes in.",
+			"ask": "On the switch's page, pick {vlan_text}, then port {link_port} in the picture of the switch. Leave the plug itself alone, or you'll pull it out.",
+			"task": "Put port {link_port} in the right VLAN",
+			"where": "Click the switch, away from its ports. Pick {vlan_text} in the list, then click port {link_port} in the picture of the switch."
+		},
+		"net_link": {
+			"say": "The network {net} has its cable, but the port on the switch isn't set for it yet. LAN {net_port} goes to port {link_port}, and that port should be {port_should}.",
+			"ask": "Open the switch's page and pick port {link_port}. Make it {port_should}. A trunk is a port whose cable carries several VLANs. An access port belongs to one.",
+			"task": "Set port {link_port} on the switch",
+			"where": "Click the switch, away from its ports. On the page that opens, click port {link_port} and make it {port_should}. A trunk is a port whose cable carries several VLANs."
+		},
+		"net_server": {
+			"say": "Now tell the switch which ports belong to {vlan_text}: {ports_text}. That's where the server is, and the router's new cable. Nobody gets into the customers' machines until the addresses and the router's rules are right, so do the rest in one go. {told_text}",
+			"ask": "On the switch's page, pick {vlan_text}, then {ports_text}. A port that belongs to one VLAN and nothing else is called an access port.",
+			"task": "Put the server in its own VLAN",
+			"where": "Click the switch, away from its ports. Pick {vlan_text} in the list, then click {ports_text} in the picture of the switch."
+		},
+		"net_untag": {
+			"say": "{machine} has VLAN tag {old_tag}, so nothing it sends gets through. A tag is for a port that carries several VLANs. The server's port has only {vlan_text}, and the switch puts everything on it there by itself. Take the tag away.",
+			"ask": "In the Server window, pick {machine} and press Change. Empty the VLAN tag and save. The server's port is in {vlan_text} already, so the machine is too.",
+			"task": "Take the tag off {machine}",
+			"where": "Click your monitor to sit down. In the Server window, pick {machine} and press Change. Empty the field VLAN tag, then save."
+		},
+		"net_back": {
+			"say": "There's no cable between the router and the switch any more, so your PCs can't get anywhere. Put it back before we go on: from LAN {free_lan} to port {back_port}.",
+			"ask": "Run a cable from LAN {free_lan} on the router to port {back_port} on the switch. It's the only way your PCs have to the router.",
+			"task": "Put the router's cable back",
+			"where": "Run a cable from LAN {free_lan} on the router to port {back_port} on the switch. Without it your PCs are cut off."
+		},
+		"net_tag": {
+			"say": "The server's port carries more than one VLAN. A tag is a number that says which one something belongs to. Give {machine} the tag {tag}. The switch port needs that number too, or it drops everything {machine} sends.",
+			"ask": "First make {tag_door} {port_should}. You do that on the switch. Then open the Server window, pick {machine} and give it VLAN tag {tag}. Nobody reaches it until it has a new address as well.",
+			"task": "A VLAN tag for {machine}",
+			"where": "On the switch, make {tag_door} {port_should}. A trunk is a port whose cable carries several VLANs. Then give {machine} the VLAN tag {tag} in the Server window on your PC."
+		},
+		"net_page": {
+			"say": "Your PC can't reach the server right now. The server is on the new network but still has its old address. Go to the server itself and change the address on the little screen at the front. That works without the network, so you can't lock yourself out. Give it a new address, and the router's address on that network as its gateway. Then your PC can reach it again, through the router.",
+			"ask": "Go to the server itself. Give it {suggest_ip}, or any free address from {net_range}. The gateway is {net_ip}.",
+			"task": "A new address for the server",
+			"where": "Click the server and use the little screen at the front. Give it a free address, for example {suggest_ip}, and the gateway {net_ip}, then Apply."
+		},
+		"net_address_next": {
+			"say": "Now do the same with {machine}. Change {machine_ip} to {suggest_ip}.",
+			"ask": "In the Server window, change {machine}. Give it {suggest_ip}, or any free address from {net_range}. The gateway is {net_ip}.",
+			"task": "New addresses for the machines",
+			"where": "Click your monitor to sit down. Open the Server window. Connect to {server}, pick {machine} and press Change. Give it a free address, for example {suggest_ip}, and the gateway {net_ip}, then save. Leave VLAN tag as it is. It's for a server whose cable carries several networks."
+		},
+		"net_address": {
+			"say": "The customers' machines need new addresses too, one at a time. I mean the ones on our server, not the computers they have at home. {machine} still has {machine_ip}, and that doesn't work on the new network.",
+			"ask": "Open the Server window and connect to {server}. That's where the server is now. Then change {machine}. Give it {suggest_ip}, or any free address from {net_range}. The gateway is {net_ip}.",
+			"task": "New addresses for the machines",
+			"where": "Click your monitor to sit down. Open the Server window. Connect to {server}, pick {machine} and press Change. Give it a free address, for example {suggest_ip}, and the gateway {net_ip}, then save. Leave VLAN tag as it is. It's for a server whose cable carries several networks."
+		},
+		"net_rules_next": {
+			"say": "Now the rule for {visitors}, {rule_door}. It still goes to {rule_ip} and should lead to {rule_should}.",
+			"ask": "On the router, open From outside and press Edit at rule {rule_no}. It's for {visitors}, {rule_door}, and still says {rule_ip}.",
+			"task": "Point the rules to the new addresses",
+			"where": "Click the router, then From outside. Rule {rule_no} is for {visitors}: {rule_door}, going to {rule_ip}. Press Edit there, change Destination to {rule_should} and save."
+		},
+		"net_rules": {
+			"say": "The router still sends {visitors} to {rule_ip}, and nothing answers there any more. A rule doesn't follow when a machine changes address, so you have to change it.",
+			"ask": "On the router, open From outside. Rule {rule_no} is for {visitors}, {rule_door}, and should lead to {rule_should} now. Edit that rule. You don't have to write a new one.",
+			"task": "Point the rules to the new addresses",
+			"where": "Click the router, then From outside. Rule {rule_no} is for {visitors}: {rule_door}, going to {rule_ip}. Press Edit there, change Destination to {rule_should} and save."
+		},
+		"net_reach": {
+			"say": "{machine} can still get to {pc}. The switch keeps them apart, but the router still passes traffic between the two networks. It does that until you tell it not to.",
+			"ask": "On the router, open Networks. Find \"{from_net} may reach\" and take away the cross at {to_net}. Leave the one that lets {to_net} reach {from_net}, because you still have to get at the server.",
+			"task": "Stop the servers reaching the office",
+			"where": "Click the router, then Networks. After \"{from_net} may reach\", click the box at {to_net}, so the cross goes away."
+		},
+		"net_open": {
+			"say": "Your PC can't get at the server any more. The router stops {from_net} from reaching {to_net}, and that's the wrong direction to block. The servers shouldn't reach us, but we still have to reach them.",
+			"ask": "On the router, open Networks. Find \"{from_net} may reach\" and put back the cross at {to_net}. Leave the other direction as it is.",
+			"task": "Let the office reach the server",
+			"where": "Click the router, then Networks. After \"{from_net} may reach\", click the box at {to_net}, so the cross comes back."
+		},
+		"net_own_pc": {
+			"say": "{idle_pc} isn't on any network now, so nobody can get to it. Get it back first, because you need it for the rest.",
+			"ask": "Check three things on {idle_pc}. Cable: {pc_place}. Address: any free one from {net_range}. Gateway: {net_ip}. One of the three is wrong.",
+			"task": "Get {idle_pc} back on the network",
+			"where": "Check {idle_pc}. Cable: {pc_place}. It needs a free address, for example {suggest_ip}, and the gateway {net_ip}."
+		},
+		"net_customer": {
+			"say": "The servers can't reach our PCs any more. But {who} can't get in now either, and that's what they pay for.",
+			"ask": "This is how far {who} gets. {why}",
+			"task": "{who} cannot get in",
+			"where": "Follow the way in from outside: the rule on the router, the machine's address and gateway, and the VLAN its port is in."
+		}
+	},
+	"ping": {
+		"OK": "Works. Don't look so surprised.",
+		"NO_IP": "Your PC has no address. It can't even introduce itself.",
+		"LINK_COMES_AND_GOES": "The link comes and goes by itself. There's no setting that does that. Go and look at the cable, at both ends.",
+		"CABLE_TOO_LONG": "It's plugged in at both ends and there's still no link. Go and look at the cable itself.",
+		"NO_POWER": "It has no power. A machine with no power doesn't answer anybody.",
+		"NO_LINK": "There's no cable there. Electrons don't jump.",
+		"NO_GATEWAY": "That address is outside your network and your PC has no gateway. It doesn't know who to ask.",
+		"GATEWAY_UNREACHABLE": "Your gateway is an address nobody has. Compare what you typed with what the router says.",
+		"HOST_UNREACHABLE": "Nobody home at that address. Wrong number, or the thing you mean isn't on that wire.",
+		"DUPLICATE_IP": "Two machines, one address. If you took 192.168.1.20, that one's mine. Pick your own.",
+		"NO_ROUTE": "The router got it and had nowhere to send it. It has no port on that network.",
+		"NO_RETURN_ROUTE": "Your ping got there. The answer got lost on the way home. Look at the far end's gateway, not yours.",
+		"NO_RETURN_ROUTE_no_nat": "Your ping got there. The answer got lost on the way home, because a router sent the ping on with your private address still on it. Press Why. It says which router has its NAT off.",
+		"NO_NAT": "It got out. The answer didn't come home, because your private address was on the packet and nobody out there can answer one of those. Look at NAT on the router that faces the fibre.",
+		"NO_DNS_SERVER": "That's a name, and your PC has nobody to ask what it means. Fill in DNS server, in Network settings.",
+		"DNS_NO_ANSWER": "Your PC asked the name server and heard nothing. Ping the name server's number. If that fails too, the road is broken, not the name.",
+		"NAME_NOT_FOUND": "The name server answered: never heard of it. Read what you typed, one letter at a time.",
+		"BLOCKED_BY_THE_COMPUTER": "It got all the way there, and the computer's own firewall said no. Open the Firewall page on that computer and let the port in.",
+		"BLOCKED_BY_FIREWALL": "The router stopped it at the door. That's its job. If you meant to let it in, it needs a rule.",
+		"PORT_CLOSED": "It got to the machine and nobody was listening on that port. Right house, wrong door.",
+		"MACHINE_OFF": "It's switched off. That's all it is.",
+		"MACHINE_TOO_SMALL": "It answers, but it's too small for what he wants to run. He needs 256 MB and 10 GB.",
+		"NAME_POINTS_ELSEWHERE": "That name leads to an address that isn't ours. Whoever owns the name needs the right one.",
+		"NO_LEASE": "It asked for an address and nobody handed one out. Look at DHCP on the router.",
+		"WRONG_MACHINE": "They got in, but on somebody else's machine. Look at where the rule leads, and which address they use.",
+		"OPEN_TO_STRANGERS": "He got in. So did I, and I'm not him. Look at who that rule is for.",
+		"VLAN_MISMATCH": "Same switch, different VLANs. As far as they can tell, the other one isn't in the building. Press Why and see which VLANs they're in.",
+		"SAME_ON_BOTH_SIDES": "That router has the same network inside as the one it is plugged into. Give one of them another network, then it can tell them apart.",
+		"BLOCKED_BETWEEN_NETWORKS": "The router knows the way and said no. Look at its Networks page, where it says who may reach whom."
+	},
+	"start_over": "All of it? Fine. From the top, then.",
+	"wide_open": {
+		"own": {"micke": "his page", "gittan": "her page", "zeb": "his game", "tomas": "his copy", "ingegerd": "the photos"},
+		"change": "{He} only needs {door}. Press Edit at rule {no}, let in that one and nothing else, and save.",
+		"remove": "{He} only needs {door}, and there's already a rule for that. Press Remove at rule {no}.",
+		"add": "{He} only needs {door}. Make a rule for each of them, and then press Remove at rule {no}.",
+		"nobody": "Rule {no} opens every port to {to_ip}. So now everything on that machine can be reached from the internet, including whatever is put there next week and forgotten. It works. So does leaving the car running with the keys in. Open the ports somebody needs, and then take out rule {no}."
+	},
+	"parts": {
+		"gittan_door": "Now a rule for port 80 that leads to her machine. It has to come in at {at}, {at_name}, because port 80 on the other one is Micke's.",
+		"gittan_name": "Last, her name, {host}. I registered it for her. A name on the internet is only a signpost to a number, and hers points to {leads_to} now. It has to point to {point}, because that's where the rule is. There's a button for that in her mail.",
+		"zeb_door": "Now the rule. The game uses port 28500, and Zeb says UDP. TCP and UDP are two ways of sending, and the rule has to say the right one. Let it in at {at}, because that's where his name leads."
+	},
+	"hand": {
+		"goes": "The cable in your hand comes from {from}. Click {to} to plug it in.",
+		"away": "The cable in your hand comes from {from}. Nothing needs it now. Right click to put it away.",
+		"other": "The cable in your hand comes from {from}. This step needs a different one. Right click to put it away.",
+		"missing": "The cable in your hand comes from {from}. Another cable is missing, but not this one. Right click to put it away.",
+		"any": "any free port on the switch",
+		"ends": {
+			"pc1": ["PC-1", "the network socket on the back of PC-1"],
+			"pc2": ["PC-2, Jocke's PC", "the network socket on the back of PC-2, Jocke's PC"],
+			"server": ["the server", "the network port on the back of the server"],
+			"laptop": ["Micke's laptop", "the network port on the side of Micke's laptop"],
+			"fibre": ["the fibre box", "the port under the fibre box"]
+		}
+	},
+	"odd": {
+		"own": "That's your own address, {ip}. Your PC answered itself, and that doesn't tell us anything about the network.",
+		"own_taken": "You have my address, {ip}, so that was your own PC answering itself. It never got as far as me.",
+		"name_elsewhere": "Something answered, but it wasn't us. {host} leads to {ip}, and that isn't our address.",
+		"name_wrong": "It answered, but {host} leads to {ip}. The rule for {who} is for our other address.",
+		"name_router": "{host} leads to {ip}, and that's our router. So the name is right. A ping only gets as far as the router. It doesn't say whether {who}'s machine can be reached."
+	},
+	"notes": {
+		"work_same_pc": "your PC\nnew address  {free_ip}",
+		"work_same_server": "the server\nnew address  {free_ip}",
+		"work_door": "allow {door}\nfrom anyone\nat {at}\nto {machine}",
+		"micke_door": "allow {rule_door}\nfrom anyone\nto {machine}",
+		"work_same": "{who}'s machine\nnew address  {free_ip}",
+		"work_name": "{host}\nto {point}",
+		"work_name_failed": "{host}\nto {point}",
+		"gittan_second_wrong": "router, second address\n{extra}",
+		"work_owner": "{machine_name}\nFor: {who}",
+		"address_pc1": "Jocke  {his_ip}\nmask  {mask}\n\nme  {his_part}. and\na number of my own,\n1 to 254, not {his_last}",
+		"ping_pc2": "ping {his_ip}",
+		"address_router": "router {near}\n{router_ip}\nmask  {mask}",
+		"address_router_other": "router {near}\n{router_ip}\nmask  {mask}",
+		"ping_router": "ping {router_ip}",
+		"address_eth1": "router {far}\n{far_gw}\nmask  255.255.255.0",
+		"gateway_pc1": "my gateway\n{router_ip}",
+		"ping_far": "ping {far_ip}",
+		"router_inside": "new router, inside\n{inside}\nmask  {inside_mask}",
+		"router_internet_fixed": "router, internet side\n{address}\nmask  {mask}\ngateway  {gateway}",
+		"pc_gateway": "my gateway\n{inside}",
+		"ping_gateway": "ping {gateway}",
+		"nat_off": "ping {gateway}",
+		"nat_off_first": "ping {gateway}",
+		"router_same_address": "new router, inside\n{inside}\nmask  {inside_mask}",
+		"nat_on": "ping 198.51.100.10",
+		"ping_name": "ping stadsnat.example",
+		"set_dns": "DNS  {dns}",
+		"server_address": "server  {server_try}\nmask  {house_mask}\ngateway  {house_gateway}",
+		"ping_server": "ping {server}",
+		"dhcp_on": "DHCP on\n{lend_from}\nto {lend_to}",
+		"make_machine": "connect to {server}\n\nname  Micke's machine\nBarkbåt\n256 MB, 10 GB\n{machine_try}\nmask  {house_mask}\ngateway  {house_gateway}",
+		"machine_too_small": "Micke's machine\n256 MB, 10 GB",
+		"open_door": "allow TCP 22 and 80\nfrom anyone\nto {machine}",
+		"gittan_second": "router, second address\n{extra}",
+		"work_machine": "connect to {server}\n\nname  {who}'s machine\n{memory} MB, {disk} GB, Barkbåt\n{free_ip}\nmask  {server_mask}\ngateway  {server_gateway}",
+		"work_small": "{who}'s machine\n{memory} MB, {disk} GB",
+		"work_second": "router, second address\n{extra}",
+		"gittan_door": "allow {door}\nfrom anyone\nat {at}\nto {machine}",
+		"zeb_door": "allow {door}\nfrom anyone\nat {at}\nto {machine}",
+		"tomas_door": "allow {door}\nfrom {only_from}\nat {at}\nto {machine}",
+		"tomas_door_brief": "Tomas's copy\n{door}\nfrom {only_from}\nto {machine}",
+		"ingegerd_door": "allow {door}\nfrom anyone\nat {at}\nto {machine}\nPort there  80",
+		"ingegerd_door_brief": "leaflets  8080\nher machine  80\n{machine}",
+		"gittan_name": "{host}\nto {point}",
+		"tomas_name": "{host}\nto {point}",
+		"tomas_name_brief": "nslookup\n{host}",
+		"ingegerd_name": "nslookup\nhembygden.example",
+		"ingegerd_name_failed_brief": "nslookup\n{host}",
+		"ingegerd_name_brief": "",
+		"tomas_invoice": "note on the invoice:\ncopy",
+		"full_order": "Ingegerd needs\n{memory} MB, {disk} GB",
+		"micke_more": "connect to {server}\n\nMicke's machine\n{memory} MB",
+		"tomas_moved": "Tomas's rule, from\n{only_from}",
+		"fit_plug": "the server's cable\nto {move_port}",
+		"move_plug": "the server's cable\nto {move_port}",
+		"net_vlan": "VLAN {new_vlan}\nServers",
+		"net_router": "network for {vlan_or_text}\nrouter's address\n{new_ip}\nmask  255.255.255.0\non  {free_lan_text}",
+		"net_router_early": "network for {vlan_or_text}\nrouter's address\n{new_ip}\nmask  255.255.255.0\non  {free_lan_text}",
+		"net_cable": "from LAN {net_port}\nto a free switch port",
+		"net_link_access": "port {link_port}\nin {vlan_text}",
+		"net_link": "port {link_port}\n{port_should}",
+		"net_server": "{ports_text}\nin {vlan_text}",
+		"net_tag": "{machine}\nVLAN tag {tag}",
+		"net_untag": "{machine}\nVLAN tag: empty",
+		"net_back": "from LAN {free_lan}\nto port {back_port}",
+		"net_page": "server  {suggest_ip}\ngateway  {net_ip}",
+		"net_address": "connect to {server}\n\n{machine}\n{suggest_ip}\ngateway  {net_ip}",
+		"net_rules": "Rule {rule_no}, {who}'s, {rule_door}\nnow  {rule_ip}\nnew  {rule_should}",
+		"net_own_pc": "{idle_pc}  {suggest_ip}\ngateway  {net_ip}",
+		"wrong_network_pc1": "me  {his_part}. and\na number of my own,\n1 to 254, not {his_last}\nmask  {mask}",
+		"wrong_mask_pc1": "mask  {mask}",
+		"same_address_pc1": "Jocke  {his_ip}\nmask  {mask}\n\nme  {his_part}. and\na number of my own,\n1 to 254, not {his_last}",
+		"wrong_network_router": "router {near}\n{router_ip}\nmask  {mask}",
+		"router_still_factory": "new router, inside\n{inside}\nmask  {inside_mask}",
+		"ping_name_again": "ping stadsnat.example",
+		"server_wrong_network": "server  {server_try}\nmask  {house_mask}\ngateway  {house_gateway}",
+		"server_same_address": "server  {server_try}\nmask  {house_mask}\ngateway  {house_gateway}",
+		"dhcp_overlap": "DHCP on\n{lend_from}\nto {lend_to}",
+		"address_pc1_again": "me  {own_part}. and\na number of my own,\n1 to 254, not {own_not}\nmask  255.255.255.0",
+		"pc1_too_wide": "me  {own_part}. and\na number of my own,\n1 to 254, not {own_not}\nmask  255.255.255.0",
+		"pc1_mask_too_wide": "mask  255.255.255.0",
+		"gateway_pc1_wrong": "my gateway\n{router_ip}",
+		"same_address_and_mask_pc1": "me  {his_part}. and\na number of my own,\n1 to 254, not {his_last}\nmask  {mask}",
+		"wrong_address_and_mask_pc1": "me  {his_part}. and\na number of my own,\n1 to 254, not {his_last}\nmask  {mask}",
+		"pc1_to_router": "me  {in_part}. and\na number of my own,\n1 to 254, not {in_not}\nmask  255.255.255.0\ngateway  {inside_now}",
+		"ping_name_first": "ping stadsnat.example",
+		"eth1_in_the_way": "router {far}\nboth fields empty",
+		"same_address_router": "router {near}\n{router_ip}\nmask  {mask}",
+		"eth0_too_wide": "router {near}\n{router_ip}\nmask  {mask}",
+		"wrong_network_eth1": "router {far}\n{far_gw}\nmask  255.255.255.0",
+		"nat_off_ping": "ping {gateway}",
+		"nat_on_ping": "ping 198.51.100.10",
+		"pc1_no_address": "me  {in_part}. and\na number of my own,\n2 to 254, not 20\nmask  255.255.255.0\ngateway  {inside}",
+		"internet_wrong_fixed": "router, internet side\n{address}\nmask  {mask}\ngateway  {gateway}",
+		"wrong_dns": "DNS  {dns}"
+	},
+	"work": {
+		"same_pc": {
+			"task": "Give your PC another address",
+			"where": "Click your monitor to sit down. {who}'s machine and your own PC both have the address {machine}, so your PC can't reach the server. In Network settings, set IP address to {free_ip}, leave the rest as it is, and press Apply."
+		},
+		"same_server": {
+			"task": "Give the server another address",
+			"where": "Click the server and use the little screen at the front. {who}'s machine and the server both have the address {machine}, so your PC can't reach the server's page. Set the server's address to {free_ip}, leave the rest as it is, and press Apply. Connect to that address from now on."
+		},
+		"same": {
+			"task": "Give {who}'s machine its own address",
+			"where": "Click your monitor to sit down. The address {machine} is also the address of {twin}. In the Server window, pick {who}'s machine and press Change. Type an address nobody has, for example {free_ip}, and press Save."
+		},
+		"door": {
+			"task": "Add a rule for {who}",
+			"where": "Click the router, then From outside. Fill in New rule: {door}. Came in at {at}, {at_name}. Destination {machine}, {his} machine. Action Allow. Then press Add rule."
+		},
+		"door_change": {
+			"task": "Change rule {rule_no} for {who}",
+			"where": "Click the router, then From outside. {rule_says} Press Edit at rule {rule_no}, {changes}."
+		},
+		"door_remove": {
+			"task": "Take away rule {rule_no}",
+			"where": "Click the router, then From outside. Rule {good_no} is right for {who}, but it is never reached. Rule {rule_no} takes {rule_port} first and {rule_does}. Press Remove at rule {rule_no}."
+		},
+		"door_open": {
+			"task": "Take away rule {rule_no}",
+			"where": "Click the router, then From outside. Rule {good_no} lets in {who}. Rule {rule_no} lets in everybody else too, to the same machine. Press Remove at rule {rule_no}."
+		},
+		"door_move": {
+			"task": "Move rule {good_no} up",
+			"where": "Click the router, then From outside. Rule {good_no} is right for {who}, but it is never reached. Rule {rule_no} takes {rule_port} first and {rule_does}. Press the up arrow at rule {good_no} until it stands above rule {rule_no}."
+		},
+		"ask_failed": {
+			"task": "It did not work for {writer}",
+			"where": "Click your monitor to sit down. The last try ended like this: {failed}. Open Mail and the newest mail from {writer}, and press Why. When it is put right, press \"{try_button}\" again."
+		},
+		"name_failed": {
+			"task": "Point {who}'s name to the right address",
+			"brief": "Per never got to our router. Press Why under his mail, or type nslookup {host} in the command prompt, and compare that address with ours.",
+			"brief_task": "Find out where Per ended up",
+			"where": "Click your monitor to sit down. {host} leads to an address that is not ours. Open Mail and the newest mail from {writer}, and press \"Point {host} to {point}\". Then ask {him} again."
+		},
+		"machine": {
+			"brief": "{who} needs a machine on the server, and it has to be running. How big it should be is on the yellow note. Use the Server window on your PC.",
+			"task": "Make a machine for {who}",
+			"where": "Click your monitor to sit down. In the Server window, connect to {server} and press New machine. Use the numbers on the yellow note and pick {who} under For. Press Make it, then Start."
+		},
+		"owner": {
+			"task": "Mark the machine as {who}'s",
+			"where": "Click your monitor to sit down. In the Server window, pick {machine_name}. It is big enough for {who}, but the list does not say it is {who}'s. Press Change, pick {who} under For, then press Save."
+		},
+		"small": {
+			"task": "{who}'s machine is too small",
+			"where": "Click your monitor to sit down. In the Server window, pick {who}'s machine and {to_change}. It needs {memory} MB of memory and {disk} GB of disk. {size_why} Press Save, then Start."
+		},
+		"off": {
+			"task": "Start {who}'s machine",
+			"where": "Click your monitor to sit down. In the Server window, pick {who}'s machine and press Start."
+		},
+		"second": {
+			"task": "The second address on the router",
+			"where": "Click the router, then Internet. Under Second address, type {extra}, the one Gästrike Stadsnät gave us. Then press Apply."
+		},
+		"gittan_door": {
+			"task": "Add a rule for Gittan",
+			"where": "Click the router, then From outside. Fill in New rule: Port 80, TCP. Came in at {at}, {at_name}. Destination {machine}, her machine. Action Allow. Then press Add rule."
+		},
+		"zeb_door": {
+			"task": "Add a rule for Zeb",
+			"where": "Click the router, then From outside. Fill in New rule: Port 28500, UDP. Came in at {at}, {at_name}. Destination {machine}, his machine. Action Allow. Leave Source empty, so his friends get in too. Then press Add rule."
+		},
+		"tomas_door": {
+			"brief": "The router needs a rule for Tomas, and it has to be stricter than the others: his office gets in and nobody else. His mail says how the copy comes in and from which address.",
+			"task": "Add a rule for Tomas",
+			"where": "Click the router, then From outside. Fill in New rule: Source {only_from}, his office. Port 22, TCP. Came in at {at}, {at_name}. Destination {machine}, his machine. Action Allow. Then press Add rule."
+		},
+		"ingegerd_door": {
+			"brief": "The router needs a rule for the photos. People will come to the port on the leaflets, and the pages are on another port on the machine. Per wrote both in his mail.",
+			"task": "Add a rule for the photos",
+			"where": "Click the router, then From outside. Fill in New rule: Port 8080, TCP. Came in at {at}, {at_name}. Destination {machine}, her machine, and 80 in the field Port there. Action Allow. Then press Add rule."
+		},
+		"name": {
+			"brief": "The rule is right, but {host} leads to a different address. That is put right under the mail from {writer}.",
+			"task": "Point {who}'s name to the right address",
+			"where": "Click your monitor to sit down. Open Mail and the newest mail from {writer}. Press \"Point {host} to {point}\". The rule is for that address, so the name has to lead there too."
+		},
+		"gittan_name": {
+			"task": "Point Gittan's name to the right address",
+			"where": "Click your monitor to sit down. Open Mail and the newest mail from Gittan. Press \"Point {host} to {point}\". The rule is for that address, so her name has to lead there too."
+		},
+		"tomas_name": {
+			"brief": "The rule is there. Now look at where the name {host} leads, and compare it with the address the rule is for. The button that changes a name is under its owner's newest mail.",
+			"brief_task": "See where Tomas's name leads",
+			"task": "Point Tomas's name to the right address",
+			"where": "Click your monitor to sit down. The rule is right, but {host} still leads to our other address. Open Mail and the newest mail from Tomas, and press \"Point {host} to {point}\"."
+		},
+		"ingegerd_name": {
+			"brief": "Everything we can see from in here looks right. Let Per try. The button is under his mail.",
+			"task": "Ask Per to look",
+			"where": "Click your monitor to sit down. Open Mail and press \"{try_button}\" in the mail from Per. If it stops, press Why. To see where the name leads, type nslookup {host} in the command prompt."
+		},
+		"ask": {
+			"brief": "Everything we can see from in here looks right. Let {writer} try. The button is under the newest mail.",
+			"task": "{try_button}",
+			"where": "Click your monitor to sit down. Open Mail and press \"{try_button}\" in the newest mail from {writer}. If it stops, press Why. It shows how far it got."
+		}
+	},
+	"visitors": {
+		"micke_22": "Micke's own login",
+		"micke_80": "visitors to Micke's forum",
+		"gittan_80": "visitors to Gittan's page",
+		"zeb_28500": "Zeb and his friends",
+		"tomas_22": "Tomas's nightly copy",
+		"ingegerd_8080": "visitors to Ingegerd's photos"
+	},
+	"hints": {
+		"same_pc": "{who}'s machine has the same address as your own PC, {machine}, so the PC can't get to the server any more. Change the PC instead: in Network settings, give it {free_ip}. Nobody has that one.",
+		"same_server": "{who}'s machine has the same address as the server itself, {machine}, so your PC can't open the server's page any more. Go to the little screen at the front of the server and give it {free_ip}. Nobody has that one. Then connect to that address from your PC.",
+		"same": "{who}'s machine has the address {machine}, and so does {twin}. What is sent there can end up at either of them, so one has to change. In the Server window, pick {who}'s machine, press Change and give it {free_ip}. Nobody has that one.",
+		"door_change": "{rule_says} {rule_why} Press Edit at rule {rule_no}, {changes}.",
+		"door_remove": "Rule {good_no} is right, but the router never gets that far. Rule {rule_no} takes {rule_port} first and {rule_does}. Nobody needs rule {rule_no} any more, so press Remove there.",
+		"door_open": "Rule {good_no} is the right one for {who}. But rule {rule_no} lets anybody in to the same machine. Press Remove at rule {rule_no}.",
+		"door_move": "Rule {good_no} is right, but the router never gets that far. Rule {rule_no} takes {rule_port} first and {rule_does}. That one may be there for somebody else, so leave it. Press the up arrow at rule {good_no} until it stands above rule {rule_no}.",
+		"ask_failed": "That try didn't work. {failed}. Open the mail from {writer} and press Why. It shows where it stopped, and what to check.",
+		"name_failed": "Per couldn't get in, and the fault isn't in here. {host} leads to an address that isn't ours. Open his mail and press \"Point {host} to {point}\".",
+		"owner": "There's a machine called {machine_name} that would do for {who}, but it's down as {stray_owner}. In the Server window, pick it, press Change, and choose {who} under For. You don't have to make a new one.",
+		"tomas_ask": "The machine's there, the rule only lets in his office, and he has the right address. Ask him to try. There's a button for it in his mail.",
+		"machine": "{who} needs a machine. In the Server window, press New machine. Choose Barkbåt, {memory} MB and {disk} GB, give it an address nobody else has, and pick {who} under For, so we know whose it is.",
+		"small": "That machine's too small for {who}. It needs {memory} MB of memory and {disk} GB of disk. {size_why} {give_more} A disk can only get bigger, never smaller.",
+		"off": "{who}'s machine is there. It's off, so start it.",
+		"door": "The router has no rule that lets {who} in. On its From outside page, make one that allows {door} at {at}, {at_name}, to {machine}.",
+		"name": "Everything's right in here. What's left is the name. {host} leads to a different address from the one in the rule. The button in the mail from {writer} points it to {point}.",
+		"ask": "I can't see anything wrong from here. Open the mail and ask {writer} to try. If it stops, press Why.",
+		"gittan_door": "On the router's From outside page, make a rule for port 80 that comes in at {at}, {at_name}, and goes to {machine}. You can copy Micke's rule for 80 and change those two things.",
+		"zeb_door": "On the router's From outside page, make one new rule: {door}, from anyone, coming in at {at}, to {machine}. Choose UDP. The same number on TCP is another port, and the game doesn't use it.",
+		"tomas_door": "On the router's From outside page, copy Micke's rule for 22 and change three things. It lets in {only_from} and nobody else. It comes in at {at}, because 22 on the other address is Micke's. And it goes to {machine}.",
+		"tomas_name": "The rule's right. But {host} still leads to our other address, and 22 there is Micke's. There's a button in the mail from Tomas that points the name to {point}.",
+		"ingegerd_door": "On the router's From outside page, make a rule for 8080, because that's what's on the leaflets. On the machine it's 80, and the rule has a field for that, called Port there. It lets in anyone, at {at}, and leads to {machine}.",
+		"ingegerd_name": "Everything's right in here. Ask Per to look. If it stops before it even gets here, type nslookup hembygden.example in the command prompt and see where the name leads.",
+		"second": "The rule's fine. It's for our second address, {extra}, but the router doesn't have that as its second address yet. On its Internet page, set Second address to {extra}."
+	},
+	"remarks": {
+		"thanked": "{who} has answered your mail about it, too. It's on your PC.",
+		"net_told": "The customers know about it from your mail.",
+		"net_untold": "Nobody has told the customers, so don't be surprised if somebody writes.",
+		"swapped_now_minded": "The new boxes are in, and every cable is back in the port it had. The customers can get in again. But nobody had told them it would be off, and somebody has already written. The new switch and router can do more than the old ones, but you haven't told them to do anything yet.",
+		"swapped_tonight_minded": "The swap is done. Everything was running again at {back}, and every cable is back in the port it had. But nobody had told the customers it would be off, and somebody noticed. The new switch and router can do more than the old ones, but you haven't told them to do anything yet.",
+		"parts_now_minded": "The server found the new parts, and all the customers' machines came up by themselves. But nobody had told the customers it would be off, and somebody has already written.",
+		"parts_tonight_minded": "The parts are in. The server was running again at {back}, and all the customers' machines came up by themselves. But nobody had told the customers it would be off, and somebody noticed.",
+		"moved_now_minded": "It's on the wall and it's running. But nobody had told the customers it would be off, and somebody has already written.",
+		"moved_tonight_minded": "The server's on the wall. It was running again at {back}. But nobody had told the customers it would be off, and somebody noticed.",
+		"trace": "There's a slip of paper on your bench now, the trace. It shows the way your ping took, and where it stopped if it did. When something won't answer, start there.",
+		"ahead": "You're ahead of me. That cable belongs there too, so leave it in.",
+		"skipped": "You went home last night without doing anything. That's allowed. We go on from where you stopped.",
+		"WRONG_MACHINE_none": "{He} got in, but ended up on {owner}'s machine. There is no machine for {who} yet, and {host} still leads to {leads_to}. Make the machine first, then see to the rule and the name.",
+		"night_light": "There it is. Yours is the only light on the whole street.",
+		"night_stopped": "Quiet again, and dark. You switched it off, so nobody gets in now.",
+		"night_rang_out": "That was Micke. He can see that it's down, so he'll call again.",
+		"night_rang_out_last": "Micke again. He'll have to wait. Get it working first, then phone him.",
+		"night_rang_out_works": "That was Micke. He saw it go down.",
+		"night_surge": "That was stupid, and half of it was me. There's a man out there working on the line. I can hear him swearing, so he's alive. The strip has two cords, mine and its own. Its own is still plugged into the wall.",
+		"night_surge_back": "You put the strip's own plug back in the wall. There's a man out there working on the line, and he got our current. I can hear him swearing, so he's alive.",
+		"night_surge_back_told": "You put the strip's own plug back in the wall, and the man on the line got our current. I can hear him swearing, so he's alive.",
+		"night_wall_out": "That's the one. Let it lie there, and keep your fingers off the pins. They're live when the generator runs.",
+		"night_spared": "There it is. Yours is the only light on the whole street. And you pulled the strip's own plug out of the wall. I never thought of that. With it in, our current would have gone out on the street, and there's a man up a pole out there, working on the line. Don't touch the pins on that plug. They're live now.",
+		"night_surge_again": "It stopped. The strip is plugged into the wall.",
+		"night_tripped": "Hear that? It switched itself off. {watts} watts is more than it can give. Nothing's broken.",
+		"swapped_tonight": "The swap went fine. Everything was running again at {back}, and every cable is back in the port it had. The customers get in just like before. The new switch and router can do more than the old ones, but you haven't told them to do anything yet.",
+		"swapped_now": "That went fine. Every cable is back in the port it had, and the customers get in just like before. The new switch and router can do more than the old ones, but you haven't told them to do anything yet.",
+		"parts_tonight": "It all went well after you left. The new parts are in, and the customers were back by {back}.",
+		"parts_now": "That went well. The server found the new parts, and all the customers' machines came up by themselves.",
+		"moved_tonight": "The server's on the wall. It was running again at {back}, and all the customers' machines came up by themselves.",
+		"moved_now": "It's on the wall and it's running. All the customers' machines came up by themselves.",
+		"WRONG_MACHINE": "{He} got in, but ended up on somebody else's machine. Look at where the rule leads, and which address {host} leads to.",
+		"OPEN_TO_STRANGERS": "He got in. So did I, and I'm not him. Look at who that rule is for.",
+		"NAME_POINTS_ELSEWHERE": "{who}'s name leads to {leads_to}, and that isn't an address our router answers to. {ours_are}. Press Why to see where it stopped.",
+		"first_try_name": "{He} never got here. Nothing knocked on our router at all. Press Why and see where {he} ended up.",
+		"first_try": "That didn't get all the way. Something in here isn't right yet. Press Why and see how far {he} got. If you want me to say it straight out, press F1.",
+		"wide": "You've opened every port. Now anybody can reach everything on that machine, including what he installs next week. He'll like it. That's not a point in its favour.",
+		"minded": "I did say you should tell them first.",
+		"move_late": "The move took longer than I said. My screws were too short for that wall, and I found that out with the server already unplugged. I had to go home for longer ones. It was running again at twenty to four, not half past eleven.",
+		"move_late_missed": "Tomas copies at two, so he missed a night. That's my fault, not the server's. If he'd been told, he could have started the copy by hand.",
+		"month_short": "{month} ended {month_left} short. The bills are much the same every month, so what we need is more customers.",
+		"zeb_paid": "Zeb has paid. I didn't think he would.",
+		"net_done": "The customers get in, and nothing on the server can get to us. From outside it looks exactly like yesterday. That's how you know it's done well.",
+		"net_beside": "Right now {machine} can't reach {pc}, but only because their addresses are on different networks. They're still in the same VLAN. If somebody on that machine changes its address, they can reach us again."
+	}
+}

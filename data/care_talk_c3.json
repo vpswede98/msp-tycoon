@@ -1,0 +1,118 @@
+{
+	"c3": {
+		"phone_clinic": {
+			"who": "Kvarnbackens Tandvård",
+			"number": "070-174 06 18",
+			"calling": "You call the clinic. It takes a while before anybody picks up.",
+			"opening": [
+				"Kvarnbackens Tandvård. It's only the cleaner."
+			],
+			"say": [
+				{
+					"id": "plug",
+					"you": "Have you just pulled out a plug?",
+					"answer": [
+						"How can you know that?",
+						"Wait. I will put it back. Excuse me."
+					],
+					"before": "vacuum_down_phone",
+					"after": "plug_in_phone",
+					"ends": true
+				},
+				{
+					"id": "right",
+					"you": "Is everything all right there?",
+					"answer": [
+						"Yes. The others have gone home, and I have only the waiting room left."
+					]
+				},
+				{
+					"id": "cupboard",
+					"you": "Is the light on in the cupboard?",
+					"answer": [
+						"The light is on. One of the boxes is asleep. The others are awake."
+					]
+				}
+			],
+			"card": {
+				"back": "The lamp in the window is green again. Nobody at the clinic had called.",
+				"back_4": "The red lamp in the window has gone out. Nobody at the clinic had called.",
+				"forgot": "The plug is back in at the clinic. The lamp in the window is still red."
+			}
+		},
+		"phone_birgitta": {
+			"who": "Birgitta Åslund",
+			"ringing": "Somebody is calling.",
+			"not_answered": "They hung up. Click the phone to call them back.",
+			"opening": [
+				"Good morning. It is Birgitta at Kvarnbacken.",
+				"Nothing works. Again."
+			],
+			"say": [
+				{
+					"id": "since",
+					"you": "Since when?",
+					"answer": [
+						"I came at ten to seven, and it was already like this. When I went home on Friday everything worked. I put a tick in my notebook every evening when it does, and Friday has one."
+					]
+				},
+				{
+					"id": "plug",
+					"you": "Can you look in the cupboard, and see if every plug is in?",
+					"answer": [
+						"Wait, I will look.",
+						"One of them lies on the floor. I have put it back in. Now there are lamps on that box again.",
+						"I will let the first patient in now. Thank you for your help. Goodbye."
+					],
+					"ends": true
+				}
+			]
+		},
+		"phone_micke": {
+			"lamp_opening": [
+				"tja! did you find it? i put it on the counter."
+			],
+			"lamp": {
+				"hangs": {
+					"you": "It hangs in our window now. You can see it from the street.",
+					"answer": "it does? bengan's going to drive past and look. he'll say it's his."
+				},
+				"ring": {
+					"you": "You still get to call. It only shows us that something has stopped.",
+					"answer": "good. then i ring, and you already know, and i say it anyway."
+				}
+			}
+		},
+		"pages": {
+			"lamp_note": {
+				"title": "A note from Micke",
+				"lines": [
+					"that's the start lamp. green doesn't work on the last one, that was bengan. but red has always worked",
+					"the other three do both",
+					"can you see it from the street? can it do that thing where it goes red before i ring? do i still get to ring?",
+					"micke"
+				]
+			},
+			"watch": {
+				"title": "Watch",
+				"lamp": "Lamp {no}",
+				"from": "Ask from",
+				"to": "Address",
+				"ask": "Ask for",
+				"ping": "ping",
+				"tcp": "TCP port",
+				"port": "Port",
+				"label": "On the tape",
+				"set": "Save",
+				"clear": "Stop asking",
+				"states": {
+					"ok": "Answers.",
+					"ok_4": "Answers. The green one is broken.",
+					"no": "No answer.",
+					"dark": "The lamp hears nothing from the server. The server is off, or the server or our office has no internet.",
+					"empty": "Not used."
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,431 @@
+{
+	"rolf": {
+		"name": "Rolf",
+		"door": {
+			"first": [
+				"Are you the computer people? Good. Rolf Westin, Grönåsens Såg. I've got something for you.",
+				"This sat on the wall at my sawmill. It's called a switch, they tell me. There's enough sawdust in it to plant potatoes.",
+				"The computer out in the saw house loses the orders. They're on the screen, then they're gone, then they're back, and when the lad needs them they're gone again. So he runs across the yard with a piece of paper, forty times a day."
+			],
+			"again": ["Ask, if there's something you want to know. If not, come out to the sawmill and have a look."]
+		},
+		"say": [
+			{
+				"id": "which",
+				"you": "When did it start?",
+				"answer": [
+					"When we moved the computer. It used to stand in the shed, and it got every order there. Then we built the new saw house on the far side of the yard, and over there it loses them.",
+					"So I bought a new switch, 890 kronor including the man who put it up. When he was done he told me there was nothing wrong with the old one. He sent the bill all the same. The one in the bag is the old one."
+				]
+			},
+			{
+				"id": "far",
+				"you": "How far is it to the saw house?",
+				"answer": ["Across the yard. A hundred metres? No, more. I bought the biggest drum of cable they had, and there was only a bit left."]
+			},
+			{
+				"id": "look",
+				"you": "Can I come and look tonight?",
+				"answer": [
+					"Come now, or any evening you like. I'm driving home now, and I live across the road from the sawmill. We stop the saw at four, and before that you can't hear yourself think.",
+					"Eva at the dentist's says you take 450 an hour. That'll do."
+				],
+				"ends": true
+			},
+			{
+				"id": "mill_when",
+				"you": "When does the list go away?",
+				"answer": ["Any time. Morning or evening, rain or sun, whether the saw is running or not. Stand there for ten minutes and you'll see it go and come back. The computer in here has the list all day long."]
+			},
+			{
+				"id": "mill_same",
+				"you": "What did you change when you moved the computer?",
+				"answer": ["Nothing. It's the same computer, and it had the same settings in the shed. All I did was pull a new cable, because the old one only went as far as the shed."]
+			},
+			{
+				"id": "half",
+				"you": "I can put a switch half way over, in the box on the shed wall. It's two hours' work, at 450 an hour.",
+				"answer": [
+					"The old one will do for that, I suppose. Then it costs me 900 kronor and nothing else. Good.",
+					"But there's a catch with everything that's cheap. What's the catch?"
+				]
+			},
+			{
+				"id": "worse_lightning",
+				"you": "It's still copper between the houses. If lightning strikes close by, it can break what the cable is plugged into.",
+				"answer": ["It strikes here most summers. Good thing you said so. Now I know what I'm paying for."],
+				"ends": true
+			},
+			{
+				"id": "worse_box",
+				"you": "It's one more box that can stop, and that one sits outdoors.",
+				"answer": ["Then I know where to look first. Go ahead."],
+				"ends": true
+			},
+			{
+				"id": "worse_nothing",
+				"you": "There isn't one that I know of.",
+				"answer": ["There's always one. I'll write down that you said so."],
+				"ends": true
+			},
+			{
+				"id": "fibre",
+				"you": "I can put fibre between the houses. The parts cost {fibre_price}, and it's two hours' work, at 450 an hour.",
+				"answer": [
+					"{fibre_price} for a thread of glass.",
+					"It's a long yard, and we have thunder most summers. What do I get for it that I don't get from copper?"
+				]
+			},
+			{
+				"id": "gain_lightning",
+				"you": "Lightning can't follow it. Glass doesn't carry electricity.",
+				"answer": ["I've lost a telephone and a freezer to lightning. Order it, and put it on the bill."],
+				"ends": true
+			},
+			{
+				"id": "gain_length",
+				"you": "It still works at 500 metres. Copper is made for 100.",
+				"answer": ["The yard isn't going to get any bigger. But if that's what it takes, order it and put it on the bill."],
+				"ends": true
+			},
+			{
+				"id": "copper",
+				"you": "I can put up a new cable of the same kind. The drum costs {drum_price}, and it's two hours' work, at 450 an hour.",
+				"answer": [
+					"One more like the one I've got. Well, you're the one who knows about these things.",
+					"If it doesn't help, I'm not paying for it."
+				],
+				"ends": true
+			},
+			{
+				"id": "other_way",
+				"you": "I've thought about it again. I'd rather do it another way.",
+				"answer": ["Then tell me what it costs. I haven't paid for anything yet."]
+			},
+			{
+				"id": "count_lost",
+				"you": "I sent {lost_sent} pings between the office and the saw house. {lost_back} of them came back.",
+				"answer": [
+					"{lost_sent} out and only {lost_back} home. If I lost planks like that, I'd have been out of business in a month.",
+					"The lad's been telling me the same thing for months, only without the numbers."
+				]
+			},
+			{
+				"id": "will_test",
+				"you": "I'll test it.",
+				"answer": ["Do that. I'm not going anywhere."]
+			},
+			{
+				"id": "count_all",
+				"you": "I sent {sent} pings over the yard, and {back} came back.",
+				"answer": [
+					"{sent} out and {back} home. That I understand. I count planks all day.",
+					"Now I just want to see it with my own eyes."
+				]
+			},
+			{
+				"id": "count_both",
+				"you": "Before I mended it I sent {lost_sent} pings over the yard, and {lost_back} came back. Now I sent {sent}, and {back} came back.",
+				"answer": [
+					"{lost_back} of {lost_sent}, and now {back} of {sent}. That I understand. I count planks all day.",
+					"Now I just want to see it with my own eyes."
+				]
+			},
+			{
+				"id": "too_long",
+				"you": "The cable was too long. Copper is made for a hundred metres, and yours is {yard}.",
+				"answer": ["Too long. They didn't say a word about that in the shop, and I paid for every metre of it."]
+			},
+			{
+				"id": "did_old",
+				"you": "I cut it in two at the shed and put your old switch between the halves. Now each half is well under a hundred metres.",
+				"answer": ["So the old one was good enough all along. And I paid 890 kronor for a new one."],
+				"ends": true
+			},
+			{
+				"id": "did_new",
+				"you": "I cut it in two at the shed and put a new {box_kind} between the halves. Now each half is well under a hundred metres.",
+				"answer": ["My old switch was lying on the desk. But a new thing lasts longer, I suppose."],
+				"ends": true
+			},
+			{
+				"id": "did_fibre",
+				"you": "I put in fibre instead. It works at 500 metres, and it's {yard} across your yard.",
+				"answer": ["Then I could build the next saw house three times as far away. I won't."],
+				"ends": true
+			},
+			{
+				"id": "works_now",
+				"you": "It works now. Does it matter what it was?",
+				"answer": ["It matters to me. I paid for that cable, and for a new switch. So what was it?"]
+			},
+			{
+				"id": "too_long_new",
+				"you": "The cable was too long. Copper is made for a hundred metres, and yours is {yard}.",
+				"answer": [
+					"So the new one was too long as well."
+				]
+			},
+			{
+				"id": "counted",
+				"you": "Yes. I should have worked out the length first.",
+				"answer": [
+					"Then I'm not paying for that one. I've paid for every metre of the old one already."
+				]
+			},
+			{
+				"id": "worth_trying",
+				"you": "Yes. It was worth trying.",
+				"answer": [
+					"I don't mind, as long as I'm not paying for it. It didn't help."
+				]
+			},
+			{
+				"id": "storm_new",
+				"you": "I can put in a new {new_kind} for {new_price}. It can happen again the next time lightning strikes close by.",
+				"answer": [
+					"I'll remember you said so. Put a new one in."
+				],
+				"ends": true
+			},
+			{
+				"id": "storm_new_glass",
+				"you": "I can put in a new {new_kind} for {new_price}. I'll pull the old black cable out as well, because that's the way it came in.",
+				"answer": [
+					"I'll remember you said so. Put a new one in."
+				],
+				"ends": true
+			},
+			{
+				"id": "storm_new_pulled",
+				"you": "I can put in a new {new_kind} for {new_price}. The old black cable is out now, so it can't come in that way again.",
+				"answer": [
+					"I'll remember you said so. Put a new one in."
+				],
+				"ends": true
+			},
+			{
+				"id": "storm_fibre",
+				"you": "I can put in fibre instead. The parts cost {fibre_price}, and lightning can't follow glass.",
+				"answer": [
+					"I've lost a telephone and a freezer to lightning before, and now this. Order it."
+				],
+				"ends": true
+			},
+			{
+				"id": "again_can",
+				"you": "It could. There's still copper between the houses.",
+				"answer": [
+					"Then I know who to ring."
+				],
+				"ends": true
+			},
+			{
+				"id": "again_no",
+				"you": "Not that way. There's no copper plugged in between the houses now.",
+				"answer": [
+					"Good. The lad can have the old cable. He wants to tie up his boat with it."
+				],
+				"ends": true
+			},
+			{
+				"id": "again_old",
+				"you": "It could, as long as the old black cable is plugged in. It should come out at both ends.",
+				"answer": [
+					"Then pull it out before you go. It doesn't do anything there."
+				],
+				"ends": true
+			},
+			{
+				"id": "again_who",
+				"you": "Nobody can promise anything about lightning.",
+				"answer": [
+					"No. But I had to ask."
+				],
+				"ends": true
+			}
+		],
+		"mill": {
+			"first": [
+				"This is the office. The orders come in over the internet to the computer here, and the order list is on it.",
+				"There's another computer in the saw house, on the far side of the yard. It's supposed to show the same list. Go over and look at it. The list is there, and then it isn't.",
+				"The black cable goes between them, out through the wall here, past the shed and in over there. I put it up myself. There's a box on the shed wall with a socket in it. The computer had its power from there when it stood in the shed, and there it got every order.",
+				"The old switch is on the desk, if you want it for anything."
+			],
+			"waiting": [
+				"It's still the same over there. The list comes and goes."
+			],
+			"low_fibre": [
+				"And that glass thread is lying in my yard. I drive the tractor there at six in the morning.",
+				"I'll hang it up myself before I start the tractor. I've got the ladders."
+			],
+			"parts_here": ["There's something here from Datorhallen. I haven't opened it."],
+			"new_cable": ["It's a nice new cable. The list comes and goes just like before."],
+			"gone": ["Now there's nothing on the screen over there at all. Before, the list was there some of the time."],
+			"no_internet": ["The computer here in the office says it has no internet. That's how the orders come in, so now nobody gets them."],
+			"is_it_done": ["You've got sawdust on your knees. Is it done?"],
+			"can_you_test": [
+				"You've got sawdust on your knees, so I suppose you're done. The man who put up the new switch said that he was, too. The list was there when he left, and gone before he was out on the road.",
+				"Can you test it in some way, so I have more than your word for it?"
+			],
+			"tested_yet": ["Did you find a way to test it?"],
+			"how_did_it_go": ["Well? How did the test go?"],
+			"you_show": "It's done. Go and look at the list.",
+			"mended": [
+				"Now I've been over there. I stood there for a quarter of an hour, and the list stayed where it was.",
+				"What was wrong with it?"
+			],
+			"walks": "Rolf walks over to the saw house and stands there for a while.",
+			"walks_short": "Rolf walks over to the saw house.\n\nHe's back after a few minutes.",
+			"what_was_it": ["The list is still there. So what was wrong with it?"],
+			"stayed": ["The computer should have stayed in the red shed."],
+			"stayed_cat": ["The computer should have stayed in the red shed, with the cat."],
+			"what_did_you_do": ["So what did you do about it?"],
+			"after": ["That's all for tonight."],
+			"bill": [
+				"Send me the bill for the two hours. I pay ten days after it comes, and never on a weekend."
+			],
+			"bill_parts": [
+				"Send me the bill, for the two hours and the parts. I pay ten days after it comes, and never on a weekend."
+			],
+			"other_evening": [
+				"The list is where it should be. The lad sweeps the yard now. He says he liked it better when he got to run."
+			],
+			"off": ["Something's wrong again. It worked until you were here the last time. Have a look at it."],
+			"off_new_pc": ["The new computer in the saw house gets no orders. I put it in myself, and gave it the same numbers as the one in here. Have a look at it."],
+			"new_pc_works": ["There they are, the orders. So my numbers weren't right after all. Now the lad can sit down."],
+			"drove_after_all": ["So you do have a car."],
+			"still_asks_fibre": ["You said {fibre_price} for a thread of glass. I still don't know what I get for it that I don't get from copper."],
+			"still_asks_half": ["You want to put a switch in the box on the shed wall. You still haven't told me what the catch is."],
+			"look_round": [
+				"Look at anything you like. Nothing's locked, and the saw is off."
+			],
+			"storm_first": [
+				"It struck behind the shed, and the lamps in here blinked. They came back at once, so it isn't the fuses. I've looked.",
+				"I haven't touched anything. The cables are where you left them."
+			],
+			"storm_list": [
+				"There's still nothing on the screen in the saw house."
+			],
+			"storm_internet": [
+				"The computer here in the office still says it has no internet."
+			],
+			"storm_mended": [
+				"I've been over there again. I stood there for a quarter of an hour, and the list stayed.",
+				"Will it happen again?"
+			],
+			"storm_bill_both": [
+				"Send me a bill for tonight, the hours and whatever you had to buy."
+			],
+			"storm_bill_part": [
+				"Send me a bill for what you had to buy. Not for the hours. Somebody should have told me what lightning does to that cable."
+			],
+			"storm_bill_none": [
+				"You don't need to send a bill for tonight. Somebody should have told me what lightning does to that cable."
+			],
+			"storm_bill_part_glass": [
+				"Send me a bill for what you had to buy. Not for the hours. Somebody should have pulled that old cable out."
+			],
+			"storm_bill_none_glass": [
+				"You don't need to send a bill for tonight. Somebody should have pulled that old cable out."
+			]
+		},
+		"not_yet": {
+			"comes_and_goes": "The list is there. No, now it's gone. That's what it did before you came.",
+			"gone": "There's nothing on the screen in the saw house.",
+			"internet": "The computer in the office has no internet. Without it there are no new orders to put on the list."
+		},
+		"sends_on": [
+			"The caretaker at Fallåsskolan was here for some planks. They have a whole room full of computers at the school, and every day some of them can't get on the internet. I gave her your number."
+		],
+		"kinds": {
+			"s8": "switch",
+			"r5": "router"
+		}
+	},
+	"phone_rolf": {
+		"who": "Rolf Westin",
+		"ringing": "It's ringing.",
+		"not_answered": "He hung up. Click the phone to call him back.",
+		"when": {
+			"today": "this afternoon",
+			"yesterday": "yesterday afternoon",
+			"weekday": "on {weekday}",
+			"later": "the other week"
+		},
+		"opening": {
+			"hit": "Rolf Westin at the sawmill. We had thunder here {when}, and it struck right behind the shed. It's over, but it broke something.",
+			"spared": "Rolf Westin at the sawmill. We had thunder here {when}, and it struck right behind the shed. It's over, and nothing of mine is broken, so you don't have to come out.",
+			"cold": "Thunder in {month}. I've lived here for 61 years and never heard that.",
+			"neighbour": "My neighbour's telephone is dead, and so is his computer. I went over to the saw house to see how bad it was, and the list was still on the screen.",
+			"no_list": "Now there's no list in the saw house at all. It doesn't come and go. It's gone.",
+			"no_internet": "Now the computer in the office has no internet, so nobody gets any orders.",
+			"neither": "Now there's no list in the saw house, and the computer in the office has no internet.",
+			"told_lightning": "You told me this could happen, and I said yes to it. So come and put it right, and I'll pay for your time.",
+			"told_box": "You told me it was one more box that could stop. You didn't tell me what lightning does to it.",
+			"told_nothing": "I asked you what the catch was, and you said there wasn't one that you knew of. I wrote that down.",
+			"told_nobody": "Nobody told me that lightning could do that.",
+			"told_glass": "And you told me that lightning can't follow glass.",
+			"glass_told": "You told me that lightning can't follow glass. Is that what saved my list?",
+			"glass_length": "You told me how far that glass thread reaches. Is it good against lightning as well?",
+			"glass_asks": "Is it that glass thread that saved it?",
+			"told_other": "You told me that lightning can't follow glass, and I said yes to glass. Then you put up something else."
+		},
+		"say": [
+			{
+				"id": "storm_saw",
+				"you": "What did you see when it struck?",
+				"answer": [
+					"The lamps blinked and came back. Then the lad came in and stood there, waiting for a piece of paper."
+				]
+			},
+			{
+				"id": "storm_saw_office",
+				"you": "What did you see when it struck?",
+				"answer": [
+					"The lamps blinked and came back. Then the computer said it had no internet, and I've heard nothing from it since."
+				]
+			},
+			{
+				"id": "storm_come",
+				"you": "I'll come and look.",
+				"answer": [
+					"Good. It's 450 an hour, I know."
+				],
+				"ends": true
+			},
+			{
+				"id": "storm_come_unpaid",
+				"you": "I'll come and look.",
+				"answer": [
+					"Good. If something has to be bought, I'll pay for it. I won't pay for your hours this time."
+				],
+				"ends": true
+			},
+			{
+				"id": "glass_yes",
+				"you": "Yes. There's no copper between your houses for it to follow.",
+				"answer": [
+					"Then it was worth what it cost."
+				],
+				"ends": true
+			},
+			{
+				"id": "glass_left",
+				"you": "Yes. But the old black cable is still plugged in, and that should come out.",
+				"answer": [
+					"Then pull it out the next time you're here. It's no use to anybody now."
+				],
+				"ends": true
+			},
+			{
+				"id": "glass_luck",
+				"you": "Partly. It can come in through the power lines too, so you were lucky as well.",
+				"answer": [
+					"I'll take luck. It's free."
+				],
+				"ends": true
+			}
+		]
+	}
+}

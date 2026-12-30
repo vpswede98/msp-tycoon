@@ -1,0 +1,62 @@
+{
+	"id": "dhcp",
+	"title": "DHCP: addresses handed out by the router",
+	"in_game": "DHCP is the service that hands out addresses. You switch it on in the router and give it a range: a first and a last address.\n\nA machine set to get its address by itself asks when its cable goes in. The router answers with the first address in the range that it has not lent to anyone. The mask and the gateway come with it, and the gateway is the router's own address on that network.\n\nThe range must be on the same network. A router with several networks has a range for each.\n\nThe loan is called a lease. The router only knows about its own leases. It has no idea which addresses you have typed in by hand, and it does not look. If the range covers one of those, two machines can end up with the same address, and neither can be trusted to get its answers.\n\nSo keep the range away from the typed addresses. Low numbers by hand and 100 to 150 for the router is one way to do it.\n\nWith DHCP off, a machine that asks gets nothing, and has no address.",
+	"cisco": {
+		"text": "A Cisco router can be a DHCP server too. You make a pool, which is a named set of settings, and tell it which network to hand out.\n\nYou do not type a range. The pool is the whole network, and you list the addresses to keep out of it. The router leaves its own address out by itself.\n\nBefore it lends an address it pings that address twice, to see if somebody is already there. A lease lasts one day unless you say otherwise.",
+		"commands": [
+			{
+				"cmd": "ip dhcp excluded-address 192.168.1.1 192.168.1.99",
+				"does": "Keeps the first 99 addresses out. These are free to type in by hand. The router then starts at 192.168.1.100."
+			},
+			{
+				"cmd": "ip dhcp pool GARAGE",
+				"does": "Makes a pool called GARAGE and starts work on it."
+			},
+			{
+				"cmd": "network 192.168.1.0 255.255.255.0",
+				"does": "The network whose addresses are handed out."
+			},
+			{
+				"cmd": "default-router 192.168.1.1",
+				"does": "The gateway handed out with each address."
+			},
+			{
+				"cmd": "dns-server 198.51.100.53",
+				"does": "The name server handed out with each address."
+			},
+			{
+				"cmd": "show ip dhcp binding",
+				"does": "Lists the addresses that are lent out."
+			},
+			{
+				"cmd": "show ip dhcp conflict",
+				"does": "Lists addresses that turned out to be in use by somebody else."
+			}
+		]
+	},
+	"linux": {
+		"text": "On Linux DHCP is a program you install. One small one is dnsmasq. It reads its settings from the file /etc/dnsmasq.conf.\n\nIt gives its own address as gateway and name server unless you tell it otherwise. It also pings an address before lending it, and tries another one if it gets an answer.\n\nFor several networks you write one dhcp-range line for each.",
+		"commands": [
+			{
+				"cmd": "dhcp-range=192.168.1.100,192.168.1.150,12h",
+				"does": "Not a command. A line in the file: hand out these addresses, each for twelve hours."
+			},
+			{
+				"cmd": "dhcp-option=option:router,192.168.1.1",
+				"does": "Also a line in the file. It sets the gateway, for when it is a different machine from this one."
+			}
+		]
+	},
+	"left_out": "You switch DHCP on yourself here. Many routers sold for homes come with it already on.\n\nThe game's router never looks before it lends an address. Many real servers ping the address first, and the machine that gets it is meant to look as well, and to turn it down if it is taken. That catches many clashes but not all: a machine that is switched off cannot answer.\n\nIn the game a router lends an address without an end time until you set one. The machine keeps it for as long as its cable is in. When a time is set, the game works as in reality: the machine asks to keep the address before the time is up. A real lease nearly always has an end time from the start.\n\nA real server can also be told to always give a particular machine the same address. In the game you type such an address in by hand.",
+	"read_more": [
+		{
+			"title": "Cisco: setting up a DHCP server, with examples near the end",
+			"url": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-mt/dhcp-15-mt-book/config-dhcp-server.html"
+		},
+		{
+			"title": "The manual page for dnsmasq. Long: search it for dhcp-range",
+			"url": "https://thekelleys.org.uk/dnsmasq/docs/dnsmasq-man.html"
+		}
+	]
+}

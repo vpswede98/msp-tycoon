@@ -1,0 +1,66 @@
+{
+	"id": "guest_network",
+	"title": "A network for guests",
+	"in_game": "People in a waiting room want the internet. They do not need your computers. If their wireless box is plugged into the same network as everything else, they get both. A password on the wireless does not change that. It only decides who comes in, not what they reach once they are there.\n\nSo give the guests a network of their own, with its own addresses, and a rule in the router that says they may go to the internet and nowhere else. The guests' box needs a way to the router that is not shared with your machines. That can be a cable of its own to a port of its own, or a VLAN of its own. A small switch without settings cannot tell guests from others, so everything plugged into it is one network.\n\nWhen you have built it, try it from the guests' side. Can they open a page on the internet? Can they reach any of your machines? No answer is not enough to be sure. A machine may receive what a guest sends and still not be able to answer, for example because it has no gateway. Then the way in is open even though it looks closed. The trace shows how far it went.",
+	"cisco": {
+		"text": "Here the guests have the network 192.168.20.0 and the office has 192.168.1.0. The router stops everything from the guests to the office, and then lets the rest through. This also stops the answers if the office tries to reach something among the guests. The order matters, because the first line that fits decides. Without the last line nothing would pass, since a list ends with a hidden no. If you have more networks inside, each needs its own line that stops the guests, above the last one.",
+		"commands": [
+			{
+				"cmd": "access-list 104 deny ip 192.168.20.0 0.0.0.255 192.168.1.0 0.0.0.255",
+				"does": "Stops everything from the guests to the office."
+			},
+			{
+				"cmd": "access-list 104 permit ip any any",
+				"does": "Lets everything else through, such as the internet."
+			},
+			{
+				"cmd": "interface GigabitEthernet0/2",
+				"does": "Picks the router's port towards the guests."
+			},
+			{
+				"cmd": "ip access-group 104 in",
+				"does": "Uses the list on what comes in through that port."
+			},
+			{
+				"cmd": "end",
+				"does": "Leaves the settings mode. The show commands are given outside it."
+			},
+			{
+				"cmd": "show ip access-lists",
+				"does": "Shows the lines, and how many packets each has caught."
+			}
+		]
+	},
+	"linux": {
+		"text": "On a Linux router the same can be done with nftables. These lines are given to the program nft. They need a table called filter with a chain called forward. Here eth2 is the port towards the guests, and eth0 leads to the internet. The first line lets answers through, so it must stand above the others. With it the office can still reach something among the guests, but the guests cannot start anything towards the office. The last example is for the wireless box itself, if it runs a program called hostapd.",
+		"commands": [
+			{
+				"cmd": "add rule filter forward ct state established,related accept",
+				"does": "Lets answers through, in both directions."
+			},
+			{
+				"cmd": "add rule filter forward iif eth2 oif eth0 accept",
+				"does": "Lets guests go to the internet."
+			},
+			{
+				"cmd": "add rule filter forward iif eth2 drop",
+				"does": "Stops guests from going anywhere else through this router."
+			},
+			{
+				"cmd": "ap_isolate=1",
+				"does": "Not a command. A line in the settings of hostapd. It stops the wireless guests from reaching each other through the box."
+			}
+		]
+	},
+	"left_out": "Many wireless routers have a ready-made guest network. You switch it on, choose a name, and leave the box for access to the local network empty. In the game you build it yourself, so that you see what such a box does.\n\nIn real life guests should also be kept from each other, because you do not know what their machines carry. Many wireless boxes can do that. The game does not. The router itself often has a settings page too. Make sure that guests cannot open it.\n\nReal guest networks often have a limit on speed and a page with rules to agree to. The game has neither.",
+	"read_more": [
+		{
+			"title": "TP-Link: the guest network on one of their routers",
+			"url": "https://www.tp-link.com/us/user-guides/archer-ax20&ax1800_v1/chapter-6-guest-network"
+		},
+		{
+			"title": "Cisco: examples of access lists",
+			"url": "https://www.cisco.com/c/en/us/support/docs/ip/access-lists/26448-ACLsamples.html"
+		}
+	]
+}

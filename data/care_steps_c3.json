@@ -1,0 +1,181 @@
+{
+	"c3": {
+		"steps": {
+			"lamp_ask": {
+				"say": "It was luck that Marja-Leena had turned her light off that night. I don't want to count on that again. I asked Micke for something that can show us when a customer's network stops. It's on the counter at our office.",
+				"ask": "Drive to our office and look at what Micke left on the counter.",
+				"task": "See what Micke has left at our office",
+				"where": "Click the garage door, then click our office on the map. It's on the counter."
+			},
+			"lamp_hang": {
+				"say": "It's the start lamp from Micke's folkrace track. Four lamps, red and green, but the last one has lost its green. The server can switch them, so they can show us what answers and what doesn't.",
+				"ask": "Take it off the counter and hang it on the two hooks in the window.",
+				"task": "Hang the start lamp in the window",
+				"where": "Click the lamp on the counter to pick it up, then click the hooks in the window."
+			},
+			"lamp_watch": {
+				"say": "The lamp's dark because nobody has told the server what to check. It can check four addresses, one for each lamp. Start with the clinic. Their address on the internet is {clinic_ip}.",
+				"ask": "Open Server on the office PC, then Watch. Let lamp 1 ping {clinic_ip}. If the server's page doesn't open here, PC-1 in the garage works too.",
+				"task": "Have a lamp watch the clinic",
+				"where": "Server, then Watch, on the office PC: ping {clinic_ip}. If the server's page doesn't open there, use PC-1 in the garage.",
+				"hints": [
+					"Open Server on the office PC, then Watch. There's one row for each lamp.",
+					"Choose ping for lamp 1 and type {clinic_ip}. Write something short for the tape under it, so we know who it is.",
+					"If the server's page doesn't open on the office PC, use PC-1 in the garage. The same Watch page is there."
+				],
+				"garage_ask": "Open Server on PC-1, then Watch. Let lamp 1 ping {clinic_ip}.",
+				"garage_where": "Click your monitor, then open Server and Watch on PC-1: ping {clinic_ip}.",
+				"garage_hints": [
+					"Open Server on PC-1, then Watch. There's one row for each lamp.",
+					"Choose ping for lamp 1 and type {clinic_ip}. Write something short for the tape under it, so we know who it is."
+				],
+				"private_say": "It's red already. {asked} is a private address, so it only works inside the building it belongs to. From here we have to ask for the clinic's address on the internet, {clinic_ip}.",
+				"private_ask": "Open Watch in the Server window again, and change {asked} to {clinic_ip}.",
+				"private_where": "{asked} can't be reached from here. In the Server window, under Watch, ask for {clinic_ip} instead. The office PC and PC-1 can both do it.",
+				"private_hints": [
+					"Open Watch in the Server window again, and change {asked} to {clinic_ip}.",
+					"If the server's page doesn't open on the office PC, use PC-1 in the garage. The same Watch page is there."
+				],
+				"red_say": "The lamp's red, so the server got no answer from {asked}. A ping to the clinic's router, {clinic_ip}, should get one.",
+				"red_ask": "Open Watch in the Server window and press Why next to the red one. It shows how far the question gets.",
+				"red_where": "In the Server window, under Watch, press Why next to the red one. A ping to {clinic_ip} asks the clinic's router. The office PC or PC-1 can do it.",
+				"red_hints": [
+					"Open Watch in the Server window and press Why next to the red one. It shows how far the question gets.",
+					"The clinic's router answers a ping at {clinic_ip}. You can change what the lamp asks for under Watch.",
+					"If the server's page doesn't open on the office PC, use PC-1 in the garage. The same Watch page is there."
+				],
+				"dark_say": "Still dark. The lamp hears nothing from the server. It's off, or it can't get out to the internet.",
+				"dark_ask": "See that the server in the garage is on and has internet, and that the office has internet too. Then the lamp wakes up by itself.",
+				"dark_where": "The server in the garage has to be on, and both the server and the office need internet. In the Server window, under Watch, Why shows where it stops.",
+				"dark_hints": [
+					"See that the server in the garage is on and has internet, and that the office has internet too. Then the lamp wakes up by itself.",
+					"Open Watch in the Server window and press Why. It shows where the question stops. PC-1 in the garage can open that page too."
+				]
+			},
+			"lamp_try": {
+				"say": "That one works. Pull out our own network cable here and see what it does.",
+				"ask": "Pull our network cable out of the fibre box on the wall. The lamp goes dark, because our office can't reach the server in the garage any more. Then put the cable back. If you'd rather not, go home.",
+				"task": "Try the lamp, if you want to",
+				"where": "Pull the network cable to our router out of the fibre box on the wall, see the lamp go dark, and put the cable back. Or click the calendar and go home.",
+				"hints": [
+					"Pull our network cable out of the fibre box on the wall. The lamp goes dark, because our office can't reach the server in the garage any more. Then put the cable back. If you'd rather not, go home.",
+					"Green means that it answers. Red means that it doesn't. Dark means that the lamp hears nothing from the server.",
+					"The router at the clinic can answer while the card machine behind it is dead. The lamp only knows about the one it asks."
+				],
+				"last_say": "That one works. The fourth lamp has no green, so it stays dark for as long as it gets an answer.",
+				"last_ask": "Pull our network cable out if you like, but the fourth lamp looks the same without it. To see a lamp change, open Watch in the Server window and use one of the first three. If you'd rather not, go home.",
+				"last_where": "The fourth lamp has no green, so it stays dark while it gets an answer. To see a lamp change, use one of the first three, under Watch in the Server window. Or click the calendar and go home.",
+				"last_hints": [
+					"To see a lamp change, open Watch in the Server window and use one of the first three. If you'd rather not, go home.",
+					"Red means that it doesn't answer. On the fourth lamp, dark can mean that it answers, or that the lamp hears nothing from the server. Watch in the Server window says which.",
+					"The router at the clinic can answer while the card machine behind it is dead. The lamp only knows about the one it asks."
+				],
+				"last_dark_say": "Our office can't reach the server in the garage now, so the lamp doesn't know what the server sees. Plug the cable back in, and it watches again.",
+				"last_dark_ask": "Our office can't reach the server in the garage, so the lamp doesn't know what the server sees. Plug the cable back in, and the lamp watches again.",
+				"last_dark_where": "Our office can't reach the server in the garage. Plug the cable back in, and the lamp watches again. It has no green, so it stays dark.",
+				"last_port_say": "The lamp still isn't watching. The cable from the fibre box has to go in the port marked INTERNET on the router.",
+				"last_tried_say": "Now it's watching again. It has no green, so you only see it when it turns red. Go home when you're ready.",
+				"last_tried_ask": "The lamp is watching again, so there's nothing left to do here. Go home when you're ready.",
+				"last_tried_hints": [
+					"The lamp is watching again, so there's nothing left to do here. Go home when you're ready.",
+					"Red means that it doesn't answer. On the fourth lamp, dark can mean that it answers, or that the lamp hears nothing from the server. Watch in the Server window says which."
+				],
+				"dark_say": "Dark now. Our office can't reach the server in the garage, so the lamp doesn't know what the server sees. Plug the cable back in and watch it turn green again.",
+				"dark_ask": "Our office can't reach the server in the garage, so the lamp doesn't know what the server sees. Plug the cable back in and watch the lamp turn green again.",
+				"dark_task": "Put the network cable back",
+				"dark_where": "The lamp is dark because our office can't reach the server in the garage. Plug the cable back in and watch it turn green again.",
+				"port_say": "Still dark. The cable from the fibre box has to go in the port marked INTERNET on the router.",
+				"port_ask": "Move the cable from the fibre box to the port marked INTERNET on our router.",
+				"port_task": "Put the network cable back",
+				"port_where": "The cable from the fibre box is in the wrong port. Move it to the one marked INTERNET on our router.",
+				"tried_say": "There it is, green. Go home when you're ready.",
+				"tried_ask": "The lamp is green, so there's nothing left to do here. Go home when you're ready.",
+				"tried_task": "Go home when you're ready",
+				"tried_where": "The lamp works. Click the calendar and go home.",
+				"tried_hints": [
+					"The lamp is green, so there's nothing left to do here. Go home when you're ready.",
+					"Green means that it answers. Red means that it doesn't. Dark means that the lamp hears nothing from the server.",
+					"The router at the clinic can answer while the card machine behind it is dead. The lamp only knows about the one it asks."
+				]
+			},
+			"lamp_server": {
+				"say": "If the server dies, who's going to tell you? The server?",
+				"ask": "There's a second one in the price list, a Bergfors G240 for {g240_price} kronor. It can check on the first one. We can manage without it, so it's up to you.",
+				"task": "Think about a second server",
+				"where": "The price list is on the bench. The Bergfors G240 costs {g240_price} kr. If you don't want it, click the calendar and go home.",
+				"arrived_say": "The new server has come.",
+				"arrived_ask": "It's on the floor by the garage door, under the grey blanket. Pick it up and carry it to the yellow tag.",
+				"arrived_task": "Put the new server in its place",
+				"arrived_where": "Click the Bergfors G240 by the garage door to pick it up. Then carry it to the yellow tag and click there.",
+				"ports_say": "It has two network ports. One can carry the server's own page, and the other the customers' machines. One cable for both works as well.",
+				"ports_ask": "It needs a network cable in port 1, port 2 or both. Then click the new server, start it if it's off, and give its page an address on its own screen.",
+				"ports_task": "Get the new server going",
+				"ports_where": "The new server needs a network cable in port 1, port 2 or both. They're side by side on the back. Press C to crouch, and C again to stand up. Then click the server, start it if it's off, and give its page an address on its own screen.",
+				"ports_hints": [
+					"It needs a network cable in port 1, port 2 or both. Then click the new server, start it if it's off, and give its page an address on its own screen.",
+					"Port 1 and port 2 are side by side on the back, to the left as you stand behind it. Press C to crouch there. Press C again to stand up.",
+					"The other end of the cable goes in a free port on the switch."
+				],
+				"page_say": "The cable's in. Now the new server's page needs an address, or you can't open it from PC-1.",
+				"page_ask": "Click the new server, start it if it's off, and give its page a free address on its own screen. If it's on the same network as PC-1, the address has to be from that network.",
+				"page_task": "Give the new server an address",
+				"page_where": "The cable is in. Click the front of the new server, start it if it's off, and choose the port with the cable for its page. Then give it a free address, on the same network as PC-1 if that's where the cable leads.",
+				"page_hints": [
+					"Click the new server, start it if it's off, and give its page a free address on its own screen. If it's on the same network as PC-1, the address has to be from that network.",
+					"The page answers on one of the two ports. Choose the one with the cable in it.",
+					"One cable is enough. With a cable in each port, the page can have one and the customers' machines the other."
+				],
+				"asks_say": "Now there are two of them. The new one can check on the old one.",
+				"asks_ask": "Open Watch in the Server window, choose the new server under Ask from, and let it ping the old one at {server_ip}.",
+				"asks_task": "Let the new server watch the old one",
+				"asks_where": "Server, then Watch, on PC-1: ask from the new server, and ping {server_ip}. Or leave it as it is, and go home.",
+				"asks_note": "the old server\n{server_ip}\nping"
+			},
+			"lamp_red": {
+				"say": "The lamp's red. The one you wrote {label} under. Can you come over?",
+				"ask": "Come over to our office. One of the lamps has turned red, the one you wrote {label} under.",
+				"task": "Go and look at the red lamp",
+				"where": "Click the garage door, then click our office on the map.",
+				"bare_say": "The lamp's red. Number {no}, the one you wrote nothing under. Can you come over?",
+				"bare_ask": "Come over to our office. Lamp {no} has turned red, the one you wrote nothing under."
+			},
+			"lamp_call": {
+				"say": "One lamp's red, and nobody has called us.",
+				"ask": "The red one is the clinic. Call them and ask. The number is {clinic_phone}.",
+				"task": "Call the clinic",
+				"where": "Click the phone on the desk. The clinic's number is {clinic_phone}.",
+				"birgitta_say": "Somebody's calling early.",
+				"birgitta_ask": "Pick it up and hear what they want.",
+				"birgitta_task": "Answer the phone",
+				"birgitta_where": "Click the phone on the bench.",
+				"desk_where": "Click the phone on the desk."
+			}
+		},
+		"waits": {
+			"lamp_ask": "Micke has left something for you at our office.",
+			"lamp_hang": "The start lamp is still on the counter at our office.",
+			"lamp_watch": "None of the start lamps has anything to show yet. You choose what they watch in the Server window.",
+			"lamp_red": "One of the start lamps at our office has turned red.",
+			"lamp_call": "Somebody is calling the garage."
+		},
+		"remarks": {
+			"lamp_back": "Red to green, and nobody had to drive to the clinic.",
+			"lamp_back_last": "It went out, and nobody had to drive to the clinic.",
+			"lamp_last": "Shall we put the clinic on the last lamp?",
+			"lamp_last_away": "The start lamp showed nothing. Shall we put the clinic on the last lamp?",
+			"lamp_last_full": "The start lamp showed nothing. Shall we let one of the four watch the clinic?",
+			"lamp_last_dark": "The clinic was on the start lamp, but nobody was asking. Look under Watch in the Server window. Why says what stopped it.",
+			"lamp_box_forgot": "The plug's back in, but nobody had saved the settings in that box, so it has forgotten them. The clinic still has no internet. Drive there today.",
+			"lamp_forgot": "The plug's back in, and the lamp is still red. Nobody had saved the settings in that box, so it has forgotten them. The clinic's closed now. Birgitta will write on Monday, and then we'll put it right."
+		},
+		"notes": {
+			"lamp_watch": "the clinic\n{clinic_ip}\nping"
+		},
+		"hand": {
+			"either": "The cable in your hand comes from {from}. Plug it into port 1 or port 2 on the back of the new server.",
+			"spare": "The cable in your hand comes from {from}. You can plug it into {to}, or right click to put it away.",
+			"end": "port {no} on the back of the new server"
+		},
+		"names": {}
+	}
+}

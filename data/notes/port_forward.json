@@ -1,0 +1,54 @@
+{
+	"id": "port_forward",
+	"title": "Forwarding: from outside to one machine",
+	"in_game": "Seen from the internet, the garage is only the router's public address. You have one, and can rent a second. Somebody who connects to it reaches the router and no further, until a rule says where to send them.\n\nThat is the second half of a rule on the From outside page: the address of a machine inside, and the port on that machine. The machine can be on any network the router is part of. Leave the port on the machine empty and it is the same number as outside.\n\nThe router swaps its own address for the inside one and passes the connection on. On the way back it swaps again, so the visitor only ever sees the public address. This is called port forwarding.\n\nThe first rule that fits decides, so one port on one public address leads each visitor to one machine. Two web servers for everybody cannot share port 80 on the same address. The second needs another number outside, or a second address.\n\nThe machine must also be on, and have a program listening on that port.",
+	"cisco": {
+		"text": "On a Cisco router a forward is a fixed line in NAT. It names the inside address and port first, then the outside address and port.\n\nThe ports must already be marked as inside and outside, as for ordinary NAT. The line works in both directions.",
+		"commands": [
+			{
+				"cmd": "ip nat inside source static tcp 192.168.1.30 80 203.0.113.58 80",
+				"does": "Port 80 on the public address leads to port 80 on 192.168.1.30."
+			},
+			{
+				"cmd": "ip nat inside source static tcp 192.168.1.30 22 203.0.113.58 22",
+				"does": "The same for SSH."
+			},
+			{
+				"cmd": "ip nat inside source static tcp 192.168.1.31 80 203.0.113.58 8080",
+				"does": "A second web server. Outside it has port 8080, inside it has 80."
+			},
+			{
+				"cmd": "show ip nat translations",
+				"does": "Shows the translation table. The fixed lines are in it too."
+			}
+		]
+	},
+	"linux": {
+		"text": "On Linux this is called DNAT: the destination address is changed. It happens as the packet comes in, before the machine decides where to send it.\n\nThe lines are given to the tool nft. Here eth0 faces the internet. The machine must forward packets between its network cards, as a router does.",
+		"commands": [
+			{
+				"cmd": "add table nat",
+				"does": "Makes a table called nat. The same table can hold the masquerade rule."
+			},
+			{
+				"cmd": "add chain nat prerouting { type nat hook prerouting priority dstnat; }",
+				"does": "Makes a chain for packets that have just come in."
+			},
+			{
+				"cmd": "add rule nat prerouting iif eth0 tcp dport 80 dnat to 192.168.1.30",
+				"does": "Sends connections to port 80 on to 192.168.1.30. The port stays the same."
+			},
+			{
+				"cmd": "add rule nat prerouting iif eth0 tcp dport 8080 dnat to 192.168.1.31:80",
+				"does": "Sends port 8080 on to port 80 on another machine."
+			}
+		]
+	},
+	"left_out": "In the game one rule both lets the visitor in and says where to. Many small routers show it that way. Larger ones keep the filter and the forwarding as two separate lists, and you write a line in each. Cisco IOS and nftables on Linux both do.\n\nOn Linux the address is changed first. The filter then sees the inside address and the inside port, and its rule must name those.\n\nA rule here is for one port, or for all of them. Be careful with all of them: every program on that machine that listens can then be reached by everyone the rule is for.\n\nA rule leads to an address, not to a machine. If the machine gets another address, the rule leads to nobody, or to somebody else. That is why a machine that others must reach has an address typed in by hand.",
+	"read_more": [
+		{
+			"title": "Cisco: how NAT is configured. Look for the part on port redirection",
+			"url": "https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/13772-12.html"
+		}
+	]
+}

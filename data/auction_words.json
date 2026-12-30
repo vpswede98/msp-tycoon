@@ -1,0 +1,231 @@
+{
+	"calendar": {
+		"told": "Jocke has something to show you",
+		"asked": "the catalogue from Gävle",
+		"going": "the auction in Gävle"
+	},
+	"catalogue": {
+		"heading": "Dygnsdata AB, bankrupt",
+		"when": "{date}. Lots 1 to {before} at nine, lots {first} to {last} at eleven.",
+		"where": "Sold in the firm's own rooms, Industrigatan 6, Gävle, by order of the trustee.",
+		"fee": "A fee of {fee} % is added to every price.",
+		"pay": "Pay at the table before anything is carried out.",
+		"sold_before": "Sold at nine",
+		"before": [
+			{"id": "1", "name": "Whiteboard with pens"},
+			{"id": "2", "name": "Coat stand"},
+			{"id": "3", "name": "Filing cabinet, 4 drawers"},
+			{"id": "4", "name": "Filing cabinet, 4 drawers, no key"},
+			{"id": "5", "name": "Desk, birch"},
+			{"id": "6", "name": "Desk, birch, one drawer missing"},
+			{"id": "7", "name": "Desk, grey"},
+			{"id": "8", "name": "Chairs, 5"},
+			{"id": "9", "name": "Screens, 2"},
+			{"id": "10", "name": "Wall clock"},
+			{"id": "11", "name": "Potted palm"},
+			{"id": "12", "name": "Rack, 19 inches"},
+			{"id": "13", "name": "Battery for power cuts"},
+			{"id": "14", "name": "Door to the server room, with its lock"},
+			{"id": "15", "name": "Cooler for the server room"},
+			{"id": "16", "name": "Fridge, and two mugs"},
+			{"id": "17", "name": "Keyboards, 1 box"},
+			{"id": "18", "name": "Picture, framed"},
+			{"id": "19", "name": "Safe"},
+			{"id": "20", "name": "Telephone"}
+		],
+		"note_title": "My highest price",
+		"note_with_fee": "with the fee {kr} kr",
+		"note_too_much": "with the fee {kr} kr, and we don't have that",
+		"sold": "SÅLD",
+		"password": "P-O: the password is {password}"
+	},
+	"lots": {
+		"21": {"name": "Switch, 24 ports, Tallnet, working", "short": "the switch"},
+		"22": {"name": "Antennas, 2, with brackets", "short": "the antennas"},
+		"23": {"name": "Box with chargers and leads, unsorted", "short": "the box of chargers"},
+		"24": {"name": "Server, rack model, four bays", "short": "the server"},
+		"25": {"name": "Coffee machine, office model", "short": "the coffee machine"}
+	},
+	"found": {
+		"21/front": "24 ports. Not plugged in, so no lamps.",
+		"21/back": "A socket marked CONSOLE. No address printed anywhere.",
+		"21/top": "Tape: ask P-O for the password.",
+		"22/dishes": "Two flat grey plates. One has a dent.",
+		"22/cables": "They get their power through the network cable, from two small boxes. The boxes aren't here.",
+		"23/box": "About 40 chargers. Two of them have a network socket at each end.",
+		"23/box+": "About 40 chargers. Two of them are the power boxes for the antennas, lot 22.",
+		"24/front": "Four bays with handles. Hardly a scratch.",
+		"24/bay": "Empty. A note says that the disks have been taken out, because of what was on them.",
+		"25/machine": "It's warm. Nothing else that's for sale is switched on."
+	},
+	"wall": {
+		"wall/rota": "A rota for every hour of every week. Three people shared it. From week 41 the same one has all of it.",
+		"wall/prices": "Their price list. \"Support dygnet runt, 495 kr/mån\": help at any hour, 495 kr a month.",
+		"wall/letters": "A pile of envelopes with windows. None of them has been opened.",
+		"wall/phone": "A telephone. The receiver lies beside it."
+	},
+	"selling": {
+		"begin": "Eleven o'clock. We sell what's left, and then you can all go home.",
+		"calls": {
+			"21": "Lot twenty-one. A switch, twenty-four ports. Who'll give me {start}.",
+			"22": "Lot twenty-two. Two antennas. Who'll give me {start}.",
+			"23": "Lot twenty-three. A box of chargers. Who'll give me {start}.",
+			"24": "Lot twenty-four. A server, as it stands. Who'll give me {start}.",
+			"25": "Lot twenty-five. The coffee machine. Who'll give me {start}."
+		},
+		"you": ["{kr}, at the back.", "{kr}. Thank you.", "{kr}. I see you."],
+		"jacket": ["{kr}, the blue jacket.", "{kr}, blue jacket.", "{kr}. There he is."],
+		"harbour": ["{kr}, the orange coat.", "{kr}, orange coat.", "{kr}. There she is."],
+		"first": "Going once.",
+		"second": "Going twice.",
+		"yours": "It's yours already.",
+		"sold": {
+			"you": "Sold. {kr}, at the back.",
+			"jacket": "Sold. {kr}, the blue jacket.",
+			"harbour": "Sold. {kr}, the orange coat.",
+			"nobody": "Nobody. Then it goes in the skip."
+		},
+		"end": "That was the last one. If you've bought something, you pay at the table by the door.",
+		"hand": "Raise your hand",
+		"let_go": "Let it go"
+	},
+	"play": {
+		"eleven": "Sold at eleven",
+		"turn": "Turn it over",
+		"turn_back": "Turn it back",
+		"draw_line": "draw a line through it",
+		"rub_line": "rub the line out",
+		"account": "We have {kr} in the account.",
+		"paid": "{kr} is paid. We have {left} left.",
+		"went": {
+			"you": "{kr}, ours",
+			"jacket": "{kr}, the blue jacket",
+			"harbour": "{kr}, the orange coat",
+			"nobody": "nobody wanted it"
+		},
+		"now": {
+			"nobody": "she asks for {kr}",
+			"you": "{kr}, that's me",
+			"jacket": "{kr}, the blue jacket",
+			"harbour": "{kr}, the orange coat"
+		},
+		"most": "my highest price: {kr}",
+		"most_line": "I don't want this one",
+		"sold_to": {"you": "to us", "jacket": "to the blue jacket", "harbour": "to the orange coat"},
+		"keys": [["Tab", "See the catalogue"], ["Space", "Raise your hand when a lot is sold"], ["Q", "Let the lot go"]],
+		"most_none": "no price written",
+		"key_hand": "Space",
+		"key_let_go": "Q",
+		"hand_for": "{hand}: {kr}",
+		"out": "I've let it go",
+		"foot": "Tab: the catalogue",
+		"looks": {
+			"21/front": "Look at the front of the switch",
+			"21/back": "Look at the back of the switch",
+			"21/top": "Look at the tape on the switch",
+			"22/dishes": "Look at the antennas",
+			"22/cables": "Look at the antennas' cables",
+			"23/box": "Look through the box of chargers",
+			"24/front": "Look at the front of the server",
+			"24/bay": "Pull out one of the server's bays",
+			"25/machine": "Feel the coffee machine",
+			"wall/rota": "Read the rota",
+			"wall/prices": "Read the price list",
+			"wall/letters": "Look at the pile of letters",
+			"wall/phone": "Look at the telephone"
+		},
+		"marks": {
+			"look": "lot {lot}",
+			"carry": "pick this up",
+			"table": "pay here",
+			"yard": "out to the yard",
+			"hall": "back inside",
+			"boot": "put it in here",
+			"car": "your car"
+		},
+		"pay": "Pay for what you've bought",
+		"door_open": "Open the door to the yard",
+		"door_shut": "Shut the door to the yard",
+		"pick_up": "Pick up {name}",
+		"put_in": "Put {name} in the boot",
+		"hands": "Put {name} in the boot of the car first. Right click puts it back where it stood.",
+		"carrying": "Carry {name} out to the car and click the boot. Right click puts it back where it stood.",
+		"carrying_task": "Carry {name} to the car",
+		"car": "Get in the car and go home",
+		"boot": "The boot of your car",
+		"boot_first": "Carry out {name} first",
+		"door_pay": "The way out. Pay at the table first",
+		"to_bill": "See the bill",
+		"outside": {
+			"auction_yard": "He's by his trailer. Talk to him and say yes or no.",
+			"auction_home": "Click your car. The boot is packed, and Jocke's driving.",
+			"auction_home_empty": "Click your car. Jocke's driving."
+		},
+		"quiet": {
+			"po": "He's looking out of the window."
+		},
+		"card": {
+			"wait": "The auction begins",
+			"wait_where": "Stay where you can see her. Lot {lot} comes first.",
+			"last": "The auction is over",
+			"last_where": "That was lot 25.",
+			"lot": "Lot {lot}: {name}",
+			"bid": "Click or press Space to raise your hand and bid {next}. Press Q to let it go.",
+			"sold": "Lot {lot} is sold",
+			"sold_ours": "Lot {lot} is ours",
+			"sold_to": {
+				"you": "We got it for {kr}. You pay for everything at the table when it's over.",
+				"jacket": "The man in the blue jacket got it for {kr}.",
+				"harbour": "The woman in the orange coat got it for {kr}.",
+				"nobody": "Nobody wanted it."
+			},
+			"mine": "Your bid stands, {kr}. Wait and see if anybody goes higher.",
+			"out": "You've let it go. The others go on without you."
+		},
+		"go_home": "Go home",
+		"leave": {
+			"asks": "Home? She hasn't started yet, and there won't be another day for it.",
+			"yes": "Yes, let's go home.",
+			"no": "No, we'll stay.",
+			"stays": "Good. I haven't seen all the cables yet."
+		},
+		"office": {
+			"coffee": "Make a cup of coffee",
+			"coffee_wait": "It's still pouring",
+			"coffee_drink": "Drink the coffee",
+			"dishes": "Look at the antennas",
+			"dishes_say": "Two antennas from Gävle. One has a dent. They need the two power boxes from lot 23.",
+			"dishes_with": "Two antennas from Gävle. One has a dent. Their two power boxes are in the box beside them.",
+			"box": "Look in the box from Gävle",
+			"box_say": "About 40 chargers from Gävle. Two of them have a network socket at each end. Those two send power out through a network cable.",
+			"box_with": "About 40 chargers from Gävle. The two power boxes for the antennas are on top.",
+			"server": "Look at the server from Gävle",
+			"server_say": "The server from Gävle. Four bays, and no disk in any of them."
+		}
+	},
+	"bill": {
+		"heading": "Dygnsdata AB, bankrupt",
+		"lot": "Lot {lot}",
+		"price": "Without the fee",
+		"fee": "Fee, {percent} %",
+		"sum": "To pay",
+		"pay": "Pay {sum} kr"
+	},
+	"answer": {
+		"yes": "Yes, let's go",
+		"no": "No, not this time",
+		"said_yes": "Good. On {date}, then. I'll drive. What we want to see is sold at eleven, and we can look at it from ten.",
+		"said_no": "Then we stay at home."
+	},
+	"home": {
+		"things": "Everything from Gävle is carried in.",
+		"coffee": "Everything from Gävle is carried in, and the coffee machine is plugged in at our office.",
+		"nothing": "Nothing to carry in this time.",
+		"at_office": " I'm back in the garage, if you need me."
+	},
+	"book": {
+		"lot": "The auction in Gävle, lot {lot}, {name}",
+		"fee": "The auction in Gävle, the fee, {percent} %",
+		"yard": "The man in the blue jacket, lot {lot}, {name}"
+	}
+}

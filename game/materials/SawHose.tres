@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://game/materials/shaders/surface.gdshader" id="1"]
+
+[resource]
+resource_name = "SawHose"
+shader = ExtResource("1")
+shader_parameter/albedo = Color(0.2980, 0.4235, 0.5216, 1)
+shader_parameter/roughness = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/dust = 0.2

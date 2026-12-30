@@ -1,0 +1,12 @@
+{
+	"starts": "10:00",
+	"mends_after": 3,
+	"told_from": 14,
+	"holidays": [["12-20", "01-11"]],
+	"minutes": {"answer": 2, "lamp": 2, "box": 5, "label": 2, "city": 8, "city_early": 3, "tell": 3, "trip": 60, "form": 3},
+	"trip_halves": 2,
+	"customer": "driving",
+	"neighbour": ["alone", "sewing"],
+	"boxes": {"driving": "GS-4-07", "sewing": "GS-4-11"},
+	"form": {"date": "2008-12-19", "after": 3}
+}

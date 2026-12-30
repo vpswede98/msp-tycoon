@@ -1,0 +1,74 @@
+{
+	"id": "pc_firewall",
+	"title": "A firewall in the computer itself",
+	"in_game": "The router is not the only one with a firewall. A computer can have one of its own. It decides who may start a connection to that computer, also when the one who asks is in the next room.\n\nWhen it is switched on, everything that others fetch from the computer can stop at once. The program still runs and the cables are fine. The question gets all the way to the computer and is stopped there. If you press Why, the cross is at that computer.\n\nThe computer can still reach others itself. The answers to what it asks for are let in.\n\nLet in the port that is needed, and nothing more. You can let it in for everybody on the network, or for one address only. One address is tighter. But if that address is borrowed it can change, and then the rule fits nobody.\n\nYou can also switch the firewall off. The program works again, and so does every other door into the computer. It is quick today, and it is easy to forget.\n\nA ping gets an answer even when the port is shut. So a ping that works does not prove that the program can be reached. Try the program.",
+	"cisco": {
+		"text": "A router is a machine too, and somebody can try to log in to it. The list below decides who may do that. It says nothing about the traffic that only passes through.\n\nTwo computers on the same network usually talk through the switch, without passing the router. So a rule in the router cannot stand between them. That is why the computers have firewalls of their own.",
+		"commands": [
+			{
+				"cmd": "access-list 10 permit 192.168.1.0 0.0.0.255",
+				"does": "Makes a list with the addresses in the office."
+			},
+			{
+				"cmd": "line vty 0 4",
+				"does": "Picks the five lines used for logging in over the network. If the router has more, give them the same rule."
+			},
+			{
+				"cmd": "access-class 10 in",
+				"does": "Only addresses in list 10 may log in."
+			},
+			{
+				"cmd": "end",
+				"does": "Leaves the settings mode. The show commands are given outside it."
+			},
+			{
+				"cmd": "show ip access-lists",
+				"does": "Shows the lists."
+			}
+		]
+	},
+	"linux": {
+		"text": "Ubuntu and Debian have a simple tool for this, called ufw. It needs the rights of an administrator. Here the program listens on TCP 8400, and the PC in the other room has the address 192.168.1.102.\n\nIf you are logged in over SSH, let in port 22 before you switch it on. Otherwise you can shut yourself out.",
+		"commands": [
+			{
+				"cmd": "ss -l -t -n",
+				"does": "Shows which TCP ports the computer listens on. Without a listener it does not help to open the port."
+			},
+			{
+				"cmd": "ufw allow proto tcp from any to any port 22",
+				"does": "Lets in SSH."
+			},
+			{
+				"cmd": "ufw allow proto tcp from 192.168.1.102 to any port 8400",
+				"does": "Lets in one PC to one port."
+			},
+			{
+				"cmd": "ufw enable",
+				"does": "Switches the firewall on, also after a restart."
+			},
+			{
+				"cmd": "ufw status verbose",
+				"does": "Shows if it is on, what happens to the rest, and the rules."
+			},
+			{
+				"cmd": "ufw status numbered",
+				"does": "Shows the rules with a number each."
+			},
+			{
+				"cmd": "ufw delete 3",
+				"does": "Takes away rule number 3. Look up the number first."
+			}
+		]
+	},
+	"left_out": "In the game a computer with its firewall on still answers a ping. Many real ones do not. The firewall in Windows XP with Service Pack 2 stopped pings from the start. So a computer that does not answer may be perfectly well.\n\nIn the game the firewall comes on with an update. In Windows XP it was Service Pack 2, in 2004, that switched it on for every network card. After any larger update, try what others fetch from that computer.\n\nThe game's rules are about ports. A real firewall can also let in one program, whatever port it uses. It can have different rules at the office and on a train, and rules for what goes out.\n\nMicrosoft advises against switching the firewall off, and says to let in what is needed instead.",
+	"read_more": [
+		{
+			"title": "Microsoft: how the rules in the Windows firewall work",
+			"url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/rules"
+		},
+		{
+			"title": "The manual page for ufw, with examples",
+			"url": "https://manpages.ubuntu.com/manpages/noble/en/man8/ufw.8.html"
+		}
+	]
+}

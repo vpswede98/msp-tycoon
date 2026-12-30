@@ -1,0 +1,14 @@
+{
+	"id": "invoice",
+	"title": "The invoice, and what is missing from it",
+	"in_game": "An invoice is a request for money for something you have done. Yours has the firm's name, a number, a date, the customer, one line that says what it is for, and the amount.\n\nYou post it, the customer pays, and the money goes into the cash book. The copy goes on the wall.\n\nThe first invoice to each customer is sent by hand. After that their monthly fee comes in on the 25th by itself, as long as what they pay for works. Everything the customer pays is yours to keep.",
+	"cisco": "",
+	"linux": "",
+	"left_out": "The largest thing left out is VAT, a tax on what is sold. In Sweden it is normally 25 per cent. The firm adds it to the price, collects it from the customer and passes it on to the tax office. It may first deduct the VAT it has paid on its own purchases. That part of the money is never the firm's own.\n\nA full Swedish invoice must also carry more than yours does. It needs the firm's VAT number, name and address, the customer's name and address, the price without VAT, the VAT rate and the VAT in kronor. For small amounts, up to 4 000 kronor, a shorter invoice is allowed.\n\nThe invoice number is not decoration. It belongs to a series, and no two invoices may share one.\n\nThe copy has to be kept too. In Sweden the books must be kept until the end of the seventh year after the year they belong to.\n\nSome customers take longer to pay than others. The game leaves out reminders, and customers who never pay. A real invoice says when it must be paid, and after that day the firm can ask for interest. There is no income tax in the game, and no pay for you.",
+	"read_more": [
+		{
+			"title": "The EU's guide for businesses: charging and deducting VAT",
+			"url": "https://europa.eu/youreurope/business/taxation/vat/charging-deducting-vat/index_en.htm"
+		}
+	]
+}

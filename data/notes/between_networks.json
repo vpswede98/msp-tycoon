@@ -1,0 +1,70 @@
+{
+	"id": "between_networks",
+	"title": "Between your own networks",
+	"in_game": "You have split the switch, but a machine in one network can still reach a PC in the other. Nothing is broken. A router's job is to join networks, and it knows both of these because it has an address in each. A new network may reach all the others until you say no.\n\nFor each network you choose which of the others it may reach. This decides who may start a connection. If the office may reach the servers but the servers may not reach the office, a PC can open a page on a server, and the answer comes back. The server cannot start anything towards the PC.\n\nThink about who needs to start. You need to reach the servers to look after them. A customer's machine has no business with your cash book.\n\nThis list is not the same as the firewall towards the internet. That one is about visitors from outside. This one is about what goes on inside your own walls. You need both, because a visitor who is let into one machine may try to go on from there. Try it from the side you want to stop, not only from your own.",
+	"cisco": {
+		"text": "On a Cisco router this is also done with an access list. It is put on the port of the network you want to hold back, for what comes in there.\n\nThe router reads from the top and stops at the first line that fits. So the answers are let through first, then the rest towards the office is stopped, and then everything else is allowed.\n\nThe list has no memory. The first line only fits TCP and the second only the answer to a ping. Other answers to the office, such as UDP, would need lines of their own.\n\nThe last numbers of each address are a mask turned inside out: 0.0.0.255 means that the last number may be anything.",
+		"commands": [
+			{
+				"cmd": "access-list 103 permit tcp 192.168.10.0 0.0.0.255 192.168.1.0 0.0.0.255 established",
+				"does": "Servers to office: lets TCP answers through."
+			},
+			{
+				"cmd": "access-list 103 permit icmp 192.168.10.0 0.0.0.255 192.168.1.0 0.0.0.255 echo-reply",
+				"does": "Lets the servers answer a ping."
+			},
+			{
+				"cmd": "access-list 103 deny ip 192.168.10.0 0.0.0.255 192.168.1.0 0.0.0.255",
+				"does": "Stops everything else from the servers to the office."
+			},
+			{
+				"cmd": "access-list 103 permit ip any any",
+				"does": "Lets the servers reach the rest, such as the internet. Without this line they reach nothing more."
+			},
+			{
+				"cmd": "interface GigabitEthernet0/1",
+				"does": "Picks the port where the servers are."
+			},
+			{
+				"cmd": "ip access-group 103 in",
+				"does": "Puts the list on that port, for what comes in from the servers."
+			},
+			{
+				"cmd": "end",
+				"does": "Leaves the settings mode. The show commands are given outside it."
+			},
+			{
+				"cmd": "show ip access-lists",
+				"does": "Shows the list, and how many packets each line has caught."
+			}
+		]
+	},
+	"linux": {
+		"text": "A Linux router passes everything between its cards once forwarding is on, unless a rule says no. The lines are given to the tool nft. They go in the chain for packets on their way through.\n\nHere eth0 faces the internet, eth1 the office and eth2 the servers. The order matters. Linux keeps track of conversations, so one line covers all kinds of answers.",
+		"commands": [
+			{
+				"cmd": "add rule filter forward ct state established,related accept",
+				"does": "Lets answers through, in both directions."
+			},
+			{
+				"cmd": "add rule filter forward iif eth2 oif eth1 drop",
+				"does": "Servers may not start anything towards the office."
+			},
+			{
+				"cmd": "add rule filter forward iif eth1 oif eth2 accept",
+				"does": "The office may start towards the servers."
+			},
+			{
+				"cmd": "add rule filter forward iif eth2 oif eth0 accept",
+				"does": "The servers may reach the internet."
+			}
+		]
+	},
+	"left_out": "In the game the choice is yes or no for a whole network. Some routers also take a list of ports: then those ports get through to that network, and nothing else does. That list has no order and counts for the whole network. Real rules are read from the top down, and can be finer: for one machine only, or from one address only.\n\nThe game's router begins with yes. A Linux router with forwarding on and no rules does the same. Others begin with no. On a Cisco router you can sort the ports into zones, and then nothing passes between two zones until you allow it.\n\nThe rule only works on what passes through the router. Two machines in the same VLAN talk through the switch, and the router never sees it. If they should be kept apart too, they need a VLAN each, or a firewall on the machines themselves. And if a cable joins the two VLANs somewhere else, traffic can go that way and miss the rule.",
+	"read_more": [
+		{
+			"title": "Cisco: access lists for common jobs, with drawings",
+			"url": "https://www.cisco.com/c/en/us/support/docs/ip/access-lists/26448-ACLsamples.html"
+		}
+	]
+}

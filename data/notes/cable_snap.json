@@ -1,0 +1,54 @@
+{
+	"id": "cable_snap",
+	"title": "Cables that always work",
+	"in_game": "You click a port, then another port, and a patch cable hangs between them. It clicks in and the link lights come on.\n\nEvery cable is good, every cable is long enough, and both ends agree on speed at once. A port takes one cable. A cable with one end loose carries nothing.",
+	"cisco": {
+		"text": "Real cables fail, and the two ends of a link have to agree. Each end offers the speeds it can do and whether it can send and receive at the same time (full duplex). This is autonegotiation. If one end is set by hand and the other is not, the link can come up slow and lose packets.\n\nOlder ports also cared about cable type: straight-through between a PC and a switch, crossover between two switches. Ports with auto-MDIX work it out themselves.",
+		"commands": [
+			{
+				"cmd": "show interfaces",
+				"does": "Shows each port: whether it is up, its duplex, and error counters. Use it to check which speed and duplex the two ends agreed on."
+			},
+			{
+				"cmd": "show ip interface brief",
+				"does": "A short list of ports with their status. A port with no cable shows as down."
+			},
+			{
+				"cmd": "speed auto",
+				"does": "In interface configuration mode: lets the port negotiate its speed."
+			},
+			{
+				"cmd": "duplex auto",
+				"does": "In interface configuration mode: lets the port negotiate duplex."
+			},
+			{
+				"cmd": "mdix auto",
+				"does": "In interface configuration mode on a switch: the port detects straight-through or crossover by itself. Speed and duplex must be on auto for it to work."
+			}
+		]
+	},
+	"linux": {
+		"text": "Linux shows the same facts about a network card. One command shows the state of every card. Another prints the current settings of one card.",
+		"commands": [
+			{
+				"cmd": "ip link show",
+				"does": "Shows the state of every network card."
+			},
+			{
+				"cmd": "ethtool eth0",
+				"does": "Prints the current settings of the network card eth0."
+			}
+		]
+	},
+	"left_out": "The game leaves out cable categories, damaged and badly crimped cables, straight-through and crossover wiring, speed and duplex mismatches, and power over Ethernet. It also leaves out the work: in a real garage you measure, cut, crimp and test. A wrong crimp looks fine and fails at night. A cable can be too long as well, but nobody gets near that limit inside a garage.\n\nTwo PCs joined by one cable work in the game. In 2008 many network cards needed a crossover cable for that; newer ones work it out themselves (Auto-MDIX). You also cannot plug both ends of a cable into the same device.\n\nIf two switches are joined by two cables, that is a loop. In the game nothing goes round in it. In reality messages can go round and round until the network stands still, and switches use the Spanning Tree Protocol to stop that.",
+	"read_more": [
+		{
+			"title": "Cisco: reading the output of show ip interface, line by line",
+			"url": "https://www.cisco.com/E-Learning/bulk/public/tac/cim/cib/using_cisco_ios_software/cmdrefs/show_ip_interface.htm"
+		},
+		{
+			"title": "The Linux manual page for ip, with short examples",
+			"url": "https://man7.org/linux/man-pages/man8/ip.8.html"
+		}
+	]
+}

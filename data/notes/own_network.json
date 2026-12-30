@@ -1,0 +1,50 @@
+{
+	"id": "own_network",
+	"title": "Two ports: one for running things",
+	"in_game": "A server with two network ports can stand in two networks at once. On the new server, each machine uses one port. The server's own page has one address, on the port you choose.\n\nPut the page on a network that only you use, and the customers' machines on another. Then a customer's machine only reaches the page if the router lets it in.\n\nOne cable also works, with the page and the machines on the same port. Nothing complains. It only means that they share a network.\n\nThe two ports are never joined inside the server. Nothing passes from one cable to the other.",
+	"cisco": {
+		"text": "The traffic you use to run a router or a switch is called management traffic: logging in, its web page, SNMP. It is wise to keep it apart from the traffic of the people who use the network. A newer router can be told to take it on one port only.\n\nTry it from the port you name before you save, or you can lock yourself out.",
+		"commands": [
+			{
+				"cmd": "control-plane host",
+				"does": "Opens the settings for traffic meant for the router itself."
+			},
+			{
+				"cmd": "management-interface GigabitEthernet 0/1 allow ssh https",
+				"does": "Only this port takes login and web traffic, by SSH and HTTPS. Other ports and other ways of managing are refused."
+			},
+			{
+				"cmd": "show management-interface",
+				"does": "Shows which ports are set this way."
+			}
+		]
+	},
+	"linux": {
+		"text": "A Linux server gives each network card its own name, such as eth0 and eth1, or enp2s0. The commands below last until the machine restarts. With systemd-networkd you write a file for each card in /etc/systemd/network. Under [Match] you put Name= and the card's name. Under [Network] you put Address= and the address with its length, such as 192.168.50.2/24.\n\nA program often listens on every address the machine has. To keep SSH to your own network, write ListenAddress 192.168.50.2 in the file sshd_config. Keep a way back in while you try it.",
+		"commands": [
+			{
+				"cmd": "ip address add 192.168.50.2/24 dev eth1",
+				"does": "Gives the second card an address."
+			},
+			{
+				"cmd": "ip link set eth1 up",
+				"does": "Switches the card on."
+			},
+			{
+				"cmd": "ip address show dev eth1",
+				"does": "Shows its addresses."
+			},
+			{
+				"cmd": "ss -l -t -n",
+				"does": "Lists what is listening, and on which address."
+			}
+		]
+	},
+	"left_out": "A real server can have an address on each port. Then you have to think about which way the answers go. In the game only the page's port has an address.\n\nTwo ports do not keep anything apart if both cables go into the same network.\n\nA machine that runs other machines can still be reached by somebody who breaks out of one of them. Two ports do not stop that.\n\nIn the game a machine cannot be moved to the other server. You make a new one there.",
+	"read_more": [
+		{
+			"title": "Cisco: advice on keeping management apart",
+			"url": "https://sec.cloudapps.cisco.com/security/center/resources/IOS_XE_hardening"
+		}
+	]
+}

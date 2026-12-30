@@ -1,0 +1,8 @@
+{
+	"title": "Your saved game is in use",
+	"what": "Another program on this computer is using the file with your saved game, so the game can't open it yet. Nothing is lost: the file is still there, and nothing has been changed in it.",
+	"helps": "It is often a backup or a virus scan, and those are usually done within a few minutes. You can wait here: the game tries again every few seconds, and starts as soon as the file is free. If it is still in use after ten minutes, restart the computer.",
+	"tried": "Last tried at {time}. The file is still in use.",
+	"again": "Try again",
+	"quit": "Quit"
+}

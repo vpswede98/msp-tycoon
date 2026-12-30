@@ -1,0 +1,29 @@
+{
+	"columns": [
+		{"name": "Order", "at": 0.0},
+		{"name": "For", "at": 0.09},
+		{"name": "Size, mm", "at": 0.36},
+		{"name": "Length", "at": 0.51},
+		{"name": "Pieces", "at": 0.63},
+		{"name": "Wanted", "at": 0.74}
+	],
+	"orders": [
+		["Berits Växthus", "45 x 95", "4.2 m", "60"],
+		["Holmkvist, the boathouse", "22 x 145", "3.9 m", "140"],
+		["Fallåsskolan, woodwork", "34 x 70", "2.4 m", "24"],
+		["Nordéns Byggservice", "50 x 200", "5.4 m", "32"],
+		["Backlund, a dog kennel", "22 x 95", "3.0 m", "45"],
+		["The church, the west door", "50 x 150", "3.6 m", "9"],
+		["Nordéns Byggservice", "45 x 120", "4.8 m", "88"],
+		["Sundin, a fence", "22 x 95", "1.8 m", "210"],
+		["The camping site, jetties", "28 x 120", "4.5 m", "75"]
+	],
+	"wanted": ["Tomorrow, 07:00", "Tomorrow, 10:00", "This week", "This week", "When there's time"],
+	"first_number": 1870,
+	"new_each_day": 2,
+	"no_contact": "No contact with the computer in the office.",
+	"tries_again": "The list is kept there. Asking for it on TCP 5150.",
+	"kept_here": "5 orders. The list is kept on this computer. The saw house asks for it on TCP 5150.",
+	"kept_there": "5 orders. The list comes from the computer in the office.",
+	"waiting": "No list."
+}

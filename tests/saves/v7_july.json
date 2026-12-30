@@ -1,0 +1,4480 @@
+{
+	"cables": [
+		{
+			"a": "pc1/eth0",
+			"b": "switch/1",
+			"id": 1
+		},
+		{
+			"a": "fibre/lan",
+			"b": "router5/wan",
+			"id": 6
+		},
+		{
+			"a": "router5/lan1",
+			"b": "switch/23",
+			"id": 8
+		},
+		{
+			"a": "switch/19",
+			"b": "pc2/eth0",
+			"id": 9
+		},
+		{
+			"a": "server/eth0",
+			"b": "switch/9",
+			"id": 10
+		},
+		{
+			"a": "router5/lan2",
+			"b": "switch/10",
+			"id": 13
+		},
+		{
+			"a": "router5/lan3",
+			"b": "switch/17",
+			"id": 14
+		},
+		{
+			"a": "k_fibre/lan",
+			"b": "k_router/wan",
+			"id": 15
+		},
+		{
+			"a": "k_panel/r1",
+			"b": "k_treat/eth0",
+			"id": 18
+		},
+		{
+			"a": "k_panel/r2",
+			"b": "k_xray/eth0",
+			"id": 20
+		},
+		{
+			"a": "k_panel/r4",
+			"b": "k_air/wan",
+			"id": 27
+		},
+		{
+			"a": "k_air/air",
+			"b": "k_guest/wlan",
+			"id": 28
+		},
+		{
+			"a": "k_router/lan1",
+			"b": "k_s24v/1",
+			"id": 31
+		},
+		{
+			"a": "k_panel/c2",
+			"b": "k_s24v/3",
+			"id": 32
+		},
+		{
+			"a": "k_panel/c1",
+			"b": "k_s24v/5",
+			"id": 33
+		},
+		{
+			"a": "k_panel/c4",
+			"b": "k_s24v/23",
+			"id": 38
+		},
+		{
+			"a": "k_rec/eth0",
+			"b": "k_desk/2",
+			"id": 39
+		},
+		{
+			"a": "k_desk/3",
+			"b": "k_card/eth0",
+			"id": 40
+		},
+		{
+			"a": "k_desk/1",
+			"b": "k_panel/r3",
+			"id": 41
+		},
+		{
+			"a": "k_panel/c3",
+			"b": "k_s24v/7",
+			"id": 42
+		},
+		{
+			"a": "k_router/lan2",
+			"b": "k_s24v/21",
+			"id": 44
+		},
+		{
+			"a": "o_fibre/lan",
+			"b": "o_router/wan",
+			"id": 45
+		},
+		{
+			"a": "o_router/lan1",
+			"b": "o_pc/eth0",
+			"id": 46
+		},
+		{
+			"a": "m_fibre/lan",
+			"b": "m_router/wan",
+			"id": 51
+		},
+		{
+			"a": "m_router/lan1",
+			"b": "m_office/1",
+			"id": 52
+		},
+		{
+			"a": "m_pc/eth0",
+			"b": "m_office/2",
+			"id": 58
+		},
+		{
+			"a": "m_fo/fibre",
+			"b": "m_fs/fibre",
+			"id": 59
+		},
+		{
+			"a": "m_fo/lan",
+			"b": "m_office/4",
+			"id": 60
+		},
+		{
+			"a": "m_fs/lan",
+			"b": "m_saw/eth0",
+			"id": 61
+		}
+	],
+	"day": 180,
+	"devices": {
+		"fibre": {
+			"dns": "",
+			"gateway": "",
+			"name": "Fibre box",
+			"nat": true,
+			"ports": {
+				"lan": {
+					"ip": "",
+					"mask": ""
+				}
+			},
+			"present": true,
+			"site": "garage",
+			"stored": false,
+			"wan_gateway": "",
+			"wan_leased": false,
+			"wan_mode": "none"
+		},
+		"k_air": {
+			"auto": false,
+			"dns": "",
+			"extra_ip": "",
+			"gateway": "",
+			"kept": {
+				"dns": "",
+				"extra_ip": "",
+				"nat": true,
+				"nets": [
+					{
+						"dhcp": {
+							"first": "192.168.0.100",
+							"last": "192.168.0.150",
+							"on": true
+						},
+						"id": 1,
+						"ip": "192.168.0.2",
+						"mask": "255.255.255.0",
+						"name": "",
+						"port": "",
+						"reach": [],
+						"tag": 0
+					}
+				],
+				"next_rule_id": 1,
+				"rules": [],
+				"wan_gateway": "",
+				"wan_ip": "",
+				"wan_mask": "",
+				"wan_mode": "auto"
+			},
+			"model": "w4",
+			"name": "Tallnet W4",
+			"nat": true,
+			"nets": [
+				{
+					"dhcp": {
+						"first": "192.168.0.100",
+						"last": "192.168.0.150",
+						"leases": {
+							"k_guest": "192.168.0.100"
+						},
+						"on": true
+					},
+					"id": 1,
+					"ip": "192.168.0.2",
+					"mask": "255.255.255.0",
+					"name": "",
+					"port": "",
+					"reach": [],
+					"tag": 0
+				}
+			],
+			"next_rule_id": 1,
+			"ports": {
+				"air": {
+					"ip": "192.168.0.2",
+					"mask": "255.255.255.0"
+				},
+				"lan1": {
+					"ip": "192.168.0.2",
+					"mask": "255.255.255.0"
+				},
+				"lan2": {
+					"ip": "192.168.0.2",
+					"mask": "255.255.255.0"
+				},
+				"lan3": {
+					"ip": "192.168.0.2",
+					"mask": "255.255.255.0"
+				},
+				"lan4": {
+					"ip": "192.168.0.2",
+					"mask": "255.255.255.0"
+				},
+				"wan": {
+					"ip": "192.168.2.100",
+					"mask": "255.255.255.0"
+				}
+			},
+			"present": true,
+			"rules": [],
+			"site": "clinic",
+			"started": {
+				"day": 126,
+				"minutes": 370
+			},
+			"stored": false,
+			"wan_from": "k_router",
+			"wan_gateway": "192.168.2.1",
+			"wan_leased": true,
+			"wan_mode": "auto"
+		},
+		"k_card": {
+			"auto": true,
+			"dns": "198.51.100.53",
+			"gateway": "192.168.1.1",
+			"kept": {},
+			"name": "Card machine",
+			"nat": true,
+			"ports": {
+				"eth0": {
+					"ip": "192.168.1.101",
+					"mask": "255.255.255.0"
+				}
+			},
+			"present": true,
+			"site": "clinic",
+			"started": {
+				"day": 126,
+				"minutes": 370
+			},
+			"stored": false,
+			"wan_from": "",
+			"wan_gateway": "",
+			"wan_leased": false,
+			"wan_mode": "none"
+		},
+		"k_desk": {
+			"auto": false,
+			"dns": "",
+			"gateway": "",
+			"kept": {},
+			"model": "s8",
+			"name": "Tallnet S8 under the desk",
+			"nat": true,
+			"ports": {
+				"1": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"2": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"3": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"4": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"5": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"6": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"7": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"8": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				}
+			},
+			"present": true,
+			"site": "clinic",
+			"started": {
+				"day": 126,
+				"minutes": 370
+			},
+			"stored": false,
+			"vlans": [
+				{
+					"id": 1,
+					"name": "Clinic"
+				}
+			],
+			"wan_from": "",
+			"wan_gateway": "",
+			"wan_leased": false,
+			"wan_mode": "none"
+		},
+		"k_fibre": {
+			"auto": false,
+			"dns": "",
+			"gateway": "",
+			"kept": {},
+			"name": "Clinic's fibre box",
+			"nat": true,
+			"ports": {
+				"lan": {
+					"ip": "",
+					"mask": ""
+				}
+			},
+			"present": true,
+			"site": "clinic",
+			"started": {
+				"day": 126,
+				"minutes": 370
+			},
+			"stored": false,
+			"wan_from": "",
+			"wan_gateway": "",
+			"wan_leased": false,
+			"wan_mode": "none"
+		},
+		"k_guest": {
+			"auto": true,
+			"dns": "198.51.100.53",
+			"gateway": "192.168.0.2",
+			"kept": {},
+			"name": "Zeb's laptop",
+			"nat": true,
+			"ports": {
+				"wlan": {
+					"ip": "192.168.0.100",
+					"mask": "255.255.255.0"
+				}
+			},
+			"present": true,
+			"site": "clinic",
+			"started": {
+				"day": 126,
+				"minutes": 370
+			},
+			"stored": false,
+			"wan_from": "",
+			"wan_gateway": "",
+			"wan_leased": false,
+			"wan_mode": "none"
+		},
+		"k_panel": {
+			"auto": false,
+			"dns": "",
+			"gateway": "",
+			"kept": {},
+			"name": "Wall sockets",
+			"nat": true,
+			"ports": {
+				"c1": {
+					"ip": "",
+					"mask": ""
+				},
+				"c2": {
+					"ip": "",
+					"mask": ""
+				},
+				"c3": {
+					"ip": "",
+					"mask": ""
+				},
+				"c4": {
+					"ip": "",
+					"mask": ""
+				},
+				"c5": {
+					"ip": "",
+					"mask": ""
+				},
+				"r1": {
+					"ip": "",
+					"mask": ""
+				},
+				"r2": {
+					"ip": "",
+					"mask": ""
+				},
+				"r3": {
+					"ip": "",
+					"mask": ""
+				},
+				"r4": {
+					"ip": "",
+					"mask": ""
+				},
+				"r5": {
+					"ip": "",
+					"mask": ""
+				}
+			},
+			"present": true,
+			"site": "clinic",
+			"started": {
+				"day": 126,
+				"minutes": 370
+			},
+			"stored": false,
+			"wan_from": "",
+			"wan_gateway": "",
+			"wan_leased": false,
+			"wan_mode": "none"
+		},
+		"k_r5": {
+			"auto": false,
+			"dns": "198.51.100.53",
+			"extra_ip": "",
+			"gateway": "",
+			"kept": {},
+			"model": "r5",
+			"name": "Tallnet R5 from the attic",
+			"nat": true,
+			"nets": [
+				{
+					"dhcp": {
+						"first": "",
+						"last": "",
+						"leases": {},
+						"on": false
+					},
+					"id": 1,
+					"ip": "192.168.0.1",
+					"mask": "255.255.255.0",
+					"name": "Office",
+					"port": "",
+					"reach": [],
+					"tag": 0
+				}
+			],
+			"next_rule_id": 1,
+			"ports": {
+				"lan1": {
+					"ip": "192.168.0.1",
+					"mask": "255.255.255.0"
+				},
+				"lan2": {
+					"ip": "192.168.0.1",
+					"mask": "255.255.255.0"
+				},
+				"lan3": {
+					"ip": "192.168.0.1",
+					"mask": "255.255.255.0"
+				},
+				"lan4": {
+					"ip": "192.168.0.1",
+					"mask": "255.255.255.0"
+				},
+				"wan": {
+					"ip": "",
+					"mask": ""
+				}
+			},
+			"present": false,
+			"rules": [],
+			"site": "clinic",
+			"started": {
+				"day": 126,
+				"minutes": 370
+			},
+			"stored": false,
+			"wan_from": "",
+			"wan_gateway": "",
+			"wan_leased": false,
+			"wan_mode": "none"
+		},
+		"k_r8": {
+			"auto": false,
+			"dns": "198.51.100.53",
+			"extra_ip": "",
+			"gateway": "",
+			"kept": {},
+			"model": "r8",
+			"name": "Tallnet R8",
+			"nat": true,
+			"nets": [
+				{
+					"dhcp": {
+						"first": "",
+						"last": "",
+						"leases": {},
+						"on": false
+					},
+					"id": 1,
+					"ip": "192.168.0.1",
+					"mask": "255.255.255.0",
+					"name": "Clinic",
+					"port": "",
+					"reach": [],
+					"tag": 0
+				}
+			],
+			"next_rule_id": 1,
+			"ports": {
+				"lan1": {
+					"ip": "192.168.0.1",
+					"mask": "255.255.255.0"
+				},
+				"lan2": {
+					"ip": "192.168.0.1",
+					"mask": "255.255.255.0"
+				},
+				"lan3": {
+					"ip": "192.168.0.1",
+					"mask": "255.255.255.0"
+				},
+				"lan4": {
+					"ip": "192.168.0.1",
+					"mask": "255.255.255.0"
+				},
+				"wan": {
+					"ip": "",
+					"mask": ""
+				}
+			},
+			"present": false,
+			"rules": [],
+			"site": "clinic",
+			"started": {
+				"day": 126,
+				"minutes": 370
+			},
+			"stored": false,
+			"wan_from": "",
+			"wan_gateway": "",
+			"wan_leased": false,
+			"wan_mode": "none"
+		},
+		"k_rec": {
+			"auto": true,
+			"dns": "198.51.100.53",
+			"gateway": "192.168.1.1",
+			"kept": {},
+			"name": "Reception PC",
+			"nat": true,
+			"ports": {
+				"eth0": {
+					"ip": "192.168.1.100",
+					"mask": "255.255.255.0"
+				}
+			},
+			"present": true,
+			"site": "clinic",
+			"started": {
+				"day": 126,
+				"minutes": 370
+			},
+			"stored": false,
+			"wan_from": "",
+			"wan_gateway": "",
+			"wan_leased": false,
+			"wan_mode": "none"
+		},
+		"k_router": {
+			"auto": false,
+			"dns": "198.51.100.53",
+			"extra_ip": "",
+			"gateway": "",
+			"kept": {},
+			"model": "r8",
+			"name": "Tallnet R8",
+			"nat": true,
+			"nets": [
+				{
+					"dhcp": {
+						"first": "192.168.1.100",
+						"last": "192.168.1.150",
+						"leases": {
+							"k_card": "192.168.1.101",
+							"k_rec": "192.168.1.100",
+							"k_treat": "192.168.1.102"
+						},
+						"on": true
+					},
+					"id": 1,
+					"ip": "192.168.1.1",
+					"mask": "255.255.255.0",
+					"name": "Clinic",
+					"port": "",
+					"reach": [
+						2
+					],
+					"tag": 0
+				},
+				{
+					"dhcp": {
+						"first": "192.168.2.100",
+						"last": "192.168.2.200",
+						"leases": {
+							"k_air": "192.168.2.100"
+						},
+						"on": true
+					},
+					"id": 2,
+					"ip": "192.168.2.1",
+					"mask": "255.255.255.0",
+					"name": "Wifi",
+					"port": "lan2",
+					"reach": [],
+					"tag": 0
+				}
+			],
+			"next_rule_id": 1,
+			"ports": {
+				"lan1": {
+					"ip": "192.168.1.1",
+					"mask": "255.255.255.0"
+				},
+				"lan2": {
+					"ip": "192.168.2.1",
+					"mask": "255.255.255.0"
+				},
+				"lan3": {
+					"ip": "192.168.1.1",
+					"mask": "255.255.255.0"
+				},
+				"lan4": {
+					"ip": "192.168.1.1",
+					"mask": "255.255.255.0"
+				},
+				"wan": {
+					"ip": "203.0.113.71",
+					"mask": "255.255.255.0"
+				}
+			},
+			"present": true,
+			"rules": [],
+			"site": "clinic",
+			"started": {
+				"day": 126,
+				"minutes": 370
+			},
+			"stored": false,
+			"wan_from": "",
+			"wan_gateway": "203.0.113.1",
+			"wan_leased": false,
+			"wan_mode": "fixed"
+		},
+		"k_s24v": {
+			"auto": false,
+			"dns": "",
+			"gateway": "",
+			"kept": {},
+			"model": "s24v",
+			"name": "Tallnet S24V",
+			"nat": true,
+			"ports": {
+				"1": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"10": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"11": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"12": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"13": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"14": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"15": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"16": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"17": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"18": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"19": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"2": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"20": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"21": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 10
+				},
+				"22": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"23": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 10
+				},
+				"24": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"3": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"4": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"5": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"6": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"7": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"8": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"9": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				}
+			},
+			"present": true,
+			"site": "clinic",
+			"started": {
+				"day": 126,
+				"minutes": 370
+			},
+			"stored": false,
+			"vlans": [
+				{
+					"id": 1,
+					"name": "Clinic"
+				},
+				{
+					"id": 10,
+					"name": "Wifi"
+				}
+			],
+			"wan_from": "",
+			"wan_gateway": "",
+			"wan_leased": false,
+			"wan_mode": "none"
+		},
+		"k_switch": {
+			"auto": false,
+			"dns": "",
+			"gateway": "",
+			"kept": {},
+			"model": "s24",
+			"name": "Clinic's Tallnet S24",
+			"nat": true,
+			"ports": {
+				"1": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"10": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"11": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"12": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"13": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"14": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"15": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"16": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"17": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"18": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"19": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"2": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"20": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"21": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"22": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"23": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"24": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"3": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"4": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"5": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"6": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"7": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"8": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"9": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				}
+			},
+			"present": true,
+			"site": "clinic",
+			"started": {
+				"day": 126,
+				"minutes": 370
+			},
+			"stored": false,
+			"vlans": [
+				{
+					"id": 1,
+					"name": "Clinic"
+				}
+			],
+			"wan_from": "",
+			"wan_gateway": "",
+			"wan_leased": false,
+			"wan_mode": "none"
+		},
+		"k_treat": {
+			"auto": true,
+			"dns": "198.51.100.53",
+			"gateway": "192.168.1.1",
+			"kept": {},
+			"name": "Treatment room PC",
+			"nat": true,
+			"ports": {
+				"eth0": {
+					"ip": "192.168.1.102",
+					"mask": "255.255.255.0"
+				}
+			},
+			"present": true,
+			"site": "clinic",
+			"started": {
+				"day": 126,
+				"minutes": 370
+			},
+			"stored": false,
+			"wan_from": "",
+			"wan_gateway": "",
+			"wan_leased": false,
+			"wan_mode": "none"
+		},
+		"k_xray": {
+			"auto": false,
+			"dns": "",
+			"gateway": "",
+			"kept": {},
+			"name": "X-ray computer",
+			"nat": true,
+			"ports": {
+				"eth0": {
+					"ip": "192.168.1.20",
+					"mask": "255.255.255.0"
+				}
+			},
+			"present": true,
+			"site": "clinic",
+			"started": {
+				"day": 126,
+				"minutes": 370
+			},
+			"stored": false,
+			"wan_from": "",
+			"wan_gateway": "",
+			"wan_leased": false,
+			"wan_mode": "none"
+		},
+		"laptop": {
+			"dns": "",
+			"gateway": "",
+			"name": "Micke's laptop",
+			"nat": true,
+			"ports": {
+				"eth0": {
+					"ip": "",
+					"mask": ""
+				}
+			},
+			"present": false,
+			"site": "garage",
+			"stored": false,
+			"wan_gateway": "",
+			"wan_leased": false,
+			"wan_mode": "none"
+		},
+		"m_fibre": {
+			"auto": false,
+			"dns": "",
+			"gateway": "",
+			"kept": {},
+			"name": "Sawmill's fibre box",
+			"nat": true,
+			"ports": {
+				"lan": {
+					"ip": "",
+					"mask": ""
+				}
+			},
+			"present": true,
+			"site": "mill",
+			"started": {
+				"day": -1,
+				"minutes": -1
+			},
+			"stored": false,
+			"wan_from": "",
+			"wan_gateway": "",
+			"wan_leased": false,
+			"wan_mode": "none"
+		},
+		"m_fo": {
+			"auto": false,
+			"dns": "",
+			"gateway": "",
+			"kept": {},
+			"model": "mc1",
+			"name": "Tallnet MC1 in the office",
+			"nat": true,
+			"ports": {
+				"fibre": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"lan": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				}
+			},
+			"present": true,
+			"site": "mill",
+			"started": {
+				"day": -1,
+				"minutes": -1
+			},
+			"stored": false,
+			"vlans": [
+				{
+					"id": 1,
+					"name": "Sawmill"
+				}
+			],
+			"wan_from": "",
+			"wan_gateway": "",
+			"wan_leased": false,
+			"wan_mode": "none"
+		},
+		"m_fs": {
+			"auto": false,
+			"dns": "",
+			"gateway": "",
+			"kept": {},
+			"model": "mc1",
+			"name": "Tallnet MC1 in the saw house",
+			"nat": true,
+			"ports": {
+				"fibre": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"lan": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				}
+			},
+			"present": true,
+			"site": "mill",
+			"started": {
+				"day": -1,
+				"minutes": -1
+			},
+			"stored": false,
+			"vlans": [
+				{
+					"id": 1,
+					"name": "Sawmill"
+				}
+			],
+			"wan_from": "",
+			"wan_gateway": "",
+			"wan_leased": false,
+			"wan_mode": "none"
+		},
+		"m_half": {
+			"auto": false,
+			"dns": "",
+			"gateway": "",
+			"kept": {},
+			"model": "s8",
+			"name": "Rolf's old Tallnet S8",
+			"nat": true,
+			"ports": {
+				"1": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"2": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"3": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"4": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"5": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"6": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"7": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"8": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				}
+			},
+			"present": false,
+			"site": "mill",
+			"started": {
+				"day": -1,
+				"minutes": -1
+			},
+			"stored": false,
+			"vlans": [
+				{
+					"id": 1,
+					"name": "Sawmill"
+				}
+			],
+			"wan_from": "",
+			"wan_gateway": "",
+			"wan_leased": false,
+			"wan_mode": "none"
+		},
+		"m_new": {
+			"auto": false,
+			"dns": "",
+			"gateway": "",
+			"kept": {},
+			"model": "s8",
+			"name": "Tallnet S8",
+			"nat": true,
+			"ports": {
+				"1": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"2": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"3": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"4": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"5": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"6": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"7": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"8": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				}
+			},
+			"present": false,
+			"site": "mill",
+			"started": {
+				"day": -1,
+				"minutes": -1
+			},
+			"stored": false,
+			"vlans": [
+				{
+					"id": 1,
+					"name": "Sawmill"
+				}
+			],
+			"wan_from": "",
+			"wan_gateway": "",
+			"wan_leased": false,
+			"wan_mode": "none"
+		},
+		"m_office": {
+			"auto": false,
+			"dns": "",
+			"gateway": "",
+			"kept": {},
+			"model": "s8",
+			"name": "Tallnet S8 in the office",
+			"nat": true,
+			"ports": {
+				"1": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"2": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"3": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"4": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"5": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"6": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"7": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"8": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				}
+			},
+			"present": true,
+			"site": "mill",
+			"started": {
+				"day": -1,
+				"minutes": -1
+			},
+			"stored": false,
+			"vlans": [
+				{
+					"id": 1,
+					"name": "Sawmill"
+				}
+			],
+			"wan_from": "",
+			"wan_gateway": "",
+			"wan_leased": false,
+			"wan_mode": "none"
+		},
+		"m_pc": {
+			"auto": false,
+			"dns": "198.51.100.53",
+			"gateway": "192.168.0.1",
+			"kept": {},
+			"name": "Rolf's office PC",
+			"nat": true,
+			"ports": {
+				"eth0": {
+					"ip": "192.168.0.10",
+					"mask": "255.255.255.0"
+				}
+			},
+			"present": true,
+			"site": "mill",
+			"started": {
+				"day": -1,
+				"minutes": -1
+			},
+			"stored": false,
+			"wan_from": "",
+			"wan_gateway": "",
+			"wan_leased": false,
+			"wan_mode": "none"
+		},
+		"m_r5": {
+			"auto": false,
+			"dns": "198.51.100.53",
+			"extra_ip": "",
+			"gateway": "",
+			"kept": {},
+			"model": "r5",
+			"name": "Tallnet R5",
+			"nat": true,
+			"nets": [
+				{
+					"dhcp": {
+						"first": "",
+						"last": "",
+						"leases": {},
+						"on": false
+					},
+					"id": 1,
+					"ip": "192.168.0.1",
+					"mask": "255.255.255.0",
+					"name": "Shed",
+					"port": "",
+					"reach": [],
+					"tag": 0
+				}
+			],
+			"next_rule_id": 1,
+			"ports": {
+				"lan1": {
+					"ip": "192.168.0.1",
+					"mask": "255.255.255.0"
+				},
+				"lan2": {
+					"ip": "192.168.0.1",
+					"mask": "255.255.255.0"
+				},
+				"lan3": {
+					"ip": "192.168.0.1",
+					"mask": "255.255.255.0"
+				},
+				"lan4": {
+					"ip": "192.168.0.1",
+					"mask": "255.255.255.0"
+				},
+				"wan": {
+					"ip": "",
+					"mask": ""
+				}
+			},
+			"present": false,
+			"rules": [],
+			"site": "mill",
+			"started": {
+				"day": -1,
+				"minutes": -1
+			},
+			"stored": false,
+			"wan_from": "",
+			"wan_gateway": "",
+			"wan_leased": false,
+			"wan_mode": "none"
+		},
+		"m_router": {
+			"auto": false,
+			"dns": "198.51.100.53",
+			"extra_ip": "",
+			"gateway": "",
+			"kept": {},
+			"model": "r5",
+			"name": "Sawmill's Tallnet R5",
+			"nat": true,
+			"nets": [
+				{
+					"dhcp": {
+						"first": "192.168.0.100",
+						"last": "192.168.0.150",
+						"leases": {},
+						"on": true
+					},
+					"id": 1,
+					"ip": "192.168.0.1",
+					"mask": "255.255.255.0",
+					"name": "Sawmill",
+					"port": "",
+					"reach": [],
+					"tag": 0
+				}
+			],
+			"next_rule_id": 1,
+			"ports": {
+				"lan1": {
+					"ip": "192.168.0.1",
+					"mask": "255.255.255.0"
+				},
+				"lan2": {
+					"ip": "192.168.0.1",
+					"mask": "255.255.255.0"
+				},
+				"lan3": {
+					"ip": "192.168.0.1",
+					"mask": "255.255.255.0"
+				},
+				"lan4": {
+					"ip": "192.168.0.1",
+					"mask": "255.255.255.0"
+				},
+				"wan": {
+					"ip": "203.0.113.73",
+					"mask": "255.255.255.0"
+				}
+			},
+			"present": true,
+			"rules": [],
+			"site": "mill",
+			"started": {
+				"day": -1,
+				"minutes": -1
+			},
+			"stored": false,
+			"wan_from": "",
+			"wan_gateway": "203.0.113.1",
+			"wan_leased": false,
+			"wan_mode": "fixed"
+		},
+		"m_saw": {
+			"auto": false,
+			"dns": "198.51.100.53",
+			"gateway": "192.168.0.1",
+			"kept": {},
+			"name": "Saw house PC",
+			"nat": true,
+			"ports": {
+				"eth0": {
+					"ip": "192.168.0.20",
+					"mask": "255.255.255.0"
+				}
+			},
+			"present": true,
+			"site": "mill",
+			"started": {
+				"day": -1,
+				"minutes": -1
+			},
+			"stored": false,
+			"wan_from": "",
+			"wan_gateway": "",
+			"wan_leased": false,
+			"wan_mode": "none"
+		},
+		"o_fibre": {
+			"auto": false,
+			"dns": "",
+			"gateway": "",
+			"kept": {},
+			"name": "Fibre box at the new office",
+			"nat": true,
+			"ports": {
+				"lan": {
+					"ip": "",
+					"mask": ""
+				}
+			},
+			"present": true,
+			"site": "office",
+			"started": {
+				"day": -1,
+				"minutes": -1
+			},
+			"stored": false,
+			"wan_from": "",
+			"wan_gateway": "",
+			"wan_leased": false,
+			"wan_mode": "none"
+		},
+		"o_pc": {
+			"auto": true,
+			"dns": "198.51.100.53",
+			"gateway": "192.168.1.1",
+			"kept": {},
+			"name": "Office PC",
+			"nat": true,
+			"ports": {
+				"eth0": {
+					"ip": "192.168.1.100",
+					"mask": "255.255.255.0"
+				}
+			},
+			"present": true,
+			"site": "office",
+			"started": {
+				"day": -1,
+				"minutes": -1
+			},
+			"stored": false,
+			"wan_from": "",
+			"wan_gateway": "",
+			"wan_leased": false,
+			"wan_mode": "none"
+		},
+		"o_router": {
+			"auto": false,
+			"dns": "198.51.100.53",
+			"extra_ip": "",
+			"gateway": "",
+			"kept": {},
+			"model": "r5",
+			"name": "Tallnet R5",
+			"nat": true,
+			"nets": [
+				{
+					"dhcp": {
+						"first": "192.168.1.100",
+						"last": "192.168.1.150",
+						"leases": {
+							"o_pc": "192.168.1.100"
+						},
+						"on": true
+					},
+					"id": 1,
+					"ip": "192.168.1.1",
+					"mask": "255.255.255.0",
+					"name": "Office",
+					"port": "",
+					"reach": [],
+					"tag": 0
+				}
+			],
+			"next_rule_id": 1,
+			"ports": {
+				"lan1": {
+					"ip": "192.168.1.1",
+					"mask": "255.255.255.0"
+				},
+				"lan2": {
+					"ip": "192.168.1.1",
+					"mask": "255.255.255.0"
+				},
+				"lan3": {
+					"ip": "192.168.1.1",
+					"mask": "255.255.255.0"
+				},
+				"lan4": {
+					"ip": "192.168.1.1",
+					"mask": "255.255.255.0"
+				},
+				"wan": {
+					"ip": "203.0.113.72",
+					"mask": "255.255.255.0"
+				}
+			},
+			"present": true,
+			"rules": [],
+			"site": "office",
+			"started": {
+				"day": -1,
+				"minutes": -1
+			},
+			"stored": false,
+			"wan_from": "",
+			"wan_gateway": "203.0.113.1",
+			"wan_leased": true,
+			"wan_mode": "auto"
+		},
+		"pc1": {
+			"dns": "198.51.100.53",
+			"gateway": "192.168.1.1",
+			"name": "PC-1",
+			"nat": true,
+			"ports": {
+				"eth0": {
+					"ip": "192.168.1.25",
+					"mask": "255.255.255.0"
+				}
+			},
+			"present": true,
+			"site": "garage",
+			"stored": false,
+			"wan_gateway": "",
+			"wan_leased": false,
+			"wan_mode": "none"
+		},
+		"pc2": {
+			"dns": "198.51.100.53",
+			"gateway": "192.168.1.1",
+			"name": "PC-2",
+			"nat": true,
+			"ports": {
+				"eth0": {
+					"ip": "192.168.1.20",
+					"mask": "255.255.255.0"
+				}
+			},
+			"present": true,
+			"site": "garage",
+			"stored": false,
+			"wan_gateway": "",
+			"wan_leased": false,
+			"wan_mode": "none"
+		},
+		"router": {
+			"dns": "",
+			"gateway": "",
+			"name": "Router",
+			"nat": true,
+			"ports": {
+				"eth0": {
+					"ip": "192.168.1.1",
+					"mask": "255.255.255.0"
+				},
+				"eth1": {
+					"ip": "192.168.2.1",
+					"mask": "255.255.255.0"
+				}
+			},
+			"present": true,
+			"site": "garage",
+			"stored": false,
+			"wan_gateway": "",
+			"wan_leased": false,
+			"wan_mode": "none"
+		},
+		"router5": {
+			"dns": "",
+			"extra_ip": "203.0.113.59",
+			"gateway": "",
+			"model": "r8",
+			"name": "Tallnet R8",
+			"nat": true,
+			"nets": [
+				{
+					"dhcp": {
+						"first": "192.168.1.100",
+						"last": "192.168.1.150",
+						"leases": {},
+						"on": true
+					},
+					"id": 1,
+					"ip": "192.168.1.1",
+					"mask": "255.255.255.0",
+					"name": "Office",
+					"port": "",
+					"reach": [
+						2
+					],
+					"tag": 0
+				},
+				{
+					"dhcp": {
+						"first": "",
+						"last": "",
+						"leases": {},
+						"on": false
+					},
+					"id": 2,
+					"ip": "192.168.10.1",
+					"mask": "255.255.255.0",
+					"name": "Servers",
+					"port": "lan2",
+					"reach": [],
+					"tag": 0
+				}
+			],
+			"next_rule_id": 10,
+			"ports": {
+				"lan1": {
+					"ip": "192.168.1.1",
+					"mask": "255.255.255.0"
+				},
+				"lan2": {
+					"ip": "192.168.10.1",
+					"mask": "255.255.255.0"
+				},
+				"lan3": {
+					"ip": "192.168.1.1",
+					"mask": "255.255.255.0"
+				},
+				"lan4": {
+					"ip": "192.168.1.1",
+					"mask": "255.255.255.0"
+				},
+				"wan": {
+					"ip": "203.0.113.58",
+					"mask": "255.255.255.0"
+				}
+			},
+			"present": true,
+			"rules": [
+				{
+					"action": "allow",
+					"from": "any",
+					"id": 1,
+					"outside": 1,
+					"port": 22,
+					"proto": "tcp",
+					"to_ip": "192.168.10.6",
+					"to_port": 0
+				},
+				{
+					"action": "allow",
+					"from": "any",
+					"id": 2,
+					"outside": 1,
+					"port": 80,
+					"proto": "tcp",
+					"to_ip": "192.168.10.6",
+					"to_port": 0
+				},
+				{
+					"action": "allow",
+					"from": "any",
+					"id": 4,
+					"outside": 2,
+					"port": 80,
+					"proto": "any",
+					"to_ip": "192.168.10.7",
+					"to_port": 0
+				},
+				{
+					"action": "allow",
+					"from": "any",
+					"id": 6,
+					"outside": 2,
+					"port": 28500,
+					"proto": "udp",
+					"to_ip": "192.168.10.8",
+					"to_port": 0
+				},
+				{
+					"action": "allow",
+					"from": "192.0.2.94",
+					"id": 7,
+					"outside": 2,
+					"port": 22,
+					"proto": "any",
+					"to_ip": "192.168.10.9",
+					"to_port": 0
+				},
+				{
+					"action": "allow",
+					"from": "any",
+					"id": 8,
+					"outside": 1,
+					"port": 8080,
+					"proto": "tcp",
+					"to_ip": "192.168.10.10",
+					"to_port": 80
+				},
+				{
+					"action": "allow",
+					"from": "203.0.113.72",
+					"id": 9,
+					"outside": 1,
+					"port": 443,
+					"proto": "tcp",
+					"to_ip": "192.168.10.2",
+					"to_port": 0
+				}
+			],
+			"site": "garage",
+			"stored": false,
+			"wan_gateway": "203.0.113.1",
+			"wan_leased": true,
+			"wan_mode": "auto"
+		},
+		"server": {
+			"dns": "",
+			"gateway": "192.168.10.1",
+			"name": "Bergfors G140",
+			"nat": true,
+			"ports": {
+				"eth0": {
+					"ip": "192.168.10.2",
+					"mask": "255.255.255.0"
+				}
+			},
+			"present": true,
+			"site": "garage",
+			"stored": false,
+			"wan_gateway": "",
+			"wan_leased": false,
+			"wan_mode": "none"
+		},
+		"switch": {
+			"dns": "",
+			"gateway": "",
+			"model": "s24v",
+			"name": "Tallnet S24V",
+			"nat": true,
+			"ports": {
+				"1": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"10": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 10
+				},
+				"11": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"12": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"13": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"14": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"15": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"16": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"17": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"18": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"19": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"2": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"20": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"21": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"22": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"23": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"24": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"3": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"4": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"5": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"6": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"7": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"8": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"9": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 10
+				}
+			},
+			"present": true,
+			"site": "garage",
+			"stored": false,
+			"vlans": [
+				{
+					"id": 1,
+					"name": "Office"
+				},
+				{
+					"id": 10,
+					"name": "Server"
+				},
+				{
+					"id": 20,
+					"name": "servers"
+				}
+			],
+			"wan_gateway": "",
+			"wan_leased": false,
+			"wan_mode": "none"
+		},
+		"switch8": {
+			"dns": "",
+			"gateway": "",
+			"model": "s8",
+			"name": "Tallnet S8",
+			"nat": true,
+			"ports": {
+				"1": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"2": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"3": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"4": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"5": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"6": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"7": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				},
+				"8": {
+					"allowed": [],
+					"ip": "",
+					"mask": "",
+					"mode": "access",
+					"vlan": 1
+				}
+			},
+			"present": true,
+			"site": "garage",
+			"stored": false,
+			"vlans": [
+				{
+					"id": 1,
+					"name": ""
+				}
+			],
+			"wan_gateway": "",
+			"wan_leased": false,
+			"wan_mode": "none"
+		}
+	},
+	"firm": {
+		"book": [
+			{
+				"amount": 8000,
+				"balance": 8000,
+				"date": "28 January",
+				"day": 0,
+				"text": "In the account at the start"
+			},
+			{
+				"amount": -995,
+				"balance": 7005,
+				"date": "11 February",
+				"day": 14,
+				"text": "Gästrike Stadsnät, connection fee"
+			},
+			{
+				"amount": -695,
+				"balance": 6310,
+				"date": "11 February",
+				"day": 14,
+				"text": "Datorhallen, Tallnet R5"
+			},
+			{
+				"amount": -1800,
+				"balance": 4510,
+				"date": "14 February",
+				"day": 17,
+				"text": "Private sale, Bergfors G140"
+			},
+			{
+				"amount": 199,
+				"balance": 4709,
+				"date": "18 February",
+				"day": 21,
+				"text": "Micke, invoice 1"
+			},
+			{
+				"amount": -200,
+				"balance": 4509,
+				"date": "23 February",
+				"day": 26,
+				"text": "Gästrike Stadsnät, change of plan to Företag"
+			},
+			{
+				"amount": -495,
+				"balance": 4014,
+				"date": "25 February",
+				"day": 28,
+				"text": "Gästrike Stadsnät, Företag for February"
+			},
+			{
+				"amount": -180,
+				"balance": 3834,
+				"date": "25 February",
+				"day": 28,
+				"text": "Electricity for the server, February"
+			},
+			{
+				"amount": 349,
+				"balance": 4183,
+				"date": "26 February",
+				"day": 29,
+				"text": "Gittan Lindqvist, invoice 2"
+			},
+			{
+				"amount": 149,
+				"balance": 4332,
+				"date": "11 March",
+				"day": 43,
+				"text": "Zeb, invoice 3"
+			},
+			{
+				"amount": 399,
+				"balance": 4731,
+				"date": "18 March",
+				"day": 50,
+				"text": "Tomas Hedlund, invoice 4"
+			},
+			{
+				"amount": -900,
+				"balance": 3831,
+				"date": "24 March",
+				"day": 56,
+				"text": "Datorhallen, Two disks, 146 GB"
+			},
+			{
+				"amount": -350,
+				"balance": 3481,
+				"date": "24 March",
+				"day": 56,
+				"text": "Datorhallen, Memory, 2 x 1 GB"
+			},
+			{
+				"amount": 199,
+				"balance": 3680,
+				"date": "25 March",
+				"day": 57,
+				"text": "Micke, March"
+			},
+			{
+				"amount": 349,
+				"balance": 4029,
+				"date": "25 March",
+				"day": 57,
+				"text": "Gittan Lindqvist, March"
+			},
+			{
+				"amount": -495,
+				"balance": 3534,
+				"date": "25 March",
+				"day": 57,
+				"text": "Gästrike Stadsnät, Företag for March"
+			},
+			{
+				"amount": -60,
+				"balance": 3474,
+				"date": "25 March",
+				"day": 57,
+				"text": "Gästrike Stadsnät, second address for March"
+			},
+			{
+				"amount": -180,
+				"balance": 3294,
+				"date": "25 March",
+				"day": 57,
+				"text": "Electricity for the server, March"
+			},
+			{
+				"amount": 249,
+				"balance": 3543,
+				"date": "28 March",
+				"day": 60,
+				"text": "Ingegerd Byström, invoice 5"
+			},
+			{
+				"amount": -395,
+				"balance": 3148,
+				"date": "1 April",
+				"day": 64,
+				"text": "Datorhallen, Wall shelf"
+			},
+			{
+				"amount": -249,
+				"balance": 2899,
+				"date": "6 April",
+				"day": 69,
+				"text": "Datorhallen, Tallnet S8"
+			},
+			{
+				"amount": -1295,
+				"balance": 1604,
+				"date": "6 April",
+				"day": 69,
+				"text": "Datorhallen, Tallnet S24V"
+			},
+			{
+				"amount": -1495,
+				"balance": 109,
+				"date": "6 April",
+				"day": 69,
+				"text": "Datorhallen, Tallnet R8"
+			},
+			{
+				"amount": 199,
+				"balance": 308,
+				"date": "25 April",
+				"day": 88,
+				"text": "Micke, April"
+			},
+			{
+				"amount": 349,
+				"balance": 657,
+				"date": "25 April",
+				"day": 88,
+				"text": "Gittan Lindqvist, April"
+			},
+			{
+				"amount": 149,
+				"balance": 806,
+				"date": "25 April",
+				"day": 88,
+				"text": "Zeb, April"
+			},
+			{
+				"amount": 249,
+				"balance": 1055,
+				"date": "25 April",
+				"day": 88,
+				"text": "Ingegerd Byström, April"
+			},
+			{
+				"amount": -495,
+				"balance": 560,
+				"date": "25 April",
+				"day": 88,
+				"text": "Gästrike Stadsnät, Företag for April"
+			},
+			{
+				"amount": -60,
+				"balance": 500,
+				"date": "25 April",
+				"day": 88,
+				"text": "Gästrike Stadsnät, second address for April"
+			},
+			{
+				"amount": -180,
+				"balance": 320,
+				"date": "25 April",
+				"day": 88,
+				"text": "Electricity for the server, April"
+			},
+			{
+				"amount": 1500,
+				"balance": 1820,
+				"date": "20 May",
+				"day": 113,
+				"text": "Lent by Jocke"
+			},
+			{
+				"amount": -1495,
+				"balance": 325,
+				"date": "20 May",
+				"day": 113,
+				"text": "Datorhallen, Tallnet R8"
+			},
+			{
+				"amount": 1000,
+				"balance": 1325,
+				"date": "20 May",
+				"day": 113,
+				"text": "Lent by Jocke"
+			},
+			{
+				"amount": -1295,
+				"balance": 30,
+				"date": "20 May",
+				"day": 113,
+				"text": "Datorhallen, Tallnet S24V"
+			},
+			{
+				"amount": 199,
+				"balance": 229,
+				"date": "25 May",
+				"day": 118,
+				"text": "Micke, May"
+			},
+			{
+				"amount": 349,
+				"balance": 578,
+				"date": "25 May",
+				"day": 118,
+				"text": "Gittan Lindqvist, May"
+			},
+			{
+				"amount": 149,
+				"balance": 727,
+				"date": "25 May",
+				"day": 118,
+				"text": "Zeb, May"
+			},
+			{
+				"amount": 399,
+				"balance": 1126,
+				"date": "25 May",
+				"day": 118,
+				"text": "Tomas Hedlund, May"
+			},
+			{
+				"amount": 249,
+				"balance": 1375,
+				"date": "25 May",
+				"day": 118,
+				"text": "Ingegerd Byström, May"
+			},
+			{
+				"amount": -495,
+				"balance": 880,
+				"date": "25 May",
+				"day": 118,
+				"text": "Gästrike Stadsnät, Företag for May"
+			},
+			{
+				"amount": -60,
+				"balance": 820,
+				"date": "25 May",
+				"day": 118,
+				"text": "Gästrike Stadsnät, second address for May"
+			},
+			{
+				"amount": -180,
+				"balance": 640,
+				"date": "25 May",
+				"day": 118,
+				"text": "Electricity for the server, May"
+			},
+			{
+				"amount": 1900,
+				"balance": 2540,
+				"date": "25 May",
+				"day": 118,
+				"text": "Kvarnbackens Tandvård, May",
+				"work": "on site"
+			},
+			{
+				"amount": -1040,
+				"balance": 1500,
+				"date": "25 May",
+				"day": 118,
+				"text": "Paid back to Jocke"
+			},
+			{
+				"amount": 900,
+				"balance": 2400,
+				"date": "26 May",
+				"day": 119,
+				"text": "Kvarnbackens Tandvård, visit, invoice no. 6",
+				"work": "by the hour"
+			},
+			{
+				"amount": 4500,
+				"balance": 6900,
+				"date": "26 May",
+				"day": 119,
+				"text": "Kvarnbackens Tandvård, the waiting room, invoice no. 7",
+				"work": "on site"
+			},
+			{
+				"amount": -200,
+				"balance": 6700,
+				"date": "27 May",
+				"day": 120,
+				"text": "Gästrike Stadsnät, opening the line to Storgatan 18"
+			},
+			{
+				"amount": 199,
+				"balance": 6899,
+				"date": "25 June",
+				"day": 149,
+				"text": "Micke, June"
+			},
+			{
+				"amount": 349,
+				"balance": 7248,
+				"date": "25 June",
+				"day": 149,
+				"text": "Gittan Lindqvist, June"
+			},
+			{
+				"amount": 149,
+				"balance": 7397,
+				"date": "25 June",
+				"day": 149,
+				"text": "Zeb, June"
+			},
+			{
+				"amount": 399,
+				"balance": 7796,
+				"date": "25 June",
+				"day": 149,
+				"text": "Tomas Hedlund, June"
+			},
+			{
+				"amount": 249,
+				"balance": 8045,
+				"date": "25 June",
+				"day": 149,
+				"text": "Ingegerd Byström, June"
+			},
+			{
+				"amount": -495,
+				"balance": 7550,
+				"date": "25 June",
+				"day": 149,
+				"text": "Gästrike Stadsnät, Företag for June"
+			},
+			{
+				"amount": -60,
+				"balance": 7490,
+				"date": "25 June",
+				"day": 149,
+				"text": "Gästrike Stadsnät, second address for June"
+			},
+			{
+				"amount": -495,
+				"balance": 6995,
+				"date": "25 June",
+				"day": 149,
+				"text": "Gästrike Stadsnät, Företag at Storgatan 18 for June"
+			},
+			{
+				"amount": -180,
+				"balance": 6815,
+				"date": "25 June",
+				"day": 149,
+				"text": "Electricity for the server, June"
+			},
+			{
+				"amount": 1900,
+				"balance": 8715,
+				"date": "25 June",
+				"day": 149,
+				"text": "Kvarnbackens Tandvård, June",
+				"work": "on site"
+			},
+			{
+				"amount": 0,
+				"balance": 8715,
+				"date": "25 June",
+				"day": 149,
+				"text": "Gittan Lindqvist, rent for June: free, the mirrors stay"
+			},
+			{
+				"amount": -1460,
+				"balance": 7255,
+				"date": "25 June",
+				"day": 149,
+				"text": "Paid back to Jocke"
+			},
+			{
+				"amount": 900,
+				"balance": 8155,
+				"date": "7 July",
+				"day": 161,
+				"text": "Grönåsens Såg, the order list in the saw house, invoice no. 8",
+				"work": "by the hour"
+			},
+			{
+				"amount": -3450,
+				"balance": 4705,
+				"date": "7 July",
+				"day": 161,
+				"text": "Datorhallen, Fibre set, 200 m"
+			},
+			{
+				"amount": 3450,
+				"balance": 8155,
+				"date": "21 July",
+				"day": 175,
+				"text": "Grönåsens Såg, after the lightning, invoice no. 9",
+				"work": "by the hour"
+			},
+			{
+				"amount": 199,
+				"balance": 8354,
+				"date": "25 July",
+				"day": 179,
+				"text": "Micke, July"
+			},
+			{
+				"amount": 349,
+				"balance": 8703,
+				"date": "25 July",
+				"day": 179,
+				"text": "Gittan Lindqvist, July"
+			},
+			{
+				"amount": 149,
+				"balance": 8852,
+				"date": "25 July",
+				"day": 179,
+				"text": "Zeb, July"
+			},
+			{
+				"amount": 399,
+				"balance": 9251,
+				"date": "25 July",
+				"day": 179,
+				"text": "Tomas Hedlund, July"
+			},
+			{
+				"amount": 249,
+				"balance": 9500,
+				"date": "25 July",
+				"day": 179,
+				"text": "Ingegerd Byström, July"
+			},
+			{
+				"amount": -495,
+				"balance": 9005,
+				"date": "25 July",
+				"day": 179,
+				"text": "Gästrike Stadsnät, Företag for July"
+			},
+			{
+				"amount": -60,
+				"balance": 8945,
+				"date": "25 July",
+				"day": 179,
+				"text": "Gästrike Stadsnät, second address for July"
+			},
+			{
+				"amount": -495,
+				"balance": 8450,
+				"date": "25 July",
+				"day": 179,
+				"text": "Gästrike Stadsnät, Företag at Storgatan 18 for July"
+			},
+			{
+				"amount": -180,
+				"balance": 8270,
+				"date": "25 July",
+				"day": 179,
+				"text": "Electricity for the server, July"
+			},
+			{
+				"amount": 1900,
+				"balance": 10170,
+				"date": "25 July",
+				"day": 179,
+				"text": "Kvarnbackens Tandvård, July",
+				"work": "on site"
+			},
+			{
+				"amount": -1600,
+				"balance": 8570,
+				"date": "25 July",
+				"day": 179,
+				"text": "Gittan Lindqvist, rent for July"
+			}
+		],
+		"chapter": {
+			"day": 88,
+			"seen": true,
+			"state": "closed"
+		},
+		"clinic": {
+			"ask_day": -1,
+			"brings": [
+				"r8",
+				"s24v"
+			],
+			"changed_at": -1,
+			"contract": "month",
+			"cut": [
+				{
+					"back": true,
+					"day": 114,
+					"for": "job",
+					"minutes": 1003,
+					"thing": "rec_out"
+				},
+				{
+					"back": true,
+					"day": 114,
+					"for": "job",
+					"minutes": 1003,
+					"thing": "card_out"
+				},
+				{
+					"back": true,
+					"day": 114,
+					"for": "job",
+					"minutes": 1003,
+					"thing": "guest_out"
+				},
+				{
+					"back": true,
+					"day": 114,
+					"for": "job",
+					"minutes": 1006,
+					"thing": "journal"
+				},
+				{
+					"back": true,
+					"day": 114,
+					"for": "job",
+					"minutes": 1012,
+					"thing": "pictures"
+				}
+			],
+			"day": 119,
+			"guest_said": "the internet works. i tried all the numbers from before and nothing answers i cant see anything now. its boring again",
+			"had": [
+				"pictures"
+			],
+			"heard": [
+				"birgitta/evening_1/first",
+				"eva/evening_1/comes_out",
+				"zeb/evening_3/first",
+				"eva/evening_3/first",
+				"birgitta/evening_3/first",
+				"gittan/first",
+				"gittan/back_read",
+				"gittan/say/yes",
+				"gittan/sign_up",
+				"micke/first",
+				"micke/seated",
+				"micke/after",
+				"rolf/door/first",
+				"rolf/say/look",
+				"rolf/mill/first",
+				"rolf/say/mill_when",
+				"rolf/say/mill_same",
+				"rolf/say/far",
+				"rolf/mill/look_round",
+				"rolf/say/half",
+				"rolf/say/worse_box",
+				"rolf/mill/is_it_done",
+				"rolf/say/too_long",
+				"rolf/say/did_old",
+				"rolf/mill/storm_first",
+				"rolf/mill/storm_list",
+				"rolf/say/storm_fibre",
+				"rolf/say/again_who",
+				"rolf/mill/other_evening"
+			],
+			"invoices": [
+				{
+					"amount": 900,
+					"cut": 0,
+					"day": 113,
+					"due_day": 119,
+					"id": 6,
+					"kind": "visit",
+					"paid_day": 119,
+					"visit_day": 112
+				},
+				{
+					"amount": 4500,
+					"cut": 300,
+					"day": 114,
+					"due_day": 119,
+					"id": 7,
+					"kind": "job",
+					"paid_day": 119,
+					"visit_day": 114
+				}
+			],
+			"letters": [
+				{
+					"day": 120,
+					"id": "eva_contract_month"
+				},
+				{
+					"day": 120,
+					"id": "isp_office"
+				}
+			],
+			"looked": {
+				"k_air": {
+					"day": 119,
+					"ip": "192.168.0.2",
+					"minutes": 999,
+					"was": [
+						"192.168.0.1"
+					]
+				},
+				"k_card": {
+					"day": 114,
+					"ip": "192.168.1.103",
+					"minutes": 1065,
+					"was": [
+						"192.168.0.101"
+					]
+				},
+				"k_desk": {
+					"day": 119,
+					"ip": "",
+					"minutes": 999,
+					"was": []
+				},
+				"k_fibre": {
+					"day": 112,
+					"ip": "",
+					"minutes": 1003,
+					"was": []
+				},
+				"k_panel": {
+					"day": 119,
+					"ip": "",
+					"minutes": 999,
+					"was": []
+				},
+				"k_rec": {
+					"day": 112,
+					"ip": "192.168.0.100",
+					"minutes": 1003,
+					"was": []
+				},
+				"k_router": {
+					"day": 119,
+					"ip": "192.168.1.1",
+					"minutes": 999,
+					"was": []
+				},
+				"k_s24v": {
+					"day": 119,
+					"ip": "",
+					"minutes": 999,
+					"was": []
+				},
+				"k_switch": {
+					"day": 119,
+					"ip": "",
+					"minutes": 999,
+					"was": []
+				},
+				"k_treat": {
+					"day": 112,
+					"ip": "192.168.1.102",
+					"minutes": 1004,
+					"was": []
+				},
+				"k_xray": {
+					"day": 112,
+					"ip": "192.168.1.20",
+					"minutes": 1004,
+					"was": []
+				}
+			},
+			"mails": [
+				{
+					"answered_at": 988,
+					"at": -1,
+					"day": 113,
+					"id": "eva_quiet",
+					"reply": "tell",
+					"reply_at": 981,
+					"reply_day": 113,
+					"values": {}
+				},
+				{
+					"at": 1006,
+					"day": 113,
+					"id": "eva_yes_month",
+					"reply": "",
+					"reply_at": -1,
+					"values": {
+						"date": "Wednesday 21 May"
+					}
+				},
+				{
+					"at": 1092,
+					"day": 114,
+					"id": "eva_cut_job",
+					"reply": "",
+					"reply_at": -1,
+					"values": {}
+				},
+				{
+					"at": 1095,
+					"day": 114,
+					"id": "birgitta_meter_notice",
+					"reply": "",
+					"reply_at": -1,
+					"values": {
+						"meter_date": "Monday 2 June"
+					}
+				},
+				{
+					"answered_at": 984,
+					"at": -1,
+					"day": 119,
+					"id": "eva_paid",
+					"reply": "looking",
+					"reply_at": 976,
+					"reply_day": 119,
+					"values": {}
+				},
+				{
+					"at": -1,
+					"day": 119,
+					"id": "gittan_room",
+					"reply": "",
+					"reply_at": -1,
+					"values": {}
+				},
+				{
+					"at": -1,
+					"day": 121,
+					"id": "gittan_sign",
+					"reply": "",
+					"reply_at": -1,
+					"values": {}
+				},
+				{
+					"at": -1,
+					"day": 126,
+					"id": "birgitta_meter_ok",
+					"reply": "",
+					"reply_at": -1,
+					"values": {
+						"things": ""
+					}
+				}
+			],
+			"meter": "ok",
+			"meter_day": 126,
+			"meter_lost": [],
+			"notebook": [
+				{
+					"day": 112,
+					"key": "visit",
+					"minutes": 987,
+					"thing": ""
+				},
+				{
+					"day": 112,
+					"key": "pause",
+					"minutes": 991,
+					"thing": ""
+				},
+				{
+					"day": 112,
+					"key": "pause_none",
+					"minutes": 994,
+					"thing": ""
+				},
+				{
+					"day": 112,
+					"key": "pause",
+					"minutes": 997,
+					"thing": ""
+				},
+				{
+					"day": 112,
+					"key": "pause_none",
+					"minutes": 1000,
+					"thing": ""
+				},
+				{
+					"day": 112,
+					"key": "pause",
+					"minutes": 1003,
+					"thing": ""
+				},
+				{
+					"day": 112,
+					"key": "mended",
+					"minutes": 1023,
+					"thing": ""
+				},
+				{
+					"day": 114,
+					"key": "visit",
+					"minutes": 985,
+					"thing": ""
+				},
+				{
+					"day": 114,
+					"key": "cut",
+					"minutes": 1003,
+					"thing": "rec_out"
+				},
+				{
+					"day": 114,
+					"key": "cut",
+					"minutes": 1003,
+					"thing": "card_out"
+				},
+				{
+					"day": 114,
+					"key": "cut",
+					"minutes": 1003,
+					"thing": "guest_out"
+				},
+				{
+					"day": 114,
+					"key": "cut",
+					"minutes": 1006,
+					"thing": "journal"
+				},
+				{
+					"day": 114,
+					"key": "cut",
+					"minutes": 1012,
+					"thing": "pictures"
+				},
+				{
+					"day": 114,
+					"key": "tick_apart",
+					"minutes": 1086,
+					"thing": ""
+				},
+				{
+					"day": 119,
+					"key": "visit",
+					"minutes": 999,
+					"thing": ""
+				}
+			],
+			"pause": false,
+			"paused_off": true,
+			"pauses": 3,
+			"said": [
+				"come"
+			],
+			"state": "paid",
+			"told_son": false,
+			"touched": false,
+			"trips": [
+				{
+					"day": 112,
+					"from": 987,
+					"km": 18,
+					"place": "clinic",
+					"until": 1038
+				},
+				{
+					"day": 114,
+					"from": 985,
+					"km": 18,
+					"place": "clinic",
+					"until": 1101
+				},
+				{
+					"day": 119,
+					"from": 999,
+					"km": 18,
+					"place": "clinic",
+					"until": 1014
+				},
+				{
+					"day": 119,
+					"from": 1014,
+					"km": 12,
+					"place": "office",
+					"until": 1035
+				},
+				{
+					"day": 120,
+					"from": 985,
+					"km": 12,
+					"place": "office",
+					"until": 1026
+				},
+				{
+					"day": 121,
+					"from": 985,
+					"km": 12,
+					"place": "office",
+					"until": 1008
+				},
+				{
+					"day": 122,
+					"from": 985,
+					"km": 12,
+					"place": "office",
+					"until": 1001
+				},
+				{
+					"day": 149,
+					"from": 985,
+					"km": 12,
+					"place": "office",
+					"until": 1004
+				},
+				{
+					"day": 150,
+					"from": 985,
+					"km": 12,
+					"place": "office",
+					"until": 1017
+				},
+				{
+					"day": 150,
+					"from": 1017,
+					"km": 28,
+					"place": "mill",
+					"until": 1089
+				},
+				{
+					"day": 150,
+					"from": 1089,
+					"km": 12,
+					"place": "office",
+					"until": 1104
+				},
+				{
+					"day": 161,
+					"from": 988,
+					"km": 28,
+					"place": "mill",
+					"until": 1022
+				},
+				{
+					"day": 162,
+					"from": 985,
+					"km": 28,
+					"place": "mill",
+					"until": 1042
+				},
+				{
+					"day": 175,
+					"from": 985,
+					"km": 28,
+					"place": "mill",
+					"until": 1001
+				}
+			],
+			"visit_day": 114
+		},
+		"clock": 970,
+		"customers": {
+			"gittan": {
+				"answered_at": -1,
+				"answered_day": 26,
+				"ask_day": 26,
+				"beside": "",
+				"eased": {},
+				"free_months": 0,
+				"granted": {},
+				"home": "net:gittan",
+				"memory": 128,
+				"name_ip": "203.0.113.59",
+				"named_at": -1,
+				"named_day": -1,
+				"reached_at": 970,
+				"reached_day": 28,
+				"reply_at": -1,
+				"state": "paid",
+				"trouble": {},
+				"want": "",
+				"want_day": -1,
+				"wish_day": -1
+			},
+			"ingegerd": {
+				"answered_at": -1,
+				"answered_day": 56,
+				"ask_day": 56,
+				"beside": "",
+				"eased": {},
+				"free_months": 0,
+				"granted": {},
+				"home": "net:ingegerd",
+				"memory": 128,
+				"name_ip": "203.0.113.58",
+				"named_at": -1,
+				"named_day": -1,
+				"reached_at": 970,
+				"reached_day": 58,
+				"reply_at": -1,
+				"state": "paid",
+				"trouble": {},
+				"want": "",
+				"want_day": -1,
+				"wish_day": -1
+			},
+			"micke": {
+				"answered_at": -1,
+				"answered_day": -1,
+				"ask_day": -1,
+				"beside": "",
+				"eased": {},
+				"free_months": 0,
+				"granted": {
+					"asked_day": 98,
+					"at": 984,
+					"day": 98,
+					"want": "more"
+				},
+				"home": "net:micke",
+				"memory": 512,
+				"name_ip": "203.0.113.58",
+				"named_at": -1,
+				"named_day": -1,
+				"reached_at": 970,
+				"reached_day": 20,
+				"reply_at": -1,
+				"ssh": true,
+				"state": "paid",
+				"trouble": {},
+				"want": "",
+				"want_day": -1,
+				"web": true,
+				"wish_day": -1
+			},
+			"tomas": {
+				"answered_at": -1,
+				"answered_day": 49,
+				"ask_day": 49,
+				"beside": "",
+				"eased": {},
+				"free_months": 0,
+				"granted": {
+					"asked_day": 108,
+					"at": 979,
+					"day": 108,
+					"want": "moved"
+				},
+				"home": "net:tomas_new",
+				"memory": 128,
+				"name_ip": "203.0.113.59",
+				"named_at": -1,
+				"named_day": -1,
+				"reached_at": 970,
+				"reached_day": 49,
+				"reply_at": -1,
+				"state": "paid",
+				"trouble": {},
+				"want": "",
+				"want_day": -1,
+				"wish_day": -1
+			},
+			"zeb": {
+				"answered_at": -1,
+				"answered_day": 34,
+				"ask_day": 34,
+				"beside": "",
+				"eased": {},
+				"free_months": 0,
+				"granted": {},
+				"home": "net:zeb",
+				"memory": 256,
+				"name_ip": "203.0.113.59",
+				"named_at": -1,
+				"named_day": -1,
+				"reached_at": 970,
+				"reached_day": 34,
+				"reply_at": -1,
+				"state": "paid",
+				"trouble": {},
+				"want": "",
+				"want_day": -1,
+				"wish_day": -1
+			}
+		},
+		"day": 180,
+		"fibre": {
+			"extra": {
+				"day": 28,
+				"state": "active"
+			},
+			"install_day": 14,
+			"next_plan": "",
+			"plan": "foretag",
+			"plan_day": -1,
+			"state": "installed"
+		},
+		"first": [
+			true,
+			true,
+			true,
+			true
+		],
+		"invoices": [
+			{
+				"amount": 199,
+				"customer": "micke",
+				"due_day": 21,
+				"id": 1,
+				"paid_day": 21,
+				"sent_day": 20
+			},
+			{
+				"amount": 349,
+				"customer": "gittan",
+				"due_day": 29,
+				"id": 2,
+				"paid_day": 29,
+				"sent_day": 28
+			},
+			{
+				"amount": 149,
+				"customer": "zeb",
+				"due_day": 43,
+				"id": 3,
+				"paid_day": 43,
+				"sent_day": 34
+			},
+			{
+				"amount": 399,
+				"customer": "tomas",
+				"due_day": 50,
+				"id": 4,
+				"paid_day": 50,
+				"sent_day": 49
+			},
+			{
+				"amount": 249,
+				"customer": "ingegerd",
+				"due_day": 60,
+				"id": 5,
+				"paid_day": 60,
+				"sent_day": 58
+			}
+		],
+		"lines": {
+			"clinic": {
+				"day": -1,
+				"ip": "203.0.113.71",
+				"plan": "foretag",
+				"state": "active"
+			},
+			"mill": {
+				"day": -1,
+				"ip": "203.0.113.73",
+				"plan": "foretag",
+				"state": "active"
+			},
+			"office": {
+				"day": 120,
+				"ip": "203.0.113.72",
+				"plan": "foretag",
+				"state": "active"
+			}
+		},
+		"loan": 0,
+		"mill": {
+			"asked": [
+				"look",
+				"mill_when",
+				"mill_same",
+				"far",
+				"half",
+				"worse_box",
+				"too_long",
+				"did_old",
+				"storm_saw",
+				"storm_come_unpaid",
+				"storm_fibre",
+				"again_who"
+			],
+			"brings": [
+				"s8_rolf"
+			],
+			"day": 161,
+			"dead": [
+				"m_half"
+			],
+			"hit": true,
+			"invoices": [
+				{
+					"amount": 900,
+					"day": 150,
+					"due_day": 161,
+					"id": 8,
+					"items": [],
+					"kind": "mill",
+					"orders": [],
+					"paid_day": 161,
+					"parts": 0,
+					"visit_day": 150,
+					"work": 900
+				},
+				{
+					"amount": 3450,
+					"day": 162,
+					"due_day": 175,
+					"id": 9,
+					"items": [
+						{
+							"item": "fibre_set",
+							"price": 3450
+						}
+					],
+					"kind": "mill_storm",
+					"orders": [
+						13
+					],
+					"paid_day": 175,
+					"parts": 3450,
+					"visit_day": 162,
+					"work": 0
+				}
+			],
+			"lacks": false,
+			"looked": [
+				"m_fibre",
+				"m_router",
+				"m_office",
+				"m_pc",
+				"m_saw",
+				"list_gone",
+				"mark_saw",
+				"mark_office",
+				"m_half",
+				"m_fo",
+				"m_fs",
+				"list_stays"
+			],
+			"mails": [
+				{
+					"at": -1,
+					"day": 161,
+					"id": "rolf_paid_half",
+					"reply": "",
+					"reply_at": -1,
+					"values": {}
+				}
+			],
+			"off_day": -1,
+			"sent_on": 162,
+			"state": "paid",
+			"stood": [
+				12
+			],
+			"storm": "over",
+			"storm_day": 161,
+			"storm_from": 13,
+			"told": [
+				"box"
+			],
+			"touched": false,
+			"turn": 116,
+			"warned": false,
+			"way": "half",
+			"yard": {
+				"copper": "cut",
+				"new": false,
+				"office": "",
+				"saw": ""
+			}
+		},
+		"money": 8570,
+		"month_lines": [],
+		"months": [
+			{
+				"day": 28,
+				"in": 199,
+				"lines": [
+					{
+						"amount": 8000,
+						"kind": "start",
+						"text": "In the account at the start"
+					},
+					{
+						"amount": -995,
+						"kind": "once",
+						"text": "Gästrike Stadsnät, connection fee"
+					},
+					{
+						"amount": -695,
+						"kind": "once",
+						"text": "Datorhallen, Tallnet R5"
+					},
+					{
+						"amount": -1800,
+						"kind": "once",
+						"text": "Private sale, Bergfors G140"
+					},
+					{
+						"amount": 199,
+						"kind": "in",
+						"text": "Micke, invoice 1"
+					},
+					{
+						"amount": -200,
+						"kind": "once",
+						"text": "Gästrike Stadsnät, change of plan to Företag"
+					},
+					{
+						"amount": -495,
+						"kind": "out",
+						"text": "Gästrike Stadsnät, Företag for February"
+					},
+					{
+						"amount": -180,
+						"kind": "out",
+						"text": "Electricity for the server, February"
+					}
+				],
+				"month": "February",
+				"out": 675
+			},
+			{
+				"day": 57,
+				"in": 1445,
+				"lines": [
+					{
+						"amount": 349,
+						"kind": "in",
+						"text": "Gittan Lindqvist, invoice 2"
+					},
+					{
+						"amount": 149,
+						"kind": "in",
+						"text": "Zeb, invoice 3"
+					},
+					{
+						"amount": 399,
+						"kind": "in",
+						"text": "Tomas Hedlund, invoice 4"
+					},
+					{
+						"amount": -900,
+						"kind": "once",
+						"text": "Datorhallen, Two disks, 146 GB"
+					},
+					{
+						"amount": -350,
+						"kind": "once",
+						"text": "Datorhallen, Memory, 2 x 1 GB"
+					},
+					{
+						"amount": 199,
+						"kind": "in",
+						"text": "Micke, March"
+					},
+					{
+						"amount": 349,
+						"kind": "in",
+						"text": "Gittan Lindqvist, March"
+					},
+					{
+						"amount": -495,
+						"kind": "out",
+						"text": "Gästrike Stadsnät, Företag for March"
+					},
+					{
+						"amount": -60,
+						"kind": "out",
+						"text": "Gästrike Stadsnät, second address for March"
+					},
+					{
+						"amount": -180,
+						"kind": "out",
+						"text": "Electricity for the server, March"
+					}
+				],
+				"month": "March",
+				"out": 735
+			},
+			{
+				"day": 88,
+				"in": 1195,
+				"lines": [
+					{
+						"amount": 249,
+						"kind": "in",
+						"text": "Ingegerd Byström, invoice 5"
+					},
+					{
+						"amount": -395,
+						"kind": "once",
+						"text": "Datorhallen, Wall shelf"
+					},
+					{
+						"amount": -249,
+						"kind": "once",
+						"text": "Datorhallen, Tallnet S8"
+					},
+					{
+						"amount": -1295,
+						"kind": "once",
+						"text": "Datorhallen, Tallnet S24V"
+					},
+					{
+						"amount": -1495,
+						"kind": "once",
+						"text": "Datorhallen, Tallnet R8"
+					},
+					{
+						"amount": 199,
+						"kind": "in",
+						"text": "Micke, April"
+					},
+					{
+						"amount": 349,
+						"kind": "in",
+						"text": "Gittan Lindqvist, April"
+					},
+					{
+						"amount": 149,
+						"kind": "in",
+						"text": "Zeb, April"
+					},
+					{
+						"amount": 249,
+						"kind": "in",
+						"text": "Ingegerd Byström, April"
+					},
+					{
+						"amount": -495,
+						"kind": "out",
+						"text": "Gästrike Stadsnät, Företag for April"
+					},
+					{
+						"amount": -60,
+						"kind": "out",
+						"text": "Gästrike Stadsnät, second address for April"
+					},
+					{
+						"amount": -180,
+						"kind": "out",
+						"text": "Electricity for the server, April"
+					}
+				],
+				"month": "April",
+				"out": 735
+			},
+			{
+				"day": 118,
+				"in": 3245,
+				"lines": [
+					{
+						"amount": 1500,
+						"kind": "jocke",
+						"text": "Lent by Jocke"
+					},
+					{
+						"amount": -1495,
+						"kind": "once",
+						"text": "Datorhallen, Tallnet R8"
+					},
+					{
+						"amount": 1000,
+						"kind": "jocke",
+						"text": "Lent by Jocke"
+					},
+					{
+						"amount": -1295,
+						"kind": "once",
+						"text": "Datorhallen, Tallnet S24V"
+					},
+					{
+						"amount": 199,
+						"kind": "in",
+						"text": "Micke, May"
+					},
+					{
+						"amount": 349,
+						"kind": "in",
+						"text": "Gittan Lindqvist, May"
+					},
+					{
+						"amount": 149,
+						"kind": "in",
+						"text": "Zeb, May"
+					},
+					{
+						"amount": 399,
+						"kind": "in",
+						"text": "Tomas Hedlund, May"
+					},
+					{
+						"amount": 249,
+						"kind": "in",
+						"text": "Ingegerd Byström, May"
+					},
+					{
+						"amount": -495,
+						"kind": "out",
+						"text": "Gästrike Stadsnät, Företag for May"
+					},
+					{
+						"amount": -60,
+						"kind": "out",
+						"text": "Gästrike Stadsnät, second address for May"
+					},
+					{
+						"amount": -180,
+						"kind": "out",
+						"text": "Electricity for the server, May"
+					},
+					{
+						"amount": 1900,
+						"kind": "in",
+						"text": "Kvarnbackens Tandvård, May",
+						"work": "on site"
+					},
+					{
+						"amount": -1040,
+						"kind": "jocke",
+						"text": "Paid back to Jocke"
+					}
+				],
+				"month": "May",
+				"out": 735
+			},
+			{
+				"day": 149,
+				"in": 3245,
+				"lines": [
+					{
+						"amount": 900,
+						"kind": "once",
+						"text": "Kvarnbackens Tandvård, visit, invoice no. 6",
+						"work": "by the hour"
+					},
+					{
+						"amount": 4500,
+						"kind": "once",
+						"text": "Kvarnbackens Tandvård, the waiting room, invoice no. 7",
+						"work": "on site"
+					},
+					{
+						"amount": -200,
+						"kind": "once",
+						"text": "Gästrike Stadsnät, opening the line to Storgatan 18"
+					},
+					{
+						"amount": 199,
+						"kind": "in",
+						"text": "Micke, June"
+					},
+					{
+						"amount": 349,
+						"kind": "in",
+						"text": "Gittan Lindqvist, June"
+					},
+					{
+						"amount": 149,
+						"kind": "in",
+						"text": "Zeb, June"
+					},
+					{
+						"amount": 399,
+						"kind": "in",
+						"text": "Tomas Hedlund, June"
+					},
+					{
+						"amount": 249,
+						"kind": "in",
+						"text": "Ingegerd Byström, June"
+					},
+					{
+						"amount": -495,
+						"kind": "out",
+						"text": "Gästrike Stadsnät, Företag for June"
+					},
+					{
+						"amount": -60,
+						"kind": "out",
+						"text": "Gästrike Stadsnät, second address for June"
+					},
+					{
+						"amount": -495,
+						"kind": "out",
+						"text": "Gästrike Stadsnät, Företag at Storgatan 18 for June"
+					},
+					{
+						"amount": -180,
+						"kind": "out",
+						"text": "Electricity for the server, June"
+					},
+					{
+						"amount": 1900,
+						"kind": "in",
+						"text": "Kvarnbackens Tandvård, June",
+						"work": "on site"
+					},
+					{
+						"amount": 0,
+						"kind": "out",
+						"text": "Gittan Lindqvist, rent for June: free, the mirrors stay"
+					},
+					{
+						"amount": -1460,
+						"kind": "jocke",
+						"text": "Paid back to Jocke"
+					}
+				],
+				"month": "June",
+				"out": 1230
+			},
+			{
+				"day": 179,
+				"in": 3245,
+				"lines": [
+					{
+						"amount": 900,
+						"kind": "once",
+						"text": "Grönåsens Såg, the order list in the saw house, invoice no. 8",
+						"work": "by the hour"
+					},
+					{
+						"amount": -3450,
+						"kind": "once",
+						"text": "Datorhallen, Fibre set, 200 m"
+					},
+					{
+						"amount": 3450,
+						"kind": "once",
+						"text": "Grönåsens Såg, after the lightning, invoice no. 9",
+						"work": "by the hour"
+					},
+					{
+						"amount": 199,
+						"kind": "in",
+						"text": "Micke, July"
+					},
+					{
+						"amount": 349,
+						"kind": "in",
+						"text": "Gittan Lindqvist, July"
+					},
+					{
+						"amount": 149,
+						"kind": "in",
+						"text": "Zeb, July"
+					},
+					{
+						"amount": 399,
+						"kind": "in",
+						"text": "Tomas Hedlund, July"
+					},
+					{
+						"amount": 249,
+						"kind": "in",
+						"text": "Ingegerd Byström, July"
+					},
+					{
+						"amount": -495,
+						"kind": "out",
+						"text": "Gästrike Stadsnät, Företag for July"
+					},
+					{
+						"amount": -60,
+						"kind": "out",
+						"text": "Gästrike Stadsnät, second address for July"
+					},
+					{
+						"amount": -495,
+						"kind": "out",
+						"text": "Gästrike Stadsnät, Företag at Storgatan 18 for July"
+					},
+					{
+						"amount": -180,
+						"kind": "out",
+						"text": "Electricity for the server, July"
+					},
+					{
+						"amount": 1900,
+						"kind": "in",
+						"text": "Kvarnbackens Tandvård, July",
+						"work": "on site"
+					},
+					{
+						"amount": -1600,
+						"kind": "out",
+						"text": "Gittan Lindqvist, rent for July"
+					}
+				],
+				"month": "July",
+				"out": 2830
+			}
+		],
+		"move": {
+			"day": 65,
+			"state": "done"
+		},
+		"name": "Lada Data",
+		"net": {
+			"asked_day": 69,
+			"day": 70,
+			"done_at": 1066,
+			"state": "done"
+		},
+		"next_order_id": 14,
+		"night": {
+			"calls": 0,
+			"day": 110,
+			"door": false,
+			"looked": true,
+			"outlet": 0,
+			"plugs": {
+				"fibre": true,
+				"pc1": true,
+				"pc2": true,
+				"radiator": true,
+				"router": true,
+				"router5": true,
+				"server": true,
+				"switch": true,
+				"switch8": true
+			},
+			"ringing": false,
+			"rings": 0,
+			"rolled": false,
+			"running": false,
+			"state": "done",
+			"surged": false,
+			"talks": 0,
+			"tells": 0,
+			"told": true,
+			"tripped": false,
+			"wall": true,
+			"why": "",
+			"why_thing": "",
+			"wires": {},
+			"worked": false
+		},
+		"office": {
+			"counted": false,
+			"day": 120,
+			"desk": "mirrors",
+			"hood": {
+				"minutes": 0,
+				"on": false,
+				"since": 258730,
+				"told": false
+			},
+			"jocke_left": true,
+			"light": true,
+			"light_left": true,
+			"micke": true,
+			"micke_day": 149,
+			"page": "",
+			"pages": [
+				"month"
+			],
+			"reached": true,
+			"rented_day": 119,
+			"seen_out": true,
+			"sign_day": 122,
+			"sign_text": "IT Solutions for anyone",
+			"state": "online",
+			"tried": "",
+			"visited": true
+		},
+		"online": [
+			true,
+			true,
+			true,
+			true
+		],
+		"orders": [
+			{
+				"arrive_day": 15,
+				"id": 1,
+				"item": "r5",
+				"name": "Tallnet R5",
+				"price": 695,
+				"return_until": 29,
+				"state": "placed"
+			},
+			{
+				"arrive_day": 18,
+				"id": 2,
+				"item": "t140",
+				"name": "Bergfors G140",
+				"price": 1800,
+				"return_until": -1,
+				"state": "placed"
+			},
+			{
+				"arrive_day": 57,
+				"id": 3,
+				"item": "disk146",
+				"name": "Two disks, 146 GB",
+				"price": 900,
+				"return_until": 71,
+				"state": "placed"
+			},
+			{
+				"arrive_day": 57,
+				"id": 4,
+				"item": "mem2",
+				"name": "Memory, 2 x 1 GB",
+				"price": 350,
+				"return_until": 71,
+				"state": "placed"
+			},
+			{
+				"arrive_day": 65,
+				"id": 5,
+				"item": "shelf",
+				"name": "Wall shelf",
+				"price": 395,
+				"return_until": 79,
+				"state": "placed"
+			},
+			{
+				"arrive_day": 70,
+				"id": 6,
+				"item": "s8",
+				"name": "Tallnet S8",
+				"price": 249,
+				"return_until": 84,
+				"state": "placed"
+			},
+			{
+				"arrive_day": 70,
+				"id": 7,
+				"item": "s24v",
+				"name": "Tallnet S24V",
+				"price": 1295,
+				"return_until": 84,
+				"state": "placed"
+			},
+			{
+				"arrive_day": 70,
+				"id": 8,
+				"item": "r8",
+				"name": "Tallnet R8",
+				"price": 1495,
+				"return_until": 84,
+				"state": "placed"
+			},
+			{
+				"arrive_day": 114,
+				"device": "k_router",
+				"id": 9,
+				"item": "r8",
+				"name": "Tallnet R8",
+				"price": 1495,
+				"return_until": 128,
+				"site": "clinic",
+				"state": "placed"
+			},
+			{
+				"arrive_day": 114,
+				"device": "k_s24v",
+				"id": 10,
+				"item": "s24v",
+				"name": "Tallnet S24V",
+				"price": 1295,
+				"return_until": 128,
+				"site": "clinic",
+				"state": "placed"
+			},
+			{
+				"arrive_day": 120,
+				"device": "o_router",
+				"id": 11,
+				"item": "r5_attic",
+				"name": "Tallnet R5",
+				"price": 0,
+				"return_until": -1,
+				"site": "office",
+				"state": "placed"
+			},
+			{
+				"arrive_day": 150,
+				"device": "",
+				"id": 12,
+				"item": "s8_rolf",
+				"name": "Rolf's old switch",
+				"price": 0,
+				"return_until": -1,
+				"site": "mill",
+				"state": "broken"
+			},
+			{
+				"arrive_day": 162,
+				"device": "m_fo",
+				"id": 13,
+				"item": "fibre_set",
+				"name": "Fibre set, 200 m",
+				"price": 3450,
+				"return_until": 176,
+				"site": "mill",
+				"state": "placed"
+			}
+		],
+		"rented": [
+			"office"
+		],
+		"reply": {
+			"at": -1,
+			"back_at": -1
+		},
+		"seen": [
+			"micke_mail",
+			"router_full",
+			"no_nat",
+			"ping_out",
+			"no_dns",
+			"mail_reply_15",
+			"micke_talked",
+			"mail_micke_trouble_23",
+			"mail_gittan",
+			"mail_micke_trouble_28",
+			"mail_gittan_works",
+			"mail_zeb",
+			"mail_zeb_works",
+			"mail_tomas",
+			"mail_tomas_works",
+			"letter_ingegerd",
+			"mail_ingegerd",
+			"mail_ingegerd_works",
+			"tyre_note",
+			"mail_tomas_minded_65",
+			"mail_zeb_net",
+			"mail_net",
+			"mail_zeb_net_done",
+			"mail_micke_more",
+			"mail_micke_more_done",
+			"mail_tomas_moved",
+			"mail_tomas_moved_done",
+			"remark_rec_seen_first",
+			"mail_eva_quiet",
+			"mail_eva_quiet_answered",
+			"mail_micke_night",
+			"mail_zeb_told_70",
+			"mail_micke_told_57",
+			"remark_price_boxes",
+			"remark_cut_first",
+			"remark_xray_open",
+			"mail_eva_yes_month",
+			"mail_eva_cut_job",
+			"mail_birgitta_meter_notice",
+			"mail_eva_paid",
+			"mail_gittan_room",
+			"mail_eva_paid_answered",
+			"paper_gittan",
+			"read_eva_contract_month",
+			"remark_desk_mirrors",
+			"read_isp_office",
+			"mail_gittan_sign",
+			"remark_office_open_us",
+			"mail_birgitta_meter_ok",
+			"mail_rolf_paid_half"
+		],
+		"stop": {},
+		"stops": [
+			{
+				"back_at": -1,
+				"day": 57,
+				"late_told": [],
+				"minded": [],
+				"minded_at": -1,
+				"minutes": 180,
+				"planned": 180,
+				"told": true,
+				"took": 180,
+				"what": [
+					"mem2",
+					"disk146"
+				],
+				"when": "tonight"
+			},
+			{
+				"back_at": -1,
+				"day": 65,
+				"late_told": [],
+				"minded": [
+					"tomas"
+				],
+				"minded_at": -1,
+				"minutes": 30,
+				"planned": 30,
+				"told": false,
+				"took": 30,
+				"what": [
+					"move"
+				],
+				"when": "tonight"
+			},
+			{
+				"back_at": 1000,
+				"day": 70,
+				"late_told": [],
+				"minded": [],
+				"minded_at": 1000,
+				"minutes": 30,
+				"planned": 30,
+				"told": true,
+				"took": 30,
+				"what": [
+					"network"
+				],
+				"when": "now"
+			}
+		],
+		"visit": {
+			"day": 20,
+			"state": "gone"
+		}
+	},
+	"isp": {
+		"customer_ip": "203.0.113.101",
+		"lease_count": 2
+	},
+	"jobs": [
+		true,
+		true,
+		true
+	],
+	"next_cable_id": 62,
+	"place": {
+		"at": "garage",
+		"known": [
+			"garage",
+			"clinic",
+			"office",
+			"mill"
+		]
+	},
+	"rng_state": "-8760823292654097162",
+	"seed": "2008",
+	"server": {
+		"level": true,
+		"machines": [
+			{
+				"customer": "micke",
+				"disk": 10,
+				"gateway": "192.168.10.1",
+				"id": "vm1",
+				"ip": "192.168.10.6",
+				"mask": "255.255.255.0",
+				"memory": 512,
+				"name": "Mickes",
+				"on": true,
+				"system": "barkbat",
+				"vlan": 0,
+				"web": true
+			},
+			{
+				"customer": "gittan",
+				"disk": 10,
+				"gateway": "192.168.10.1",
+				"id": "vm3",
+				"ip": "192.168.10.7",
+				"mask": "255.255.255.0",
+				"memory": 128,
+				"name": "Gittan OPS",
+				"on": true,
+				"system": "barkbat",
+				"vlan": 0,
+				"web": true
+			},
+			{
+				"customer": "zeb",
+				"disk": 5,
+				"gateway": "192.168.10.1",
+				"id": "vm4",
+				"ip": "192.168.10.8",
+				"mask": "255.255.255.0",
+				"memory": 256,
+				"name": "Zeb Gaming",
+				"on": true,
+				"system": "barkbat",
+				"vlan": 0,
+				"web": false
+			},
+			{
+				"customer": "tomas",
+				"disk": 40,
+				"gateway": "192.168.10.1",
+				"id": "vm5",
+				"ip": "192.168.10.9",
+				"mask": "255.255.255.0",
+				"memory": 128,
+				"name": "Tomas Rör",
+				"on": true,
+				"system": "barkbat",
+				"vlan": 0,
+				"web": false
+			},
+			{
+				"customer": "ingegerd",
+				"disk": 15,
+				"gateway": "192.168.10.1",
+				"id": "vm6",
+				"ip": "192.168.10.10",
+				"mask": "255.255.255.0",
+				"memory": 128,
+				"name": "Ingegerd Bildalbum",
+				"on": true,
+				"system": "barkbat",
+				"vlan": 0,
+				"web": true
+			}
+		],
+		"next_machine_id": 7,
+		"parts": [
+			"mem2",
+			"disk146"
+		],
+		"place": "shelf",
+		"power": true
+	},
+	"version": 7
+}

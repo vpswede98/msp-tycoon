@@ -1,0 +1,34 @@
+{
+	"id": "ask_again",
+	"title": "Asking for an address again",
+	"in_game": "A computer that gets its address from the network asks for one when it is switched on and when its cable is plugged in.\n\nIf the router has none left, the computer gets no answer it can use. It does not notice when that changes. It has to ask again.\n\nThat is why a fault can seem to be still there when it has been mended. The router has free addresses now, but the computer still has none.\n\nYou can let it ask at once, in the network settings or in the command prompt. Restarting it does the same.",
+	"cisco": {
+		"text": "A Cisco router can get its own address from the network too, on its way out to the internet. It can be told to ask to keep it.",
+		"commands": [
+			{
+				"cmd": "renew dhcp GigabitEthernet0/0",
+				"does": "Renews the address the port has been given. It fails when the port was never given one."
+			}
+		]
+	},
+	"linux": {
+		"text": "Many Linux computers use the program dhclient to ask for an address. The name of the port differs from computer to computer.",
+		"commands": [
+			{
+				"cmd": "dhclient -r eth0",
+				"does": "Gives back the address that eth0 has, and stops the program."
+			},
+			{
+				"cmd": "dhclient eth0",
+				"does": "Asks for an address for eth0."
+			}
+		]
+	},
+	"left_out": "A Windows computer that gets no address gives itself one that begins with 169.254, and it asks again by itself every few minutes. In the game it stays without an address until you let it ask.",
+	"read_more": [
+		{
+			"title": "Microsoft: ipconfig, with /renew and /release",
+			"url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig"
+		}
+	]
+}

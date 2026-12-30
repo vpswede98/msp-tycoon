@@ -1,0 +1,24 @@
+{
+	"wakes_at": "02:20",
+	"latest": "05:30",
+	"capacity_w": 650,
+	"outlets": 2,
+	"sockets": 10,
+	"calls": 3,
+	"rings": 2,
+	"minutes": {
+		"night_look": 1, "night_door": 1, "roll_generator": 12, "generator_lead": 3, "start_generator": 2, "stop_generator": 1,
+		"plug": 1, "wall_plug": 1, "night_call_micke": 4, "night_answer": 3
+	},
+	"things": {
+		"fibre": {"label": "Fibre box", "watts": 8, "sockets": [5]},
+		"router5": {"label": "Router", "watts": 12, "sockets": [4]},
+		"router": {"label": "Old router", "watts": 20, "sockets": [6]},
+		"switch": {"label": "Big switch", "watts": 25, "sockets": [7]},
+		"switch8": {"label": "Small switch", "watts": 6, "sockets": [2]},
+		"server": {"label": "Server", "watts": 290, "sockets": [3]},
+		"pc1": {"label": "PC-1 and its screen", "watts": 170, "sockets": [0, 1]},
+		"pc2": {"label": "PC-2 and its screen", "watts": 190, "sockets": [9]},
+		"radiator": {"label": "Radiator", "watts": 1000, "sockets": [8]}
+	}
+}

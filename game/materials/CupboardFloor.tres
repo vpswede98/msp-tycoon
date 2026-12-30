@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://game/materials/shaders/clinic_floor.gdshader" id="1"]
+
+[resource]
+resource_name = "CupboardFloor"
+shader = ExtResource("1")
+shader_parameter/base = Color(0.4667, 0.4392, 0.3725, 1)
+shader_parameter/vein = Color(0.3608, 0.3373, 0.2824, 1)
+shader_parameter/shabby = 1.0

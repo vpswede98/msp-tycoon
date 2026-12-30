@@ -1,0 +1,19 @@
+{
+	"go_on": "Click or press Space to go on",
+	"jocke": {
+		"title": "This is Jocke talking",
+		"text": "He's a friend who knows networks and machines, and he sits here in the evenings. He'll talk you through most jobs, one step at a time. What he says is written here. When you sit at a PC or open a device, his words move to the left edge of the screen.\n\nMissed something? Press F1, or click Jocke in his chair, and he says it again."
+	},
+	"step": {
+		"title": "What to do now",
+		"text": "This note says which step you're on and where to go to do it. When the step is done, the next one takes its place.\n\nThere's no hurry. It stays here while you look around."
+	},
+	"marks": {
+		"title": "Where to do it",
+		"text": "The yellow tags in the room show where to click. When there are two, take 1 first, then 2.\n\nGo up close, point the dot in the middle of the screen at the place, and click. A white tag beside the dot says what the click will do."
+	},
+	"note": {
+		"title": "What to type in",
+		"text": "The yellow note holds the numbers for the step you're on, so you don't have to remember them.\n\nIt changes with every step. When there's nothing to type in, it goes away."
+	}
+}

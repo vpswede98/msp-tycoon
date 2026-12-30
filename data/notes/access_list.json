@@ -1,0 +1,90 @@
+{
+	"id": "access_list",
+	"title": "Rules by port between your own networks",
+	"in_game": "Yes or no for a whole network is often too coarse. An X-ray computer has to give its pictures to one room. Nobody needs anything else from it.\n\nSo the rule between two networks can name ports. You choose which network may start, which one it wants to reach, and which ports are let through. Everything you have not named is stopped. If you let through only TCP 104, the pictures open. Shared files, the settings page and a ping do not get there.\n\nYou only write the rule for the side that asks. The answer comes back by itself, because the router remembers who began.\n\nTwo mistakes are common. One is to stop everything, also what was needed. The other is that the pictures work and you go home, although all the other ports are open too. So try two things when you are done: what should work, and what should not.\n\nThe rule can only stop what goes through the router. A machine must have a network of its own before a rule can protect it from its neighbours.",
+	"cisco": {
+		"text": "This list has a name instead of a number. The office is 192.168.1.0 and the X-ray computer is 192.168.30.20, on a network of its own. The PC in the treatment room is 192.168.1.102. The number first on each line is its place. The router reads from the lowest and stops at the first line that fits. With gaps between the numbers you can put in a new line later.\n\nAt the end of every list is a no that you cannot see. That is why this one needs a last line that lets the office reach everything else.\n\nA plain list does not remember who began. The first list is only for what comes in from the office, so the answers from the X-ray computer do not meet it. The second list is for what the X-ray computer sends. There the answers need a line. The word established fits TCP packets that belong to a connection that is already open.",
+		"commands": [
+			{
+				"cmd": "ip access-list extended TO-XRAY",
+				"does": "Makes a list called TO-XRAY, and lets you write in it."
+			},
+			{
+				"cmd": "10 permit tcp host 192.168.1.102 host 192.168.30.20 eq 104",
+				"does": "The treatment room's PC may fetch pictures."
+			},
+			{
+				"cmd": "20 deny ip any 192.168.30.0 0.0.0.255 log",
+				"does": "Everything else towards the X-ray network is stopped and written down."
+			},
+			{
+				"cmd": "30 permit ip any any",
+				"does": "The office may reach the rest."
+			},
+			{
+				"cmd": "ip access-list extended FROM-XRAY",
+				"does": "Makes the second list."
+			},
+			{
+				"cmd": "10 permit tcp host 192.168.30.20 host 192.168.1.102 established",
+				"does": "Lets the X-ray computer answer the PC. All else it sends meets the hidden no."
+			},
+			{
+				"cmd": "interface GigabitEthernet0/0",
+				"does": "Picks the port towards the office."
+			},
+			{
+				"cmd": "ip access-group TO-XRAY in",
+				"does": "Uses the first list on what comes in there."
+			},
+			{
+				"cmd": "interface GigabitEthernet0/1",
+				"does": "Picks the port towards the X-ray computer."
+			},
+			{
+				"cmd": "ip access-group FROM-XRAY in",
+				"does": "Uses the second list there."
+			},
+			{
+				"cmd": "end",
+				"does": "Leaves the settings mode. The show commands are given outside it."
+			},
+			{
+				"cmd": "show ip access-lists",
+				"does": "Shows the lists with their line numbers, and how many packets each line has caught."
+			}
+		]
+	},
+	"linux": {
+		"text": "These lines are for nft, in a chain called forward that drops what no rule accepts. Linux remembers who began, so one line covers all answers.\n\nA new rule is put last with add, and first with insert. Each rule also has a number, called a handle. You need it to take one single rule away.",
+		"commands": [
+			{
+				"cmd": "add rule filter forward ct state established,related accept",
+				"does": "Lets answers through, in both directions."
+			},
+			{
+				"cmd": "add rule filter forward ip saddr 192.168.1.102 ip daddr 192.168.30.20 tcp dport 104 accept",
+				"does": "One PC may reach one port on one machine."
+			},
+			{
+				"cmd": "nft -a list chain filter forward",
+				"does": "Shows the rules in the order they are read, each with its handle."
+			},
+			{
+				"cmd": "nft delete rule filter forward handle 8",
+				"does": "Takes away the rule with handle 8. Look up the number first."
+			}
+		]
+	},
+	"left_out": "In the game a rule is for a whole network, and the ports are the fine part. Real rules can name single machines on both sides, as here. The game's lines all say yes, so their order makes no difference. In a real list a no can stand above a yes, and then the order decides.\n\nA rule for one address only holds as long as the PC keeps that address. Give it a fixed one, or reserve it.\n\nThe word established is not a memory. It looks for a mark in the packet, and a packet can be made with that mark. Routers that remember each connection are safer. With such a router you do not need the line.\n\nThe game asks what may be started towards the X-ray computer. In real life ask also what it may start by itself. A machine that never needs the internet should not reach it.",
+	"read_more": [
+		{
+			"title": "Cisco: access lists for common jobs, with drawings",
+			"url": "https://www.cisco.com/c/en/us/support/docs/ip/access-lists/26448-ACLsamples.html"
+		},
+		{
+			"title": "Cisco: line numbers, and how to put a line in the middle",
+			"url": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_data_acl/configuration/15-sy/sec-data-acl-15-sy-book/sec-refine-ip-al.html"
+		}
+	]
+}

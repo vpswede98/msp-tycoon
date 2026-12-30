@@ -1,0 +1,65 @@
+{
+	"title": "Switch the server off",
+	"title_network": "Take the network down",
+	"title_planned": "Tonight",
+	"title_open": "The work on the server",
+	"why": "The lid can't come off while the server is running. Until it is back, everybody who uses it is cut off.",
+	"why_move": "It has to be unplugged to be carried. Until it is back, everybody who uses it is cut off.",
+	"why_network": "With the switch out, nothing in here reaches anything. Until it is back, everybody is cut off.",
+	"items": {
+		"mem2": {
+			"do": "put in the memory, 2 x 1 GB",
+			"about": "{memory} now, {after} afterwards. Lid off, two sticks out, two sticks in, lid on."
+		},
+		"disk146": {
+			"do": "change both disks, 146 GB",
+			"about": "{disk} now, {after} afterwards. One disk at a time, with everything copied over in between."
+		},
+		"move": {
+			"do": "move the server to the shelf",
+			"about": "Power out, network out, up it goes, everything back in. The hockey puck isn't needed up there."
+		},
+		"network": {
+			"do": "change the switch and the router",
+			"about": "Old ones out, S24V and R8 in, every cable back in the port it had. The router gets the old settings.",
+			"minutes": 30
+		}
+	},
+	"together": "Both in one go, so the lid only comes off once.",
+	"together_network": "All in one go, so everybody is only cut off once.",
+	"off": "Off for {time}.",
+	"off_from": "Off for {time}, until {until}.",
+	"minutes": "{n} minutes",
+	"hours": "{n} hours",
+	"when": "When",
+	"now": "now",
+	"tonight": "tonight, after 23:00",
+	"tonight_jocke": "tonight, after 23:00. Jocke does it",
+	"tell": "tell the customers first",
+	"tell_one": "One mail, to {names}.",
+	"tell_many": "A mail each to {names}.",
+	"and": "{first} and {last}",
+	"mb": "{n} MB",
+	"gb": "{n} GB",
+	"no_work": "Nothing is ticked. Tick what to do while it is off.",
+	"no_time": "Now or tonight? Tick one of them.",
+	"do_it": "Do it",
+	"plan_it": "Plan it",
+	"stay": "Stay until 23:00",
+	"planned_told": "Mail sent to {names}. They know.",
+	"mail_now": "Mail sent to {names}:\n\"The {thing} goes off now, for about {time}. It comes back by itself, and there is nothing you have to do.\"",
+	"mail_tonight": "Mail sent to {names}:\n\"The {thing} goes off at 23:00 tonight, for about {time}. It should be running again by {until}.\"",
+	"thing_server": "server",
+	"mail_now_network": "Mail sent to {names}:\n\"The network goes off now, for about {time}. We will be working on it afterwards, so you may be cut off again before we are done. There is nothing you have to do.\"",
+	"mail_tonight_network": "Mail sent to {names}:\n\"The network goes off at 23:00 tonight, for about {time}. It should be running again by {until}. After that we will be working on it, and you may be cut off again for a while. There is nothing you have to do.\"",
+	"planned_quiet": "Nobody has been told.",
+	"planned_go": "Jocke does it tonight, after I have gone home.",
+	"planned_hands_move": "The server has to be switched off first, and the network cable pulled out. Then it can be lifted.",
+	"planned_hands": "The server has to be switched off first. Then it can be opened.",
+	"cancel": "Not tonight",
+	"cancel_open": "Call it off",
+	"nothing": "Nothing is waiting to be done with the server.",
+	"axis_now": "now",
+	"axis_off": "off",
+	"note": "Reality note"
+}

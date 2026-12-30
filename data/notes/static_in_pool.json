@@ -1,0 +1,27 @@
+{
+	"id": "static_in_pool",
+	"title": "A typed address inside the lending range",
+	"in_game": "The router lends addresses from a range. It only knows what it has lent itself. An address typed into a printer by hand is not on its list.\n\nIf that address lies inside the range, the router can lend it to another machine. Then two machines have the same address, and neither can be trusted to get its answers. It can work for months and fail the day a new computer comes.\n\nThere are three ways out. Make the range end below the typed address. Type an address outside the range into the printer. Or let the printer get its address by itself.\n\nMoving the printer to another number inside the range, or restarting the router, only helps until the router reaches that number.",
+	"cisco": {
+		"text": "A Cisco router lends from a whole network. You list the addresses it must keep out.\n\nBefore it lends an address it pings it. If something answers, the router stops lending that address until somebody has sorted it out, and writes it in a list of clashes.",
+		"commands": [
+			{"cmd": "ip dhcp excluded-address 192.168.1.1 192.168.1.99", "does": "Keeps the first 99 addresses out, for machines you type in by hand."},
+			{"cmd": "ip dhcp excluded-address 192.168.1.200", "does": "Keeps out one address, here the printer's."},
+			{"cmd": "show ip dhcp binding", "does": "Lists the addresses the router has lent."},
+			{"cmd": "show ip dhcp conflict", "does": "Lists the addresses where the router or a machine found a clash."}
+		]
+	},
+	"linux": {
+		"text": "The small DHCP server dnsmasq reads its settings from a file. You give it a range. You can also tie an address to one network card by its hardware address. Then the printer gets its address by itself, and it is always the same one.",
+		"commands": [
+			{"cmd": "dhcp-range=192.168.1.100,192.168.1.150,12h", "does": "A line in the file: lend these addresses, each for twelve hours."},
+			{"cmd": "dhcp-host=aa:bb:cc:dd:ee:ff,192.168.1.200", "does": "A line in the file: always give this network card this address. Use the printer's own hardware address."},
+			{"cmd": "ip neigh show", "does": "Shows which hardware address this machine last saw for each address nearby."}
+		]
+	},
+	"left_out": "Many real servers ping an address before they lend it, and the machine that gets it should check as well. That catches many clashes, not all. A printer that is switched off cannot answer. When it is switched on again, the address may already be on another machine.\n\nThe game's router does not look before it lends.",
+	"read_more": [
+		{"title": "Cisco: setting up a DHCP server", "url": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-mt/dhcp-15-mt-book/config-dhcp-server.html"},
+		{"title": "The manual page for dnsmasq. Long: search it for dhcp-host", "url": "https://thekelleys.org.uk/dnsmasq/docs/dnsmasq-man.html"}
+	]
+}

@@ -1,0 +1,33 @@
+{
+	"id": "same_numbers",
+	"title": "The same numbers on both sides",
+	"in_game": "Most small routers are sold with the same numbers inside, often 192.168.1. That is fine as long as the two never meet.\n\nWhen you plug one router's INTERNET port into the other's network, the inner router has 192.168.1 on both sides. It cannot tell which side an address is on, so nothing goes through it.\n\nThere are two ways out. One is to make it one network: take out the inner router and put in a switch. The other is to keep both routers and give one house new numbers, for example 192.168.2.\n\nAfter new numbers, look for machines where an address has been typed in by hand. Those that ask by themselves get a new address. A typed one keeps the old address until somebody changes it.\n\nWith two networks, the inner router still stops what comes from the outer one. If somebody there needs to reach a machine inside, make one opening on the inner router, for that port only. They then use the inner router's outer address.",
+	"cisco": {
+		"text": "These commands move a network to 192.168.2 on the inside port, and hand out addresses that fit. The name of the port differs between routers.\n\nDo not forget the addresses that are handed out. If they still belong to the old network, the machines get nothing useful.",
+		"commands": [
+			{"cmd": "show ip interface brief", "does": "Shows the address on each port. Look for the same network twice."},
+			{"cmd": "configure terminal", "does": "Opens the settings mode. The lines below are given there."},
+			{"cmd": "interface FastEthernet0/1", "does": "Picks the inside port."},
+			{"cmd": "ip address 192.168.2.1 255.255.255.0", "does": "Gives the port its new address."},
+			{"cmd": "exit", "does": "Leaves the port and goes back to the settings mode."},
+			{"cmd": "ip dhcp pool lan", "does": "Opens the list of addresses that are handed out."},
+			{"cmd": "network 192.168.2.0 255.255.255.0", "does": "Hand out from the new network."},
+			{"cmd": "default-router 192.168.2.1", "does": "Tells the machines where the way out is."},
+			{"cmd": "exit", "does": "Back to the settings mode again."},
+			{"cmd": "ip nat inside source static tcp 192.168.2.30 5190 192.168.1.100 5190", "does": "The opening. What comes to the router's outer address, here 192.168.1.100, on port 5190 goes to the machine 192.168.2.30 inside."}
+		]
+	},
+	"linux": {
+		"text": "On a Linux router you add the new address and then take away the old one. Do it from a screen on the machine itself. If you are logged in through the old address, you lose the connection.\n\nThe addresses that are handed out are set apart, here in dnsmasq.",
+		"commands": [
+			{"cmd": "ip address add 192.168.2.1/24 dev eth0", "does": "Gives the inside card the new address."},
+			{"cmd": "ip address del 192.168.1.1/24 dev eth0", "does": "Takes the old address away."},
+			{"cmd": "ip address show dev eth0", "does": "Shows which addresses the card has now."},
+			{"cmd": "dhcp-range=192.168.2.100,192.168.2.150,12h", "does": "Not a command. A line in the settings file for dnsmasq: hand out these addresses, each for twelve hours."}
+		]
+	},
+	"left_out": "Three blocks of addresses are set aside for private use: 10.0.0.0 to 10.255.255.255, 172.16.0.0 to 172.31.255.255, and 192.168.0.0 to 192.168.255.255. Anybody may use them, so two firms often have picked the same. When their networks are joined, somebody may have to change numbers.\n\nThere are ways to join two networks without changing numbers, by translating addresses on the way. They are hard to follow when something goes wrong, and the game does not have them.\n\nIf the inner router's outer address is one that was handed out, it can change one day, and then whoever uses the opening asks at the wrong address. Give it a fixed one.\n\nIn the game a change works at once. In real life a machine that asked for its address may keep the old one until it asks again.",
+	"read_more": [
+		{"title": "RFC 1918: the rule for private addresses. Short, section 3 has the three blocks", "url": "https://datatracker.ietf.org/doc/html/rfc1918"}
+	]
+}

@@ -1,0 +1,2671 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/places/auction_room.gd" id="1_t67ti"]
+[ext_resource type="Environment" path="res://game/places/auction_environment.tres" id="2_ujylj"]
+[ext_resource type="Material" path="res://game/materials/AucFloor.tres" id="3_8xax8"]
+[ext_resource type="Material" path="res://game/materials/AucServerFloor.tres" id="4_hff6h"]
+[ext_resource type="Material" path="res://game/materials/AucPlenum.tres" id="5_x1kmx"]
+[ext_resource type="Material" path="res://game/materials/AucWall.tres" id="6_xhmg3"]
+[ext_resource type="Material" path="res://game/materials/AucServerWall.tres" id="7_k74ma"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_window.glb" id="8_8tjqd"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_blinds.glb" id="9_qssq1"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_ceiling.glb" id="10_mle27"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_trim.glb" id="11_byg5m"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_floor_things.glb" id="12_c22ql"]
+[ext_resource type="PackedScene" path="res://assets/models/panel_radiator_a.glb" id="13_okokl"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_entrance.glb" id="14_qqkmr"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_desk.glb" id="15_ymd23"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_bin.glb" id="16_yw27b"]
+[ext_resource type="PackedScene" path="res://assets/models/wall_clock.glb" id="17_tit7j"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_coat_stand.glb" id="18_6e6e7"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_yucca.glb" id="19_6gefe"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_kitchen.glb" id="20_f64ep"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_mugs.glb" id="21_g4t8o"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_fridge.glb" id="22_fagfd"]
+[ext_resource type="PackedScene" path="res://assets/models/crt_monitor.glb" id="23_ssuk6"]
+[ext_resource type="PackedScene" path="res://assets/models/filing_cabinet.glb" id="24_46xu3"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_safe.glb" id="25_4qvoj"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_carton.glb" id="26_o0p3r"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_loose_door.glb" id="27_kp762"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_desk_grey.glb" id="28_53p8d"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_keys_carton.glb" id="29_rnexu"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_chair.glb" id="30_tphbl"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_rack.glb" id="31_eqfti"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_ups.glb" id="32_t4a8h"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_cooler.glb" id="33_fvl2m"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_whiteboard.glb" id="34_r4od3"]
+[ext_resource type="Script" path="res://game/interact/interactable.gd" id="35_ubdaf"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_frame.glb" id="36_u4out"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_letters.glb" id="37_cr1vl"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_phone.glb" id="38_g6j86"]
+[ext_resource type="PackedScene" path="res://assets/models/k24.glb" id="39_8wbiv"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_sticker.glb" id="40_dab22"]
+[ext_resource type="PackedScene" path="res://assets/models/radio_dish_dent.glb" id="41_721h3"]
+[ext_resource type="PackedScene" path="res://assets/models/radio_dish.glb" id="42_df0xu"]
+[ext_resource type="PackedScene" path="res://assets/models/radio_cables.glb" id="43_c3tau"]
+[ext_resource type="PackedScene" path="res://assets/models/charger_box.glb" id="44_eqa1h"]
+[ext_resource type="PackedScene" path="res://assets/models/rack_server_empty.glb" id="45_1eaui"]
+[ext_resource type="PackedScene" path="res://assets/models/coffee_machine.glb" id="46_cplsh"]
+[ext_resource type="ArrayMesh" path="res://game/places/auction_ink.res" id="47_6th6b"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_lamp.glb" id="48_fh4fx"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_yard.glb" id="49_rwqq2"]
+[ext_resource type="PackedScene" path="res://assets/models/sawmill_car_open.glb" id="50_kdfxl"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_trailer.glb" id="51_a0exa"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_street.glb" id="52_jr1bb"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_yard_frame.glb" id="53_wy8br"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_yard_leaf.glb" id="54_vagny"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_table.glb" id="55_oupaw"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_table_things.glb" id="56_8qosg"]
+[ext_resource type="PackedScene" path="res://assets/models/auction_pallet.glb" id="57_esv1t"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_jou0d"]
+size = Vector3(9.559999, 0.12, 7.5880003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ydo6b"]
+size = Vector3(3.3600006, 0.12, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m2ry5"]
+size = Vector3(12.92, 0.20000005, 7.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jgjh3"]
+size = Vector3(9.559999, 0.85, 0.29999995)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7i6g0"]
+size = Vector3(9.559999, 1.1400001, 0.29999995)
+
+[sub_resource type="BoxMesh" id="BoxMesh_82x5c"]
+size = Vector3(1, 1.2499999, 0.29999995)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bdnfa"]
+size = Vector3(1.3599999, 1.2499999, 0.29999995)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r141o"]
+size = Vector3(3.3600006, 3.24, 0.29999995)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0tftk"]
+size = Vector3(0.3000002, 3.24, 4.65)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8m5ks"]
+size = Vector3(0.3000002, 3.24, 1.4300001)
+
+[sub_resource type="BoxMesh" id="BoxMesh_op7sl"]
+size = Vector3(0.3000002, 1.1800001, 0.91999996)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wfei8"]
+albedo_color = Color(0.54509807, 0.5411765, 0.5019608, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_6cl2e"]
+size = Vector3(0.099999905, 3.24, 1.9999999)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_roa3t"]
+albedo_color = Color(0.41568628, 0.40784314, 0.37254903, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_25mwa"]
+size = Vector3(1.0999999, 0.12, 1.9999999)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tfp1r"]
+albedo_color = Color(0.54509807, 0.5411765, 0.5019608, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_4g4hn"]
+size = Vector3(1.0999999, 0.099999905, 1.9999999)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1h756"]
+albedo_color = Color(0.54509807, 0.5411765, 0.5019608, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_iu165"]
+size = Vector3(1.0999999, 2.6, 0.100000024)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bcvpx"]
+albedo_color = Color(0.54509807, 0.5411765, 0.5019608, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_kdf4h"]
+size = Vector3(1.0999999, 2.6, 0.10000014)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1mwxu"]
+size = Vector3(8.2, 3.24, 0.2880001)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5k5f6"]
+size = Vector3(0.6800003, 3.24, 0.2880001)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xc7q5"]
+size = Vector3(0.91999984, 1.1800001, 0.2880001)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4lwmk"]
+size = Vector3(0.3000002, 3.24, 4.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xxq12"]
+size = Vector3(0.059999943, 3.24, 0.70000005)
+
+[sub_resource type="BoxMesh" id="BoxMesh_y88b0"]
+size = Vector3(0.059999943, 3.24, 0.70000005)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0qvmd"]
+size = Vector3(0.059999943, 3.24, 0.85)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i58yh"]
+size = Vector3(0.059999943, 3.24, 0.85)
+
+[sub_resource type="BoxMesh" id="BoxMesh_s8l03"]
+size = Vector3(0.059999943, 1.19, 0.8499999)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qniyw"]
+size = Vector3(0.059999943, 1.19, 0.8499999)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xgy1j"]
+size = Vector3(3.1200004, 3.24, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_80etw"]
+size = Vector3(0.24000025, 3.24, 0.020999908)
+
+[sub_resource type="BoxMesh" id="BoxMesh_brujk"]
+size = Vector3(0.30000067, 3.24, 2.4)
+
+[sub_resource type="SystemFont" id="SystemFont_dbfty"]
+font_names = PackedStringArray("Tahoma", "Verdana")
+font_weight = 700
+generate_mipmaps = true
+
+[sub_resource type="SystemFont" id="SystemFont_6rwl6"]
+font_names = PackedStringArray("Tahoma", "Verdana")
+generate_mipmaps = true
+
+[sub_resource type="SystemFont" id="SystemFont_kbhcu"]
+font_names = PackedStringArray("Ink Free", "Segoe Print")
+generate_mipmaps = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_usm3t"]
+albedo_color = Color(0.7607843, 0.7764706, 0.76862746, 1)
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_egyqs"]
+albedo_color = Color(0.36078432, 0.3529412, 0.33333334, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="BoxMesh_gfu3e"]
+size = Vector3(26, 0.1, 30)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ldurf"]
+albedo_color = Color(0.6627451, 0.6627451, 0.6431373, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_gm8mv"]
+size = Vector3(0.297, 0.42, 0.0006)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aimu7"]
+size = Vector3(12.92, 0.25, 7.52)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y1eg0"]
+size = Vector3(21, 0.24999999, 12.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f116l"]
+size = Vector3(12.32, 2.7, 0.29999995)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s4842"]
+size = Vector3(0.3000002, 2.7, 7.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rcsoq"]
+size = Vector3(7.9449997, 2.7, 0.29999995)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8h8bb"]
+size = Vector3(0.4249997, 2.7, 0.29999995)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yhbh0"]
+size = Vector3(0.3000002, 2.7, 4.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lab0f"]
+size = Vector3(0.119999886, 2.7, 0.70000005)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_03qr1"]
+size = Vector3(0.119999886, 2.7, 0.85)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6rl5e"]
+size = Vector3(3, 2.7, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vjy23"]
+size = Vector3(0.30000067, 2.7, 2.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oc5m7"]
+size = Vector3(6.6, 0.85, 0.1500001)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yi6ev"]
+size = Vector3(1.8599999, 2, 0.6199999)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hubjh"]
+size = Vector3(0.8499999, 0.72, 1.64)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8yp65"]
+size = Vector3(1.6299999, 0.72, 0.8699999)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lhtd0"]
+size = Vector3(0.79999995, 0.72, 1.4200001)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uc745"]
+size = Vector3(0.9, 1.3, 0.68000007)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r5g4l"]
+size = Vector3(0.53999996, 0.62, 0.52)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nytwg"]
+size = Vector3(0.64, 0.34, 0.41999984)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_latyb"]
+size = Vector3(0.53999996, 0.4, 0.5400001)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4hw1j"]
+size = Vector3(0.25999975, 2, 0.84000003)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vuy1e"]
+size = Vector3(0.4400003, 1, 0.44000006)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_llnlm"]
+size = Vector3(1.02, 1.98, 0.6400001)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2u53s"]
+size = Vector3(0.4500003, 0.46, 0.44000006)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bi4i4"]
+size = Vector3(5.6, 1.9699999, 1.6499999)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oxfww"]
+size = Vector3(0.3000002, 2.17, 8.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g753v"]
+size = Vector3(0.3000002, 2.17, 7.1500006)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5lllv"]
+size = Vector3(12.3, 2.17, 0.3000002)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_arr1f"]
+size = Vector3(1.4, 0.2, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d5u2i"]
+size = Vector3(1.2, 0.6, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hkenh"]
+size = Vector3(1.04, 0.74, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_41rgd"]
+size = Vector3(0.3, 1.7, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cqlm4"]
+size = Vector3(0.4, 0.8, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_md8k4"]
+size = Vector3(0.4, 0.8, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bcc2w"]
+size = Vector3(0.4, 0.8, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y44qe"]
+size = Vector3(0.4, 0.8, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3mvnv"]
+size = Vector3(1.8, 1.5, 4.55)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yu5d0"]
+size = Vector3(1.95, 1.6, 3.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1b4vy"]
+size = Vector3(0.825, 2, 0.05)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_v5evs"]
+height = 1.7
+radius = 0.17
+
+[node name="Auction" type="Node3D" unique_id=1474726755]
+script = ExtResource("1_t67ti")
+environment = ExtResource("2_ujylj")
+metadata/environment = ExtResource("2_ujylj")
+metadata/walls = PackedStringArray("NorthWall", "WestWall", "SouthWallA", "SouthWallB", "EastWall", "PartitionA", "PartitionB", "ServerSouth", "ServerEast")
+
+[node name="House" type="Node3D" parent="." unique_id=1603721988]
+
+[node name="Floor" type="MeshInstance3D" parent="House" unique_id=5194555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.120000124, -0.06, -0.0059999228)
+material_override = ExtResource("3_8xax8")
+mesh = SubResource("BoxMesh_jou0d")
+
+[node name="ServerFloor" type="MeshInstance3D" parent="House" unique_id=2108413381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.34, -0.06, -2.3)
+material_override = ExtResource("4_hff6h")
+mesh = SubResource("BoxMesh_ydo6b")
+
+[node name="Roof" type="MeshInstance3D" parent="House" unique_id=1008871465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5600002, 3.3400002, 0)
+material_override = ExtResource("5_x1kmx")
+mesh = SubResource("BoxMesh_m2ry5")
+
+[node name="NorthLow" type="MeshInstance3D" parent="House" unique_id=1166193806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.120000124, 0.425, -3.65)
+material_override = ExtResource("6_xhmg3")
+mesh = SubResource("BoxMesh_jgjh3")
+
+[node name="NorthHigh" type="MeshInstance3D" parent="House" unique_id=1636542372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.120000124, 2.67, -3.65)
+material_override = ExtResource("6_xhmg3")
+mesh = SubResource("BoxMesh_7i6g0")
+
+[node name="NorthLeft" type="MeshInstance3D" parent="House" unique_id=1425056682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 1.4749999, -3.65)
+material_override = ExtResource("6_xhmg3")
+mesh = SubResource("BoxMesh_82x5c")
+
+[node name="NorthRight" type="MeshInstance3D" parent="House" unique_id=1029325459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.98, 1.4749999, -3.65)
+material_override = ExtResource("6_xhmg3")
+mesh = SubResource("BoxMesh_bdnfa")
+
+[node name="NorthServer" type="MeshInstance3D" parent="House" unique_id=1062626900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.34, 1.62, -3.65)
+material_override = ExtResource("7_k74ma")
+mesh = SubResource("BoxMesh_r141o")
+
+[node name="WestA" type="MeshInstance3D" parent="House" unique_id=1881777088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.75, 1.62, -1.175)
+material_override = ExtResource("6_xhmg3")
+mesh = SubResource("BoxMesh_0tftk")
+
+[node name="WestB" type="MeshInstance3D" parent="House" unique_id=488062376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.75, 1.62, 2.7849998)
+material_override = ExtResource("6_xhmg3")
+mesh = SubResource("BoxMesh_8m5ks")
+
+[node name="WestOver" type="MeshInstance3D" parent="House" unique_id=649859112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.75, 2.65, 1.6099999)
+material_override = ExtResource("6_xhmg3")
+mesh = SubResource("BoxMesh_op7sl")
+
+[node name="StairsBack" type="MeshInstance3D" parent="House" unique_id=713158209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.05, 1.62, 1.5999999)
+material_override = SubResource("StandardMaterial3D_wfei8")
+mesh = SubResource("BoxMesh_6cl2e")
+
+[node name="StairsFloor" type="MeshInstance3D" parent="House" unique_id=447220367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.45, -0.06, 1.5999999)
+material_override = SubResource("StandardMaterial3D_roa3t")
+mesh = SubResource("BoxMesh_25mwa")
+
+[node name="StairsRoof" type="MeshInstance3D" parent="House" unique_id=775399358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.45, 2.55, 1.5999999)
+material_override = SubResource("StandardMaterial3D_tfp1r")
+mesh = SubResource("BoxMesh_4g4hn")
+
+[node name="StairsA" type="MeshInstance3D" parent="House" unique_id=129543896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.45, 1.3, 0.55)
+material_override = SubResource("StandardMaterial3D_1h756")
+mesh = SubResource("BoxMesh_iu165")
+
+[node name="StairsB" type="MeshInstance3D" parent="House" unique_id=1133011721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.45, 1.3, 2.65)
+material_override = SubResource("StandardMaterial3D_bcvpx")
+mesh = SubResource("BoxMesh_kdf4h")
+
+[node name="SouthA" type="MeshInstance3D" parent="House" unique_id=1106742133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8000001, 1.62, 3.644)
+material_override = ExtResource("6_xhmg3")
+mesh = SubResource("BoxMesh_1mwxu")
+
+[node name="SouthB" type="MeshInstance3D" parent="House" unique_id=632272158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.56, 1.62, 3.644)
+material_override = ExtResource("6_xhmg3")
+mesh = SubResource("BoxMesh_5k5f6")
+
+[node name="SouthOver" type="MeshInstance3D" parent="House" unique_id=1005936675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7599998, 2.65, 3.644)
+material_override = ExtResource("6_xhmg3")
+mesh = SubResource("BoxMesh_xc7q5")
+
+[node name="EastWall" type="MeshInstance3D" parent="House" unique_id=827980068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.75, 1.62, 1.2)
+material_override = ExtResource("6_xhmg3")
+mesh = SubResource("BoxMesh_4lwmk")
+
+[node name="PartitionA" type="MeshInstance3D" parent="House" unique_id=981653973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.63, 1.62, -3.15)
+material_override = ExtResource("6_xhmg3")
+mesh = SubResource("BoxMesh_xxq12")
+
+[node name="PartitionBackA" type="MeshInstance3D" parent="House" unique_id=169736030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6899996, 1.62, -3.15)
+material_override = ExtResource("7_k74ma")
+mesh = SubResource("BoxMesh_y88b0")
+
+[node name="PartitionB" type="MeshInstance3D" parent="House" unique_id=244977802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.63, 1.62, -1.5250001)
+material_override = ExtResource("6_xhmg3")
+mesh = SubResource("BoxMesh_0qvmd")
+
+[node name="PartitionBackB" type="MeshInstance3D" parent="House" unique_id=342600657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6899996, 1.62, -1.5250001)
+material_override = ExtResource("7_k74ma")
+mesh = SubResource("BoxMesh_i58yh")
+
+[node name="PartitionOver" type="MeshInstance3D" parent="House" unique_id=796494851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.63, 2.645, -2.375)
+material_override = ExtResource("6_xhmg3")
+mesh = SubResource("BoxMesh_s8l03")
+
+[node name="PartitionBackOver" type="MeshInstance3D" parent="House" unique_id=1699794680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6899996, 2.645, -2.375)
+material_override = ExtResource("7_k74ma")
+mesh = SubResource("BoxMesh_qniyw")
+
+[node name="ServerSouth" type="MeshInstance3D" parent="House" unique_id=1541506618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.46, 1.62, -0.95000005)
+material_override = ExtResource("7_k74ma")
+mesh = SubResource("BoxMesh_xgy1j")
+
+[node name="ServerSouthEnd" type="MeshInstance3D" parent="House" unique_id=2117984637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7799997, 1.62, -1.0905)
+material_override = ExtResource("7_k74ma")
+mesh = SubResource("BoxMesh_80etw")
+
+[node name="ServerEast" type="MeshInstance3D" parent="House" unique_id=1624936547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.87, 1.62, -2.3)
+material_override = ExtResource("7_k74ma")
+mesh = SubResource("BoxMesh_brujk")
+
+[node name="Window" parent="House" unique_id=2090753136 instance=ExtResource("8_8tjqd")]
+
+[node name="AuctionWindow" parent="House/Window" index="0" unique_id=204997865]
+gi_mode = 0
+
+[node name="Pane" parent="House/Window/AuctionWindow" index="0" unique_id=1880029914]
+gi_mode = 0
+
+[node name="Blinds" parent="House" unique_id=1476534091 instance=ExtResource("9_qssq1")]
+
+[node name="AuctionBlinds" parent="House/Blinds" index="0" unique_id=1352399955]
+gi_mode = 0
+
+[node name="Ceiling" parent="House" unique_id=1804532412 instance=ExtResource("10_mle27")]
+
+[node name="AuctionCeiling" parent="House/Ceiling" index="0" unique_id=1628138281]
+gi_mode = 0
+
+[node name="Trim" parent="House" unique_id=1983719293 instance=ExtResource("11_byg5m")]
+
+[node name="AuctionTrim" parent="House/Trim" index="0" unique_id=961461886]
+gi_mode = 0
+
+[node name="OnTheFloor" parent="House" unique_id=952381216 instance=ExtResource("12_c22ql")]
+
+[node name="AuctionFloorThings" parent="House/OnTheFloor" index="0" unique_id=704137465]
+gi_mode = 0
+
+[node name="Radiator1" parent="House" unique_id=709614185 instance=ExtResource("13_okokl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.86, 0.05, -3.5)
+
+[node name="PanelRadiator" parent="House/Radiator1" index="0" unique_id=388653108]
+gi_mode = 0
+
+[node name="Radiator2" parent="House" unique_id=600105894 instance=ExtResource("13_okokl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 0.05, -3.5)
+
+[node name="PanelRadiator" parent="House/Radiator2" index="0" unique_id=388653108]
+gi_mode = 0
+
+[node name="Radiator3" parent="House" unique_id=72807591 instance=ExtResource("13_okokl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.34, 0.05, -3.5)
+
+[node name="PanelRadiator" parent="House/Radiator3" index="0" unique_id=388653108]
+gi_mode = 0
+
+[node name="Entrance" parent="House" unique_id=441914166 instance=ExtResource("14_qqkmr")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.6, 0, 1.61)
+
+[node name="AuctionEntrance" parent="House/Entrance" index="0" unique_id=1217124836]
+gi_mode = 0
+
+[node name="Pane" parent="House/Entrance/AuctionEntrance" index="0" unique_id=85225056]
+gi_mode = 0
+
+[node name="NameOnGlass" type="Label3D" parent="House/Entrance" unique_id=158614426]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.52, -0.0345)
+pixel_size = 0.00115625
+shaded = true
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.25882354, 0.31764707, 0.36078432, 1)
+text = "DYGNSDATA AB"
+font = SubResource("SystemFont_dbfty")
+font_size = 64
+outline_size = 0
+
+[node name="LineOnGlass" type="Label3D" parent="House/Entrance" unique_id=754046590]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.435, -0.0345)
+pixel_size = 0.0005625
+shaded = true
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.25882354, 0.31764707, 0.36078432, 1)
+text = "Vi är vakna när du sover"
+font = SubResource("SystemFont_6rwl6")
+font_size = 64
+outline_size = 0
+
+[node name="Things" type="Node3D" parent="." unique_id=1136947901]
+
+[node name="DeskRota" parent="Things" unique_id=214151709 instance=ExtResource("15_ymd23")]
+transform = Transform3D(0.013962248, 0, 0.99990255, 0, 1, 0, -0.99990255, 0, 0.013962248, -4.155, 0, -0.06)
+
+[node name="BinRota" parent="Things" unique_id=961875825 instance=ExtResource("16_yw27b")]
+transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -4.24, 0, 0.22)
+
+[node name="AuctionBin" parent="Things/BinRota" index="0" unique_id=442278764]
+gi_mode = 0
+
+[node name="Clock" parent="Things" unique_id=6548422 instance=ExtResource("17_tit7j")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.6, 2.4, 1.52)
+
+[node name="WallClock" parent="Things/Clock" index="0" unique_id=1729392178]
+gi_mode = 0
+
+[node name="HourHand" parent="Things/Clock/WallClock" index="1" unique_id=1263913132]
+transform = Transform3D(-0.81915206, 0.57357645, 0, -0.57357645, -0.81915206, 0, 0, 0, 1, 0, 0, 0)
+gi_mode = 0
+
+[node name="MinuteHand" parent="Things/Clock/WallClock" index="2" unique_id=344523590]
+transform = Transform3D(0.4999999, -0.86602545, 0, 0.86602545, 0.4999999, 0, 0, 0, 1, 0, 0, 0)
+gi_mode = 0
+
+[node name="SecondHand" parent="Things/Clock/WallClock" index="3" unique_id=764049786]
+transform = Transform3D(-0.7431448, -0.6691306, 0, 0.6691306, -0.7431448, 0, 0, 0, 1, 0, 0, 0)
+gi_mode = 0
+
+[node name="CoatStand" parent="Things" unique_id=286407792 instance=ExtResource("18_6e6e7")]
+transform = Transform3D(-0.46947157, 0, 0.88294756, 0, 1, 0, -0.88294756, 0, -0.46947157, -4.22, 0, 2.42)
+
+[node name="AuctionCoatStand" parent="Things/CoatStand" index="0" unique_id=132671295]
+gi_mode = 0
+
+[node name="Yucca" parent="Things" unique_id=1370922148 instance=ExtResource("19_6gefe")]
+transform = Transform3D(0.9135454, 0, 0.40673664, 0, 1, 0, -0.40673664, 0, 0.9135454, -4.08, 0, -3.04)
+
+[node name="AuctionYucca" parent="Things/Yucca" index="0" unique_id=1758159402]
+gi_mode = 0
+
+[node name="Kitchen" parent="Things" unique_id=761789884 instance=ExtResource("20_f64ep")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.74, 0, 3.5)
+metadata/top = 0.9
+
+[node name="Mugs" parent="Things" unique_id=1357823018 instance=ExtResource("21_g4t8o")]
+transform = Transform3D(-0.99994516, -0.010471784, -8.742278e-08, -0.010471784, 0.99994516, 0, 8.741798e-08, 9.154724e-10, -1, -3.36, 1.44, 3.5)
+
+[node name="AuctionMugs" parent="Things/Mugs" index="0" unique_id=4029999]
+gi_mode = 0
+
+[node name="Name1" type="Label3D" parent="Things/Mugs" unique_id=42389116]
+transform = Transform3D(0.99965733, -0.02617695, 0, 0.02617695, 0.99965733, 0, 0, 0, 1, -0.155, -0.021, 0.0168)
+pixel_size = 0.000234375
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.105882354, 0.101960786, 0.09411765, 1)
+text = "P-O"
+font = SubResource("SystemFont_kbhcu")
+font_size = 64
+outline_size = 0
+
+[node name="Name2" type="Label3D" parent="Things/Mugs" unique_id=1135079162]
+transform = Transform3D(0.99990255, 0.01396218, 0, -0.01396218, 0.99990255, 0, 0, 0, 1, 0, -0.021, 0.0168)
+pixel_size = 0.000234375
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.105882354, 0.101960786, 0.09411765, 1)
+text = "Lena"
+font = SubResource("SystemFont_kbhcu")
+font_size = 64
+outline_size = 0
+
+[node name="Name3" type="Label3D" parent="Things/Mugs" unique_id=281470657]
+transform = Transform3D(0.99939084, 0.034899496, 0, -0.034899496, 0.99939084, 0, 0, 0, 1, 0.155, -0.021, 0.0168)
+pixel_size = 0.000234375
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.105882354, 0.101960786, 0.09411765, 1)
+text = "Jonny"
+font = SubResource("SystemFont_kbhcu")
+font_size = 64
+outline_size = 0
+
+[node name="Fridge" parent="Things" unique_id=2139668259 instance=ExtResource("22_fagfd")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.28, 0, 3.2)
+
+[node name="AuctionFridge" parent="Things/Fridge" index="0" unique_id=1154646335]
+gi_mode = 0
+
+[node name="DeskCartons" parent="Things" unique_id=1081728563 instance=ExtResource("15_ymd23")]
+transform = Transform3D(-0.99994516, 0, -0.010471955, 0, 1, 0, 0.010471955, 0, -0.99994516, -1.78, 0, 3.05)
+
+[node name="ScreenA" parent="Things" unique_id=1904325603 instance=ExtResource("23_ssuk6")]
+transform = Transform3D(-0.9781476, 0, 0.20791161, 0, 1, 0, -0.20791161, 0, -0.9781476, -1.62, 0.72, 3.14)
+
+[node name="CrtMonitor" parent="Things/ScreenA" index="0" unique_id=1027636668]
+gi_mode = 0
+
+[node name="Led_Power" parent="Things/ScreenA/CrtMonitor" index="2" unique_id=299233273]
+gi_mode = 0
+
+[node name="Screen" parent="Things/ScreenA/CrtMonitor" index="3" unique_id=549717502]
+gi_mode = 0
+
+[node name="ScreenB" parent="Things" unique_id=1519005267 instance=ExtResource("23_ssuk6")]
+transform = Transform3D(-0.92050487, 0, -0.3907311, 0, 1, 0, 0.3907311, 0, -0.92050487, -1.17, 0.72, 3.2)
+
+[node name="CrtMonitor" parent="Things/ScreenB" index="0" unique_id=1027636668]
+gi_mode = 0
+
+[node name="Led_Power" parent="Things/ScreenB/CrtMonitor" index="2" unique_id=299233273]
+gi_mode = 0
+
+[node name="Screen" parent="Things/ScreenB/CrtMonitor" index="3" unique_id=549717502]
+gi_mode = 0
+
+[node name="Cabinet1" parent="Things" unique_id=13719220 instance=ExtResource("24_46xu3")]
+transform = Transform3D(-0.9998477, 0, -0.017452395, 0, 1, 0, 0.017452395, 0, -0.9998477, -0.66, 0, 3.16)
+
+[node name="FilingCabinet" parent="Things/Cabinet1" index="0" unique_id=1933317322]
+gi_mode = 0
+
+[node name="Cabinet2" parent="Things" unique_id=1595177058 instance=ExtResource("24_46xu3")]
+transform = Transform3D(-0.9997015, 0, 0.024432048, 0, 1, 0, -0.024432048, 0, -0.9997015, -0.2, 0, 3.13)
+
+[node name="FilingCabinet" parent="Things/Cabinet2" index="0" unique_id=1933317322]
+gi_mode = 0
+
+[node name="Safe" parent="Things" unique_id=1220547527 instance=ExtResource("25_4qvoj")]
+transform = Transform3D(-0.9975641, 0, -0.0697564, 0, 1, 0, 0.0697564, 0, -0.9975641, 0.62, 0, 3.23)
+
+[node name="AuctionSafe" parent="Things/Safe" index="0" unique_id=1387259598]
+gi_mode = 0
+
+[node name="Books" parent="Things" unique_id=659593470 instance=ExtResource("26_o0p3r")]
+transform = Transform3D(-0.98162717, 0, 0.19080901, 0, 1, 0, -0.19080901, 0, -0.98162717, 1.42, 0, 3.1)
+
+[node name="AuctionCarton" parent="Things/Books" index="0" unique_id=1498908065]
+gi_mode = 0
+
+[node name="LooseDoor" parent="Things" unique_id=306358372 instance=ExtResource("27_kp762")]
+transform = Transform3D(-4.371139e-08, 0.11146893, -0.9937679, 0, 0.9937679, 0.11146893, 1, 4.872462e-09, -4.3438977e-08, 4.345, 0.004, -0.7)
+
+[node name="DeskDishes" parent="Things" unique_id=1964448834 instance=ExtResource("28_53p8d")]
+transform = Transform3D(-0.013962217, 0, -0.99990255, 0, 1, 0, 0.99990255, 0, -0.013962217, 4.18, 0, 0.98)
+
+[node name="Keyboards" parent="Things" unique_id=1118037136 instance=ExtResource("29_rnexu")]
+transform = Transform3D(0.20791166, 0, -0.9781476, 0, 1, 0, 0.9781476, 0, 0.20791166, 4.24, 0, 2.18)
+
+[node name="AuctionKeysCarton" parent="Things/Keyboards" index="0" unique_id=580360338]
+gi_mode = 0
+
+[node name="Chair1" parent="Things" unique_id=256647330 instance=ExtResource("30_tphbl")]
+transform = Transform3D(-0.9975641, 0, -0.0697564, 0, 1, 0, 0.0697564, 0, -0.9975641, -2.02, 0, -1.16)
+
+[node name="AuctionChair" parent="Things/Chair1" index="0" unique_id=1892478543]
+gi_mode = 0
+
+[node name="Chair2" parent="Things" unique_id=1319758581 instance=ExtResource("30_tphbl")]
+transform = Transform3D(-0.9986295, 0, 0.05233605, 0, 1, 0, -0.05233605, 0, -0.9986295, -1.44, 0, -1.1)
+
+[node name="AuctionChair" parent="Things/Chair2" index="0" unique_id=1892478543]
+gi_mode = 0
+
+[node name="Chair3" parent="Things" unique_id=238834753 instance=ExtResource("30_tphbl")]
+transform = Transform3D(-0.9998477, 0, -0.017452395, 0, 1, 0, 0.017452395, 0, -0.9998477, -0.28, 0, -1.14)
+
+[node name="AuctionChair" parent="Things/Chair3" index="0" unique_id=1892478543]
+gi_mode = 0
+
+[node name="Chair4" parent="Things" unique_id=1527864702 instance=ExtResource("30_tphbl")]
+transform = Transform3D(-0.9702957, 0, 0.24192186, 0, 1, 0, -0.24192186, 0, -0.9702957, 0.33, 0, -1.02)
+
+[node name="AuctionChair" parent="Things/Chair4" index="0" unique_id=1892478543]
+gi_mode = 0
+
+[node name="ServerRoom" type="Node3D" parent="." unique_id=13615276]
+
+[node name="Rack" parent="ServerRoom" unique_id=885814549 instance=ExtResource("31_eqfti")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.9, 0, -2.34)
+
+[node name="Battery" parent="ServerRoom" unique_id=1320507299 instance=ExtResource("32_t4a8h")]
+transform = Transform3D(-0.46947157, 0, -0.88294756, 0, 1, 0, 0.88294756, 0, -0.46947157, 6.32, 0, -1.4)
+
+[node name="AuctionUps" parent="ServerRoom/Battery" index="0" unique_id=339047865]
+gi_mode = 0
+
+[node name="Cooler" parent="ServerRoom" unique_id=16176883 instance=ExtResource("33_fvl2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.98, 2.24, -3.5)
+
+[node name="AuctionCooler" parent="ServerRoom/Cooler" index="0" unique_id=1169385276]
+gi_mode = 0
+
+[node name="Walls" type="Node3D" parent="." unique_id=53280524]
+
+[node name="RotaBoard" parent="Walls" unique_id=247825258 instance=ExtResource("34_r4od3")]
+transform = Transform3D(-4.371057e-08, 2.67016e-10, 1, 0.006108614, 0.99998134, 0, -0.99998134, 0.006108614, -4.371139e-08, -4.6, 1.45, -1.75)
+
+[node name="AuctionWhiteboard" parent="Walls/RotaBoard" index="0" unique_id=586973121]
+gi_mode = 0
+
+[node name="Rota" type="Node3D" parent="Walls" unique_id=770935220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.58, 1.45, -1.75)
+script = ExtResource("35_ubdaf")
+kind = "look"
+target = "wall/rota"
+radius = 0.55
+reach = 2.6
+
+[node name="PriceFrame" parent="Walls" unique_id=1609180241 instance=ExtResource("36_u4out")]
+transform = Transform3D(-4.369834e-08, -1.0679645e-09, 1, -0.024432179, 0.9997015, 0, -0.9997015, -0.024432179, -4.371139e-08, -4.6, 1.56, 0.62)
+
+[node name="AuctionFrame" parent="Walls/PriceFrame" index="0" unique_id=1178418120]
+gi_mode = 0
+
+[node name="Head" type="Label3D" parent="Walls/PriceFrame" unique_id=1597873755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0.0064)
+pixel_size = 0.000421875
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.16862746, 0.2901961, 0.3882353, 1)
+text = "DYGNSDATA AB"
+font = SubResource("SystemFont_dbfty")
+font_size = 64
+outline_size = 0
+vertical_alignment = 0
+
+[node name="Line" type="Label3D" parent="Walls/PriceFrame" unique_id=385072207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.146, 0.0064)
+pixel_size = 0.00021875
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.16862746, 0.2901961, 0.3882353, 1)
+text = "Vi är vakna när du sover"
+font = SubResource("SystemFont_6rwl6")
+font_size = 64
+outline_size = 0
+vertical_alignment = 0
+
+[node name="Offer" type="Label3D" parent="Walls/PriceFrame" unique_id=1580326063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.098, 0.0064)
+pixel_size = 0.000375
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.16470589, 0.16470589, 0.16078432, 1)
+text = "Support dygnet runt"
+font = SubResource("SystemFont_dbfty")
+font_size = 64
+outline_size = 0
+vertical_alignment = 0
+
+[node name="Price" type="Label3D" parent="Walls/PriceFrame" unique_id=2121150183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.066, 0.0064)
+pixel_size = 0.000875
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.6117647, 0.22745098, 0.18039216, 1)
+text = "495 kr"
+font = SubResource("SystemFont_dbfty")
+font_size = 64
+outline_size = 0
+vertical_alignment = 0
+
+[node name="Per" type="Label3D" parent="Walls/PriceFrame" unique_id=1655661884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.006, 0.0064)
+pixel_size = 0.000234375
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.16470589, 0.16470589, 0.16078432, 1)
+text = "i månaden, för hela företaget"
+font = SubResource("SystemFont_6rwl6")
+font_size = 64
+outline_size = 0
+vertical_alignment = 0
+
+[node name="Text" type="Label3D" parent="Walls/PriceFrame" unique_id=1908732014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0.0064)
+pixel_size = 0.0002578125
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.16470589, 0.16470589, 0.16078432, 1)
+text = "Kväll, natt och helg ingår
+Utryckning ingår
+Resor ingår
+Ingen bindningstid"
+font = SubResource("SystemFont_6rwl6")
+font_size = 64
+outline_size = 0
+vertical_alignment = 0
+autowrap_mode = 3
+width = 969.69696
+
+[node name="Foot" type="Label3D" parent="Walls/PriceFrame" unique_id=1583467653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 0.0064)
+pixel_size = 0.0001484375
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.41568628, 0.41568628, 0.4, 1)
+text = "Priser från 1999"
+font = SubResource("SystemFont_6rwl6")
+font_size = 64
+outline_size = 0
+vertical_alignment = 0
+
+[node name="Prices" type="Node3D" parent="Walls" unique_id=905409593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.58, 1.56, 0.62)
+script = ExtResource("35_ubdaf")
+kind = "look"
+target = "wall/prices"
+radius = 0.22
+reach = 2.2
+
+[node name="Post" parent="Walls" unique_id=921929182 instance=ExtResource("37_cr1vl")]
+transform = Transform3D(-0.10452851, 0, 0.9945219, 0, 1, 0, -0.9945219, 0, -0.10452851, -4.17, 0, 1.6)
+
+[node name="AuctionLetters" parent="Walls/Post" index="0" unique_id=1538948747]
+gi_mode = 0
+
+[node name="Letters" type="Node3D" parent="Walls" unique_id=1498111506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.17, 0.02, 1.6)
+script = ExtResource("35_ubdaf")
+kind = "look"
+target = "wall/letters"
+radius = 0.24
+reach = 2.3
+
+[node name="Telephone" parent="Walls" unique_id=1825230693 instance=ExtResource("38_g6j86")]
+transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, 2.5, 0.85, -3.505)
+
+[node name="AuctionPhone" parent="Walls/Telephone" index="0" unique_id=2080338897]
+gi_mode = 0
+
+[node name="Phone" type="Node3D" parent="Walls" unique_id=273462880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.62, 0.9, -3.46)
+script = ExtResource("35_ubdaf")
+kind = "look"
+target = "wall/phone"
+radius = 0.17
+reach = 2.0
+
+[node name="Lots" type="Node3D" parent="." unique_id=1364492647]
+
+[node name="Lot21" type="Node3D" parent="Lots" unique_id=866876787]
+transform = Transform3D(0.9945219, 0, 0.104528464, 0, 1, 0, -0.104528464, 0, 0.9945219, -4.09, 0.72, -0.24)
+
+[node name="Switch" parent="Lots/Lot21" unique_id=1294781838 instance=ExtResource("39_8wbiv")]
+
+[node name="K24" parent="Lots/Lot21/Switch" index="0" unique_id=1969919079]
+gi_mode = 0
+
+[node name="Act_01" parent="Lots/Lot21/Switch/K24" index="0" unique_id=49379770]
+gi_mode = 0
+
+[node name="Act_02" parent="Lots/Lot21/Switch/K24" index="1" unique_id=901242515]
+gi_mode = 0
+
+[node name="Act_03" parent="Lots/Lot21/Switch/K24" index="2" unique_id=1033781621]
+gi_mode = 0
+
+[node name="Act_04" parent="Lots/Lot21/Switch/K24" index="3" unique_id=862720321]
+gi_mode = 0
+
+[node name="Act_05" parent="Lots/Lot21/Switch/K24" index="4" unique_id=294507287]
+gi_mode = 0
+
+[node name="Act_06" parent="Lots/Lot21/Switch/K24" index="5" unique_id=1045233578]
+gi_mode = 0
+
+[node name="Act_07" parent="Lots/Lot21/Switch/K24" index="6" unique_id=284386048]
+gi_mode = 0
+
+[node name="Act_08" parent="Lots/Lot21/Switch/K24" index="7" unique_id=449935815]
+gi_mode = 0
+
+[node name="Act_09" parent="Lots/Lot21/Switch/K24" index="8" unique_id=39479278]
+gi_mode = 0
+
+[node name="Act_10" parent="Lots/Lot21/Switch/K24" index="9" unique_id=581982372]
+gi_mode = 0
+
+[node name="Act_11" parent="Lots/Lot21/Switch/K24" index="10" unique_id=205824942]
+gi_mode = 0
+
+[node name="Act_12" parent="Lots/Lot21/Switch/K24" index="11" unique_id=862370380]
+gi_mode = 0
+
+[node name="Act_13" parent="Lots/Lot21/Switch/K24" index="12" unique_id=15017280]
+gi_mode = 0
+
+[node name="Act_14" parent="Lots/Lot21/Switch/K24" index="13" unique_id=1965865063]
+gi_mode = 0
+
+[node name="Act_15" parent="Lots/Lot21/Switch/K24" index="14" unique_id=862416066]
+gi_mode = 0
+
+[node name="Act_16" parent="Lots/Lot21/Switch/K24" index="15" unique_id=1875557371]
+gi_mode = 0
+
+[node name="Act_17" parent="Lots/Lot21/Switch/K24" index="16" unique_id=1942893475]
+gi_mode = 0
+
+[node name="Act_18" parent="Lots/Lot21/Switch/K24" index="17" unique_id=2036069947]
+gi_mode = 0
+
+[node name="Act_19" parent="Lots/Lot21/Switch/K24" index="18" unique_id=741410464]
+gi_mode = 0
+
+[node name="Act_20" parent="Lots/Lot21/Switch/K24" index="19" unique_id=114460839]
+gi_mode = 0
+
+[node name="Act_21" parent="Lots/Lot21/Switch/K24" index="20" unique_id=1886659884]
+gi_mode = 0
+
+[node name="Act_22" parent="Lots/Lot21/Switch/K24" index="21" unique_id=2006021924]
+gi_mode = 0
+
+[node name="Act_23" parent="Lots/Lot21/Switch/K24" index="22" unique_id=272786266]
+gi_mode = 0
+
+[node name="Act_24" parent="Lots/Lot21/Switch/K24" index="23" unique_id=1329582614]
+gi_mode = 0
+
+[node name="Button" parent="Lots/Lot21/Switch/K24" index="24" unique_id=2116412751]
+gi_mode = 0
+
+[node name="Led_01" parent="Lots/Lot21/Switch/K24" index="30" unique_id=1212900913]
+gi_mode = 0
+
+[node name="Led_02" parent="Lots/Lot21/Switch/K24" index="31" unique_id=1297598517]
+gi_mode = 0
+
+[node name="Led_03" parent="Lots/Lot21/Switch/K24" index="32" unique_id=215725537]
+gi_mode = 0
+
+[node name="Led_04" parent="Lots/Lot21/Switch/K24" index="33" unique_id=863872726]
+gi_mode = 0
+
+[node name="Led_05" parent="Lots/Lot21/Switch/K24" index="34" unique_id=720464472]
+gi_mode = 0
+
+[node name="Led_06" parent="Lots/Lot21/Switch/K24" index="35" unique_id=1052996507]
+gi_mode = 0
+
+[node name="Led_07" parent="Lots/Lot21/Switch/K24" index="36" unique_id=422062185]
+gi_mode = 0
+
+[node name="Led_08" parent="Lots/Lot21/Switch/K24" index="37" unique_id=192849993]
+gi_mode = 0
+
+[node name="Led_09" parent="Lots/Lot21/Switch/K24" index="38" unique_id=1822170564]
+gi_mode = 0
+
+[node name="Led_10" parent="Lots/Lot21/Switch/K24" index="39" unique_id=602131788]
+gi_mode = 0
+
+[node name="Led_11" parent="Lots/Lot21/Switch/K24" index="40" unique_id=1668166654]
+gi_mode = 0
+
+[node name="Led_12" parent="Lots/Lot21/Switch/K24" index="41" unique_id=1055752008]
+gi_mode = 0
+
+[node name="Led_13" parent="Lots/Lot21/Switch/K24" index="42" unique_id=103118608]
+gi_mode = 0
+
+[node name="Led_14" parent="Lots/Lot21/Switch/K24" index="43" unique_id=2002575384]
+gi_mode = 0
+
+[node name="Led_15" parent="Lots/Lot21/Switch/K24" index="44" unique_id=1277337414]
+gi_mode = 0
+
+[node name="Led_16" parent="Lots/Lot21/Switch/K24" index="45" unique_id=626921029]
+gi_mode = 0
+
+[node name="Led_17" parent="Lots/Lot21/Switch/K24" index="46" unique_id=1694106000]
+gi_mode = 0
+
+[node name="Led_18" parent="Lots/Lot21/Switch/K24" index="47" unique_id=2045974297]
+gi_mode = 0
+
+[node name="Led_19" parent="Lots/Lot21/Switch/K24" index="48" unique_id=1551365564]
+gi_mode = 0
+
+[node name="Led_20" parent="Lots/Lot21/Switch/K24" index="49" unique_id=803473545]
+gi_mode = 0
+
+[node name="Led_21" parent="Lots/Lot21/Switch/K24" index="50" unique_id=1640919902]
+gi_mode = 0
+
+[node name="Led_22" parent="Lots/Lot21/Switch/K24" index="51" unique_id=66141016]
+gi_mode = 0
+
+[node name="Led_23" parent="Lots/Lot21/Switch/K24" index="52" unique_id=1663498159]
+gi_mode = 0
+
+[node name="Led_24" parent="Lots/Lot21/Switch/K24" index="53" unique_id=704076413]
+gi_mode = 0
+
+[node name="Led_Mode" parent="Lots/Lot21/Switch/K24" index="54" unique_id=1007956336]
+gi_mode = 0
+
+[node name="Led_Power" parent="Lots/Lot21/Switch/K24" index="55" unique_id=300995711]
+gi_mode = 0
+
+[node name="Led_Sys" parent="Lots/Lot21/Switch/K24" index="56" unique_id=2058544634]
+gi_mode = 0
+
+[node name="TapeText" type="Label3D" parent="Lots/Lot21/Switch" unique_id=720565120]
+transform = Transform3D(0.9981348, -0.06104853, -1.9066637e-09, -7.628689e-10, -4.370473e-08, 1, -0.06104853, -0.9981348, -4.3669786e-08, -0.11700095, 0.0482, 0.05795638)
+pixel_size = 0.000171875
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.105882354, 0.101960786, 0.09411765, 1)
+outline_modulate = Color(0.105882354, 0.101960786, 0.09411765, 1)
+text = "lösen: fråga P-O"
+font = SubResource("SystemFont_kbhcu")
+font_size = 64
+outline_size = 3
+
+[node name="Sticker" parent="Lots/Lot21" unique_id=177619380 instance=ExtResource("40_dab22")]
+transform = Transform3D(1.3206339, 0.5986874, 0, 0, 0, 1.45, 0.5986874, -1.3206339, 0, 0.14105701, 0.047399998, 0.01570326)
+
+[node name="AuctionSticker" parent="Lots/Lot21/Sticker" index="0" unique_id=1711684227]
+gi_mode = 0
+
+[node name="Rop" type="Label3D" parent="Lots/Lot21/Sticker" unique_id=1479812434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0265, 0.0175, 0.0009)
+pixel_size = 0.0001328125
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.16470589, 0.16470589, 0.16078432, 1)
+text = "ROP"
+font = SubResource("SystemFont_6rwl6")
+font_size = 64
+outline_size = 0
+
+[node name="Number" type="Label3D" parent="Lots/Lot21/Sticker" unique_id=860947936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004, 0.005, 0.0009)
+pixel_size = 0.000546875
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.16470589, 0.16470589, 0.16078432, 1)
+text = "21"
+font = SubResource("SystemFont_dbfty")
+font_size = 64
+outline_size = 0
+
+[node name="Sold" type="Label3D" parent="Lots/Lot21/Sticker" unique_id=1145752764]
+transform = Transform3D(0.9702957, 0.2419219, 0, -0.2419219, 0.9702957, 0, 0, 0, 1, 0, -0.0125, 0.0013)
+visible = false
+pixel_size = 0.00046875
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+render_priority = 1
+outline_render_priority = 0
+modulate = Color(0.6117647, 0.22745098, 0.18039216, 1)
+outline_modulate = Color(0.6117647, 0.22745098, 0.18039216, 1)
+text = "SÅLD"
+font = SubResource("SystemFont_kbhcu")
+font_size = 64
+outline_size = 5
+
+[node name="Look_front" type="Node3D" parent="Lots/Lot21" unique_id=1657999865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0.024, 0.107)
+script = ExtResource("35_ubdaf")
+kind = "look"
+target = "21/front"
+radius = 0.15
+reach = 2.0
+faces_out = true
+
+[node name="Look_back" type="Node3D" parent="Lots/Lot21" unique_id=2010123664]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.08, 0.024, -0.186)
+script = ExtResource("35_ubdaf")
+kind = "look"
+target = "21/back"
+radius = 0.13
+reach = 2.0
+faces_out = true
+
+[node name="Look_top" type="Node3D" parent="Lots/Lot21" unique_id=270017477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.118, 0.0478, 0.058)
+script = ExtResource("35_ubdaf")
+kind = "look"
+target = "21/top"
+radius = 0.065
+reach = 2.0
+priority = 0
+
+[node name="Lot22" type="Node3D" parent="Lots" unique_id=1504073781]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.18, 0.72, 0.94)
+
+[node name="DishDent" parent="Lots/Lot22" unique_id=969634381 instance=ExtResource("41_721h3")]
+transform = Transform3D(0.9914884, -0.053387076, 0.11874584, 0.025506036, 0.97403616, 0.22495104, -0.12767223, -0.22000761, 0.96710724, -0.3, 0.163, -0.155)
+
+[node name="RadioDishDent" parent="Lots/Lot22/DishDent" index="0" unique_id=2044488042]
+gi_mode = 0
+
+[node name="Dish" parent="Lots/Lot22" unique_id=1635813539 instance=ExtResource("42_df0xu")]
+transform = Transform3D(0.9135454, 0.40673664, 1.7779023e-08, 0, -4.371139e-08, 1, 0.40673664, -0.9135454, -3.993234e-08, 0.1, 0.032, 0.06)
+
+[node name="RadioDish" parent="Lots/Lot22/Dish" index="0" unique_id=2090257360]
+gi_mode = 0
+
+[node name="Cables" parent="Lots/Lot22" unique_id=2093792176 instance=ExtResource("43_c3tau")]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 0.47, 0.002, 0.02)
+
+[node name="RadioCables" parent="Lots/Lot22/Cables" index="0" unique_id=2093582231]
+gi_mode = 0
+
+[node name="Sticker" parent="Lots/Lot22" unique_id=1132951291 instance=ExtResource("40_dab22")]
+transform = Transform3D(1.4313562, -0.14653513, 0.17957567, 0.09793959, 1.4006015, 0.3622478, -0.21006618, -0.3454607, 1.3924903, -0.21999997, 0.28396404, -0.05017996)
+
+[node name="AuctionSticker" parent="Lots/Lot22/Sticker" index="0" unique_id=1711684227]
+gi_mode = 0
+
+[node name="Rop" type="Label3D" parent="Lots/Lot22/Sticker" unique_id=1961302162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0265, 0.0175, 0.0009)
+pixel_size = 0.0001328125
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.16470589, 0.16470589, 0.16078432, 1)
+text = "ROP"
+font = SubResource("SystemFont_6rwl6")
+font_size = 64
+outline_size = 0
+
+[node name="Number" type="Label3D" parent="Lots/Lot22/Sticker" unique_id=913619126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004, 0.005, 0.0009)
+pixel_size = 0.000546875
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.16470589, 0.16470589, 0.16078432, 1)
+text = "22"
+font = SubResource("SystemFont_dbfty")
+font_size = 64
+outline_size = 0
+
+[node name="Sold" type="Label3D" parent="Lots/Lot22/Sticker" unique_id=995841343]
+transform = Transform3D(0.9781476, -0.2079117, 0, 0.2079117, 0.9781476, 0, 0, 0, 1, 0, -0.0125, 0.0013)
+visible = false
+pixel_size = 0.00046875
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+render_priority = 1
+outline_render_priority = 0
+modulate = Color(0.6117647, 0.22745098, 0.18039216, 1)
+outline_modulate = Color(0.6117647, 0.22745098, 0.18039216, 1)
+text = "SÅLD"
+font = SubResource("SystemFont_kbhcu")
+font_size = 64
+outline_size = 5
+
+[node name="Look_dishes" type="Node3D" parent="Lots/Lot22" unique_id=428315551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0.13, -0.05)
+script = ExtResource("35_ubdaf")
+kind = "look"
+target = "22/dishes"
+radius = 0.24
+reach = 2.2
+
+[node name="Look_cables" type="Node3D" parent="Lots/Lot22" unique_id=1068708683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47, 0.03, 0.02)
+script = ExtResource("35_ubdaf")
+kind = "look"
+target = "22/cables"
+radius = 0.17
+reach = 2.2
+
+[node name="Lot23" type="Node3D" parent="Lots" unique_id=1369276157]
+transform = Transform3D(-0.99254614, 0, -0.12186945, 0, 1, 0, 0.12186945, 0, -0.99254614, -2.24, 0.72, 3.09)
+
+[node name="Box" parent="Lots/Lot23" unique_id=1460036601 instance=ExtResource("44_eqa1h")]
+
+[node name="ChargerBox" parent="Lots/Lot23/Box" index="0" unique_id=492331054]
+gi_mode = 0
+
+[node name="PowerBox_1" parent="Lots/Lot23/Box/ChargerBox" index="0" unique_id=668611489]
+gi_mode = 0
+
+[node name="PowerBox_2" parent="Lots/Lot23/Box/ChargerBox" index="1" unique_id=105908117]
+gi_mode = 0
+
+[node name="Sticker" parent="Lots/Lot23" unique_id=219129943 instance=ExtResource("40_dab22")]
+transform = Transform3D(1.4444824, 0.12637581, 0, -0.10479841, 1.1978513, 0.8103516, 0.0706268, -0.807268, 1.202427, 0.11718607, 0.15984857, 0.19623971)
+
+[node name="AuctionSticker" parent="Lots/Lot23/Sticker" index="0" unique_id=1711684227]
+gi_mode = 0
+
+[node name="Rop" type="Label3D" parent="Lots/Lot23/Sticker" unique_id=47663173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0265, 0.0175, 0.0009)
+pixel_size = 0.0001328125
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.16470589, 0.16470589, 0.16078432, 1)
+text = "ROP"
+font = SubResource("SystemFont_6rwl6")
+font_size = 64
+outline_size = 0
+
+[node name="Number" type="Label3D" parent="Lots/Lot23/Sticker" unique_id=133365638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004, 0.005, 0.0009)
+pixel_size = 0.000546875
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.16470589, 0.16470589, 0.16078432, 1)
+text = "23"
+font = SubResource("SystemFont_dbfty")
+font_size = 64
+outline_size = 0
+
+[node name="Sold" type="Label3D" parent="Lots/Lot23/Sticker" unique_id=465307564]
+transform = Transform3D(0.9848077, -0.17364818, 0, 0.17364818, 0.9848077, 0, 0, 0, 1, 0, -0.0125, 0.0013)
+visible = false
+pixel_size = 0.00046875
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+render_priority = 1
+outline_render_priority = 0
+modulate = Color(0.6117647, 0.22745098, 0.18039216, 1)
+outline_modulate = Color(0.6117647, 0.22745098, 0.18039216, 1)
+text = "SÅLD"
+font = SubResource("SystemFont_kbhcu")
+font_size = 64
+outline_size = 5
+
+[node name="Look_box" type="Node3D" parent="Lots/Lot23" unique_id=209636863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0)
+script = ExtResource("35_ubdaf")
+kind = "look"
+target = "23/box"
+radius = 0.24
+reach = 2.2
+
+[node name="Lot24" type="Node3D" parent="Lots" unique_id=984631308]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.5680003, 0.9171, -2.34)
+
+[node name="Server" parent="Lots/Lot24" unique_id=459810281 instance=ExtResource("45_1eaui")]
+
+[node name="RackServerEmpty" parent="Lots/Lot24/Server" index="0" unique_id=904098472]
+gi_mode = 0
+
+[node name="Bay_1" parent="Lots/Lot24/Server/RackServerEmpty" index="0" unique_id=276895792]
+gi_mode = 0
+
+[node name="Bay_2" parent="Lots/Lot24/Server/RackServerEmpty" index="1" unique_id=1288445327]
+gi_mode = 0
+
+[node name="Bay_3" parent="Lots/Lot24/Server/RackServerEmpty" index="2" unique_id=633601528]
+gi_mode = 0
+
+[node name="Bay_4" parent="Lots/Lot24/Server/RackServerEmpty" index="3" unique_id=275444332]
+gi_mode = 0
+
+[node name="Led_Disk" parent="Lots/Lot24/Server/RackServerEmpty" index="4" unique_id=1529004161]
+gi_mode = 0
+
+[node name="Led_Power" parent="Lots/Lot24/Server/RackServerEmpty" index="5" unique_id=2039207563]
+gi_mode = 0
+
+[node name="Sticker" parent="Lots/Lot24" unique_id=1552167810 instance=ExtResource("40_dab22")]
+transform = Transform3D(1.446468, -0.101146944, 0, 0, 0, 1.45, -0.101146944, -1.446468, 0, -0.18000007, 0.086300075, -0.045562267)
+
+[node name="AuctionSticker" parent="Lots/Lot24/Sticker" index="0" unique_id=1711684227]
+gi_mode = 0
+
+[node name="Rop" type="Label3D" parent="Lots/Lot24/Sticker" unique_id=145398869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0265, 0.0175, 0.0009)
+pixel_size = 0.0001328125
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.16470589, 0.16470589, 0.16078432, 1)
+text = "ROP"
+font = SubResource("SystemFont_6rwl6")
+font_size = 64
+outline_size = 0
+
+[node name="Number" type="Label3D" parent="Lots/Lot24/Sticker" unique_id=847162452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004, 0.005, 0.0009)
+pixel_size = 0.000546875
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.16470589, 0.16470589, 0.16078432, 1)
+text = "24"
+font = SubResource("SystemFont_dbfty")
+font_size = 64
+outline_size = 0
+
+[node name="Sold" type="Label3D" parent="Lots/Lot24/Sticker" unique_id=1696937754]
+transform = Transform3D(0.98768836, 0.15643448, 0, -0.15643448, 0.98768836, 0, 0, 0, 1, 0, -0.0125, 0.0013)
+visible = false
+pixel_size = 0.00046875
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+render_priority = 1
+outline_render_priority = 0
+modulate = Color(0.6117647, 0.22745098, 0.18039216, 1)
+outline_modulate = Color(0.6117647, 0.22745098, 0.18039216, 1)
+text = "SÅLD"
+font = SubResource("SystemFont_kbhcu")
+font_size = 64
+outline_size = 5
+
+[node name="Look_front" type="Node3D" parent="Lots/Lot24" unique_id=378965565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.044, 0.02)
+script = ExtResource("35_ubdaf")
+kind = "look"
+target = "24/front"
+radius = 0.11
+reach = 2.2
+
+[node name="Look_bay" type="Node3D" parent="Lots/Lot24" unique_id=1942249211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.044, 0.03)
+script = ExtResource("35_ubdaf")
+kind = "look"
+target = "24/bay"
+radius = 0.13
+reach = 2.2
+
+[node name="Lot25" type="Node3D" parent="Lots" unique_id=462632705]
+transform = Transform3D(-0.9986295, 0, -0.052335985, 0, 1, 0, 0.052335985, 0, -0.9986295, -3.74, 0.9, 3.21)
+
+[node name="Machine" parent="Lots/Lot25" unique_id=1380354280 instance=ExtResource("46_cplsh")]
+
+[node name="CoffeeMachine" parent="Lots/Lot25/Machine" index="0" unique_id=1369462727]
+gi_mode = 0
+
+[node name="Lamp" parent="Lots/Lot25/Machine/CoffeeMachine" index="1" unique_id=692045013]
+gi_mode = 0
+
+[node name="Sticker" parent="Lots/Lot25" unique_id=1112264308 instance=ExtResource("40_dab22")]
+transform = Transform3D(0, 0, -1.4499999, 0.05060427, 1.4491167, 0, 1.4491167, -0.05060427, 0, -0.16499996, 0.3058927, 0.022984505)
+
+[node name="AuctionSticker" parent="Lots/Lot25/Sticker" index="0" unique_id=1711684227]
+gi_mode = 0
+
+[node name="Rop" type="Label3D" parent="Lots/Lot25/Sticker" unique_id=1740797603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0265, 0.0175, 0.0009)
+pixel_size = 0.0001328125
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.16470589, 0.16470589, 0.16078432, 1)
+text = "ROP"
+font = SubResource("SystemFont_6rwl6")
+font_size = 64
+outline_size = 0
+
+[node name="Number" type="Label3D" parent="Lots/Lot25/Sticker" unique_id=1777417442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004, 0.005, 0.0009)
+pixel_size = 0.000546875
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.16470589, 0.16470589, 0.16078432, 1)
+text = "25"
+font = SubResource("SystemFont_dbfty")
+font_size = 64
+outline_size = 0
+
+[node name="Sold" type="Label3D" parent="Lots/Lot25/Sticker" unique_id=825279952]
+transform = Transform3D(0.97437006, -0.22495104, 0, 0.22495104, 0.97437006, 0, 0, 0, 1, 0, -0.0125, 0.0013)
+visible = false
+pixel_size = 0.00046875
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+render_priority = 1
+outline_render_priority = 0
+modulate = Color(0.6117647, 0.22745098, 0.18039216, 1)
+outline_modulate = Color(0.6117647, 0.22745098, 0.18039216, 1)
+text = "SÅLD"
+font = SubResource("SystemFont_kbhcu")
+font_size = 64
+outline_size = 5
+
+[node name="Look_machine" type="Node3D" parent="Lots/Lot25" unique_id=1433866119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0.08)
+script = ExtResource("35_ubdaf")
+kind = "look"
+target = "25/machine"
+radius = 0.27
+reach = 2.2
+
+[node name="Numbers" type="Node3D" parent="." unique_id=476108131]
+
+[node name="Sticker1" parent="Numbers" unique_id=1687069552 instance=ExtResource("40_dab22")]
+transform = Transform3D(-6.329465e-08, -3.3171323e-09, 1.45, -0.07588714, 1.4480128, 0, -1.4480128, -0.07588714, -6.338151e-08, -4.587, 1.845, -2.29)
+
+[node name="AuctionSticker" parent="Numbers/Sticker1" index="0" unique_id=1711684227]
+gi_mode = 0
+
+[node name="Sticker5" parent="Numbers" unique_id=745829089 instance=ExtResource("40_dab22")]
+transform = Transform3D(0.07587977, 1.4478717, -0.020245261, -1.4480128, 0.075887166, 0, 0.0010595554, 0.020217516, 1.4498588, -4.215, 0.46033818, 0.604227)
+
+[node name="AuctionSticker" parent="Numbers/Sticker5" index="0" unique_id=1711684227]
+gi_mode = 0
+
+[node name="Sticker10" parent="Numbers" unique_id=354904325 instance=ExtResource("40_dab22")]
+transform = Transform3D(-6.338151e-08, 0, 1.45, 0, 1.45, 0, -1.45, 0, -6.338151e-08, -4.5996, 2.375, 1.735)
+
+[node name="AuctionSticker" parent="Numbers/Sticker10" index="0" unique_id=1711684227]
+gi_mode = 0
+
+[node name="Sticker2" parent="Numbers" unique_id=576913234 instance=ExtResource("40_dab22")]
+transform = Transform3D(-0.057022713, 0.003987416, 1.4488729, 0.1011469, 1.4464681, 0, -1.4453436, 0.10106826, -0.057161957, -4.2065315, 1.28, 2.4164674)
+
+[node name="AuctionSticker" parent="Numbers/Sticker2" index="0" unique_id=1711684227]
+gi_mode = 0
+
+[node name="Sticker11" parent="Numbers" unique_id=1610894765 instance=ExtResource("40_dab22")]
+transform = Transform3D(0.7892777, 0.21005963, 1.1980885, -0.12551607, 1.4346554, -0.16884907, -1.2098706, -0.011800372, 0.79910845, -3.9602675, 0.20104173, -2.9468749)
+
+[node name="AuctionSticker" parent="Numbers/Sticker11" index="0" unique_id=1711684227]
+gi_mode = 0
+
+[node name="Sticker16" parent="Numbers" unique_id=810306450 instance=ExtResource("40_dab22")]
+transform = Transform3D(-1.4294004, 0.04991576, -0.23837578, 0.050604276, 1.449117, 0, 0.23823057, -0.008319194, -1.4302717, -4.091827, 0.67353016, 2.672871)
+
+[node name="AuctionSticker" parent="Numbers/Sticker16" index="0" unique_id=1711684227]
+gi_mode = 0
+
+[node name="Sticker16Mug1" parent="Numbers" unique_id=1034108998 instance=ExtResource("40_dab22")]
+transform = Transform3D(-0.5367518, 0.08401512, -0.20307377, 0.0394436, 0.56406975, 0.12911056, 0.21619828, 0.10567305, -0.527723, -3.3587582, 1.3847284, 3.4930117)
+
+[node name="AuctionSticker" parent="Numbers/Sticker16Mug1" index="0" unique_id=1711684227]
+gi_mode = 0
+
+[node name="Sticker16Mug2" parent="Numbers" unique_id=497009960 instance=ExtResource("40_dab22")]
+transform = Transform3D(-0.50507396, -0.105604365, 0.26485485, -0.04925327, 0.5629675, 0.13054428, -0.280846, 0.09118886, -0.49920952, -3.5139022, 1.384624, 3.4965389)
+
+[node name="AuctionSticker" parent="Numbers/Sticker16Mug2" index="0" unique_id=1711684227]
+gi_mode = 0
+
+[node name="Sticker6" parent="Numbers" unique_id=598877463 instance=ExtResource("40_dab22")]
+transform = Transform3D(-1.445028, 0.11997516, 0, 0, 0, 1.45, 0.11997516, 1.445028, 0, -1.08, 0.71999997, 2.78)
+
+[node name="AuctionSticker" parent="Numbers/Sticker6" index="0" unique_id=1711684227]
+gi_mode = 0
+
+[node name="Sticker9" parent="Numbers" unique_id=155439849 instance=ExtResource("40_dab22")]
+transform = Transform3D(-1.412917, 0.12361421, 0.30147186, 0.12637582, 1.4444824, 0, -0.30032465, 0.026275, -1.4183141, -1.5238724, 1.0432348, 2.9580092)
+
+[node name="AuctionSticker" parent="Numbers/Sticker9" index="0" unique_id=1711684227]
+gi_mode = 0
+
+[node name="Sticker3" parent="Numbers" unique_id=1361219072 instance=ExtResource("40_dab22")]
+transform = Transform3D(-1.4477924, 0.07587559, -0.025305973, 0.07588714, 1.4480128, 0, 0.02527129, -0.0013244124, -1.4497793, -0.55, 1.24, 2.8480327)
+
+[node name="AuctionSticker" parent="Numbers/Sticker3" index="0" unique_id=1711684227]
+gi_mode = 0
+
+[node name="Sticker4" parent="Numbers" unique_id=998262994 instance=ExtResource("40_dab22")]
+transform = Transform3D(-1.4460362, -0.10111669, 0.03542647, -0.101146884, 1.446468, 0, -0.035340175, -0.0024712256, -1.4495672, -0.28, 1.14, 2.8179524)
+
+[node name="AuctionSticker" parent="Numbers/Sticker4" index="0" unique_id=1711684227]
+gi_mode = 0
+
+[node name="Sticker19" parent="Numbers" unique_id=1254688531 instance=ExtResource("40_dab22")]
+transform = Transform3D(-1.445256, 0.117198415, 0, 0, 0, 1.45, 0.117198415, 1.445256, 0, 0.6603636, 0.6200001, 3.1247275)
+
+[node name="AuctionSticker" parent="Numbers/Sticker19" index="0" unique_id=1711684227]
+gi_mode = 0
+
+[node name="Sticker14" parent="Numbers" unique_id=1961219334 instance=ExtResource("40_dab22")]
+transform = Transform3D(-0.008459122, 0.16140845, -1.4409635, -0.07541421, 1.4389887, 0.16162996, 1.4480128, 0.07588715, -6.2986516e-08, 4.488191, 1.4599998, -0.52)
+
+[node name="AuctionSticker" parent="Numbers/Sticker14" index="0" unique_id=1711684227]
+gi_mode = 0
+
+[node name="Sticker7" parent="Numbers" unique_id=660080858 instance=ExtResource("40_dab22")]
+transform = Transform3D(-0.020232882, 0.00070654775, -1.4498588, 0.05060427, 1.4491167, 0, 1.4489756, -0.050599337, -0.020245215, 3.8335679, 0.6134454, 1.295)
+
+[node name="AuctionSticker" parent="Numbers/Sticker7" index="0" unique_id=1711684227]
+gi_mode = 0
+
+[node name="Sticker17" parent="Numbers" unique_id=1036852729 instance=ExtResource("40_dab22")]
+transform = Transform3D(0.30073753, 0.021029616, -1.4183141, -0.101146884, 1.446468, 0, 1.4148592, 0.09893659, 0.30147192, 4.073513, 0.19216245, 2.1662972)
+
+[node name="AuctionSticker" parent="Numbers/Sticker17" index="0" unique_id=1711684227]
+gi_mode = 0
+
+[node name="Sticker18" parent="Numbers" unique_id=1760911672 instance=ExtResource("40_dab22")]
+transform = Transform3D(1.448188, -0.0724698, 0, 0.0724698, 1.448188, 0, 0, 0, 1.45, 3.72, 1.62, -3.4996)
+
+[node name="AuctionSticker" parent="Numbers/Sticker18" index="0" unique_id=1711684227]
+gi_mode = 0
+
+[node name="Sticker8" parent="Numbers" unique_id=1840517845 instance=ExtResource("40_dab22")]
+transform = Transform3D(1.3632811, 0.068342485, -0.4891768, -0.149837, 1.4256039, -0.21840908, 0.47065222, 0.25589636, 1.3474063, 0.33665884, 0.70110977, -0.76953983)
+
+[node name="AuctionSticker" parent="Numbers/Sticker8" index="0" unique_id=1711684227]
+gi_mode = 0
+
+[node name="Sticker20" parent="Numbers" unique_id=402045159 instance=ExtResource("40_dab22")]
+transform = Transform3D(1.4444824, -0.12637582, -5.524063e-09, 0, -6.338151e-08, 1.45, -0.12637582, -1.4444824, -6.314033e-08, 2.315, 0.8506, -3.485)
+
+[node name="AuctionSticker" parent="Numbers/Sticker20" index="0" unique_id=1711684227]
+gi_mode = 0
+
+[node name="Sticker12" parent="Numbers" unique_id=2136971224 instance=ExtResource("40_dab22")]
+transform = Transform3D(-6.33429e-08, 2.2119828e-09, -1.45, 0.05060427, 1.4491167, 0, 1.4491167, -0.05060427, -6.338151e-08, 6.564, 1.3402294, -2.2)
+
+[node name="AuctionSticker" parent="Numbers/Sticker12" index="0" unique_id=1711684227]
+gi_mode = 0
+
+[node name="Sticker13" parent="Numbers" unique_id=2130137967 instance=ExtResource("40_dab22")]
+transform = Transform3D(-0.6798009, -0.03562686, -1.2802742, -0.07588715, 1.4480131, 0, 1.2785195, 0.06700437, -0.68073386, 6.0987225, 0.3794046, -1.5078304)
+
+[node name="AuctionSticker" parent="Numbers/Sticker13" index="0" unique_id=1711684227]
+gi_mode = 0
+
+[node name="Sticker15" parent="Numbers" unique_id=1930292997 instance=ExtResource("40_dab22")]
+transform = Transform3D(1.4497793, -0.025305988, 0, 0.025305988, 1.4497793, 0, 0, 0, 1.45, 5.808, 2.1946666, -3.3)
+
+[node name="AuctionSticker" parent="Numbers/Sticker15" index="0" unique_id=1711684227]
+gi_mode = 0
+
+[node name="Ink" type="MeshInstance3D" parent="Numbers" unique_id=1837269784]
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("47_6th6b")
+
+[node name="Lights" type="Node3D" parent="." unique_id=1437301394]
+
+[node name="LampA" parent="Lights" unique_id=621295935 instance=ExtResource("48_fh4fx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2.7, -1.5)
+
+[node name="Tube_1" parent="Lights/LampA/AuctionLamp" parent_id_path=PackedInt32Array(621295935, 1443490619) index="0" unique_id=1695448397]
+material_override = SubResource("StandardMaterial3D_usm3t")
+
+[node name="Tube_2" parent="Lights/LampA/AuctionLamp" parent_id_path=PackedInt32Array(621295935, 1443490619) index="1" unique_id=158884147]
+material_override = SubResource("StandardMaterial3D_usm3t")
+
+[node name="LampB" parent="Lights" unique_id=1259190241 instance=ExtResource("48_fh4fx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, -1.5)
+
+[node name="Tube_1" parent="Lights/LampB/AuctionLamp" parent_id_path=PackedInt32Array(1259190241, 1443490619) index="0" unique_id=1695448397]
+material_override = SubResource("StandardMaterial3D_usm3t")
+
+[node name="Tube_2" parent="Lights/LampB/AuctionLamp" parent_id_path=PackedInt32Array(1259190241, 1443490619) index="1" unique_id=158884147]
+material_override = SubResource("StandardMaterial3D_usm3t")
+
+[node name="LampC" parent="Lights" unique_id=873984213 instance=ExtResource("48_fh4fx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2.7, -1.5)
+
+[node name="Tube_1" parent="Lights/LampC/AuctionLamp" parent_id_path=PackedInt32Array(873984213, 1443490619) index="0" unique_id=1695448397]
+material_override = SubResource("StandardMaterial3D_usm3t")
+
+[node name="Tube_2" parent="Lights/LampC/AuctionLamp" parent_id_path=PackedInt32Array(873984213, 1443490619) index="1" unique_id=158884147]
+material_override = SubResource("StandardMaterial3D_usm3t")
+
+[node name="LampD" parent="Lights" unique_id=2072241197 instance=ExtResource("48_fh4fx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2.7, 1.5)
+
+[node name="LampE" parent="Lights" unique_id=696585936 instance=ExtResource("48_fh4fx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 1.5)
+
+[node name="Tube_1" parent="Lights/LampE/AuctionLamp" parent_id_path=PackedInt32Array(696585936, 1443490619) index="0" unique_id=1695448397]
+material_override = SubResource("StandardMaterial3D_usm3t")
+
+[node name="LampF" parent="Lights" unique_id=253319384 instance=ExtResource("48_fh4fx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2.7, 1.5)
+
+[node name="LampServer" parent="Lights" unique_id=1162058495 instance=ExtResource("48_fh4fx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 2.7, -2.7)
+
+[node name="Tube_2" parent="Lights/LampServer/AuctionLamp" parent_id_path=PackedInt32Array(1162058495, 1443490619) index="1" unique_id=158884147]
+material_override = SubResource("StandardMaterial3D_usm3t")
+
+[node name="TubeD" type="OmniLight3D" parent="Lights" unique_id=1884929066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2.52, 1.5)
+light_color = Color(0.93333334, 0.9411765, 0.8862745, 1)
+light_energy = 0.62
+light_size = 0.35
+light_specular = 0.3
+shadow_enabled = true
+shadow_blur = 1.6
+omni_range = 5.2
+omni_attenuation = 1.1
+
+[node name="TubeE" type="OmniLight3D" parent="Lights" unique_id=63125171]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.52, 1.55)
+light_color = Color(0.93333334, 0.9411765, 0.8862745, 1)
+light_energy = 0.36
+light_size = 0.35
+light_specular = 0.3
+shadow_blur = 1.6
+omni_range = 5.2
+omni_attenuation = 1.1
+
+[node name="TubeF" type="OmniLight3D" parent="Lights" unique_id=735008239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2.52, 1.5)
+light_color = Color(0.93333334, 0.9411765, 0.8862745, 1)
+light_energy = 0.62
+light_size = 0.35
+light_specular = 0.3
+shadow_enabled = true
+shadow_blur = 1.6
+omni_range = 5.2
+omni_attenuation = 1.1
+
+[node name="TubeServer" type="OmniLight3D" parent="Lights" unique_id=218994167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 2.52, -2.62)
+light_color = Color(0.93333334, 0.9411765, 0.8862745, 1)
+light_energy = 0.4
+light_size = 0.35
+light_specular = 0.3
+shadow_enabled = true
+shadow_blur = 1.6
+omni_range = 5.2
+omni_attenuation = 1.1
+
+[node name="Daylight" type="AreaLight3D" parent="Lights" unique_id=694007376]
+transform = Transform3D(-1, 1.21668995e-08, -8.657198e-08, 0, 0.99026805, 0.1391731, 8.742278e-08, 0.1391731, -0.99026805, -0.3, 1.5, -3.3)
+light_energy = 12.5
+light_specular = 0.5
+shadow_enabled = true
+shadow_blur = 0.7
+shadow_caster_mask = 1042431
+area_range = 9.0
+area_size = Vector2(6.9, 1.1)
+
+[node name="ThresholdLight" type="OmniLight3D" parent="Lights" unique_id=1142558916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.72, 1.35, 3.55)
+light_color = Color(0.8745098, 0.9098039, 0.93333334, 1)
+light_energy = 0.8
+light_size = 0.6
+light_specular = 0.2
+shadow_blur = 1.6
+omni_range = 3.6
+omni_attenuation = 1.1
+
+[node name="YardLight" type="DirectionalLight3D" parent="Lights" unique_id=201974720]
+transform = Transform3D(0.7739573, -0.60910773, 0.17314088, 0, 0.27342162, 0.9618943, -0.6332377, -0.7444651, 0.21161667, 0, 0, 0)
+light_color = Color(0.8901961, 0.91764706, 0.93333334, 1)
+light_energy = 0.45
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_normal_bias = 1.0
+shadow_opacity = 0.5
+shadow_blur = 5.0
+sky_mode = 1
+directional_shadow_mode = 1
+directional_shadow_max_distance = 26.0
+
+[node name="RoomReflections" type="ReflectionProbe" parent="Lights" unique_id=1218293502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+blend_distance = 0.04
+size = Vector3(9.3, 2.82, 7.1)
+origin_offset = Vector3(0.3, 0.2, 0.2)
+box_projection = true
+interior = true
+ambient_mode = 0
+
+[node name="ServerReflections" type="ReflectionProbe" parent="Lights" unique_id=1395032018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.22, 1.35, -2.3)
+blend_distance = 0.04
+size = Vector3(3.1, 2.82, 2.5)
+origin_offset = Vector3(-0.7, 0.2, 0.1)
+box_projection = true
+interior = true
+ambient_mode = 0
+
+[node name="Places" type="Node3D" parent="." unique_id=51357003]
+
+[node name="StandAuctioneer" type="Marker3D" parent="Places" unique_id=383604339]
+transform = Transform3D(0.9946184, 0, 0.10360609, 0, 1, 0, -0.10360609, 0, 0.9946184, -0.6, 0.144, -2.4)
+metadata/looking = Transform3D(0.9946184, 0, 0.10360609, 0, 1, 0, -0.10360609, 0, 0.9946184, -0.6, 0.144, -2.4)
+metadata/selling = Transform3D(0.9946184, 0, 0.10360609, 0, 1, 0, -0.10360609, 0, 0.9946184, -0.6, 0.144, -2.4)
+
+[node name="StandClerk" type="Marker3D" parent="Places" unique_id=930711350]
+transform = Transform3D(-0.99630475, 0, -0.085888445, 0, 1, 0, 0.085888445, 0, -0.99630475, 2.45, 0, 2.9)
+metadata/looking = Transform3D(-0.99630475, 0, -0.085888445, 0, 1, 0, 0.085888445, 0, -0.99630475, 2.45, 0, 2.9)
+metadata/selling = Transform3D(-0.89442724, 0, -0.4472135, 0, 1, 0, 0.4472135, 0, -0.89442724, 2.45, 0, 2.9)
+
+[node name="StandJacket" type="Marker3D" parent="Places" unique_id=529532915]
+transform = Transform3D(0.07870247, 0, 0.9968982, 0, 1, 0, -0.9968982, 0, 0.07870247, 2.7, 0, -0.95)
+metadata/looking = Transform3D(0.07870247, 0, 0.9968982, 0, 1, 0, -0.9968982, 0, 0.07870247, 2.7, 0, -0.95)
+metadata/selling = Transform3D(-0.70212144, 0, -0.71205723, 0, 1, 0, 0.71205723, 0, -0.70212144, 1.55, 0, -0.28)
+
+[node name="StandHarbour" type="Marker3D" parent="Places" unique_id=1368781115]
+transform = Transform3D(0.6000001, 0, 0.79999995, 0, 1, 0, -0.79999995, 0, 0.6000001, 3.36, 0, 0.12)
+metadata/looking = Transform3D(0.6000001, 0, 0.79999995, 0, 1, 0, -0.79999995, 0, 0.6000001, 3.36, 0, 0.12)
+metadata/selling = Transform3D(-0.9403762, 0, 0.34013602, 0, 1, 0, -0.34013602, 0, -0.9403762, -1.62, 0, 0.42)
+
+[node name="StandPO" type="Marker3D" parent="Places" unique_id=1807148963]
+transform = Transform3D(0.8679342, 0, 0.49667916, 0, 1, 0, -0.49667916, 0, 0.8679342, -3.18, 0, -2.86)
+metadata/looking = Transform3D(0.8679342, 0, 0.49667916, 0, 1, 0, -0.49667916, 0, 0.8679342, -3.18, 0, -2.86)
+metadata/selling = Transform3D(0.58859324, 0, 0.80842936, 0, 1, 0, -0.80842936, 0, 0.58859324, -3.18, 0, -2.86)
+
+[node name="StandJocke" type="Marker3D" parent="Places" unique_id=631937437]
+transform = Transform3D(-0.5348676, 0, -0.8449359, 0, 1, 0, 0.8449359, 0, -0.5348676, 1.18, 0, 1.78)
+metadata/looking = Transform3D(-0.5348676, 0, -0.8449359, 0, 1, 0, 0.8449359, 0, -0.5348676, 1.18, 0, 1.78)
+metadata/selling = Transform3D(-0.89141923, 0, -0.45317954, 0, 1, 0, 0.45317954, 0, -0.89141923, 1.22, 0, 1.18)
+
+[node name="Crowd1" type="Marker3D" parent="Places" unique_id=802709548]
+transform = Transform3D(0.9943092, 0, 0.10653309, 0, 1, 0, -0.10653309, 0, 0.9943092, -0.42, 0, 2.28)
+metadata/looking = Transform3D(0.9943092, 0, 0.10653309, 0, 1, 0, -0.10653309, 0, 0.9943092, -0.42, 0, 2.28)
+metadata/selling = Transform3D(-0.97735786, 0, 0.21159296, 0, 1, 0, -0.21159296, 0, -0.97735786, -1.02, 0, -0.46)
+
+[node name="Crowd2" type="Marker3D" parent="Places" unique_id=1876837190]
+transform = Transform3D(0.98400533, 0, 0.1781389, 0, 1, 0, -0.1781389, 0, 0.98400533, 0.44, 0, 2.14)
+metadata/looking = Transform3D(0.98400533, 0, 0.1781389, 0, 1, 0, -0.1781389, 0, 0.98400533, 0.44, 0, 2.14)
+metadata/selling = Transform3D(-0.9993629, 0, -0.03569146, 0, 1, 0, 0.03569146, 0, -0.9993629, -0.52, 0, -0.16)
+
+[node name="Crowd3" type="Marker3D" parent="Places" unique_id=1079734704]
+transform = Transform3D(-0.39926684, 0, 0.9168348, 0, 1, 0, -0.9168348, 0, -0.39926684, -1.42, 0, 0.62)
+metadata/looking = Transform3D(-0.39926684, 0, 0.9168348, 0, 1, 0, -0.9168348, 0, -0.39926684, -1.42, 0, 0.62)
+metadata/selling = Transform3D(-0.83068824, 0, -0.55673784, 0, 1, 0, 0.55673784, 0, -0.83068824, 0.66, 0, -0.52)
+
+[node name="Crowd4" type="Marker3D" parent="Places" unique_id=766062233]
+transform = Transform3D(0.46788782, 0, -0.8837879, 0, 1, 0, 0.8837879, 0, 0.46788782, -0.72, 0, 0.3)
+metadata/looking = Transform3D(0.46788782, 0, -0.8837879, 0, 1, 0, 0.8837879, 0, 0.46788782, -0.72, 0, 0.3)
+metadata/selling = Transform3D(-0.84393084, 0, 0.536452, 0, 1, 0, -0.536452, 0, -0.84393084, -2.24, 0, 0.18)
+
+[node name="Crowd5" type="Marker3D" parent="Places" unique_id=1728296090]
+transform = Transform3D(-0.9896606, 0, 0.14342897, 0, 1, 0, -0.14342897, 0, -0.9896606, 1.1, 0, -2.62)
+metadata/looking = Transform3D(-0.9896606, 0, 0.14342897, 0, 1, 0, -0.14342897, 0, -0.9896606, 1.1, 0, -2.62)
+metadata/selling = Transform3D(-0.99997973, 0, -0.006369222, 0, 1, 0, 0.006369222, 0, -0.99997973, -0.58, 0, 0.74)
+
+[node name="Crowd6" type="Marker3D" parent="Places" unique_id=1560598869]
+transform = Transform3D(-0.8745654, 0, -0.48490754, 0, 1, 0, 0.48490754, 0, -0.8745654, 0.52, 0, -0.38)
+metadata/looking = Transform3D(-0.8745654, 0, -0.48490754, 0, 1, 0, 0.48490754, 0, -0.8745654, 0.52, 0, -0.38)
+metadata/selling = Transform3D(-0.6972872, 0, -0.7167918, 0, 1, 0, 0.7167918, 0, -0.6972872, 2.34, 0, 0.46)
+
+[node name="Crowd7" type="Marker3D" parent="Places" unique_id=1240257690]
+transform = Transform3D(-0.46915516, 0, 0.88311577, 0, 1, 0, -0.88311577, 0, -0.46915516, 5.62, 0, -1.72)
+metadata/looking = Transform3D(-0.46915516, 0, 0.88311577, 0, 1, 0, -0.88311577, 0, -0.46915516, 5.62, 0, -1.72)
+metadata/selling = Transform3D(-0.86785585, 0, -0.4968161, 0, 1, 0, 0.4968161, 0, -0.86785585, 0.98, 0, 0.36)
+
+[node name="Crowd8" type="Marker3D" parent="Places" unique_id=540007372]
+transform = Transform3D(0.9077086, 0, -0.41960114, 0, 1, 0, 0.41960114, 0, 0.9077086, -2.62, 0, 1.08)
+metadata/looking = Transform3D(0.9077086, 0, -0.41960114, 0, 1, 0, 0.41960114, 0, 0.9077086, -2.62, 0, 1.08)
+metadata/selling = Transform3D(-0.8676653, 0, 0.49714878, 0, 1, 0, -0.49714878, 0, -0.8676653, -2.72, 0, 1.3)
+
+[node name="YardJocke" type="Marker3D" parent="Places" unique_id=888270727]
+transform = Transform3D(-0.761333, 0, -0.648361, 0, 1, 0, 0.648361, 0, -0.761333, 3.72, -0.17, 6.55)
+
+[node name="YardJacket" type="Marker3D" parent="Places" unique_id=1345927614]
+transform = Transform3D(-0.050781853, 0, 0.9987098, 0, 1, 0, -0.9987098, 0, -0.050781853, -1.35, -0.17, 5.55)
+
+[node name="Bidder" type="Marker3D" parent="Places" unique_id=232948092]
+transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, 0.36, 0, 1.52)
+
+[node name="AtTable" type="Marker3D" parent="Places" unique_id=1742788842]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.36, 0, 1.52)
+
+[node name="AtBoot" type="Marker3D" parent="Places" unique_id=410901664]
+transform = Transform3D(-0.97814757, 0, -0.20791179, 0, 1, 0, 0.20791179, 0, -0.97814757, 1.36, -0.17, 5.02)
+
+[node name="CameraDoor" type="Marker3D" parent="Places" unique_id=692033318]
+transform = Transform3D(0.6819984, 0, 0.7313537, 0, 1, 0, -0.7313537, 0, 0.6819984, 3.6, 1.62, 2.95)
+
+[node name="Middle" type="Marker3D" parent="Places" unique_id=377724177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+
+[node name="Sink" type="Marker3D" parent="Places" unique_id=1316904586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.98, 0.95, 3.2)
+
+[node name="Fan" type="Marker3D" parent="Places" unique_id=584113471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, 1.2, -2.3)
+
+[node name="Yard" type="Node3D" parent="." unique_id=1416455720]
+
+[node name="Ground" parent="Yard" unique_id=1142523226 instance=ExtResource("49_rwqq2")]
+
+[node name="AuctionFacade" parent="Yard/Ground/AuctionYard" parent_id_path=PackedInt32Array(1142523226, 968706823) index="0" unique_id=417683180]
+gi_mode = 0
+
+[node name="AuctionYard_001" parent="Yard/Ground/AuctionYard" parent_id_path=PackedInt32Array(1142523226, 968706823) index="1" unique_id=1100408211]
+gi_mode = 0
+
+[node name="AuctionYardGround" parent="Yard/Ground/AuctionYard" parent_id_path=PackedInt32Array(1142523226, 968706823) index="2" unique_id=784146403]
+gi_mode = 0
+
+[node name="Bounce" type="MeshInstance3D" parent="Yard" unique_id=1118484273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.52, 0)
+material_override = SubResource("StandardMaterial3D_egyqs")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_gfu3e")
+
+[node name="Car" type="Node3D" parent="Yard" unique_id=703699478]
+transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, 2, -0.17, 8.5)
+
+[node name="Body" parent="Yard/Car" unique_id=1840722524 instance=ExtResource("50_kdfxl")]
+
+[node name="SawmillCarOpen" parent="Yard/Car/Body" index="0" unique_id=889987798]
+gi_mode = 0
+
+[node name="UseBoot" type="Node3D" parent="Yard/Car" unique_id=285493189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -2.05)
+script = ExtResource("35_ubdaf")
+kind = "boot"
+target = "auction"
+radius = 0.62
+reach = 2.6
+
+[node name="Loaded" type="Node3D" parent="Yard/Car" unique_id=1770395337]
+
+[node name="Lot21" type="Node3D" parent="Yard/Car/Loaded" unique_id=651829459]
+transform = Transform3D(0.10452842, 0, 0.9945219, 0, 1, 0, -0.9945219, 0, 0.10452842, 0.26, 0.625, -1.62)
+visible = false
+
+[node name="Switch" parent="Yard/Car/Loaded/Lot21" unique_id=1682146031 instance=ExtResource("39_8wbiv")]
+
+[node name="K24" parent="Yard/Car/Loaded/Lot21/Switch" index="0" unique_id=1969919079]
+gi_mode = 0
+
+[node name="Act_01" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="0" unique_id=49379770]
+gi_mode = 0
+
+[node name="Act_02" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="1" unique_id=901242515]
+gi_mode = 0
+
+[node name="Act_03" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="2" unique_id=1033781621]
+gi_mode = 0
+
+[node name="Act_04" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="3" unique_id=862720321]
+gi_mode = 0
+
+[node name="Act_05" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="4" unique_id=294507287]
+gi_mode = 0
+
+[node name="Act_06" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="5" unique_id=1045233578]
+gi_mode = 0
+
+[node name="Act_07" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="6" unique_id=284386048]
+gi_mode = 0
+
+[node name="Act_08" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="7" unique_id=449935815]
+gi_mode = 0
+
+[node name="Act_09" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="8" unique_id=39479278]
+gi_mode = 0
+
+[node name="Act_10" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="9" unique_id=581982372]
+gi_mode = 0
+
+[node name="Act_11" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="10" unique_id=205824942]
+gi_mode = 0
+
+[node name="Act_12" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="11" unique_id=862370380]
+gi_mode = 0
+
+[node name="Act_13" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="12" unique_id=15017280]
+gi_mode = 0
+
+[node name="Act_14" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="13" unique_id=1965865063]
+gi_mode = 0
+
+[node name="Act_15" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="14" unique_id=862416066]
+gi_mode = 0
+
+[node name="Act_16" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="15" unique_id=1875557371]
+gi_mode = 0
+
+[node name="Act_17" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="16" unique_id=1942893475]
+gi_mode = 0
+
+[node name="Act_18" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="17" unique_id=2036069947]
+gi_mode = 0
+
+[node name="Act_19" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="18" unique_id=741410464]
+gi_mode = 0
+
+[node name="Act_20" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="19" unique_id=114460839]
+gi_mode = 0
+
+[node name="Act_21" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="20" unique_id=1886659884]
+gi_mode = 0
+
+[node name="Act_22" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="21" unique_id=2006021924]
+gi_mode = 0
+
+[node name="Act_23" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="22" unique_id=272786266]
+gi_mode = 0
+
+[node name="Act_24" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="23" unique_id=1329582614]
+gi_mode = 0
+
+[node name="Button" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="24" unique_id=2116412751]
+gi_mode = 0
+
+[node name="Led_01" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="30" unique_id=1212900913]
+gi_mode = 0
+
+[node name="Led_02" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="31" unique_id=1297598517]
+gi_mode = 0
+
+[node name="Led_03" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="32" unique_id=215725537]
+gi_mode = 0
+
+[node name="Led_04" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="33" unique_id=863872726]
+gi_mode = 0
+
+[node name="Led_05" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="34" unique_id=720464472]
+gi_mode = 0
+
+[node name="Led_06" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="35" unique_id=1052996507]
+gi_mode = 0
+
+[node name="Led_07" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="36" unique_id=422062185]
+gi_mode = 0
+
+[node name="Led_08" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="37" unique_id=192849993]
+gi_mode = 0
+
+[node name="Led_09" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="38" unique_id=1822170564]
+gi_mode = 0
+
+[node name="Led_10" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="39" unique_id=602131788]
+gi_mode = 0
+
+[node name="Led_11" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="40" unique_id=1668166654]
+gi_mode = 0
+
+[node name="Led_12" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="41" unique_id=1055752008]
+gi_mode = 0
+
+[node name="Led_13" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="42" unique_id=103118608]
+gi_mode = 0
+
+[node name="Led_14" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="43" unique_id=2002575384]
+gi_mode = 0
+
+[node name="Led_15" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="44" unique_id=1277337414]
+gi_mode = 0
+
+[node name="Led_16" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="45" unique_id=626921029]
+gi_mode = 0
+
+[node name="Led_17" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="46" unique_id=1694106000]
+gi_mode = 0
+
+[node name="Led_18" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="47" unique_id=2045974297]
+gi_mode = 0
+
+[node name="Led_19" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="48" unique_id=1551365564]
+gi_mode = 0
+
+[node name="Led_20" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="49" unique_id=803473545]
+gi_mode = 0
+
+[node name="Led_21" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="50" unique_id=1640919902]
+gi_mode = 0
+
+[node name="Led_22" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="51" unique_id=66141016]
+gi_mode = 0
+
+[node name="Led_23" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="52" unique_id=1663498159]
+gi_mode = 0
+
+[node name="Led_24" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="53" unique_id=704076413]
+gi_mode = 0
+
+[node name="Led_Mode" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="54" unique_id=1007956336]
+gi_mode = 0
+
+[node name="Led_Power" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="55" unique_id=300995711]
+gi_mode = 0
+
+[node name="Led_Sys" parent="Yard/Car/Loaded/Lot21/Switch/K24" index="56" unique_id=2058544634]
+gi_mode = 0
+
+[node name="Lot22" type="Node3D" parent="Yard/Car/Loaded" unique_id=193792168]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.05, 0.675, -1.28)
+visible = false
+
+[node name="DishDent" parent="Yard/Car/Loaded/Lot22" unique_id=323629328 instance=ExtResource("41_721h3")]
+transform = Transform3D(0.9914884, -0.053387076, 0.11874584, 0.025506036, 0.97403616, 0.22495104, -0.12767223, -0.22000761, 0.96710724, -0.3, 0.163, -0.155)
+
+[node name="RadioDishDent" parent="Yard/Car/Loaded/Lot22/DishDent" index="0" unique_id=2044488042]
+gi_mode = 0
+
+[node name="Dish" parent="Yard/Car/Loaded/Lot22" unique_id=1097478868 instance=ExtResource("42_df0xu")]
+transform = Transform3D(0.9135454, 0.40673664, 1.7779023e-08, 0, -4.371139e-08, 1, 0.40673664, -0.9135454, -3.993234e-08, 0.1, 0.032, 0.06)
+
+[node name="RadioDish" parent="Yard/Car/Loaded/Lot22/Dish" index="0" unique_id=2090257360]
+gi_mode = 0
+
+[node name="Cables" parent="Yard/Car/Loaded/Lot22" unique_id=1582204429 instance=ExtResource("43_c3tau")]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 0.47, 0.002, 0.02)
+
+[node name="RadioCables" parent="Yard/Car/Loaded/Lot22/Cables" index="0" unique_id=2093582231]
+gi_mode = 0
+
+[node name="Lot23" type="Node3D" parent="Yard/Car/Loaded" unique_id=182717278]
+transform = Transform3D(-0.97814757, 0, -0.20791179, 0, 1, 0, 0.20791179, 0, -0.97814757, -0.3, 0.625, -1.95)
+visible = false
+
+[node name="Box" parent="Yard/Car/Loaded/Lot23" unique_id=38902153 instance=ExtResource("44_eqa1h")]
+
+[node name="ChargerBox" parent="Yard/Car/Loaded/Lot23/Box" index="0" unique_id=492331054]
+gi_mode = 0
+
+[node name="PowerBox_1" parent="Yard/Car/Loaded/Lot23/Box/ChargerBox" index="0" unique_id=668611489]
+gi_mode = 0
+
+[node name="PowerBox_2" parent="Yard/Car/Loaded/Lot23/Box/ChargerBox" index="1" unique_id=105908117]
+gi_mode = 0
+
+[node name="Lot24" type="Node3D" parent="Yard/Car/Loaded" unique_id=738939310]
+transform = Transform3D(-0.9945219, 0, 0.104528494, 0, 1, 0, -0.104528494, 0, -0.9945219, 0.26, 0.677, -2.04)
+visible = false
+
+[node name="Server" parent="Yard/Car/Loaded/Lot24" unique_id=104484339 instance=ExtResource("45_1eaui")]
+
+[node name="RackServerEmpty" parent="Yard/Car/Loaded/Lot24/Server" index="0" unique_id=904098472]
+gi_mode = 0
+
+[node name="Bay_1" parent="Yard/Car/Loaded/Lot24/Server/RackServerEmpty" index="0" unique_id=276895792]
+gi_mode = 0
+
+[node name="Bay_2" parent="Yard/Car/Loaded/Lot24/Server/RackServerEmpty" index="1" unique_id=1288445327]
+gi_mode = 0
+
+[node name="Bay_3" parent="Yard/Car/Loaded/Lot24/Server/RackServerEmpty" index="2" unique_id=633601528]
+gi_mode = 0
+
+[node name="Bay_4" parent="Yard/Car/Loaded/Lot24/Server/RackServerEmpty" index="3" unique_id=275444332]
+gi_mode = 0
+
+[node name="Led_Disk" parent="Yard/Car/Loaded/Lot24/Server/RackServerEmpty" index="4" unique_id=1529004161]
+gi_mode = 0
+
+[node name="Led_Power" parent="Yard/Car/Loaded/Lot24/Server/RackServerEmpty" index="5" unique_id=2039207563]
+gi_mode = 0
+
+[node name="Lot25" type="Node3D" parent="Yard/Car/Loaded" unique_id=690259869]
+transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, -0.3, 0.625, -1.45)
+visible = false
+
+[node name="Machine" parent="Yard/Car/Loaded/Lot25" unique_id=961767023 instance=ExtResource("46_cplsh")]
+
+[node name="CoffeeMachine" parent="Yard/Car/Loaded/Lot25/Machine" index="0" unique_id=1369462727]
+gi_mode = 0
+
+[node name="Lamp" parent="Yard/Car/Loaded/Lot25/Machine/CoffeeMachine" index="1" unique_id=692045013]
+gi_mode = 0
+
+[node name="Trailer" type="Node3D" parent="Yard" unique_id=727023744]
+transform = Transform3D(0.9945219, 0, -0.104528464, 0, 1, 0, 0.104528464, 0, 0.9945219, -2.6, -0.17, 7.6)
+
+[node name="Bed" parent="Yard/Trailer" unique_id=653601911 instance=ExtResource("51_a0exa")]
+
+[node name="AuctionTrailer" parent="Yard/Trailer/Bed" index="0" unique_id=547652915]
+gi_mode = 0
+
+[node name="Chair1" parent="Yard/Trailer" unique_id=139291099 instance=ExtResource("30_tphbl")]
+transform = Transform3D(-0.99939084, 0, 0.03489945, 0, 1, 0, -0.03489945, 0, -0.99939084, -0.42, 0.56, 1.02)
+metadata/on_trailer = true
+
+[node name="AuctionChair" parent="Yard/Trailer/Chair1" index="0" unique_id=1892478543]
+gi_mode = 0
+
+[node name="Chair2" parent="Yard/Trailer" unique_id=735475225 instance=ExtResource("30_tphbl")]
+transform = Transform3D(-0.99939084, 0, 0.03489945, 0, 1, 0, -0.03489945, 0, -0.99939084, -0.42, 0.635, 0.99)
+metadata/on_trailer = true
+
+[node name="AuctionChair" parent="Yard/Trailer/Chair2" index="0" unique_id=1892478543]
+gi_mode = 0
+
+[node name="Chair3" parent="Yard/Trailer" unique_id=859401802 instance=ExtResource("30_tphbl")]
+transform = Transform3D(-0.9986295, 0, 0.05233605, 0, 1, 0, -0.05233605, 0, -0.9986295, -0.43, 0.71, 0.96)
+metadata/on_trailer = true
+
+[node name="AuctionChair" parent="Yard/Trailer/Chair3" index="0" unique_id=1892478543]
+gi_mode = 0
+
+[node name="Chair4" parent="Yard/Trailer" unique_id=1880797094 instance=ExtResource("30_tphbl")]
+transform = Transform3D(-0.9996954, 0.017449748, 0.017452458, 0.017452406, 0.9998477, 0, -0.0174498, 0.0003045874, -0.9998477, -0.41, 0.785, 0.93)
+metadata/on_trailer = true
+
+[node name="AuctionChair" parent="Yard/Trailer/Chair4" index="0" unique_id=1892478543]
+gi_mode = 0
+
+[node name="Chair5" parent="Yard/Trailer" unique_id=1538024047 instance=ExtResource("30_tphbl")]
+transform = Transform3D(-0.9998477, 0.0006090798, -0.017441763, 0, 0.99939084, 0.034899496, 0.017452395, 0.03489418, -0.99923867, -0.42, 0.86, 0.9)
+metadata/on_trailer = true
+
+[node name="AuctionChair" parent="Yard/Trailer/Chair5" index="0" unique_id=1892478543]
+gi_mode = 0
+
+[node name="Chair6" parent="Yard/Trailer" unique_id=436896671 instance=ExtResource("30_tphbl")]
+transform = Transform3D(-0.9612617, 0, 0.27563736, 0, 1, 0, -0.27563736, 0, -0.9612617, 0.32, 0.56, 1.06)
+metadata/on_trailer = true
+
+[node name="AuctionChair" parent="Yard/Trailer/Chair6" index="0" unique_id=1892478543]
+gi_mode = 0
+
+[node name="Chair7" parent="Yard/Trailer" unique_id=2104063678 instance=ExtResource("30_tphbl")]
+transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, 0.31, 0.635, 1.03)
+metadata/on_trailer = true
+
+[node name="AuctionChair" parent="Yard/Trailer/Chair7" index="0" unique_id=1892478543]
+gi_mode = 0
+
+[node name="Chair8" parent="Yard/Trailer" unique_id=1187231765 instance=ExtResource("30_tphbl")]
+transform = Transform3D(-0.9702957, 0.0042221183, 0.24188502, 0, 0.9998477, -0.017452406, -0.24192186, -0.016933994, -0.97014797, 0.33, 0.712, 1)
+metadata/on_trailer = true
+
+[node name="AuctionChair" parent="Yard/Trailer/Chair8" index="0" unique_id=1892478543]
+gi_mode = 0
+
+[node name="Chair9" parent="Yard/Trailer" unique_id=1623407297 instance=ExtResource("30_tphbl")]
+transform = Transform3D(-0.031882245, -0.91298896, 0.40673664, 0.99939084, -0.034899462, 0, 0.01419489, 0.40648887, 0.9135454, 0.3, 0.87, 0.22)
+metadata/on_trailer = true
+
+[node name="AuctionChair" parent="Yard/Trailer/Chair9" index="0" unique_id=1892478543]
+gi_mode = 0
+
+[node name="Chair10" parent="Yard/Trailer" unique_id=1986707887 instance=ExtResource("30_tphbl")]
+transform = Transform3D(0.9702957, -2.1149484e-08, -0.2419219, 0, -1, 8.742278e-08, -0.2419219, -8.482595e-08, -0.9702957, -0.36, 1.43, 0.26)
+metadata/on_trailer = true
+
+[node name="AuctionChair" parent="Yard/Trailer/Chair10" index="0" unique_id=1892478543]
+gi_mode = 0
+
+[node name="Chair11" parent="Yard/Trailer" unique_id=708902283 instance=ExtResource("30_tphbl")]
+transform = Transform3D(-0.07503023, -0.6110724, -0.7880107, 0.99254614, -0.12186929, 0, -0.0960343, -0.782137, 0.6156615, 0.12, 1.3, 0.48)
+metadata/on_trailer = true
+
+[node name="AuctionChair" parent="Yard/Trailer/Chair11" index="0" unique_id=1892478543]
+gi_mode = 0
+
+[node name="Street" type="Node3D" parent="." unique_id=1957597299]
+
+[node name="Far" parent="Street" unique_id=278959472 instance=ExtResource("52_jr1bb")]
+
+[node name="AuctionStreet_001" parent="Street/Far/AuctionStreet" parent_id_path=PackedInt32Array(278959472, 2028823408) index="0" unique_id=205836689]
+gi_mode = 0
+
+[node name="YardDoor" type="Node3D" parent="." unique_id=578604988]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.76, 0, 3.5)
+
+[node name="Frame" parent="YardDoor" unique_id=2011169556 instance=ExtResource("53_wy8br")]
+
+[node name="AuctionYardFrame" parent="YardDoor/Frame" index="0" unique_id=911493144]
+gi_mode = 0
+
+[node name="Leaf" parent="YardDoor" unique_id=516208154 instance=ExtResource("54_vagny")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.41, 0, -0.215)
+
+[node name="NoticeOut" type="MeshInstance3D" parent="YardDoor/Leaf" unique_id=584738201]
+transform = Transform3D(0.9998766, -0.015707316, 0, 0.015707316, 0.9998766, 0, 0, 0, 1, 0.44, 1.52, -0.0262)
+material_override = SubResource("StandardMaterial3D_ldurf")
+mesh = SubResource("BoxMesh_gm8mv")
+
+[node name="NoticeOutHead" type="Label3D" parent="YardDoor/Leaf" unique_id=1360907876]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.44, 1.7, -0.0268)
+pixel_size = 0.00090625
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.105882354, 0.101960786, 0.09411765, 1)
+text = "AUKTION"
+font = SubResource("SystemFont_dbfty")
+font_size = 64
+outline_size = 0
+vertical_alignment = 0
+
+[node name="NoticeOutText" type="Label3D" parent="YardDoor/Leaf" unique_id=1688272911]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.44, 1.61, -0.0268)
+pixel_size = 0.0003359375
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.105882354, 0.101960786, 0.09411765, 1)
+text = "Dygnsdata AB i konkurs
+Lördag 9.00
+Kom in, det är öppet"
+font = SubResource("SystemFont_6rwl6")
+font_size = 64
+outline_size = 0
+vertical_alignment = 0
+autowrap_mode = 3
+width = 803.7209
+
+[node name="NoticeOutHand" type="Label3D" parent="YardDoor/Leaf" unique_id=1310915594]
+transform = Transform3D(-0.9986295, 0.05233596, -8.742278e-08, 0.05233596, 0.9986295, 0, 8.7302965e-08, -4.5753548e-09, -1, 0.44, 1.395, -0.027)
+pixel_size = 0.0005625
+shaded = true
+double_sided = false
+alpha_cut = 2
+texture_filter = 5
+modulate = Color(0.15294118, 0.19607843, 0.30980393, 1)
+text = "inte ringa på
+framsidan!"
+font = SubResource("SystemFont_kbhcu")
+font_size = 64
+outline_size = 0
+
+[node name="UseDoor" type="Node3D" parent="YardDoor" unique_id=1363644573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.03, -0.215)
+script = ExtResource("35_ubdaf")
+kind = "door"
+target = "yard"
+radius = 0.12
+reach = 2.2
+priority = 3
+half = Vector2(0.42, 1)
+
+[node name="Table" type="Node3D" parent="." unique_id=1000456686]
+transform = Transform3D(0.9975641, 0, -0.06975647, 0, 1, 0, 0.06975647, 0, 0.9975641, 2.42, 0, 2.3)
+
+[node name="Top" parent="Table" unique_id=1643734257 instance=ExtResource("55_oupaw")]
+
+[node name="AuctionTable" parent="Table/Top" index="0" unique_id=1592016203]
+gi_mode = 0
+
+[node name="OnIt" parent="Table" unique_id=457181542 instance=ExtResource("56_8qosg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.735, 0)
+
+[node name="AuctionTableThings" parent="Table/OnIt" index="0" unique_id=329007841]
+gi_mode = 0
+
+[node name="Seat" parent="Table" unique_id=48594242 instance=ExtResource("30_tphbl")]
+transform = Transform3D(-0.99026805, 0, 0.13917318, 0, 1, 0, -0.13917318, 0, -0.99026805, 0.05, 0, 0.62)
+
+[node name="AuctionChair" parent="Table/Seat" index="0" unique_id=1892478543]
+gi_mode = 0
+
+[node name="UseTable" type="Node3D" parent="Table" unique_id=1718121779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, -0.05)
+script = ExtResource("35_ubdaf")
+kind = "table"
+target = "clerk"
+radius = 0.42
+reach = 2.3
+
+[node name="Pallet" type="Node3D" parent="." unique_id=2023374378]
+transform = Transform3D(0.9986295, 0, 0.05233596, 0, 1, 0, -0.05233596, 0, 0.9986295, -0.6, 0, -2.4)
+
+[node name="Boards" parent="Pallet" unique_id=1117426529 instance=ExtResource("57_esv1t")]
+
+[node name="AuctionPallet" parent="Pallet/Boards" index="0" unique_id=1763325720]
+gi_mode = 0
+
+[node name="Start" type="Marker3D" parent="." unique_id=1750985956]
+transform = Transform3D(0.6819984, 0, 0.7313537, 0, 1, 0, -0.7313537, 0, 0.6819984, 3.66, 0, 2.96)
+
+[node name="Solid" type="StaticBody3D" parent="." unique_id=1800839748]
+
+[node name="Floor" type="CollisionShape3D" parent="Solid" unique_id=1470877622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5600002, -0.125, -0.03999996)
+shape = SubResource("BoxShape3D_aimu7")
+
+[node name="YardGround" type="CollisionShape3D" parent="Solid" unique_id=915283927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.295, 9.86)
+shape = SubResource("BoxShape3D_y1eg0")
+
+[node name="NorthWall" type="CollisionShape3D" parent="Solid" unique_id=1080363384]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.56, 1.35, -3.65)
+shape = SubResource("BoxShape3D_f116l")
+
+[node name="WestWall" type="CollisionShape3D" parent="Solid" unique_id=1014454807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.75, 1.35, 0)
+shape = SubResource("BoxShape3D_s4842")
+
+[node name="SouthWallA" type="CollisionShape3D" parent="Solid" unique_id=1186202590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62749994, 1.35, 3.65)
+shape = SubResource("BoxShape3D_rcsoq")
+
+[node name="SouthWallB" type="CollisionShape3D" parent="Solid" unique_id=2106346185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3875, 1.35, 3.65)
+shape = SubResource("BoxShape3D_8h8bb")
+
+[node name="EastWall" type="CollisionShape3D" parent="Solid" unique_id=772888394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.75, 1.35, 1.3499999)
+shape = SubResource("BoxShape3D_yhbh0")
+
+[node name="PartitionA" type="CollisionShape3D" parent="Solid" unique_id=1107935221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.66, 1.35, -3.15)
+shape = SubResource("BoxShape3D_lab0f")
+
+[node name="PartitionB" type="CollisionShape3D" parent="Solid" unique_id=298713536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.66, 1.35, -1.5250001)
+shape = SubResource("BoxShape3D_03qr1")
+
+[node name="ServerSouth" type="CollisionShape3D" parent="Solid" unique_id=1917815180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.22, 1.35, -0.95000005)
+shape = SubResource("BoxShape3D_6rl5e")
+
+[node name="ServerEast" type="CollisionShape3D" parent="Solid" unique_id=1806031819]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.87, 1.35, -2.3)
+shape = SubResource("BoxShape3D_vjy23")
+
+[node name="Radiators" type="CollisionShape3D" parent="Solid" unique_id=767259156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20000005, 0.425, -3.425)
+shape = SubResource("BoxShape3D_oc5m7")
+
+[node name="Kitchen" type="CollisionShape3D" parent="Solid" unique_id=578224365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.67, 1, 3.19)
+shape = SubResource("BoxShape3D_yi6ev")
+
+[node name="DeskRota" type="CollisionShape3D" parent="Solid" unique_id=1177838986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.175, 0.36, -0.060000002)
+shape = SubResource("BoxShape3D_hubjh")
+
+[node name="DeskCartons" type="CollisionShape3D" parent="Solid" unique_id=954124555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.785, 0.36, 3.065)
+shape = SubResource("BoxShape3D_8yp65")
+
+[node name="DeskDishes" type="CollisionShape3D" parent="Solid" unique_id=681648255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.36, 0.98)
+shape = SubResource("BoxShape3D_lhtd0")
+
+[node name="Cabinets" type="CollisionShape3D" parent="Solid" unique_id=623823096]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.43, 0.65, 3.1599998)
+shape = SubResource("BoxShape3D_uc745")
+
+[node name="Safe" type="CollisionShape3D" parent="Solid" unique_id=1196126653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.63, 0.31, 3.24)
+shape = SubResource("BoxShape3D_r5g4l")
+
+[node name="Books" type="CollisionShape3D" parent="Solid" unique_id=504495290]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4200001, 0.17, 3.1100001)
+shape = SubResource("BoxShape3D_nytwg")
+
+[node name="Keyboards" type="CollisionShape3D" parent="Solid" unique_id=1420292004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.33, 0.2, 2.19)
+shape = SubResource("BoxShape3D_latyb")
+
+[node name="LooseDoor" type="CollisionShape3D" parent="Solid" unique_id=1083722339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4700003, 1, -0.7)
+shape = SubResource("BoxShape3D_4hw1j")
+
+[node name="Yucca" type="CollisionShape3D" parent="Solid" unique_id=1145469255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.08, 0.5, -3.04)
+shape = SubResource("BoxShape3D_vuy1e")
+
+[node name="Rack" type="CollisionShape3D" parent="Solid" unique_id=1118483897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.99, 0.99, -2.3400002)
+shape = SubResource("BoxShape3D_llnlm")
+
+[node name="Battery" type="CollisionShape3D" parent="Solid" unique_id=1387352880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.325, 0.23, -1.4)
+shape = SubResource("BoxShape3D_2u53s")
+
+[node name="Dock" type="CollisionShape3D" parent="Solid" unique_id=1531856903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8999996, 0.815, 4.625)
+shape = SubResource("BoxShape3D_bi4i4")
+
+[node name="YardWest" type="CollisionShape3D" parent="Solid" unique_id=518505687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.65, 0.915, 8.2)
+shape = SubResource("BoxShape3D_oxfww")
+
+[node name="YardEast" type="CollisionShape3D" parent="Solid" unique_id=1727307000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.35, 0.915, 9.025)
+shape = SubResource("BoxShape3D_g753v")
+
+[node name="YardGate" type="CollisionShape3D" parent="Solid" unique_id=194558960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3499999, 0.915, 12.450001)
+shape = SubResource("BoxShape3D_5lllv")
+
+[node name="Step" type="CollisionShape3D" parent="Solid" unique_id=17132706]
+transform = Transform3D(1, 0, 0, 0, 0.8831157, -0.46915522, 0, 0.46915522, 0.8831157, 3.76, -0.17331158, 3.8330846)
+shape = SubResource("BoxShape3D_arr1f")
+
+[node name="Pallet" type="CollisionShape3D" parent="Solid" unique_id=882563904]
+transform = Transform3D(0.9986295, 0, 0.05233596, 0, 1, 0, -0.05233596, 0, 0.9986295, -0.6, 0.3, -2.4)
+shape = SubResource("BoxShape3D_d5u2i")
+
+[node name="Table" type="CollisionShape3D" parent="Solid" unique_id=1347286036]
+transform = Transform3D(0.9975641, 0, -0.06975647, 0, 1, 0, 0.06975647, 0, 0.9975641, 2.42, 0.37, 2.3)
+shape = SubResource("BoxShape3D_hkenh")
+
+[node name="CoatStand" type="CollisionShape3D" parent="Solid" unique_id=737057352]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.22, 0.85, 2.42)
+shape = SubResource("BoxShape3D_41rgd")
+
+[node name="Chair1" type="CollisionShape3D" parent="Solid" unique_id=399630262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.02, 0.4, -1.16)
+shape = SubResource("BoxShape3D_cqlm4")
+
+[node name="Chair2" type="CollisionShape3D" parent="Solid" unique_id=393179090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.44, 0.4, -1.1)
+shape = SubResource("BoxShape3D_md8k4")
+
+[node name="Chair3" type="CollisionShape3D" parent="Solid" unique_id=962745817]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0.4, -1.14)
+shape = SubResource("BoxShape3D_bcc2w")
+
+[node name="Chair4" type="CollisionShape3D" parent="Solid" unique_id=885165507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33, 0.4, -1.02)
+shape = SubResource("BoxShape3D_y44qe")
+
+[node name="Car" type="CollisionShape3D" parent="Solid" unique_id=1095938154]
+transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, 2.02, 0.58, 8.58)
+shape = SubResource("BoxShape3D_3mvnv")
+
+[node name="Trailer" type="CollisionShape3D" parent="Solid" unique_id=453635699]
+transform = Transform3D(0.9945219, 0, -0.104528464, 0, 1, 0, 0.104528464, 0, 0.9945219, -2.6, 0.63, 7.62)
+shape = SubResource("BoxShape3D_yu5d0")
+
+[node name="YardDoor" type="CollisionShape3D" parent="Solid" unique_id=432571477]
+shape = SubResource("BoxShape3D_1b4vy")
+
+[node name="BodyStandAuctioneer" type="CollisionShape3D" parent="Solid" unique_id=1309707109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.85, -2.4)
+shape = SubResource("CylinderShape3D_v5evs")
+disabled = true
+
+[node name="BodyStandClerk" type="CollisionShape3D" parent="Solid" unique_id=1662685717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 0.85, 2.9)
+shape = SubResource("CylinderShape3D_v5evs")
+disabled = true
+
+[node name="BodyStandJacket" type="CollisionShape3D" parent="Solid" unique_id=2060102758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 0.85, -0.95)
+shape = SubResource("CylinderShape3D_v5evs")
+disabled = true
+
+[node name="BodyStandHarbour" type="CollisionShape3D" parent="Solid" unique_id=1388613081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.36, 0.85, 0.12)
+shape = SubResource("CylinderShape3D_v5evs")
+disabled = true
+
+[node name="BodyStandPO" type="CollisionShape3D" parent="Solid" unique_id=1112777987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.18, 0.85, -2.86)
+shape = SubResource("CylinderShape3D_v5evs")
+disabled = true
+
+[node name="BodyStandJocke" type="CollisionShape3D" parent="Solid" unique_id=1829230945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.18, 0.85, 1.78)
+shape = SubResource("CylinderShape3D_v5evs")
+disabled = true
+
+[node name="BodyCrowd1" type="CollisionShape3D" parent="Solid" unique_id=1749118381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.85, 2.28)
+shape = SubResource("CylinderShape3D_v5evs")
+disabled = true
+
+[node name="BodyCrowd2" type="CollisionShape3D" parent="Solid" unique_id=1900212127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, 0.85, 2.14)
+shape = SubResource("CylinderShape3D_v5evs")
+disabled = true
+
+[node name="BodyCrowd3" type="CollisionShape3D" parent="Solid" unique_id=586982827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.42, 0.85, 0.62)
+shape = SubResource("CylinderShape3D_v5evs")
+disabled = true
+
+[node name="BodyCrowd4" type="CollisionShape3D" parent="Solid" unique_id=1353906595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 0.85, 0.3)
+shape = SubResource("CylinderShape3D_v5evs")
+disabled = true
+
+[node name="BodyCrowd5" type="CollisionShape3D" parent="Solid" unique_id=2001855894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0.85, -2.62)
+shape = SubResource("CylinderShape3D_v5evs")
+disabled = true
+
+[node name="BodyCrowd6" type="CollisionShape3D" parent="Solid" unique_id=2143427285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, 0.85, -0.38)
+shape = SubResource("CylinderShape3D_v5evs")
+disabled = true
+
+[node name="BodyCrowd7" type="CollisionShape3D" parent="Solid" unique_id=1956270167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.62, 0.85, -1.72)
+shape = SubResource("CylinderShape3D_v5evs")
+disabled = true
+
+[node name="BodyCrowd8" type="CollisionShape3D" parent="Solid" unique_id=1688504344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.62, 0.85, 1.08)
+shape = SubResource("CylinderShape3D_v5evs")
+disabled = true
+
+[editable path="House/Window"]
+[editable path="House/Blinds"]
+[editable path="House/Ceiling"]
+[editable path="House/Trim"]
+[editable path="House/OnTheFloor"]
+[editable path="House/Radiator1"]
+[editable path="House/Radiator2"]
+[editable path="House/Radiator3"]
+[editable path="House/Entrance"]
+[editable path="Things/BinRota"]
+[editable path="Things/Clock"]
+[editable path="Things/CoatStand"]
+[editable path="Things/Yucca"]
+[editable path="Things/Mugs"]
+[editable path="Things/Fridge"]
+[editable path="Things/ScreenA"]
+[editable path="Things/ScreenB"]
+[editable path="Things/Cabinet1"]
+[editable path="Things/Cabinet2"]
+[editable path="Things/Safe"]
+[editable path="Things/Books"]
+[editable path="Things/Keyboards"]
+[editable path="Things/Chair1"]
+[editable path="Things/Chair2"]
+[editable path="Things/Chair3"]
+[editable path="Things/Chair4"]
+[editable path="ServerRoom/Battery"]
+[editable path="ServerRoom/Cooler"]
+[editable path="Walls/RotaBoard"]
+[editable path="Walls/PriceFrame"]
+[editable path="Walls/Post"]
+[editable path="Walls/Telephone"]
+[editable path="Lots/Lot21/Switch"]
+[editable path="Lots/Lot21/Sticker"]
+[editable path="Lots/Lot22/DishDent"]
+[editable path="Lots/Lot22/Dish"]
+[editable path="Lots/Lot22/Cables"]
+[editable path="Lots/Lot22/Sticker"]
+[editable path="Lots/Lot23/Box"]
+[editable path="Lots/Lot23/Sticker"]
+[editable path="Lots/Lot24/Server"]
+[editable path="Lots/Lot24/Sticker"]
+[editable path="Lots/Lot25/Machine"]
+[editable path="Lots/Lot25/Sticker"]
+[editable path="Numbers/Sticker1"]
+[editable path="Numbers/Sticker5"]
+[editable path="Numbers/Sticker10"]
+[editable path="Numbers/Sticker2"]
+[editable path="Numbers/Sticker11"]
+[editable path="Numbers/Sticker16"]
+[editable path="Numbers/Sticker16Mug1"]
+[editable path="Numbers/Sticker16Mug2"]
+[editable path="Numbers/Sticker6"]
+[editable path="Numbers/Sticker9"]
+[editable path="Numbers/Sticker3"]
+[editable path="Numbers/Sticker4"]
+[editable path="Numbers/Sticker19"]
+[editable path="Numbers/Sticker14"]
+[editable path="Numbers/Sticker7"]
+[editable path="Numbers/Sticker17"]
+[editable path="Numbers/Sticker18"]
+[editable path="Numbers/Sticker8"]
+[editable path="Numbers/Sticker20"]
+[editable path="Numbers/Sticker12"]
+[editable path="Numbers/Sticker13"]
+[editable path="Numbers/Sticker15"]
+[editable path="Lights/LampA"]
+[editable path="Lights/LampB"]
+[editable path="Lights/LampC"]
+[editable path="Lights/LampD"]
+[editable path="Lights/LampE"]
+[editable path="Lights/LampF"]
+[editable path="Lights/LampServer"]
+[editable path="Yard/Ground"]
+[editable path="Yard/Car/Body"]
+[editable path="Yard/Car/Loaded/Lot21/Switch"]
+[editable path="Yard/Car/Loaded/Lot22/DishDent"]
+[editable path="Yard/Car/Loaded/Lot22/Dish"]
+[editable path="Yard/Car/Loaded/Lot22/Cables"]
+[editable path="Yard/Car/Loaded/Lot23/Box"]
+[editable path="Yard/Car/Loaded/Lot24/Server"]
+[editable path="Yard/Car/Loaded/Lot25/Machine"]
+[editable path="Yard/Trailer/Bed"]
+[editable path="Yard/Trailer/Chair1"]
+[editable path="Yard/Trailer/Chair2"]
+[editable path="Yard/Trailer/Chair3"]
+[editable path="Yard/Trailer/Chair4"]
+[editable path="Yard/Trailer/Chair5"]
+[editable path="Yard/Trailer/Chair6"]
+[editable path="Yard/Trailer/Chair7"]
+[editable path="Yard/Trailer/Chair8"]
+[editable path="Yard/Trailer/Chair9"]
+[editable path="Yard/Trailer/Chair10"]
+[editable path="Yard/Trailer/Chair11"]
+[editable path="Street/Far"]
+[editable path="YardDoor/Frame"]
+[editable path="Table/Top"]
+[editable path="Table/OnIt"]
+[editable path="Table/Seat"]
+[editable path="Pallet/Boards"]

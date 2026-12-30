@@ -1,0 +1,97 @@
+{
+	"sippbacken": {
+		"name": "Sippbacken",
+		"by_phone": true,
+		"by_staff": true,
+		"line": {"box": "ha_fibre", "label": "line to Sippbacken", "start": {"plan": "foretag", "ip": "203.0.113.131"}},
+		"services": [
+			{"proto": "tcp", "port": 9100, "name": "printer"},
+			{"proto": "tcp", "port": 5200, "name": "alarm box"}
+		],
+		"devices": [
+			{"id": "ha_fibre", "name": "Fibre box at Sippbacken", "kind": "fibrebox", "ports": ["lan"], "labels": {"lan": "network port"}},
+			{"id": "ha_box", "name": "Tallnet R8 at Sippbacken", "kind": "nat_router", "model": "r8", "ports": ["wan", "lan1", "lan2", "lan3", "lan4"], "labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"}, "lan_label": "LAN ports", "lan": {"name": "Home", "ip": "192.168.1.1", "mask": "255.255.255.0", "dhcp": {"first": "192.168.1.100", "last": "192.168.1.150"}}, "dns": "198.51.100.53"},
+			{"id": "ha_switch", "name": "Tallnet S8V at Sippbacken", "kind": "switch", "model": "s8v", "vlan_name": "Home", "port_count": 8, "label_prefix": "port "},
+			{"id": "ha_office", "name": "Office computer at Sippbacken", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "ha_day", "name": "Day room computer at Sippbacken", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "ha_medicine", "name": "Medicine computer at Sippbacken", "kind": "pc", "ports": ["eth0"], "labels": {"eth0": "network port"}, "ip": "192.168.10.30", "mask": "255.255.255.0", "gateway": "192.168.10.1", "listens": [{"proto": "tcp", "port": 8080}]},
+			{"id": "ha_print", "name": "Printer at Sippbacken", "kind": "pc", "ports": ["eth0"], "labels": {"eth0": "network port"}, "ip": "192.168.10.20", "mask": "255.255.255.0", "gateway": "192.168.10.1", "listens": [{"proto": "tcp", "port": 9100}]},
+			{"id": "ha_alarm", "name": "Alarm box at Sippbacken", "kind": "pc", "ports": ["eth0"], "labels": {"eth0": "network port"}, "ip": "192.168.10.50", "mask": "255.255.255.0", "gateway": "192.168.10.1", "listens": [{"proto": "tcp", "port": 5200}]},
+			{"id": "ha_air", "name": "Visitors' box at Sippbacken", "kind": "nat_router", "model": "w4", "ports": ["wan", "lan1", "lan2", "lan3", "lan4", "air"], "labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4", "air": "wireless side"}, "lan_label": "LAN ports", "wireless": "air", "wireless_name": "visitors", "lan": {"name": "", "ip": "192.168.5.1", "mask": "255.255.255.0"}, "dns": "198.51.100.53"},
+			{"id": "ha_phone", "name": "A visitor's phone at Sippbacken", "kind": "pc", "auto": true, "ports": ["wlan"], "labels": {"wlan": "wireless"}, "wireless": "wlan"},
+			{"id": "ha_lift", "name": "Lift at Sippbacken", "kind": "pc", "ports": ["eth0"], "labels": {"eth0": "network port"}, "ip": "192.168.10.77", "mask": "255.255.255.0", "gateway": "192.168.10.1", "listens": [{"proto": "tcp", "port": 8080}]}
+		],
+		"cables": [["ha_fibre/lan", "ha_box/wan"], ["ha_box/lan1", "ha_switch/1"], ["ha_switch/2", "ha_office/eth0"], ["ha_switch/3", "ha_medicine/eth0"], ["ha_switch/4", "ha_print/eth0"], ["ha_switch/5", "ha_alarm/eth0"], ["ha_switch/6", "ha_air/lan1"], ["ha_switch/7", "ha_day/eth0"], ["ha_air/air", "ha_phone/wlan"], ["ha_switch/8", "ha_lift/eth0"]],
+		"needs": [
+			{"id": "office_net", "from": "ha_office", "address": "198.51.100.10", "port": 80},
+			{"id": "day_net", "from": "ha_day", "address": "198.51.100.10", "port": 80},
+			{"id": "medicine", "from": "ha_office", "to": "ha_medicine", "port": 8080},
+			{"id": "print", "from": "ha_office", "to": "ha_print", "port": 9100},
+			{"id": "alarm", "from": "net:alarm_centre", "to": "ha_alarm", "port": 5200},
+			{"id": "lift", "from": "net:lift_firm", "to": "ha_lift", "port": 8080},
+			{"id": "phone_net", "from": "ha_phone", "address": "198.51.100.10", "port": 80}
+		],
+		"guest": "ha_phone",
+		"own": ["ha_medicine", "ha_office", "ha_print", "ha_alarm", "ha_day", "ha_lift"]
+	},
+	"krakvilan": {
+		"name": "Kråkvilan",
+		"by_phone": true,
+		"by_staff": true,
+		"line": {"box": "hb_fibre", "label": "line to Kråkvilan", "start": {"plan": "foretag", "ip": "203.0.113.132"}},
+		"services": [],
+		"devices": [
+			{"id": "hb_fibre", "name": "Fibre box at Kråkvilan", "kind": "fibrebox", "ports": ["lan"], "labels": {"lan": "network port"}},
+			{"id": "hb_box", "name": "Tallnet R8 at Kråkvilan", "kind": "nat_router", "model": "r8", "ports": ["wan", "lan1", "lan2", "lan3", "lan4"], "labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"}, "lan_label": "LAN ports", "lan": {"name": "Home", "ip": "192.168.1.1", "mask": "255.255.255.0", "dhcp": {"first": "192.168.1.100", "last": "192.168.1.150"}}, "dns": "198.51.100.53"},
+			{"id": "hb_switch", "name": "Tallnet S8V at Kråkvilan", "kind": "switch", "model": "s8v", "vlan_name": "Home", "port_count": 8, "label_prefix": "port "},
+			{"id": "hb_office", "name": "Office computer at Kråkvilan", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "hb_day", "name": "Day room computer at Kråkvilan", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "hb_medicine", "name": "Medicine computer at Kråkvilan", "kind": "pc", "ports": ["eth0"], "labels": {"eth0": "network port"}, "ip": "192.168.10.30", "mask": "255.255.255.0", "gateway": "192.168.10.1", "listens": [{"proto": "tcp", "port": 8080}]},
+			{"id": "hb_print", "name": "Printer at Kråkvilan", "kind": "pc", "ports": ["eth0"], "labels": {"eth0": "network port"}, "ip": "192.168.10.50", "mask": "255.255.255.0", "gateway": "192.168.10.1", "listens": [{"proto": "tcp", "port": 9100}]},
+			{"id": "hb_alarm", "name": "Alarm box at Kråkvilan", "kind": "pc", "ports": ["eth0"], "labels": {"eth0": "network port"}, "ip": "192.168.10.60", "mask": "255.255.255.0", "gateway": "192.168.10.1", "listens": [{"proto": "tcp", "port": 5200}]},
+			{"id": "hb_air", "name": "Visitors' box at Kråkvilan", "kind": "nat_router", "model": "w4", "ports": ["wan", "lan1", "lan2", "lan3", "lan4", "air"], "labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4", "air": "wireless side"}, "lan_label": "LAN ports", "wireless": "air", "wireless_name": "visitors", "lan": {"name": "", "ip": "192.168.5.1", "mask": "255.255.255.0"}, "dns": "198.51.100.53"},
+			{"id": "hb_phone", "name": "A visitor's phone at Kråkvilan", "kind": "pc", "auto": true, "ports": ["wlan"], "labels": {"wlan": "wireless"}, "wireless": "wlan"}
+		],
+		"cables": [["hb_fibre/lan", "hb_box/wan"], ["hb_box/lan1", "hb_switch/1"], ["hb_switch/2", "hb_office/eth0"], ["hb_switch/3", "hb_medicine/eth0"], ["hb_switch/4", "hb_print/eth0"], ["hb_switch/5", "hb_alarm/eth0"], ["hb_switch/6", "hb_air/lan1"], ["hb_switch/7", "hb_day/eth0"], ["hb_air/air", "hb_phone/wlan"]],
+		"needs": [
+			{"id": "office_net", "from": "hb_office", "address": "198.51.100.10", "port": 80},
+			{"id": "day_net", "from": "hb_day", "address": "198.51.100.10", "port": 80},
+			{"id": "medicine", "from": "hb_office", "to": "hb_medicine", "port": 8080},
+			{"id": "print", "from": "hb_office", "to": "hb_print", "port": 9100},
+			{"id": "alarm", "from": "net:alarm_centre", "to": "hb_alarm", "port": 5200},
+			{"id": "phone_net", "from": "hb_phone", "address": "198.51.100.10", "port": 80}
+		],
+		"guest": "hb_phone",
+		"own": ["hb_medicine", "hb_office", "hb_print", "hb_alarm", "hb_day"]
+	},
+	"lindvreten": {
+		"name": "Lindvreten",
+		"by_phone": true,
+		"by_staff": true,
+		"line": {"box": "hc_fibre", "label": "line to Lindvreten", "start": {"plan": "foretag", "ip": "203.0.113.133"}},
+		"services": [],
+		"devices": [
+			{"id": "hc_fibre", "name": "Fibre box at Lindvreten", "kind": "fibrebox", "ports": ["lan"], "labels": {"lan": "network port"}},
+			{"id": "hc_box", "name": "Tallnet R8 at Lindvreten", "kind": "nat_router", "model": "r8", "ports": ["wan", "lan1", "lan2", "lan3", "lan4"], "labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"}, "lan_label": "LAN ports", "lan": {"name": "Home", "ip": "192.168.1.1", "mask": "255.255.255.0", "dhcp": {"first": "192.168.1.100", "last": "192.168.1.150"}}, "dns": "198.51.100.53"},
+			{"id": "hc_switch", "name": "Tallnet S8 at Lindvreten", "kind": "switch", "model": "s8", "vlan_name": "Home", "port_count": 8, "label_prefix": "port "},
+			{"id": "hc_office", "name": "Office computer at Lindvreten", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "hc_day", "name": "Day room computer at Lindvreten", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "hc_medicine", "name": "Medicine computer at Lindvreten", "kind": "pc", "ports": ["eth0"], "labels": {"eth0": "network port"}, "ip": "192.168.10.77", "mask": "255.255.255.0", "gateway": "192.168.10.1", "listens": [{"proto": "tcp", "port": 8080}]},
+			{"id": "hc_print", "name": "Printer at Lindvreten", "kind": "pc", "ports": ["eth0"], "labels": {"eth0": "network port"}, "ip": "192.168.10.101", "mask": "255.255.255.0", "gateway": "192.168.10.1", "listens": [{"proto": "tcp", "port": 9100}]},
+			{"id": "hc_alarm", "name": "Alarm box at Lindvreten", "kind": "pc", "ports": ["eth0"], "labels": {"eth0": "network port"}, "ip": "192.168.10.50", "mask": "255.255.255.0", "gateway": "192.168.10.1", "listens": [{"proto": "tcp", "port": 5200}]},
+			{"id": "hc_air", "name": "Visitors' box at Lindvreten", "kind": "nat_router", "model": "w4", "ports": ["wan", "lan1", "lan2", "lan3", "lan4", "air"], "labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4", "air": "wireless side"}, "lan_label": "LAN ports", "wireless": "air", "wireless_name": "visitors", "lan": {"name": "", "ip": "192.168.5.1", "mask": "255.255.255.0"}, "dns": "198.51.100.53"},
+			{"id": "hc_phone", "name": "A visitor's phone at Lindvreten", "kind": "pc", "auto": true, "ports": ["wlan"], "labels": {"wlan": "wireless"}, "wireless": "wlan"}
+		],
+		"cables": [["hc_fibre/lan", "hc_box/wan"], ["hc_box/lan1", "hc_switch/1"], ["hc_switch/2", "hc_office/eth0"], ["hc_switch/3", "hc_medicine/eth0"], ["hc_switch/4", "hc_print/eth0"], ["hc_switch/5", "hc_alarm/eth0"], ["hc_switch/6", "hc_air/lan1"], ["hc_switch/7", "hc_day/eth0"], ["hc_air/air", "hc_phone/wlan"]],
+		"needs": [
+			{"id": "office_net", "from": "hc_office", "address": "198.51.100.10", "port": 80},
+			{"id": "day_net", "from": "hc_day", "address": "198.51.100.10", "port": 80},
+			{"id": "medicine", "from": "hc_office", "to": "hc_medicine", "port": 8080},
+			{"id": "print", "from": "hc_office", "to": "hc_print", "port": 9100},
+			{"id": "alarm", "from": "net:alarm_centre", "to": "hc_alarm", "port": 5200},
+			{"id": "phone_net", "from": "hc_phone", "address": "198.51.100.10", "port": 80}
+		],
+		"guest": "hc_phone",
+		"own": ["hc_medicine", "hc_office", "hc_print", "hc_alarm", "hc_day"]
+	}
+}

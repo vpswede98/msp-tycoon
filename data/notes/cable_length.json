@@ -1,0 +1,42 @@
+{
+	"id": "cable_length",
+	"title": "How long a cable can be",
+	"in_game": "A network cable of copper is made for 100 metres. Up to there it always works in the game. When it is longer, the link comes and goes, and the longer the cable is, the more often the link is gone. From 200 metres there is no link at all. A new cable of the same length does exactly the same thing, because nothing was broken in the old one.\n\nThe length counts from one box with power to the next. A switch sends everything out again at full strength. So a switch half way turns one cable that is too long into two that are short enough, and the 100 metres begin again on the other side of it.\n\nFibre is a thread of glass that carries light. It has a limit too, but a much higher one. In the game it is 550 metres. An ordinary network port has no socket for fibre, so there is a small box at each end that turns light into electric signals and back.\n\nCopper between two houses has another weakness. When lightning strikes close by, the cable can carry a surge that breaks what is plugged into its ends. Light in a thread of glass can't do that. In the game it breaks the switch or router the cable from the other house goes into. If the cable is cut by the shed, it stops at the box there. The computers are never hurt, and an end that is pulled out does no harm.\n\nTo find out how long a cable is, read the number printed on it at each end and take the smaller one from the larger one.",
+	"cisco": {
+		"text": "A lamp on the port does not prove that the cable is good. Look at the counters as well. A port on a bad cable counts errors, and its link can go down and come back again and again. If one port does that and the others do not, look at that port's cable.\n\nThe same thing can have other causes, such as a damaged cable or a port that is failing. Move the cable to another port, or try another cable, before you decide.",
+		"commands": [
+			{
+				"cmd": "show interfaces status",
+				"does": "Lists the ports, with speed and duplex and whether they are connected."
+			},
+			{
+				"cmd": "show interfaces counters errors",
+				"does": "Shows how many errors each port has counted. Look twice, with some time between, to see if they are still growing."
+			}
+		]
+	},
+	"linux": {
+		"text": "On a Linux machine you can sit and watch the link. If it goes down and comes back while nobody touches anything, the cable is one of the first things to look at.",
+		"commands": [
+			{
+				"cmd": "ip monitor link",
+				"does": "Keeps running, and writes a line every time something changes on a network card."
+			},
+			{
+				"cmd": "ethtool eth0",
+				"does": "Shows the current settings of the network card eth0."
+			}
+		]
+	},
+	"left_out": "In the game the link follows a pattern: for a while there is contact, then for a while there is none, and so it goes on. That pattern is made up. The standard promises 100 metres, and says nothing about what happens after that. A cable of 140 metres may work well for years with two good boxes, and stop when one of them is replaced. That is why nobody should count on it.\n\nIn a building the 100 metres are usually shared out: 90 for the cable in the wall, and the rest for the short ones at both ends.\n\nHow far fibre goes depends on the kind of glass and on the boxes at the ends, from a couple of hundred metres to many kilometres. The game has one kind. The game also lets you bend it any way you like. A real fibre can break or lose light when it is bent too sharply. Once it hangs where it is going to stay, the radius of every bend should be at least ten times the thickness of the cable.\n\nReal lightning is less tidy. It may break the computers too, or nothing at all, and it can come in through the power lines, the telephone line and the ground as well. Some fibre for outdoors has metal in it, and that has to be earthed. Never go near the cables in a thunderstorm to pull them out. Do it before it comes.\n\nNot every cable has numbers on it, and some count in feet. Then you measure it with a tester. Cutting a cable outdoors and putting plugs on it takes more care than in the game, because water must not get in.",
+	"read_more": [
+		{
+			"title": "Cisco: when a port or a cable gives trouble",
+			"url": "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html"
+		},
+		{
+			"title": "US National Weather Service: lightning and what is indoors",
+			"url": "https://www.weather.gov/safety/lightning-indoors"
+		}
+	]
+}

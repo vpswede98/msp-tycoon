@@ -1,0 +1,74 @@
+{
+	"id": "locked_files",
+	"title": "When somebody has locked the files",
+	"in_game": "Some programs lock every file they can reach, and then ask for money. The order you do things in matters more than how fast you are.\n\nFirst, stop it from reaching others. Pull out the network cable of the computer that has it. If you do not know which one it is, or if there are several, cut them all off at the switch.\n\nThen ask what it could reach before that. Shared files, other computers, and the disk with the copy. Go to each of them and look.\n\nThink of the copy that runs at night. If it runs now, it can put locked files where the good ones were. Stop it, or make sure that older nights are kept.\n\nAn update does not clean a computer that the program has already got into. Install the computer again from the beginning. Update it before it meets the others again.\n\nPut the files back last, from a copy made before it happened. Take one computer at a time. If one that still has it is connected, the clean ones can get it again.\n\nDo not pay. Nobody can promise that the files come back.",
+	"cisco": {
+		"text": "If the switch can be managed, one port can be shut off from where you sit. Here the computer is on port 3. See first that it is the right port. A cable pulled out by hand does the same.\n\nA port that is shut off stays off until somebody opens it. Write down which ones you shut.",
+		"commands": [
+			{
+				"cmd": "show mac address-table interface FastEthernet0/3",
+				"does": "Shows the hardware addresses the switch has seen on that port. Compare with the computer's own."
+			},
+			{
+				"cmd": "configure terminal",
+				"does": "Goes into the settings mode."
+			},
+			{
+				"cmd": "interface FastEthernet0/3",
+				"does": "Picks the port."
+			},
+			{
+				"cmd": "shutdown",
+				"does": "Shuts it off."
+			},
+			{
+				"cmd": "end",
+				"does": "Leaves the settings mode."
+			},
+			{
+				"cmd": "show interfaces FastEthernet0/3",
+				"does": "Shows whether the port is shut off."
+			},
+			{
+				"cmd": "no shutdown",
+				"does": "Opens it again, when the computer is clean. Go into the settings mode and pick the port first."
+			}
+		]
+	},
+	"linux": {
+		"text": "The first is given at the computer itself. If you are logged in over the network, you lose it at once. The second only reads. It helps you see when it began.\n\nThe last two are given on a clean computer. They use the copies that restic keeps on another machine. Choose one from before the first locked file.",
+		"commands": [
+			{
+				"cmd": "ip link set eth0 down",
+				"does": "Switches off the network card eth0. A computer with wireless has one more."
+			},
+			{
+				"cmd": "find /srv/records -type f -mmin -60 -ls",
+				"does": "Lists the files that were changed in the last 60 minutes, with their times."
+			},
+			{
+				"cmd": "restic -r sftp:copy@203.0.113.58:/srv/clinic snapshots",
+				"does": "Lists the copies, with dates and numbers."
+			},
+			{
+				"cmd": "restic -r sftp:copy@203.0.113.58:/srv/clinic restore 79766175 --target /tmp/try",
+				"does": "Puts the copy with that number in a folder of its own. Open some files there before you go on."
+			}
+		]
+	},
+	"left_out": "In the game it is over in a night. A real firm can need weeks.\n\nPulling the cable and switching off the computer both stop it from spreading, and the game counts them alike. The advice today is to pull the cable first, and to switch off only if you cannot. What is in the memory is lost when the power goes, and it could have helped those who investigate.\n\nReport it to the police, and do it early, before logs and other traces are gone. If it has touched data about people, the authority for data protection may have to be told as well.\n\nFor some of these programs there are free tools that open the files. For most kinds there are none. So look, but do not count on it.\n\nChange the passwords that were used on the computer, and do it from a clean one. Find out how it got in, or it can happen again.\n\nThe best help is made long before: a copy that is not connected, and that somebody has tried to put back.",
+	"read_more": [
+		{
+			"title": "CISA: what to do first, step by step",
+			"url": "https://www.cisa.gov/stopransomware/ive-been-hit-ransomware"
+		},
+		{
+			"title": "No More Ransom: free tools for some kinds, and common questions",
+			"url": "https://www.nomoreransom.org/en/ransomware-qa.html"
+		},
+		{
+			"title": "The Swedish police: how to report it, in Swedish",
+			"url": "https://polisen.se/utsatt-for-brott/polisanmalan/bedragerier/dataintrang/"
+		}
+	]
+}

@@ -1,0 +1,74 @@
+{
+	"id": "static_address",
+	"title": "Setting an address by hand",
+	"in_game": "You sit down at the PC and fill in IP address, subnet mask and default gateway. Once the garage has internet there is a fourth box, DNS server. Then you press Apply. The game checks that each value is a real address or mask, and the PC uses them at once.\n\nThe address says who the PC is. The mask says which other addresses are on the same network.\n\nThe gateway is the router the PC hands traffic to when the target is on another network. Its address must be on the PC's own network, or the PC cannot find it. With no gateway, the PC can only talk to its own network.",
+	"cisco": {
+		"text": "A Cisco device has no boxes to fill in. You type commands on its command line.\n\nYou enter configuration mode, pick the port, give it an address and a mask, and switch the port on. On many Cisco routers a port is off until you switch it on.\n\nA device that only needs to be reached, such as a switch, gets a default gateway with one more command. That command is only for devices that do not route.",
+		"commands": [
+			{
+				"cmd": "enable",
+				"does": "Moves to privileged mode, where settings can be changed."
+			},
+			{
+				"cmd": "configure terminal",
+				"does": "Enters global configuration mode."
+			},
+			{
+				"cmd": "interface FastEthernet0/0",
+				"does": "Picks the port to work on. The form is: interface, then the port's type and number."
+			},
+			{
+				"cmd": "ip address 192.168.1.10 255.255.255.0",
+				"does": "Sets the port's address and subnet mask."
+			},
+			{
+				"cmd": "no shutdown",
+				"does": "Switches the port on."
+			},
+			{
+				"cmd": "ip default-gateway 192.168.1.1",
+				"does": "Sets the default gateway on a device that does not route itself. Typed in global configuration mode."
+			},
+			{
+				"cmd": "show ip interface brief",
+				"does": "Lists every port with its address and whether it is up."
+			}
+		]
+	},
+	"linux": {
+		"text": "On Linux the same three things are three commands. The mask is written as a prefix length after the address: /24 means 255.255.255.0.",
+		"commands": [
+			{
+				"cmd": "ip address add 192.168.1.10/24 dev eth0",
+				"does": "Gives the network card eth0 an address and a mask."
+			},
+			{
+				"cmd": "ip link set eth0 up",
+				"does": "Switches the network card on."
+			},
+			{
+				"cmd": "ip route add default via 192.168.1.1 dev eth0",
+				"does": "Sets the default gateway: send everything else to 192.168.1.1 through eth0."
+			},
+			{
+				"cmd": "ip address show dev eth0",
+				"does": "Shows the addresses on eth0."
+			}
+		]
+	},
+	"left_out": "Most PCs never get an address by hand. They ask a DHCP server for one. In this garage the PCs keep the addresses you type in.\n\nThe game leaves out IPv6. A real PC can hold several addresses on one network card, and the game allows one.\n\nThe game refuses the masks 255.255.255.254 and 255.255.255.255. Real routers use them for point-to-point links and single hosts.",
+	"read_more": [
+		{
+			"title": "Cisco: default gateway and default route, with short examples",
+			"url": "https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/16448-default.html"
+		},
+		{
+			"title": "The Linux manual page for ip address, with examples at the end",
+			"url": "https://man7.org/linux/man-pages/man8/ip-address.8.html"
+		},
+		{
+			"title": "The Linux manual page for ip, with short examples",
+			"url": "https://man7.org/linux/man-pages/man8/ip.8.html"
+		}
+	]
+}

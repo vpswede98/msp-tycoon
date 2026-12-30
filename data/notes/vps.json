@@ -1,0 +1,58 @@
+{
+	"id": "vps",
+	"title": "A machine inside the machine",
+	"in_game": "VPS is short for virtual private server. It is a computer that exists only as a program inside a real one, the server. Several customers can then share one server, each with a computer of their own.\n\nYou give it a name, a share of the memory, a share of the disk, a system and an address. From then on it behaves like a machine of its own. It can be started and stopped, it answers a ping, and the person who rents it logs in to it and not to your server.\n\nThe server has one network cable. Inside, it works like a small switch: its own address and every machine on it share that one port. The trace shows this as a step called the bridge.\n\nSo unless you say otherwise, a virtual machine is on the network that the server's cable leads to. It needs an address on that network that nobody else has.\n\nIf the server is switched off, every machine on it is off.",
+	"cisco": {
+		"text": "A Cisco switch does not know that a machine is virtual.\n\nIt learns which hardware addresses, called MAC addresses, it hears on each port. On the port that leads to such a server it hears several: one for the server and one for each machine on it. That is how you can tell from the switch.",
+		"commands": [
+			{
+				"cmd": "show mac address-table",
+				"does": "Lists the hardware addresses the switch has learned, and on which port."
+			}
+		]
+	},
+	"linux": {
+		"text": "Linux can run virtual machines itself. The commands below use libvirt, a common set of tools for it.\n\nThe bridge is a part of Linux. You make one, and put the real network card in it. The virtual machines are then connected to the same bridge.",
+		"commands": [
+			{
+				"cmd": "ip link add br0 type bridge",
+				"does": "Makes a bridge called br0."
+			},
+			{
+				"cmd": "ip link set eth0 master br0",
+				"does": "Puts the real network card in the bridge."
+			},
+			{
+				"cmd": "ip link set br0 up",
+				"does": "Switches the bridge on."
+			},
+			{
+				"cmd": "virt-install --name forum --memory 256 --disk size=10 --network bridge=br0 --cdrom system.iso",
+				"does": "Makes a machine with 256 MB of memory and a 10 GB disk on the bridge, and installs it from the file system.iso. If it cannot tell which system the file holds, you name it with --osinfo."
+			},
+			{
+				"cmd": "virsh list --all",
+				"does": "Lists all machines, including those that are off."
+			},
+			{
+				"cmd": "virsh start forum",
+				"does": "Starts the machine called forum."
+			},
+			{
+				"cmd": "virsh shutdown forum",
+				"does": "Asks the machine to shut itself down. That can take a while."
+			},
+			{
+				"cmd": "bridge link show",
+				"does": "Lists what is connected to the bridges."
+			}
+		]
+	},
+	"left_out": "In the game a machine has its system as soon as you have made it. A real one must have it installed, or be copied from a finished one.\n\nThe game shows the network in one way, the bridge. A real server can also hide its machines behind its own address, with NAT, as your router does for the garage.\n\nA real machine is also given a number of processors, and the machines share the real ones between them. The game leaves that out, so one busy machine never makes the others slow.",
+	"read_more": [
+		{
+			"title": "The manual page for virt-install, with examples at the end",
+			"url": "https://manpages.debian.org/bookworm/virtinst/virt-install.1.en.html"
+		}
+	]
+}

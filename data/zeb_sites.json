@@ -1,0 +1,268 @@
+{
+	"florist": {
+		"name": "the flower shop",
+		"by_phone": true,
+		"line": {"box": "f_fibre", "label": "line to the flower shop", "start": {"plan": "foretag", "ip": "203.0.113.91"}},
+		"services": [],
+		"devices": [
+			{"id": "f_fibre", "name": "Fibre box at the flower shop", "kind": "fibrebox", "ports": ["lan"], "labels": {"lan": "network port"}},
+			{"id": "f_box", "name": "Tallnet R3 at the flower shop", "kind": "nat_router", "model": "r3", "ports": ["wan", "lan1", "lan2", "lan3", "lan4"], "labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"}, "lan_label": "LAN ports", "lan": {"name": "Inside", "ip": "192.168.1.1", "mask": "255.255.255.0", "dhcp": {"first": "192.168.1.100", "last": "192.168.1.150"}}, "wan": {"ip": "203.0.113.91", "mask": "255.255.255.0", "gateway": "203.0.113.1"}, "dns": "198.51.100.53"},
+			{"id": "f_till", "name": "Computer on the counter", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "f_card", "name": "Card machine at the flower shop", "kind": "card", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "f_back", "name": "Computer in the back room", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}}
+		],
+		"cables": [["f_till/eth0", "f_box/wan"], ["f_card/eth0", "f_box/lan1"], ["f_fibre/lan", "f_box/lan2"], ["f_back/eth0", "f_box/lan4"]],
+		"needs": [
+			{"id": "card", "from": "f_card", "address": "198.51.100.80", "port": 443},
+			{"id": "till", "from": "f_till", "address": "198.51.100.10", "port": 80},
+			{"id": "back", "from": "f_back", "address": "198.51.100.10", "port": 80}
+		],
+		"guest": "",
+		"own": []
+	},
+	"driving": {
+		"name": "the driving school",
+		"by_phone": true,
+		"line": {"box": "d_fibre", "label": "line to the driving school", "start": {"plan": "foretag", "ip": "203.0.113.92"}},
+		"services": [
+			{"proto": "tcp", "port": 9100, "name": "printer"}
+		],
+		"devices": [
+			{"id": "d_fibre", "name": "Fibre box at the driving school", "kind": "fibrebox", "ports": ["lan"], "labels": {"lan": "network port"}},
+			{"id": "d_box", "name": "Tallnet R3 at the driving school", "kind": "nat_router", "model": "r3", "ports": ["wan", "lan1", "lan2", "lan3", "lan4"], "labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"}, "lan_label": "LAN ports", "lan": {"name": "Inside", "ip": "192.168.1.1", "mask": "255.255.255.0", "dhcp": {"first": "192.168.1.100", "last": "192.168.1.150"}}, "wan": {"ip": "203.0.113.92", "mask": "255.255.255.0", "gateway": "203.0.113.1"}, "dns": "198.51.100.53"},
+			{"id": "d_switch", "name": "Tallnet S8 at the driving school", "kind": "switch", "model": "s8", "vlan_name": "Inside", "port_count": 8, "label_prefix": "port "},
+			{"id": "d_desk", "name": "Lars-Åke's computer", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "d_one", "name": "Theory computer 1", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "d_two", "name": "Theory computer 2", "kind": "pc", "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}, "ip": "192.168.0.40", "mask": "255.255.255.0", "gateway": "192.168.0.1", "dns": "192.168.0.1"},
+			{"id": "d_print", "name": "Printer at the driving school", "kind": "pc", "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}, "ip": "192.168.0.30", "mask": "255.255.255.0", "listens": [{"proto": "tcp", "port": 9100}]}
+		],
+		"cables": [["d_fibre/lan", "d_box/wan"], ["d_box/lan1", "d_switch/1"], ["d_switch/2", "d_desk/eth0"], ["d_switch/3", "d_one/eth0"], ["d_switch/6", "d_two/eth0"]],
+		"needs": [
+			{"id": "desk_net", "from": "d_desk", "address": "198.51.100.10", "port": 80},
+			{"id": "one_net", "from": "d_one", "address": "198.51.100.10", "port": 80},
+			{"id": "two_net", "from": "d_two", "address": "198.51.100.10", "port": 80},
+			{"id": "desk_print", "from": "d_desk", "to": "d_print", "port": 9100},
+			{"id": "one_print", "from": "d_one", "to": "d_print", "port": 9100},
+			{"id": "two_print", "from": "d_two", "to": "d_print", "port": 9100}
+		],
+		"guest": "",
+		"own": []
+	},
+	"bowling": {
+		"name": "the bowling hall",
+		"by_phone": true,
+		"line": {"box": "b_fibre", "label": "line to the bowling hall", "start": {"plan": "foretag", "ip": "203.0.113.93"}},
+		"services": [
+			{"proto": "tcp", "port": 5160, "name": "booking list"},
+			{"proto": "tcp", "port": 5161, "name": "kiosk till"}
+		],
+		"devices": [
+			{"id": "b_fibre", "name": "Fibre box at the bowling hall", "kind": "fibrebox", "ports": ["lan"], "labels": {"lan": "network port"}},
+			{"id": "b_box", "name": "Tallnet R5 at the bowling hall", "kind": "nat_router", "model": "r5", "ports": ["wan", "lan1", "lan2", "lan3", "lan4"], "labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"}, "lan_label": "LAN ports", "lan": {"name": "Inside", "ip": "192.168.1.1", "mask": "255.255.255.0", "dhcp": {"first": "192.168.1.100", "last": "192.168.1.150"}}, "wan": {"ip": "203.0.113.93", "mask": "255.255.255.0", "gateway": "203.0.113.1"}, "dns": "198.51.100.53"},
+			{"id": "b_desk", "name": "Computer at the shoe counter", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}, "listens": [{"proto": "tcp", "port": 5160}]},
+			{"id": "b_lanes", "name": "Computer for the lanes", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "b_cam", "name": "Camera over lane 1", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "b_wall", "name": "Wall sockets at the bowling hall", "kind": "panel", "ports": ["s1", "s2", "k1", "k2"], "labels": {"s1": "left socket at the shoe counter", "s2": "right socket at the shoe counter", "k1": "left socket in the kiosk", "k2": "right socket in the kiosk"}, "pairs": {"s1": "k1", "s2": "k2"}},
+			{"id": "b_kiosk", "name": "Computer in the kiosk", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}, "listens": [{"proto": "tcp", "port": 5161}]},
+			{"id": "b_card", "name": "Card machine in the kiosk", "kind": "card", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "b_s8", "name": "Tallnet S8", "kind": "switch", "model": "s8", "vlan_name": "Inside", "port_count": 8, "label_prefix": "port ", "present": false},
+			{"id": "b_r5", "name": "Tallnet R5", "kind": "nat_router", "model": "r5", "ports": ["wan", "lan1", "lan2", "lan3", "lan4"], "labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"}, "lan_label": "LAN ports", "lan": {"name": "Inside", "ip": "192.168.0.1", "mask": "255.255.255.0"}, "dns": "198.51.100.53", "present": false}
+		],
+		"cables": [["b_fibre/lan", "b_box/wan"], ["b_box/lan1", "b_desk/eth0"], ["b_box/lan2", "b_lanes/eth0"], ["b_box/lan3", "b_wall/s1"], ["b_wall/k1", "b_kiosk/eth0"], ["b_box/lan4", "b_cam/eth0"]],
+		"needs": [
+			{"id": "card", "from": "b_card", "address": "198.51.100.80", "port": 443},
+			{"id": "list", "from": "b_kiosk", "to": "b_desk", "port": 5160},
+			{"id": "stock", "from": "b_desk", "to": "b_kiosk", "port": 5161},
+			{"id": "desk_net", "from": "b_desk", "address": "198.51.100.10", "port": 80},
+			{"id": "lanes_net", "from": "b_lanes", "address": "198.51.100.10", "port": 80}
+		],
+		"guest": "",
+		"own": []
+	},
+	"sewing": {
+		"name": "the sewing machine shop",
+		"by_phone": true,
+		"line": {"box": "sew_fibre", "label": "line to the sewing machine shop", "start": {"plan": "foretag", "ip": "203.0.113.94"}},
+		"services": [
+			{"proto": "tcp", "port": 5170, "name": "sales list"}
+		],
+		"devices": [
+			{"id": "sew_fibre", "name": "Fibre box at the sewing machine shop", "kind": "fibrebox", "ports": ["lan"], "labels": {"lan": "network port"}},
+			{"id": "sew_box", "name": "Tallnet R3 at the sewing machine shop", "kind": "nat_router", "model": "r3", "ports": ["wan", "lan1", "lan2", "lan3", "lan4"], "labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"}, "lan_label": "LAN ports", "lan": {"name": "Inside", "ip": "192.168.1.1", "mask": "255.255.255.0", "dhcp": {"first": "192.168.1.100", "last": "192.168.1.150"}}, "wan": {"ip": "203.0.113.94", "mask": "255.255.255.0", "gateway": "203.0.113.1"}, "dns": "198.51.100.53"},
+			{"id": "sew_wall", "name": "Wall sockets at the sewing machine shop", "kind": "panel", "ports": ["s1", "s2", "v1", "v2"], "labels": {"s1": "socket marked 1 in the shop", "s2": "socket marked 2 in the shop", "v1": "socket marked 1 in the vault", "v2": "socket marked 2 in the vault"}, "pairs": {"s1": "v2", "s2": "v1"}},
+			{"id": "sew_till", "name": "Till at the sewing machine shop", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}, "listens": [{"proto": "tcp", "port": 5170}]},
+			{"id": "sew_card", "name": "Card machine at the sewing machine shop", "kind": "card", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "sew_rose", "name": "Pattern computer", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "sew_back", "name": "Gun-Britt's computer", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "sew_s8", "name": "Tallnet S8 at the sewing machine shop", "kind": "switch", "model": "s8", "vlan_name": "Inside", "port_count": 8, "label_prefix": "port ", "present": false}
+		],
+		"cables": [],
+		"needs": [
+			{"id": "card", "from": "sew_card", "address": "198.51.100.80", "port": 443},
+			{"id": "till", "from": "sew_till", "address": "198.51.100.10", "port": 80},
+			{"id": "rose", "from": "sew_rose", "address": "198.51.100.10", "port": 80},
+			{"id": "sales", "from": "sew_back", "to": "sew_till", "port": 5170}
+		],
+		"guest": "",
+		"own": []
+	},
+	"two": {
+		"name": "the petrol station and the bakery",
+		"by_phone": true,
+		"line": {"box": "pump_fibre", "label": "line to the petrol station", "start": {"plan": "foretag", "ip": "203.0.113.95"}},
+		"services": [
+			{"proto": "tcp", "port": 5180, "name": "recipes"}
+		],
+		"devices": [
+			{"id": "pump_fibre", "name": "Fibre box at the petrol station", "kind": "fibrebox", "ports": ["lan"], "labels": {"lan": "network port"}},
+			{"id": "pump_box", "name": "Tallnet R3 at the petrol station", "kind": "nat_router", "model": "r3", "ports": ["wan", "lan1", "lan2", "lan3", "lan4"], "labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"}, "lan_label": "LAN ports", "lan": {"name": "Inside", "ip": "192.168.1.1", "mask": "255.255.255.0", "dhcp": {"first": "192.168.1.100", "last": "192.168.1.150"}}, "wan": {"ip": "203.0.113.95", "mask": "255.255.255.0", "gateway": "203.0.113.1"}, "dns": "198.51.100.53"},
+			{"id": "pump_pump", "name": "Card machine on the pump", "kind": "card", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "pump_till", "name": "Computer at the petrol station", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "bun_old", "name": "Grey box at the bakery", "kind": "switch", "model": "s8", "vlan_name": "Inside", "port_count": 5, "label_prefix": "hole ", "dead": true},
+			{"id": "bun_shop", "name": "Computer in the bakery shop", "kind": "pc", "chooses": true, "auto": true, "ports": ["eth0"], "labels": {"eth0": "network port"}, "listens": [{"proto": "tcp", "port": 5180}]},
+			{"id": "bun_oven", "name": "Computer by the ovens", "kind": "pc", "chooses": true, "auto": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "bun_print", "name": "Printer at the bakery", "kind": "pc", "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}, "ip": "192.168.5.30", "mask": "255.255.255.0", "listens": [{"proto": "tcp", "port": 9100}]},
+			{"id": "bun_s8", "name": "Tallnet S8 at the bakery", "kind": "switch", "model": "s8", "vlan_name": "Inside", "port_count": 8, "label_prefix": "port ", "present": false},
+			{"id": "bun_r5", "name": "Tallnet R5 at the bakery", "kind": "nat_router", "model": "r5", "ports": ["wan", "lan1", "lan2", "lan3", "lan4"], "labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"}, "lan_label": "LAN ports", "lan": {"name": "Inside", "ip": "192.168.5.1", "mask": "255.255.255.0"}, "dns": "198.51.100.53", "present": false}
+		],
+		"cables": [["pump_fibre/lan", "pump_box/lan3"], ["pump_pump/eth0", "pump_box/wan"], ["pump_till/eth0", "pump_box/lan1"], ["bun_shop/eth0", "bun_old/1"], ["bun_print/eth0", "bun_old/2"], ["bun_oven/eth0", "bun_old/4"]],
+		"needs": [
+			{"id": "pump", "from": "pump_pump", "address": "198.51.100.80", "port": 443},
+			{"id": "inside", "from": "pump_till", "address": "198.51.100.10", "port": 80},
+			{"id": "list", "from": "bun_shop", "to": "bun_print", "port": 9100},
+			{"id": "recipes", "from": "bun_oven", "to": "bun_shop", "port": 5180}
+		],
+		"guest": "",
+		"own": []
+	},
+	"league": {
+		"name": "the bowling hall",
+		"by_phone": true,
+		"follows": {"site": "bowling", "from": "b_", "to": "l_"},
+		"line": {"box": "l_fibre", "label": "line to the bowling hall", "start": {"plan": "foretag", "ip": "203.0.113.96"}},
+		"services": [
+			{"proto": "tcp", "port": 5160, "name": "booking list"},
+			{"proto": "tcp", "port": 5161, "name": "kiosk till"}
+		],
+		"devices": [
+			{"id": "l_fibre", "name": "Fibre box at the bowling hall", "kind": "fibrebox", "ports": ["lan"], "labels": {"lan": "network port"}},
+			{"id": "l_box", "name": "Tallnet R5 at the bowling hall", "kind": "nat_router", "model": "r5", "ports": ["wan", "lan1", "lan2", "lan3", "lan4"], "labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"}, "lan_label": "LAN ports", "lan": {"name": "Inside", "ip": "192.168.1.1", "mask": "255.255.255.0", "dhcp": {"first": "192.168.1.100", "last": "192.168.1.150"}}, "wan": {"ip": "203.0.113.96", "mask": "255.255.255.0", "gateway": "203.0.113.1"}, "dns": "198.51.100.53"},
+			{"id": "l_desk", "name": "Computer at the shoe counter", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}, "listens": [{"proto": "tcp", "port": 5160}]},
+			{"id": "l_lanes", "name": "Computer for the lanes", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "l_cam", "name": "Camera over lane 1", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "l_wall", "name": "Wall sockets at the bowling hall", "kind": "panel", "ports": ["s1", "s2", "k1", "k2"], "labels": {"s1": "left socket at the shoe counter", "s2": "right socket at the shoe counter", "k1": "left socket in the kiosk", "k2": "right socket in the kiosk"}, "pairs": {"s1": "k1", "s2": "k2"}},
+			{"id": "l_kiosk", "name": "Computer in the kiosk", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}, "listens": [{"proto": "tcp", "port": 5161}]},
+			{"id": "l_card", "name": "Card machine in the kiosk", "kind": "card", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "l_s8", "name": "Tallnet S8", "kind": "switch", "model": "s8", "vlan_name": "Inside", "port_count": 8, "label_prefix": "port ", "present": false},
+			{"id": "l_r5", "name": "Tallnet R5", "kind": "nat_router", "model": "r5", "ports": ["wan", "lan1", "lan2", "lan3", "lan4"], "labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"}, "lan_label": "LAN ports", "lan": {"name": "Inside", "ip": "192.168.0.1", "mask": "255.255.255.0"}, "dns": "198.51.100.53", "present": false},
+			{"id": "l_r8", "name": "Tallnet R8", "kind": "nat_router", "model": "r8", "ports": ["wan", "lan1", "lan2", "lan3", "lan4"], "labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"}, "lan_label": "LAN ports", "lan": {"name": "Inside", "ip": "192.168.1.1", "mask": "255.255.255.0"}, "dns": "198.51.100.53", "present": false},
+			{"id": "l_air", "name": "Tallnet W4", "kind": "nat_router", "model": "w4", "ports": ["wan", "lan1", "lan2", "lan3", "lan4", "air"], "labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4", "air": "wireless side"}, "lan_label": "LAN ports", "wireless": "air", "wireless_name": "tallnet", "lan": {"name": "", "ip": "192.168.5.1", "mask": "255.255.255.0"}, "dns": "198.51.100.53"},
+			{"id": "l_phone", "name": "Zeb's phone", "kind": "pc", "auto": true, "ports": ["wlan"], "labels": {"wlan": "wireless"}, "wireless": "wlan"}
+		],
+		"cables": [["l_air/air", "l_phone/wlan"]],
+		"needs": [
+			{"id": "card", "from": "l_card", "address": "198.51.100.80", "port": 443},
+			{"id": "list", "from": "l_kiosk", "to": "l_desk", "port": 5160},
+			{"id": "stock", "from": "l_desk", "to": "l_kiosk", "port": 5161},
+			{"id": "desk_net", "from": "l_desk", "address": "198.51.100.10", "port": 80},
+			{"id": "lanes_net", "from": "l_lanes", "address": "198.51.100.10", "port": 80},
+			{"id": "phone_net", "from": "l_phone", "address": "198.51.100.10", "port": 80}
+		],
+		"guest": "l_phone",
+		"own": ["l_desk", "l_kiosk", "l_lanes", "l_card"]
+	},
+	"letter": {
+		"name": "the flower shop",
+		"by_phone": true,
+		"follows": {"site": "florist", "from": "f_", "to": "h_"},
+		"line": {"box": "h_fibre", "label": "line to the flower shop", "start": {"plan": "foretag", "ip": "203.0.113.97"}},
+		"services": [],
+		"devices": [
+			{"id": "h_fibre", "name": "Fibre box at the flower shop", "kind": "fibrebox", "ports": ["lan"], "labels": {"lan": "network port"}},
+			{"id": "h_box", "name": "Tallnet R3 at the flower shop", "kind": "nat_router", "model": "r3", "ports": ["wan", "lan1", "lan2", "lan3", "lan4"], "labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"}, "lan_label": "LAN ports", "lan": {"name": "Inside", "ip": "192.168.1.1", "mask": "255.255.255.0", "dhcp": {"first": "192.168.1.100", "last": "192.168.1.150"}}, "wan": {"ip": "203.0.113.97", "mask": "255.255.255.0", "gateway": "203.0.113.1"}, "dns": "198.51.100.53"},
+			{"id": "h_till", "name": "Computer on the counter", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "h_card", "name": "Card machine at the flower shop", "kind": "card", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "h_back", "name": "Computer in the back room", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "h_r5", "name": "Tallnet R5", "kind": "nat_router", "model": "r5", "ports": ["wan", "lan1", "lan2", "lan3", "lan4"], "labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"}, "lan_label": "LAN ports", "lan": {"name": "Inside", "ip": "192.168.0.1", "mask": "255.255.255.0"}, "dns": "198.51.100.53", "present": false}
+		],
+		"cables": [],
+		"needs": [
+			{"id": "card", "from": "h_card", "address": "198.51.100.80", "port": 443},
+			{"id": "till", "from": "h_till", "address": "198.51.100.10", "port": 80},
+			{"id": "back", "from": "h_back", "address": "198.51.100.10", "port": 80}
+		],
+		"guest": "",
+		"own": []
+	},
+	"alone": {
+		"name": "the sewing machine shop",
+		"by_phone": true,
+		"follows": {"site": "sewing", "from": "sew_", "to": "a_"},
+		"lends": {"first": 100, "last": 250, "below": 150, "help": 200, "typed_from": 50},
+		"september": {"after": 14, "from": "2008-09-04", "to": "2008-09-19", "text": "Zeb put in a new printer for Gun-Britt, by himself. It isn't on this drawing. /Jocke"},
+		"line": {"box": "a_fibre", "label": "line to the sewing machine shop", "start": {"plan": "foretag", "ip": "203.0.113.98"}},
+		"services": [
+			{"proto": "tcp", "port": 5170, "name": "sales list"},
+			{"proto": "tcp", "port": 9100, "name": "printer"}
+		],
+		"devices": [
+			{"id": "a_fibre", "name": "Fibre box at the sewing machine shop", "kind": "fibrebox", "ports": ["lan"], "labels": {"lan": "network port"}},
+			{"id": "a_box", "name": "Tallnet R3 at the sewing machine shop", "kind": "nat_router", "model": "r3", "ports": ["wan", "lan1", "lan2", "lan3", "lan4"], "labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"}, "lan_label": "LAN ports", "lan": {"name": "Inside", "ip": "192.168.1.1", "mask": "255.255.255.0", "dhcp": {"first": "192.168.1.100", "last": "192.168.1.250"}}, "wan": {"ip": "203.0.113.98", "mask": "255.255.255.0", "gateway": "203.0.113.1"}, "dns": "198.51.100.53"},
+			{"id": "a_wall", "name": "Wall sockets at the sewing machine shop", "kind": "panel", "ports": ["s1", "s2", "v1", "v2"], "labels": {"s1": "socket marked 1 in the shop", "s2": "socket marked 2 in the shop", "v1": "socket marked 1 in the vault", "v2": "socket marked 2 in the vault"}, "pairs": {"s1": "v2", "s2": "v1"}},
+			{"id": "a_till", "name": "Till at the sewing machine shop", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}, "listens": [{"proto": "tcp", "port": 5170}]},
+			{"id": "a_card", "name": "Card machine at the sewing machine shop", "kind": "card", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "a_rose", "name": "Pattern computer", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "a_back", "name": "Gun-Britt's computer", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "a_s8", "name": "Tallnet S8 at the sewing machine shop", "kind": "switch", "model": "s8", "vlan_name": "Inside", "port_count": 8, "label_prefix": "port ", "present": false},
+			{"id": "a_print", "name": "Printer at the sewing machine shop", "kind": "pc", "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}, "ip": "192.168.1.200", "mask": "255.255.255.0", "gateway": "192.168.1.1", "dns": "198.51.100.53", "listens": [{"proto": "tcp", "port": 9100}]},
+			{"id": "a_temp", "name": "Laptop of the Christmas help", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}}
+		],
+		"cables": [],
+		"needs": [
+			{"id": "card", "from": "a_card", "address": "198.51.100.80", "port": 443},
+			{"id": "till", "from": "a_till", "address": "198.51.100.10", "port": 80},
+			{"id": "rose", "from": "a_rose", "address": "198.51.100.10", "port": 80},
+			{"id": "sales", "from": "a_back", "to": "a_till", "port": 5170},
+			{"id": "print_till", "from": "a_till", "to": "a_print", "port": 9100},
+			{"id": "print_rose", "from": "a_rose", "to": "a_print", "port": 9100},
+			{"id": "print_back", "from": "a_back", "to": "a_print", "port": 9100},
+			{"id": "temp_net", "from": "a_temp", "address": "198.51.100.10", "port": 80}
+		],
+		"guest": "",
+		"own": []
+	},
+	"mack": {
+		"name": "the petrol station and the car wash",
+		"by_phone": true,
+		"follows": {"site": "two", "from": "pump_", "to": "mk_", "names": {"pump_box": "mk_r", "pump_till": "mk_kent"}},
+		"after_monday": 2,
+		"minutes": {"kent": 1, "yard": 4, "new_numbers": 8, "open_for": 6},
+		"lends": {"first": 100, "last": 150},
+		"outer_later": "the address that it gets on INTERNET",
+		"either": "{one} or {apart}",
+		"line": {"box": "mk_fibre", "label": "line to the petrol station", "start": {"plan": "foretag", "ip": "203.0.113.99"}},
+		"services": [
+			{"proto": "tcp", "port": 5190, "name": "car wash sales"}
+		],
+		"devices": [
+			{"id": "mk_fibre", "name": "Fibre box at the petrol station", "kind": "fibrebox", "ports": ["lan"], "labels": {"lan": "network port"}},
+			{"id": "mk_r", "name": "Tallnet R3 at the petrol station", "kind": "nat_router", "model": "r3", "ports": ["wan", "lan1", "lan2", "lan3", "lan4"], "labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"}, "lan_label": "LAN ports", "lan": {"name": "Inside", "ip": "192.168.1.1", "mask": "255.255.255.0", "dhcp": {"first": "192.168.1.100", "last": "192.168.1.150"}}, "wan": {"ip": "203.0.113.99", "mask": "255.255.255.0", "gateway": "203.0.113.1"}, "dns": "198.51.100.53"},
+			{"id": "mk_pump", "name": "Card machine on the pump", "kind": "card", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "mk_kent", "name": "Kent's computer", "kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "mk_yard", "name": "Cable under the yard", "kind": "panel", "ports": ["p1", "w1"], "labels": {"p1": "wall socket at the petrol station", "w1": "wall socket in the car wash"}, "pairs": {"p1": "w1"}},
+			{"id": "mk_wash_r", "name": "Tallnet R3 in the car wash", "kind": "nat_router", "model": "r3", "ports": ["wan", "lan1", "lan2", "lan3", "lan4"], "labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"}, "lan_label": "LAN ports", "lan": {"name": "Inside", "ip": "192.168.1.1", "mask": "255.255.255.0", "dhcp": {"first": "192.168.1.101", "last": "192.168.1.150"}}, "dns": "198.51.100.53"},
+			{"id": "mk_wash_card", "name": "Card machine in the car wash", "kind": "card", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "mk_till", "name": "Till in the car wash", "kind": "pc", "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}, "ip": "192.168.1.100", "mask": "255.255.255.0", "gateway": "192.168.1.1", "dns": "198.51.100.53", "listens": [{"proto": "tcp", "port": 5190}]},
+			{"id": "mk_s8", "name": "Tallnet S8 in the car wash", "kind": "switch", "model": "s8", "vlan_name": "Inside", "port_count": 8, "label_prefix": "port ", "present": false}
+		],
+		"cables": [["mk_yard/w1", "mk_wash_r/wan"], ["mk_till/eth0", "mk_wash_r/lan1"], ["mk_wash_card/eth0", "mk_wash_r/lan2"]],
+		"needs": [
+			{"id": "pump", "from": "mk_pump", "address": "198.51.100.80", "port": 443},
+			{"id": "kent_net", "from": "mk_kent", "address": "198.51.100.10", "port": 80},
+			{"id": "wash_card", "from": "mk_wash_card", "address": "198.51.100.80", "port": 443},
+			{"id": "sales", "from": "mk_kent", "to": "mk_till", "port": 5190}
+		],
+		"guest": "",
+		"own": []
+	}
+}

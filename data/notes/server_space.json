@@ -1,0 +1,38 @@
+{
+	"id": "server_space",
+	"title": "Memory and disk: sharing it out",
+	"in_game": "A machine here is a computer that exists only as a program inside the server. It has its own memory, its own disk and its own address, and several of them share one server.\n\nThe server starts with 1024 MB of memory and 73 GB of disk. More can be fitted later.\n\nIt keeps a part of each for itself, and the rest is yours to share out. Each machine you make takes its share of both. The game simply adds them up. When what is left is too small for a new machine, you cannot make it.\n\nA machine that is stopped keeps its share, so that it can always be started again. You can change the memory and make the disk larger while the machine is off. You cannot make a disk smaller.\n\nThe server has two disks, but they do not add up. They are a mirror, and both hold the same. If one breaks, the other still has everything.",
+	"cisco": "",
+	"linux": {
+		"text": "On Linux you look at what the server has, and at what each machine has been given. A disk for a virtual machine is often just a large file. It has two sizes: the size the machine believes it has, and the space the file really takes.",
+		"commands": [
+			{
+				"cmd": "free -m",
+				"does": "Shows the server's memory in megabytes. The column available is the one to look at for something new."
+			},
+			{
+				"cmd": "df -h",
+				"does": "Shows how full each file system is."
+			},
+			{
+				"cmd": "virsh dominfo forum",
+				"does": "Shows basic facts about the virtual machine called forum."
+			},
+			{
+				"cmd": "qemu-img info forum.qcow2",
+				"does": "Shows both sizes of a disk file: what the machine sees, and what it takes up."
+			},
+			{
+				"cmd": "cat /proc/mdstat",
+				"does": "Shows the state of the mirror, when Linux itself runs it."
+			}
+		]
+	},
+	"left_out": "The game never promises more than there is. Real servers often do, and it is called overcommitting.\n\nMemory is only taken from the server when a machine first uses it. A disk file can start small and grow as it is filled. So a real server can promise more than it has, as long as not everybody wants their share at once. If they do, the server gets slow, or the disk fills up and the machines get errors.\n\nIn the game a stopped machine keeps its share of the memory. On a real server a stopped machine uses its disk but no memory.\n\nA real disk can be made smaller, but the system inside must be shrunk first, or data is lost. The game leaves that out.\n\nA mirror protects against a broken disk. It does not bring back a file somebody has deleted, because the deletion is written to both disks.",
+	"read_more": [
+		{
+			"title": "The manual page for qemu-img, which makes and changes disk files",
+			"url": "https://www.qemu.org/docs/master/tools/qemu-img.html"
+		}
+	]
+}

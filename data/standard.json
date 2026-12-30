@@ -1,0 +1,269 @@
+{
+	"who": "malin",
+	"order": ["sippbacken", "krakvilan", "lindvreten"],
+	"hours": {
+		"visit": 2,
+		"look": 1,
+		"day": 6,
+		"by_hand": 10,
+		"mend": 4
+	},
+	"start": {
+		"wan": "203.0.113.131",
+		"net": "192.168.10",
+		"first": 100,
+		"last": 200,
+		"tag": 30,
+		"hole": 6,
+		"alarm": 50,
+		"lift": 77
+	},
+	"network": {
+		"mask": "255.255.255.0",
+		"gateway": "203.0.113.1",
+		"visitors": "192.168.{number}.",
+		"visitors_name": "Visitors"
+	},
+	"outsiders": {
+		"alarm": "net:alarm_centre",
+		"lift": "net:lift_firm"
+	},
+	"ports": {
+		"alarm": 5200,
+		"lift": 8080
+	},
+	"wishes": {
+		"krakvilan": "open",
+		"lindvreten": "shut",
+		"sippbacken": "shut"
+	},
+	"checks": [
+		{"id": "net", "needs": ["office_net", "day_net"], "text": "The computers are on the internet"},
+		{"id": "medicine", "needs": ["medicine"], "text": "The office opens the medicine list"},
+		{"id": "print", "needs": ["print"], "text": "The office can print"},
+		{"id": "alarm", "needs": ["alarm"], "text": "The alarm centre gets in to the alarm box"},
+		{"id": "phone", "needs": ["phone_net"], "text": "Visitors are on the internet"},
+		{"id": "apart", "needs": [], "text": "Visitors can't reach the home's computers"},
+		{"id": "nobody", "needs": [], "text": "Nobody gets in who shouldn't"},
+		{"id": "lift", "needs": ["lift"], "text": "The lift firm gets in to the lift"}
+	],
+	"lines": {
+		"outside": {"before": "The router's internet number is ", "value": "{wan}", "after": ".", "same": "{who} types {wan} into the router at every home.", "look": "{who} reads the number on the fibre box at each home, and types in that one.", "leave": "{who} leaves the internet side of the router alone. On a new router it is empty.", "fact": "Mask {mask} and gateway {gateway} at every home."},
+		"inside": {"before": "The home is on {net}, and the router lends ", "value": "{first} to {last}", "after": ".", "same": "{who} sets the router to {net}, and to lend {first} to {last}, at every home.", "look": "{who} sets the router to {net}, and to lend only addresses that nobody has already.", "leave": "{who} leaves this alone. A new router is on 192.168.1, and lends 100 to 150."},
+		"visitors": {"before": "Visitors have a network, VLAN {tag}, in ", "value": "port {hole}", "after": " of the switch.", "same": "{who} puts port {hole} of the switch in network {tag}, at every home.", "look": "{who} finds the port of the visitors' box at each home, and puts it in network {tag}.", "leave": "{who} makes no network for visitors. Their box stays on the home's network."},
+		"apart": {"before": "Visitors get to ", "value": "the internet and nothing else", "after": ".", "same": "{who} shuts the way between visitors and the home's computers, everywhere.", "look": "{who} asks the manager of each home what visitors should get to, and does that.", "leave": "{who} shuts nothing. In a new router every network gets to every other."},
+		"alarm": {"before": "The alarm centre gets in, to the alarm box on ", "value": "{alarm}", "after": ".", "same": "{who} lets the alarm centre in to {net}.{alarm} at every home.", "look": "{who} reads the number on the alarm box at each home, and lets them in there.", "leave": "{who} lets no alarm centre in.", "fact": "The alarm centre comes in from {alarm_centre}, on port {alarm_port}."},
+		"lift": {"before": "The lift firm gets in, to the lift on ", "value": "{lift}", "after": ".", "same": "{who} lets the lift firm in to {net}.{lift} at every home.", "look": "{who} looks for a lift at each home, and lets the lift firm in if there is one.", "leave": "{who} lets no lift firm in.", "fact": "The lift firm comes in from {lift_firm}, on port {lift_port}."}
+	},
+	"tells": {
+		"begin": "{place}, with paper {version}. {hours}.",
+		"nothing": "Every line was crossed out, so I touched nothing.",
+		"all_in": "Everything on the paper went in as you wrote it.",
+		"went_in": "Lines {lines} went in as you wrote them.",
+		"went_in_one": "Line {lines} went in as you wrote it.",
+		"gone": "I removed what you have crossed out since last time.",
+		"look_inside_moved": "The {thing} has {number} typed in. At Sippbacken the router lends that number out, so here it lends from {first}.",
+		"look_visitors": "The visitors' box sits in port {hole} of the switch. I put that port in network {tag}.",
+		"look_visitors_moved": "The switch is an old S8 and holds one network. {port} was free on the router, so I moved the visitors' cable there. Now they have a network of their own.",
+		"look_visitors_router": "The visitors' box had no cable. I ran one to {port} on the router, and that is a network of its own now.",
+		"look_apart_open": "I asked the manager. Visitors want to print their photos, so I was told not to shut anything. I left the way to the home's computers open.",
+		"no_visitors": "There was no network for visitors here, so there was nothing to shut.",
+		"look_alarm": "The sticker on the alarm box says {value}. I let the alarm centre in to that.",
+		"look_lift_none": "I looked for a lift and found none. Everybody lives on the ground floor.",
+		"refused_switch": "Line {line} stopped at the switch. It is an old S8 and has no settings. I turned it over to be sure. I left it as it was.",
+		"refused_off": "Line {line} stopped. The router would not take {value}, since it has no network with that number in it. I left it as it was.",
+		"refused": "Line {line} stopped. The router said: {text} I left it as it was.",
+		"time": "I got as far as line {line}. After {hours} they wanted their office back, and they closed the door behind me.",
+		"tried": "When I tried it, this is what I saw.",
+		"tried_so_far": "What I had time for works.",
+		"tried_works": "Then I tried it all, and it works.",
+		"saw_net_empty": "The computers have no internet. The internet side of the router is empty.",
+		"saw_net_wrong": "The computers have no internet. The router has {value}, and the sticker on the fibre box says something else.",
+		"saw_net": "The {thing} has no internet.",
+		"saw_medicine_apart": "The office can't open the medicine list. The office computer has the number {from}, and the medicine computer has {to}.",
+		"saw_medicine": "The office can't open the medicine list.",
+		"saw_medicine_two": "The office can't open the medicine list. Both the medicine computer and the {thing} say that they are {value}.",
+		"saw_print_two": "I printed a page from the office, and nothing came out. Both the printer and the {thing} say that they are {value}.",
+		"saw_print_apart": "I printed a page from the office, and nothing came out. The printer has {to}, and the office has {from}.",
+		"saw_print": "I printed a page from the office, and nothing came out.",
+		"saw_alarm_other": "I called the alarm centre and asked them to try. They didn't get in. The router sends them to the {thing}.",
+		"saw_alarm_none": "I called the alarm centre and asked them to try. Nothing in the router lets them in.",
+		"saw_alarm": "I called the alarm centre and asked them to try. They didn't get in to the alarm box.",
+		"saw_phone": "My phone gets no internet on the visitors' wireless.",
+		"saw_phone_either": "My phone has no internet either, on the visitors' wireless.",
+		"saw_apart": "With my phone on the visitors' wireless I got in to the {thing}. Visitors shouldn't be able to.",
+		"saw_nobody": "I asked the lift firm to try too. There is no lift here, but they got in to the {thing}.",
+		"saw_nobody_other": "From the internet anybody gets in to the {thing}. Nobody should.",
+		"saw_nobody_alarm": "The alarm centre gets in to the {thing} as well, and that isn't for them."
+	},
+	"got_in": {
+		"apart": "A visitor's phone got in to the {thing}, and shouldn't.",
+		"cables": "A visitor's phone is on the same cables as the {thing}. With another address typed in it would get in, and it shouldn't.",
+		"no_answer": "What a visitor's phone sends gets in to the {thing}, and shouldn't. Only the answer is lost.",
+		"alarm": "The alarm centre got in to the {thing}, and shouldn't.",
+		"lift": "The lift firm got in to the {thing}, and shouldn't.",
+		"other": "A stranger on the internet got in to the {thing}, and shouldn't."
+	},
+	"plan": {
+		"sippbacken": {
+			"door": "two floors",
+			"rooms": [
+				{"id": "lift_room", "name": "the lift room", "box": [46, 84, 640, 764]},
+				{"id": "office", "name": "the office", "box": [706, 84, 800, 250]},
+				{"id": "day", "name": "the day room", "box": [706, 354, 800, 494]}
+			],
+			"things": {
+				"ha_fibre": {"look": "box", "room": "lift_room", "name": "the fibre box", "says": "The sticker on it says 203.0.113.131.", "at": {"box": [90, 132, 128, 50], "label": [234, 164]}},
+				"ha_box": {"look": "router", "room": "lift_room", "name": "the router", "says": "A Tallnet R8. It can have several networks.", "at": {"box": [90, 264, 330, 100], "label": [96, 252]}},
+				"ha_switch": {"look": "switch", "room": "lift_room", "name": "the S8V switch", "says": "A Tallnet S8V. The V is for VLAN: each port can belong to a network.", "at": {"box": [90, 520, 336, 62], "label": [340, 498]}},
+				"ha_alarm": {"look": "box", "room": "lift_room", "name": "the alarm box", "says": "Smoke and doors. 192.168.10.50 is typed in. The alarm centre comes in to it on port 5200.", "at": {"box": [100, 662, 128, 50], "label": [244, 680], "wide": 280}},
+				"ha_lift": {"look": "box", "room": "lift_room", "name": "the lift", "says": "Two floors. 192.168.10.77 is typed in. The lift firm reads its fault list on port 8080.", "at": {"box": [120, 776, 128, 50], "label": [264, 794], "wide": 280}},
+				"ha_office": {"look": "pc", "room": "office", "name": "office computer", "says": "The manager's computer. It asks the router for its number.", "at": {"box": [770, 134, 92, 66], "label": [878, 158]}},
+				"ha_print": {"look": "printer", "room": "office", "name": "the printer", "says": "192.168.10.20 is typed in.", "at": {"box": [1000, 250, 84, 56], "label": [1100, 274]}},
+				"ha_medicine": {"look": "pc", "room": "day", "name": "medicine computer", "says": "The medicine list. 192.168.10.30 is typed in, and the office reads the list on port 8080.", "at": {"box": [770, 430, 92, 66], "label": [878, 454]}},
+				"ha_day": {"look": "pc", "room": "day", "name": "day room computer", "says": "Cards, mostly. It asks the router for its number.", "at": {"box": [1160, 505, 92, 66], "label": [1268, 529]}},
+				"ha_air": {"look": "router", "room": "day", "name": "the visitors' box", "says": "A Tallnet W4, for the visitors' wireless. It only sends on what comes through its cable.", "at": {"box": [770, 690, 330, 100], "label": [776, 678]}},
+				"ha_phone": {"look": "phone", "room": "day", "name": "a visitor's phone", "says": "It belongs to somebody's grandchild.", "at": {"box": [1240, 690, 40, 64], "label": [1296, 716]}}
+			}
+		},
+		"krakvilan": {
+			"door": "one floor, no lift",
+			"rooms": [
+				{"id": "day", "name": "the day room", "box": [46, 84, 830, 334]},
+				{"id": "office", "name": "the office", "box": [46, 438, 830, 196]},
+				{"id": "medicine", "name": "the nurse's room", "box": [46, 654, 830, 194]},
+				{"id": "laundry", "name": "the laundry", "box": [896, 84, 610, 764]}
+			],
+			"things": {
+				"hb_fibre": {"look": "box", "room": "laundry", "name": "the fibre box", "says": "The sticker on it says 203.0.113.132.", "at": {"box": [1300, 132, 128, 50], "label": [1110, 164]}},
+				"hb_box": {"look": "router", "room": "laundry", "name": "the router", "says": "A Tallnet R8, the same as at Sippbacken. It came new, with nothing set.", "at": {"box": [1100, 290, 330, 100], "label": [1106, 278]}},
+				"hb_switch": {"look": "switch", "room": "laundry", "name": "the S8V switch", "says": "A Tallnet S8V, the same as at Sippbacken.", "at": {"box": [950, 540, 336, 62], "label": [1306, 562]}},
+				"hb_alarm": {"look": "box", "room": "laundry", "name": "the alarm box", "says": "It sits behind the tumble dryer. The sticker says 192.168.10.60.", "at": {"box": [1010, 740, 128, 50], "label": [1154, 758], "wide": 280}},
+				"hb_office": {"look": "pc", "room": "office", "name": "office computer", "says": "The manager's computer. It asks the router for its number.", "at": {"box": [112, 510, 92, 66], "label": [220, 534]}},
+				"hb_print": {"look": "printer", "room": "office", "name": "the printer", "says": "The manager printed its own page for us: 192.168.10.50, typed in.", "at": {"box": [480, 516, 84, 56], "label": [580, 540]}},
+				"hb_medicine": {"look": "pc", "room": "medicine", "name": "medicine computer", "says": "192.168.10.30 is typed in. The office reads the list on port 8080.", "at": {"box": [330, 716, 92, 66], "label": [438, 740]}},
+				"hb_day": {"look": "pc", "room": "day", "name": "day room computer", "says": "It asks the router for its number.", "at": {"box": [140, 150, 92, 66], "label": [248, 174]}},
+				"hb_air": {"look": "router", "room": "day", "name": "the visitors' box", "says": "A Tallnet W4 on top of the piano, for the visitors' wireless. It only sends on what comes through its cable.", "at": {"box": [500, 258, 330, 100], "label": [506, 246]}},
+				"hb_phone": {"look": "phone", "room": "day", "name": "a visitor's phone", "says": "It belongs to somebody's daughter, who wants to print her photos here.", "at": {"box": [150, 290, 40, 64], "label": [206, 316]}}
+			}
+		},
+		"lindvreten": {
+			"door": "one floor and a cellar, no lift",
+			"rooms": [
+				{"id": "cellar", "name": "the cellar", "box": [46, 84, 640, 764]},
+				{"id": "day", "name": "the day room", "box": [706, 84, 800, 494]},
+				{"id": "office", "name": "the office", "box": [706, 598, 800, 250]}
+			],
+			"things": {
+				"hc_fibre": {"look": "box", "room": "cellar", "name": "the fibre box", "says": "The sticker on it says 203.0.113.133.", "at": {"box": [90, 132, 128, 50], "label": [234, 164]}},
+				"hc_box": {"look": "router", "room": "cellar", "name": "the router", "says": "A Tallnet R8, the same as at Sippbacken. It came new, with nothing set.", "at": {"box": [90, 264, 330, 100], "label": [96, 252]}},
+				"hc_switch": {"look": "switch", "closed": true, "room": "cellar", "name": "the old S8 switch", "says": "A Tallnet S8, without the V. All eight ports are one network, and it has no settings.", "at": {"box": [90, 520, 336, 62], "label": [340, 498]}},
+				"hc_alarm": {"look": "box", "room": "cellar", "name": "the alarm box", "says": "The sticker says 192.168.10.50.", "at": {"box": [120, 716, 128, 50], "label": [264, 734], "wide": 280}},
+				"hc_office": {"look": "pc", "room": "office", "name": "office computer", "says": "The manager's computer. It asks the router for its number.", "at": {"box": [770, 648, 92, 66], "label": [878, 672]}},
+				"hc_print": {"look": "printer", "room": "office", "name": "the printer", "says": "Somebody has typed in 192.168.10.101. The manager doesn't know who.", "at": {"box": [1000, 764, 84, 56], "label": [1100, 788]}},
+				"hc_medicine": {"look": "pc", "room": "day", "name": "medicine computer", "says": "192.168.10.77 is typed in. The office reads the list on port 8080.", "at": {"box": [770, 150, 92, 66], "label": [878, 174]}},
+				"hc_day": {"look": "pc", "room": "day", "name": "day room computer", "says": "It asks the router for its number.", "at": {"box": [770, 400, 92, 66], "label": [878, 424]}},
+				"hc_air": {"look": "router", "room": "day", "name": "the visitors' box", "says": "A Tallnet W4 in the window, for the visitors' wireless. It only sends on what comes through its cable.", "at": {"box": [1150, 250, 330, 100], "label": [1156, 238]}},
+				"hc_phone": {"look": "phone", "room": "day", "name": "a visitor's phone", "says": "Somebody's brother has it with him. He comes on Sundays.", "at": {"box": [1240, 456, 40, 64], "label": [1296, 482]}}
+			}
+		}
+	},
+	"things": {
+		"office": "office computer",
+		"day": "day room computer",
+		"medicine": "medicine computer",
+		"print": "printer",
+		"alarm": "alarm box",
+		"lift": "lift",
+		"phone": "phone",
+		"air": "visitors' box",
+		"box": "router"
+	},
+	"sheet": {
+		"title": "How we do it",
+		"tab_paper": "The paper",
+		"heading": "How it's done at Sippbacken",
+		"intro": "Sippbacken is a care home, and you set up its network yourself. The people who run it have two more homes. Write down how it is done, and {who} does it there.",
+		"how": "Click a line, then one of the three beside it. Click a home's name at the top to see its drawing.",
+		"next": "Paper {version} is written out. Send {who} to a home with it: the buttons are to the right. You can also change a line and write it out again.",
+		"had_all": "There is nowhere left to go with paper {version}. Change a line, and it becomes paper {next}.",
+		"price": "½ hour",
+		"price_none": "0 hours",
+		"takes": "A visit with this paper: {hours}.",
+		"takes_at": "A visit to {place}: {hours}.",
+		"day": "Each home lends us its office for {day}.",
+		"boxes": "Each box is half an hour: one for the drive, one for trying it all, and one for each line that is looked up.",
+		"same": "the same everywhere",
+		"look": "look it up there",
+		"leave": "leave it out",
+		"undecided": "Not decided yet.",
+		"write": "Write it out",
+		"write_again": "Write it out again, as paper {version}",
+		"left_one": "One line is not decided yet.",
+		"left": "{count} lines are not decided yet.",
+		"paper": "Paper {version}",
+		"never": "Nobody has been there yet.",
+		"yours_short": "Yours. It works.",
+		"yours": "You did this one yourself. The paper describes how.",
+		"send": "Send {who} with paper {version}",
+		"send_to": "Send {who} to {place}",
+		"not_written": "You have changed the paper. Write it out again first.",
+		"back_of_it": "On the back of the paper, in {who}'s hand",
+		"again": "Read what {who} wrote",
+		"still_one": "Line {lines} is still to do.",
+		"still": "Lines {lines} are still to do.",
+		"not_yet": ": not done yet",
+		"go": "Go there and do it yourself",
+		"mend": "Go there and mend it yourself",
+		"back": "Back to our office",
+		"there": "You are at {place}. Click the router to set it, and the switch if it has settings. Drag from one port to another to move a cable.",
+		"there_again": "Click the router to set it. Drag from one port to another to move a cable.",
+		"cable": "This cable goes to {thing}. Drag from here to another port to move it.",
+		"not_there": "You can only move a cable in the home you are at.",
+		"tab_here": "{place}, you are here",
+		"elsewhere": "You are at {place}. From there you can only look at this home.",
+		"paper_away": "You have the paper with you at {place}. You can read it, and change it when you are back at our office.",
+		"no_paper": "Write out the paper first.",
+		"had_it": "{who} has been here with paper {version}. Change a line on it first.",
+		"works": "Everything works.",
+		"faults_one": "One thing doesn't work.",
+		"faults": "{count} things don't work.",
+		"had": "Paper {version}",
+		"here": "{done}. {hours} here.",
+		"by_hand": "By hand",
+		"had_hand": "Paper {version}, then by hand",
+		"why": "Why?",
+		"hours_one": "1 hour",
+		"hours": "{count} hours",
+		"hours_half": "{count}½ hours",
+		"half": "half an hour",
+		"and": "and",
+		"total": "So far {hours}. Both by hand would take {by_hand}.",
+		"ask": "Click a thing on the drawing to hear about it.",
+		"over": "All three homes do what they should. The two new ones took {hours} together. Doing both by hand takes {by_hand}."
+	},
+	"desk": {
+		"use": "Look at the paper",
+		"heading": "How we do it",
+		"lies": "A paper lies on your desk: How we do it.",
+		"taken": "There is a cable in both of those ports. Pull one of them out first.",
+		"same_box": "Both ends of the cable would be in the same box.",
+		"card": {
+			"write": "Choose what {who} does with each line, and write it out.",
+			"send": "Send {who} to a home with paper {version}.",
+			"change": "There is nowhere left to go with paper {version}. Change a line, and write it out again.",
+			"over": "All three homes do what they should.",
+			"there_task": "Set up {place} by hand",
+			"there": "Click the router or the switch on the drawing. When nothing on the list has a cross, click \"Back to our office\".",
+			"there_page": "Set what {place} needs on this page, and close it to get back to the drawing.",
+			"there_away": "You haven't finished with {place}. Click the paper on your desk to go on. To leave it as it is, click the paper and then \"Back to our office\".",
+			"say": "I've never been to those homes. When you or {who} have been to one, there's a list beside its drawing. Click Why? by a cross, and you see where it stops.",
+			"say_there": "Take the list beside the drawing from the top. Click Why? by the first cross, and you see where it stops. Put that right, and look at the list again.",
+			"say_done": "Nothing on the list has a cross, so you are done there. Click \"Back to our office\" beside the drawing.",
+			"note": "mask  {mask}\ngateway  {gateway}\n\nalarm centre\n{alarm_centre}\nport  {alarm_port}"
+		}
+	},
+	"drawing": {
+		"own_net": "network {tag}"
+	}
+}

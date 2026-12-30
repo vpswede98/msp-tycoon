@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://game/materials/shaders/wood.gdshader" id="1"]
+
+[resource]
+resource_name = "ShopTeakBare"
+shader = ExtResource("1")
+shader_parameter/base = Color(0.5804, 0.4745, 0.3608, 1)
+shader_parameter/roughness = 0.8
+shader_parameter/grain = Color(0.4314, 0.3333, 0.2235, 1)
+shader_parameter/varnish = 0.1

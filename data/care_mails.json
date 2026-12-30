@@ -1,0 +1,40 @@
+{
+	"after": {"micke_shut": "14:40", "micke_shut_home": "10:15", "micke_shut_all": "14:40"},
+	"book": {
+		"visit": "Kvarnbackens Tandvård, the evening with Corvane, invoice no. {number}",
+		"copy": "Kvarnbackens Tandvård, a copy of the patient records, invoice no. {number}",
+		"alone": "Kvarnbackens Tandvård, the X-ray computer, invoice no. {number}",
+		"night": "Kvarnbackens Tandvård, 11 hours on a Friday night, invoice no. {number}",
+		"night_included": "Kvarnbackens Tandvård, the Friday night: {hours} hours, included",
+		"month_unpaid": "Kvarnbackens Tandvård, {next_month}: not paid, because of the lost records",
+		"month_back": "Kvarnbackens Tandvård, {last_month}: paid back, because of the lost records",
+		"month": "Kvarnbackens Tandvård, the copies on our server, {month}"
+	},
+	"calendar": {
+		"paid": "Eva pays invoice no. {number}",
+		"drives": "Stellan Brodin is at the clinic in the morning",
+		"sent": "{who} goes to {place}",
+		"note_sent": "{who} to {place}",
+		"note_updates": "updates {at}",
+		"updates": "the computers update by themselves"
+	},
+	"places": {"care_school": "the school", "care_mill": "the sawmill", "rest_school": "the school", "rest_mill": "the sawmill"},
+	"days": {
+		"care_paid": "Eva has paid invoice no. {number}. {amount}, in the cash book.",
+		"care_not_paid": "The clinic has not paid for its copies this month. No copy has got to our server since the last bill.",
+		"care_unpaid": "Eva hasn't paid the clinic's bill for {why}, because of the lost records.",
+		"care_unpaid_back": "Eva hasn't paid the clinic's bill for {why}, because of the lost records. We have paid back the {amount} she paid for {back}.",
+		"copy_missed": "The copy at the clinic was not made. {why}",
+		"copy_missed_off": "The copy at the clinic was not made. The reception computer was switched off at the time.",
+		"copy_where": "Open Copies on Birgitta's computer to see the last copy and what stops the next one.",
+		"eva_drove": "Stellan Brodin has been to the clinic. There is a mail from Eva.",
+		"micke_shut": "Micke has written. He can't get in from work.",
+		"micke_shut_home": "Micke has written. He can't get in from home.",
+		"micke_shut_all": "Micke has written. He can't get in from anywhere.",
+		"micke_in_again": "Micke can get in to his machine again.",
+		"tomas_no_copy": "Tomas has written. There was no copy last night.",
+		"tomas_copy_back": "Tomas has his copy again.",
+		"rolf_box_gone": "The saw at Grönåsen started at seven. There is a mail from Rolf.",
+		"updates_ran": "The planned updates have run. The list in our office says how it went on each computer."
+	}
+}

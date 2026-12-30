@@ -1,0 +1,809 @@
+{
+	"order": ["florist", "driving", "bowling", "sewing", "two"],
+	"autumn": ["league"],
+	"autumn_b": ["letter"],
+	"autumn_c": ["alone"],
+	"autumn_d": ["mack"],
+	"calls": {
+		"florist": {
+			"place": "the flower shop",
+			"title": "Häggs Blommor",
+			"bill_name": "Häggs Blommor",
+			"customer": "Ros-Marie Hägg",
+			"called": "ros-marie",
+			"most": 2,
+			"best": 1,
+			"rooms": [{"id": "shop", "name": "the shop", "box": [56, 84, 960, 764]}, {"id": "back", "name": "the back room", "box": [1052, 200, 450, 460]}],
+			"wants": {"how": "call", "event": "customer_calls", "called": "Ros-Marie", "lines": ["Hello, this is Ros-Marie at Häggs, the flower shop. I got this number from Eva at the dentist's.", "The card machine says no contact, and the computer on the counter has no internet. It's been like that since the weekend. The bank sent me that card machine last week, so it must be broken. Can somebody come and throw it out?"], "again_lines": ["Hello, it's Ros-Marie at Häggs again, the flower shop.", "My nephew has had a go at it, but the card machine says no contact, and the computer on the counter has no internet. The bank sent me that card machine not long ago, so it must be broken. Can somebody come and throw it out?"], "answer": "Don't throw anything out yet. We'll send somebody.", "you": "You have your first job. Häggs, the flower shop. The card machine has no contact.", "zeb": "now? ok. i just have to find my helmet. ill call you when im there"},
+			"intro": [
+				"hi its zeb. im at the flower shop, häggs. it smells like a funeral in here",
+				"its like she said, no contact on the card machine and no internet on the counter. people have to go to the cash machine and most of them dont come back",
+				"she still wants me to put the card machine in the bin",
+				"there is a box on the wall behind the counter with cables in it. it has four holes in a row and one by itself. she has painted over the words, but there is a little globe by the one by itself, so thats for the internet"
+			],
+			"start": ["f_box", "f_card", "f_till"],
+			"things": {
+				"f_fibre": {"look": "box", "room": "shop", "name": "the fibre box on the wall", "says": "gästrike stadsnät, and a number. it has one hole. the lamp that says fibre is green",
+					"at": {"box": [90, 130, 128, 50], "label": [234, 162]}},
+				"f_box": {"look": "router", "room": "shop", "name": "the box behind the counter", "says": "tallnet r3. she has painted over the words by the holes, but i scratched it off. the one by itself says INTERNET, and the four in a row say LAN 1 to LAN 4",
+					"before": {"wan": "the hole by itself", "lan1": "the first of the four", "lan2": "the second of the four", "lan3": "the third of the four", "lan4": "the last of the four"},
+					"at": {"box": [470, 300, 330, 100], "label": [470, 288]}},
+				"f_till": {"look": "pc", "room": "shop", "name": "the computer on the counter", "says": "its beige. there is a note on it that says ORDERS HERE and one that says NOT HERE",
+					"at": {"box": [130, 620, 92, 66], "label": [238, 644]}},
+				"f_card": {"look": "card", "room": "shop", "name": "the card machine", "says": "a sticker from the bank. it says ready for use, and then somebody has written a question mark",
+					"at": {"box": [650, 620, 54, 74], "label": [722, 644]}},
+				"f_back": {"look": "pc", "room": "back", "name": "the computer in the back room", "says": "nothing. there is pollen all over it",
+					"at": {"box": [1130, 330, 92, 66], "label": [1238, 354]}}
+			},
+			"customer_asks": {
+				"since": {"you": "When did it stop?", "answer": "it was dead when she opened after the weekend. on saturday it worked, she sold forty roses to one guy"},
+				"changed": {"you": "Did she do anything here before it stopped?", "answer": "she painted the wall on sunday. thats why its so green. she took all the cables out first and put them back when it was dry. she says that she was very careful and every hole that had a cable has one"},
+				"need": {"you": "What has to work?", "answer": "the card machine first. then the computer on the counter and the one in the back room, because the orders for the weddings come by mail"}
+			},
+			"needs": {
+				"card": {"name": "the card machine", "ok": "the card machine works. she just sold a cactus to an old man and it said approved", "off": "the card machine still says no contact", "gone": "now the card machine says no contact"},
+				"till": {"name": "the internet on the counter", "ok": "the computer on the counter has internet", "off": "there is no internet on the computer on the counter", "gone": "now the internet is gone on the counter"},
+				"back": {"name": "the internet in the back room", "ok": "the one in the back room has internet too. 31 new mails, she says oh no", "off": "there is no internet in the back room", "gone": "now the internet is gone in the back room"}
+			},
+			"ends_it": "ros-marie says thank you, to both of us. can i go home now",
+			"works": ["everything works now. so it was never the card machine", "now she wants to take the box down and paint behind it too, like the rest of the wall on sunday. i said no more painting"],
+			"notices": [
+				"ros-marie has put a sign on the door, back soon. there is an old man outside reading it",
+				"she asks if you know what it is, or if we just try things. now she is telling the driving school about it on the phone",
+				"she has gone out to the old man"
+			],
+			"thanks": ["she gave me a cactus", "i drew where everything goes on the back of a receipt and taped it up by the box"]
+		},
+		"driving": {
+			"place": "the driving school",
+			"title": "Frids Trafikskola",
+			"bill_name": "Frids Trafikskola",
+			"customer": "Lars-Åke Frid",
+			"called": "lars-åke",
+			"most": 3,
+			"best": 2,
+			"rooms": [{"id": "office", "name": "the office", "box": [46, 84, 872, 764]}, {"id": "theory", "name": "the theory room", "box": [954, 120, 548, 640]}],
+			"fixes": [["d_print/eth0", "d_switch/5"]],
+			"wants": {"how": "mail", "event": "asked_lars_ake", "called": "Lars-Åke", "subject": "The new computer", "lines": ["Hello,", "Ros-Marie at the flower shop gave me your mail address.", "Last week I bought a printer and a computer from a firm that has closed. The printer does nothing, and the new computer has no internet. The old ones work, so I haven't touched them. I would like somebody to come and look.", "Lars-Åke Frid\nFrids Trafikskola"], "you": "Frids, the driving school. They have a new printer that does nothing, and a new computer without internet.", "zeb": "ok. is it the one with the dog. ill call you from there", "first": "Read the mail from Lars-Åke first, so that you know what to tell Zeb.", "reply": {"id": "come", "button": "Answer: we'll send someone to look", "lines": ["Hello Lars-Åke,", "Our technician Zeb will come and look at them.", "{firm}"]}},
+			"intro": [
+				"its zeb. im at frids, the driving school. he has a dog that sits in the back seat when people have lessons",
+				"the printer did nothing when i came, because there was no network cable in it. so i put one in without asking, port 5. i can do that now",
+				"now it prints, but only from theory computer 2. and that one has no internet. the other two have internet but cant print. its like they have to choose",
+				"lars-åke says that number 2 takes the printer so the others cant have it. he wants me to take that computer out"
+			],
+			"start": ["d_switch", "d_desk", "d_one", "d_two", "d_print"],
+			"things": {
+				"d_fibre": {"look": "box", "room": "office", "name": "the fibre box", "says": "gästrike stadsnät. the lamp that says fibre is green",
+					"at": {"box": [90, 130, 128, 50], "label": [234, 162]}},
+				"d_box": {"look": "router", "room": "office", "name": "the tallnet r3", "says": "tallnet r3. INTERNET, and LAN 1 to LAN 4",
+					"at": {"box": [90, 240, 330, 100], "label": [150, 228]}},
+				"d_switch": {"look": "switch", "room": "office", "name": "the tallnet s8", "says": "tallnet s8. port 1 to 8. it has a dog hair on every side",
+					"at": {"box": [90, 436, 336, 62], "label": [442, 458]}},
+				"d_desk": {"look": "pc", "room": "office", "name": "lars-åkes computer", "says": "a sticker with a moose on it",
+					"at": {"box": [130, 640, 92, 66], "label": [238, 664]}},
+				"d_print": {"look": "printer", "room": "office", "name": "the printer", "says": "a sticker with property of gävle husförmedling ab. thats somebody else",
+					"at": {"box": [570, 640, 94, 70], "label": [682, 664]}},
+				"d_one": {"look": "pc", "room": "theory", "name": "theory computer 1", "says": "a 1 on a piece of tape",
+					"at": {"box": [1010, 190, 92, 66], "label": [1118, 214]}},
+				"d_two": {"look": "pc", "room": "theory", "name": "theory computer 2", "says": "a 2 on a piece of tape. under the tape it says property of gävle husförmedling ab, same as on the printer",
+					"at": {"box": [1010, 520, 92, 66], "label": [1118, 544]}}
+			},
+			"customer_asks": {
+				"since": {"you": "How long has it been like that?", "answer": "since last week. thats when he got number 2 and the printer"},
+				"changed": {"you": "Where did computer 2 and the printer come from?", "answer": "an estate agent in gävle that closed. he bought the computer and the printer together, 600 kr. he says that they worked perfectly there"},
+				"need": {"you": "What has to work?", "answer": "all three have to get out on the internet, because the theory tests are there. and all three have to print, because people want to see on paper what they got wrong"}
+			},
+			"needs": {
+				"desk_net": {"name": "the internet on lars-åkes computer", "ok": "lars-åkes computer has internet", "off": "lars-åkes computer has no internet", "gone": "now the internet is gone on lars-åkes computer"},
+				"one_net": {"name": "the internet on theory computer 1", "ok": "theory computer 1 has internet", "off": "theory computer 1 has no internet", "gone": "now the internet is gone on theory computer 1"},
+				"two_net": {"name": "the internet on theory computer 2", "ok": "theory computer 2 has internet. the test page opens, the first question is about a roundabout", "off": "theory computer 2 has no internet", "gone": "now the internet is gone on theory computer 2"},
+				"desk_print": {"name": "printing from lars-åkes computer", "ok": "lars-åkes computer prints", "off": "lars-åkes computer cant print", "gone": "now lars-åkes computer cant print"},
+				"one_print": {"name": "printing from theory computer 1", "ok": "theory computer 1 prints", "off": "theory computer 1 cant print", "gone": "now theory computer 1 cant print"},
+				"two_print": {"name": "printing from theory computer 2", "ok": "theory computer 2 prints", "off": "theory computer 2 cant print", "gone": "now theory computer 2 cant print"}
+			},
+			"ends_it": "lars-åke says that the next theory test can start. so can i go home",
+			"works": ["all three have internet and all three print. the new ones came from a firm in gävle, and in their heads they were still there", "lars-åke says that he knew it wasnt the computer"],
+			"notices": [
+				"there are two people here who should have started a theory test ten minutes ago. they are looking at me",
+				"lars-åke asks if the one on the phone has a licence for this. he bowls with conny at the bowling hall on thursdays, he says",
+				"one of them went home. he was going to do the test for the third time anyway"
+			],
+			"heard": "ros-marie at the flower shop has told him that we tried one thing after another. so he only pays for {hours} h, he said that to jocke",
+			"thanks": ["he says i get a discount when i turn 18. thats in two years", "ill tape the drawing up inside the cupboard"]
+		},
+		"bowling": {
+			"place": "the bowling hall",
+			"title": "Eks Bowling",
+			"bill_name": "Eks Bowling",
+			"customer": "Conny Ek",
+			"called": "conny",
+			"most": 3,
+			"best": 2,
+			"rooms": [{"id": "desk", "name": "the shoe counter", "box": [46, 84, 886, 764]}, {"id": "kiosk", "name": "the kiosk, past the lanes", "box": [952, 84, 554, 764]}],
+			"wants": {"how": "call", "event": "customer_calls", "called": "Conny", "lines": ["Conny Ek, Eks Bowling. Lars-Åke at the driving school bowls here on Thursdays, and he says that you have a boy with a moped who is good with cables.", "Nothing is broken. I have bought a card machine for the kiosk, and there is nowhere to plug it in. The stadsnät wants money every month for one more internet line. I don't sell that many hot dogs."], "answer": "There may be a cheaper way. We'll send somebody.", "you": "Eks Bowling. Conny has a new card machine and nowhere to plug it in.", "zeb": "the bowling hall? ok, im already on my moped. ill call when ive found the kiosk"},
+			"intro": [
+				"its zeb, at the bowling hall. the kiosk is on the other side of six lanes, and there is only one cable over there. its in the kiosk computer, so there is nowhere to plug in the card machine",
+				"the stadsnät wants {line} kr a month for a second line. conny has worked out how many hot dogs that is",
+				"jocke put two boxes in my bag. a tallnet s8, {s8} kr, and a tallnet r5, {r5} kr. what i dont use goes back to him. or maybe we dont need any. you decide"
+			],
+			"start": ["b_card", "b_kiosk", "b_box", "b_wall_k"],
+			"brings": {"s8": "b_s8", "r5": "b_r5"},
+			"things": {
+				"b_fibre": {"look": "box", "room": "desk", "name": "the fibre box", "says": "gästrike stadsnät. the lamp that says fibre is green",
+					"at": {"box": [90, 122, 128, 50], "label": [234, 154]}},
+				"b_box": {"look": "router", "room": "desk", "name": "the box at the shoe counter", "says": "tallnet r5. INTERNET, and LAN 1 to LAN 4. it stands on a pair of shoes in size 47",
+					"at": {"box": [90, 236, 330, 100], "label": [150, 224]}},
+				"b_desk": {"look": "pc", "room": "desk", "name": "the computer at the shoe counter", "says": "a list of who has which lane, with coffee on it",
+					"at": {"box": [130, 440, 92, 66], "label": [238, 464]}},
+				"b_lanes": {"look": "pc", "room": "desk", "name": "the computer for the lanes", "says": "DO NOT TOUCH. its the one that counts the pins",
+					"at": {"box": [600, 640, 92, 66], "label": [708, 664]}},
+				"b_cam": {"look": "camera", "room": "desk", "name": "the camera over lane 1", "says": "LIVE FROM LANE 1. conny says that people could watch the league on the internet. the picture went black in 2005 and nobody has said anything",
+					"at": {"box": [555, 460, 74, 52], "label": [644, 482]}},
+				"b_wall_s": {"look": "wall", "device": "b_wall", "ports": ["s1", "s2"], "room": "desk", "name": "the wall sockets at the shoe counter", "says": "two holes with a cover. somebody has written KIOSK on it",
+					"at": {"box": [548, 330, 122, 58], "label": [684, 358]}},
+				"b_wall_k": {"look": "wall", "device": "b_wall", "ports": ["k1", "k2"], "room": "kiosk", "name": "the wall sockets in the kiosk", "says": "two holes with a cover. its behind the ketchup",
+					"at": {"box": [985, 330, 122, 58], "label": [1122, 366]}},
+				"b_kiosk": {"look": "pc", "room": "kiosk", "name": "the kiosk computer", "says": "a price list for hot dogs. from 2003",
+					"at": {"box": [1170, 136, 92, 66], "label": [1278, 160]}},
+				"b_card": {"look": "card", "room": "kiosk", "name": "the card machine", "says": "nothing, it still has plastic on it",
+					"at": {"box": [1180, 430, 54, 74], "label": [1250, 454]}},
+				"b_s8": {"look": "switch", "box": "s8", "room": "kiosk", "name": "the tallnet s8", "says": "tallnet s8. port 1 to 8. on the carton it says that its for people who need more ports",
+					"at_in": {"desk": {"box": [90, 650, 336, 62], "label": [100, 638]}, "kiosk": {"box": [968, 560, 336, 62], "label": [1320, 582]}}},
+				"b_r5": {"look": "router", "box": "r5", "room": "kiosk", "name": "the tallnet r5", "says": "tallnet r5. INTERNET, and LAN 1 to LAN 4. the same as the one at the shoe counter, but without shoes under it",
+					"at_in": {"desk": {"box": [90, 744, 330, 100], "label": [150, 732]}, "kiosk": {"box": [968, 690, 330, 100], "label": [1312, 778]}}}
+			},
+			"customer_asks": {
+				"need": {"you": "What has to work?", "answer": "the card machine. and the kiosk computer still has to open the booking list, thats on the computer at the shoe counter. and at the shoe counter he has to see what the kiosk has sold"},
+				"later": {"you": "Is he getting anything more for the kiosk?", "answer": "he wants one more till there later, and a screen with the menu. so two more things, he says"},
+				"dig": {"you": "Can we pull a new cable to the kiosk?", "answer": "conny says no. it would have to go under all six bowling lanes, and he doesnt want to take the floor up for a card machine"}
+			},
+			"needs": {
+				"card": {"name": "the card machine", "ok": "the card machine works. i bought a hot dog with it", "off": "the card machine says no contact", "gone": "now the card machine says no contact"},
+				"list": {"name": "the booking list in the kiosk", "ok": "the kiosk computer opens the booking list", "off": "the kiosk computer cant open the booking list", "gone": "now the kiosk computer cant open the booking list"},
+				"stock": {"name": "the kiosk sales at the shoe counter", "ok": "conny sees what the kiosk has sold from the shoe counter", "off": "conny cant see from the shoe counter what the kiosk has sold", "gone": "now conny cant see from the shoe counter what the kiosk has sold"},
+				"desk_net": {"name": "the internet at the shoe counter", "ok": "the shoe counter has internet", "off": "the shoe counter has no internet", "gone": "now the internet is gone at the shoe counter"},
+				"lanes_net": {"name": "the internet on the computer for the lanes", "ok": "the computer for the lanes has internet", "off": "the computer for the lanes has no internet", "gone": "now the internet is gone on the computer for the lanes"}
+			},
+			"ends_it": "conny is happy. are we done, can i go home",
+			"works": ["so now everything he uses still works, and the new one too"],
+			"works_ways": {
+				"none": "and he didnt have to buy anything. he is really happy. he asked if thats allowed",
+				"s8": "{s8} kr once, not {line} every month. he said a word about the stadsnät that i wont say on the phone",
+				"idle": "but the tallnet s8 only sits between two cables now, so we dont need it. conny pays {s8} kr for it if i leave it here", "other": "conny asks what the boxes cost him. i said its on the bill"
+			},
+			"notices": [
+				"the ones on lane 4 have stopped bowling to look at what im doing",
+				"conny says that if we just try things he can do that himself",
+				"he has gone to fetch coffee. he didnt ask if i wanted any"
+			],
+			"heard": "lars-åke has told conny that we try one thing after another. so conny only pays for {hours} h this time, he said that to jocke",
+			"thanks": ["i got to bowl one round. 61. dont tell robin"],
+			"thanks_later": {
+				"free": "there are {free} free ports in the kiosk now. he wants another till and a screen with the menu later, and they just go in there",
+				"full": "there is no free port in the kiosk now. he wants another till and a screen with the menu later, and then he has to buy a box with more holes. i told him, and he said that later is a long time from now"
+			}
+		},
+		"sewing": {
+			"place": "the sewing machine shop",
+			"title": "Tingvalls Symaskiner",
+			"bill_name": "Tingvalls Symaskiner",
+			"customer": "Gun-Britt Tingvall",
+			"called": "gun-britt",
+			"most": 4,
+			"best": 0,
+			"on_paper": true,
+			"reads_as": [["s1", "v1"], ["s2", "v2"]],
+			"rooms": [{"id": "shop", "name": "the shop", "box": [24, 84, 836, 754]}, {"id": "vault", "name": "the vault", "box": [920, 84, 586, 644], "stone": [864, 84, 52, 644]}],
+			"wants": {"how": "note", "event": "customer_note", "called": "Gun-Britt", "lines": ["To the computer people,", "I came by, but nobody was in. I sew the shirts for the bowling hall, and Conny says that you clean up after you.", "I sell sewing machines, and I'm moving into the old bank on the corner. Somebody has to tell me where the computers can stand and where the cables go. The van with my things comes the day after somebody has been here, and not before.", "Gun-Britt Tingvall\nTingvalls Symaskiner"], "you": "Gun-Britt with the sewing machines. She's moving into the old bank, and she wants to know where the cables go.", "zeb": "the one with the vault? ok. ill call you when im inside", "first": "Read the note from Gun-Britt first, so that you know what to tell Zeb."},
+			"intro": [
+				"its zeb, in the old bank on the corner. its empty, it echoes",
+				"she has put tape on the floor where everything goes. the till, the card machine and a computer that draws roses for the sewing machines go in the shop. her own computer goes in the vault. a real one, the door is as thick as me",
+				"the fibre comes out in the vault. between the vault and the shop there is half a metre of concrete, and two sockets in the wall on each side. it says 1 and 2 on both sides",
+				"her old box comes along, a tallnet r3. and jocke gave me a tallnet s8, its {s8} kr if she needs it. you have to say which room they go in",
+				"can you draw all of it first. then i take the drawing with me, and tomorrow i put everything in like it says"
+			],
+			"start": ["sew_fibre", "sew_box", "sew_wall_v", "sew_wall_s", "sew_till", "sew_card", "sew_rose", "sew_back"],
+			"brings": {"s8": "sew_s8"},
+			"things": {
+				"sew_fibre": {"look": "box", "room": "vault", "name": "the fibre box", "says": "gästrike stadsnät. the lamp that says fibre is green already",
+					"at": {"box": [984, 136, 112, 42], "label": [1110, 164]}},
+				"sew_box": {"look": "router", "room": "", "name": "the tallnet r3", "says": "tallnet r3. INTERNET, and LAN 1 to LAN 4. there is a needle stuck in the side",
+					"at_in": {"": {"box": [936, 746, 330, 100], "label": [1282, 780]}, "shop": {"box": [446, 156, 330, 100], "label": [446, 144]}, "vault": {"box": [1166, 226, 330, 100], "label": [1166, 214]}}},
+				"sew_wall_s": {"look": "wall", "device": "sew_wall", "ports": ["s1", "s2"], "room": "shop", "name": "the wall sockets in the shop", "says": "1 and 2, with a pen",
+					"at": {"box": [726, 340, 122, 58], "label": [464, 378]}},
+				"sew_wall_v": {"look": "wall", "device": "sew_wall", "ports": ["v1", "v2"], "room": "vault", "name": "the wall sockets in the vault", "says": "1 and 2, with a typewriter. so its not the same person who wrote on the other side",
+					"at": {"box": [932, 340, 122, 58], "label": [1068, 378]}},
+				"sew_till": {"look": "pc", "room": "shop", "name": "the till", "says": "nothing yet, its a cross of tape on the floor. it says TILL",
+					"at": {"box": [80, 146, 78, 56], "label": [172, 168]}},
+				"sew_card": {"look": "card", "room": "shop", "name": "the card machine", "says": "its a small cross of tape. it says CARD",
+					"at": {"box": [90, 384, 44, 62], "label": [150, 408]}},
+				"sew_rose": {"look": "pc", "room": "shop", "name": "the computer that draws roses", "says": "the tape says EMBROIDERY, all the way to the wall. she ran out of floor",
+					"at": {"box": [80, 592, 78, 56], "label": [172, 614]}},
+				"sew_back": {"look": "pc", "room": "vault", "name": "gun-britts computer", "says": "the tape says ME",
+					"at": {"box": [980, 540, 78, 56], "label": [1072, 562]}},
+				"sew_s8": {"look": "switch", "box": "s8", "room": "", "name": "the tallnet s8", "says": "tallnet s8. port 1 to 8",
+					"at_in": {"": {"box": [936, 746, 336, 62], "label": [936, 734]}, "shop": {"box": [446, 500, 336, 62], "label": [446, 488]}, "vault": {"box": [1160, 456, 336, 62], "label": [1160, 444]}}}
+			},
+			"customer_asks": {
+				"need": {"you": "What has to work?", "answer": "the till and the card machine, because she opens at ten the morning after. the rose computer gets its patterns from the internet. and from her own computer in the vault she opens the till to see what they have sold"},
+				"wires": {"you": "Who put the wires in the wall?", "answer": "the bank had a man for that. he did the shop side one week and the vault the week after, and then he retired. gun-britt says nobody has looked at it since"},
+				"drill": {"you": "Can we drill another hole into the vault?", "answer": "she asked the landlord. first he laughed and then he said no"}
+			},
+			"needs": {
+				"card": {"name": "the card machine", "ok": "the card machine works", "off": "the card machine says no contact", "gone": "now the card machine says no contact"},
+				"till": {"name": "the internet on the till", "ok": "the till has internet", "off": "the till has no internet", "gone": "now the internet is gone on the till"},
+				"rose": {"name": "the internet on the computer that draws roses", "ok": "the rose computer gets its patterns. one of the machines has sewn a rose on my sleeve", "off": "the rose computer cant get its patterns, it has no internet", "gone": "now the rose computer cant get its patterns"},
+				"sales": {"name": "opening the till from the vault", "ok": "gun-britt sees the till from her computer in the vault", "off": "gun-britt cant open the till from her computer in the vault", "gone": "now gun-britt cant open the till from the vault"}
+			},
+			"takes": ["ok. i drew it on the back of a pattern for a childs coat, so now its both", "when her things are here i put everything in like it says. ill call you then"],
+			"built": ["its zeb. everything is in. {lines} cables, and i ticked them off on the drawing one by one"],
+			"built_wrong": "i checked it twice. its like on the drawing. so its something on the drawing that isnt like here",
+			"built_right": "so it was really finished before she moved, on the back of a coat",
+			"ends_it": "gun-britt says that this is how she wanted it. can i go home now",
+			"works": ["so now it works like she wants it. i have changed it on the drawing too"],
+			"works_ways": {
+				"none": "gun-britt asks what the new box costs. i said there is no new box",
+				"s8": "gun-britt pays {s8} kr for the new box, and there are holes left in it for more things",
+				"other": "gun-britt pays for the new box"
+			},
+			"notices": [
+				"there is a lady at the door who wants a zip. gun-britt says five minutes",
+				"gun-britt asks if you drew it like this or if i read it wrong. i said that i dont know",
+				"the lady with the zip has gone"
+			],
+			"thanks": ["my sleeve has a rose on it now. it doesnt come off", "gun-britt has framed the drawing, but with the coat side out"]
+		},
+		"two": {
+			"place": "his moped",
+			"title": "Bergs Mack and Lundins Bageri",
+			"sent_to": "the petrol station and the bakery",
+			"bill_name": "Bergs Mack and Lundins Bageri",
+			"customer": "Kent Berg and Solveig Lundin",
+			"called": "kent and solveig",
+			"most": 4,
+			"best": 1,
+			"rooms": [{"id": "petrol", "name": "the petrol station", "title": "Bergs Mack", "sheet": [0, 0, 574, 868], "box": [18, 84, 534, 754]}, {"id": "bakery", "name": "the bakery", "title": "Lundins Bageri", "sheet": [566, 0, 964, 868], "box": [592, 84, 916, 754]}],
+			"no_internet": ["bakery"],
+			"wants": {"how": "note", "event": "customer_two", "called": "Kent and Solveig", "lines": ["KENT, Bergs Mack, the petrol station. Nobody can pay at the pump, and there is no internet inside. Conny told him about us.", "SOLVEIG, Lundins, the bakery. The shop can't print the list of what to bake. Gun-Britt told her about us.", "Both of them called while you were out. I said that we have one Zeb.\n/Jocke"], "you": "Two this time. Kent at the petrol station and Solveig at the bakery. Jocke has written it down for you.", "zeb": "two? ok. ill fetch the notes and call you before i go anywhere", "first": "Read the note from Jocke first, so that you know what to tell Zeb."},
+			"intro": [
+				"its zeb. im sitting on my moped with jockes notes. kent cant take any money at the pump, and solveig cant print what to bake tonight",
+				"its 15 minutes to both of them and 15 minutes between them. jocke has left me a tallnet s8, {s8} kr, that joins cables, and a tallnet r5, {r5} kr, that gives out addresses too. i can only take one of them, the rest of the bag is my jacket. ive put the s8 in, say if you want the r5",
+				"i have called both of them, so ask if you want to know something"
+			],
+			"start": [],
+			"brings": {"s8": "bun_s8", "r5": "bun_r5"},
+			"packed": "s8",
+			"unpack": {"you": "Take the {from} out of your bag.", "zeb": "ok, took the {box} out"},
+			"again_nowhere": "hi. im on my moped again, with the same two notes",
+			"nowhere": "im not at either of them yet. where do i go first",
+			"told": "ok. then i have to tell them that it takes longer. ill call you when i go on with it",
+			"things": {
+				"pump_fibre": {"look": "box", "room": "petrol", "name": "the fibre box", "says": "gästrike stadsnät. the lamp that says fibre is green",
+					"at": {"box": [70, 134, 112, 42], "label": [196, 162]}},
+				"pump_box": {"look": "router", "room": "petrol", "name": "the tallnet r3", "says": "tallnet r3. INTERNET, and LAN 1 to LAN 4. its very clean",
+					"at": {"box": [130, 262, 330, 100], "label": [130, 250]}},
+				"pump_pump": {"look": "card", "room": "petrol", "name": "the card machine on the pump", "says": "PAY HERE, and under that somebody has taped NOT NOW",
+					"at": {"box": [80, 470, 44, 62], "label": [140, 494]}},
+				"pump_till": {"look": "pc", "room": "petrol", "name": "the computer inside", "says": "a calendar from a tyre company. nobody has turned it since february",
+					"at": {"box": [70, 640, 78, 56], "label": [162, 662]}},
+				"bun_old": {"look": "switch", "room": "bakery", "name": "the grey box", "says": "nothing. there was a sticker but it has melted. it has five holes, and hole 5 sits a bit apart from the others",
+					"at": {"box": [1040, 244, 216, 62], "label": [1040, 232]}},
+				"bun_shop": {"look": "pc", "room": "bakery", "name": "the computer in the bakery shop", "says": "ORDERS, and a drawing of a bun",
+					"at": {"box": [694, 140, 78, 56], "label": [786, 162]}},
+				"bun_oven": {"look": "pc", "room": "bakery", "name": "the computer by the ovens", "says": "flour. i wiped it and there was more flour",
+					"at": {"box": [694, 622, 78, 56], "label": [786, 644]}},
+				"bun_print": {"look": "printer", "room": "bakery", "name": "the printer", "says": "LIST HERE 04.00",
+					"at": {"box": [1190, 706, 80, 60], "label": [1284, 730]}},
+				"bun_s8": {"look": "switch", "box": "s8", "room": "bakery", "name": "the tallnet s8", "says": "tallnet s8. port 1 to 8",
+					"at": {"box": [1040, 464, 336, 62], "label": [1040, 452]}},
+				"bun_r5": {"look": "router", "box": "r5", "room": "bakery", "name": "the tallnet r5", "says": "tallnet r5. INTERNET, and LAN 1 to LAN 4",
+					"at": {"box": [1040, 426, 330, 100], "label": [1040, 414]}}
+			},
+			"customer_asks": {
+				"petrol_now": {"you": "How bad is it at the petrol station right now?", "answer": "kent says that people drive up, read the pump and drive on. he is open until nine, and he counts the cars so that he can tell somebody about all of them"},
+				"petrol_looks": {"you": "What does it look like at the petrol station?", "answer": "kent says that all the lamps are lit. his son cleaned behind the counter on sunday, pulled everything out and put it back"},
+				"bakery_now": {"you": "When does the bakery need its list?", "answer": "at four in the morning, when the bakers come. solveig is there all evening and she isnt angry yet"},
+				"bakery_looks": {"you": "What does it look like at the bakery?", "answer": "solveig says that all the cables go to a grey box over the ovens. it has no lamps any more, and it smells like a hairdryer"},
+				"bakery_box": {"you": "What did the grey box do, besides joining the cables?", "answer": "solveig says that her nephew put it there, and he said that it gives the computers their addresses. she has never seen any addresses"},
+				"bakery_pay": {"you": "What does Solveig want to pay for a new box?", "answer": "as little as possible. but if she buys a new computer it has to work by itself, she doesnt want to call somebody every time. i said that maybe she has to pick one of those"},
+				"need": {"you": "What has to work?", "answer": "at the petrol station its the pump and the internet inside. at the bakery the shop has to print the list, and the computer by the ovens has to open the recipes on the one in the shop. they have never had internet there and they dont want it"}
+			},
+			"needs": {
+				"pump": {"name": "paying at the pump", "ok": "you can pay at the pump again. a man with a trailer said finally", "off": "you cant pay at the pump", "gone": "now you cant pay at the pump"},
+				"inside": {"name": "the internet at the petrol station", "ok": "the computer inside has internet", "off": "the computer inside has no internet", "gone": "now the internet is gone on the computer inside"},
+				"list": {"name": "the list at the bakery", "ok": "the list comes out of the printer. 140 cinnamon buns", "off": "the shop cant print the list", "gone": "now the shop cant print the list"},
+				"recipes": {"name": "the recipes by the ovens", "ok": "the computer by the ovens opens the recipes", "off": "the computer by the ovens cant open the recipes", "gone": "now the computer by the ovens cant open the recipes"}
+			},
+			"visits": {
+				"petrol": {
+					"arrive": ["im at the petrol station. it has four pumps and one kind of hot dog"],
+					"second": "kent has a piece of paper with lines on it. eleven cars have driven on since i called him, and i had to hear about all of them before i got to see the box. that took {waits} minutes",
+					"second_takes": 10,
+					"overnight": "kent has put a chair in front of the pump. he says that it hasnt been this quiet since they closed the road",
+					"back": "im at the petrol station again",
+					"start": ["pump_fibre", "pump_box", "pump_pump", "pump_till"],
+					"alone": {"from": "pump_fibre", "to": "pump_box/wan", "like": "florist",
+						"says": ["the fibre box is in LAN 3 and the pump is in INTERNET. its the flower shop again", "so i swapped them before you had time to say it", "kent asked if i have done this for long. i said that i have done it before"],
+						"says_bad": ["the fibre box is in LAN 3 and the pump is in INTERNET. its the flower shop again, and this time i know which cable it is", "so i swapped those two and didnt touch anything else", "kent asked if i have done this for long. i said that i have done it wrong before"]},
+					"next": "so its only the bakery left"
+				},
+				"bakery": {
+					"arrive": ["im at the bakery. solveig gave me a bun before i had said anything. the grey box hangs right over the ovens and has no lamps. i think its cooked"],
+					"overnight": "they have baked from memory. there are 90 buns too many and no bread for the old peoples home",
+					"back": "im at the bakery again. i got another bun",
+					"start": ["bun_old", "bun_shop", "bun_oven", "bun_print"],
+					"next": "so its only the petrol station left"
+				}
+			},
+			"ends_it": "kent and solveig are both happy. thats all of it, so can i go home",
+			"works": ["so thats both of them, and i only had to be in one place at a time"],
+			"works_ways": {
+				"s8": "solveig pays {s8} kr for the box, and she likes that. i wrote on it that somebody has to type in an address on every new computer",
+				"other": "solveig pays {r5} kr for the box. it gives out the addresses by itself, and there is a hole left if she buys one more computer"
+			},
+			"notices": [
+				"somebody is standing behind me and sighing",
+				"they asked if im talking to somebody who knows, or to a friend",
+				"now there are two of them sighing"
+			],
+			"thanks": ["i have six buns in my bag, so its good that there isnt a box in it", "jocke says that next time he just gives the notes to you"]
+		},
+		"league": {
+			"place": "the bowling hall",
+			"title": "Eks Bowling",
+			"bill_name": "Eks Bowling",
+			"customer": "Conny Ek",
+			"called": "conny",
+			"most": 2,
+			"best": 0,
+			"on_paper": true,
+			"not_before": "2008-10-08",
+			"idea": {"air": "l_air", "phone": "l_phone", "box": "l_box", "spare": "l_cam", "switch": "l_s8"},
+			"rooms": [{"id": "desk", "name": "the shoe counter", "box": [46, 84, 956, 764]}, {"id": "kiosk", "name": "the kiosk, past the lanes", "box": [1022, 84, 484, 764]}],
+			"intro": [
+				"its zeb, at the bowling hall. conny wants wireless in here, so that the league can look at things on their phones while they wait for their turn",
+				"i have thought about it all week, so there is a drawing already. the green is what i want to put in. its only on paper, i havent touched anything",
+				"the wireless box is a tallnet w4, {w4} kr. {how}. then everything conny has stays like it is, and the league gets the new box",
+				"jocke gave me a tallnet r5 and a tallnet r8 too, if you want it some other way. {r5} kr and {r8} kr. but i think its good like this"
+			],
+			"how_free": "the cable to it goes in the hole that was empty in the old box",
+			"how_spare": "the cable to it goes in the hole where the camera was, that one only shows black anyway",
+			"how_switch": "the old box is full, so i put a tallnet s8 in between, {s8} kr",
+			"how_there": "the cable to it goes in the tallnet s8 that conny has already",
+			"how_moved": "the old box is full, so i took the tallnet s8 from the kiosk, it did nothing there, and put it in between",
+			"how_none": "but the old box is full, so i havent drawn a cable to it yet",
+			"agreed": "jocke told {called} {hours} h. so can i put it in like that",
+			"start": ["l_fibre", "l_box", "l_air", "l_phone"],
+			"brings": {"s8": "l_s8", "r5": "l_r5", "r8": "l_r8"},
+			"things": {
+				"l_fibre": {"look": "box", "room": "desk", "name": "the fibre box", "says": "gästrike stadsnät. the lamp that says fibre is green", "at": {"box": [90, 122, 128, 50], "label": [234, 154]}},
+				"l_box": {"look": "router", "room": "desk", "name": "the old box", "says": "tallnet r5. INTERNET, and LAN 1 to LAN 4. its still on the shoes in size 47", "at": {"box": [90, 236, 330, 100], "label": [150, 224]}},
+				"l_air": {"look": "router", "ports": ["wan", "lan1", "lan2", "lan3", "lan4"], "room": "desk", "name": "the wireless box", "says": "tallnet w4. INTERNET, LAN 1 to LAN 4, and an antenna. on the carton there is a family that laughs at a laptop", "costs": "w4", "who": "everybody in the league who asks conny for the password. thats fourteen teams, and the ones who sit and wait for them", "at": {"box": [470, 150, 330, 100], "label": [530, 138]}},
+				"l_phone": {"look": "phone", "room": "desk", "name": "zebs phone", "says": "nokia. it has wifi, so its a league player until somebody else comes", "at": {"box": [800, 392, 40, 64], "label": [852, 418]}},
+				"l_desk": {"look": "pc", "room": "desk", "name": "the computer at the shoe counter", "says": "the booking list. on thursday the league has all six lanes", "at": {"box": [130, 440, 92, 66], "label": [238, 464]}},
+				"l_lanes": {"look": "pc", "room": "desk", "name": "the computer for the lanes", "says": "DO NOT TOUCH. there is a new note under it that says REALLY", "at": {"box": [560, 580, 92, 66], "label": [665, 604]}},
+				"l_cam": {"look": "camera", "room": "desk", "name": "the camera over lane 1", "says": "LIVE FROM LANE 1. the picture is still black", "at": {"box": [560, 480, 74, 52], "label": [649, 502]}},
+				"l_wall_s": {"look": "wall", "device": "l_wall", "ports": ["s1", "s2"], "room": "desk", "name": "the wall sockets at the shoe counter", "says": "two holes with a cover. somebody has written KIOSK on it", "at": {"box": [470, 330, 122, 58], "label": [606, 346]}},
+				"l_wall_k": {"look": "wall", "device": "l_wall", "ports": ["k1", "k2"], "room": "kiosk", "name": "the wall sockets in the kiosk", "says": "two holes with a cover. there is still ketchup on it", "at": {"box": [1050, 330, 122, 58], "label": [1186, 366]}},
+				"l_kiosk": {"look": "pc", "room": "kiosk", "name": "the kiosk computer", "says": "the till, and the same price list. the hot dogs cost two kronor more now", "at": {"box": [1200, 136, 92, 66], "label": [1308, 160]}},
+				"l_card": {"look": "card", "room": "kiosk", "name": "the card machine", "says": "WELCOME. the plastic is still on it", "at": {"box": [1210, 430, 54, 74], "label": [1280, 454]}},
+				"l_s8": {"look": "switch", "box": "s8", "room": "kiosk", "name": "the tallnet s8", "says": "tallnet s8. port 1 to 8", "costs": "s8", "at_in": {"desk": {"box": [90, 600, 336, 62], "label": [100, 588]}, "kiosk": {"box": [1040, 560, 336, 62], "label": [1050, 548]}}},
+				"l_r5": {"look": "router", "box": "r5", "room": "kiosk", "name": "the tallnet r5", "says": "tallnet r5. INTERNET, and LAN 1 to LAN 4. its the same as the old one, but nobody has lost the carton", "costs": "r5", "at_in": {"desk": {"box": [90, 710, 330, 100], "label": [150, 698]}, "kiosk": {"box": [1040, 690, 330, 100], "label": [1100, 678]}}},
+				"l_r8": {"look": "router", "box": "r8", "room": "desk", "name": "the tallnet r8", "says": "tallnet r8. INTERNET, and LAN 1 to LAN 4. on the carton it says that every hole can have a network of its own", "costs": "r8", "at": {"box": [470, 738, 330, 100], "label": [530, 726]}}
+			},
+			"customer_asks": {
+				"need": {"you": "What has to work?", "answer": "wireless in the whole hall for the league. and everything he has now, the card machine and the till and the booking list and the computer for the lanes. he said that three times"},
+				"private": {"you": "What should the league not be able to open?", "answer": "he looked at me like i was strange. the booking list and the till of course, he said. and nobody touches the lanes. why, can they"},
+				"password": {"you": "Will there be a password on it?", "answer": "yes. conny wants it to be STRIKE. he is going to write it on the wall over the shoes"}
+			},
+			"needs": {
+				"card": {"name": "the card machine", "ok": "the card machine works. i bought a hot dog with it", "off": "the card machine says no contact", "gone": "now the card machine says no contact"},
+				"list": {"name": "the booking list in the kiosk", "ok": "the kiosk computer opens the booking list", "off": "the kiosk computer cant open the booking list", "gone": "now the kiosk computer cant open the booking list"},
+				"stock": {"name": "the kiosk sales at the shoe counter", "ok": "conny sees what the kiosk has sold from the shoe counter", "off": "conny cant see from the shoe counter what the kiosk has sold", "gone": "now conny cant see from the shoe counter what the kiosk has sold"},
+				"desk_net": {"name": "the internet at the shoe counter", "ok": "the shoe counter has internet", "off": "the shoe counter has no internet", "gone": "now the internet is gone at the shoe counter"},
+				"lanes_net": {"name": "the internet on the computer for the lanes", "ok": "the computer for the lanes has internet", "off": "the computer for the lanes has no internet", "gone": "now the internet is gone on the computer for the lanes"},
+				"phone_net": {"name": "the internet for the league, on their phones", "ok": "my phone gets out on the internet from the wireless", "off": "my phone gets no internet from the wireless", "gone": "now my phone has no internet from the wireless"},
+				"apart": {"name": "that the league can't open what is Conny's", "ok": "my phone doesnt get to anything of connys any more", "off": "my phone still gets to {what}", "gone": "now my phone gets to things that are connys"}
+			},
+			"swaps": {"r8": "l_box"},
+			"take": "Good. Build it like it is on the drawing.",
+			"takes": [
+				"ok. i do it now, when the last ones have gone home. ill call you tomorrow and tell you how it went"
+			],
+			"built": [
+				"its zeb. i built it yesterday evening, and today the league was here"
+			],
+			"ends_it": "conny has given me a coke. are we done, can i go home",
+			"built_right": "everything conny had still works. and the league sits with their phones and forgets that its their turn",
+			"built_wrong": "its built just like on the drawing, i have looked twice",
+			"noticed": {
+				"l_desk": ["everything works. but then a man in team grus showed conny his phone, and it had the booking list on it. he said, i have moved us to lanes 3 and 4, is that ok", "conny said, thats my computer, why is it on his phone. i didnt know what to say. he wants to keep the wireless, but nobody in the league should get to his things"],
+				"l_kiosk": ["everything works. but then a girl in the league showed conny her phone. it had the kiosk till on it. she said, you have only sold four hot dogs today", "conny said, how does she know that. he wants to keep the wireless, but nobody in the league should get to his things"],
+				"l_lanes": ["everything works. but the box says which address everybody has, so i tried the computer for the lanes from my phone. it answered. the one with DO NOT TOUCH on it", "i havent told conny yet. nobody in the league should get to that one"],
+				"l_card": ["everything works. but i tried the card machine from my phone, and it answered", "i havent told conny yet. nobody in the league should get to that one"]
+			},
+			"works": [
+				"so now the league gets the internet and nothing else"
+			],
+			"works_ways": {
+				"none": "conny paid for one box, and nothing of his had to be thrown away",
+				"r8": "conny swallowed when he saw what the r8 costs. but now one box keeps them apart, and if he wants something more later it gets a hole of its own",
+				"other": "conny asked if two boxes were enough. i said yes, i think"
+			},
+			"notices": [
+				"team grus has asked twice if they get to keep the wireless",
+				"conny says that he can wait. he said it a bit slowly",
+				"somebody has drawn a bowling pin with a sad face on my drawing"
+			],
+			"heard": "jocke has only told conny {hours} h this time, because last time we tried one thing after another. so can i put it in like that",
+			"thanks": [
+				"i drew this one myself. or, i drew it first"
+			]
+		},
+		"letter": {
+			"place": "the flower shop",
+			"title": "Häggs Blommor",
+			"bill_name": "Häggs Blommor",
+			"customer": "Ros-Marie Hägg",
+			"called": "ros-marie",
+			"most": 3,
+			"best": 1,
+			"not_before": "2008-10-22",
+			"rooms": [{"id": "shop", "name": "the shop", "box": [44, 84, 648, 390]}, {"id": "back", "name": "the back room", "box": [706, 84, 358, 390]}, {"id": "cellar", "name": "the cellar", "box": [44, 520, 1020, 328]}],
+			"wants": {"how": "call", "event": "customer_calls", "called": "Ros-Marie", "lines": ["Hello, it's Ros-Marie at Häggs, the flower shop. You've sent Zeb to me before.", "The internet box has begun to turn itself off. It comes back after a few minutes, but until then the card machine is dead. All Saints' Day is coming, and that week I sell more than in the whole of September. I want a new box before that. The old one is in the cellar now. I had it moved, so that I could paint behind it."], "late_from": "2008-11-01", "late_lines": ["Hello, it's Ros-Marie at Häggs, the flower shop. You've sent Zeb to me before.", "The internet box has begun to turn itself off. It comes back after a few minutes, but until then the card machine is dead. It did that on All Saints' Day, with a queue out on the pavement, and I could only take cash. I want a new box before it happens again. The old one is in the cellar now. I had it moved, so that I could paint behind it."], "answer": "We'll change it. Zeb will bring a new one.", "you": "Häggs, the flower shop, again. Their router turns itself off. Take a Tallnet R5 with you and change it.", "zeb": "ok. ill put it in my bag. ill call you when im there"},
+			"intro": [
+				"hi its zeb. im at ros-maries. the box is in the cellar now, and the cables go down to it through a hole in the floor",
+				"the new one is a tallnet r5, {r5} kr, and she pays for it. the holes have the same names as on the old one",
+				"but i have no signal in the cellar, not one bar. so i cant call you from down there",
+				"so write down what i should do, line by line, and ill take the paper with me. i do just what it says, and then i come up and call you",
+				"its open here, and people pay with cards the whole time. so its good if its quick"
+			],
+			"agreed": "jocke has told {called} {hours} h. so what do i do down there",
+			"start": ["h_box", "h_card", "h_till", "h_back"],
+			"brings": {"r5": "h_r5"},
+			"swaps": {"r5": "h_box"},
+			"long": {"h_fibre": "cellar", "h_till": "cellar", "h_card": "cellar", "h_back": "cellar"},
+			"things": {
+				"h_fibre": {"look": "box", "room": "shop", "name": "the fibre box on the wall", "says": "gästrike stadsnät. the lamp that says fibre is green. she has painted around it this time", "at": {"box": [96, 122, 128, 50], "label": [240, 154]}},
+				"h_till": {"look": "pc", "room": "shop", "name": "the computer on the counter", "says": "ORDERS HERE. somebody has put a flower on the note", "at": {"box": [99, 300, 92, 66], "label": [204, 324]}},
+				"h_card": {"look": "card", "room": "shop", "name": "the card machine", "says": "the sticker from the bank is still there. she has crossed out the question mark", "at": {"box": [450, 300, 54, 74], "label": [517, 324]}},
+				"h_back": {"look": "pc", "room": "back", "name": "the computer in the back room", "says": "nothing. she has wiped off the pollen, but there is new pollen", "at": {"box": [744, 300, 92, 66], "label": [849, 324]}},
+				"h_box": {"look": "router", "room": "cellar", "name": "the old box", "says": "tallnet r3. INTERNET, and LAN 1 to LAN 4. there is green paint in the slots where the air goes in, and its so hot that i cant hold my hand on it", "at": {"box": [220, 620, 330, 100], "label": [220, 608]},
+					"hangs": {
+						"h_box/wan": {"from": "h_fibre/lan", "by": [[54, 164], [54, 430], [194, 458], [194, 742], [251, 742]]},
+						"h_box/lan1": {"from": "h_card/eth0", "by": [[432, 490], [668, 506], [668, 762], [404, 762]]},
+						"h_box/lan2": {"from": "h_till/eth0", "by": [[81, 484], [180, 508], [180, 786], [444, 786]]},
+						"h_box/lan4": {"from": "h_back/eth0", "by": [[726, 535], [650, 575], [650, 742], [524, 742]]}
+					}},
+				"h_r5": {"look": "router", "box": "r5", "room": "cellar", "name": "the tallnet r5", "drawn": "the Tallnet R5", "says": "tallnet r5. INTERNET, and LAN 1 to LAN 4. the holes have the same names as on the old one", "at": {"box": [684, 620, 330, 100], "label": [684, 608]},
+					"hangs": {
+						"h_r5/wan": {"from": "h_fibre/lan", "by": [[54, 164], [54, 430], [194, 458], [194, 742], [715, 742]]},
+						"h_r5/lan1": {"from": "h_card/eth0", "by": [[432, 490], [650, 506], [650, 764], [868, 764]]},
+						"h_r5/lan2": {"from": "h_till/eth0", "by": [[81, 484], [180, 508], [180, 786], [908, 786]]},
+						"h_r5/lan4": {"from": "h_back/eth0", "by": [[726, 494], [1034, 511], [1034, 742], [988, 742]]}
+					}}
+			},
+			"slips": [
+				{"id": "old_out", "text": "Take the old box out. Let its cables hang."},
+				{"id": "new_in", "text": "Put the new box in, with every loose cable in the same hole as before."},
+				{"id": "card_on", "text": "Turn the card machine off and on."},
+				{"id": "pcs_on", "text": "Restart both computers."},
+				{"id": "try_card", "text": "Buy something with your card, to see that it works."},
+				{"id": "back", "text": "If it doesn't work, put the old box back."}
+			],
+			"customer_asks": {
+				"need": {"you": "What has to work?", "answer": "the card machine first. then the computer on the counter and the one in the back room, for the orders"},
+				"closed": {"you": "Can we do it when the shop is closed?", "answer": "no. she turns the alarm on when she goes home, and nobody gets the code. not even her nephew"},
+				"moved": {"you": "Did she change anything when the box was moved?", "answer": "no. its the same cables in the same holes, just further down. she took a photo first this time"}
+			},
+			"needs": {
+				"card": {"name": "the card machine", "ok": "the card machine works. i bought a rose, so now i have a rose", "off": "the card machine says no contact", "gone": "now the card machine says no contact"},
+				"till": {"name": "the internet on the counter", "ok": "the computer on the counter has internet", "off": "there is no internet on the computer on the counter", "gone": "now the internet is gone on the counter"},
+				"back": {"name": "the internet in the back room", "ok": "the one in the back room has internet too", "off": "there is no internet in the back room", "gone": "now the internet is gone in the back room"}
+			},
+			"not_changed": "everything works, but its the old box that does it. she wants the new one to do it",
+			"works": ["everything works, and its the new box that does it"],
+			"ends_it": "ros-marie says thank you. can i go home now",
+			"notices": [
+				"there are four people in the queue, and one of them only has a card",
+				"ros-marie has written CASH ONLY on the back of a bouquet card and put it on the door",
+				"she asks if we could have practised on somebody else first"
+			],
+			"thanks": [
+				"she says that she sells more candles than flowers this time of year. i got one of each",
+				"i taped the paper up in the cellar, so the next one who goes down there knows what we did"
+			],
+			"all_on_it": "everything was on the paper this time. i didnt have to think down there at all",
+			"told": "ok. ill tell {called}. ill call you when im back here",
+			"take": "That's the paper. Do just what it says.",
+			"goes_down": "ok. i fold it and put it in my pocket. ill call you when im up again",
+			"goes_down_late": "its too late to start today. ill do it on {day}, and call you when im up again",
+			"ran": {
+				"up": "its zeb, im up again. i did what it said, line by line",
+				"old_out": "i took the old box out. all its cables hung loose",
+				"old_out_after": "then i took the old box out. now its cables hang loose, and it doesnt say where they go",
+				"new_in": "i put the new one in, with every cable in the same hole as before. the lamps came on",
+				"new_in_beside": "i put the new box in. but the old one was still there with all the cables in it, so none of them hung loose. i took a cable of my own and put it between the two boxes",
+				"card_on": "i turned the card machine off and on",
+				"pcs_on": "i restarted both computers. ros-marie had to finish an order first",
+				"try_yes": "i bought a rose with my card. it said approved",
+				"try_no": "i tried to buy a rose with my card. it said no contact",
+				"back_unused": "so i didnt need the line about putting the old one back",
+				"back_done": "so i put the old box back like it said, and turned all the machines off and on. now they work like before",
+				"back_nothing": "it said to put the old box back then. but the old box was still where it always was, so there was nothing to put back",
+				"back_no_try": "it says what i do if it doesnt work. but nowhere before that does it say that i should try, so i didnt know if it worked",
+				"rest": "i skipped the lines after that, because they were for the new box",
+				"again": "so nothing is broken, but she still has the old box. write a new paper and ill go down again",
+				"unchanged": "so she still has the old box, and everything is like when i came. write a new paper and ill go down again",
+				"still_old": "the card machine works. but the cable from the fibre box still goes in the old box, so its the old one that does the work",
+				"lucky": "it didnt say that i should try anything. but ros-marie sold a wreath just now, and the card machine said approved",
+				"found_out": "it didnt say that i should try anything, so ros-marie found out by herself. a man stood there with a wreath, and the card machine said no contact",
+				"only_cash": "it doesnt say what i do then. so now she only takes cash",
+				"write": "everything works, with the old box. so write down what i should do in the cellar, and ill go down",
+				"overnight": "she turned everything off last night, and this morning all the machines asked for an address again",
+				"mend": "im in the shop now, so you can ask me and tell me what to do. i run down when its something in the cellar"
+			}
+		},
+		"alone": {
+			"place": "the sewing machine shop",
+			"title": "Tingvalls Symaskiner",
+			"bill_name": "Tingvalls Symaskiner",
+			"customer": "Gun-Britt Tingvall",
+			"called": "gun-britt",
+			"most": 2,
+			"best": 1,
+			"not_before": "2008-11-06",
+			"alone": true,
+			"rooms": [{"id": "shop", "name": "the shop", "box": [24, 84, 836, 754]}, {"id": "vault", "name": "the vault", "box": [920, 84, 586, 644], "stone": [864, 84, 52, 644]}],
+			"wants": {"how": "call", "event": "customer_calls", "called": "Gun-Britt", "lines": ["Hello, it's Gun-Britt Tingvall, with the sewing machines in the old bank.", "It's the printer. Zeb put it in for me in September, and now it works some days and not others. I send something to it and nothing comes out. The next morning it prints as if nothing had happened.", "I send a printed bill with every machine I sell. Today I have written three of them by hand, and my handwriting is for patterns."], "answer": "Zeb will come and look at it.", "you": "Gun-Britt, in the old bank. The printer you put in works some days and not others. Take the drawing from the summer with you.", "zeb": "the printer? but it worked when i left. ok. ill call you when im there"},
+			"intro": [
+				"its zeb, at gun-britts. nothing comes out of the printer today. it has power and paper and all its lamps are green",
+				"i put it in by myself in september, and then it worked from all three computers. i tried all of them before i left",
+				"i have the drawing from the summer here, and you have it in the folder. the printer isnt on it. i never drew it, because nobody asked"
+			],
+			"agreed": "jocke has told {called} {hours} h. so what do you want to know",
+			"start": ["a_fibre", "a_box", "a_wall_s", "a_wall_v", "a_till", "a_card", "a_rose", "a_back", "a_s8", "a_print"],
+			"things": {
+				"a_fibre": {"look": "box", "room": "vault", "name": "the fibre box", "says": "gästrike stadsnät. the lamp that says fibre is green",
+					"at": {"box": [984, 136, 112, 42], "label": [1110, 164]}},
+				"a_box": {"look": "router", "room": "shop", "name": "the tallnet r3", "says": "tallnet r3. INTERNET, and LAN 1 to LAN 4. the needle is still stuck in the side",
+					"at_in": {"shop": {"box": [446, 156, 330, 100], "label": [446, 144]}, "vault": {"box": [1166, 226, 330, 100], "label": [1166, 214]}}},
+				"a_wall_s": {"look": "wall", "device": "a_wall", "ports": ["s1", "s2"], "room": "shop", "name": "the wall sockets in the shop", "says": "1 and 2, with a pen",
+					"at": {"box": [726, 340, 122, 58], "label": [464, 378]}},
+				"a_wall_v": {"look": "wall", "device": "a_wall", "ports": ["v1", "v2"], "room": "vault", "name": "the wall sockets in the vault", "says": "1 and 2, with a typewriter",
+					"at": {"box": [932, 340, 122, 58], "label": [1068, 378]}},
+				"a_till": {"look": "pc", "room": "shop", "name": "the till", "says": "TILL, on a piece of the tape that was on the floor",
+					"at": {"box": [80, 146, 78, 56], "label": [172, 168]}},
+				"a_card": {"look": "card", "room": "shop", "name": "the card machine", "says": "the sticker from the bank, and a price list for zips",
+					"at": {"box": [90, 384, 44, 62], "label": [150, 408]}},
+				"a_rose": {"look": "pc", "room": "shop", "name": "the computer that draws roses", "says": "EMBROIDERY. there is a tray with thread on top of it, sorted by colour",
+					"at": {"box": [80, 592, 78, 56], "label": [172, 614]}},
+				"a_back": {"look": "pc", "room": "vault", "name": "gun-britts computer", "says": "ME, on tape. she has moved it over from the floor",
+					"at": {"box": [980, 540, 78, 56], "label": [1072, 562]}},
+				"a_s8": {"look": "switch", "room": "shop", "name": "the tallnet s8", "says": "tallnet s8. port 1 to 8",
+					"at_in": {"shop": {"box": [446, 500, 336, 62], "label": [446, 488]}, "vault": {"box": [1160, 456, 336, 62], "label": [1160, 444]}}},
+				"a_print": {"look": "printer", "room": "shop", "name": "the printer", "says": "a sticker with 192.168.1.200 on it. thats my handwriting",
+					"at": {"box": [470, 700, 80, 60], "label": [564, 724]}},
+				"a_temp": {"look": "pc", "room": "shop", "name": "jennys computer", "says": "a laptop with stickers from three festivals. it belongs to jenny, who helps out in the shop",
+					"at": {"box": [80, 738, 78, 56], "label": [172, 760]}}
+			},
+			"customer_asks": {
+				"need": {"you": "What has to work?", "answer": "gun-britt wants to print from the till, from the rose computer and from her own in the vault. and jenny, who helps out here before christmas, needs the internet on her computer. and everything that worked in the summer has to work too"},
+				"days": {"you": "Which days does it not print?", "answer": "gun-britt puts a cross in the calendar when it doesnt. its two crosses a week since the end of october, and today is one of them. before that there arent any"},
+				"new": {"you": "What is new here since the summer?", "answer": "the printer, that was me. and jenny, who helps out before christmas. she comes two days a week and is here now. she has her own computer with her, and she plugged it in herself"},
+				"september": {"you": "What did you do with the printer in September?", "answer": "it needed an address, so i typed one in, 192.168.1.200. i tried it first, and nobody had it. i wrote it on a sticker, but not on the drawing"}
+			},
+			"needs": {
+				"card": {"name": "the card machine", "ok": "the card machine works", "off": "the card machine says no contact", "gone": "now the card machine says no contact"},
+				"till": {"name": "the internet on the till", "ok": "the till has internet", "off": "the till has no internet", "gone": "now the internet is gone on the till"},
+				"rose": {"name": "the internet on the computer that draws roses", "ok": "the rose computer gets its patterns", "off": "the rose computer cant get its patterns, it has no internet", "gone": "now the rose computer cant get its patterns"},
+				"sales": {"name": "opening the till from the vault", "ok": "gun-britt sees the till from her computer in the vault", "off": "gun-britt cant open the till from her computer in the vault", "gone": "now gun-britt cant open the till from the vault"},
+				"print_till": {"name": "printing from the till", "ok": "the till prints. a bill came out, for an overlocker", "off": "nothing comes out of the printer when i print from the till", "gone": "now the till cant print"},
+				"print_rose": {"name": "printing from the computer that draws roses", "ok": "the rose computer prints too", "off": "the rose computer cant print", "gone": "now the rose computer cant print"},
+				"print_back": {"name": "printing from the vault", "ok": "gun-britt can print from the vault", "off": "gun-britt cant print from the vault", "gone": "now gun-britt cant print from the vault"},
+				"temp_net": {"name": "the internet on Jenny's computer", "ok": "jennys computer has internet", "off": "jennys computer has no internet", "gone": "now the internet is gone on jennys computer"}
+			},
+			"notes_ask": "everything works, and its going to work next week too. but nobody could see what i did here in september. so what do i write down after every job? say two things, because if its more than that i forget",
+			"noted": "ok. those two, every time. i start with this one",
+			"ends_it": "gun-britt has torn the page with the crosses out of the calendar. can i go home now",
+			"works": ["the printer and jennys computer have an address each now", "and the printer is on the drawing, so next time you can see it without calling me"],
+			"notices": [
+				"gun-britt has begun to write the next bill by hand. she sighs between the lines",
+				"jenny, who helps out here, asks if its something she did. i said that i dont know yet",
+				"gun-britt has given me a chair. i think that means its taking too long"
+			],
+			"thanks": [
+				"i told gun-britt that it was me who typed in that address. she said that she once sewed a sleeve on back to front, and that nobody died of that either",
+				"she wants to frame this drawing as well, but i said that you need it in the folder"
+			]
+		},
+		"mack": {
+			"place": "the car wash",
+			"title": "Bergs Mack",
+			"sent_to": "the car wash next to the petrol station",
+			"bill_name": "Bergs Mack",
+			"customer": "Kent Berg",
+			"called": "kent",
+			"most": 3,
+			"most_ways": {"one": 3, "apart": 6},
+			"best": 2,
+			"best_ways": {"one": 2, "apart": 3},
+			"not_before": "2008-11-18",
+			"eyes": {"petrol": "kent", "wash": "zeb"},
+			"rooms": [{"id": "petrol", "name": "the petrol station", "title": "Bergs Mack", "sheet": [0, 0, 769, 868], "box": [18, 84, 728, 754]}, {"id": "wash", "name": "the car wash", "title": "The car wash", "sheet": [761, 0, 769, 868], "box": [784, 84, 728, 754]}],
+			"wants": {"how": "call", "event": "customer_calls", "called": "Kent",
+				"lines": [
+					"Kent Berg, Bergs Mack. You mended my petrol pump in the summer.",
+					"I've bought the car wash next door. The internet over there ended the day the old owner moved out, so my son pulled a cable under the yard, from my router to theirs. But the card machine in the car wash still says no contact, and hardly anybody carries cash.",
+					"I also want to open the till in the car wash from my own computer, so that I can see what it has sold without going out in the rain."
+				],
+				"answer": "Zeb will come over. You keep your phone with you, so that you can tell him what you see on your side.",
+				"you": "Bergs Mack again. Kent has bought the car wash next door, and the card machine there has no contact. He also wants to open the till in the car wash from his own computer.",
+				"zeb": "the car wash too? ok. ill take a tallnet s8 with me and call you when im there"},
+			"intro": [
+				"its zeb. im in the car wash, and kent is over in the petrol station with his phone. he can read what it says over there and move a cable for me. for the rest i have to walk across the yard",
+				"there is a router in here too, a tallnet r3, just like the one kent has. the cable under the yard comes up in the wall here and goes in INTERNET. the lamp by it is lit, so the cable is ok",
+				"i have a tallnet s8 in my bag, {s8} kr. it only joins cables. kent pays for it if it stays here"
+			],
+			"agreed": "jocke has told kent two prices. 1.5 h if both houses end up on one network, and 3 h if they keep one each. kent says that you decide, as long as it works",
+			"start": ["mk_r", "mk_kent", "mk_wall_p", "mk_wall_w", "mk_wash_r", "mk_wash_card", "mk_till"],
+			"brings": {"s8": "mk_s8"},
+			"swaps": {"s8": "mk_wash_r"},
+			"proposal": "somebody has typed in the address on the till in here, but everything at the petrol station asks by itself. so what if we change the numbers over there, and the car wash keeps the ones it has?",
+			"proposal_you": "Good. The petrol station gets new numbers, and the car wash keeps the ones it has.",
+			"proposal_no": "Wait with that. I want to look at something else first.",
+			"walks": "kent cant do that one. im walking over to the petrol station, wait",
+			"walks_back": "ok, im back in the car wash",
+			"kent_says": "kent says: {text}",
+			"reads": "kent made it print a receipt. its address is {ip}",
+			"things": {
+				"mk_fibre": {"look": "box", "room": "petrol", "name": "the fibre box", "says": "gästrike stadsnät. the lamp that says fibre is green",
+					"at": {"box": [70, 134, 112, 42], "label": [196, 162]}},
+				"mk_r": {"look": "router", "room": "petrol", "name": "the tallnet r3 at the petrol station", "says": "tallnet r3. INTERNET, and LAN 1 to LAN 4. kent says that he has never touched it",
+					"at": {"box": [380, 262, 330, 100], "label": [380, 250]}},
+				"mk_pump": {"look": "card", "room": "petrol", "name": "the card machine on the pump", "says": "PAY HERE. the tape with NOT NOW is gone",
+					"at": {"box": [70, 420, 44, 62], "label": [130, 444]}},
+				"mk_kent": {"look": "pc", "room": "petrol", "name": "kents computer", "in_print": "Kent's computer", "says": "the calendar from the tyre company. it still says february",
+					"at": {"box": [60, 660, 78, 56], "label": [152, 682]}},
+				"mk_wall_p": {"look": "wall", "device": "mk_yard", "ports": ["p1"], "room": "petrol", "name": "the wall socket at the petrol station", "says": "CAR WASH, in pencil on the wall",
+					"at": {"box": [664, 560, 68, 58], "label": [468, 598]}},
+				"mk_wall_w": {"look": "wall", "device": "mk_yard", "ports": ["w1"], "room": "wash", "name": "the wall socket in the car wash", "says": "DAD, with a pen. i think its kents son who wrote it",
+					"at": {"box": [798, 560, 68, 58], "label": [880, 598]}},
+				"mk_wash_r": {"look": "router", "room": "wash", "name": "the tallnet r3 in the car wash", "says": "tallnet r3. INTERNET, and LAN 1 to LAN 4. it smells of car wax",
+					"at": {"box": [960, 262, 330, 100], "label": [960, 250]}},
+				"mk_wash_card": {"look": "card", "room": "wash", "name": "the card machine in the car wash", "says": "a sticker that says WASH 3 WITH WAX 90 KR",
+					"at": {"box": [1160, 700, 44, 62], "label": [1220, 724]}},
+				"mk_till": {"look": "pc", "room": "wash", "name": "the till in the car wash", "says": "a sticker with 5190 on it. it says CAR WASH SALES on the screen, and under that how many cars it was today. four",
+					"at": {"box": [1120, 440, 78, 56], "label": [1212, 462]}},
+				"mk_s8": {"look": "switch", "box": "s8", "room": "wash", "name": "the tallnet s8", "says": "tallnet s8. port 1 to 8",
+					"at": {"box": [960, 262, 336, 62], "label": [960, 250]}}
+			},
+			"customer_asks": {
+				"need": {"you": "What has to work?", "answer": "the card machine in here, and the one on the pump, that one works now and it has to go on working. and the internet on kents computer. and from there he wants to open the till in here, to see what it has sold"},
+				"till": {"you": "How does Kent open the till from his computer?", "answer": "there is a program for it, it came with the till. it wants an address and a number, and the number is 5190. it says so on a sticker on the till"},
+				"typed": {"you": "Who set up the till in the car wash?", "answer": "the old owner. kent says that he was proud of it, because he did it all by hand"},
+				"line": {"you": "Can the car wash get a fibre line of its own?", "answer": "kent asked. {line} kr a month, for a building where people sit in their cars. he said no before they had finished talking"},
+				"same_fault": {"you": "What if something breaks in the car wash? Can the pump stop too?", "answer": "yes, if both houses are on one network. if they keep one each, a fault in the car wash cant touch the petrol pump, but then the work costs kent more. he said that you decide"}
+			},
+			"needs": {
+				"pump": {"name": "paying at the pump", "ok": "you can pay at the pump. kent has just sold 40 litres", "off": "you cant pay at the pump", "gone": "now you cant pay at the pump"},
+				"kent_net": {"name": "the internet on Kent's computer", "ok": "kents computer has internet", "off": "kents computer has no internet", "gone": "now the internet is gone on kents computer"},
+				"wash_card": {"name": "the card machine in the car wash", "ok": "the card machine in the car wash works. a man with a volvo was the first one", "off": "the card machine in the car wash says no contact", "gone": "now the card machine in the car wash says no contact"},
+				"sales": {"name": "opening the till in the car wash from Kent's computer", "ok": "kent can see from his chair what the car wash has sold. eleven cars since saturday", "off": "kent cant open the till in the car wash from his computer", "gone": "now kent cant open the till in the car wash any more"}
+			},
+			"ends_it": "kent has opened the list from his chair three times already. can i go home now",
+			"works": ["everything works, on both sides of the yard"],
+			"works_ways": {
+				"one": "its one network now, with one router that hands out all the addresses. kent pays {s8} kr for the box. i told him that if something goes wrong in one house now, it can stop the other one too",
+				"apart": "its two networks, and they have different numbers now. the only thing you can open from the petrol station is the till. and if something goes wrong in the car wash, the pump doesnt notice"
+			},
+			"notices": [
+				"there is a man in the car wash who has soap all over his car and no cash",
+				"kent asks if he should do something, or if he can go on selling petrol. i said petrol",
+				"it has begun to rain. kent has put out a mat for me"
+			],
+			"thanks": [
+				"i got a free wash for the moped. i didnt dare to go in with it, so i got a sponge",
+				"kents son asked how i knew that it wasnt his cable. i said that the lamp was lit"
+			]
+		}
+	},
+	"away": {
+		"boy": {
+			"who": "Lars-Åke Frid, Frids Trafikskola",
+			"called": "Lars-Åke",
+			"place": "the driving school",
+			"lines": [
+				"Lars-Åke Frid, Frids Trafikskola. We have no internet. It's gone on all three computers.",
+				"I have four pupils standing here who want to book their driving tests, and the page doesn't open. Can I have the boy?"
+			],
+			"answer": "Zeb has an exam until half past two. I'll find out from here what's wrong, and you tell me what you see.",
+			"answer_school": "Zeb is at school until half past two. I'll find out from here what's wrong, and you tell me what you see.",
+			"goes_on": "I see. His phone was off, I tried that first. I'm standing by the cupboard with all the cables. Call me when you want to know something.",
+			"again": "Lars-Åke here. Do you know anything yet?",
+			"call_back": "I'll find out more and call you back.",
+			"asks": {
+				"lamp": {
+					"you": "Which lamps are lit on the grey box from Gästrike Stadsnät?",
+					"answer": "The one that says POWER is green. The one that says FIBRE is dark. I thought that one was off to save electricity."
+				},
+				"box": {
+					"you": "Can you find a grey box with lamps on it, where the fibre comes into the building?",
+					"answer": "There are two boxes with lamps in the cupboard. One says Tallnet. The other one is grey, and the dog has chewed on a corner of it. Then it's the grey one."
+				},
+				"label": {
+					"you": "What does it say on the label on the grey box?",
+					"answer": "I have to get my glasses. Gästrike Stadsnät, and then {box}. The man who put it up has written something under it with a pen: {ip}."
+				}
+			},
+			"city": {
+				"who": "Gästrike Stadsnät, fault reports",
+				"called": "Stadsnät",
+				"button": "Call Gästrike Stadsnät and give them the numbers {box} and {near_box}",
+				"early_button": "Call Gästrike Stadsnät and ask if something is wrong",
+				"you": "Frids Trafikskola has no internet. Their box is {box}, and {near_box} on the same line doesn't answer either.",
+				"answer": "{box} and {near_box}. Then it's the line and not the customers. Yes, I see it now. Everything on GS-4 went out at twenty to ten. We're sending somebody at once, and it will be back before six this evening.",
+				"answer_later": "{box} and {near_box}. Then it's the line and not the customers. Yes, everything on GS-4 has been out since {out_day}. It's taking longer than we thought, but it will be back by {back_day}.",
+				"early_you": "Frids Trafikskola has no internet. Is something wrong on your side?",
+				"early": "Which box is it, and does anybody else have it? If it's only one customer, it's nearly always something of their own. The number is on the label on the grey box.",
+				"early_again": "I still need the number on the grey box. And then the box number of somebody nearby who has no internet either, so that I can see whether it's the line.",
+				"one_box_you": "Frids Trafikskola has no internet. Their box is {box}. Is something wrong on your side?",
+				"one_box": "{box}. It doesn't answer, I can see that much from here. But when it's only one box, it's nearly always something in the customer's own cupboard. Is there somebody else in that street you can try? If they're gone too, it's the line, and then I send somebody.",
+				"one_box_again": "{box}, yes. I need one more, somebody else in the same street who is gone too. Then I know that it's the line.",
+				"again": "Our man is on his way to it. Before six this evening, as I said.",
+				"again_later": "We're still working on it. It's taking longer than we thought, but it will be back by {back_day}."
+			},
+			"tell": {
+				"button": "Tell Lars-Åke what's wrong",
+				"you": "It's nothing in your building, and nothing that we can mend. The line from Gästrike Stadsnät is broken, and Tingvalls in the old bank have no internet either. They're working on it, and it will be back before six this evening.",
+				"you_later": "It's nothing in your building, and nothing that we can mend. The line from Gästrike Stadsnät is broken, and Tingvalls in the old bank have no internet either. It's taking them longer than they thought, but it will be back by {back_day}.",
+				"answer": "So you can't do anything, and the boy couldn't have done anything either. Hm.",
+				"answer_sent": "So you can't do anything. The boy said the same when he was here. Hm.",
+				"bye": "Well, now I know what it is and when it's over. I'll put the pupils in the car until then. Goodbye."
+			},
+			"not_ours": "Not ours. The line from Gästrike Stadsnät was broken, and they mended it. No bill.",
+			"later": "We have internet again, and the grey box is green. The pupils have booked their tests. /Lars-Åke",
+			"folder": {
+				"outside": "Address on the internet: {ip}. Fibre box: {box}.",
+				"nothing": "There is nothing here about the address on the internet or the number on the fibre box."
+			},
+			"zeb": {
+				"off": "Zeb's phone is off. He has an exam until half past two.",
+				"off_school": "Zeb's phone is off. He is at school until half past two.",
+				"button": "Call Zeb and send him to the driving school",
+				"you": "Frids, the driving school. They have no internet. Go there and look.",
+				"answer": "ok. the exam went ok i think. i can be there in 15 minutes",
+				"answer_school": "ok. i can be there in 15 minutes",
+				"lines": [
+					"its zeb, at frids. all the cables are in, just like on the drawing, and the router is on",
+					"but on the grey box the lamp that says fibre is dark, so nothing comes in from the street. it says {box} on it. i cant mend that. nobody can mend that from in here",
+					"so i rode here for nothing. or, i got to say hi to the dog"
+				],
+				"jocke": "That was an hour of Zeb's time and {cost} kr of our money, and there was nothing for him to mend. Lars-Åke doesn't pay for that. If we find out first whose fault it is, nobody has to ride anywhere.",
+				"jocke_known": "That was an hour of Zeb's time and {cost} kr of our money, and Gästrike Stadsnät had already told us that it's their line. Lars-Åke doesn't pay for that. When we know whose fault it is, nobody has to ride anywhere."
+			}
+		},
+		"form": {
+			"who": "Zeb",
+			"shop": {
+				"id": "practice",
+				"title": "Viklunds Skomakeri",
+				"customer": "Börje Viklund",
+				"place": "the shoe repair shop"
+			},
+			"lines": [
+				"hi its zeb. nothing is wrong, you dont have to get a pen",
+				"i have been at viklunds, the one who mends shoes. he had called the firm, and jocke sent me there. he has a new computer, a card machine and a printer, and nothing was plugged in",
+				"so i drew it first, and then i did just what it said on the drawing. it worked the first time. the drawing is in the folder"
+			],
+			"notes": "and i wrote down the two things you wanted, {one} and {two}. without anybody asking",
+			"school": [
+				"and somebody from school has looked at my practice weeks, and i passed. i have to say where i want to be next time, so i wrote the name of our firm on the paper",
+				"thats all. i just wanted to say it"
+			],
+			"you": "That was well done, Zeb. Then we'll see you here.",
+			"answer": "ok. bye. börje asked where the internet goes when he locks the shop in the evening. i said that it stays in the cupboard",
+			"folder": "Zeb drew this one by himself and built it by himself. It worked the first time."
+		}
+	}
+}

@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://game/materials/shaders/retro.gdshader" id="1"]
+
+[resource]
+resource_name = "TrailerRetroWhite"
+shader = ExtResource("1")
+shader_parameter/albedo = Color(0.8353, 0.8275, 0.7843, 1)
+shader_parameter/roughness = 0.4
+shader_parameter/back = 2.2

@@ -1,0 +1,755 @@
+{
+	"mails": {
+		"eva_cut_visit": {
+			"from": "Eva Norling",
+			"subject": "Before you write the invoice",
+			"time": "12:35",
+			"lines": [
+				"Hello,",
+				"Thank you for coming yesterday. Everything is still working.",
+				"One thing about the invoice. While you were working, something that we were using stopped, and nobody had told Birgitta. She had to write the card payments by hand in the evening. I don't think that I should pay for that. Please take 300 kr off.",
+				"Next time, ask Birgitta first. She has never said no.",
+				"Eva Norling"
+			]
+		},
+		"eva_zeb": {
+			"from": "Eva Norling",
+			"subject": "Zeb in the waiting room",
+			"time": "14:20",
+			"lines": [
+				"Hello,",
+				"I had Zeb in the chair after you had gone. He tried to tell me something while I was working on his teeth, so I had to ask him again afterwards. He says that he has been in contact with my X-ray computer from the waiting room.",
+				"I hope that he can't see the pictures. And if he can do it, I suppose that other patients can too.",
+				"Can you make sure that nobody in the waiting room can reach our computers? I would still like them to have the internet. What does it cost?",
+				"Eva Norling"
+			]
+		},
+		"eva_quiet": {
+			"from": "Eva Norling",
+			"subject": "Thank you",
+			"time": "14:20",
+			"lines": [
+				"Hello,",
+				"Everything has worked today. Birgitta has taken eleven card payments and written down every one of them.",
+				"Is there anything else I should know about our computers? If there is, please tell me.",
+				"Eva Norling"
+			],
+			"reply": [
+				"Hello Eva,",
+				"Yes, there is one thing. The wireless box in the waiting room is on the same network as your own computers. Somebody who sits there with a laptop can reach the X-ray computer and the patient records. It has been like that since the box was put up.",
+				"I can change it, so that the waiting room has the internet and nothing else. I'll send you an offer tonight."
+			],
+			"answered": {
+				"subject": "Re: Thank you",
+				"lines": [
+					"Since 2006? And nobody has noticed. Then it has to be changed. I'll wait for your offer.",
+					"Eva Norling"
+				]
+			},
+			"button": "Tell her about the waiting room"
+		},
+		"eva_off": {
+			"from": "Eva Norling",
+			"subject": "The internet in the waiting room",
+			"time": "14:20",
+			"lines": [
+				"Hello,",
+				"Everything works at the reception and in my room. But there is still no internet in the waiting room. The patients complain, and Zeb more than the others.",
+				"I would like them to have it back, but nobody out there should be able to reach our own computers. Can you do that, and what does it cost?",
+				"Eva Norling"
+			]
+		},
+		"eva_off_zeb": {
+			"from": "Eva Norling",
+			"subject": "Zeb in the waiting room",
+			"time": "14:20",
+			"lines": [
+				"Hello,",
+				"Everything works at the reception and in my room. But there is still no internet in the waiting room. Zeb told me that several times while I was working on his teeth.",
+				"Then he told me something else. When he was here before the power cut, he was in contact with my X-ray computer from the waiting room. I hope that he can't see the pictures. And if he can do it, I suppose that other patients can too.",
+				"I would like them to have their internet back, but not to be able to reach our computers. Can you do that, and what does it cost?",
+				"Eva Norling"
+			]
+		},
+		"eva_yes_month": {
+			"from": "Eva Norling",
+			"subject": "Re: Offer",
+			"time": "{time}",
+			"lines": [
+				"Hello,",
+				"Is 4 800 kr a lot of money? Yes. Is it worth it to know that nobody in the waiting room can reach my patients' records? Yes. So please go ahead.",
+				"And we would like you to look after everything for 1 900 kr a month. Then I don't have to wonder each time if I can afford to call you.",
+				"We are open until eight from Monday to Thursday. You can come on {date}.",
+				"Eva Norling"
+			]
+		},
+		"eva_yes_visit": {
+			"from": "Eva Norling",
+			"subject": "Re: Offer",
+			"time": "{time}",
+			"lines": [
+				"Hello,",
+				"Is 4 800 kr a lot of money? Yes. Is it worth it to know that nobody in the waiting room can reach my patients' records? Yes. So please go ahead.",
+				"After that we pay 650 kr each time you come, as you suggest. I hope that it won't be often.",
+				"We are open until eight from Monday to Thursday. You can come on {date}.",
+				"Eva Norling"
+			]
+		},
+		"eva_cut_job": {
+			"from": "Eva Norling",
+			"subject": "Before you write the invoice",
+			"time": "{time}",
+			"lines": [
+				"Hello,",
+				"We are pleased with the work. But something that we were using was switched off tonight, and Birgitta had not been told. She had to write the card payments by hand.",
+				"Please take 300 kr off the invoice for that.",
+				"Eva Norling"
+			]
+		},
+		"birgitta_meter_notice": {
+			"from": "Birgitta Åslund",
+			"subject": "The electricity on {meter_date}",
+			"time": "{time}",
+			"lines": [
+				"Hello,",
+				"I forgot to tell you this when you were here. The electricity company is going to change our meter on {meter_date}, at six o'clock in the morning. They say that the power will be off for about ten minutes.",
+				"I do not know if it matters to what you have done here, but I would rather tell you beforehand. I will write to you afterwards and say how it went.",
+				"Kind regards,",
+				"Birgitta Åslund, reception"
+			]
+		},
+		"eva_paid": {
+			"from": "Eva Norling",
+			"subject": "Paid, and a question",
+			"time": "12:30",
+			"lines": [
+				"Hello,",
+				"I have paid, and everything still works.",
+				"I am writing a contract, so that we both have on paper what we have agreed. I want to send it by post. But the address on your invoice says \"The garage\". Is it a garage?",
+				"Eva Norling"
+			],
+			"replies": [
+				{
+					"id": "garage",
+					"button": "Yes, it is a garage",
+					"lines": [
+						"Hello Eva,",
+						"Yes, it is a garage. The server is on a shelf on the wall, not far from a pair of skis. But the letter box is by the house, so the post gets here."
+					]
+				},
+				{
+					"id": "looking",
+					"button": "Yes, for now",
+					"lines": [
+						"Hello Eva,",
+						"Yes, for now. I would like to have an office where customers can come in, but I have not found one yet. Post sent to the garage gets here."
+					]
+				}
+			],
+			"answered_garage": {
+				"subject": "Re: Paid, and a question",
+				"lines": [
+					"Thank you for an honest answer. Does it matter to me? A little. One day I will need to leave a computer with you when nobody is at home, and you will have a key to the clinic. I would like that key to hang in a locked cupboard, and not beside a pair of skis.",
+					"Have you asked Gittan? She has a room to let.",
+					"Eva Norling"
+				]
+			},
+			"answered_looking": {
+				"subject": "Re: Paid, and a question",
+				"lines": [
+					"Thank you for an honest answer. Does it matter to me? A little. One day I will need to leave a computer with you when nobody is at home, and you will have a key to the clinic. I would like that key to hang in a locked cupboard.",
+					"Have you asked Gittan? She has a room to let.",
+					"Eva Norling"
+				]
+			}
+		},
+		"gittan_room": {
+			"from": "Gittan Lindqvist",
+			"subject": "The room beside the shop",
+			"time": "15:10",
+			"lines": [
+				"Hello.",
+				"The hairdresser beside my shop has closed after 31 years. The house is mine, so now I have an empty room. It has a window to the street, a sink, and heating that works.",
+				"I see on your invoices that you are still in a garage. I would like to have somebody here who pays on time, and I know that you send your invoices on time.",
+				"It is 1 600 kr a month, and the heating is included. I will be there this evening, if you want to come and look at it. The door is to the left of mine.",
+				"Gittan"
+			]
+		},
+		"birgitta_meter_ok": {
+			"from": "Birgitta Åslund",
+			"subject": "The new meter",
+			"time": "07:40",
+			"lines": [
+				"Hello,",
+				"The electricity company changed the meter at six this morning. The power was off for ten minutes.",
+				"I have tried everything, one thing at a time. My computer, the card machine, the patient records and the X-ray pictures came back by themselves. So did the coffee machine.",
+				"There is nothing you need to do.",
+				"Kind regards,",
+				"Birgitta Åslund, reception"
+			]
+		},
+		"birgitta_meter_reception": {
+			"from": "Birgitta Åslund",
+			"subject": "No contact again",
+			"time": "07:40",
+			"lines": [
+				"Hello,",
+				"The electricity company changed the meter at six this morning. The power was off for ten minutes.",
+				"Now my computer says that it has no contact, and so does the card machine. It is the same as after the power cut. I think the box on the filing cabinet has forgotten its settings again. I am writing this from Eva's computer, which works.",
+				"We are open until eight from Monday to Thursday. Can you come?",
+				"Kind regards,",
+				"Birgitta Åslund, reception"
+			]
+		},
+		"birgitta_meter_guest": {
+			"from": "Birgitta Åslund",
+			"subject": "The internet in the waiting room",
+			"time": "07:40",
+			"lines": [
+				"Hello,",
+				"The electricity company changed the meter at six this morning. The power was off for ten minutes.",
+				"Everything at the reception and in the treatment room works. But the first patient says that there is no internet in the waiting room. I think the box on the filing cabinet has forgotten its settings again.",
+				"We are open until eight from Monday to Thursday. Can you come?",
+				"Kind regards,",
+				"Birgitta Åslund, reception"
+			]
+		},
+		"birgitta_meter_all": {
+			"from": "Birgitta Åslund",
+			"subject": "Nothing has contact",
+			"time": "12:20",
+			"lines": [
+				"Hello,",
+				"The electricity company changed the meter at six this morning. The power was off for ten minutes.",
+				"Now nothing here reaches the internet. That is my computer, the card machine, the treatment room and the waiting room. I think the box on the filing cabinet has forgotten its settings again.",
+				"I am writing this from my computer at home, during my lunch break. We are open until eight from Monday to Thursday. Can you come?",
+				"Kind regards,",
+				"Birgitta Åslund, reception"
+			]
+		},
+		"birgitta_meter_same": {
+			"from": "Birgitta Åslund",
+			"subject": "The new meter",
+			"time": "12:20",
+			"lines": [
+				"Hello,",
+				"The electricity company changed the meter at six this morning. The power was off for ten minutes.",
+				"Everything that worked yesterday came back by itself. But this was off before they came, and it is still off: {before}.",
+				"We are open until eight from Monday to Thursday. Can you come?",
+				"Kind regards,",
+				"Birgitta Åslund, reception"
+			]
+		},
+		"birgitta_meter_more": {
+			"from": "Birgitta Åslund",
+			"subject": "After the new meter",
+			"time": "12:20",
+			"lines": [
+				"Hello,",
+				"The electricity company changed the meter at six this morning. The power was off for ten minutes.",
+				"This worked yesterday and has not come back: {things}. I think the box on the filing cabinet has forgotten its settings again.",
+				"This was off before they came, and it is still off: {before}.",
+				"I am writing this during my lunch break. We are open until eight from Monday to Thursday. Can you come?",
+				"Kind regards,",
+				"Birgitta Åslund, reception"
+			]
+		},
+		"birgitta_off": {
+			"from": "Birgitta Åslund",
+			"subject": "Something does not work",
+			"time": "12:20",
+			"lines": [
+				"Hello,",
+				"When we came in this morning, something had stopped working: {things}.",
+				"I am writing this during my lunch break. We are open until eight from Monday to Thursday. Can you come?",
+				"Kind regards,",
+				"Birgitta Åslund, reception"
+			]
+		},
+		"eva_not_paid": {
+			"from": "Eva Norling",
+			"subject": "Nothing for {month}",
+			"time": "12:40",
+			"lines": [
+				"Hello,",
+				"Today I would have paid 1 900 kr for {month}. But this does not work: {things}. I don't think that I should pay for that.",
+				"So there is no money from us this month. I will pay again on the next 25th when everything works.",
+				"Eva Norling"
+			]
+		},
+		"birgitta_meter_some": {
+			"from": "Birgitta Åslund",
+			"subject": "After the new meter",
+			"time": "12:20",
+			"lines": [
+				"Hello,",
+				"The electricity company changed the meter at six this morning. The power was off for ten minutes.",
+				"I have tried everything, one thing at a time. This has not come back: {things}. I think the box on the filing cabinet has forgotten its settings again.",
+				"I am writing this during my lunch break. We are open until eight from Monday to Thursday. Can you come?",
+				"Kind regards,",
+				"Birgitta Åslund, reception"
+			]
+		},
+		"gittan_sign": {
+			"from": "Gittan Lindqvist",
+			"subject": "Your window",
+			"time": "15:25",
+			"lines": [
+				"Hello.",
+				"People come in to me and ask what is going to be behind the brown paper. I tell them, but it would be better if the window did.",
+				"My daughter paints letters on glass. She will do yours for nothing, because she wants to practise. She will write the name of the firm, and one line under it that you choose yourself. That line must not be longer than 28 letters, or it does not fit.",
+				"I have put a paper on the inside of your window. Write what you want on it, and she will paint it the next day.",
+				"Gittan"
+			]
+		},
+		"eva_ask_again": {
+			"from": "Eva Norling",
+			"subject": "Every month instead?",
+			"time": "12:40",
+			"lines": [
+				"Hello,",
+				"I am doing the accounts for the month, and there has been nothing from you since the invoice for the waiting room. I thought that was good. But I have caught myself putting things off, because I don't want to call for something small and pay 650 kr for it.",
+				"I think it would be better if you looked after everything for a fixed price every month. What do you say?",
+				"Eva Norling"
+			],
+			"replies": [
+				{
+					"id": "month",
+					"button": "Yes, every month",
+					"lines": [
+						"Hello Eva,",
+						"Yes, we can do that. It is 1 900 kr a month, starting on the 25th, and all visits are included. Call about small things too."
+					]
+				},
+				{
+					"id": "visit",
+					"button": "No, keep it as it is",
+					"lines": [
+						"Hello Eva,",
+						"I would rather keep it as it is, 650 kr each time. You can call about small things anyway, and asking costs nothing."
+					]
+				}
+			],
+			"answered_month": {
+				"subject": "Re: Every month instead?",
+				"lines": [
+					"Good. Then I will call when something is wrong, and not two weeks later.",
+					"Eva Norling"
+				]
+			},
+			"answered_visit": {
+				"subject": "Re: Every month instead?",
+				"lines": [
+					"Then we will leave it as it is. I will call and ask first, and you only come if you have to.",
+					"Eva Norling"
+				]
+			}
+		},
+		"eva_cut_visit_other": {
+			"from": "Eva Norling",
+			"subject": "Before you write the invoice",
+			"time": "12:35",
+			"lines": [
+				"Hello,",
+				"Thank you for coming yesterday. Everything is still working.",
+				"One thing about the invoice. While you were working, something that I was using stopped, and nobody had told Birgitta. I had to finish with a patient without seeing what I needed. I don't think that I should pay for that. Please take 300 kr off.",
+				"Next time, ask Birgitta first. She has never said no.",
+				"Eva Norling"
+			]
+		},
+		"eva_cut_job_other": {
+			"from": "Eva Norling",
+			"subject": "Before you write the invoice",
+			"time": "{time}",
+			"lines": [
+				"Hello,",
+				"We are pleased with the work. But something that we were using was switched off tonight, and Birgitta had not been told. I had to finish with a patient without seeing what I needed.",
+				"Please take 300 kr off the invoice for that.",
+				"Eva Norling"
+			]
+		},
+		"eva_ahead": {
+			"from": "Eva Norling",
+			"subject": "The waiting room",
+			"time": "14:20",
+			"lines": [
+				"Hello,",
+				"Everything works, and the patients have the internet. Zeb had some numbers that he had written down last time he was here, and he says that none of them answers any more. I didn't understand all of it.",
+				"So I suppose that they could reach our own computers before. I want somebody to go through it properly and make sure that it stays that way. What does that cost?",
+				"Eva Norling"
+			]
+		},
+		"birgitta_socket": {
+			"from": "Birgitta Åslund",
+			"subject": "A patient with a cable",
+			"time": "13:45",
+			"lines": [
+				"Hello,",
+				"We have a patient who comes every second week and works on her computer while she waits. She says that the wireless is too slow for her, and she has brought a cable of her own.",
+				"She has seen that there is an empty hole in the small box under my desk, and she asks if she may plug her cable in there. I said that I would ask you first. May she?",
+				"Kind regards,",
+				"Birgitta Åslund, reception"
+			],
+			"replies": [
+				{
+					"id": "no",
+					"button": "No, that one is for your computers",
+					"lines": [
+						"Hello Birgitta,",
+						"No, please don't let her. Your computer and the card machine are plugged into the same box. Anybody with a cable in it can reach them, and then it doesn't help that we kept the waiting room apart.",
+						"The wireless is for the patients. It has the internet and nothing else."
+					]
+				},
+				{
+					"id": "ring",
+					"button": "Not without asking me first",
+					"lines": [
+						"Hello Birgitta,",
+						"Not in that one, because then she could reach your computer and the card machine. Thank you for asking first.",
+						"If the wireless isn't enough for her, call me the next time she's there, and I'll see what else we can do."
+					]
+				}
+			],
+			"answered_no": {
+				"subject": "Re: A patient with a cable",
+				"lines": [
+					"Then I will tell her that. I have put a piece of tape over the hole, and written on it that nobody may use it.",
+					"Birgitta Åslund, reception"
+				]
+			},
+			"answered_ring": {
+				"subject": "Re: A patient with a cable",
+				"lines": [
+					"I will do that. I have told her that the wireless is what we have for now, and she has taken out a book instead.",
+					"Birgitta Åslund, reception"
+				]
+			}
+		},
+		"gittan_hood": {
+			"from": "Gittan Lindqvist",
+			"subject": "The drying hood",
+			"time": "09:20",
+			"lines": [
+				"Hello.",
+				"The drying hood in your room has been blowing all night. I can hear it through the wall of the yarn shop.",
+				"It uses as much as thirteen lamps. That is not in the rent, so I read the meter on the 25th of every month and put it on your bill. An hour costs about one krona. A whole month costs about 700 kronor.",
+				"If nobody is sitting under it, please pull the plug out.",
+				"Gittan"
+			]
+		},
+		"gittan_hood_micke": {
+			"from": "Gittan Lindqvist",
+			"subject": "The drying hood",
+			"time": "09:20",
+			"lines": [
+				"Hello.",
+				"The drying hood in your room was blowing all night. I heard it through the wall this morning. A young man was asleep under it, and I had to knock on the window until he woke up and opened the door. He says that his name is Micke and that you know him. I gave him coffee, and he has gone home now.",
+				"The hood uses as much as thirteen lamps. That is not in the rent, so I read the meter on the 25th of every month and put it on your bill. An hour costs about one krona. A whole month costs about 700 kronor.",
+				"If the plug is still in, please pull it out.",
+				"Gittan"
+			]
+		},
+		"micke_hood": {
+			"from": "Micke Sandin",
+			"subject": "you forgot me",
+			"time": "10:05",
+			"lines": [
+				"tja",
+				"i said wake me up before you go. you didn't. gittan did, this morning. she stood outside and knocked on the window with a knitting needle.",
+				"i got coffee. my hair has never been this dry.",
+				"it's a good chair, by the way.",
+				"/micke"
+			]
+		},
+		"micke_chair": {
+			"from": "Micke Sandin",
+			"subject": "you forgot me",
+			"time": "10:05",
+			"lines": [
+				"tja",
+				"i said wake me up before you go. you didn't. i woke up at four in the morning, and it was cold, because the hood was unplugged.",
+				"i went home and shut the door behind me. it locks by itself, i tried the handle.",
+				"it's a good chair, by the way.",
+				"/micke"
+			]
+		},
+		"gittan_keep": {
+			"from": "Gittan Lindqvist",
+			"subject": "The room",
+			"time": "15:40",
+			"lines": [
+				"Hello.",
+				"A man who sells insurance has seen the sign in my window, and he wants to look at the room this evening.",
+				"I wrote to you before he asked, so you may choose first. Are you still thinking about it, or may I show it to him?",
+				"Gittan"
+			],
+			"replies": [
+				{
+					"id": "keep",
+					"button": "I'm still thinking about it",
+					"lines": [
+						"Hello Gittan,",
+						"I'm still thinking about it. I would be glad if you could keep it for me a little longer."
+					]
+				},
+				{
+					"id": "not_now",
+					"button": "Show it to him",
+					"lines": [
+						"Hello Gittan,",
+						"Show it to him. I can't take on the rent now."
+					]
+				}
+			],
+			"answered_keep": {
+				"subject": "Re: The room",
+				"lines": [
+					"Then I will tell him that somebody asked before him. Take the time you need, but please decide before Christmas.",
+					"Gittan"
+				]
+			},
+			"answered_not_now": {
+				"subject": "Re: The room",
+				"lines": [
+					"He has been here now. He wants a window that faces the square, and this one does not. So the room is still empty, and you can have it if you change your mind.",
+					"Gittan"
+				]
+			}
+		},
+		"rolf_lad": {
+			"from": "Rolf Westin",
+			"subject": "The list",
+			"time": "15:20",
+			"lines": [
+				"Hello,",
+				"I don't write much, so this is short. I went over to the saw house this morning, and the list was there. It has been there all day. You could have told me that you were done.",
+				"The lad has nothing to run with now, so he sweeps the yard.",
+				"Send me the bill. I pay ten days after it comes, and never on a weekend.",
+				"Rolf Westin"
+			]
+		},
+		"rolf_paid_half": {
+			"from": "Rolf Westin",
+			"subject": "Paid",
+			"time": "12:20",
+			"lines": [
+				"Hello,",
+				"Your money is in the bank, on the day I said.",
+				"My old switch sits out there on the shed wall and works. I paid 890 kronor to get rid of it.",
+				"Rolf Westin"
+			]
+		},
+		"rolf_paid_fibre": {
+			"from": "Rolf Westin",
+			"subject": "Paid",
+			"time": "12:20",
+			"lines": [
+				"Hello,",
+				"Your money is in the bank, on the day I said.",
+				"I showed the glass thread to the man who drives the timber lorry. He asked what it cost. When I told him, he asked if it was gold.",
+				"Rolf Westin"
+			]
+		},
+		"rolf_paid_new": {
+			"from": "Rolf Westin",
+			"subject": "Paid",
+			"time": "12:20",
+			"lines": [
+				"Hello,",
+				"Your money is in the bank, on the day I said.",
+				"I looked for the new cable on the bill, and it wasn't there. That's how it should be. I'd have rung you otherwise.",
+				"Rolf Westin"
+			]
+		},
+		"rolf_storm_both": {
+			"from": "Rolf Westin",
+			"subject": "The list",
+			"time": "15:20",
+			"lines": [
+				"Hello,",
+				"The list was back in the saw house this morning. You could have told me that you were done.",
+				"Send me the bill, for the hours and whatever you had to buy.",
+				"I have given your number to the caretaker at Fallåsskolan. They have a whole room full of computers, and every day some of them can't get on the internet.",
+				"Rolf Westin"
+			]
+		},
+		"rolf_storm_part": {
+			"from": "Rolf Westin",
+			"subject": "The list",
+			"time": "15:20",
+			"lines": [
+				"Hello,",
+				"The list was back in the saw house this morning. You could have told me that you were done.",
+				"Send me a bill for what you had to buy, and not for the hours.",
+				"I have given your number to the caretaker at Fallåsskolan. They have a whole room full of computers, and every day some of them can't get on the internet.",
+				"Rolf Westin"
+			]
+		},
+		"rolf_storm_none": {
+			"from": "Rolf Westin",
+			"subject": "The list",
+			"time": "15:20",
+			"lines": [
+				"Hello,",
+				"The list was back in the saw house this morning. You could have told me that you were done.",
+				"You don't need to send a bill for it.",
+				"I have given your number to the caretaker at Fallåsskolan. They have a whole room full of computers, and every day some of them can't get on the internet.",
+				"Rolf Westin"
+			]
+		},
+		"rolf_paid_box": {
+			"from": "Rolf Westin",
+			"subject": "Paid",
+			"time": "12:20",
+			"lines": [
+				"Hello,",
+				"Your money is in the bank, on the day I said.",
+				"The lad has been out to the shed twice to see if the lamps are on. They are. I don't pay him for that.",
+				"Rolf Westin"
+			]
+		}
+	},
+	"letters": {
+		"eva_contract_month": {
+			"heading": "Kvarnbackens Tandvård",
+			"to": "{firm}",
+			"date": "{date}",
+			"lines": [
+				"Agreement on the care of our computers",
+				"{firm} looks after the computers and the network at Kvarnbackens Tandvård. That means the reception, the card machine, the treatment room, the X-ray computer's connection and the internet in the waiting room.",
+				"We pay 1 900 kr on the 25th of every month. All visits are included. New equipment is paid for separately, and only after we have said yes to it.",
+				"If something has to be switched off during opening hours, {firm} tells the reception first.",
+				"Either of us can end the agreement with one month's notice.",
+				"I have signed it, and this copy is yours. You don't have to send anything back.",
+				"Eva Norling"
+			]
+		},
+		"eva_contract_visit": {
+			"heading": "Kvarnbackens Tandvård",
+			"to": "{firm}",
+			"date": "{date}",
+			"lines": [
+				"Agreement on the care of our computers",
+				"{firm} comes to Kvarnbackens Tandvård when we call and ask for it.",
+				"We pay 650 kr for each visit. If {firm} has to come back because something was not finished the first time, that visit is free. New equipment is paid for separately, and only after we have said yes to it.",
+				"If something has to be switched off during opening hours, {firm} tells the reception first.",
+				"I have signed it, and this copy is yours. You don't have to send anything back.",
+				"Eva Norling"
+			]
+		},
+		"gittan_terms": {
+			"heading": "The room beside Gittans Garn, Storgatan 18",
+			"kind": "hand",
+			"lines": [
+				"The rent is 1 600 kr a month. It is paid on the 25th.",
+				"The heating and the water are included. The electricity for lamps and ordinary computers is included too.",
+				"The first month is free if the mirrors can stay where they are, against the wall.",
+				"You may paint and put up shelves. Please ask me before you take down a wall.",
+				"Please lock the street door when you leave. You get one key, and I keep the other.",
+				"If you want to move out, tell me one month in advance.",
+				"Gittan Lindqvist"
+			],
+			"own": {
+				"heading": "Our own figures",
+				"every": "What comes in and goes out every month, with the room.",
+				"month_in": "The customers on the server pay\t+ {month_in}",
+				"month_out": "The garage costs us\t- {month_out}",
+				"clinic_month": "The clinic pays\t+ {clinic}",
+				"rent": "The rent for the room\t- {rent}",
+				"line_fixed": "Internet for the room, fixed address\t- {line}",
+				"line_auto": "Internet for the room\t- {line}",
+				"second": "Second address for the room\t- {second}",
+				"left": "Left every month\t{each_month}",
+				"short": "Short every month\t{each_month}",
+				"clinic_visit": "The clinic pays 650 kr for each visit. We can't know how many there will be, so they aren't in the sum.",
+				"plans": "Internet without a fixed address costs from 249 kr a month. Opening the line costs 200 kr, once."
+			}
+		},
+		"isp_office": {
+			"heading": "Letter from Gästrike Stadsnät",
+			"envelope": "Abonnenten\nStorgatan 18\n811 30 Sandviken",
+			"printed": {
+				"title": "Anslutningsuppgifter för Storgatan 18",
+				"body": "Till abonnenten.\nLinjen till adressen har öppnats i dag. Fiberboxen från det tidigare abonnemanget används igen. Den tillhör Gästrike Stadsnät. Öppna den inte och flytta den inte.\nUppgifterna för er utrustning står nedan.",
+				"foot": "Ert andra abonnemang påverkas inte.\n\nKundtjänst, Gästrike Stadsnät"
+			},
+			"lines": [
+				"Connection details for Storgatan 18.",
+				"To the subscriber.",
+				"The line to this address has been opened today. The fibre box from the previous subscription is used again. The box is the property of Gästrike Stadsnät. Do not open it and do not move it.",
+				"Subscription: {plan}"
+			],
+			"lines_fixed": [
+				"This subscription includes one fixed public address. It does not change. Enter the values below in your equipment exactly as they are written.",
+				"IP address:  {address}",
+				"Subnet mask:  {mask}",
+				"Gateway:  {gateway}",
+				"Name server:  {dns}",
+				"This address belongs to Storgatan 18. Your other subscription keeps its own address.",
+				"Kundtjänst, Gästrike Stadsnät"
+			],
+			"lines_two": [
+				"This subscription includes one fixed public address, and one more has been ordered for it. Neither of them changes. Enter the values below in your equipment exactly as they are written.",
+				"IP address:  {address}",
+				"Second IP address:  {extra_ip}",
+				"Subnet mask:  {mask}",
+				"Gateway:  {gateway}",
+				"Name server:  {dns}",
+				"Both addresses belong to Storgatan 18. Your other subscription keeps its own address.",
+				"Kundtjänst, Gästrike Stadsnät"
+			],
+			"lines_auto": [
+				"Your equipment is given its address, subnet mask and gateway automatically when it is connected. The address is not reserved for you, and it can change.",
+				"Name server:  {dns}",
+				"Your other subscription is not affected.",
+				"Kundtjänst, Gästrike Stadsnät"
+			]
+		}
+	},
+	"offer": {
+		"title": "Offer to Kvarnbackens Tandvård",
+		"heading": "Offer",
+		"to": "To Eva Norling, Kvarnbackens Tandvård",
+		"job": "The waiting room gets the internet, but cannot reach any of the clinic's own computers or the card machine.",
+		"price": "Fixed price for the job: 4 800 kr. Everything we need to bring is included.",
+		"after_heading": "How the clinic pays afterwards",
+		"month": "Looked after, 1 900 kr a month",
+		"month_about": "All visits are included.",
+		"visit": "By the visit, 650 kr each time",
+		"visit_about": "The clinic pays nothing in a month without a visit.",
+		"bring_heading": "What we bring",
+		"bring_small": "This list stays in the garage. Eva does not see it.",
+		"nothing": "Nothing",
+		"nothing_about": "We use the boxes that are already in the clinic, connected in a different order. Everything then depends on the wireless box.",
+		"r5": "Our old R5 from the attic",
+		"r5_about": "We used it in the garage before we got the R8, so it costs nothing. It has one network inside, so the clinic gets two routers in a row.",
+		"r8": "Tallnet R8",
+		"r8_about": "Takes the place of the clinic's router. The waiting room can have a network of its own.",
+		"r8_s24v": "Tallnet R8 and Tallnet S24V",
+		"r8_s24v_about": "Take the place of the clinic's router and switch. There can be several separate networks, on any port of the switch.",
+		"cost": "{amount}",
+		"free": "0 kr",
+		"left": "Left of 4 800 kr when this is paid: {left}",
+		"later": "Anything that is missing can be ordered later from Datorhallen's price list.",
+		"send": "Send the offer",
+		"no_after": "Choose how the clinic pays afterwards.",
+		"no_bring": "Choose what we bring. \"Nothing\" is also a choice.",
+		"r5_in_use": "The old R5 is in use, so we cannot bring it.",
+		"sent": "Sent {date}."
+	},
+	"invoices": {
+		"address": [
+			"Kvarnbackens Tandvård",
+			"Eva Norling",
+			"Kvarnbacken",
+			"Sandviken"
+		],
+		"visit_line": "Visit on {date}. Reception computer and card machine: 2 hours at 450 kr",
+		"job_line": "Separate internet for the waiting room, fixed price as in our offer",
+		"cut_line": "Deduction, because something was switched off without warning on {date}",
+		"month_line": "Care of computers and network",
+		"later_visit_line": "Visit on {date}",
+		"free_visit_line": "Visit on {date}. No charge",
+		"posted": "posted {date}. she pays {due}"
+	}
+}

@@ -1,0 +1,373 @@
+{
+	"c2": {
+		"steps": {
+			"fix_go": {
+				"say": "The updates come on the second Tuesday of the month. Always. This one came on a Thursday, and I've never seen that. It's about how computers share files. Anybody who can reach the file sharing on a computer without the update can make it do anything. Nobody has to click.",
+				"ask": "Start with the clinic. The reception PC and the one in the treatment room, one at a time.",
+				"task": "Update the computers at the clinic",
+				"where": "Click the garage door, then click the clinic on the map. Both computers need the update and a restart. They are open until eight.",
+				"late_say": "The updates come on the second Tuesday of the month. Always. In October one came on a Thursday, and I've never seen that. It's about how computers share files. Anybody who can reach the file sharing on a computer without the update can make it do anything. Nobody has to click."
+			},
+			"fix_one": {
+				"say": "One at a time, so that they always have one that works. Ask Birgitta before you restart anything.",
+				"ask": "Install the update on one of them, and restart it.",
+				"task": "Update one of the two computers",
+				"where": "Click the reception PC, or the treatment room PC on the worktop, to sit down, and press Install in the yellow box. Tell Birgitta before you restart it.",
+				"told_where": "Click the reception PC, or the treatment room PC on the worktop, to sit down, and press Install in the yellow box. Birgitta knows about the restart.",
+				"restart_say": "It's installed, but it doesn't count until the computer has been restarted.",
+				"restart_ask": "Tell Birgitta, and then restart {device}.",
+				"restart_where": "Tell Birgitta that you have to restart {device}. Then press Restart in the yellow box on it.",
+				"told_restart_say": "Birgitta knows, so nobody loses what they were writing.",
+				"told_restart_ask": "Birgitta knows. Restart {device}.",
+				"told_restart_where": "Birgitta knows. Sit down at {device} and press Restart in the yellow box."
+			},
+			"fix_journal": {
+				"say": "The records don't open from the treatment room any more. They did before the update.",
+				"ask": "Try them from the treatment room and press Why. See how far it gets this time.",
+				"task": "Get the records to open again",
+				"where": "The treatment room gets the records from the reception PC, on TCP 8400. Press Why in the treatment room to see where it stops.",
+				"hints": [
+					"Try the records from the treatment room and press Why. Look at where it stops.",
+					"It gets all the way to the reception PC and stops inside it. Look at what is new on that one.",
+					"The reception PC has a firewall of its own now. It has a page called Firewall. The records come in on TCP 8400."
+				],
+				"read_say": "The reception PC's own firewall stops the records. The firewall came with the update.",
+				"read_ask": "Open Firewall on the reception PC and let in TCP 8400. Then try the records again.",
+				"read_where": "Click the reception PC and open Firewall. Let in TCP 8400 and save."
+			},
+			"fix_two": {
+				"say": "One left at the clinic.",
+				"ask": "The same again on {device}.",
+				"task": "Update the other computer",
+				"where": "Install the update on {device} and restart it.{stands} Tell Birgitta before you restart it.",
+				"told_where": "Install the update on {device} and restart it.{stands} Birgitta knows.",
+				"stands": " It's the one on the worktop, not the one on the trolley.",
+				"restart_say": "It's installed, but it doesn't count until the computer has been restarted.",
+				"restart_ask": "Tell Birgitta, and then restart {device}.",
+				"restart_where": "Tell Birgitta that you have to restart {device}. Then press Restart in the yellow box on it.",
+				"told_restart_say": "Birgitta knows, so nobody loses what they were writing.",
+				"told_restart_ask": "Birgitta knows. Restart {device}.",
+				"told_restart_where": "Birgitta knows. Sit down at {device} and press Restart in the yellow box."
+			},
+			"fix_copy": {
+				"say": "The records open. What about the copy? It goes from the reception PC to the one in the treatment room at {at}.",
+				"ask": "Open Copies on the reception PC and click the line with the cross. The red text says why.",
+				"task": "Get the copy to work again",
+				"where": "The copy goes from the reception PC to the treatment room PC, on TCP 445. Open Copies on the reception PC and click the line with the cross. The red text says where it stops.",
+				"hints": [
+					"Open Copies on the reception PC and click the line with the cross. The red text says where it stops.",
+					"It stops inside the treatment room PC. That one got the update too.",
+					"The treatment room PC has a firewall of its own now. The copy comes in on TCP 445."
+				],
+				"away_say": "The copy at the clinic didn't get through. The treatment room PC hasn't let it in since the update.",
+				"away_ask": "Drive to the clinic when they're open late, and look at the copy from the reception PC.",
+				"away_where": "The clinic is open until eight on {date}. Open Copies on the reception PC there and click the line with the cross."
+			},
+			"rest_list": {
+				"say": "The clinic has it. Now the rest. The list is on the wall in our office, in your handwriting.",
+				"ask": "Read the list in the office. You can go to each place yourself, send {who} with a paper, or have the computers update by themselves at night. You can mix.",
+				"task": "Get the update to the rest of them",
+				"where": "Click the garage door, then click our office on the map. The list hangs on the wall.",
+				"alone_ask": "Read the list in the office. You can go to each place yourself, or have the computers update by themselves at night. You can mix.",
+				"office_ask": "Read the list on the wall here. You can go to each place yourself, send {who} with a paper, or have the computers update by themselves at night. You can mix.",
+				"office_alone_ask": "Read the list on the wall here. You can go to each place yourself, or have the computers update by themselves at night. You can mix.",
+				"office_say": "The clinic has it. Now the rest. The list is on the wall here, in your handwriting.",
+				"office_where": "Click the paper on the wall here that's called \"Who has the update\".",
+				"away_say": "There are still some without the update. The list is in our office.",
+				"away_where": "Click the way out, then click our office on the map. The list hangs on the wall there.",
+				"mill_where": "Click your car, then click our office on the map. The list hangs on the wall there."
+			},
+			"rest_paper": {
+				"say": "{who} can take one of them, and does what's on the paper.",
+				"again_say": "Some computers at {half_done} still need the update or a restart. The list says which.",
+				"ask": "Open the list on the wall again. Send {who} with a paper, or plan the updates.",
+				"task": "Decide who does what",
+				"where": "Click the list on the office wall. Next to each place, \"Send {who}\" is for writing a paper for {who}, and \"Plan\" has the computers there update by themselves.",
+				"busy_where": "{who} can't go until {go_date}. {why} Click the list on the office wall and press \"Plan\" to have the computers update by themselves, or go there yourself."
+			},
+			"rest_plan": {
+				"say": "The computers can update by themselves at night, if they're left on.",
+				"again_say": "Some computers at {half_done} still need the update or a restart. The list says which.",
+				"ask": "Open the list on the wall again and press Plan. Pick the places, the day and the hour.",
+				"task": "Plan the updates",
+				"where": "Click the list on the office wall and press \"Plan\" next to a place. Pick the places, the day and the hour."
+			},
+			"rest_here": {
+				"say": "Still without the update here: {pcs}.",
+				"ask": "Install the update and restart, one computer after another.",
+				"task": "Update the computers here",
+				"where": "Still to be updated and restarted here: {pcs}. Click one of them to sit down.",
+				"last_ask": "Install the update on {pcs}, and restart it.",
+				"last_where": "Still to be updated and restarted here: {pcs}. Click it to sit down.",
+				"office_say": "Only the one in the school office is left, and that door is locked.",
+				"office_ask": "Ask Agneta to update it. She has the key.",
+				"office_task": "Get the last computer here updated",
+				"office_where": "Click Agneta and ask her to install the update on the computer in the office.",
+				"many_say": "The update takes about half an hour on each computer, so one by one is slow.",
+				"many_ask": "Ask Agneta to leave the computers on tonight, so they can update by themselves.",
+				"many_task": "Get the update to the computer room",
+				"many_where": "Click Agneta and ask her to leave the computers on. You can also do some of them now: click one to sit down.",
+				"on_say": "Agneta leaves the computers on tonight. Now they need a time to update by themselves.",
+				"on_ask": "Plan the school on the list in our office, for tomorrow at 02:00.",
+				"on_task": "Plan the school's updates",
+				"on_where": "Click the way out, then click our office on the map. Click the list on the wall, press \"Plan\" next to the school, pick tomorrow's date and 02:00, and press \"Plan it\"."
+			},
+			"rest_sent": {
+				"say": "That's all you can do about it today.",
+				"ask": "Go home. When it's done, the list in the office says how it went.",
+				"task": "Wait for the others",
+				"where": "Click the wall calendar and go home. When it's done, the list in the office says how it went.",
+				"away_where": "Click the way out, then click the garage on the map, and go home from there. When it's done, the list in the office says how it went.",
+				"mill_where": "Click your car, then click the garage on the map, and go home from there. When it's done, the list in the office says how it went."
+			},
+			"rest_missed": {
+				"say": "Not all of them got it. Look at what the list says.",
+				"ask": "Read the list in the office. Each line says why.",
+				"task": "See which ones didn't get the update",
+				"where": "Didn't get it: {pcs}. The list on the wall in the office says why."
+			},
+			"night_phone": {
+				"say": "",
+				"ask": "",
+				"task": "Answer the phone",
+				"where": "Click the phone on the bench.",
+				"hints": [
+					"That's the phone on the bench. Answer it."
+				]
+			},
+			"night_go": {
+				"say": "",
+				"ask": "",
+				"task": "Drive to the clinic",
+				"where": "Click the garage door, then click the clinic on the map.",
+				"hints": [
+					"Drive to the clinic. Somebody is waiting for you there."
+				]
+			},
+			"guest_wall": {
+				"say": "",
+				"ask": "Look at what is still working in there. Which lamps on the switch in the cupboard keep blinking, and what is on the computer screens?",
+				"task": "Find out what it is.",
+				"where": "",
+				"hints": [
+					"Look at what is still working in there. Which lamps on the switch in the cupboard keep blinking, and what is on the computer screens?",
+					"Begin with the reception PC. Wake the screen and see what is happening to the patient list.",
+					"Find out which computers it can still reach. Those are the ones it can lock next."
+				]
+			},
+			"night_which": {
+				"say": "",
+				"ask": "Look at what is still working in there. Which lamps on the switch in the cupboard keep blinking, and what is on the computer screens?",
+				"task": "Find out what it is.",
+				"where": "",
+				"hints": [
+					"Look at what is still working in there. Which lamps on the switch in the cupboard keep blinking, and what is on the computer screens?",
+					"Begin with the reception PC. Wake the screen and see what is happening to the patient list.",
+					"Find out which computers it can still reach. Those are the ones it can lock next."
+				]
+			},
+			"night_screen": {
+				"say": "",
+				"ask": "Look at what is still working in there. Which lamps on the switch in the cupboard keep blinking, and what is on the computer screens?",
+				"task": "Find out what it is.",
+				"where": "",
+				"hints": [
+					"Look at what is still working in there. Which lamps on the switch in the cupboard keep blinking, and what is on the computer screens?",
+					"Begin with the reception PC. Wake the screen and see what is happening to the patient list.",
+					"Find out which computers it can still reach. Those are the ones it can lock next."
+				]
+			},
+			"night_hold": {
+				"say": "",
+				"ask": "Pull out the network cable of the computer that is locking files, at the computer or at the switch in the cupboard. Then it can't reach the others.",
+				"task": "Stop it from reaching the others.",
+				"where": "",
+				"hints": [
+					"Pull out the network cable of the computer that is locking files, at the computer or at the switch in the cupboard. Then it can't reach the others.",
+					"Then look at the switch again. If a lamp still blinks without a pause, another computer is doing the same. Pull out that cable too.",
+					"If a copy is set up there, pull the cable before the next one runs. Otherwise the locked files are copied too."
+				]
+			},
+			"night_others": {
+				"say": "",
+				"ask": "Another computer is locking files too. Find the lamp on the switch that blinks without a pause, and pull out that cable.",
+				"task": "Stop it from reaching the others.",
+				"where": "",
+				"hints": [
+					"Another computer is locking files too. Find the lamp on the switch that blinks without a pause, and pull out that cable.",
+					"Check the lamps again afterwards. If one still blinks without a pause, pull out that cable too.",
+					"If a copy is set up there, pull the cable before the next one runs. Otherwise the locked files are copied too."
+				]
+			},
+			"night_again": {
+				"say": "",
+				"ask": "A computer that still locks files is connected again. Find the lamp that blinks without a pause, and pull out that cable.",
+				"task": "It has begun again.",
+				"where": "Look at the lamps in the cupboard.",
+				"hints": [
+					"A computer that still locks files is connected again. Find the lamp that blinks without a pause, and pull out that cable.",
+					"Reinstall that computer before you plug it in again."
+				]
+			},
+			"night_clean": {
+				"say": "",
+				"ask": "Install {device} again. That wipes everything on it, including what got in.",
+				"task": "Reinstall {device}",
+				"where": "Click {device} and choose Install again. It takes 50 minutes and wipes the computer.",
+				"hints": [
+					"Click {device} and choose Install again. It takes 50 minutes.",
+					"{two}",
+					"Leave its cable out until it's clean, and until nothing else on the network locks files. Then it can fetch the update."
+				],
+				"one_two": "The copy runs at two. If that computer is connected then, locked files are saved over the good ones.",
+				"others": " Any computer that still locks files has to stay unplugged meanwhile.",
+				"many_two": "The copy runs at two. If that computer is connected then, tonight's copy is of locked files. The earlier nights are still good.",
+				"update_task": "Update {device}",
+				"update_ask": "{device_start} is clean, but it has no updates at all. Install the update before anybody uses it.{others}",
+				"update_where": "Put back the cable you pulled for {device}. Then install the update on it and restart it.",
+				"update_in_where": "Sit down at {device}, install the update and restart the computer.",
+				"behind_task": "Update {device}",
+				"behind_ask": "{device_start} doesn't have the update yet. That leaves a way in for whatever locked the files. Install the update.{others}",
+				"behind_where": "Put back the cable you pulled for {device}. Then install the update on it and restart it.",
+				"behind_in_where": "Sit down at {device}, install the update and restart the computer.",
+				"restart_task": "Restart {device}",
+				"restart_ask": "Restart {device}. The update doesn't count until you have.",
+				"restart_where": "{device_start} has the update. Sit down at it and press Restart in the yellow box."
+			},
+			"night_connect": {
+				"say": "",
+				"ask": "Put the cable for {device} back where it came out, and look at the lamps.",
+				"task": "Connect {device} again",
+				"where": "{device_start} is clean and has the update. Put its cable back where it came out, and look at the lamps.",
+				"hints": [
+					"{device_start} is clean and has the update. Put its cable back where it came out.",
+					"Look at the lamps when it's in. If they only blink now and then, it isn't trying to reach anybody."
+				],
+				"off_task": "Switch {device} on again",
+				"off_ask": "Switch {device} on again. It's clean.",
+				"off_where": "{device_start} is clean and has the update. Switch it on, and look at the lamps.",
+				"door_task": "Get the records to open again",
+				"door_ask": "The records don't open in the treatment room. Press Why there, and see where it stops.",
+				"door_where": "The treatment room gets the records from the reception PC, on TCP 8400. Press Why in the treatment room to see where it stops.",
+				"door_read_ask": "The reception PC's own firewall stops the records. Open Firewall on it and let in TCP 8400.",
+				"door_read_where": "Click the reception PC and open Firewall. Let in TCP 8400 and save.",
+				"door_read_note": "the records\nTCP 8400",
+				"rest_task": "Connect the rest again",
+				"rest_ask": "Still not working: {things}. Look for a cable that's still out.",
+				"rest_where": "Still not working: {things}. Put back the cables you pulled out."
+			},
+			"night_records": {
+				"say": "",
+				"ask": "Put the records back from a copy.",
+				"task": "Put the records back",
+				"where": "Click the reception PC, open Copies and pick a copy. The date says when it was made.",
+				"hints": [
+					"Open Copies on the reception PC. The date says when each copy was made.",
+					"Take the newest copy that isn't locked. Anything written at the clinic since then isn't in it."
+				],
+				"door_ask": "The newest copy is on the treatment room PC. What keeps the reception PC out of it?",
+				"door_task": "Get to the copy in the treatment room",
+				"door_where": "The treatment room PC has the newest copy, but its firewall stops the reception PC on TCP 445. Click the treatment room PC, open Firewall, let in TCP 445 from {rec_ip} and save. Then put the records back from Copies on the reception PC.",
+				"door_note": "the copy\nTCP 445\nfrom {rec_ip}",
+				"newer_task": "Put back a newer copy",
+				"newer_ask": "Those records end in August 2006. There's a copy from {newest}.",
+				"newer_where": "You put back the records from August 2006, and two years are missing from them. There's a copy from {newest}. Open Copies on the reception PC, pick that one and put it back."
+			},
+			"guest_look": {
+				"say": "",
+				"ask": "Look at the wall once more.",
+				"task": "Look at the wall once more",
+				"where": "Click the switch by the front door to put the light out. Then look at the wall by the cupboard.",
+				"dark_where": "Stand in the passage and look at the wall by the cupboard."
+			},
+			"guest_home": {
+				"say": "",
+				"ask": "",
+				"task": "Leave the clinic",
+				"where": "Click the front door.",
+				"hints": [
+					"You're done there. Go home."
+				]
+			},
+			"night_churchyard": {
+				"say": "",
+				"ask": "",
+				"task": "Put down the candle",
+				"where": "Walk up to a grave without a light and click it.",
+				"hints": [
+					"Put the candle on a grave without a light. You choose which."
+				]
+			},
+			"monday": {
+				"say": "",
+				"ask": "Talk to Birgitta first, then Eva.",
+				"task": "Hear how it went",
+				"where": "Click Birgitta, and then Eva.",
+				"eva_ask": "Talk to Eva.",
+				"eva_task": "Talk to Eva",
+				"eva_where": "Click Eva. She has a question for you."
+			},
+			"monday_bill": {
+				"say": "Eva pays for each visit, and this was a long one.",
+				"ask": "Write the invoice for the night, {amount} kronor. The blank invoices are on top of your PC.",
+				"task": "Invoice the clinic for the night",
+				"where": "Click the blank invoices on top of your PC. Check the one for Eva, then post it. The night costs {amount} kr."
+			}
+		},
+		"updates": {
+			"up_where": "Press Esc to stand up. {where}",
+			"sit_where": "Click the computer here to sit down, and read the yellow box.",
+			"sit_ask": "Sit down at the computer here and read what the yellow box says.",
+			"sit_restart_where": "Click the computer here to sit down, and press Restart in the yellow box.",
+			"sit_restart_ask": "Sit down at the computer here. It still wants its restart.",
+			"install_where": "Press Install in the yellow box on the screen.",
+			"install_ask": "Press Install. It fetches the update by itself, and then it wants a restart.",
+			"away_where": "Click Updates at the bottom of the screen, and the yellow box comes back.",
+			"away_ask": "The yellow box is still there. Click the button at the bottom of the screen that says Updates.",
+			"busy_where": "It's installing. Wait until the yellow box asks for a restart.",
+			"busy_ask": "Let it finish, and don't switch anything off.",
+			"stuck_where": "It couldn't fetch the update. Press Why in the yellow box, put right what stops it, and press Install again.",
+			"stuck_ask": "It can't get hold of the update. Press Why and see how far it gets.",
+			"refused_where": "Read what the yellow box says in red. When that is put right, press Install again.",
+			"refused_ask": "It says in red what is wrong. Put that right first, and then press Install again.",
+			"restart_where": "Press Restart in the yellow box. The update doesn't count until then.",
+			"restart_ask": "Press Restart. The update doesn't count until the computer has started again.",
+			"tell_where": "Press Esc to stand up, and tell Birgitta that you have to restart {device}.",
+			"tell_ask": "Tell Birgitta before you restart it. Somebody could be in the middle of writing something.",
+			"restart_told_where": "Birgitta knows. Press Restart in the yellow box.",
+			"restart_told_ask": "Birgitta knows, so press Restart.",
+			"dark_where": "The computer is restarting. Wait until the picture is back.",
+			"dark_ask": "Give it a moment. It's starting again."
+		},
+		"waits": {
+			"fix_go": "Jocke has something to show you in the garage.",
+			"fix_go_been": "There's still an update to do at the clinic. They are open until eight.",
+			"fix_copy": "The copy at the clinic doesn't get through.",
+			"rest_list": "The list of updates hangs in our office.",
+			"rest_missed": "Some computers on the list in our office still don't have the update.",
+			"night_phone": "Somebody is calling the garage.",
+			"monday_bill": "The invoice to Eva isn't written yet. The blank invoices are on top of your PC in the garage."
+		},
+		"remarks": {
+			"light_out": "We only found out because Marja-Leena turned her light off and saw the lamps. With it on, nobody would've known until Monday."
+		},
+		"notes": {
+			"fix_journal": "the records\nTCP 8400",
+			"fix_copy": "the copy\nTCP 445"
+		},
+		"names": {
+			"k_rec": "the reception PC",
+			"k_treat": "the treatment room PC",
+			"k_xray": "the X-ray computer",
+			"m_pc": "Rolf's computer in the office",
+			"m_saw": "the computer in the saw house",
+			"s_office": "the computer in the school office",
+			"room_all": "all sixteen in the computer room",
+			"room_one": "computer {n} in the computer room",
+			"room_some": "computers {n} in the computer room",
+			"pc1": "your PC",
+			"pc2": "Jocke's PC",
+			"o_pc": "the computer in our office"
+		}
+	}
+}

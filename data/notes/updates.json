@@ -1,0 +1,82 @@
+{
+	"id": "updates",
+	"title": "An update counts after the restart",
+	"in_game": "An update puts right something that was wrong in the programs on a computer. In the game every computer has one waiting. It is installed first, and it counts when the computer has been restarted. Until then the old program may still be the one that runs.\n\nThe computer fetches the update from the internet. So it needs what any other connection needs: an address, a gateway, a DNS server that finds the name, and a way out. If the update can't be fetched, press Why and see where it stops.\n\nThe restart is the part that others notice. Whatever they get from that computer is gone for a few minutes, so ask them first.\n\nSome computers may not be updated. Whoever sold a machine for X-rays may say no to it while the warranty lasts, because nobody has tried whether the machine still works afterwards. Then the network around it has to protect it instead.",
+	"cisco": {
+		"text": "A router runs a program of its own, in one large file, and it gets new versions too. Here the file comes from a machine that runs a TFTP server. Save a copy of the router's settings before you begin. The file name is an example. The real one has to be made for your model of router, and it must fit in its memory.\n\nEverything that goes through the router stops while it restarts.",
+		"commands": [
+			{
+				"cmd": "show version",
+				"does": "Shows which version runs now, and the file it was started from."
+			},
+			{
+				"cmd": "copy tftp: flash:",
+				"does": "Fetches the new file. The router asks for the server's address and the name of the file."
+			},
+			{
+				"cmd": "configure terminal",
+				"does": "Goes into the settings mode."
+			},
+			{
+				"cmd": "no boot system",
+				"does": "Forgets which file it was told to start from before."
+			},
+			{
+				"cmd": "boot system flash:router-new.bin",
+				"does": "Tells it to start from the new file."
+			},
+			{
+				"cmd": "end",
+				"does": "Leaves the settings mode."
+			},
+			{
+				"cmd": "write memory",
+				"does": "Saves the settings, so that they are there after the restart."
+			},
+			{
+				"cmd": "reload",
+				"does": "Restarts the router. It asks first. Look at show version again afterwards."
+			}
+		]
+	},
+	"linux": {
+		"text": "These are for Debian and systems made from it, and need the rights of an administrator. Programs and the system itself are updated in the same way.\n\nMost updates need no restart of the whole computer. The ones that do leave a file behind that says so. Nothing restarts because of the file. Somebody has to look.",
+		"commands": [
+			{
+				"cmd": "apt-get update",
+				"does": "Fetches the list of what there is. It installs nothing."
+			},
+			{
+				"cmd": "apt-get -s upgrade",
+				"does": "Shows what would be installed, without doing it."
+			},
+			{
+				"cmd": "apt-get upgrade",
+				"does": "Installs the newer versions. It never removes a program."
+			},
+			{
+				"cmd": "ls /run/reboot-required",
+				"does": "If the file is there, something waits for a restart."
+			},
+			{
+				"cmd": "cat /run/reboot-required.pkgs",
+				"does": "Shows which programs asked for it."
+			},
+			{
+				"cmd": "unattended-upgrade --dry-run -d",
+				"does": "Tries out what the automatic updates would do, and writes down more than usual. The package unattended-upgrades has to be installed."
+			}
+		]
+	},
+	"left_out": "In the game there is one update for each computer, and it always fits. In reality there are new ones all the time, for the system and for each program, and now and then one of them breaks something. So try it on one computer first, and see that the work still can be done there. Then do the rest.\n\nKeep a list of what you look after: every computer, what runs on it, and when it was last updated. The ones that are missing from the list are the ones that nobody updates.\n\nInstalling is not the end of it. Look afterwards, on each computer, that the update is there.",
+	"read_more": [
+		{
+			"title": "NIST: a guide to planning updates in a firm",
+			"url": "https://csrc.nist.gov/pubs/sp/800/40/r4/final"
+		},
+		{
+			"title": "Debian: updates that install themselves",
+			"url": "https://wiki.debian.org/UnattendedUpgrades"
+		}
+	]
+}

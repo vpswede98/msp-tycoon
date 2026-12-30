@@ -1,0 +1,119 @@
+{
+	"going": 2,
+	"desk": 1,
+	"room": 6,
+	"room_first": 4,
+	"let_go_after": 10,
+	"work": "by the hour",
+	"tomas_rang": "Tomas has called. He's tried the new program, and it works.",
+	"papers_left": {
+		"one_left": "{name} is the only one still waiting, and there's time for {him} today.",
+		"one_call": "{name} is the only one still waiting. There's time to call {him} today, but not to drive there.",
+		"many_left": "{names} are still waiting.",
+		"and": " and ",
+		"one_says": "{name}'s paper says what happens if {he} has to wait.",
+		"many_say": "Their papers say what happens if they have to wait.",
+		"one_stays": "{name}'s paper will still be on its hook tomorrow. It says what happens if {he} has to wait.",
+		"many_stay": "The other papers will still be on the hooks tomorrow. They say what happens if they have to wait.",
+		"time_0": "There's no time for them today.",
+		"again": "You can call {who} again today, but there's no time for anything else.",
+		"time_1": "There's time for one phone call today, but not to drive anywhere.",
+		"time_2": "Today there's time to drive to one customer, or to make two phone calls.",
+		"time_3": "Today there's time to drive to one customer and make one phone call.",
+		"time_4": "Today there's time to drive to two customers. Two phone calls take as long as one drive."
+	},
+	"calendar": {
+		"errands": "somebody may need you",
+		"wait": "what is still on the hooks",
+		"school": "somebody may write",
+		"letter": "somebody may answer the note",
+		"go": "{who} goes to the school",
+		"lesson": "at the school, ten o'clock",
+		"after": "Agneta sees how it went",
+		"salary": "{who} is paid"
+	},
+	"papers": {
+		"clinic": {
+			"who": "Birgitta, Kvarnbackens Tandvård",
+			"called": {"name": "Birgitta", "he": "she", "him": "her"},
+			"place": "clinic",
+			"seen_at": 505,
+			"text": "Birgitta called at half past eight. The card machine says NO CONTACT. It worked when she went home on Thursday. The floor was cleaned over the weekend.",
+			"if_it_waits": "She takes cash until it works again. If it is still like this on {date}, Eva does not pay for that month.",
+			"if_it_waits_each": "She takes cash until it works again.",
+			"phone": {
+				"lines": {
+					"cable": {"say": "Can you look behind the card machine and under the desk? Is there a cable that has come out?", "answer": "Wait, I'll get down. Yes. There's one lying on the floor, and it isn't plugged in at either end. There is a hole for it behind the card machine, and the box down here has several free ones. Now I've put it in. There. The machine says READY. It must have been the vacuum cleaner. I'll put up a note for the cleaner."},
+					"restart": {"say": "Can you switch the card machine off and on again?", "answer": "I've done that. Four times, and once with my eyes closed. It still says NO CONTACT."}
+				},
+				"ends": [
+					{"after": "cable", "say": "Good. Then nobody has to come out. Call us if it happens again.", "answer": "I will. There's a man here now who wants to pay by card. Bye."},
+					{"after": "restart", "say": "All right. I'll get back to you about it.", "answer": "Do that. I'm taking cash until then, and I'm nearly out of change. Bye."}
+				]
+			},
+			"pay": 450,
+			"book": "Kvarnbackens Tandvård, the card machine",
+			"done": "The card machine works."
+		},
+		"mill": {
+			"who": "Rolf Westin, Grönåsens Såg",
+			"called": {"name": "Rolf", "he": "he", "him": "him"},
+			"place": "mill",
+			"text": "Rolf called at seven, over the noise of the saw. The computer in the saw house broke, so he has put another one there. \"I typed in the same numbers as on the one in the office, so they must be right. And still no orders. Come out and look at it.\"",
+			"phone": {
+				"first": "Westin. Speak up, the saw's running.",
+				"again": "You again. Are you in the car?",
+				"again_all_said": "You again. If you can ring, you can drive.",
+				"later": [
+					{"heard": "ring", "text": "It rings for a long time. Nobody at the sawmill hears it over the saw."},
+					{"heard": "saw", "text": "Somebody picks up. You hear the saw, and then they put the phone down again."},
+					{"heard": "busy", "text": "It's engaged. It still is when you try once more."}
+				],
+				"enough": "I've got a log on the saw.",
+				"hangs_up": "No. Now I'm hanging up.",
+				"lines": {
+					"screen": {"say": "Just read me what it says on the screen.", "answer": "It says no contact. I know that. That's why I rang."},
+					"two_minutes": {"after": "screen", "say": "It only takes two minutes.", "answer": "That's what the man with the new switch said."},
+					"sooner": {"after": "screen", "say": "I'll be there sooner if I know what's wrong.", "answer": "If I knew what's wrong, I wouldn't have rung."}
+				}
+			},
+			"if_it_waits": "The lad runs across the yard with paper. If nobody has come before {day}, Rolf's son-in-law does it, and we are not paid.",
+			"lost_after": 3,
+			"calendar": {"last": "the last evening to go to Rolf's saw house", "lost": "Rolf's son-in-law goes to the saw house"},
+			"pay": 450,
+			"book": "Grönåsens Såg, the computer in the saw house",
+			"done": "The orders reach the saw house.",
+			"lost": "Rolf's son-in-law has been there. The orders reach the saw house."
+		},
+		"tomas": {
+			"who": "Tomas Hedlund",
+			"called": {"name": "Tomas", "he": "he", "him": "him"},
+			"place": "garage",
+			"text": "Tomas has a new program for his copies. It needs a way in to his machine, and not the same one as the old program. Nobody but him may use it, just as before. He has the number of the port. Call him.",
+			"if_it_waits": "Nothing happens. The old program goes on making copies.",
+			"phone": {
+				"lines": {
+					"number": {"say": "Which port does the new program use?", "answer": "TCP {port}. It's on the first page of the manual, and I've read it twice. It should go to my machine, the same one as before. And only from my address, please."}
+				},
+				"ends": [
+					{"after": "number", "say": "Thanks. I'll open that port when I'm in the garage, and only for your address.", "answer": "Good. I'll leave the program running, so I'll see when it gets through. Bye."}
+				]
+			},
+			"door": {"proto": "tcp", "port": 8730},
+			"rules": {"anyone": "anyone", "own_is_there": "Rule {good_no} is his own, and that one stays.", "own_is_missing": "After that he needs a rule of his own."},
+			"either": {"note": "\ncame in at {first}\nor {second}", "say": " The router also asks which of our two addresses he comes in at. Either will do, and I'll tell him which one you picked.", "where": " Under Came in at, either address will do."},
+			"pay": 150,
+			"book": "Tomas Hedlund, a new way in",
+			"done": "Tomas's new program gets in."
+		},
+		"school": {
+			"who": "Agneta Broman, Fallåsskolan",
+			"called": {"name": "Agneta", "he": "she", "him": "her"},
+			"place": "school",
+			"text": "Agneta looks after the school. There are 16 computers in the computer room, and some of the machines at the school have no internet. Her mail says more. Somebody has to come and look.",
+			"if_it_waits": "It goes on like that every school day until somebody has been there.",
+			"book": "Fallåsskolan, the computer room",
+			"done": "All sixteen have the internet."
+		}
+	}
+}

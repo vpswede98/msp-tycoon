@@ -1,0 +1,257 @@
+{
+	"values": {
+		"questions": 2,
+		"lines": 5,
+		"lines_binder": 7,
+		"at": "10:00",
+		"again_at": "12:00",
+		"hours": 10,
+		"hours_choices": [5, 10],
+		"rate": 175,
+		"hour_sold": 450,
+		"sold": [3, 6, 10, 12, 14],
+		"sold_part": 4,
+		"school_each": 900,
+		"school_month": 3400,
+		"warns_before": 5,
+		"notice_days": 30,
+		"mobile_month": 49
+	},
+	"things": {
+		"binder": {"name": "Ring binder with plastic pockets", "price": 149, "line": "The paper can hold seven lines instead of five."},
+		"mobile": {"name": "Mobile phone, with a subscription for 49 kr a month", "price": 695, "line": "Whoever we send can call from beside the box, and hand the phone to a teacher who wants to know who they are. If you can't answer at ten, they try again at twelve."}
+	},
+	"book": {
+		"work": "by the hour",
+		"salary": "Pay for {who}, {month}",
+		"sold": "{hours} hours of {who}'s work, {month}",
+		"school": "Fallåsskolan, looking after the computer room in {month}",
+		"mobile_month": "The mobile phone, {month}"
+	},
+	"time": {"minutes": "{n} minutes", "minutes_one": "one minute", "hours": "{n} hours", "hours_one": "an hour", "days": "{n} days", "days_one": "one day"},
+	"note": {
+		"text": "Wanted: somebody who can help our customers with computers and networks, about ten hours a week, in the daytime. Come in, or write.",
+		"cost": "Ten hours a week cost about {pay} kr a month, with taxes and fees. Jocke guesses that the school would pay {month} kr a month for somebody who can come in the daytime. Other customers buy some of the hours, for about {first} kr the first month and more after that. So for the first months it costs more than it brings in. From the {nth} month on it pays for itself.",
+		"each": "If the school only pays for each visit, it never pays for itself.",
+		"left": "Last month the firm got {left} kr more than it paid out.",
+		"less": "Last month the firm paid out {left} kr more than it got.",
+		"nth": ["first", "second", "third", "fourth", "fifth"]
+	},
+	"nobody": {
+		"text": "I'll do it myself",
+		"cost": "You can go yourself. It costs nothing, but you can't be at another customer at the same time. Jocke guesses that the school then pays {each} kr each time you come, and not by the month. You can put the note up again whenever you like."
+	},
+	"paper": {
+		"head": "What {who} takes along",
+		"intro": "{who} goes to the school at ten with this paper and nothing else. Pick what it should say.",
+		"on_phone": "{who} is waiting on the phone. What should be changed?",
+		"count": "{n} of {room} lines",
+		"no_way": "Pick one of the four changes, and type in the number.",
+		"give_it": "Leave it for {who}",
+		"say_it": "Say it to {who}",
+		"lines": {
+			"where": {"name": "Where the box is", "text": "The box is in the computer room, in the grey cabinet on the back wall, beside the map."},
+			"page": {"name": "Where its settings are", "text": "Its settings page is at 192.168.10.1. Look under Inside."},
+			"what": {"name": "What to change", "text": "Change this: {what}."},
+			"copier": {"name": "The old copier", "text": "Leave 192.168.10.20 alone. The old copier has it, and nobody can change it there."},
+			"ask_first": {"name": "Ask the teacher first", "text": "Talk to the teacher before you sit down at a computer that somebody is using."},
+			"try_all": {"name": "Try all sixteen", "text": "Try all sixteen computers before you leave."},
+			"write_down": {"name": "Write down what you change", "text": "Write down everything you change, also what is not on this paper."},
+			"vouch": {"name": "Say who is coming", "text": "I have called the school and said that {who} comes from us."}
+		},
+		"ways": {
+			"time": {"name": "Lend each address for a shorter time", "field": "Minutes", "text": "lend each address for {value}"},
+			"range": {"name": "Hand out more addresses", "field": "The last address", "text": "hand out addresses up to {value}"},
+			"typed": {"name": "Type in an address on each computer", "field": "Computer 1 gets", "text": "type in an address on each of the sixteen, from {value} up"},
+			"free": {"name": "Take back addresses by hand", "field": "How many", "text": "take back {value} of the lent addresses, from those who have been away the longest"}
+		},
+		"full": "There is no room for more on the paper. Take a line away, or buy the binder."
+	},
+	"people": {
+		"malin": {
+			"name": "Malin Ek",
+			"called": "Malin",
+			"again_how": "A mail, sent at 00:52",
+			"again": ["hi it's malin again! your note's back in the window", "i still fix stuff for my friends and i'd still rather get paid for it. same number as before"],
+			"writes_after": 1,
+			"how": "A mail, sent at 01:47",
+			"own_idea": 60,
+			"own_range": "192.168.10.2",
+			"letter": [
+				"hi! saw the note in the window. i fix all my friends' computers and i've built three of my own. i know networks pretty well, i did a course at upper secondary school, and i learn fast",
+				"can start whenever, preferably not before ten",
+				"i've put my number below. oh, i forgot my number. it's 070-1740605"
+			],
+			"questions": {
+				"stuck": {"say": "What do you do when something doesn't work and you don't know why?", "answer": "restart everything. then i change one thing at a time. well. two."},
+				"paper": {"say": "If I give you a paper with what to do, do you follow it?", "answer": "sure. if i see something else that's wrong i fix that too. you don't have to pay extra for it"},
+				"told": {"say": "How do I find out what you have changed?", "answer": "you ask me? i remember most of it"},
+				"ten": {"say": "The school wants somebody at ten. Can you be there?", "answer": "ten is fine. ten-ish"}
+			}
+		},
+		"kent_ove": {
+			"name": "Kent-Ove Sjölund",
+			"called": "Kent-Ove",
+			"again_how": "A typed letter, half a page",
+			"again": ["I see that you are looking for somebody again. I am at home, and I still have the tool bag.", "My wife asks me to tell you that I can start at once."],
+			"writes_after": 2,
+			"how": "A typed letter, two pages. This is how it begins",
+			"letter": [
+				"I have worked with telephone lines for 29 years, until they closed the office in Gävle in October 2007. I have pulled cable through most of the cellars in this town, and I remember where nearly all of it goes.",
+				"I should say that I have not worked much with computers. I have one. It is my daughter's old one.",
+				"I am used to writing down what I have done, so that the next one who comes can find it."
+			],
+			"questions": {
+				"stuck": {"say": "What do you do when something doesn't work and you don't know why?", "answer": "Then I follow the cable. And when I get to the end of it and it's whole, I call somebody who knows the rest. I don't guess. I did that once, in 1983, and Storvik had no telephones for a day."},
+				"settings": {"say": "Have you changed the settings in a router?", "answer": "No. But I can read, and I can type what it says on a paper. If it says which page and which number, then it gets that number. If it doesn't, I'll call you."},
+				"school": {"say": "Do you know Fallåsskolan?", "answer": "I put in their telephones in 1988. Agneta makes good coffee. They won't ask who I am."},
+				"done": {"say": "How do you know that you're finished?", "answer": "When I've done everything on the paper. Then I try the one nearest the door, and if that works I pack up."}
+			}
+		},
+		"dragan": {
+			"name": "Dragan Ilić",
+			"called": "Dragan",
+			"again_how": "A letter by hand, on squared paper",
+			"again": ["Your note is in the window again. I still drive at night, and I can still work in the daytime.", "On Tuesdays and Thursdays I must still be finished at two."],
+			"writes_after": 3,
+			"how": "A letter by hand, on squared paper",
+			"leaves_early": [1, 3],
+			"own_idea": 1440,
+			"letter": [
+				"I drive a taxi in the evenings and at night. In Novi Sad I worked with the network at a hospital for six years. My papers from there are not valid here, but I still know what I know.",
+				"My Swedish is good when I speak and slow when I write. This letter took me two evenings.",
+				"I can work in the daytime, but I must be finished at two o'clock on Tuesdays and Thursdays, because I fetch my son."
+			],
+			"questions": {
+				"stuck": {"say": "What do you do when something doesn't work and you don't know why?", "answer": "I look before I touch. What works, what doesn't, and what is the difference between them. At the hospital you could not just switch it off and on and see. There was always somebody at the other end."},
+				"router": {"say": "Sixteen computers, and three of them never get an address. Where do you look?", "answer": "In the box that hands them out. The three have done nothing wrong. I would read the list and count."},
+				"meet": {"say": "Is there anything I should do before you go to a customer?", "answer": "Yes. Call them and say my name, and that I come from you. Some people decide what I am before I have put down my bag. It goes faster if you have said it first."},
+				"two": {"say": "What happens if you're not finished at two?", "answer": "Then I go anyway, and I come back the next day. He is seven. He stands at the gate and counts the cars."}
+			}
+		},
+		"marita": {
+			"name": "Marita Åkerlund",
+			"called": "Marita",
+			"writes_after": 4,
+			"own_way": "free",
+			"own_idea": 3,
+			"how": "A letter on paper with the name of a haulage firm crossed out",
+			"letter": [
+				"I ran the office at a haulage firm for eleven years, until the owner sold the lorries in May. The computers were nobody's job, so they were mine.",
+				"I have never been on a course and have no certificate. I had nine drivers who wanted their lists at six in the morning, and they got them."
+			],
+			"again_how": "A letter on the same paper from the haulage firm",
+			"again": [
+				"Your note is up again, so I am writing again.",
+				"I still have most of the paper left, as you can see."
+			],
+			"questions": {
+				"stuck": {"say": "What do you do when something doesn't work and you don't know why?", "answer": "I clear away whatever is in the way. Our printer stopped every Monday, with forty old lists waiting in it. I threw them out, and then it printed. Every Monday, for eleven years."},
+				"settings": {"say": "Have you changed the settings in a router?", "answer": "I've had the page open, with a man on the phone who told me where to click. I can find it by myself now. If you tell me what to write there, I'll write it."},
+				"done": {"say": "How do you know that you're finished?", "answer": "When nobody is standing in my doorway any more."},
+				"ten": {"say": "The school wants somebody at ten. Can you be there?", "answer": "I've been up since five. What do you want me to do until ten?"}
+			}
+		}
+	},
+	"tells": {
+		"malin": {
+			"not_answered": "you didn't pick up so i went home. haven't touched anything since i called",
+			"late": "got there twenty past. the bus. nobody said anything",
+			"own_idea": "you hadn't written what to change so i looked myself. nobody in a school needs an address for days!!",
+			"did_time": "it lends them for {value} now",
+			"did_range": "it hands out up to {value} now",
+			"did_typed": "typed in all sixteen, from {value} up. my wrists",
+			"did_free_one": "took back one of the old ones like you said", "did_free": "took back {value} of the old ones like you said",
+			"one_more": "and one more thing, you said to write it down: it skipped a lot of addresses at the start, such a waste, so now it begins at {first}. lots of room",
+			"one_more_quiet": "fixed something else too while i was there. it's better now",
+			"tried_all": "tried all 16. they work",
+			"tried_one": "tried the one by the door, it works",
+			"tried_one_off": "tried the one by the door. it didn't work yet but it probably needs a while",
+			"stuck_lesson": "there's a class here and there's somebody at every computer. am i supposed to throw them out? i haven't touched theirs yet",
+			"stuck_refused": "it won't take it. it says: {text}",
+			"stuck_still": "it's not enough. these still don't work: {pcs}. now what"
+		},
+		"kent_ove": {
+			"not_answered": "You didn't answer, so I have gone home. Nothing has been changed since I called.",
+			"did_time": "Each address is now lent for {value}. I read it twice before I pressed the button.",
+			"did_range": "The last address is now {value}. I read it twice before I pressed the button.",
+			"did_typed": "All sixteen have an address of their own, from {value} up. I put a piece of tape on each one with the number.",
+			"did_free_one": "I took back one address, the one that has been away the longest.", "did_free": "I took back {value} addresses, starting with those who have been away the longest.",
+			"tried_all": "I tried all sixteen, one row at a time. They all work.",
+			"tried_one": "I tried the one nearest the door, and it works.",
+			"tried_one_off": "I tried the one nearest the door. It did not work, but everything on the paper is done.",
+			"wrote": "It is all written down, with the time. The paper is in the cabinet, and you get a copy.",
+			"stuck_page": "I am standing in front of the box. The paper doesn't say where its settings are. I don't want to guess, so I've had a coffee with Agneta.",
+			"stuck_what": "I have the settings in front of me. There are a lot of numbers. The paper doesn't say which one to change, or to what.",
+			"stuck_lesson": "There is a lesson, and a pupil at every computer. I am supposed to type on all of them. Do I interrupt the lesson?",
+			"stuck_refused": "I typed exactly what I got from you. The box says no: \"{text}\" So I stopped there.",
+			"stuck_still": "I have done what you wanted, and tried all of them. These have no internet: {pcs}."
+		},
+		"dragan": {
+			"not_answered": "I could not reach you, so I went home. Everything is as it was when I called.",
+			"own_idea": "You didn't write what to change, so I read the list. In a school people come and go, so an address should not be kept for long.",
+			"did_time": "Each address is lent for {value} now.",
+			"did_range": "It hands out addresses up to {value} now.",
+			"did_typed": "All sixteen have typed-in addresses now, from {value} up.",
+			"did_free_one": "I took back one address. The owner will want a new one when he comes back, you know that.", "did_free": "I took back {value} addresses. The owners will want new ones when they come back, you know that.",
+			"tried_all": "I tried all sixteen. They work.",
+			"wrote": "What I changed is on a paper in the cabinet, with the old numbers beside it.",
+			"stuck_teacher": "I've been standing in the corridor. The teacher says that nobody has told her about me, and that she'd rather wait for somebody from the firm. I said that I am from the firm. She asked if there was anybody else. Can you call the school?",
+			"stuck_lesson": "There is a pupil at every computer, and the paper says nothing about that. I have not touched their computers. What do you want me to do?",
+			"stuck_refused": "The box doesn't accept the change. It says: \"{text}\"",
+			"stuck_still": "It is done, and these still have no internet: {pcs}. Something more has to be changed."
+		},
+		"marita": {
+			"own_idea": "The paper didn't say what to change. I read the list in the box and cleared away what nobody was using.",
+			"did_time": "Each address is lent for {value} now, as you wanted.",
+			"did_range": "It hands out addresses up to {value} now, as you wanted.",
+			"did_typed": "All sixteen have an address of their own, from {value} up. I put a list on the inside of the cabinet door.",
+			"did_free_one": "I took back the address from the machine that has been gone the longest.", "did_free": "I took back {value} addresses from machines that haven't been there for a while.",
+			"tried_all": "I tried all sixteen. They all work.",
+			"tried_one": "I tried the one nearest the door, and it works. Nobody had anything to complain about when I left.",
+			"tried_one_off": "I tried the one nearest the door, and it doesn't work yet. I told Agneta to let you know if it goes on like that.",
+			"wrote": "I put a list of what I changed in the cabinet, and there's one for you.",
+			"stuck_lesson": "There's a pupil at every computer, and I need all sixteen. I'm good at getting people out of a room, but it's your customer. Shall I?",
+			"stuck_refused": "The box won't take what you gave me. It says: \"{text}\"",
+			"stuck_still": "That's done, but these have no internet: {pcs}. What do I do with them?",
+			"not_answered": "You didn't answer, so I drove home. I haven't changed anything since I called."
+		}
+	},
+	"answers": {
+		"page": "Its page is at 192.168.10.1. Look under Inside.",
+		"what": "Change this: {what}.",
+		"vouch": "I'll call the school now and say who you are.",
+		"lesson": "Talk to the teacher first. She can take them out for ten minutes.",
+		"come_home": "Leave it as it is and come back.",
+		"let_ring": "Let it ring"
+	},
+	"mail": {"school": "The school today", "pay": "The pay"},
+	"answered": {
+		"vouch_mobile": "I gave the teacher my phone and you told her who I am. She said that she hadn't known. She has let me in.",
+		"vouch": "Agneta went and fetched the teacher herself. The teacher said that she hadn't known. Agneta said that now she did.",
+		"tomorrow": "The teacher wants to finish her lessons first, and that will be at one o'clock. At two I have to fetch my son. I'll go back at ten on the next school day."
+	},
+	"hire": {
+		"yes": {
+			"malin": "omg yes. just say which day. i'll set two alarms",
+			"kent_ove": "Then I'll take out the tool bag again. My wife will be pleased. She says that I walk about at home and look at the sockets.",
+			"dragan": "Thank you. I'll tell the taxi that I can't take the late shift any more on the nights before I go to the school.",
+			"marita": "Good. Tell me where and when, and I'll be there before that."
+		}
+	},
+	"notice": {
+		"text": "{who} works for one more month, and is paid for it.",
+		"malin": "ok. a month is fair. can i write in my cv that i was here",
+		"kent_ove": "I've been through it before. You said it to my face, and that is more than they did in Gävle.",
+		"dragan": "I understand. You told me in time. If it changes, you know which taxi to call.",
+		"marita": "Then I'll have to see if I can get some more use out of that paper. Thank you for saying it in time."
+	},
+	"first_pay": {
+		"malin": "got my pay!! i've bought a chair. a real one",
+		"kent_ove": "The pay has come. I've put the slip in a folder. It is the first one since Gävle.",
+		"dragan": "The pay has come, and on the right day. My son wants to know if you are rich. I said not yet.",
+		"marita": "The pay has come. I checked it against my own list, and it's right to the krona."
+	},
+	"short": "On {date} {who} is to be paid {pay} kr. If this month goes like the last one, there will be {money} kr in the account by then. I'll lend you the rest, but I want to know that you've seen it. If it's ten hours a week now, you can go down to five. Or you can give notice, but then you pay for one more month.",
+	"short_each": "And Agneta only pays when we've been there. Now that somebody can go in the daytime, ask her if she'd rather pay by the month."
+}

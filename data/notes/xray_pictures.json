@@ -1,0 +1,62 @@
+{
+	"id": "xray_pictures",
+	"title": "X-ray pictures on the network",
+	"in_game": "An X-ray computer at a dentist's does more than take pictures. It is also a small server. Other computers in the clinic connect to it to fetch the pictures. They do it in a shared language for medical pictures, called DICOM, so that machines from different makers can understand each other.\n\nIn the game the X-ray computer listens on TCP port 104. For a picture to open, the usual things must be right: a cable, an address each, and nothing on the way that blocks port 104. If the two are on different networks, the X-ray computer also needs a gateway. Without one it cannot answer. But it can still receive what is sent to it. A missing gateway is not a lock.\n\nThis is a computer to protect. The pictures belong to patients, and its maker may not allow updates. So let only the machines that need the pictures reach it. The best way is a network of its own, with a rule for the few that may come in. The next best is to make sure that guests are on another network with no way to it.\n\nBefore you change anything, find out which machines use the pictures. Try them again when you are done.",
+	"cisco": {
+		"text": "Here the X-ray computer has a network of its own, 192.168.30.0. The treatment room's PC is 192.168.1.102. The list is used where the office network enters the router. The PC must keep that address, or the rule no longer fits it. The list lets the PC reach the pictures, stops everything else towards the X-ray network, and leaves the rest alone. It looks at each packet by itself. If the X-ray computer is also to start connections to a machine in the office, the answers need a line of their own above the one that stops.",
+		"commands": [
+			{
+				"cmd": "access-list 105 permit tcp host 192.168.1.102 host 192.168.30.20 eq 104",
+				"does": "Lets the treatment room's PC connect to port 104 on the X-ray computer."
+			},
+			{
+				"cmd": "access-list 105 deny ip any 192.168.30.0 0.0.0.255",
+				"does": "Stops everything else towards the X-ray network."
+			},
+			{
+				"cmd": "access-list 105 permit ip any any",
+				"does": "Lets all other traffic through."
+			},
+			{
+				"cmd": "interface GigabitEthernet0/0",
+				"does": "Picks the router's port towards the office."
+			},
+			{
+				"cmd": "ip access-group 105 in",
+				"does": "Uses the list on what comes in through that port."
+			}
+		]
+	},
+	"linux": {
+		"text": "DICOM has its own kind of ping. It asks the program, and not only the machine, whether it is there. A free set of tools called DCMTK has a command for it. Each program in DICOM also has a name, called an AE title. The other side may refuse a name it does not know. The name is not a password, so it does not replace a rule in the router. The last two lines are for nft on a Linux router, in a chain that stops everything it is not told to accept. One lets answers through. Without it the PC could ask, but the pictures would never come back.",
+		"commands": [
+			{
+				"cmd": "echoscu -v 192.168.30.20 104",
+				"does": "Asks the DICOM program on port 104 to answer, and shows what happens."
+			},
+			{
+				"cmd": "ss -l -t -n",
+				"does": "On a Linux server: shows the TCP ports where a program is listening."
+			},
+			{
+				"cmd": "add rule filter forward ct state established,related accept",
+				"does": "Lets answers through, in both directions."
+			},
+			{
+				"cmd": "add rule filter forward ip saddr 192.168.1.102 ip daddr 192.168.30.20 tcp dport 104 accept",
+				"does": "Lets one PC reach the pictures through the router."
+			}
+		]
+	},
+	"left_out": "In the game a picture opens if port 104 can be reached. Real machines must also be told each other's address, port and AE title, and some want to know in advance who will ask. The port is a setting. The standard recommends 104 where the system allows it, and otherwise 11112. So look at the machine before you write a rule.\n\nDICOM can be encrypted, and port 2762 is recommended for one way to do that. The standard does not demand it, so pictures may cross the network in a form that others can read.\n\nIn real life the maker of the machine has a say as well. Ask them before you change its address or its settings, and ask how they want it protected.",
+	"read_more": [
+		{
+			"title": "DICOM: what the standard is",
+			"url": "https://www.dicomstandard.org/about"
+		},
+		{
+			"title": "DICOM: the standard and security",
+			"url": "https://www.dicomstandard.org/using/security"
+		}
+	]
+}

@@ -1,0 +1,398 @@
+extends "res://tests/case.gd"
+## The way out: the fibre box, the ISP, the new router and address translation.
+
+
+func test_ping_the_isp_gateway_through_nat() -> void:
+	var h: GameHost = host()
+	online(h)
+	var r: Dictionary = ping(h, "pc1", "203.0.113.1")
+	equal(r["code"], "OK", "the gateway answers")
+	equal(devices_in(r["forward"]), PackedStringArray(["pc1", "switch", "router5", "fibre", "isp"]), "forward path")
+	equal(devices_in(r["back"]), PackedStringArray(["isp", "fibre", "router5", "switch", "pc1"]), "return path")
+	equal(hop_keys(r["forward"]), PackedStringArray(["send_gateway", "switch", "nat_out", "fibre_out", "arrive_ping"]), "forward hops")
+	equal(hop_keys(r["back"]), PackedStringArray(["isp_deliver", "fibre_in", "nat_back", "switch", "arrive_reply"]), "return hops")
+	var out: Dictionary = hop_of(r["forward"], "router5")
+	equal([out["in"], out["out"]], ["lan1", "wan"], "in through LAN 1, out through INTERNET")
+	check(str(out["what"]).contains("203.0.113.58") and str(out["what"]).contains("192.168.1.10"), "the hop names both addresses: " + str(out["what"]))
+	var back: Dictionary = hop_of(r["back"], "router5")
+	equal([back["in"], back["out"]], ["wan", "lan1"], "the answer comes in through INTERNET and goes out through LAN 1")
+	check(str(back["what"]).contains("192.168.1.10"), "the hop names who the answer is for: " + str(back["what"]))
+	equal(hop_of(r["forward"], "isp")["name"], "Gästrike Stadsnät", "the ISP has a readable name")
+	equal(r["internet"], true, "the path left through the fibre box")
+	equal(r["cables_forward"], [cable_in(h, "pc1/eth0"), cable_in(h, "router5/lan1"), cable_in(h, "fibre/lan")], "forward cables are real cables")
+	equal(r["cables_back"], [cable_in(h, "fibre/lan"), cable_in(h, "router5/lan1"), cable_in(h, "pc1/eth0")], "return cables")
+	equal([r["name"], r["resolved"], r["cause"]], ["", "", ""], "no name was involved")
+	equal((r["times_ms"] as Array).size(), 4, "four replies")
+	for value: Variant in r["times_ms"] as Array:
+		check(int(value) >= 7 and int(value) <= 40, "a reply from outside takes longer than one from the bench, got %s" % str(value))
+	texts_filled(r, "OK through NAT")
+	equal(firm(h)["online"], [true, true, true, false], "the internet job is ticked")
+
+
+func test_ping_a_host_on_the_internet() -> void:
+	var h: GameHost = host()
+	online(h)
+	var r: Dictionary = ping(h, "pc1", "198.51.100.10")
+	equal(r["code"], "OK", "the host answers")
+	equal(devices_in(r["forward"]), PackedStringArray(["pc1", "switch", "router5", "fibre", "isp", "net:stadsnat"]), "forward path")
+	equal(devices_in(r["back"]), PackedStringArray(["net:stadsnat", "isp", "fibre", "router5", "switch", "pc1"]), "return path")
+	equal(hop_of(r["forward"], "net:stadsnat")["name"], "stadsnat.example", "the host has a readable name")
+	equal(hop_of(r["forward"], "router5")["key"], "nat_out", "translated on the way out")
+	check(str(hop_of(r["forward"], "router5")["what"]).contains("203.0.113.58"), "with the router's own address")
+	texts_filled(r, "OK to a host")
+
+
+func test_pc2_reaches_the_internet_but_ticks_nothing() -> void:
+	var h: GameHost = host()
+	online(h)
+	equal(ping(h, "pc2", "198.51.100.10")["code"], "OK", "PC-2 gets out too")
+	equal(firm(h)["online"], [true, true, false, false], "only the player's own ping counts")
+
+
+func test_nat_off_gives_no_nat() -> void:
+	var h: GameHost = host()
+	online(h)
+	check(bool(h.submit(SetNatCommand.new("router5", false))["ok"]), "NAT off is accepted")
+	equal(device(h, "router5")["nat"], false, "the state says so")
+	var r: Dictionary = ping(h, "pc1", "203.0.113.1")
+	equal(r["code"], "NO_NAT", "the answer has nowhere to go")
+	equal(devices_in(r["forward"]), PackedStringArray(["pc1", "switch", "router5", "fibre", "isp"]), "the ping itself arrives")
+	equal(hop_of(r["forward"], "router5")["key"], "no_nat_out", "the router passes it on unchanged")
+	check(str(hop_of(r["forward"], "router5")["what"]).contains("192.168.1.10"), "and the hop says whose address is still on it")
+	equal(devices_in(r["back"]), PackedStringArray(["isp"]), "the reply stops at the ISP")
+	equal((r["back"] as Array)[0]["ok"], false, "that hop failed")
+	equal((r["back"] as Array)[0]["key"], "NO_NAT", "with the code as its key")
+	equal([r["fail_device"], r["fail_port"]], ["isp", ""], "the place it stopped")
+	equal(r["cables_back"], [], "no cable carried a reply")
+	equal(r["times_ms"], [], "no reply times")
+	check(str(r["text"]).contains("192.168.1.10") and str(r["text"]).contains("Gästrike Stadsnät"), "the text names the address and the ISP")
+	check(str(r["check"]).contains("Tallnet R5"), "the check names the router to look at: " + str(r["check"]))
+	texts_filled(r, "NO_NAT")
+	equal(firm(h)["seen"], {"no_nat": true}, "the game remembers that NO_NAT was seen")
+	equal(firm(h)["online"][2], false, "and nothing is ticked")
+
+	var far: Dictionary = ping(h, "pc1", "198.51.100.10")
+	equal(far["code"], "NO_NAT", "the same for a host further out")
+	equal(devices_in(far["back"]), PackedStringArray(["net:stadsnat", "isp"]), "the reply gets as far as the ISP")
+
+	h.submit(SetNatCommand.new("router5", true))
+	equal(ping(h, "pc1", "203.0.113.1")["code"], "OK", "with NAT on again it works")
+	equal(firm(h)["online"][2], true, "and the job is ticked")
+
+
+func test_no_nat_seen_only_from_pc1() -> void:
+	var h: GameHost = host()
+	online(h)
+	h.submit(SetNatCommand.new("router5", false))
+	equal(ping(h, "pc2", "203.0.113.1")["code"], "NO_NAT", "PC-2 gets the same answer")
+	equal(firm(h)["seen"], {}, "but only the player's own ping is remembered")
+
+
+func test_inside_traffic_is_not_translated() -> void:
+	var h: GameHost = host()
+	online(h)
+	var r: Dictionary = ping(h, "pc1", "192.168.1.20")
+	equal(r["code"], "OK", "PC-2 answers")
+	equal(r["internet"], false, "nothing left the garage")
+	equal(devices_in(r["forward"]), PackedStringArray(["pc1", "switch", "pc2"]), "straight through the switch")
+	var own: Dictionary = ping(h, "pc1", "192.168.1.1")
+	equal(own["code"], "OK", "the router answers on its inside address")
+	equal(devices_in(own["forward"]), PackedStringArray(["pc1", "switch", "router5"]), "path to the router")
+	var outside: Dictionary = ping(h, "pc1", "203.0.113.58")
+	equal(outside["code"], "OK", "and on its internet address, from inside")
+	equal(outside["internet"], false, "which still does not leave the garage")
+	equal(firm(h)["online"][2], false, "none of this is a ping to the internet")
+
+
+func test_the_lan_ports_are_one_switch() -> void:
+	var h: GameHost = host()
+	online(h)
+	unplug(h, "pc2/eth0")
+	cable(h, "pc2/eth0", "router5/lan3")
+	var r: Dictionary = ping(h, "pc1", "192.168.1.20")
+	equal(r["code"], "OK", "PC-2 answers through the router's own ports")
+	equal(devices_in(r["forward"]), PackedStringArray(["pc1", "switch", "router5", "pc2"]), "forward path")
+	var through: Dictionary = hop_of(r["forward"], "router5")
+	equal([through["in"], through["out"], through["key"]], ["lan1", "lan3", "bridge"], "in LAN 1, out LAN 3, as a switch")
+	check(str(through["what"]).contains("LAN 1") and str(through["what"]).contains("LAN 3"), "the hop names the ports: " + str(through["what"]))
+	var out: Dictionary = ping(h, "pc2", "203.0.113.1")
+	equal(out["code"], "OK", "PC-2 gets out from there")
+	equal(hop_of(out["forward"], "router5")["in"], "lan3", "in through its own port")
+	equal(hop_of(out["back"], "router5")["out"], "lan3", "and the answer comes back through it")
+
+
+func test_router_straight_from_the_box() -> void:
+	var h: GameHost = host()
+	fibre(h)
+	buy(h)
+	cable(h, "pc1/eth0", "router5/lan1")
+	cable(h, "fibre/lan", "router5/wan")
+	pc(h, "pc1", "192.168.0.10", "255.255.255.0", "192.168.0.1")
+	equal(ping(h, "pc1", "192.168.0.1")["code"], "OK", "it answers on the address it is sold with")
+	var r: Dictionary = ping(h, "pc1", "203.0.113.1")
+	equal(r["code"], "NO_ROUTE", "with no internet address it has no way out")
+	equal(r["fail_device"], "router5", "and it is the router that says so")
+	texts_filled(r, "NO_ROUTE at the new router")
+	equal(device(h, "router5")["wan"]["up"], false, "the internet side is not up")
+	check(bool(internet(h, "203.0.113.58")["ok"]), "the internet side is set")
+	equal(device(h, "router5")["wan"], {"mode": "fixed", "ip": "203.0.113.58", "mask": "255.255.255.0", "gateway": "203.0.113.1", "extra_ip": "", "up": true}, "now it is up")
+	equal(ping(h, "pc1", "203.0.113.1")["code"], "OK", "and the gateway answers")
+
+
+func test_no_cable_on_either_side_of_the_new_router() -> void:
+	var h: GameHost = host()
+	online(h)
+	unplug(h, "router5/wan")
+	var r: Dictionary = ping(h, "pc1", "203.0.113.1")
+	equal(r["code"], "NO_LINK", "no cable in INTERNET")
+	equal([r["fail_device"], r["fail_port"]], ["router5", "router5/wan"], "where")
+	check(str(r["title"]).contains("INTERNET"), "the title names the port: " + str(r["title"]))
+	equal(device(h, "router5")["wan"]["up"], false, "the internet side is down")
+	texts_filled(r, "NO_LINK at INTERNET")
+
+
+func test_a_wrong_gateway_on_the_internet_side() -> void:
+	var h: GameHost = host()
+	online(h)
+	internet(h, "203.0.113.58", "255.255.255.0", "203.0.113.2")
+	var r: Dictionary = ping(h, "pc1", "198.51.100.10")
+	equal(r["code"], "GATEWAY_UNREACHABLE", "nothing answers at that gateway")
+	equal(r["fail_device"], "router5", "the router is where it stopped")
+	check(str(r["title"]).contains("203.0.113.2"), "the title names the gateway: " + str(r["title"]))
+	texts_filled(r, "GATEWAY_UNREACHABLE at the new router")
+	equal(ping(h, "pc1", "203.0.113.1")["code"], "OK", "the real gateway is still on the router's own network")
+
+
+func test_addresses_nobody_has() -> void:
+	var h: GameHost = host()
+	online(h)
+	var unknown: Dictionary = ping(h, "pc1", "198.51.100.99")
+	equal(unknown["code"], "HOST_UNREACHABLE", "nothing on the internet has that address")
+	equal(unknown["fail_device"], "isp", "the ISP is where it stopped")
+	equal((unknown["forward"] as Array).back()["key"], "isp_unknown", "the hop says so")
+	check(str(unknown["plain"]).contains("internet"), "the sentence says it got out: " + str(unknown["plain"]))
+	texts_filled(unknown, "unknown address")
+	var private: Dictionary = ping(h, "pc1", "10.9.9.9")
+	equal(private["code"], "HOST_UNREACHABLE", "a private address is not carried on the internet")
+	equal((private["forward"] as Array).back()["key"], "isp_private", "the hop says why")
+	texts_filled(private, "private address")
+	var neighbour: Dictionary = ping(h, "pc1", "203.0.113.77")
+	equal(neighbour["code"], "HOST_UNREACHABLE", "another customer's address does not answer")
+	equal(neighbour["fail_device"], "router5", "the router asked on its own internet side and heard nothing")
+
+
+func test_old_router_with_the_fibre_in_it() -> void:
+	var h: GameHost = host()
+	lan(h)
+	fibre(h)
+	check(bool(cable(h, "fibre/lan", "router/eth1")["ok"]), "the fibre goes into ETH 1")
+	check(bool(router(h, "eth1", "203.0.113.58")["ok"]), "and the port takes the address from the letter")
+	pc(h, "pc1", "192.168.1.10", "255.255.255.0", "192.168.1.1")
+	var r: Dictionary = ping(h, "pc1", "203.0.113.1")
+	equal(r["code"], "NO_NAT", "the gateway gets the ping and cannot answer a private address")
+	equal(devices_in(r["forward"]), PackedStringArray(["pc1", "switch", "router", "fibre", "isp"]), "forward path")
+	equal(hop_of(r["forward"], "router")["key"], "forward", "the old router only passes it on")
+	equal(r["fail_device"], "isp", "the reply stops at the ISP")
+	check(str(r["check"]).contains("the router"), "the check names the old router: " + str(r["check"]))
+	equal(firm(h)["seen"], {"no_nat": true}, "seen")
+	texts_filled(r, "NO_NAT at the old router")
+	var far: Dictionary = ping(h, "pc1", "198.51.100.10")
+	equal(far["code"], "NO_ROUTE", "and it has no route to anything further out")
+	equal(far["fail_device"], "router", "the old router is where it stopped")
+	equal(firm(h)["online"], [true, false, false, false], "nothing but the fibre is ticked")
+
+
+func test_fibre_box_straight_into_the_big_switch() -> void:
+	var h: GameHost = host()
+	lan(h)
+	fibre(h)
+	check(bool(cable(h, "fibre/lan", "switch/10")["ok"]), "the fibre goes into the switch")
+	var r: Dictionary = ping(h, "pc1", "203.0.113.1")
+	equal(r["code"], "NO_GATEWAY", "the PC has no gateway for another network")
+	pc(h, "pc1", "192.168.1.10", "255.255.255.0", "192.168.1.1")
+	r = ping(h, "pc1", "203.0.113.1")
+	equal(r["code"], "NO_ROUTE", "and the old router has no port on the ISP's network")
+	equal(r["fail_device"], "router", "it stops at the old router")
+	equal(r["internet"], false, "nothing left the garage")
+	equal(firm(h)["seen"], {}, "nothing to remember")
+
+
+func test_a_pc_with_the_public_address_on_the_switch() -> void:
+	# What the fibre in the switch really means: one device can have the one address.
+	var h: GameHost = host()
+	fibre(h)
+	cable(h, "pc1/eth0", "switch/1")
+	cable(h, "fibre/lan", "switch/10")
+	pc(h, "pc1", "203.0.113.58", "255.255.255.0", "203.0.113.1")
+	var r: Dictionary = ping(h, "pc1", "198.51.100.10")
+	equal(r["code"], "OK", "a PC with the public address is on the internet itself")
+	equal(devices_in(r["forward"]), PackedStringArray(["pc1", "switch", "fibre", "isp", "net:stadsnat"]), "forward path")
+	equal(devices_in(r["back"]), PackedStringArray(["net:stadsnat", "isp", "fibre", "switch", "pc1"]), "return path")
+	equal(firm(h)["online"][2], false, "but it is not a router doing NAT, so the job is not ticked")
+
+
+func test_fibre_through_a_switch_to_the_router() -> void:
+	var h: GameHost = host()
+	online(h)
+	var id: int = buy(h, "s8")
+	check(id > 0, "the small switch is on the bench")
+	unplug(h, "fibre/lan")
+	cable(h, "fibre/lan", "switch8/1")
+	cable(h, "router5/wan", "switch8/8")
+	var r: Dictionary = ping(h, "pc1", "203.0.113.1")
+	equal(r["code"], "OK", "a switch between the router and the fibre box changes nothing")
+	equal(devices_in(r["forward"]), PackedStringArray(["pc1", "switch", "router5", "switch8", "fibre", "isp"]), "forward path")
+	equal(device(h, "router5")["wan"]["up"], true, "the internet side is up")
+
+
+func test_router_job_needs_both_sides_cabled() -> void:
+	var h: GameHost = host()
+	fibre(h)
+	buy(h)
+	equal(firm(h)["online"], [true, false, false, false], "unpacked is not enough")
+	cable(h, "router5/lan1", "switch/24")
+	equal(firm(h)["online"][1], false, "a LAN cable alone is not enough")
+	var wrong: int = int(cable(h, "fibre/lan", "router5/lan2")["cable_id"])
+	equal(firm(h)["online"][1], false, "the fibre in a LAN port is not enough")
+	h.submit(DisconnectCableCommand.new(wrong))
+	cable(h, "fibre/lan", "router5/wan")
+	equal(firm(h)["online"], [true, true, false, false], "fibre in INTERNET and a cable in LAN ticks the job")
+	unplug(h, "router5/wan")
+	equal(firm(h)["online"][1], true, "and it stays ticked")
+
+
+func test_automatic_address_on_a_plan_that_is_not_fixed() -> void:
+	var h: GameHost = host()
+	online(h, "bas", "auto")
+	equal(device(h, "router5")["wan"], {"mode": "auto", "ip": "203.0.113.100", "mask": "255.255.255.0", "gateway": "203.0.113.1", "extra_ip": "", "up": true}, "the ISP handed out the first address")
+	var r: Dictionary = ping(h, "pc1", "198.51.100.10")
+	equal(r["code"], "OK", "and it works")
+	check(str(hop_of(r["forward"], "router5")["what"]).contains("203.0.113.100"), "translated to the address it was given")
+
+
+func test_automatic_address_changes_when_the_link_drops() -> void:
+	var h: GameHost = host()
+	online(h, "villa", "auto")
+	equal(device(h, "router5")["wan"]["ip"], "203.0.113.100", "first address")
+	unplug(h, "router5/wan")
+	equal(device(h, "router5")["wan"], {"mode": "auto", "ip": "", "mask": "", "gateway": "", "extra_ip": "", "up": false}, "with the cable out it has none")
+	var r: Dictionary = ping(h, "pc1", "203.0.113.1")
+	equal(r["code"], "NO_ROUTE", "and no way out")
+	cable(h, "fibre/lan", "router5/wan")
+	equal(device(h, "router5")["wan"]["ip"], "203.0.113.101", "the next address after the link came back")
+	equal(ping(h, "pc1", "203.0.113.1")["code"], "OK", "which works")
+	check(bool(h.submit(SetInternetCommand.new("router5", "auto"))["ok"]), "asking again is accepted")
+	equal(device(h, "router5")["wan"]["ip"], "203.0.113.102", "and gives the next one")
+	unplug(h, "pc1/eth0")
+	cable(h, "pc1/eth0", "switch/1")
+	equal(device(h, "router5")["wan"]["ip"], "203.0.113.102", "another cable moving changes nothing")
+
+
+func test_automatic_asks_only_when_the_fibre_is_there() -> void:
+	var h: GameHost = host()
+	buy(h)
+	h.submit(SetInternetCommand.new("router5", "auto"))
+	cable(h, "router5/wan", "switch/9")
+	equal(device(h, "router5")["wan"]["ip"], "", "a switch has no address to give")
+	fibre(h, "bas")
+	equal(device(h, "router5")["wan"]["ip"], "", "the fibre box is there, but not cabled")
+	cable(h, "fibre/lan", "switch/10")
+	equal(device(h, "router5")["wan"]["ip"], "203.0.113.100", "through the switch the ISP answers")
+
+
+func test_typed_address_on_a_plan_that_is_not_fixed() -> void:
+	var h: GameHost = host()
+	online(h, "bas", "fixed")
+	var r: Dictionary = ping(h, "pc1", "203.0.113.1")
+	equal(r["code"], "NO_RETURN_ROUTE", "the ISP does not send anything for an address it did not hand out")
+	equal(devices_in(r["forward"]), PackedStringArray(["pc1", "switch", "router5", "fibre", "isp"]), "the ping gets there")
+	equal(devices_in(r["back"]), PackedStringArray(["isp"]), "the reply stops at once")
+	equal((r["back"] as Array)[0]["key"], "isp_not_yours", "and the hop says why")
+	equal(r["fail_device"], "isp", "the place it stopped")
+	check(str(r["text"]).contains("203.0.113.58") and str(r["text"]).contains("has not given"), "the text says why: " + str(r["text"]))
+	check(not str(r["check"]).contains("subnet mask"), "the check does not send the player to the ISP's settings: " + str(r["check"]))
+	texts_filled(r, "typed address on Bas")
+	equal(firm(h)["online"][2], false, "not ticked")
+	h.submit(SetInternetCommand.new("router5", "auto"))
+	equal(ping(h, "pc1", "203.0.113.1")["code"], "OK", "asking the ISP works")
+	check(bool(internet(h, "203.0.113.100")["ok"]), "typing the address the ISP gave is accepted")
+	equal(ping(h, "pc1", "203.0.113.1")["code"], "OK", "and works, for as long as it is the customer's own")
+
+
+func test_fixed_plan_gives_the_same_address_either_way() -> void:
+	var h: GameHost = host()
+	online(h, "foretag", "auto")
+	equal(device(h, "router5")["wan"]["ip"], "203.0.113.58", "asking gives the fixed address")
+	unplug(h, "router5/wan")
+	cable(h, "fibre/lan", "router5/wan")
+	equal(device(h, "router5")["wan"]["ip"], "203.0.113.58", "and the same one after the link dropped")
+	equal(ping(h, "pc1", "198.51.100.10")["code"], "OK", "it works")
+	internet(h, "203.0.113.59")
+	equal(ping(h, "pc1", "198.51.100.10")["code"], "NO_RETURN_ROUTE", "a typed address that is not the fixed one does not")
+	internet(h, "203.0.113.58")
+	equal(ping(h, "pc1", "198.51.100.10")["code"], "OK", "the fixed one typed in does")
+
+
+func test_plan_change_moves_the_address() -> void:
+	var h: GameHost = host()
+	online(h, "bas", "auto")
+	equal(device(h, "router5")["wan"]["ip"], "203.0.113.100", "the address on Bas")
+	h.submit(ChangePlanCommand.new("foretag"))
+	equal(device(h, "router5")["wan"]["ip"], "203.0.113.100", "still that one today")
+	end_day(h)
+	equal(device(h, "router5")["wan"]["ip"], "203.0.113.58", "the fixed one from the day the plan starts")
+	equal(ping(h, "pc1", "203.0.113.1")["code"], "OK", "and it works")
+	internet(h, "203.0.113.58")
+	h.submit(ChangePlanCommand.new("villa"))
+	end_day(h)
+	equal(ping(h, "pc1", "203.0.113.1")["code"], "NO_RETURN_ROUTE", "the typed fixed address stops working when the plan no longer has one")
+	h.submit(SetInternetCommand.new("router5", "auto"))
+	equal(device(h, "router5")["wan"]["ip"], "203.0.113.101", "the ISP hands out the next address")
+
+
+func test_router_settings_are_refused_with_reasons() -> void:
+	var h: GameHost = host()
+	refused(h.submit(SetRouterLanCommand.new("router5", "192.168.1.1", "255.255.255.0")), "UNKNOWN_DEVICE", "inside address before the router exists")
+	refused(h.submit(SetInternetCommand.new("router5", "auto")), "UNKNOWN_DEVICE", "internet side before the router exists")
+	refused(h.submit(SetNatCommand.new("router5", false)), "UNKNOWN_DEVICE", "NAT before the router exists")
+	buy(h)
+	refused(h.submit(SetRouterLanCommand.new("router", "192.168.1.1", "255.255.255.0")), "UNKNOWN_DEVICE", "inside address on the old router")
+	refused(h.submit(SetInternetCommand.new("router", "auto")), "UNKNOWN_DEVICE", "internet side on the old router")
+	refused(h.submit(SetNatCommand.new("router", true)), "UNKNOWN_DEVICE", "NAT on the old router")
+	refused(h.submit(SetNatCommand.new("nobody", true)), "UNKNOWN_DEVICE", "NAT on nothing")
+	refused(h.submit(SetRouterLanCommand.new("router5", "192.168.1", "255.255.255.0")), "BAD_ADDRESS", "half an inside address", "ip")
+	refused(h.submit(SetRouterLanCommand.new("router5", "192.168.1.0", "255.255.255.0")), "BAD_ADDRESS", "the network's own address", "ip")
+	refused(h.submit(SetRouterLanCommand.new("router5", "192.168.1.1", "255.0.255.0")), "BAD_MASK", "a mask with a hole", "mask")
+	refused(h.submit(SetInternetCommand.new("router5", "dhcp")), "BAD_MODE", "a mode that does not exist", "mode")
+	refused(h.submit(SetInternetCommand.new("router5", "none")), "BAD_MODE", "switching the internet side off", "mode")
+	refused(internet(h, "203.0.113", "255.255.255.0"), "BAD_ADDRESS", "half an internet address", "ip")
+	refused(internet(h, "203.0.113.58", "255.255.255.3"), "BAD_MASK", "a bad internet mask", "mask")
+	refused(internet(h, "203.0.113.58", "255.255.255.0", ""), "BAD_GATEWAY", "no gateway", "gateway")
+	refused(internet(h, "203.0.113.58", "255.255.255.0", "gateway"), "BAD_GATEWAY", "a gateway that is not an address", "gateway")
+	refused(internet(h, "203.0.113.58", "255.255.255.0", "203.0.113.58"), "BAD_GATEWAY", "its own address as gateway", "gateway")
+	var off: Dictionary = internet(h, "203.0.113.58", "255.255.255.0", "198.51.100.1")
+	refused(off, "GATEWAY_OFF_NETWORK", "a gateway on another network", "gateway")
+	check(str(off["text"]).contains("203.0.113.0 to 203.0.113.255"), "the sentence names the network: " + str(off["text"]))
+	var inside: Dictionary = internet(h, "192.168.0.58", "255.255.255.0", "192.168.0.254")
+	refused(inside, "OVERLAPS", "the internet side on the inside network", "ip")
+	check(str(inside["text"]).contains("192.168.0.0 to 192.168.0.255"), "the sentence names the inside network: " + str(inside["text"]))
+	equal(device(h, "router5")["wan"]["mode"], "none", "nothing refused was kept")
+	check(bool(internet(h, "203.0.113.58")["ok"]), "the numbers from the letter are accepted")
+	var outside: Dictionary = h.submit(SetRouterLanCommand.new("router5", "203.0.113.5", "255.255.255.0"))
+	refused(outside, "OVERLAPS", "the inside on the internet side's network", "ip")
+	check(str(outside["text"]).contains("203.0.113.0 to 203.0.113.255"), "the sentence names the internet network: " + str(outside["text"]))
+	refused(h.submit(SetRouterLanCommand.new("router5", "203.0.0.1", "255.255.0.0")), "OVERLAPS", "a wider inside network that contains it", "ip")
+	h.submit(SetInternetCommand.new("router5", "auto"))
+	refused(h.submit(SetRouterLanCommand.new("router5", "203.0.113.5", "255.255.255.0")), "OVERLAPS", "the ISP's network while waiting for an address", "ip")
+	check(bool(h.submit(SetRouterLanCommand.new("router5", "10.0.0.1", "255.255.255.0"))["ok"]), "another inside network is accepted")
+	equal(device(h, "router5")["lan"], {"ip": "10.0.0.1", "mask": "255.255.255.0"}, "and kept")
+	equal(device(h, "router5")["ports"]["lan4"]["ip"], "10.0.0.1", "on every LAN port")
+	equal(device(h, "router5")["ports"]["wan"]["ip"], "", "and not on INTERNET")
+
+
+func test_settings_wait_for_the_router_to_be_unpacked() -> void:
+	var h: GameHost = host()
+	h.submit(OrderItemCommand.new("r5"))
+	end_day(h)
+	refused(h.submit(SetNatCommand.new("router5", false)), "UNKNOWN_DEVICE", "NAT on a router still in its box")
+	refused(h.submit(SetInternetCommand.new("router5", "auto")), "UNKNOWN_DEVICE", "internet side on a router still in its box")

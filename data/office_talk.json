@@ -1,0 +1,221 @@
+{
+	"gittan": {
+		"name": "Gittan",
+		"first": [
+			"There you are. I am Gittan. We have written to each other so many times that I feel I know you already. Come in and shut the door, or the heat goes out.",
+			"This was a hairdresser's for 31 years. The hairdresser closed this spring and moved in with her sister in Gävle. Now the room is empty, and heating an empty room costs more than people think.",
+			"The light switch is there. Look round as long as you like, and ask me if you wonder about something. I have put a paper with the terms on the counter."
+		],
+		"say": [
+			{
+				"id": "mirrors",
+				"you": "Are the mirrors staying?",
+				"answer": "I have taken them down and turned them to face the wall. If I have to pay somebody to take them away, you pay rent from the first day. If they can stay where they are, the first month is free."
+			},
+			{
+				"id": "hood",
+				"you": "What is that thing with the hood?",
+				"answer": "It is for drying hair. You sit under it, and it blows warm air. Nobody wanted to buy it. It still works, so it can stay if it is not in your way."
+			},
+			{
+				"id": "internet",
+				"you": "Is there internet in here?",
+				"answer": "The hairdresser had it, so there is a grey box on the wall. My daughter says that is the right kind. But the subscription was hers, so you have to order your own."
+			},
+			{
+				"id": "thanks",
+				"you": "It looks good. Thank your daughter for me.",
+				"answer": "I will tell her tonight. She will say it was nothing, and then she will want to hear it again."
+			},
+			{
+				"id": "yes",
+				"you": "I'd like to rent it.",
+				"answer": "I am glad. Here is the key. There are two, and I keep the other one next door. I will take the sign out of my window tonight.",
+				"ends": true
+			},
+			{
+				"id": "count",
+				"you": "I have to do the sums first.",
+				"answer": "Do that. I would have done the same. The sign stays in my window until you have decided, but I will not let the room to anybody else without asking you.",
+				"ends": true
+			}
+		],
+		"nothing_yet": [
+			"You have not looked at the paper yet. It is there on the counter. Read it before you say yes to anything."
+		],
+		"hooks": "The hooks are numbered because there were four chairs. The customers hung their coats on the number they were going to sit at.",
+		"ovals": "The wallpaper is from 1991. It is paler there because that is where the mirrors were.",
+		"sink": "There is hot water in the sink. You have to let it run for a minute first.",
+		"back_read": [
+			"You have read it, I see. Everything I could think of is on that paper. Would you like the room?"
+		],
+		"back_undecided": [
+			"Good evening. Have you done your sums? The room is still empty, and the price is the same."
+		],
+		"back_undecided_no": "Then we will leave it for now. Come back when you know.",
+		"rented": [
+			"The room is yours now, so you do not have to ask me about anything in here. If the radiator starts knocking, come in to me next door. I know what to do about it."
+		],
+		"rented_desk": [
+			"So this is what it looks like with a desk in it. I think it looks nice.",
+			"If you need a cup of coffee, I am next door most evenings."
+		],
+		"sign_up_again": [
+			"I went out and looked at it once more. It is still straight."
+		],
+		"sign_up_hood": [
+			"You have the drying hood on. I had forgotten how loud it is. Pull the plug out before you go home, because it uses a lot of power."
+		],
+		"sign_up": [
+			"My daughter has finished the window. I have been out on the pavement to look at it, and it is straight.",
+			"Under the name it says \"{sign}\". Two of my customers have already asked me what you do in here.",
+			"I am glad to be rid of that brown paper."
+		]
+	},
+	"jocke": {
+		"name": "Jocke",
+		"after_desk": [
+			"So this is where you work now. I've still got a job, so I'll come in the evenings.",
+			"The computer's on the desk. I'll stay until it's online, and then I'm going back to the garage. The chair there fits me."
+		],
+		"online": [
+			"It answers, so you don't need me here any more.",
+			"I'll be in the garage. Call if you want something."
+		]
+	},
+	"barbro": {
+		"name": "Barbro",
+		"first": [
+			"Good evening. My name is Barbro. I had my hair done in here every Friday for thirty years, and tonight I saw that there's a light on and letters on the window.",
+			"I have a computer in my trolley. It was my grandson's before I got it. At Easter he took it home with him to put some pictures on it, and since he gave it back it has had no internet.",
+			"He says there's nothing wrong with it. It worked at his place. Could you have a look?"
+		],
+		"back": [
+			"Good evening. Here I am again, with the computer. Do you have time to look at it tonight?"
+		],
+		"again": [
+			"Do you have time to look at my computer?"
+		],
+		"say": [
+			{
+				"id": "yes",
+				"you": "Put it on the counter, and I'll have a look.",
+				"answer": "Thank you. There it is. I'll stand here, so I'm not in your way.",
+				"ends": true
+			},
+			{
+				"id": "later",
+				"you": "Not tonight. Can you come back next Friday?",
+				"answer": "Of course. I'm in town on Fridays anyway. I'll come by next week.",
+				"ends": true
+			},
+			{
+				"id": "no",
+				"you": "Sorry, we only do this for firms.",
+				"answer": "I see. Then I'll ask at the library. It's nice to see a light in here again, anyway.",
+				"ends": true
+			},
+			{
+				"id": "change",
+				"you": "Not yet. There's one more thing I want to change.",
+				"answer": "Take your time. The bus doesn't go for another hour.",
+				"ends": true
+			},
+			{
+				"id": "leave",
+				"you": "It works here, but the numbers I typed in only fit this place. At home it probably won't work.",
+				"answer": "Oh. Well, now I know what to tell him, at least. He can put it right the next time he comes. Here you are, 150 kronor. Thank you for looking.",
+				"ends": true
+			},
+			{
+				"id": "done",
+				"you": "It's ready. It'll work at home too.",
+				"answer": "Was that all? Here you are, 150 kronor. That's what I used to put aside for the hairdresser. I'll tell them about you at the bingo.",
+				"ends": true
+			}
+		],
+		"no_cable": [
+			"Does it work without a cable? At home there's one that goes into the side of it."
+		],
+		"not_yet": [
+			"There's still no internet, is there? It looks just like this at home.",
+			"He typed some numbers into it when he had it. He told me so on the telephone."
+		],
+		"at_home": [
+			"There's the internet! So nothing was broken.",
+			"And will it work when I plug it in at home?"
+		],
+		"works": [
+			"There's the internet! So nothing was broken.",
+			"And will it work when I plug it in at home?"
+		],
+		"at_home_again": [
+			"So what do I tell my grandson? Will it work at home or not?"
+		],
+		"works_again": [
+			"Is it ready now? I'd like it to work at home as well."
+		]
+	},
+	"micke": {
+		"name": "Micke",
+		"first": "tja! thanks for letting me in, i was reading the window. so this is it? where do i sit?",
+		"say": [
+			{
+				"id": "chair",
+				"you": "Take the chair under the hood.",
+				"answer": "that one? it looks like somebody's grandmother is coming back for it. ok."
+			},
+			{
+				"id": "floor",
+				"you": "On the floor, like the rest of us.",
+				"answer": "there's an armchair standing right there. i'm not sitting on the floor."
+			},
+			{
+				"id": "how",
+				"you": "You could start by asking how it's going.",
+				"answer": "ok, ok. how's it going?"
+			},
+			{
+				"id": "how_good",
+				"you": "Fine. We've got a radiator, a window and our name on the glass.",
+				"answer": "i saw the window. you can read it from the car. so where do i sit?"
+			},
+			{
+				"id": "how_rent",
+				"you": "Ask me when the next rent is paid.",
+				"answer": "so that's where my money goes. fine by me. where do i sit?"
+			},
+			{
+				"id": "forum",
+				"you": "Is something wrong with the forum?",
+				"answer": "no, the forum's fine. i was driving past and the light was on, so i wanted to see what it looks like. it's nice. it's warm, anyway."
+			},
+			{
+				"id": "forum_dark",
+				"you": "Is something wrong with the forum?",
+				"answer": "no, the forum's fine. i was driving past and saw the letters on the window, so i wanted to see what it looks like inside. it's nice. it's warm, anyway."
+			},
+			{
+				"id": "garage",
+				"you": "Is it better than the garage?",
+				"answer": "nobody keeps their tyres in here, so yes. and you've got a thermos here too, i see."
+			},
+			{
+				"id": "wake",
+				"you": "Micke, wake up. I'm going home.",
+				"answer": "what? i wasn't asleep. ok, i was. thanks. i'm off home then. see you on the forum.",
+				"ends": true
+			}
+		],
+		"you_plug": "I'll plug the hood in for you.",
+		"you_unplug": "I'll unplug the hood.",
+		"hood_on": "oh. that's loud. nice and warm, though. don't forget it when you go, it sounds expensive.",
+		"hood_off": "it was just getting warm.",
+		"seated": [
+			"it's softer than it looks. so that's a drying hood, over my head? never sat under one."
+		],
+		"after": [
+			"if i fall asleep under this thing, wake me up before you go."
+		]
+	}
+}

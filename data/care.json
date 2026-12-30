@@ -1,0 +1,48 @@
+{
+	"work": "on site",
+	"phone": "070-174 06 41",
+	"begins": {"year": 2008, "month": 9, "day": 1, "after_school": 2},
+	"evenings": {
+		"xray": {"after": 0, "weekdays": [0, 1, 2, 3], "clinic": true, "calendar": "the phone may ring"},
+		"log": {"after": 7, "weekdays": [3], "clinic": false, "calendar": "Jocke has something to show you"},
+		"copy": {"after": 8, "weekdays": [0, 1, 2, 3], "clinic": true, "calendar": "the clinic is open late"},
+		"alone": {"after": 10, "weekdays": [0, 1, 2, 3], "clinic": true, "calendar": "the clinic is open late"},
+		"papers": {"after": 10, "weekdays": [0, 1], "clinic": false, "calendar": "time for what has come in at our office"},
+		"fix": {"after": 7, "weekdays": [0, 1, 2, 3], "clinic": true, "calendar": "the clinic is open late"},
+		"rest": {"after": 1, "weekdays": [0, 1, 2, 3], "clinic": false, "calendar": "the rest of the computers"},
+		"night": {"after": 3, "weekdays": [4], "clinic": false, "not_before": {"year": 2008, "month": 10, "day": 31}, "calendar": "the end of the week"},
+		"monday": {"after": 0, "weekdays": [0], "clinic": false, "at": "07:00", "calendar": "the clinic opens"},
+		"lamp": {"after": 9, "weekdays": [0, 1, 2, 3], "clinic": false, "not_on": ["12-24", "12-31"], "calendar": "Jocke wants to show you something"},
+		"watched": {"after": 7, "weekdays": [4], "clinic": false, "not_on": ["12-24", "12-31"], "else_at": "07:00", "calendar": "the end of the week"}
+	},
+	"calendar": {"clinic": "the clinic is open late, and you are expected", "log": "the paper from the router", "copy": "the copies at the clinic"},
+	"corvane": {"host": "net:corvane", "machine": "k_xray", "proto": "tcp", "port": 5900, "year": 2005, "drive_after": 3, "drive_price": 3900},
+	"strangers": {"walks_by": "net:stranger", "micke_work": "net:micke_work"},
+	"log": {"site": "garage", "days": 3, "find": ["known", "tries", "stranger", "got"]},
+	"shares": {"proto": "tcp", "port": 445},
+	"services": [
+		{"proto": "tcp", "port": 445, "name": "shared files"},
+		{"proto": "tcp", "port": 5900, "name": "the screen"}
+	],
+	"pictures": {"from": "k_treat", "to": "k_xray", "port": 104},
+	"guest": {"id": "k_guest", "name": "A patient's computer"},
+	"alone": {"from": ["k_rec", "k_card", "k_treat", "k_guest"], "ports": [445, 5900], "price": 3200},
+	"copies": {
+		"disk1": {"to": "disk1", "item": "disk_usb", "at": "16:45", "keeps": 30},
+		"disk2": {"to": "disk2", "item": "disk_usb_2", "at": "16:45", "keeps": 30},
+		"copy_one": {"to": "machine", "at": "02:00", "keeps": 1, "disk": 8, "month": 249},
+		"copy_many": {"to": "machine", "at": "02:00", "keeps": 14, "disk": 20, "month": 349},
+		"copy_treat": {"to": "k_treat", "at": "16:45", "keeps": 1},
+		"viktor": {"to": "viktor", "at": "16:45", "keeps": 1}
+	},
+	"reach_ports_max": 8,
+	"copy": {"from": "k_rec", "customer": "clinic", "port": 22, "setup": 1900, "patient": "Elin Norrby", "old_day": "14 August 2006"},
+	"label": {"max": 28},
+	"prank": {"front_row": ["s_pc01", "s_pc02", "s_pc03", "s_pc04"], "skip": 37, "gateway": "192.168.13.37"},
+	"papers": {
+		"care_school": {"words": "school", "pay": 600},
+		"care_mill": {"words": "mill", "pay": 300},
+		"care_tomas": {"words": "tomas", "pay": 150}
+	},
+	"updates": {"host": "net:updates", "port": 443, "machine": "m_saw"}
+}

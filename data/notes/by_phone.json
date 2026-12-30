@@ -1,0 +1,25 @@
+{
+	"id": "by_phone",
+	"title": "Helping somebody on the phone",
+	"in_game": "The one who is there sees everything, but doesn't know what matters. You know what matters, but can't see it. A drawing brings the two together.\n\nDraw one box for each thing, and ask where each cable goes. Write which hole it goes in at both ends, not only the name of the box. Then write down the addresses. Much of what is wrong can be seen as soon as it is on paper: a cable in the wrong hole, two things with different kinds of address, a box where every hole is taken.\n\nAsk what stopped, when it stopped and what was done just before. What people think is broken is worth writing down too, but it is a guess. What a lamp shows is not.\n\nThen change one thing at a time, and ask what happened after each. If you change three things at once and it works, you don't know which one did it. If it gets worse, you don't know what to put back.\n\nKeep the drawing. The next time that customer calls, half the work is done.",
+	"cisco": {
+		"text": "On a box that can be logged in to, much of the drawing can be read from the box itself. These four show what is connected and what the neighbours are. LLDP is a way for network boxes to tell their neighbours who they are, and it has to be turned on at both ends.",
+		"commands": [
+			{"cmd": "show ip interface brief", "does": "Lists the ports of a router, with the address of each and whether it is up."},
+			{"cmd": "show interfaces GigabitEthernet0/9 description", "does": "Shows whether the port is up, and what somebody has written about where it leads."},
+			{"cmd": "show mac address-table interface GigabitEthernet0/9", "does": "Lists the hardware addresses heard on that port of a switch."},
+			{"cmd": "show lldp neighbors", "does": "Lists the neighbours that have told who they are, and on which port."}
+		]
+	},
+	"linux": {
+		"text": "These are easy to read out on the phone from a Linux computer: what address it has, and which way it sends what is meant for others.",
+		"commands": [
+			{"cmd": "ip address show", "does": "Shows the network ports and their addresses."},
+			{"cmd": "ip route show", "does": "Shows the routes. The line that begins with default is the way out."}
+		]
+	},
+	"left_out": "In the game everybody on the phone tells you exactly what they see. In real life they say that all the lamps are green when they mean that one is, and they read a 6 as an 8. Have the address read out twice, and ask for a photo when you can get one.\n\nIn the game a cable that joins two holes that are joined already is noticed at once, and pulled out again. In real life such a ring can bring the whole network down, and it is hard to find. Better switches have a protection called spanning tree that shuts one of the ways.\n\nMany firms also use programs that show the other computer's screen, once its owner has said yes.",
+	"read_more": [
+		{"title": "Cisco: an overview of how to troubleshoot", "url": "https://cisco.com/en/US/docs/internetworking/troubleshooting/guide/tr1901.html"}
+	]
+}

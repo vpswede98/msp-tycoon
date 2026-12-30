@@ -1,0 +1,21 @@
+{
+	"title": "{month} {year}",
+	"heads": ["No.", "What", "In", "Out"],
+	"sum": "Customers and bills",
+	"every_month": "Every month",
+	"by_hour": "By the hour",
+	"bills": "The bills",
+	"work_by_hour": "by the hour",
+	"left": "Left after the bills",
+	"short": "Short",
+	"once": "Bought, only this once",
+	"once_both": "Only this once",
+	"once_line_in": "On top of this, jobs that are only done once brought in {amount}.",
+	"once_line_both": "On top of this, jobs that are only done once brought in {in}, and things you only buy once cost {amount}.",
+	"lent": "Between you and Jocke",
+	"once_line": "Not counted here: {amount} for things you only buy once.",
+	"nothing": "Nothing in and nothing out.",
+	"ready": "Ready to move on?",
+	"go_on": "Yes, go home for the night",
+	"not_yet": "Not yet"
+}

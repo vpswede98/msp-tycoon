@@ -1,0 +1,58 @@
+{
+	"id": "saved_settings",
+	"title": "Settings that are lost when the power goes",
+	"in_game": "Some boxes have two sets of settings. One is what the box is doing right now. The other is what it reads when it starts. When you change something, only the first one changes. The box does what you asked, and everything looks finished.\n\nThen the power goes. The box starts again, reads the old settings, and your change is gone. This can happen months later, when nobody remembers that anything was changed.\n\nThat is why such a page has a Save button. It copies what the box does now to what it will read next time. If nobody has ever pressed it, the box starts as it came from the factory.\n\nSo look for two things on a box that has changed by itself: when it last started, and whether its settings are saved. If it started just when the trouble began, you have a good lead. Make the change, see that it works, and save it last. Then, if the change was a mistake, a restart takes you back to what worked before.",
+	"cisco": {
+		"text": "This is how Cisco routers and switches work. What the router does now is called the running configuration, and it is kept in memory that is emptied when the power goes. What it reads at start is called the startup configuration, and on most models it is kept in memory that is not emptied. A new command works at once, but it only changes the running one. You have to save it yourself.",
+		"commands": [
+			{
+				"cmd": "show running-config",
+				"does": "Shows the settings in use now."
+			},
+			{
+				"cmd": "show startup-config",
+				"does": "Shows the settings it will read at the next start."
+			},
+			{
+				"cmd": "copy running-config startup-config",
+				"does": "Saves: the settings in use now become the ones it starts with."
+			}
+		]
+	},
+	"linux": {
+		"text": "Linux often has the same split, but each program has its own way. A command changes what happens now. A file decides what happens at the next start. Two examples: whether the machine passes traffic on between its networks, and a firewall program called firewalld. In firewalld the two sets are called runtime and permanent.",
+		"commands": [
+			{
+				"cmd": "sysctl -w net.ipv4.ip_forward=1",
+				"does": "Lets the machine pass traffic on, from now. This does not write it to a file."
+			},
+			{
+				"cmd": "net.ipv4.ip_forward=1",
+				"does": "Not a command. A line in a file such as /etc/sysctl.d/90-router.conf, which is read at every start."
+			},
+			{
+				"cmd": "sysctl --system",
+				"does": "Reads all those files now, so you can see that they are right without a restart."
+			},
+			{
+				"cmd": "firewall-cmd --runtime-to-permanent",
+				"does": "Saves the firewall rules in use now."
+			},
+			{
+				"cmd": "firewall-cmd --reload",
+				"does": "Goes back to the saved rules. Changes you have not saved are lost."
+			}
+		]
+	},
+	"left_out": "Only some boxes in the game have a Save button. The rest save each change by themselves, and so do many boxes for homes. In real life you should also keep a copy of the settings somewhere else. Saving helps when the power goes. It does not help when the box itself breaks. The game has no such copies. It also leaves out a useful habit: before a large change, save what works, so that you know what a restart takes you back to.",
+	"read_more": [
+		{
+			"title": "Cisco: running and startup configuration",
+			"url": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_cm-config-files-0.html"
+		},
+		{
+			"title": "firewalld: runtime and permanent settings, one short page",
+			"url": "https://firewalld.org/documentation/configuration/runtime-versus-permanent.html"
+		}
+	]
+}

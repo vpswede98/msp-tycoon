@@ -1,0 +1,62 @@
+{
+	"id": "second_address",
+	"title": "A second public address",
+	"in_game": "One public address has one port 80, and it can lead to one machine. When a second customer also needs port 80, there are two ways to do it.\n\nThe first is another address. The ISP rents you one for a monthly fee, if your plan has a fixed address. It works the same evening you order it. You type it into the router beside the first, and after that the router answers to both.\n\nEach rule on the From outside page says which of the two it is for, so port 80 on each can lead to its own machine. The answer goes back out from the address the visitor asked. The customer's name must then point at the right one of the two.\n\nThe second is another port number. Outside it is 8080, and the rule sends it on to 80 on the machine. That costs nothing, but everybody has to be told the number. A name only leads to an address, never to a port. So the link must say it: http://butiken.example:8080.\n\nA rule for one address does nothing on the other. A port can be open on the first and shut on the second.",
+	"cisco": {
+		"text": "On a Cisco router each forward names its public address, so the second address is just another line. When the line is there, the router starts to answer for that address by itself.\n\nThe access list names the public address as well. That means a port can be open on one address and shut on the other.",
+		"commands": [
+			{
+				"cmd": "ip nat inside source static tcp 192.168.1.30 80 203.0.113.58 80",
+				"does": "Port 80 on the first address leads to one machine."
+			},
+			{
+				"cmd": "ip nat inside source static tcp 192.168.1.31 80 203.0.113.59 80",
+				"does": "Port 80 on the second address leads to another."
+			},
+			{
+				"cmd": "ip nat inside source static tcp 192.168.1.34 80 203.0.113.58 8080",
+				"does": "The other way: port 8080 outside, port 80 on the machine."
+			},
+			{
+				"cmd": "access-list 102 permit tcp any host 203.0.113.59 eq 80",
+				"does": "Opens port 80 on the second address only."
+			},
+			{
+				"cmd": "access-list 102 permit tcp host 192.0.2.90 host 203.0.113.59 eq 22",
+				"does": "Opens SSH on the second address, for one single visitor."
+			}
+		]
+	},
+	"linux": {
+		"text": "On Linux a network card can have several addresses. You add the second beside the first.\n\nThe last three lines are given to the tool nft. Each one now also says which public address it is for.",
+		"commands": [
+			{
+				"cmd": "ip address add 203.0.113.59/24 dev eth0",
+				"does": "Gives the card that faces the ISP a second address. The first one stays."
+			},
+			{
+				"cmd": "ip address show dev eth0",
+				"does": "Shows both addresses."
+			},
+			{
+				"cmd": "add rule nat prerouting iif eth0 ip daddr 203.0.113.58 tcp dport 80 dnat to 192.168.1.30",
+				"does": "Port 80 on the first address leads to one machine."
+			},
+			{
+				"cmd": "add rule nat prerouting iif eth0 ip daddr 203.0.113.59 tcp dport 80 dnat to 192.168.1.31",
+				"does": "Port 80 on the second address leads to another."
+			},
+			{
+				"cmd": "add rule nat prerouting iif eth0 ip daddr 203.0.113.58 tcp dport 8080 dnat to 192.168.1.34:80",
+				"does": "The other way: port 8080 outside, port 80 on the machine."
+			}
+		]
+	},
+	"left_out": "There is a third way, and for web pages it is the usual one. The browser tells the web server which name it wants. One web server can therefore hold many sites on one address and one port, and pick the right one by its name. This is called name-based virtual hosting.\n\nIf the sites are on different machines, one web server can stand in front and pass each request on to the right machine. That is called a reverse proxy.\n\nThe game has neither, so here two web servers need two addresses or two port numbers. It works because the browser says the name. SSH has nothing of the kind, so for SSH you still need another address or another port.\n\nIn the game one rule both lets a visitor in and says which machine they go to. Many small routers do the same. On Cisco IOS and in nftables on Linux those are two lines in two lists.\n\nIn the game there is one extra address to rent. A real ISP may offer several at once.",
+	"read_more": [
+		{
+			"title": "Apache, a web server: many names on one address. The first part explains the idea",
+			"url": "https://httpd.apache.org/docs/2.4/vhosts/name-based.html"
+		}
+	]
+}

@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://game/materials/shaders/clinic_wall.gdshader" id="1"]
+
+[resource]
+resource_name = "CupboardWall"
+shader = ExtResource("1")
+shader_parameter/paint = Color(0.7255, 0.6980, 0.6353, 1)
+shader_parameter/wear = 0.5
+shader_parameter/shabby = 1.0

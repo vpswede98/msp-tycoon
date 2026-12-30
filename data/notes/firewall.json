@@ -1,0 +1,78 @@
+{
+	"id": "firewall",
+	"title": "The firewall: who may start a conversation",
+	"in_game": "The firewall in the router decides what may come in from the internet. It begins with an empty list, and an empty list means no. Nobody outside can start a connection to anything in the garage.\n\nThe list is only about the internet. It says nothing about machines inside that talk to each other.\n\nEach rule says where a connection comes from, which port it wants, which machine it is sent to, and whether to allow or block it. The source is anyone, or one single address. A port is a number that says which service a connection is meant for. SSH uses 22 and web pages use 80.\n\nThe router reads the list from the top and stops at the first rule that fits. What is below it no longer matters. If you want to block one address and allow the rest, the block must come first. When no rule fits, the answer is no.\n\nWhat you start from the inside needs no rule. The router remembers that you asked, and lets the answer in. If you have two public addresses, each rule belongs to one of them.\n\nOpen only the ports somebody needs. If only one person needs it and their address never changes, let the rule be for that address alone. A port that is closed is one less thing to look after.",
+	"cisco": {
+		"text": "On a Cisco router the simplest firewall is an access list. The router reads it from the top and stops at the first line that fits. At the end of every list is a line you cannot see, and it says no to the rest. A list does nothing until you put it on a port.\n\nFor traffic from the internet the router reads this list before it translates the address. So the rule names the public address, not the one inside.\n\nA plain list also has no memory, so answers need lines of their own. The two below cover TCP and name servers. Anything else, such as the answer to a ping, needs one more.\n\nCisco also has a feature that follows each conversation and lets the answers in by itself.",
+		"commands": [
+			{
+				"cmd": "access-list 102 permit tcp any host 203.0.113.58 eq 80",
+				"does": "Anyone may connect to port 80 on the public address."
+			},
+			{
+				"cmd": "access-list 102 permit tcp any any established",
+				"does": "Lets TCP answers in. It fits packets with the flag ACK or RST, which shows that a connection is already open."
+			},
+			{
+				"cmd": "access-list 102 permit udp any eq domain any",
+				"does": "Lets answers from name servers in. They use UDP, so the line above does not cover them."
+			},
+			{
+				"cmd": "interface FastEthernet0/1",
+				"does": "Picks the port that faces the ISP."
+			},
+			{
+				"cmd": "ip access-group 102 in",
+				"does": "Puts list 102 on that port, for what comes in."
+			},
+			{
+				"cmd": "end",
+				"does": "Leaves the settings mode. The show commands are given outside it."
+			},
+			{
+				"cmd": "show ip access-lists",
+				"does": "Shows the lists, and how many packets each line has caught."
+			}
+		]
+	},
+	"linux": {
+		"text": "On Linux the lines below are given to the tool nft. Here eth0 faces the internet and eth1 faces the garage.\n\nThe filter sees a packet after the forward has changed its address. So the rule names the machine inside and its port, not the public address.\n\nThe word established means the packet belongs to a conversation that is already going. Linux keeps track of those.\n\nIf there are several inside networks, each card needs lines of its own.",
+		"commands": [
+			{
+				"cmd": "add table filter",
+				"does": "Makes a table called filter."
+			},
+			{
+				"cmd": "add chain filter forward { type filter hook forward priority filter; policy drop; }",
+				"does": "Makes a chain for packets on their way through the machine. What no rule accepts is dropped."
+			},
+			{
+				"cmd": "add rule filter forward ct state established,related accept",
+				"does": "Lets answers through, in both directions."
+			},
+			{
+				"cmd": "add rule filter forward iif eth1 accept",
+				"does": "Lets the garage start whatever it likes."
+			},
+			{
+				"cmd": "add rule filter forward iif eth0 ip daddr 192.168.1.30 tcp dport 80 accept",
+				"does": "Lets anyone outside reach port 80 on the machine at 192.168.1.30."
+			},
+			{
+				"cmd": "list ruleset",
+				"does": "Shows everything that is set."
+			}
+		]
+	},
+	"left_out": "The game puts two jobs in one rule. The first job is the filter: who may come in. The second is the translation, often called port forwarding: which machine inside it goes to.\n\nMany small routers show them as one rule. Larger ones keep two separate lists, and a connection has to get through both. Cisco IOS does that, and so does nftables on Linux. If one half is missing, nothing gets in.\n\nThe two also come in a different order. Cisco looks at the filter first, so its rule names the public address. Linux changes the address first, so its rule names the machine inside.\n\nThis list only filters what comes in from the internet. A real firewall can also have rules for what goes out. The game's router remembers every conversation for as long as it needs to. A real one forgets a conversation that has been quiet for a while.\n\nAn open port is also only as safe as the program behind it. Keep that program updated, and use good passwords or keys. The game does not ask you to.",
+	"read_more": [
+		{
+			"title": "Cisco: access lists for common jobs, with drawings",
+			"url": "https://www.cisco.com/c/en/us/support/docs/ip/access-lists/26448-ACLsamples.html"
+		},
+		{
+			"title": "The manual page for nft, the Linux firewall tool. Long, with examples",
+			"url": "https://www.netfilter.org/projects/nftables/manpage.html"
+		}
+	]
+}

@@ -1,0 +1,86 @@
+{
+	"auctioneer": {
+		"name": "Majvor Strand",
+		"first": [
+			"Majvor Strand. I'm the auctioneer. Whatever has a number on it is sold today, and what has a red strip across the number went at nine o'clock.",
+			"Look at the rest as long as you like. Say when you're ready, and I'll start."
+		],
+		"again": ["Are you ready?"],
+		"say": [
+			{"id": "ready", "you": "I'm ready.", "answer": "Then it's eleven o'clock.", "ends": true}
+		]
+	},
+	"clerk": {
+		"name": "The young man at the table",
+		"first": ["You pay here when it's over. The price, plus {fee} per cent."],
+		"pay": ["{price} kronor. Plus the fee, {fee_kr}. That's {sum}."],
+		"paid": ["Thank you. The door to the yard is behind me."]
+	},
+	"jacket": {
+		"name": "The man in the blue jacket",
+		"first": ["Morning. I can't stay long."],
+		"again": ["Still here. I'm leaving any minute."],
+		"say": [
+			{"id": "what", "you": "What are you here for?", "answer": "Whatever weighs something. I buy by the kilo. The server's thirty of them."},
+			{"id": "then", "you": "What do you do with it all?", "answer": "Take it apart, most of it. What still works I sell again out in the yard, if somebody asks before I've tied it down."},
+			{"id": "yes", "you": "I'll take it. {kr} kr.", "answer": "Good. That's one thing less to unload.", "ends": true},
+			{"id": "no", "you": "No thanks.", "answer": "Then it comes home with me.", "ends": true}
+		],
+		"offer_21": ["I've got that switch, and I don't know what it's for. The trailer's full. {kr} kronor and it's yours."],
+		"offer_23": ["The trailer's full, and that box of chargers is what falls off first. {kr} kronor and you can have it."],
+		"offer_25": ["I've already got two coffee machines at home. {kr} kronor and you can have this one."],
+		"bye": ["I'm off as soon as I've tied this down."]
+	},
+	"harbour": {
+		"name": "Ann-Christine",
+		"first": ["Good morning. Ann-Christine, from the harbour. I've measured the brackets on the antennas, so I know that they fit our poles."],
+		"again": ["It's cold in here, for a place with so many people in it."],
+		"told": ["I would have stood out there on Monday with two antennas and no power to them."],
+		"after_both": ["I've got the antennas and their two power boxes. The cameras on the island will work again on Monday, if it isn't too windy for the boat."],
+		"after_dishes": ["I've got the antennas, but not their two power boxes. I'll have to order new power boxes on Monday."],
+		"after_lost": ["The harbour board let me bid {harbour_stop} kronor for the antennas, and that wasn't enough. I'll have to explain it to them on Monday."],
+		"say": [
+			{"id": "what", "you": "What are you here for?", "answer": "Lot 22, the antennas. Our cameras are on an island, and there's no cable to it. The board lets me bid {harbour_stop} kronor for them, before the fee."},
+			{"id": "power", "you": "The power boxes for the antennas are in lot 23, with the chargers.", "answer": "Are they? I looked for them. Thank you. Then I have to buy that box as well."}
+		]
+	},
+	"po": {
+		"name": "P-O",
+		"first": ["P-O. This was my firm."],
+		"coffee": ["Take the coffee machine. It's a good one. We had it on day and night."],
+		"after": ["It went faster than I thought. I'm staying until everything's been carried out, and then I'll lock up."],
+		"say": [
+			{"id": "switch", "you": "The tape on the switch says to ask you for the password.", "answer": "{password}. That's the dog, and the year we started. With a capital S."},
+			{"id": "names", "you": "Who are the other two on the rota?", "answer": "Lena and Jonny. They've both got new jobs. I wrote their references."},
+			{"id": "now", "you": "What will you do now?", "answer": "I start at a school here in Gävle on Monday. I'm looking after their computers, from eight to five."},
+			{"id": "mug", "you": "There's no number on your mug.", "answer": "No. This one's mine."}
+		]
+	},
+	"jocke": {
+		"name": "Jocke",
+		"first": [
+			"Look at the back of things too. That's where the sockets are.",
+			"What has no red strip on it is still for sale. Write your highest price for each of those on the back of the catalogue, and tell the auctioneer when you're ready."
+		],
+		"again": ["I'm looking at the cables. They've been cut, all of them."],
+		"say": [
+			{"id": "21", "you": "What do you think of the switch?", "answer": "There's no address printed on it, so there's no settings page to open. You plug a computer into the socket on the back marked CONSOLE, and type."},
+			{"id": "22", "you": "What do you think of the antennas?", "answer": "They're a pair. You put one on each roof, point them at each other, and then you have a network between two houses without a cable."},
+			{"id": "23", "you": "What do you think of the box of chargers?", "answer": "Most of them are ordinary chargers. The two with network sockets send power out through a network cable."},
+			{"id": "24", "you": "What do you think of the server?", "answer": "It looks new. It's no use to us without disks, though."},
+			{"id": "25", "you": "What do you think of the coffee machine?", "answer": "It works. I've had two cups."}
+		],
+		"yard": ["I've made room in the boot. What we've bought goes in there."],
+		"yard_empty": ["You haven't bought anything. The car's open when you want to go home."]
+	},
+	"crowd": {
+		"1": {"name": "The man in the flat cap", "before": "I promised them at home I wouldn't buy anything. That's why I keep my hands behind my back."},
+		"2": {"name": "The man in the long coat", "before": "I need a shelf for the paint shop. I can't see if there's one in the catalogue. My glasses are in the car."},
+		"3": {"name": "The man in the blue cap", "before": "I came for lot 14, the door to the server room. It was sold at nine, for twice what I've got with me.", "after": "The man who bought the door can't get it home. I've got a van, so I'm waiting for him to ask."},
+		"4": {"name": "The boy in the hood", "before": "I've got four hundred kronor, and I've read everything there is about servers."},
+		"5": {"name": "The man in the striped hat", "before": "I come to all of these. I never buy anything, but somebody's always made coffee."},
+		"6": {"name": "The man on the phone", "before": "No, they haven't started again yet. Yes. I'll call you when they do.", "after": "It's sold. No, I can't ask them to sell it again."},
+		"7": {"name": "The woman with the plant", "before": "I paid twenty kronor for it, with the pot. I don't dare put it down with all these feet about."},
+		"8": {"name": "The woman in the yellow coat", "before": "I do the accounts for three clubs, and I need a printer. I've read the catalogue twice, and I can't find one.", "after": "There was no printer. I've read the catalogue three times now."}
+	}
+}

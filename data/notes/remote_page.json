@@ -1,0 +1,70 @@
+{
+	"id": "remote_page",
+	"title": "Reaching a settings page from somewhere else",
+	"in_game": "A server or a router often has a page where everything can be changed. Inside your own building that is handy. From another place you are a stranger, and the router stops you as it stops everybody else.\n\nYou can let yourself in with a rule. The rule says which port, which machine, and who may come. The last part is the important one. If you choose anyone, the page can be opened from the whole internet. Then only the password is left between a stranger and all your settings, and a fault in the page's own program may be enough to get past that.\n\nIf you choose one address, for example your other office, everybody else is stopped before they see the page. That needs an address that stays the same. If your other office gets a new address one day, the rule no longer fits you, and you have to change it.\n\nIf nobody needs the page from outside any more, take the rule away. Try the page from outside when you are done, from a place that should get in and from one that should not.",
+	"cisco": {
+		"text": "A Cisco router can be managed from a web page or from a command line. Here only the address 192.0.2.90 may use either. Everybody else is refused, because a list ends with a hidden no. That also goes for you when you sit inside, so add a line for your own address there before you use the list. The list only covers IPv4. If the router also uses IPv6, that needs its own protection.\n\nThe ordinary web page sends everything unencrypted, so it is switched off. SSH and HTTPS are encrypted. SSH must be set up on the router first. See that it works before you close the other ways in.",
+		"commands": [
+			{
+				"cmd": "no ip http server",
+				"does": "Switches off the unencrypted web page."
+			},
+			{
+				"cmd": "ip http secure-server",
+				"does": "Switches on the encrypted one, HTTPS."
+			},
+			{
+				"cmd": "access-list 10 permit host 192.0.2.90",
+				"does": "Makes a list with one address that may come in."
+			},
+			{
+				"cmd": "ip http access-class 10",
+				"does": "The web page checks list 10 before it accepts a connection."
+			},
+			{
+				"cmd": "line vty 0 4",
+				"does": "Picks the lines used for logging in over the network. If the router has more than these five, give them the same settings."
+			},
+			{
+				"cmd": "transport input ssh",
+				"does": "Accepts only SSH there."
+			},
+			{
+				"cmd": "access-class 10 in",
+				"does": "Only the addresses in list 10 may log in."
+			}
+		]
+	},
+	"linux": {
+		"text": "The usual way is to leave the page closed and first make a safe way in. One is a tunnel with SSH. You log in to a machine that you can reach, and it passes your traffic on to the page. Another is a VPN, which makes your computer a part of the network at the other end. WireGuard is one. It reads its settings from a file such as /etc/wireguard/wg0.conf. The file holds your own private key and the other side's public key.",
+		"commands": [
+			{
+				"cmd": "ssh -N -L 8443:192.168.1.10:443 anna@203.0.113.58",
+				"does": "Logs in as anna and makes a tunnel. While it runs, https://localhost:8443 in your own browser leads to port 443 on 192.168.1.10. The browser may warn that the name does not match."
+			},
+			{
+				"cmd": "wg genkey | tee privatekey | wg pubkey > publickey",
+				"does": "Makes a pair of keys for WireGuard. Keep the private one to yourself. Give the command umask 077 first, so that no other user can read it."
+			},
+			{
+				"cmd": "wg-quick up wg0",
+				"does": "Starts the VPN that is described in wg0.conf."
+			},
+			{
+				"cmd": "wg show",
+				"does": "Shows the VPN, and who is at the other end."
+			}
+		]
+	},
+	"left_out": "The game has no VPN and no tunnels. A rule for one address is the closest it comes. In real life that rule is good but not enough by itself. Everybody who shares that address gets in as well, and the page still needs a good password and updates.\n\nA VPN also works when you travel and your address changes. The authority for cyber security in the United States has told the country's federal agencies to take such pages off the open internet, or to put a separate check in front of them. It recommends a separate network for them, so that even those who work in the building cannot open them from an ordinary PC.",
+	"read_more": [
+		{
+			"title": "WireGuard: a short guide to getting started",
+			"url": "https://www.wireguard.com/quickstart/"
+		},
+		{
+			"title": "CISA: why settings pages should not be open to the internet",
+			"url": "https://www.cisa.gov/news-events/directives/binding-operational-directive-23-02"
+		}
+	]
+}

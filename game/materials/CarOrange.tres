@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://game/materials/shaders/car_paint.gdshader" id="1"]
+
+[resource]
+resource_name = "CarOrange"
+shader = ExtResource("1")
+shader_parameter/albedo = Color(0.7529, 0.3725, 0.1647, 1)
+shader_parameter/roughness = 0.55
+shader_parameter/metallic = 0.0
+shader_parameter/shine = 0.1
+shader_parameter/dust = 0.0
+shader_parameter/dirt = 0.0

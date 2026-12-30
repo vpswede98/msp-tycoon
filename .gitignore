@@ -1,0 +1,11 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+__pycache__/
+override.cfg
+
+# Tools of your own for the editor
+/addons/godot_ai/
+
+# Private working notes (not tracked publicly)
+/internal/

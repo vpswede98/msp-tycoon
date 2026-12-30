@@ -1,0 +1,58 @@
+{
+	"id": "way_back",
+	"title": "The answer has to find its way back",
+	"in_game": "A connection is always two journeys. The question goes there, and the answer comes back. If only one of them works, nothing works.\n\nWhen you let somebody in from the internet, the router sends the question on to the machine inside. The machine sees the visitor's address. It is far away, on another network, so the answer cannot go straight there. It must go to a router first. The address of that router is the machine's gateway.\n\nA machine without a gateway can talk to everybody on its own network and to nobody else. It can work like that for years. Nobody notices until somebody from outside asks it something. Then the question arrives, and the answer goes nowhere.\n\nThe gateway must be the address of a router on the machine's own network, and that router must know the way to the visitor.\n\nSeen from the visitor's side it looks as if nobody is there. So when a rule is right and still nothing happens, look at the machine inside too. A missing gateway is not a lock either. Whatever is sent to the machine still gets there.",
+	"cisco": {
+		"text": "A router needs a way to everything it has no better answer for. It is written as a route to 0.0.0.0. The router then calls it the gateway of last resort.\n\nA device that does not route, such as a simple switch, is more like a PC. It needs a gateway of its own, or you can only reach it from its own network. That command is only for when routing is switched off.",
+		"commands": [
+			{
+				"cmd": "ip route 0.0.0.0 0.0.0.0 203.0.113.1",
+				"does": "On a router: everything with no better way goes to 203.0.113.1."
+			},
+			{
+				"cmd": "ip default-gateway 192.168.1.1",
+				"does": "On a switch that does not route: answers to other networks go to 192.168.1.1."
+			},
+			{
+				"cmd": "end",
+				"does": "Leaves the settings mode. The show commands are given outside it."
+			},
+			{
+				"cmd": "show ip route",
+				"does": "On a router: look for the line about the gateway of last resort. It can also say that it is not set."
+			}
+		]
+	},
+	"linux": {
+		"text": "On Linux the gateway is called the default route. You can ask the machine which way it would send an answer to one certain address. That is a quick way to find this fault.\n\nYou can also watch the packets arrive. If the visitor's questions come in and nothing goes out, the rule in the router is right, and the fault is here.",
+		"commands": [
+			{
+				"cmd": "ip route show",
+				"does": "Lists the ways this machine knows. The gateway is on the line that begins with default."
+			},
+			{
+				"cmd": "ip route get 192.0.2.150",
+				"does": "Shows which way the machine would use for the address 192.0.2.150."
+			},
+			{
+				"cmd": "ip route add default via 192.168.1.1 dev eth0",
+				"does": "Makes 192.168.1.1 the gateway, through the network card eth0."
+			},
+			{
+				"cmd": "tcpdump -n -i eth0 'host 192.0.2.150'",
+				"does": "Shows every packet to or from that address on eth0, with numbers instead of names."
+			}
+		]
+	},
+	"left_out": "In the game a computer has one gateway or none. A real one can have several, and special ways to certain networks as well.\n\nAn empty field can also be there on purpose. Somebody may have wanted the machine to stay off the internet. Ask before you fill it in. Once it has a gateway it can answer the whole world, and it can also start connections of its own.\n\nThe game lets a service firm in straight through the router, to a program that shows the screen on port 5900. The simplest programs of that kind have weak protection for the password and none for the picture. Real advice is to let them run inside a tunnel or a VPN, to let in one address only, and to take the rule away when the work is done.",
+	"read_more": [
+		{
+			"title": "Cisco: the gateway of last resort",
+			"url": "https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/16448-default.html"
+		},
+		{
+			"title": "The manual page for ip route on Linux",
+			"url": "https://man7.org/linux/man-pages/man8/ip-route.8.html"
+		}
+	]
+}

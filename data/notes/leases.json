@@ -1,0 +1,50 @@
+{
+	"id": "leases",
+	"title": "Leases: how long an address is lent",
+	"in_game": "A router that hands out addresses does not give them away. It lends each one for a certain time. That is called a lease.\n\nWhen half the time has gone, the machine asks to keep its address, and the time starts again. So a machine that is on keeps the address it has.\n\nA machine that is switched off or carried home cannot ask. Its address stays reserved until the time is up, even though nobody is using it. In a place where many machines come and go, those reserved addresses add up. When all of them are lent, the next machine that asks gets nothing. It looks as if that machine is broken, but it is not.\n\nThe fault shows in the router's list of lent addresses. Count them, and look for machines that have not been heard of for days.\n\nThere are several ways out. Lend for a shorter time, so that addresses come back sooner. Hand out more addresses. Give some of the machines a network of their own. You can also take back an address by hand, but that only moves the problem: its owner asks for a new one the next time it is switched on.\n\nThe right time depends on who comes. A few hours suits a place full of visitors. Days suit an office where the same machines stand on the same desks.",
+	"cisco": {
+		"text": "On a Cisco router the time belongs to the pool. When nothing is said, it is one day. The router can list what it has lent and when each lease ends.",
+		"commands": [
+			{
+				"cmd": "show ip dhcp binding",
+				"does": "Lists the addresses that are lent out, and when each lease ends."
+			},
+			{
+				"cmd": "show ip dhcp pool",
+				"does": "Shows information about the address pools."
+			},
+			{
+				"cmd": "lease 0 8",
+				"does": "In the pool's settings: lend each address for no days and eight hours."
+			},
+			{
+				"cmd": "lease infinite",
+				"does": "Lend without a time limit."
+			},
+			{
+				"cmd": "clear ip dhcp binding 192.168.10.112",
+				"does": "Takes back one address by hand. With * instead of the address it takes back all that were handed out automatically."
+			}
+		]
+	},
+	"linux": {
+		"text": "With dnsmasq the time is the last part of the line that says which addresses to hand out. When it is left out, it is one hour. The shortest time allowed is two minutes.",
+		"commands": [
+			{
+				"cmd": "dhcp-range=192.168.10.100,192.168.10.149,8h",
+				"does": "Not a command. A line in the file /etc/dnsmasq.conf: fifty addresses, each lent for eight hours. 45m is minutes, 2d is days and 1w is a week."
+			}
+		]
+	},
+	"left_out": "In the game a new time counts at once, also for addresses that are lent out already. A real server keeps what it has promised: old leases stay until their own time is up, so a shorter time may need days before it helps.\n\nIn the game you cannot take back an address from a machine that is on. A real server can let you, and then the machine goes on using the address without knowing that it has lost it. Two machines can end up with the same one.",
+	"read_more": [
+		{
+			"title": "Cisco: setting up a DHCP server. Look for the part about the lease",
+			"url": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-mt/dhcp-15-mt-book/config-dhcp-server.html"
+		},
+		{
+			"title": "The manual page for dnsmasq. Long: search it for lease time",
+			"url": "https://thekelleys.org.uk/dnsmasq/docs/dnsmasq-man.html"
+		}
+	]
+}

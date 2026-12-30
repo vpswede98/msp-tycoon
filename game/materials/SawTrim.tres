@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://game/materials/shaders/wood.gdshader" id="1"]
+
+[resource]
+resource_name = "SawTrim"
+shader = ExtResource("1")
+shader_parameter/base = Color(0.5412, 0.4471, 0.3137, 1)
+shader_parameter/roughness = 0.55
+shader_parameter/grain = Color(0.3922, 0.3137, 0.2275, 1)
+shader_parameter/varnish = 0.5

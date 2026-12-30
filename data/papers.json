@@ -1,0 +1,161 @@
+{
+	"intro": {
+		"title": "Sandviken, 28 January 2008",
+		"kind": "hand",
+		"close": "Turn the light on",
+		"lines": [
+			"The firm is registered. The form had a box for what it does, and I wrote IT.",
+			"",
+			"It has a garage with a radiator, two PCs, a switch and a router somebody was throwing out, and 8 000 kr. It has no customers and no internet. I can fix a computer. I have never built a network.",
+			"",
+			"Jocke has built plenty. He has promised to sit out here in the evenings and tell me what to do, as long as he doesn't have to stand up.",
+			"",
+			"So: get the PCs to talk to each other first. Then get the garage online. Then find somebody who will pay for it."
+		]
+	},
+	"micke_mail": {
+		"title": "Printed mail from Micke",
+		"kind": "print",
+		"lines": [
+			"From: Micke Sandin <micke@vrangbomk.example>",
+			"To: Jocke",
+			"Sent: Thu 24 Jan 2008 23:12",
+			"Subject: server?? (long, sorry)",
+			"",
+			"tja jocke",
+			"long one, sorry, can't sleep. you know the forum i run for vrångbo mk. 140 members now, 141 if lasse ever finds his password. it lives at that web host i pay 39 kr a month for and i am done with them.",
+			"they deleted the photo folder again. second time. \"too much disk\" they wrote. that's every picture from the autumn race, all 22 heats, bengan's roll in the third corner, the prize giving, the lot. people drove from hofors for that race and now the gallery is a row of little red crosses. the first time it happened i was polite about it.",
+			"and they still won't let me run my results script, the one that takes the heat sheets and builds the tables. \"scripts of that kind are not permitted on the shared platform\". so every monday after a race i sit and type in 22 heats by hand.",
+			"what i want is a machine where i am root. not a web host, a real box of my own where nobody deletes anything except me. forum on it, photos on it, my script on it. i have to get into it from home in the evenings to look after it, and the members have to reach the forum same as now. it doesn't need to be fast, it's 140 people arguing about tyres.",
+			"you said your mate has started an it firm in a garage. is there room for one more machine? what would it cost a month? and how soon, because the first race is in may and i want the old photos up again before the season starts. i have them all on a disk at home.",
+			"i'd rather pay somebody i can ring than those clowns. if your mate isn't up to it then say so and i'll keep looking. but i'd rather not.",
+			"green flag when you are ready",
+			"/micke",
+			"ps. don't tell bengan i brought up the roll"
+		]
+	},
+	"isp_letter": {
+		"title": "Letter from Gästrike Stadsnät",
+		"kind": "letter",
+		"lines": [
+			"GÄSTRIKE STADSNÄT",
+			"Connection details. Left by the installer.",
+			"",
+			"To the subscriber.",
+			"Your property was connected to the municipal fibre network today. The installer has mounted the fibre box and tested the line. The box is the property of Gästrike Stadsnät. Do not open it, do not move it and do not bend the yellow fibre.",
+			"Subscription: {plan}",
+			"Your own equipment is connected to the network socket under the box. Gästrike Stadsnät does not install, set up or answer questions about the subscriber's own equipment."
+		],
+		"lines_fixed": [
+			"This subscription includes one fixed public address. It does not change. Enter the values below in your equipment exactly as they are written.",
+			"IP address:  {address}",
+			"Subnet mask:  {mask}",
+			"Gateway:  {gateway}",
+			"Name server:  {dns}",
+			"Faults are reported by telephone on 08-465 004 60, weekdays 08.00 to 11.30 and 13.00 to 15.00. Closed the day before a public holiday. Have this letter at hand when you call.",
+			"Keep this letter.",
+			"Kundtjänst, Gästrike Stadsnät"
+		],
+		"lines_two": [
+			"This subscription includes one fixed public address, and one more has been ordered for it. Neither of them changes. Enter the values below in your equipment exactly as they are written.",
+			"IP address:  {address}",
+			"Second IP address:  {extra_ip}",
+			"Subnet mask:  {mask}",
+			"Gateway:  {gateway}",
+			"Name server:  {dns}",
+			"Faults are reported by telephone on 08-465 004 60, weekdays 08.00 to 11.30 and 13.00 to 15.00. Closed the day before a public holiday. Have this letter at hand when you call.",
+			"Keep this letter.",
+			"Kundtjänst, Gästrike Stadsnät"
+		],
+		"lines_auto": [
+			"Your equipment is given its address, subnet mask and gateway automatically when it is connected. Set it to obtain an address automatically. The address is not reserved for you. It can change when your equipment has been disconnected or restarted. A subscription with a fixed address can be ordered with the slip in our leaflet.",
+			"Name server:  {dns}",
+			"Faults are reported by telephone on 08-465 004 60, weekdays 08.00 to 11.30 and 13.00 to 15.00. Closed the day before a public holiday. Have this letter at hand when you call.",
+			"Keep this letter.",
+			"Kundtjänst, Gästrike Stadsnät"
+		]
+	},
+	"mails": [
+		{
+			"from": "Micke Sandin",
+			"subject": "any news?",
+			"day": 8, "at": 1361,
+			"lines": [
+				"tja",
+				"jocke gave me this address. he says you are waiting for the fibre and that it's stadsnät being slow, not you. fine.",
+				"the web host sent another disk warning yesterday. i have stopped opening them.",
+				"any news? bad news is ok too, i just want to know which way the track goes.",
+				"/micke"
+			],
+			"id": "any_news",
+			"reply": [
+				"Hi Micke,",
+				"Good news. The fibre is in and it works, so the garage is on the internet now.",
+				"You'll get a machine of your own. It will be a computer that runs inside our server, and only you log in to it. What I don't have yet is the server. I'm looking for one now, and I'd rather take a week and find a good one.",
+				"You asked what it costs. I won't know until I've bought the server, but you'll hear it from me or Jocke before you have to decide. And it will be running well before the first race.",
+				"I'll write when the server is here.",
+				"Jocke's friend with the garage"
+			]
+		},
+		{
+			"id": "micke_answer",
+			"after_reply": true,
+			"from": "Micke Sandin",
+			"subject": "Re: any news?",
+			"date": "{date} {time}",
+			"lines": [
+				"tja",
+				"that's the best mail i've had all winter, and one of the others was about a free snowmobile.",
+				"then i'll start copying everything off the web host tonight, before they delete something again. on my line that takes a while, so no stress from me. as long as it runs before the first race.",
+				"jocke said \"mm\" when i asked him about you last week. from him that's a parade.",
+				"/micke"
+			]
+		},
+		{
+			"id": "micke_try",
+			"from": "Micke Sandin",
+			"subject": "at home now",
+			"date": "{date} 16:32",
+			"when": "gone",
+			"lines": [
+				"tja",
+				"home now. sat down at the kitchen table, typed vrangbo.example and got nothing at all. i know, i know, you said it wouldn't work yet.",
+				"say when and i'll try. i need to log in, that's 22, and the members need the page, that's 80. i'm at the computer all evening, i've got a gearbox in the sink.",
+				"/micke"
+			]
+		},
+		{
+			"id": "micke_works",
+			"from": "Micke Sandin",
+			"subject": "IT WORKS",
+			"date": "{date} 16:58",
+			"when": "reached",
+			"lines": [
+				"i'm in from the kitchen. mum's in from hers. lasse is in, he found his password, so that's 141.",
+				"the whole autumn race is up, all 22 heats. first reply came after four minutes and it was about tyres.",
+				"send me a bill. put your name on it in big letters, i'm going to pin it up at the club.",
+				"/micke"
+			]
+		},
+		{
+			"id": "micke_paid",
+			"from": "Micke Sandin",
+			"subject": "paid",
+			"date": "{date} {time}",
+			"when": "paid",
+			"at": 768,
+			"lines": [
+				"tja",
+				"paid the bill on my lunch break, at the counter, because i don't trust the internet bank.",
+				"the woman behind the glass read the name on it and asked what {firm} does. i said they look after our server. she nodded and stamped it. like it's a completely normal thing to have.",
+				"i kept the bill. it's up at the club now, between the fire extinguisher and lasse's list of who owes for coffee.",
+				"/micke"
+			]
+		}
+	],
+	"words": {
+		"try": "Ask Micke to try",
+		"point": "Send him the new address",
+		"why": "Why?"
+	}
+}

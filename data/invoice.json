@@ -1,0 +1,105 @@
+{
+	"title": "Invoice {number}",
+	"title_copy": "Invoice {number}, our copy",
+	"printed": "FAKTURA",
+	"copy": "KOPIA",
+	"no_name": "no name yet",
+	"from": [
+		"The garage",
+		"Skogsvägen 12",
+		"Sandviken"
+	],
+	"labels": {
+		"number": "Invoice no.",
+		"date": "Date",
+		"customer": "To",
+		"what": "What",
+		"count": "Months",
+		"each": "Price",
+		"sum": "Amount",
+		"pay": "Amount due",
+		"giro": "Bankgiro",
+		"phone": "Phone",
+		"mark": "Payment reference"
+	},
+	"customers": {
+		"micke": {
+			"address": ["Micke Sandin", "Vrångbo MK", "Vrångbo", "Sandviken"],
+			"line": "A machine of your own on our server: {memory} MB memory, {disk} GB disk",
+			"line_under": "First month. Then the same on the 25th of every month."
+		},
+		"gittan": {
+			"address": ["Gittans Garn", "Gittan Lindqvist", "Storgatan 18", "Sandviken"],
+			"line": "A machine for the shop's web page: {memory} MB memory, {disk} GB disk",
+			"line_under": "First month. Then the same on the 25th of every month.",
+			"posted": "Posted {date}. She pays {due}."
+		},
+		"zeb": {
+			"address": ["Zeb", "The room over the garage", "Vrångbovägen 6", "Sandviken"],
+			"line": "A machine for the game: {memory} MB memory, {disk} GB disk",
+			"line_under": "First month. Then the same on the 25th of every month.",
+			"posted": "Posted {date}. He should pay by {due}."
+		},
+		"tomas": {
+			"address": ["Hedlunds Rör", "Tomas Hedlund", "Verkstadsgatan 9", "Sandviken"],
+			"line": "Room for a copy of the firm's files every night: {memory} MB memory, {disk} GB disk",
+			"line_under": "First month. Then the same on the 25th of every month.",
+			"posted": "Posted {date}. He pays the day he gets it."
+		},
+		"ingegerd": {
+			"address": ["Myrtorpets hembygdsförening", "Ingegerd Byström", "Gamla skolvägen 3", "Sandviken"],
+			"line": "A machine for the society's photographs: {memory} MB memory, {disk} GB disk",
+			"line_under": "First month. Then the same on the 25th of every month.",
+			"posted": "Posted {date}. She takes it to the bank."
+		}
+	},
+	"clinic": {
+		"address": ["Kvarnbackens Tandvård", "Eva Norling", "Kvarnbacken", "Sandviken"],
+		"visit_line": "Visit on {date}. Reception computer and card machine: 2 hours at 450 kr",
+		"job_line": "Separate internet for the waiting room, fixed price as in our offer",
+		"cut_line": "Deduction, because something was switched off without warning on {date}",
+		"posted": "Posted {date}. She pays {due}.",
+		"hours": "Hours",
+		"pieces": "Number"
+	},
+	"care": {
+		"visit_line": "Visit on {date}, about the X-ray pictures",
+		"copy_line": "A copy of the patient records every day, set up and tried",
+		"alone_line": "The X-ray computer shut in, fixed price as in our mail",
+		"night_line": "Work at the clinic through the night, from the evening of {date}",
+		"items": {
+			"disk_usb": "Disk for the copies",
+			"disk_usb_2": "Two disks for the copies"
+		}
+	},
+	"mill": {
+		"address": [
+			"Grönåsens Såg",
+			"Rolf Westin",
+			"Grönåsen",
+			"Sandviken"
+		],
+		"visit_line": "Order list in the saw house, {date}",
+		"storm_line": "After the lightning, {date}",
+		"parts": {
+			"s8": "Tallnet S8, switch",
+			"r5": "Tallnet R5, router",
+			"fibre_set": "Fibre set, 200 m, with two Tallnet MC1"
+		},
+		"posted": "Posted {date}. He pays {due}.",
+		"hours": "Quantity",
+		"work": "{hours} h"
+	},
+	"giro": "555-0143",
+	"phone": "070-174 06 41",
+	"mark": "Invoice {number}",
+	"older": "Older",
+	"newer": "Newer",
+	"which": "{n} of {count}",
+	"post": "Post it",
+	"posted": "Posted {date}.",
+	"stamp": "PAID",
+	"stamp_it": "Stamp it",
+	"money_in": "The money came {date}",
+	"note": "Reality note"
+}

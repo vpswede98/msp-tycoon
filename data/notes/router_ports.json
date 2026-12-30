@@ -1,0 +1,86 @@
+{
+	"id": "router_ports",
+	"title": "Giving a router its addresses",
+	"in_game": "This is about the small router with two ports. You click it and a panel opens. Each port, ETH 0 and ETH 1, gets an IP address and a subnet mask. The two must be on different networks.\n\nThe router then passes traffic between those two networks, because it is connected to both. It knows no other networks.\n\nA PC uses the address of the router port on its own side as its default gateway.",
+	"cisco": {
+		"text": "A real router has no panel. You connect a console cable from a PC to the router and type commands. Each port is configured on its own.\n\nOnce two ports are up and have addresses, the router knows both networks and routes between them. You can see what it knows in its routing table, where connected networks are marked with a C.\n\nTo reach networks further away it needs routes. The simplest is a static default route.",
+		"commands": [
+			{
+				"cmd": "configure terminal",
+				"does": "Enters global configuration mode."
+			},
+			{
+				"cmd": "interface FastEthernet0/0",
+				"does": "Picks the first port."
+			},
+			{
+				"cmd": "ip address 192.168.1.1 255.255.255.0",
+				"does": "Sets that port's address and mask."
+			},
+			{
+				"cmd": "no shutdown",
+				"does": "Switches the port on. On many Cisco routers the ports start switched off."
+			},
+			{
+				"cmd": "interface FastEthernet0/1",
+				"does": "Picks the second port. Give it an address on the other network in the same way."
+			},
+			{
+				"cmd": "show ip interface brief",
+				"does": "Lists the ports, their addresses and whether they are up."
+			},
+			{
+				"cmd": "show ip route",
+				"does": "Shows the routing table: every network the router can reach, and how."
+			},
+			{
+				"cmd": "ip route 0.0.0.0 0.0.0.0 10.0.0.254",
+				"does": "Adds a static default route: send anything unknown to 10.0.0.254. Not needed in the game, because there is nothing beyond the two networks."
+			}
+		]
+	},
+	"linux": {
+		"text": "A Linux machine with two network cards can be a router. Each card gets an address.\n\nThen you tell the kernel to forward packets from one card to the other. That is off by default, and it is the step people forget.",
+		"commands": [
+			{
+				"cmd": "ip address add 192.168.1.1/24 dev eth0",
+				"does": "Sets the address and mask on the first card."
+			},
+			{
+				"cmd": "ip address add 10.0.0.1/24 dev eth1",
+				"does": "Sets the address and mask on the second card."
+			},
+			{
+				"cmd": "ip link set eth0 up",
+				"does": "Switches a card on. Do the same for eth1."
+			},
+			{
+				"cmd": "sysctl -w net.ipv4.ip_forward=1",
+				"does": "Turns on forwarding between network cards. The default is 0, which is off."
+			},
+			{
+				"cmd": "ip route show",
+				"does": "Shows the routing table."
+			}
+		]
+	},
+	"left_out": "A home router of 2008 does more than this one. It hides a whole network behind one address (NAT), hands out addresses (DHCP) and has a small switch built in.\n\nThe router with two ports does none of that. It is closer to a small office router. Larger ones can have more ports, and more than one network on the same port.\n\nThe game leaves out the console cable, passwords, saving the configuration, static routes and routing protocols. On a real Cisco router your changes are only kept after a restart if you have saved them.\n\nA router port with an address but no cable still counts as a route in the game, so a ping stops there with \"no cable\". A real router removes that route while the port is down and would answer \"no route\" instead.",
+	"read_more": [
+		{
+			"title": "Cisco: default gateway and default route, with short examples",
+			"url": "https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/16448-default.html"
+		},
+		{
+			"title": "Cisco: reading the output of show ip interface, line by line",
+			"url": "https://www.cisco.com/E-Learning/bulk/public/tac/cim/cib/using_cisco_ios_software/cmdrefs/show_ip_interface.htm"
+		},
+		{
+			"title": "The Linux manual page for ip address, with examples at the end",
+			"url": "https://man7.org/linux/man-pages/man8/ip-address.8.html"
+		},
+		{
+			"title": "The Linux manual page for ip, with short examples",
+			"url": "https://man7.org/linux/man-pages/man8/ip.8.html"
+		}
+	]
+}

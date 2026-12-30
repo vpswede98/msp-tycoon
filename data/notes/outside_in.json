@@ -1,0 +1,26 @@
+{
+	"id": "outside_in",
+	"title": "Finding a fault from outside in",
+	"in_game": "When a customer says that the internet is gone, the fault can be in their machine, their router, the line, or out in the city network. Start from outside and work inwards. Then you know early whether it is yours to mend.\n\nPing the customer's public address. No answer says that something is wrong, not what. Ping somebody else too. If they answer, your own way out is fine.\n\nAsk the customer which lamps are lit on the fibre box. If the lamp for power is lit and the one for the fibre is dark, the box is running but hears nothing from the other end.\n\nPing a neighbour on the same branch. If the neighbour is silent too, it is hardly the customer's equipment. Call the city network and give them the number on the box.\n\nTell the customer what you found, even when you cannot mend it.",
+	"cisco": {
+		"text": "A Cisco router says two things about each port. The first is about the port and the signal on it. The second, line protocol, is about whether the two ends can talk.\n\nUp and up is as it should be. Up and down means that there is a signal but no proper talk with the other end. Down and down means no signal. Administratively down means that somebody has switched the port off with the command shutdown.",
+		"commands": [
+			{"cmd": "show ip interface brief", "does": "One line for each port: its address and its two states."},
+			{"cmd": "show interfaces", "does": "Everything about each port. The first line has the two states."},
+			{"cmd": "ping 203.0.113.92", "does": "Asks the address to answer."},
+			{"cmd": "traceroute 203.0.113.92", "does": "Shows the routers on the way, one line for each. See where the answers stop."}
+		]
+	},
+	"linux": {
+		"text": "On Linux, look for the words NO-CARRIER. They mean that the card is switched on but finds no link on the cable.",
+		"commands": [
+			{"cmd": "ip link show dev eth0", "does": "Shows whether the card is switched on, and NO-CARRIER when there is no link."},
+			{"cmd": "ping -c 4 203.0.113.92", "does": "Asks four times, then stops."},
+			{"cmd": "traceroute -n 203.0.113.92", "does": "Shows the routers on the way, with addresses and no names."}
+		]
+	},
+	"left_out": "In Windows the command that shows the way is tracert. Type tracert /d and the address, and it does not stop to look up names.\n\nSome machines are set not to answer ping, and some routers on the way do not answer a trace. So silence alone proves little. That is why you try a neighbour and ask about the lamps.\n\nThe game has no command that lists the routers on the way. You see how far a ping got.",
+	"read_more": [
+		{"title": "Cisco: ping and traceroute, explained with examples", "url": "https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-software-releases-121-mainline/12778-ping-traceroute.html"}
+	]
+}

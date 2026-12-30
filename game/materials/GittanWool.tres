@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://game/materials/shaders/surface.gdshader" id="1"]
+
+[resource]
+resource_name = "GittanWool"
+shader = ExtResource("1")
+shader_parameter/albedo = Color(0.6314, 0.5686, 0.4627, 1)
+shader_parameter/roughness = 0.97
+shader_parameter/metallic = 0.0
+shader_parameter/dust = 0.0
+shader_parameter/speckle = 0.42
+shader_parameter/grain_depth = 0.0004
+shader_parameter/grain_scale = 420.0

@@ -1,0 +1,20 @@
+{
+	"called": "Micke",
+	"name": "what do i write on the transfer? there's a form here, it's got your handwriting on it and then it just stops.",
+	"talk": [
+		"tja! so this is it? this is where it's going to live? on the TYRES? no no i like it, it's honest.",
+		"ok so. forum, photos, my results script. 256 of memory and 10 gig of disk is plenty, i asked a guy at work and he said that and then he said a lot of other things.",
+		"i have to be root on it, that's the one who can do everything. i have to get in from home to do it. and the members only need the page, they don't need anything else, please don't give lasse anything else.",
+		"lasse, yes, him with the password. he's our treasurer. he's sold me two cars and one of them was already mine. last year he went in to fix one spelling mistake and deleted the whole summer, and then he baked for everybody. so. only the page.",
+		"i brought the forum with me on the laptop. as soon as there's a machine i'll put it on. jocke said 199 a month? the web host is 39 but they delete things, so ok, deal. do you have a cable? is there coffee? what's the firm called?"
+	],
+	"named": "{firm}. ha. ok. {firm}! yes. i can say that on the phone.",
+	"cable": "it says no network. it's said that since i got here. do you have a cable?",
+	"no_address": "the cable's in, the light's green, and it says no address. i haven't touched anything. i touched one thing.",
+	"duplicate": "now it says somebody else has my address. who has my address?",
+	"machine": "is it there yet? no stress. is it there now?",
+	"start": "i can see your screen from here. it says off. is it meant to say off?",
+	"inside_ok": "i'm in! i'm root! ok ok ok, forum going on, photos going on... that's bengan's roll, look, third corner, he landed on the ROOF. right. i'll try it from home tomorrow, that's where i need it.",
+	"inside_failed": "nope. it just sits there. it says something but it goes away before i finish reading. what does yours say?",
+	"done": "it's on. it's all on. i'm just looking at it."
+}

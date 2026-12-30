@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://game/materials/shaders/surface.gdshader" id="1"]
+
+[resource]
+resource_name = "Chipboard"
+shader = ExtResource("1")
+shader_parameter/albedo = Color(0.7176, 0.6196, 0.4510, 1)
+shader_parameter/roughness = 0.85
+shader_parameter/metallic = 0.0
+shader_parameter/speckle = 0.55
+shader_parameter/dust = 0.5
+shader_parameter/rough_var = 0.05

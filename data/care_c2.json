@@ -1,0 +1,89 @@
+{
+	"updates": {
+		"safe": 2,
+		"lines_max": 8,
+		"by_hand": ["k_rec", "k_treat"],
+		"places": {
+			"mill": ["m_pc", "m_saw"],
+			"school": ["s_pc01", "s_pc02", "s_pc03", "s_pc04", "s_pc05", "s_pc06", "s_pc07", "s_pc08", "s_pc09", "s_pc10", "s_pc11", "s_pc12", "s_pc13", "s_pc14", "s_pc15", "s_pc16", "s_office"],
+			"ours": ["pc1", "pc2", "o_pc"]
+		},
+		"needed": ["mill", "school"],
+		"hours": ["02:00", "12:00", "17:00"],
+		"days_ahead": 30
+	},
+	"papers": {
+		"rest_mill": {
+			"pay": 600,
+			"who": "Rolf Westin, Grönåsens Såg",
+			"place": "mill",
+			"text": "The October update for the two computers at the sawmill, the one in Rolf's office and the one in the saw house. \"You can have it when we've shut the saw. Not before.\"",
+			"if_it_waits": "The two computers at the sawmill go on without the update.",
+			"book": "Grönåsens Såg, the October update",
+			"done": "Both computers at the sawmill have the update."
+		},
+		"rest_school": {
+			"pay": 1800,
+			"who": "Agneta Broman, Fallåsskolan",
+			"place": "school",
+			"text": "The October update for the sixteen computers in the computer room and the one in the school office. Those in the computer room are switched off when nobody is there.",
+			"if_it_waits": "The seventeen computers at the school go on without the update.",
+			"book": "Fallåsskolan, the October update",
+			"done": "All seventeen computers at the school have the update."
+		}
+	},
+	"rest": {
+		"home_by": {"zeb": "20:30", "staff": "17:00"},
+		"let_in": {"device": "m_pc", "proto": "tcp", "port": 5150, "from": "near"},
+		"saw": "m_saw",
+		"needs": {"mill": ["orders", "internet"]},
+		"tries": {"school": {"from": ["s_office", "s_pc01"], "address": "198.51.100.10", "port": 80, "proto": "tcp"}},
+		"things": {"orders": "the order list in the saw house", "internet": "the internet in Rolf's office", "s_office": "the internet in the school office", "s_pc01": "the internet in the computer room"},
+		"names": {
+			"m_pc": "the one in Rolf's office", "m_saw": "the one in the saw house", "s_office": "the one in the school office",
+			"room_all": "all sixteen in the computer room", "room_some": "numbers {n} in the computer room", "room_one": "number {n} in the computer room"
+		},
+		"why": {
+			"exam": "Zeb has an exam before that.",
+			"free": "Zeb takes one paper a month, and this month's is taken.",
+			"sent": "Zeb has another paper to do first.", "call": "Zeb is at one of his own customers before that.",
+			"mum": "Zeb only works Tuesday and Thursday afternoons until Christmas."
+		}
+	},
+	"night": {
+		"calls_at": "21:40",
+		"copy_at": "02:00",
+		"dawn": "07:00",
+		"door": {"proto": "tcp", "port": 445},
+		"first": "k_rec",
+		"always_in": ["disk1", "viktor"],
+		"topics": ["works", "reijo", "cupboard"],
+		"spots": ["low", "iron", "number", "leaning"],
+		"bill": {"hours": 11, "each": 675}
+	},
+	"errors": {
+		"is_off": "{device} is switched off. Switch it on first.",
+		"off_already": "{device} is switched off already.",
+		"on_already": "{device} is on already.",
+		"power_not_here": "{device} stays on. Only the computers in the reception, the treatment room and the X-ray room can be switched off here.",
+		"answer_first": "Somebody is calling. Answer the phone first.",
+		"go_first": "Marja-Leena is waiting for you at the clinic. Drive there first.",
+		"still_reaches": "{from} can still reach {to}. Stop that before you go home.",
+		"nothing_wrong": "The files on {device} can be opened, so there is no reason to install it again.",
+		"wipe_xray": "The X-ray computer is Corvane's, and only they can install it again.",
+		"only_rec": "The patient records belong on the reception computer. Put them back there.",
+		"still_ill": "The reception computer locks every file that is put on it. Install it again first.",
+		"back_already": "The records from that copy are on the reception computer already.",
+		"no_night": "There is no copy from that night. Pick one from the list.",
+		"bad_night": "The files in the copy from {date} are locked as well. Pick another one.",
+		"no_records": "There are no patient records on the reception computer to copy.",
+		"no_road": "You can't drive there now.",
+		"not_finished": "The clinic isn't ready for Monday yet. Finish here first.",
+		"no_spot": "There is no room for a candle there. Pick another place.",
+		"candle_down": "The candle stands where you put it.",
+		"plan_places": "Pick at least one of the places on the list.",
+		"plan_day": "Pick a day from tomorrow on, at most {max} days ahead.",
+		"plan_hour": "Pick one of the hours: {hours}.",
+		"plan_nothing": "All the computers there have the update already."
+	}
+}

@@ -1,0 +1,70 @@
+{
+	"id": "dhcp_two",
+	"title": "Two boxes that both hand out addresses",
+	"in_game": "A machine that gets its address by itself does not know whom to ask. It calls out to the whole network, and any box that hands out addresses may answer. One such box is right. With two, some machines can get their address from the wrong one. In the game the nearest box wins. The machine takes everything from the box that answered: the address, the mask and the gateway. If that box has no way out to the internet, neither has the machine. Nothing on it is broken, and a new computer would get the same answer.\n\nYou find it by comparing. Take a machine that works and one that does not, which should be on the same network, and look at their addresses. If one begins with 192.168.1 and the other with 192.168.0, two different boxes have been handing them out. The gateway tells you which box: it is usually that box's own address. Then follow the cable from the machine that does not work, and look at each box on the way.\n\nDecide which box is to hand out addresses, and switch it off in the other. A wireless router can still work as a plain antenna: plug its cable into a LAN port, switch off DHCP, and give the box itself a free address on the main network.",
+	"cisco": {
+		"text": "Cisco switches have a guard against this, called DHCP snooping. You tell the switch which port leads to the right DHCP server. That port is trusted. All other ports are untrusted from the start, and the switch throws away answers from a DHCP server that come in there.\n\nIt is off until you turn it on. It is turned on twice: once for the switch, and once for each VLAN. Set the trusted port first. Otherwise the right answers are thrown away too. The switch also adds some information of its own to each question. It is called option 82, and some equipment throws such questions away. If nobody gets an address after this, the command no ip dhcp snooping information option stops the switch from adding it.",
+		"commands": [
+			{
+				"cmd": "interface GigabitEthernet0/1",
+				"does": "Picks the port that leads to the right DHCP server."
+			},
+			{
+				"cmd": "ip dhcp snooping trust",
+				"does": "Makes that port trusted."
+			},
+			{
+				"cmd": "exit",
+				"does": "Goes back to global configuration mode."
+			},
+			{
+				"cmd": "ip dhcp snooping vlan 1",
+				"does": "Chooses the VLAN to guard. Here it is VLAN 1."
+			},
+			{
+				"cmd": "ip dhcp snooping",
+				"does": "Turns the guard on for the switch."
+			},
+			{
+				"cmd": "end",
+				"does": "Leaves the settings mode. The show commands are given outside it."
+			},
+			{
+				"cmd": "show ip dhcp snooping",
+				"does": "Shows how the guard is set."
+			},
+			{
+				"cmd": "show ip dhcp snooping binding",
+				"does": "Lists which machine got which address, and on which port."
+			}
+		]
+	},
+	"linux": {
+		"text": "On a Linux machine you can watch the question and the answers go by. Start the second line on the machine with the wrong address, then pull its network cable and put it back. DHCP uses port 67 on the server and port 68 on the machine that asks. If two boxes hand out addresses, you may see an answer from each. The hardware address, also called the MAC address, tells you which box sent it. It is often printed on a label on the box.",
+		"commands": [
+			{
+				"cmd": "ip address show dev eth0",
+				"does": "Shows which address the machine has now."
+			},
+			{
+				"cmd": "tcpdump -e -n -i eth0 port 67 or port 68",
+				"does": "Shows DHCP messages on eth0 as they pass, with hardware addresses. Stop it with Ctrl and C."
+			},
+			{
+				"cmd": "ip route show",
+				"does": "Shows the gateway, on the line that begins with default."
+			}
+		]
+	},
+	"left_out": "In the game the nearest box always wins, so the same machines are hit every time. In real life it is less tidy. A machine may wait for several answers and pick one. A machine that has had an address before may also ask to have the same one back. So one PC can work for weeks while the one beside it does not, and it can change after a restart.\n\nA guard in the switch only works where the traffic passes that switch. If the wrong box and the PC sit on the same small switch without settings, the answer never passes the guard. The game's switches have no such guard.",
+	"read_more": [
+		{
+			"title": "Cisco: what DHCP is, and DHCP snooping on a switch",
+			"url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960x/software/15-2_5a_e/configuration_guide/b_1525ae_consolidated_2960x_cg/b_1525ae_consolidated_2960x_cg_chapter_0110111.html"
+		},
+		{
+			"title": "TP-Link: how to use a router as an access point",
+			"url": "https://www.tp-link.com/us/support/faq/1384/"
+		}
+	]
+}

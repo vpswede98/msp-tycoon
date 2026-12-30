@@ -1,0 +1,155 @@
+{
+	"words": {
+		"empty": "Nothing here yet. I draw what I have looked at.",
+		"no_address": "no address",
+		"internet": "INTERNET",
+		"lan": "LAN",
+		"second": "2nd address",
+		"more": "and {count} more",
+		"outside": "from the internet",
+		"port": "port {port}",
+		"port_to": "{port} to {inner}",
+		"only_from": "only from {ip}",
+		"our_server": "on our server",
+		"no_machine": "no machine"
+	},
+	"models": {
+		"r5": "Tallnet R5",
+		"mc1": "Tallnet MC1",
+		"r8": "Tallnet R8",
+		"w4": "Tallnet W4",
+		"s8": "Tallnet S8",
+		"s24": "Tallnet S24",
+		"s24v": "Tallnet S24V"
+	},
+	"places": {
+		"garage": {
+			"title": "Our garage",
+			"own": true,
+			"ring": [1246, 158, 62],
+			"rooms": [
+				{"name": "garage", "box": [30, 90, 1348, 686], "door": [1080, 776, 1290, 776]}
+			],
+			"devices": {
+				"fibre": {"look": "box", "box": [70, 140, 112, 42], "label": [196, 166], "name": "fibre box"},
+				"router5": {"look": "router", "box": [70, 252, 194, 56], "label": [280, 268]},
+				"router": {"look": "two_ports", "box": [600, 140, 130, 46], "label": [744, 168], "name": "old router", "if_joined": true},
+				"switch": {"look": "switch", "box": [70, 486, 330, 46], "ports": 24},
+				"switch8": {"look": "switch", "box": [560, 486, 190, 44], "ports": 8, "if_joined": true},
+				"pc1": {"look": "pc", "box": [86, 640, 78, 56], "label": [180, 662]},
+				"pc2": {"look": "pc", "box": [366, 640, 78, 56], "label": [460, 662]},
+				"laptop": {"look": "laptop", "box": [646, 646, 80, 54], "label": [742, 670]},
+				"server": {"look": "tower", "box": [860, 330, 60, 92], "label": [936, 352], "machines": [936, 400, 410, 340]}
+			}
+		},
+		"office": {
+			"title": "Our office",
+			"own": true,
+			"words": [["street window", 330, 766], ["street door", 1062, 766]],
+			"rooms": [
+				{"name": "back of the room", "box": [60, 90, 1288, 690], "door": [1070, 780, 1170, 780]}
+			],
+			"devices": {
+				"o_fibre": {"look": "box", "box": [1010, 330, 112, 42], "label": [1136, 356], "name": "fibre box"},
+				"o_router": {"look": "router", "box": [800, 470, 194, 56], "label": [1008, 490]},
+				"o_pc": {"look": "pc", "name": "office PC", "at_desk": {
+					"window": {"box": [300, 640, 78, 56], "label": [394, 662]},
+					"mirrors": {"box": [120, 440, 78, 56], "label": [214, 462]},
+					"sink": {"box": [800, 170, 78, 56], "label": [894, 192]}
+				}}
+			}
+		},
+		"clinic": {
+			"title": "Kvarnbackens Tandvård",
+			"rooms": [
+				{"name": "cupboard", "box": [30, 76, 486, 702], "door": [516, 560, 516, 640]},
+				{"name": "reception", "box": [546, 76, 494, 470], "door": [900, 546, 990, 546]},
+				{"name": "waiting room", "box": [1064, 76, 314, 470], "door": [1064, 440, 1064, 530]},
+				{"name": "treatment room", "box": [546, 576, 832, 202], "door": [546, 584, 546, 610]}
+			],
+			"devices": {
+				"k_fibre": {"look": "box", "box": [62, 126, 112, 42], "label": [188, 152], "name": "fibre box"},
+				"k_r5": {"look": "router", "box": [62, 226, 194, 56], "label": [270, 246], "name": "our old R5"},
+				"k_router": {"look": "router", "box": [62, 346, 194, 56], "label": [270, 366]},
+				"k_switch": {"look": "switch", "box": [62, 484, 330, 46], "ports": 24},
+				"k_r8": {"look": "router", "box": [62, 560, 194, 56], "label": [270, 580], "if_joined": true, "in_place_of": "k_router"},
+				"k_s24v": {"look": "switch", "box": [62, 418, 330, 46], "ports": 24, "if_joined": true, "in_place_of": "k_switch"},
+				"k_rec": {"look": "pc", "box": [724, 122, 78, 56], "label": [818, 144], "name": "reception PC, records"},
+				"k_card": {"look": "card", "box": [730, 214, 44, 62], "label": [792, 238], "name": "card machine"},
+				"k_air": {"look": "aerial", "box": [640, 368, 194, 52], "label": [848, 378], "role": "wireless router"},
+				"k_desk": {"look": "switch", "box": [668, 476, 190, 44], "ports": 8},
+				"k_guest": {"look": "laptop", "box": [1090, 206, 80, 54], "label": [1184, 230]},
+				"k_treat": {"look": "pc", "box": [702, 616, 78, 56], "label": [796, 640], "name": "treatment room PC"},
+				"k_xray": {"look": "tower", "box": [1088, 632, 46, 74], "label": [1150, 664], "name": "X-ray computer"}
+			},
+			"sockets": {
+				"device": "k_panel", "label": [372, 668], "name": "wall sockets",
+				"at": {
+					"c1": [62, 646], "c2": [122, 646], "c3": [182, 646], "c4": [242, 646], "c5": [302, 646],
+					"r1": [576, 640], "r2": [576, 716], "r3": [576, 194], "r4": [576, 410], "r5": [1096, 372]
+				}
+			}
+		},
+		"mill": {
+			"title": "Grönåsens Såg",
+			"rooms": [
+				{"name": "office", "box": [30, 90, 560, 640], "door": [160, 730, 250, 730]},
+				{"name": "box on the shed wall", "box": [650, 420, 300, 200], "door": [650, 560, 650, 600], "seen_with": "way"},
+				{"name": "saw house", "box": [1010, 90, 368, 360], "door": [1060, 450, 1150, 450]}
+			],
+			"way": {
+				"seen_with": [["mark_shed"], ["mark_office", "mark_saw"]],
+				"between": {"office": ["m_router", "m_office", "m_pc", "m_fibre"], "saw house": ["m_saw"]},
+				"box": [778, 512, 44, 40]
+			},
+			"notes": [
+				{"seen": "mark_office", "text": "cable says 012", "at": [400, 480]},
+				{"seen": "mark_shed", "text": "cable says 083", "at": [780, 490]},
+				{"seen": "mark_saw", "text": "cable says 152", "at": [1210, 420]}
+			],
+			"devices": {
+				"m_fibre": {"look": "box", "box": [62, 140, 112, 42], "label": [188, 166], "name": "fibre box"},
+				"m_router": {"look": "router", "box": [62, 240, 194, 56], "label": [270, 260]},
+				"m_office": {"look": "switch", "box": [90, 390, 210, 44], "ports": 8},
+				"m_pc": {"look": "pc", "box": [84, 560, 78, 56], "label": [178, 582], "name": "Rolf's PC (KONTOR), order list"},
+				"m_fo": {"look": "box", "box": [430, 340, 112, 42], "label": [420, 320]},
+				"m_half": {"look": "switch", "box": [690, 510, 210, 44], "ports": 8},
+				"m_new": {"look": "switch", "box": [690, 510, 210, 44], "ports": 8},
+				"m_r5": {"look": "router", "box": [670, 500, 194, 56], "label": [670, 590]},
+				"m_fs": {"look": "box", "box": [1040, 180, 112, 42], "label": [1166, 206]},
+				"m_saw": {"look": "pc", "box": [1024, 300, 78, 56], "label": [1112, 322], "name": "saw house PC (SAGHUS)"}
+			}
+		},
+		"school": {
+			"title": "Fallåsskolan",
+			"rooms": [
+				{"name": "computer room", "box": [30, 76, 1348, 710], "door": [30, 640, 30, 720]}
+			],
+			"devices": {
+				"s_fibre": {"look": "box", "box": [62, 128, 112, 42], "label": [188, 154], "name": "fibre box"},
+				"s_box": {"look": "router", "box": [62, 214, 194, 56], "label": [270, 234], "name": "box in the cabinet"},
+				"s_switch": {"look": "switch", "box": [62, 322, 330, 46], "ports": 24},
+				"s_s24v": {"look": "switch", "box": [470, 322, 330, 46], "ports": 24},
+				"s_r8": {"look": "router", "box": [470, 214, 194, 56], "label": [678, 234]},
+				"s_r5": {"look": "router", "box": [1000, 214, 194, 56], "label": [1208, 234]},
+				"s_hall": {"look": "box", "box": [1200, 322, 112, 42], "label": [1200, 390]},
+				"s_pc01": {"look": "pc", "box": [52, 452, 78, 56], "label": [52, 534], "name": "computer 1"},
+				"s_pc02": {"look": "pc", "box": [217, 452, 78, 56], "label": [217, 534], "name": "computer 2"},
+				"s_pc03": {"look": "pc", "box": [382, 452, 78, 56], "label": [382, 534], "name": "computer 3"},
+				"s_pc04": {"look": "pc", "box": [547, 452, 78, 56], "label": [547, 534], "name": "computer 4"},
+				"s_pc05": {"look": "pc", "box": [712, 452, 78, 56], "label": [712, 534], "name": "computer 5"},
+				"s_pc06": {"look": "pc", "box": [877, 452, 78, 56], "label": [877, 534], "name": "computer 6"},
+				"s_pc07": {"look": "pc", "box": [1042, 452, 78, 56], "label": [1042, 534], "name": "computer 7"},
+				"s_pc08": {"look": "pc", "box": [1207, 452, 78, 56], "label": [1207, 534], "name": "computer 8"},
+				"s_pc09": {"look": "pc", "box": [52, 620, 78, 56], "label": [52, 702], "name": "computer 9"},
+				"s_pc10": {"look": "pc", "box": [217, 620, 78, 56], "label": [217, 702], "name": "computer 10"},
+				"s_pc11": {"look": "pc", "box": [382, 620, 78, 56], "label": [382, 702], "name": "computer 11"},
+				"s_pc12": {"look": "pc", "box": [547, 620, 78, 56], "label": [547, 702], "name": "computer 12"},
+				"s_pc13": {"look": "pc", "box": [712, 620, 78, 56], "label": [712, 702], "name": "computer 13"},
+				"s_pc14": {"look": "pc", "box": [877, 620, 78, 56], "label": [877, 702], "name": "computer 14"},
+				"s_pc15": {"look": "pc", "box": [1042, 620, 78, 56], "label": [1042, 702], "name": "computer 15"},
+				"s_pc16": {"look": "pc", "box": [1207, 620, 78, 56], "label": [1207, 702], "name": "computer 16"}
+			}
+		}
+	}
+}

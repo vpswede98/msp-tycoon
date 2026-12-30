@@ -1,0 +1,90 @@
+{
+	"id": "copies",
+	"title": "A copy counts when something has been put back from it",
+	"in_game": "A disk with the word copy on it proves nothing. Ask three things. When was the last copy made? How many nights are kept? Has anybody put something back from it?\n\nThe first is easy to miss. A copy that runs by itself can also stop by itself, for example when somebody deletes the account it ran under. Nobody is told, and the old files are still there.\n\nThe second matters because faults are copied too. If only the last night is kept, a file that was spoiled yesterday replaces the good one tonight. With fourteen nights you can go back to the day before.\n\nThe third is the only real test. Put back one page. See that it opens, that it is the right one, and that it is new enough.\n\nThink also about where the copy lies. A disk that is always in the computer is lost together with the computer. One that lies somewhere else is not. And tell the people who work there. A copy at two in the night needs a computer that is on.",
+	"cisco": {
+		"text": "A router has something to copy too: its settings. If it breaks, a new one can be given the same settings. The first command sends them to a machine that runs a TFTP server. TFTP has no password and does not hide anything, so only use it on a network you trust.\n\nThe router can also keep its latest versions by itself, up to 14 of them. These lie in the router's own memory in this example. They help after a mistake, but not when the router breaks.\n\nIf you copy settings back into the ones in use, the two are mixed. The command configure replace swaps them for the saved ones instead.",
+		"commands": [
+			{
+				"cmd": "copy system:running-config tftp://192.168.1.30/clinic-router",
+				"does": "Sends the settings in use to the machine 192.168.1.30."
+			},
+			{
+				"cmd": "configure terminal",
+				"does": "Goes into the settings mode."
+			},
+			{
+				"cmd": "archive",
+				"does": "Goes to the settings for saved versions."
+			},
+			{
+				"cmd": "path flash:clinic",
+				"does": "Where they are saved, and what the names begin with."
+			},
+			{
+				"cmd": "maximum 14",
+				"does": "Keeps the latest 14."
+			},
+			{
+				"cmd": "time-period 1440",
+				"does": "Saves one every 1440 minutes, which is once a day."
+			},
+			{
+				"cmd": "end",
+				"does": "Leaves the settings mode. The last commands are given outside it."
+			},
+			{
+				"cmd": "archive config",
+				"does": "Saves one now."
+			},
+			{
+				"cmd": "show archive",
+				"does": "Lists the saved versions."
+			},
+			{
+				"cmd": "configure replace flash:clinic-1 list",
+				"does": "Goes back to version 1, and shows the commands it uses to get there. The name must be one from the list."
+			}
+		]
+	},
+	"linux": {
+		"text": "The tool rsync makes one folder equal to another. It is good for one fresh copy. With the option delete it also removes what is gone from the original, so a mistake is copied as well.\n\nThe tool restic keeps many nights. Each run is called a snapshot, and you can go back to any of them. It locks the copy with a password. If you lose the password, the copy is lost. Here the copies go to another machine over SSH.",
+		"commands": [
+			{
+				"cmd": "rsync -a --delete --dry-run /srv/records/ /mnt/disk/records/",
+				"does": "Shows what would happen, without doing it. Take away --dry-run to do it."
+			},
+			{
+				"cmd": "restic -r sftp:copy@203.0.113.58:/srv/clinic init",
+				"does": "Makes an empty place for the copies. Done once. It asks for a new password."
+			},
+			{
+				"cmd": "restic -r sftp:copy@203.0.113.58:/srv/clinic backup /srv/records",
+				"does": "Makes tonight's copy."
+			},
+			{
+				"cmd": "restic -r sftp:copy@203.0.113.58:/srv/clinic snapshots",
+				"does": "Lists the copies, with their dates."
+			},
+			{
+				"cmd": "restic -r sftp:copy@203.0.113.58:/srv/clinic forget --keep-daily 14 --prune",
+				"does": "Keeps one copy for each of the last 14 days that have one, and deletes the rest."
+			},
+			{
+				"cmd": "restic -r sftp:copy@203.0.113.58:/srv/clinic restore latest --target /tmp/try",
+				"does": "Puts the newest copy in a folder of its own, so that nothing in use is written over. Open a file there and look."
+			}
+		]
+	},
+	"left_out": "A common rule says three, two, one. Keep three copies of what matters, counting the original. Keep them on two different kinds of storage. Keep one of them in another place.\n\nThe game asks you to put back one page. In real life do it again now and then, and write down how. Try sometimes to put back everything, on an empty computer. Then you know how long it takes.\n\nA copy that the computer can reach can be destroyed from that computer. Programs that lock files and ask for money often look for the copies first. So keep one that is not connected, such as a disk in a drawer in another house.\n\nCopies are as secret as the original. A disk in a handbag can be lost or stolen, so it should be locked with a password. Records about patients are also protected by law.",
+	"read_more": [
+		{
+			"title": "restic: how to put something back from a copy",
+			"url": "https://restic.readthedocs.io/en/stable/050_restore.html"
+		},
+		{
+			"title": "CISA: how to prepare for locked files, with advice on copies",
+			"url": "https://www.cisa.gov/stopransomware/ransomware-guide"
+		}
+	]
+}

@@ -1,0 +1,48 @@
+{
+	"id": "dns_wrong",
+	"title": "When a name leads to the wrong place",
+	"in_game": "A visitor who types a name never sees your address. Their computer asks a name server first, gets a number back, and goes to that number. If the number is wrong, they go somewhere else, or nowhere.\n\nNothing in the garage is broken then, and nothing you change in the router will help. The visitor never came to your router.\n\nThe trace shows it: the name is looked up, and the number that comes back is not one of yours. You can see the same thing from your own PC. Type nslookup and the name, and compare the answer with the addresses on the router's internet side.\n\nA name belongs to the person who owns it, not to you. So you tell them the right number, and they change it. If you have two public addresses, it must be the right one of the two. The game makes the change work at once.",
+	"cisco": {
+		"text": "A Cisco router remembers the names it has looked up. When somebody has changed a name, the router can go on using the old number for a while. You can see what it remembers, and make it forget.",
+		"commands": [
+			{
+				"cmd": "show hosts",
+				"does": "Shows the name servers the router asks, and the names and addresses it remembers."
+			},
+			{
+				"cmd": "clear host hembygden.example",
+				"does": "Makes the router forget that name. Next time it has to ask again."
+			},
+			{
+				"cmd": "clear host *",
+				"does": "Makes it forget every name."
+			}
+		]
+	},
+	"linux": {
+		"text": "The tools dig and nslookup ask a name server and show the answer. Both can ask one particular server instead of the usual one. That way you can compare what two servers say.\n\nIn the answer from dig there is a number before the address. It is called TTL, and it says for how many more seconds the answer may be remembered.",
+		"commands": [
+			{
+				"cmd": "nslookup hembygden.example",
+				"does": "Asks the usual name server for the address of the name."
+			},
+			{
+				"cmd": "dig hembygden.example",
+				"does": "The same question, with more in the answer. The TTL is there too."
+			},
+			{
+				"cmd": "dig @198.51.100.53 hembygden.example",
+				"does": "Asks the name server at 198.51.100.53 instead of the usual one."
+			},
+			{
+				"cmd": "dig +trace hembygden.example",
+				"does": "Starts at the root servers and follows the name down, one step at a time."
+			},
+			{
+				"cmd": "resolvectl flush-caches",
+				"does": "Makes this computer forget the names it remembers. Works where the systemd resolver service is running."
+			}
+		]
+	},
+	"left_out": "In reality a change takes time. A name server that has asked once keeps the answer, and the TTL says for how long. The owner of the name sets it. It can be minutes, and it can be a day or more.\n\nUntil that time is up, some visitors come to the new address and some still go to the old one, depending on which name server they ask. So it can work for you and not for the customer, and both of you are right.\n\nPeople who plan a move lower the TTL well before it. They change the number, and raise the TTL again when everything works. If they can, they also keep the old address working for a while.\n\nEven the answer that a name does not exist can be remembered. The game has no waiting and no TTL. It also leaves out where a name is changed. That is often a web page at the company where the name was bought, and it takes a password that somebody has to find."
+}

@@ -1,0 +1,74 @@
+{
+	"id": "upgrade",
+	"title": "Planned stops, mirrors and copies",
+	"in_game": "The server must be off while you fit memory or disks, and while you carry it somewhere else. Every machine on it is off for as long as that takes.\n\nMemory is quick. Disks take hours, because everything on the old ones has to be moved to the new. If you do both in one stop, the customers are cut off once and not twice.\n\nYou choose when: now, or tonight. You also choose whether to tell the customers first. People can live with a stop they knew about. A stop that nobody mentioned looks like a fault.\n\nThe night is not empty either. Some jobs run then because nobody is awake, and a stop tonight can hit one of them. When the work is done, the machines that were on are started again.\n\nThe new disks are a mirror, just like the old ones: two disks with the same on both. So two disks of 146 GB give you 146 GB.",
+	"cisco": {
+		"text": "Network equipment needs planned stops too. On a Cisco router a restart can be ordered in advance. It is often used when new software is to be started at night.",
+		"commands": [
+			{
+				"cmd": "reload at 02:00",
+				"does": "Restarts the router at two in the morning. The router's clock must be set first."
+			},
+			{
+				"cmd": "reload in 10",
+				"does": "Restarts it in ten minutes."
+			},
+			{
+				"cmd": "show reload",
+				"does": "Shows whether a restart is planned."
+			},
+			{
+				"cmd": "reload cancel",
+				"does": "Calls off a planned restart."
+			}
+		]
+	},
+	"linux": {
+		"text": "The first lines plan the stop. The rest change one disk in a mirror that Linux itself runs.\n\nHere the mirror is /dev/md0, and the disk to be changed is /dev/sdb. Look twice at the disk's name before you press Enter. When both disks have been changed, one at a time, the mirror and then the file system are told to use the new space.",
+		"commands": [
+			{
+				"cmd": "shutdown -P 23:00 \"New disks tonight. Back at 02:00.\"",
+				"does": "Turns the server off at 23:00, and tells everyone who is logged in."
+			},
+			{
+				"cmd": "shutdown -c",
+				"does": "Calls it off."
+			},
+			{
+				"cmd": "virsh autostart forum",
+				"does": "Makes the virtual machine forum start by itself when the server starts."
+			},
+			{
+				"cmd": "rsync -av /srv/ /mnt/copy/",
+				"does": "Copies everything in /srv to another disk, mounted at /mnt/copy. Do this before you touch the mirror."
+			},
+			{
+				"cmd": "mdadm /dev/md0 --fail /dev/sdb --remove /dev/sdb",
+				"does": "Takes one disk out of the mirror. The other one carries on alone."
+			},
+			{
+				"cmd": "mdadm /dev/md0 --add /dev/sdb",
+				"does": "Puts the new disk in. The mirror starts to copy everything to it."
+			},
+			{
+				"cmd": "cat /proc/mdstat",
+				"does": "Shows the state of the mirror. Wait until the new disk is finished before you touch the other one."
+			},
+			{
+				"cmd": "mdadm --grow /dev/md0 --size=max",
+				"does": "Lets the mirror use all the space on the new disks. A mirror with a write-intent bitmap must have the bitmap taken away first."
+			},
+			{
+				"cmd": "resize2fs /dev/md0",
+				"does": "Makes an ext3 or ext4 file system fill the larger mirror."
+			}
+		]
+	},
+	"left_out": "The game changes both disks in one stop, and nothing goes wrong.\n\nIn reality a mirror can save you much of the stop. You take out one disk, put in a larger one, and let the mirror fill it from the disk that is left. Then you do the same with the other. If the server lets you change disks while it runs, the customers may never notice.\n\nBut while the new disk is being filled, there is only one whole set of the data. If the old disk breaks then, everything is gone. That is why you make a copy first.\n\nA mirror is not a copy. It does what it is told on both disks at once. If somebody deletes a file, it is gone from both. A copy is from an earlier time and is kept somewhere else, so the file is still there.\n\nThe copy should not be in the same server, because a fire or a thief takes both. Try to get a file back from it now and then. A copy nobody has tried is only a hope. The game does not ask you to make copies of the server.\n\nReal memory is also picky. It must be of a kind the server accepts, and often it is fitted in pairs.",
+	"read_more": [
+		{
+			"title": "The manual page for Linux mirrors. Look for the parts called RAID1 and RECOVERY",
+			"url": "https://man7.org/linux/man-pages/man4/md.4.html"
+		}
+	]
+}

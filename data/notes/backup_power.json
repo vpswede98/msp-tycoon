@@ -1,0 +1,50 @@
+{
+	"id": "backup_power",
+	"title": "Power when the mains fail",
+	"in_game": "When every light is out, the network isn't broken. It has no power.\n\nA generator can feed one power strip, and it has a limit in watts. Each thing you plug in takes some of that. Add them up. If the sum is higher than what the generator gives, it switches itself off, and then nothing has power.\n\nSo you choose. The machines your customers use come first, and everything on the way to them: the fibre box, the router and the switch. A server that runs is no help if the switch is dark. A radiator takes far more than all of those together, so it has to wait.\n\nIn real life a generator is often the second step. The first is a battery backup, called a UPS. It stands between the wall and the machines, and its battery keeps them running when the mains fail. The battery may last from a few seconds to tens of minutes. That is time to get a generator going, or to shut the server down properly.\n\nA generator always stands outdoors, far from doors, windows and vents. Its exhaust has carbon monoxide in it, a gas that you can't see or smell, and it kills. Opening a door or a window does not make it safe to run one indoors.\n\nNever plug a generator into a wall socket to feed the house. The current goes backwards, out on the line, and can kill the people who are repairing it. This is called backfeeding. Plug your things into the generator instead, with leads made for outdoor use.\n\nIt can happen with a power strip too, if it gets its power from a generator while its own plug is still in the wall. The current comes in from the generator and goes out through the wall. Out on the power lines its voltage can rise, and it can kill whoever is working on them.\n\nA lead or a power strip with two plugs must never be made or used. When one plug is in, the pins of the other are live, and touching them can kill.\n\nIf a generator is to feed the house itself, an electrician has to fit a transfer switch. It cuts the house off from the line before the generator takes over.",
+	"cisco": {
+		"text": "After a power cut you want to know two things about a switch. Did it lose its power, and does it have good power now?\n\nThe first command answers with how long the switch has been running and why it last started. If it has been up for ten minutes, it was off not long ago. On newer Catalyst switches the reason PowerOn means that the power was switched off and on, or was gone for a long time.\n\nThe second command is for switches such as the Catalyst 3850, which can have two power supplies.",
+		"commands": [
+			{
+				"cmd": "show version",
+				"does": "Shows the software, how long the switch has been up, and the reason for the last restart."
+			},
+			{
+				"cmd": "show env power",
+				"does": "Shows each power supply. OK means that its power is good. No Input Power means that it is there but gets nothing from the wall."
+			}
+		]
+	},
+	"linux": {
+		"text": "A UPS can tell the server how it is doing, over a USB cable for example. On Linux a common set of programs for this is Network UPS Tools, or NUT.\n\nOne of them, upsmon, keeps watch. When the UPS runs on battery and the battery is low, upsmon shuts the server down properly. If several servers share the UPS, the others go first, and the one with the cable goes last.\n\nIn the first two lines the UPS has been given the name myups. The other two show when the machine started.",
+		"commands": [
+			{
+				"cmd": "upsc myups@localhost",
+				"does": "Shows everything the UPS reports, such as how full its battery is."
+			},
+			{
+				"cmd": "upsc myups@localhost ups.status",
+				"does": "Shows only its state. OL means that it has mains power, OB that it runs on battery, and LB that the battery is low."
+			},
+			{
+				"cmd": "uptime -s",
+				"does": "Shows the date and time when the machine started."
+			},
+			{
+				"cmd": "journalctl --list-boots",
+				"does": "Lists the starts in the log, with the time of the first and last message of each. The last message before a start shows about when the machine went dark. Older starts are only there if the log is kept on the disk."
+			}
+		]
+	},
+	"left_out": "In the game each thing takes the same number of watts all the time. Real things vary, and anything with a motor, such as a fridge or a pump, takes much more just as it starts. It can need several times as much as when it runs. So leave room, start the generator with nothing plugged in, and add one thing at a time.\n\nThe game has no UPS, so everything goes dark at once. A server that loses its power like that can damage the files it was working on. The game's machines always start again with everything in place.\n\nThe strip in the garage has two cords. In real life the pins of the plug that isn't used would be live, so nobody should use a strip like that at all.\n\nYou never fill the tank either. In real life you stop the engine and let it cool first, because fuel on a hot engine can catch fire. A generator must also be kept dry.\n\nAnd in the game any lead will do. A real lead has a limit in watts of its own, and it has to be higher than the sum of what you plug into it.",
+	"read_more": [
+		{
+			"title": "Using portable generators safely, from the US safety authority for workplaces (PDF)",
+			"url": "https://www.osha.gov/sites/default/files/publications/OSHA3286.pdf"
+		},
+		{
+			"title": "Network UPS Tools: how a server shuts down when the battery is low",
+			"url": "https://networkupstools.org/docs/user-manual.chunked/Configuration_notes.html"
+		}
+	]
+}

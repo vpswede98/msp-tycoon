@@ -1,0 +1,182 @@
+{
+	"values": {"job": 1800, "lesson_day_at": "09:40", "writes_again": 10, "asks_again": 5, "ask_whose": 3, "zeb_calls": 3, "after_zeb": 2, "after_not_now": 2, "zeb_unanswered": 10, "zeb_at_most": 45},
+	"answers": {"come": "Answer: yes, on {next_day}", "sorry": "Answer: sorry, I can come on {next_day}", "each": "Answer: pay each visit", "month": "Answer: pay by the month", "care": "Answer: yes, for {each} kr a month", "no": "Answer: no"},
+	"breaks": [["05-26", "08-26"], ["12-08", "01-11"]],
+	"talk": {
+		"agneta": {
+			"same": {"say": "Is it always the same ones?", "answer": "Six, eleven and fourteen. Always. A man from the council came and swapped six and one. Then number six stood where one had been, and it still didn't work."},
+			"before": {"say": "When did it begin?", "answer": "After the floor. They laid a new floor in here, and all the computers were off for two weeks. When we switched them on again, three of them had no internet. So I thought it was the floor."},
+			"whose": {"say": "What else uses the network here, apart from the sixteen?", "answer": "Let me see. Majli's, the headmaster's, the headmaster's telephone. The staff have their own machines and carry them about, and there's a wireless box in the staff room. If you find a list of them, point at one and I'll tell you whose it is."},
+			"copier": {"say": "Is there anything here that I shouldn't touch?", "answer": "The old copier. It has a number written on the lid, 192.168.10.20. The man who typed it in has retired, and nobody knows how he did it. So leave that number alone."},
+			"daytime": {"say": "Can I change it now?", "answer": "No, not tonight. Somebody did that last autumn. He changed something, went home, and in the morning I had thirty children in here and nothing worked. It has to be at ten in the morning, when there's a lesson and we can see it. The next one is on {next_day}. Can one of you come then? The school pays {job} kr when all sixteen work."},
+			"come": {"say": "Yes. I can come at ten on {next_day}.", "sorry": "Sorry I didn't come. Something came up. I can come at ten on {next_day}.", "answer": "Good. I'll tell the teacher. Then you can change what you like, and all sixteen are here to say if it works."},
+			"zeb": {"say": "Can Zeb come instead? He works for us.", "answer": "Zeb? No. He has had lessons in this room. His teacher says that nobody gets anything done when he is here, and she's right. He's a kind boy. But not in a lesson."},
+			"some_days": {"say": "It works now, but in a few days some of the staff may have no internet. There won't be addresses left for all of them.", "answer": "I'm glad you told me. Then I'll know what it is when they come running."},
+			"care": {"say": "Yes. Write to me when something stops, and we'll look after it for that.", "answer": "Good. Then I don't have to think about it, and I can go back to the boiler. The headmaster has signed it already. He signs most things before lunch."},
+			"no": {"say": "No, we can't take that on.", "answer": "Thank you for telling me. When something stops, I'll write to the council. They're slow, so it may take until the spring. If it's something you did, I'll write to you."},
+			"each": {"say": "You pay each time we come.", "answer": "Good. Then I'll call when something is wrong, and you'll get paid when you've been here."},
+			"month": {"say": "We look after it, and you pay by the month.", "answer": "Good. Then I don't have to think about it, and I can go back to the boiler. The headmaster has signed it already. He signs most things before lunch."}
+		},
+		"teacher": {
+			"all": {"say": "Can all of you open a page at the same time?", "answer": "Listen, everybody. Open the page with the map, now. The empty places too, whoever sits beside one.",
+				"all": "Sixteen maps. Then I can take that list down from the wall.",
+				"one": "Number {pcs} says that the page can't be shown. The others have the map.",
+				"some": "Numbers {pcs} say that the page can't be shown. The others have the map.",
+				"nobody": "Nobody has the map. The internet worked for some of you when we began."}
+		},
+		"jocke": {
+			"ask": {"say": "Can you go to the school at ten?", "answer": "Me? No. I've got a job. I sit in a chair, and people bring me things. That's what I do here as well, but here nobody writes down when I arrive. You can go yourself. But if another customer needs you at ten that day, there's nobody to send. So put a note in the window."},
+			"three": {"say": "Do you know any of the people who have written?", "answer": "I know Kent-Ove. He put in my mother's telephone, and it still works. I don't know anybody else who has written. Ask them what they do when they get stuck. If the school calls while you're at another customer's, they'll have to manage."}
+		}
+	},
+	"mails": {
+		"agneta_room": {
+			"from": "Agneta Broman, Fallåsskolan",
+			"subject": "Computer room",
+			"time": "07:12",
+			"lines": [
+				"Good morning. Rolf Westin at the sawmill gave me your number, but I would rather write. We have 16 computers in the computer room, and every day three of them have no internet. The others work all day.",
+				"The teacher has started to number the pupils, so that they take turns at the three that don't work.",
+				"I look after the school and have the keys. I am here every evening on school days, so come and look at it first.",
+				"The school pays {job} kr when all sixteen work.",
+				"Now my phone says that something is wrong with the boiler, so I have to go.",
+				"Agneta"
+			]
+		},
+		"agneta_room_summer": {
+			"from": "Agneta Broman, Fallåsskolan",
+			"subject": "Computer room",
+			"time": "07:12",
+			"lines": [
+				"Good morning. Rolf Westin at the sawmill gave me your number, but I would rather write. The school is open in the summer too, for the ones who have to catch up in maths. We have 16 computers in the computer room, and every day three of them have no internet. The others work all day.",
+				"The teacher has started to number the pupils, so that they take turns at the three that don't work.",
+				"I look after the school and have the keys. I am here every evening on school days, so come and look at it first.",
+				"The school pays {job} kr when all sixteen work.",
+				"Now my phone says that something is wrong with the boiler, so I have to go.",
+				"Agneta"
+			]
+		},
+		"agneta_again": {
+			"from": "Agneta Broman, Fallåsskolan",
+			"subject": "Computer room, again",
+			"time": "07:09",
+			"lines": [
+				"Good morning. Three of them still have no internet. I'm not complaining, but one of the pupils has made a list of whose turn it is, and people pay to change places on it.",
+				"Agneta"
+			]
+		},
+		"agneta_missed": {"from": "Agneta Broman, Fallåsskolan", "subject": "Nobody came", "time": "07:15", "lines": ["Good morning. We waited for you at ten on the morning you said, and nobody came. The teacher had the pupils take turns again.", "Can you come another morning instead?", "Agneta"]},
+		"agneta_thanks_staff": {
+			"from": "Agneta Broman, Fallåsskolan",
+			"subject": "Sixteen",
+			"time": "10:20",
+			"lines": [
+				"All sixteen work. I went round and looked at each one, and then once more, because I didn't believe it. The staff have the internet as well.",
+				"{who} was here in the middle of a lesson, and I saw what was done. That is how I want it.",
+				"The money for this comes on the 25th. After this we can pay each time you come, which is about once a month, {each} kr. Or we pay {month} kr every month, and then somebody has to come in the daytime when I ask. Which do you want?",
+				"Agneta"
+			]
+		},
+		"agneta_thanks_self": {
+			"from": "Agneta Broman, Fallåsskolan",
+			"subject": "Sixteen",
+			"time": "10:20",
+			"lines": [
+				"All sixteen work. I went round and looked at each one, and then once more, because I didn't believe it. The staff have the internet as well.",
+				"The money for this comes on the 25th. I'd like you to look after it. We pay each time you come, which is about once a month, {each} kr. If you get somebody who can come in the daytime, we can pay {month} kr every month instead.",
+				"Agneta"
+			]
+		},
+		"agneta_thanks_today": {
+			"from": "Agneta Broman, Fallåsskolan",
+			"subject": "Sixteen",
+			"time": "15:40",
+			"lines": [
+				"All sixteen have worked the whole day. I went round and looked at each one, and then once more, because I didn't believe it. The staff have the internet as well.",
+				"The {job} kr for this comes on the 25th.",
+				"I'd like to have somebody to write to the next time something stops. The headmaster says that we can pay {each} kr a month for that. Now that I've seen how you work, you can come in the evening.",
+				"Agneta"
+			]
+		},
+		"agneta_thanks_alone": {
+			"from": "Agneta Broman, Fallåsskolan",
+			"subject": "Sixteen",
+			"time": "10:20",
+			"lines": [
+				"All sixteen work. I went round and looked at each one, and then once more, because I didn't believe it. The staff have the internet as well.",
+				"The {job} kr for this comes on the 25th.",
+				"I'd like to have somebody to write to the next time something stops. The headmaster says that we can pay {each} kr a month for that. Now that I've seen how you work, you can come in the evening.",
+				"Agneta"
+			]
+		},
+		"agneta_asks": {
+			"from": "Agneta Broman, Fallåsskolan",
+			"subject": "Yes or no",
+			"time": "07:14",
+			"lines": [
+				"Good morning. All sixteen still work. I asked if you wanted to look after them for us, and I haven't had an answer. What we can pay is in my last mail.",
+				"The headmaster has asked me twice now. No is an answer too, and then I'll write to the council when something stops.",
+				"Agneta"
+			]
+		},
+		"agneta_works_again": {
+			"from": "Agneta Broman, Fallåsskolan",
+			"subject": "It works again",
+			"time": "10:15",
+			"lines": [
+				"Everybody has the internet again, the pupils and the staff. I have crossed it off my list.",
+				"Agneta"
+			]
+		},
+		"agneta_pcs": {
+			"from": "Agneta Broman, Fallåsskolan",
+			"subject": "Not all of them",
+			"time": "10:25",
+			"lines": [
+				"Good morning. There is a lesson now, and these have no internet: {pcs}. The rest work.",
+				"This time you can come in the evening. I'll be here.",
+				"Agneta"
+			]
+		},
+		"agneta_none": {
+			"from": "Agneta Broman, Fallåsskolan",
+			"subject": "None of them",
+			"time": "10:15",
+			"lines": [
+				"Now none of them work. The teacher has taken the class out to look at birds. It's raining.",
+				"Come when you can, in the evening too. I'll be here.",
+				"Agneta"
+			]
+		},
+		"agneta_copier": {
+			"from": "Agneta Broman, Fallåsskolan",
+			"subject": "The old copier",
+			"time": "10:40",
+			"lines": [
+				"The computer room works, all sixteen. But the old copier has stopped. It says that something else has its number, 192.168.10.20. It must have happened when you changed things.",
+				"There is a queue in the corridor. Somebody is copying by hand.",
+				"Agneta"
+			]
+		},
+		"agneta_staff": {
+			"from": "Agneta Broman, Fallåsskolan",
+			"subject": "Now it's the staff",
+			"time": "09:50",
+			"lines": [
+				"The computer room works, all sixteen. But now others have no internet. I went round and read the names on their machines: {who}. They had it before you came.",
+				"It looks like the same fault, only in another place. You can come in the evening, I'll be here.",
+				"Agneta"
+			]
+		},
+		"agneta_told": {
+			"from": "Agneta Broman, Fallåsskolan",
+			"subject": "Now they've come running",
+			"time": "09:50",
+			"lines": [
+				"You said that this would happen, and now it has. The computer room works, but these have no internet: {who}.",
+				"Please fix it so that it stays fixed. You can come in the evening, I'll be here.",
+				"Agneta"
+			]
+		}
+	}
+}

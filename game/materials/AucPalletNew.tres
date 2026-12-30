@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://game/materials/shaders/wood.gdshader" id="1"]
+
+[resource]
+resource_name = "AucPalletNew"
+shader = ExtResource("1")
+shader_parameter/base = Color(0.6863, 0.5804, 0.4078, 1)
+shader_parameter/roughness = 0.85
+shader_parameter/grain = Color(0.5412, 0.4353, 0.2784, 1)
+shader_parameter/knots = 0.5

@@ -1,0 +1,95 @@
+{
+	"name": "Gästrike Stadsnät",
+	"line_label": "line to the garage",
+	"network": "203.0.113.0",
+	"mask": "255.255.255.0",
+	"gateway": "203.0.113.1",
+	"fixed_address": "203.0.113.58",
+	"auto_first": "203.0.113.100",
+	"auto_count": 150,
+	"auto_days": {"first": 1, "every": 21},
+	"dns": "198.51.100.53",
+	"connection_fee": 995,
+	"install_working_days": 10,
+	"plan_change_fee": 200,
+	"plan_change_days": 1,
+	"line_fee": 200,
+	"line_days": 1,
+	"bill_day": 25,
+	"plans": [
+		{
+			"id": "bas",
+			"name": "Bas",
+			"down": 10,
+			"up": 10,
+			"fixed": false,
+			"price": 249
+		},
+		{
+			"id": "villa",
+			"name": "Villa",
+			"down": 100,
+			"up": 10,
+			"fixed": false,
+			"price": 349
+		},
+		{
+			"id": "foretag",
+			"name": "Företag",
+			"down": 100,
+			"up": 100,
+			"fixed": true,
+			"price": 495
+		}
+	],
+	"extra": {"address": "203.0.113.59", "price": 60, "days": 0},
+	"book": {
+		"extra": "{isp}, second address for {month}",
+		"connection": "{isp}, connection fee",
+		"monthly": "{isp}, {plan} for {month}",
+		"plan_change": "{isp}, change of plan to {plan}",
+		"line": "{isp}, opening the line to {place}",
+		"line_extra": "{isp}, second address at {place} for {month}",
+		"line_monthly": "{isp}, {plan} at {place} for {month}"
+	},
+	"events": {
+		"install": "fibre installation",
+		"plan": "the {plan} plan starts",
+		"extra": "the second address starts",
+		"line": "the line to {place} is opened"
+	},
+	"words": {
+		"title": "Leaflet from Gästrike Stadsnät",
+		"heading": "Fibre to your door",
+		"intro": "The municipality's own network. Laid street by street, by people who live here.",
+		"address_fixed": "one fixed address",
+		"address_changes": "address may change",
+		"plans": {
+			"bas": "For mail, the bank and the evening paper.",
+			"villa": "For the household where several people are online at once. Fast down, slower up.",
+			"foretag": "The same speed in both directions, and one public address that stays the same for as long as you subscribe. For firms, and for anyone who has to be reached from outside."
+		},
+		"fees": "Connection fee {connection_fee}, once, charged on the day of installation. The monthly fee is charged on the 25th.",
+		"fees_monthly": "The monthly fee is charged on the 25th.",
+		"small_print": "Installation within ten working days of our receiving your order. Changing plan costs 200 kr and applies from the following day. Bas and Villa are for private use and are not intended for running servers.",
+		"slip_heading": "Order slip",
+		"slip_line": "Tick one plan. Tear off along the line and post. No stamp is needed.",
+		"slip_extra": "One more fixed address, {extra_price} a month",
+		"slip_extra_note": "For when two of your servers need the same port number. One address is enough to begin with, and you can order this one later.",
+		"slip_extra_only": "One more fixed address, {extra_price} a month. Only with {plan}.",
+		"extra_line_at": "The same as above, for the line to Storgatan 18.",
+		"extra_name_at": "One more address, {place}",
+		"slip_post": "Post the slip",
+		"slip_none": "No box is ticked. Tick the plan you want first.",
+		"yours_ordered": "ordered",
+		"yours": "ours",
+		"posted": "Posted.",
+		"ordered": "Posted. Installer comes {date}.",
+		"installed": "In since {date}. We have {plan}.",
+		"change_heading": "Change plan",
+		"change_heading_garage": "Change plan in the garage",
+		"change_line": "Tick the plan you want instead and phone it in. It costs 200 kr and applies from the following day.",
+		"change_post": "Phone and change",
+		"change_waiting": "{plan} from tomorrow."
+	}
+}

@@ -1,0 +1,65 @@
+{
+	"phone_eva": {
+		"who": "Eva Norling",
+		"ringing": "It's ringing.",
+		"opening": [
+			"Hello, this is Eva Norling. I'm the dentist at Kvarnbacken. Do we know each other? No. But Gittan Lindqvist is one of my patients, and she says you kept a whole server running through the power cut.",
+			"We were not so lucky. The computer at the reception and the card machine have not worked since that night. I think the power cut has burnt them out. What does a new computer cost?"
+		],
+		"say": [
+			{
+				"id": "screen",
+				"you": "What does the screen say?",
+				"answer": "Wait, I'll ask. Birgitta, what does the screen say? She says it starts, and then it says that it has no contact. Contact with what? It doesn't say."
+			},
+			{
+				"id": "else",
+				"you": "Is anything else not working?",
+				"answer": "The computer in my treatment room works, and so do the X-ray pictures. But I can't open the patient records from there, because they are on the reception computer. So is everything broken? No. Only what we need most."
+			},
+			{
+				"id": "come",
+				"you": "I'll come and look before you buy anything. It's 450 kr an hour.",
+				"answer": "Is that expensive? It is less than a new computer. Can you come now? We are open until eight tonight. Ask for Birgitta at the reception. I will probably have a patient.",
+				"ends": true
+			}
+		],
+		"not_answered": "They rang off. They will probably try again in a moment."
+	},
+	"gittan": {
+		"first": [
+			"There you are. I am Gittan. We have written to each other so many times that I feel I know you already. Come in and shut the door, or the heat goes out.",
+			"This was a hairdresser's for 31 years. The hairdresser closed this spring and moved in with her sister in Gävle. Now the room is empty, and heating an empty room costs more than people think.",
+			"The light switch is there. Look round as long as you like, and ask me if you wonder about something. I have put a paper with the terms on the counter."
+		],
+		"say": [
+			{
+				"id": "mirrors",
+				"you": "Are the mirrors staying?",
+				"answer": "I have taken them down and turned them to face the wall. If I have to pay somebody to take them away, you pay rent from the first day. If they can stay where they are, the first month is free."
+			},
+			{
+				"id": "hood",
+				"you": "What is that thing with the hood?",
+				"answer": "It is for drying hair. You sit under it, and it blows warm air. Nobody wanted to buy it. It still works, so it can stay if it is not in your way."
+			},
+			{
+				"id": "internet",
+				"you": "Is there internet in here?",
+				"answer": "She had it, so there is a grey box on the wall. My daughter says that is the right kind. But the subscription was hers, so you have to order your own."
+			},
+			{
+				"id": "yes",
+				"you": "I'd like to rent it.",
+				"answer": "I am glad. Here is the key. There are two, and I keep the other one next door. I will take the sign out of my window tonight.",
+				"ends": true
+			},
+			{
+				"id": "count",
+				"you": "I have to count first.",
+				"answer": "Do that. I would have done the same. The sign stays in my window until you have decided, but I will not let the room to anybody else without asking you.",
+				"ends": true
+			}
+		]
+	}
+}

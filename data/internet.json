@@ -1,0 +1,30 @@
+{
+	"hosts": [
+		{"id": "dns", "name": "Stadsnät's name server", "ip": "198.51.100.53", "role": "dns", "listens": [{"proto": "udp", "port": 53}, {"proto": "tcp", "port": 53}]},
+		{"id": "stadsnat", "name": "stadsnat.example", "ip": "198.51.100.10", "role": "web", "listens": [{"proto": "tcp", "port": 80}]},
+		{"id": "kort", "name": "kortcentral.example", "ip": "198.51.100.80", "role": "web", "listens": [{"proto": "tcp", "port": 443}]},
+		{"id": "micke", "name": "Micke's computer at home", "ip": "192.0.2.44", "role": "home"},
+		{"id": "gittan", "name": "Gittan's shop computer", "ip": "192.0.2.61", "role": "home"},
+		{"id": "zeb", "name": "Zeb's computer", "ip": "192.0.2.77", "role": "home"},
+		{"id": "tomas", "name": "Tomas's office", "ip": "192.0.2.90", "role": "home"},
+		{"id": "tomas_new", "name": "Tomas's new office", "ip": "192.0.2.94", "role": "home"},
+		{"id": "ingegerd", "name": "Per's computer", "ip": "192.0.2.118", "role": "home"},
+		{"id": "unknown", "name": "A computer nobody knows", "ip": "192.0.2.200", "role": "home"},
+		{"id": "corvane", "name": "Corvane's service desk", "ip": "192.0.2.150", "role": "home", "from": "care"},
+		{"id": "stranger", "name": "A computer nobody knows", "ip": "192.0.2.213", "role": "home", "from": "care"},
+		{"id": "micke_work", "name": "The office at Micke's work", "ip": "192.0.2.46", "role": "home", "from": "care"},
+		{"id": "updates", "name": "uppdatering.example", "ip": "198.51.100.120", "role": "web", "listens": [{"proto": "tcp", "port": 443}], "from": "care"},
+		{"id": "alarm_centre", "name": "The alarm centre", "ip": "192.0.2.171", "role": "home", "from": "standard"},
+		{"id": "lift_firm", "name": "The lift firm", "ip": "192.0.2.172", "role": "home", "from": "standard"}
+	],
+	"names": {
+		"stadsnat.example": "198.51.100.10",
+		"www.stadsnat.example": "198.51.100.10",
+		"kortcentral.example": "198.51.100.80",
+		"ns.stadsnat.example": "198.51.100.53"
+	},
+	"names_from_care": {
+		"uppdatering.example": "198.51.100.120"
+	},
+	"names_from_standard": {}
+}

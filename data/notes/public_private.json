@@ -1,0 +1,30 @@
+{
+	"id": "public_private",
+	"title": "Public and private addresses",
+	"in_game": "Addresses come in two kinds. A public address is unique in the whole world, and the internet can find its way to it. A private address is free for anyone to use inside their own walls.\n\nThree ranges are private: 10.0.0.0 to 10.255.255.255, 172.16.0.0 to 172.31.255.255, and 192.168.0.0 to 192.168.255.255. The garage starts with 192.168.1.x, and so do a great many other homes and offices.\n\nThat is why these addresses do not work outside. An answer for 192.168.1.10 could belong to anybody, so an ISP does not pass such packets on. In the game the ISP's gateway drops them, and the trace says so.\n\nThe garage starts with one public address. It sits on the router's internet side.",
+	"cisco": {
+		"text": "The private ranges are an agreement, written down in a paper called RFC 1918. It says that ISPs are expected to filter them out.\n\nA Cisco router treats a private address like any other address, and nothing special is typed for it. You tell the two kinds apart by reading the addresses on the ports.",
+		"commands": [
+			{
+				"cmd": "show ip interface brief",
+				"does": "Lists every port with its address. An address inside one of the three ranges is private."
+			}
+		]
+	},
+	"linux": {
+		"text": "Linux does not treat private addresses differently either. You tell the two kinds apart by reading the addresses on the network cards.",
+		"commands": [
+			{
+				"cmd": "ip address show dev eth0",
+				"does": "Shows the addresses on eth0."
+			}
+		]
+	},
+	"left_out": "More ranges than these three have a special meaning, and the game leaves them out.\n\nThe public addresses in the game, such as 203.0.113.58 and 198.51.100.10, come from ranges set aside for examples in books and manuals. No real network uses them, so the game never points at a real one. Names that end in .example are kept free in the same way.\n\nThe game leaves out IPv6.",
+	"read_more": [
+		{
+			"title": "RFC 1918, the paper that set the private ranges aside. Section 3 has the list",
+			"url": "https://www.rfc-editor.org/rfc/rfc1918.html"
+		}
+	]
+}

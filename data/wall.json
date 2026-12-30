@@ -1,0 +1,46 @@
+{
+  "office": {
+    "papers": {
+      "garage": {"at": [0.15, 1.98], "wide": 0.56, "lean": -1.2, "tape": "corners"},
+      "clinic": {"at": [0.62, 1.67], "wide": 0.52, "lean": 1.4, "tape": "side", "curl": "l"},
+      "contract:clinic": {"at": [0.985, 1.57], "wide": 0.23, "lean": -3.0, "tape": "top"},
+      "mill": {"at": [1.21, 1.97], "wide": 0.52, "lean": -0.8, "tape": "corners", "curl": "r"},
+      "school": {"at": [1.52, 1.62], "wide": 0.50, "lean": 0.9, "tape": "corners"},
+      "micke": {"at": [-0.42, 2.12], "wide": 0.38, "lean": 1.8, "tape": "top", "tone": "f3ecd6"}
+    },
+    "next": [
+      {"at": [-0.47, 1.955], "wide": 0.37, "lean": -2.4, "tape": "corners", "tone": "eee9dd"},
+      {"at": [-0.09, 1.72], "wide": 0.38, "lean": 1.3, "tape": "top", "curl": "r", "tone": "f3ecd6"},
+      {"at": [-0.50, 1.79], "wide": 0.38, "lean": 0.7, "tape": "side", "tone": "e9e6df"},
+      {"at": [0.69, 2.08], "wide": 0.38, "lean": 2.6, "tape": "corners", "tone": "f1ead4"}
+    ],
+    "drawings": [
+      {"at": [1.82, 2.00], "wide": 0.46, "lean": -1.5, "tape": "corners"},
+      {"at": [2.09, 1.69], "wide": 0.44, "lean": 1.0, "tape": "top", "curl": "r"},
+      {"at": [2.35, 2.02], "wide": 0.46, "lean": 0.7, "tape": "side"},
+      {"at": [2.60, 1.66], "wide": 0.45, "lean": -2.2, "tape": "corners"},
+      {"at": [2.87, 1.97], "wide": 0.44, "lean": 1.6, "tape": "corners", "curl": "l"},
+      {"at": [3.10, 1.68], "wide": 0.42, "lean": -0.6, "tape": "top"},
+      {"at": [2.47, 1.39], "wide": 0.42, "lean": 1.9, "tape": "side", "curl": "r"},
+      {"at": [2.97, 1.37], "wide": 0.42, "lean": -1.4, "tape": "corners"},
+      {"at": [2.02, 1.385], "wide": 0.42, "lean": 1.2, "tape": "top", "curl": "l"},
+      {"at": [1.56, 1.34], "wide": 0.42, "lean": -1.1, "tape": "corners"}
+    ]
+  },
+  "garage": {
+    "papers": {
+      "clinic": {"at": [-1.02, 1.62], "wide": 0.46, "lean": 1.6, "tape": "corners"},
+      "mill": {"at": [-0.53, 1.55], "wide": 0.46, "lean": -1.2, "tape": "side", "curl": "r"}
+    },
+    "next": [
+      {"at": [-1.49, 1.97], "wide": 0.36, "lean": -2.1, "tape": "top", "tone": "f3ecd6"},
+      {"at": [-1.09, 1.90], "wide": 0.37, "lean": 1.4, "tape": "top", "tone": "eee9dd"},
+      {"at": [-0.67, 1.97], "wide": 0.36, "lean": -0.7, "tape": "corners", "tone": "f3ecd6"},
+      {"at": [-1.49, 1.76], "wide": 0.35, "lean": 2.3, "tape": "side", "tone": "e9e6df"},
+      {"at": [-0.55, 1.80], "wide": 0.37, "lean": -1.8, "tape": "top", "tone": "f1ead4"}
+    ],
+    "drawings": [
+      {"at": [-0.10, 1.93], "wide": 0.42, "lean": 0.8, "tape": "corners"}
+    ]
+  }
+}

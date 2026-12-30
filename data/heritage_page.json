@@ -1,0 +1,32 @@
+{
+	"title": "Myrtorpets hembygdsförening",
+	"heading": "Myrtorpets hembygdsförening",
+	"under": "3 100 photographs of the ironworks and the people who worked there, 1871 to 1979",
+	"intro": [
+		"My aunt says that a photograph is worth nothing when nobody knows who is in it. So this page starts with the backs, where she has written it down. Here are twelve of them.",
+		"The photographs themselves are 5 MB each and are fetched by their number."
+	],
+	"foot": [
+		"This page was made by Per Byström, March 2008.",
+		"If something is wrong, write to the secretary. She has no e-mail. She has a letter box."
+	],
+	"visitors": "Visitors so far: {count}",
+	"corrected": "corrected",
+	"waiting": "Waiting for {ip} ...",
+	"dead_title": "The page cannot be displayed",
+	"dead": "{ip} did not answer.",
+	"backs": [
+		{"number": "3", "year": "1871", "text": "The ironworks from the church hill. The oldest one we have. The white thing on the left is a thumb."},
+		{"number": "41", "year": "1884", "text": "The manager's wife and the manager's horse. The horse is called Sultan. Nobody wrote down what she was called."},
+		{"number": "207", "year": "1893", "text": "The night shift at the rolling mill. The man beside Karl Johan Ek moved, and has no face."},
+		{"number": "333", "year": "1902", "text": "The school, all 64 pupils. The one who is looking the wrong way is my father."},
+		{"number": "412", "year": "1904", "text": "A horse."},
+		{"number": "413", "year": "1904", "text": "The same horse."},
+		{"number": "560", "year": "1911", "text": "The first telephone in Myrtorpet. Nobody else had one yet, so it was not used much."},
+		{"number": "871", "year": "1918", "text": "The works orchestra. The tuba was borrowed from the next parish. They have asked for it back."},
+		{"number": "1204", "year": "1922", "text": "Anna Lind at her loom.", "right": "Anna Lindh at her loom. With an h. She always pointed it out."},
+		{"number": "1688", "year": "1937", "right_year": "1936", "text": "The flood at the lower bridge. The child in the washtub is not known.", "right": "The flood at the lower bridge. The child in the washtub is me."},
+		{"number": "2417", "year": "1951", "text": "The last horse at the ironworks. He was given a pension before any of the men were."},
+		{"number": "3100", "year": "1979", "text": "The evening they let the last furnace go cold. I took this one myself, and that is why it leans."}
+	]
+}

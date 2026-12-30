@@ -1,0 +1,70 @@
+{
+	"id": "router_page",
+	"title": "Who can open the router's own page",
+	"in_game": "The router's settings are on a page in the router itself. Anybody who can reach that page, and knows the password, can change everything.\n\nTwo things keep people out. The first is the password. The one a router comes with is the same for every router of that kind, and it is in the instructions. It has to be changed on the first day.\n\nThe second is where the page can be reached from. Here a router has its page on its address in its first network, the one on the page Inside. Whoever is in that network gets to it. So does every other network that is allowed to reach the first one. A network that may not reach it never sees the page at all.\n\nOne of the two is enough to stop somebody who is just curious. If you do both, a mistake in one of them does not open the door.",
+	"cisco": {
+		"text": "A Cisco router can be looked after through any of its networks until you limit it. On many models you can name one port for it. After that, no other port takes such traffic, and on the port you named only the ways you list are let in. If you are logged in through another port, you lock yourself out. The function needs Cisco Express Forwarding to be on.\n\nSECRET stands for a password of your own. With the word secret the router keeps a scrambled form of it, and not the password itself.",
+		"commands": [
+			{
+				"cmd": "enable secret SECRET",
+				"does": "Sets the password for changing settings."
+			},
+			{
+				"cmd": "username anna secret SECRET",
+				"does": "Gives anna a login of her own."
+			},
+			{
+				"cmd": "no ip http server",
+				"does": "Switches off the web page that is not encrypted."
+			},
+			{
+				"cmd": "control-plane host",
+				"does": "Goes to the settings for traffic to the router itself."
+			},
+			{
+				"cmd": "management-interface GigabitEthernet 0/1 allow ssh https",
+				"does": "Only this port takes logins, and only over SSH and HTTPS."
+			},
+			{
+				"cmd": "end",
+				"does": "Leaves the settings mode. The show command is given outside it."
+			},
+			{
+				"cmd": "show management-interface",
+				"does": "Shows which port it is, and what it lets in."
+			}
+		]
+	},
+	"linux": {
+		"text": "On a Linux router a program decides for itself which of the machine's addresses it answers on. SSH answers on all of them unless you say something else. The first two lines below go in the programs' settings files, and each program has to read its file again before it counts.\n\nThat is not a wall. Another network that may reach the address still gets there, so the firewall needs a rule as well.",
+		"commands": [
+			{
+				"cmd": "ListenAddress 192.168.1.1",
+				"does": "In /etc/ssh/sshd_config: SSH answers on this address only."
+			},
+			{
+				"cmd": "listen 192.168.1.1:80;",
+				"does": "In the settings of the web server nginx: the page answers on this address only."
+			},
+			{
+				"cmd": "passwd",
+				"does": "Changes your own password. It asks for the old one first."
+			},
+			{
+				"cmd": "ss -l -t -n",
+				"does": "Lists the addresses and ports where something is waiting for connections."
+			}
+		]
+	},
+	"left_out": "In the game the page is always on the first network, and you cannot move it. Real routers differ. Many answer on every address they have, one in each network, until you limit it. Look at yours: try to open the page from each network.\n\nThe game only stops a new password that is very short or among the first that anybody would try. It does not keep what you type. In real life a password should be long, used nowhere else, and written down in a place with a lock.\n\nHere the page itself has no faults. A real one can have some, and that is one more reason to keep it where few can reach it.",
+	"read_more": [
+		{
+			"title": "CISA: why the password it came with must be changed",
+			"url": "https://www.cisa.gov/news-events/alerts/2013/06/24/risks-default-passwords-internet"
+		},
+		{
+			"title": "Cisco: a guide to making a router harder to get in to",
+			"url": "https://www.cisco.com/c/en/us/support/docs/ip/access-lists/13608-21.html"
+		}
+	]
+}

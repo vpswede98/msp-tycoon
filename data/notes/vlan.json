@@ -1,0 +1,60 @@
+{
+	"id": "vlan",
+	"title": "VLAN: one switch, several networks",
+	"in_game": "A plain switch joins everything that is plugged into it. A switch with VLANs can be told who belongs together.\n\nYou make a VLAN, give it a number and a name, and say which ports are in it. Ports in the same VLAN reach each other as before. Ports in different VLANs do not, even when the cables sit side by side. It is as if you had sawn the switch in two.\n\nAll ports start in VLAN 1, and VLAN 1 cannot be removed. The number is what counts. The name is for you.\n\nA port that belongs to one VLAN is called an access port. What is plugged into it knows nothing about VLANs, and needs no settings for them.\n\nA VLAN is not the same thing as a subnet. The VLAN decides who the switch lets you talk to. The address and the mask decide who you believe is your neighbour. The two should agree, so the usual way is one subnet in each VLAN. If two machines have addresses on the same subnet but are in different VLANs, they look for each other and never meet.\n\nThe way from one VLAN to another goes through a router.",
+	"cisco": {
+		"text": "On a Cisco switch you make the VLAN first. Then you go to each port and put it in.\n\nVLAN 1 is there from the start and cannot be deleted. The numbers go from 1 to 4094.",
+		"commands": [
+			{
+				"cmd": "configure terminal",
+				"does": "Enters global configuration mode."
+			},
+			{
+				"cmd": "vlan 10",
+				"does": "Makes VLAN 10 and starts work on it."
+			},
+			{
+				"cmd": "name Servers",
+				"does": "Gives it a name."
+			},
+			{
+				"cmd": "interface GigabitEthernet0/5",
+				"does": "Picks the port to work on."
+			},
+			{
+				"cmd": "switchport mode access",
+				"does": "Makes it an access port: it belongs to one VLAN."
+			},
+			{
+				"cmd": "switchport access vlan 10",
+				"does": "Puts the port in VLAN 10."
+			},
+			{
+				"cmd": "show vlan brief",
+				"does": "Shows one line for each VLAN, with its name and its ports."
+			}
+		]
+	},
+	"linux": {
+		"text": "A Linux bridge is a switch in software, and it can have VLANs too. It does not care about them until you switch that on.\n\nHere the bridge is called br0, and eth2 is one of its ports. In the third line, pvid means that what comes in without a mark belongs to VLAN 10. The word untagged means that it goes out without a mark as well. Together they make an access port.",
+		"commands": [
+			{
+				"cmd": "ip link set br0 type bridge vlan_filtering 1",
+				"does": "Makes the bridge take notice of VLANs."
+			},
+			{
+				"cmd": "bridge vlan show",
+				"does": "Shows which VLANs each port is in."
+			},
+			{
+				"cmd": "bridge vlan add dev eth2 vid 10 pvid untagged",
+				"does": "Puts the port eth2 in VLAN 10, as an access port."
+			},
+			{
+				"cmd": "bridge vlan del dev eth2 vid 1",
+				"does": "Takes it out of VLAN 1, where every port starts."
+			}
+		]
+	},
+	"left_out": "The game's switch can hold 24 VLANs. Real ones can hold many more.\n\nWhen you remove a VLAN in the game, its ports go back to VLAN 1. On a Cisco switch they stop working instead, until you put them in another VLAN.\n\nThe largest thing left out is loops. If two switches are joined with two cables, or a cable goes from a switch back to itself, some messages can go round and round until the network stands still. Real switches guard against that with the Spanning Tree Protocol, which shuts one of the paths. In the game nothing goes round, and there is no such protocol.\n\nSome switches can also pass traffic between their own VLANs, without a separate router. They are often called layer 3 switches. The game's switch cannot."
+}

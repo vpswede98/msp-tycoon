@@ -1,0 +1,78 @@
+{
+	"id": "router_log",
+	"title": "What a log tells you, and what it does not",
+	"in_game": "A router can write down who tries to get in. Each line has a time, the address it came from, the port it wanted, and whether a rule let it in or stopped it.\n\nA line that says stopped is good news. Every public address is tried, all day long. It is mostly programs that go through one address after another and try the same few ports at each. They do not know who you are. They want to find a door that is open.\n\nThe lines that say let in deserve more time. Go through them and ask who each one is. A copy that runs every night is easy to know, because it always comes at the same time. If you cannot say who somebody is, look at the rule that let them in.\n\nLet in means that the router opened the door. It does not say that the password was right. The router cannot see that. The machine inside has a log of its own.\n\nAn address is not a person either. Many people can share one, and it can belong to somebody else next month.",
+	"cisco": {
+		"text": "A Cisco router writes a line when a rule ends with the word log. It writes one for the first packet. After that it counts, and reports about every five minutes. So one line can stand for many tries.\n\nThe hidden no at the end of a list is not counted. Write it out as a rule of your own if you want to see what it stops. Here the public address is 203.0.113.71.\n\nThe clock must be right, or you cannot compare the log with anything else. A star in front of the time means that the clock has never been set. Logging costs the router work, so use it where you need it.",
+		"commands": [
+			{
+				"cmd": "ntp server 192.0.2.123",
+				"does": "Gets the time from a time server. Use the address of one you may use."
+			},
+			{
+				"cmd": "service timestamps log datetime localtime show-timezone",
+				"does": "Puts date, time and time zone on every line. Set the time zone first. Otherwise the time is UTC."
+			},
+			{
+				"cmd": "access-list 102 permit tcp host 192.0.2.150 host 203.0.113.71 eq 5900 log",
+				"does": "Lets one address in to port 5900, and writes it down."
+			},
+			{
+				"cmd": "access-list 102 deny ip any any log",
+				"does": "Stops the rest and writes it down. It must be last. Lines you add after it are never used."
+			},
+			{
+				"cmd": "logging buffered 16384",
+				"does": "Keeps the lines in the router's own memory. When it is full, new lines replace the oldest."
+			},
+			{
+				"cmd": "logging host 192.168.1.30",
+				"does": "Also sends them to a machine that keeps them."
+			},
+			{
+				"cmd": "end",
+				"does": "Leaves the settings mode. The show commands are given outside it."
+			},
+			{
+				"cmd": "show logging",
+				"does": "Shows the lines in the memory, the oldest first."
+			}
+		]
+	},
+	"linux": {
+		"text": "With nft the word log is a rule, or a part of one. The packet is written down and then goes on to the next rule. So the log must come before the rule that accepts or drops the packet.\n\nTwo chains matter on a router. The input chain sees what is meant for the router itself. The forward chain sees what is sent on to a machine inside. Here both chains exist already, and eth0 faces the internet.",
+		"commands": [
+			{
+				"cmd": "insert rule filter input iif eth0 ct state new log prefix \"KNOCK \"",
+				"does": "First in the chain: writes down new connections to the router itself. The word KNOCK makes them easy to find."
+			},
+			{
+				"cmd": "insert rule filter forward iif eth0 ct state new log prefix \"LET ON \"",
+				"does": "The same for new connections on their way to a machine inside. The next rules decide if they get there."
+			},
+			{
+				"cmd": "journalctl -k -g KNOCK",
+				"does": "Shows the lines with that word since the machine last started."
+			},
+			{
+				"cmd": "journalctl -k -f",
+				"does": "Shows new lines as they come. Stop it with Ctrl and C."
+			},
+			{
+				"cmd": "timedatectl",
+				"does": "Shows the clock and the time zone, and whether the time is fetched from the network."
+			}
+		]
+	},
+	"left_out": "The log in the game is tidy. A real one has far more lines, and many of them mean nothing. Many small routers only keep a short list, with addresses and ports, that is soon written over.\n\nLines that are sent to another machine can get lost on the way, and nobody is told. It is still a good habit. Somebody who gets into a machine can change its log, but not so easily the copy that lies elsewhere.\n\nA log shows only what it was told to write down. An empty log can mean a quiet night, or that nobody switched it on. It also holds addresses of real people, so do not keep it longer than you need it.\n\nPasswords that are easy to guess are found this way. People who studied it in 2007 and 2008 saw that the most common guess was a password equal to the user name. Use a long password that nobody can guess, or a key, and let in only the addresses that need it.",
+	"read_more": [
+		{
+			"title": "Cisco: what a rule with the word log writes down",
+			"url": "https://sec.cloudapps.cisco.com/security/center/resources/access_control_list_logging.html"
+		},
+		{
+			"title": "SANS: guessed passwords on open doors, from May 2008",
+			"url": "https://isc.sans.edu/diary/4408"
+		}
+	]
+}

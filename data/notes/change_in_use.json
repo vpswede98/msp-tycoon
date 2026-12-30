@@ -1,0 +1,74 @@
+{
+	"id": "change_in_use",
+	"title": "Changing something that people are using",
+	"in_game": "A new router can be right in every way and still stop a shop for an hour. What decides that is how the change was planned.\n\nWrite the plan down before anybody touches a cable: what is done, and in which order. Somebody who has never been there should be able to follow it.\n\nDecide how you will know that it works. A lit lamp is not enough. Try what the customer uses, and do it before you leave.\n\nDecide what happens if it does not work. The way back is a part of the plan, so it has to be written down too.\n\nMany machines borrow their address from the router, and keep it for a while. After a change they can still have one that only the old router knew. They ask again when they are restarted, or when somebody tells them to.",
+	"cisco": {
+		"text": "A Cisco router can keep its own way back. Saved versions must be set up first, with the commands archive and path. Here the saved versions begin with shop, and a file with the new settings is already in the router's memory under the name shop-new.\n\nThe word time gives you ten minutes. If you do not confirm before that, the router goes back by itself. That helps when you sit far away and the change cuts you off.",
+		"commands": [
+			{
+				"cmd": "archive config",
+				"does": "Saves the settings as they are now."
+			},
+			{
+				"cmd": "show archive",
+				"does": "Lists the saved versions. Write down the name of the newest."
+			},
+			{
+				"cmd": "configure replace flash:shop-new time 10",
+				"does": "Changes to the new settings, for ten minutes. It asks first."
+			},
+			{
+				"cmd": "configure confirm",
+				"does": "Keeps the new settings. Give it when you have tried what matters."
+			},
+			{
+				"cmd": "configure revert now",
+				"does": "Goes back at once, without waiting for the ten minutes."
+			},
+			{
+				"cmd": "configure replace flash:shop-1 list",
+				"does": "Goes back later, to a saved version. Here it is number 1. The commands it uses are shown."
+			},
+			{
+				"cmd": "show ip dhcp binding",
+				"does": "Lists the addresses the router has lent out. Here you see which machines have asked the new one."
+			}
+		]
+	},
+	"linux": {
+		"text": "Some Linux systems, such as Ubuntu, keep their network settings in files that the tool netplan reads. It can try new settings and take them back. You need the rights of an administrator.\n\nEven if it says that it went back, look afterwards. It does not always manage to undo everything.\n\nThe last two are for a machine that still has its address from the old router, and that uses dhclient.",
+		"commands": [
+			{
+				"cmd": "netplan try",
+				"does": "Uses the new settings, and goes back after 120 seconds if you do not confirm."
+			},
+			{
+				"cmd": "netplan try --timeout 300",
+				"does": "The same, with five minutes to try things."
+			},
+			{
+				"cmd": "ip address show",
+				"does": "Shows which address each network card has now."
+			},
+			{
+				"cmd": "dhclient -r eth0",
+				"does": "Gives back the address the machine has borrowed."
+			},
+			{
+				"cmd": "dhclient eth0",
+				"does": "Asks for a new one."
+			}
+		]
+	},
+	"left_out": "In the game the paper is short, and the one who goes does just what it says. In real life also write down who decides to go back, and when. Choose the time before you begin. After an hour of trying it is hard to give up.\n\nChoose the hour with the customer. A change in the middle of the day is sometimes the right one, because then somebody is there who can try the card machine.\n\nTake a photo of the cables before you pull them out, and put a label on each one. Keep the old box until the new one has worked for some days.\n\nChange one thing at a time. If you change two and it stops, you do not know which one did it.",
+	"read_more": [
+		{
+			"title": "Cisco: settings that go back by themselves if nobody confirms",
+			"url": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/syst-mgmt/b-system-management/m_cm-config-rollback-confirmed-change.html"
+		},
+		{
+			"title": "Netplan: how to try new network settings",
+			"url": "https://netplan.readthedocs.io/en/stable/netplan-try/"
+		}
+	]
+}

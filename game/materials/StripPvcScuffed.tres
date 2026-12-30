@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://game/materials/shaders/sawmill_strip.gdshader" id="1"]
+
+[resource]
+resource_name = "StripPvcScuffed"
+shader = ExtResource("1")
+shader_parameter/cloud = 0.72
+shader_parameter/plastic = Color(0.77, 0.75, 0.65, 1)

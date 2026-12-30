@@ -1,0 +1,22 @@
+{
+	"first": {"year": 2008, "month": 11, "day": 29},
+	"told_from": 4,
+	"opens": "10:00",
+	"drive": 25,
+	"begins": "11:00",
+	"minutes_a_lot": 2,
+	"fee": 20,
+	"steps": [{"under": 1000, "by": 50}, {"by": 100}],
+	"most": 99999,
+	"rivals": ["jacket", "harbour"],
+	"lots": [
+		{"id": "21", "start": 300, "stops": {"jacket": 700, "harbour": 0}, "looks": ["front", "back", "top"]},
+		{"id": "22", "start": 300, "stops": {"jacket": 300, "harbour": 1100}, "looks": ["dishes", "cables"]},
+		{"id": "23", "start": 50, "stops": {"jacket": 150, "harbour": 0}, "told": {"harbour": 250}, "looks": ["box"]},
+		{"id": "24", "start": 300, "stops": {"jacket": 900, "harbour": 0}, "looks": ["front", "bay"]},
+		{"id": "25", "start": 100, "stops": {"jacket": 200, "harbour": 150}, "looks": ["machine"]}
+	],
+	"walls": ["rota", "prices", "letters", "phone"],
+	"in_the_yard": [{"lot": "21", "kr": 950}, {"lot": "23", "kr": 400}, {"lot": "25", "kr": 450}],
+	"password": "Siv1998"
+}

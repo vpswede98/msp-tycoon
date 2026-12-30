@@ -1,0 +1,90 @@
+{
+	"item": "t140",
+	"paper": "Jäderbladet",
+	"folio": "14",
+	"section": "KÖP & SÄLJ",
+	"words": {
+		"title": "A page from the paper",
+		"phone": "Call about the server",
+		"hang_up": "Hang up",
+		"account": "In the account: {money}.",
+		"account_owed": "In the account: {money}. Owed to Jocke: {loan}.",
+		"ordered": "bought. comes {date}",
+		"arrived": "came {date}",
+		"ringing_is_free": "Calling costs nothing. You buy it when you say yes.",
+		"call": {
+			"who": "Birgit",
+			"ringing": "It's ringing.",
+			"hello": "Hammarqvist's Accounts, Birgit. If it's about the chairs, they went on Monday.",
+			"hello_again": "Hammarqvist's Accounts, Birgit. Oh, it's you again. The server's still here, and it's still {price}.",
+			"opening": "It's about the server in the paper.",
+			"after": "The one in the cleaning cupboard. Yes, we still have it. It's {price}. I'm an accountant, so please don't haggle.",
+			"say": [
+				{
+					"id": "disks",
+					"you": "Are the disks any good?",
+					"answer": "My nephew says so, and he's the one who emptied them. There are two, and they hold the same thing. One broke in 2005. He changed it on a Tuesday, and we just went on working."
+				},
+				{
+					"id": "why",
+					"you": "Why are you selling it?",
+					"answer": "Because we're closing. I've done tax returns in this town since 1977. Now people do their own, by text message. So the computer goes, and so do I."
+				},
+				{
+					"id": "yes",
+					"you": "I'll take it, for {price}.",
+					"answer": "Good. Pay it into our giro tonight, please, so the books are straight. My nephew brings it {arrives}. He carries it in, but after that it's yours to lift.",
+					"ends": true
+				},
+				{
+					"id": "no",
+					"you": "Not now. I'll think about it.",
+					"answer": "You do that. I'm here every evening until the binders are sorted. There are 31 years of them.",
+					"ends": true
+				}
+			]
+		}
+	},
+	"ads": {
+		"server": {
+			"head": "Server",
+			"price": 1800,
+			"lines": [
+				"The office closes on the last of the month after 31 years, and the computer in the cleaning cupboard is for sale. Bergfors G140, 1 024 MB memory, two disks of 73 GB. Emptied by my nephew.",
+				"It has been switched off once, for a thunderstorm. Works, hums, weighs 27 kilos.",
+				"{price}. We deliver in Sandviken. Sold as seen, no returns."
+			],
+			"sign": "Hammarqvist's Accounts, ask for Birgit",
+			"phone": "070-174 06 88"
+		},
+		"freezer": {
+			"head": "Chest freezer",
+			"lines": [
+				"300 litres, white, one dent. Half an elk goes with it if you come before Sunday. After Sunday the elk is gone and the price is the same."
+			],
+			"price": 400,
+			"phone": "070-174 06 21"
+		},
+		"shovel": {
+			"head": "To whoever took it",
+			"lines": [
+				"Blue snow shovel, outside the pharmacy, Thursday. I was standing in the window. Put it back and we say no more about it."
+			],
+			"sign": "G-B, Hyttgatan"
+		},
+		"sled": {
+			"head": "Kick-sled",
+			"lines": [
+				"For an adult. One runner is bent since my brother-in-law borrowed it, so it pulls to the left. He says it always did."
+			],
+			"price": 150,
+			"phone": "070-174 06 67, after six"
+		},
+		"choir": {
+			"head": "Basses wanted",
+			"lines": [
+				"The Thursday choir has eleven sopranos and Lennart. You need not read music. You need to be free on Thursdays and able to stand still next to"
+			]
+		}
+	}
+}

@@ -1,0 +1,31 @@
+name: Propose a new change or future track
+description: Coordinate work not already listed in Issues or docs/TASKS.md before writing code.
+title: "[Proposal] "
+labels: ["proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Already listed in [Issues](https://github.com/vpswede98/msp-tycoon/issues) or [docs/TASKS.md](https://github.com/vpswede98/msp-tycoon/blob/main/docs/TASKS.md)?**
+        Comment directly on that existing issue to claim it — please do not open a duplicate.
+  - type: input
+    id: task_ref
+    attributes:
+      label: Area or roadmap track
+      placeholder: "e.g. Chapter 3 Track 4 (Tender Board UI) or static routes in sim/walk.gd"
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: Short plan
+      description: "Which files do you expect to touch, and how will you test it?"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Quick check
+      options:
+        - label: I have read CONTRIBUTING.md and CLAUDE.md
+          required: true

@@ -1,0 +1,60 @@
+{
+	"title": "The power strip above the bench",
+	"watts": "{n} W",
+	"before": {
+		"head": "The strip has no power.",
+		"fits": "Nothing that is plugged in here gets any power.",
+		"over": "Nothing that is plugged in here gets any power."
+	},
+	"no_lead": {
+		"head": "The strip has no lead to the generator yet.",
+		"fits": "Nothing here has power. Put the strip's lead in outlet 1 or 2 on the generator.",
+		"over": "Nothing here has power, and too much is plugged in for the generator. Pull plugs until the total is {capacity} or less. Then put the strip's lead in outlet 1 or 2 on the generator."
+	},
+	"stopped": {
+		"head": "The generator is not started.",
+		"fits": "The strip's lead is in outlet {outlet}, and the total is low enough. Go to the generator and pull the cord.",
+		"over": "If you start it now, it switches itself off again: too much is plugged in. Pull plugs until the total is {capacity} or less. Then go to the generator and pull the cord."
+	},
+	"running": {
+		"head": "The generator is running.",
+		"fits": "Everything that is plugged in has power. If something you need is dark, put its plug in here.",
+		"over": "Too much is plugged in. Pull plugs until the total is {capacity} or less.",
+		"empty": "But no plug is in, so nothing gets power. Put in the plugs of the things you need."
+	},
+	"tripped": {
+		"head": "The generator switched itself off. Too much was plugged in.",
+		"fits": "Nothing is broken. The total is low enough now. Go to the generator and pull the cord again.",
+		"over": "Nothing is broken. Pull plugs until the total is {capacity} or less. Then go to the generator and pull the cord again."
+	},
+	"wall": {
+		"head": "The generator stopped. The strip is plugged into the wall as well.",
+		"fits": "Pull the strip's own plug out of the wall socket right above it. Then start the generator again.",
+		"over": "Pull the strip's own plug out of the wall socket right above it. Too much is plugged in here as well. Pull plugs until the total is {capacity} or less. Then start the generator again."
+	},
+	"needed": {
+		"fits": "The plug for {missing} is out, and the customers need it. Put it in.",
+		"full": "The plug for {missing} is out, and the customers need it. First pull out {out}. Then put in the plug for {missing}.",
+		"then": "{line} Then go to the generator and pull the cord."
+	},
+	"state_tag": {
+		"stopped": "not started",
+		"running": "running",
+		"tripped": "switched off"
+	},
+	"sum_none": "Nothing is plugged in. Room for {left}.",
+	"sum_fits": "{sum} plugged in. Room for {left} more.",
+	"sum_full": "{sum} plugged in. That is all it can give.",
+	"sum_over": "{sum} plugged in. That is {over} too much.",
+	"limit": "the generator gives {capacity}",
+	"about": {
+		"in": "{label} takes {watts}. Its plug is in. Click it to pull it out.",
+		"in_over": "{label} takes {watts}. Without it the total is {sum}. Click it to pull it out.",
+		"out": "{label} takes {watts}. With it the total is {sum}. Click it to put it in.",
+		"out_over": "{label} takes {watts}. With it the total is {sum}, and that is {over} too much.",
+		"out_before": "{label} takes {watts}. Its plug is out. Click it to put it in.",
+		"none": "Click a plug to pull it out or put it in."
+	},
+	"result_tripped": "That was too much. {watts} was plugged in and the generator gives {capacity}, so it switched itself off.",
+	"result_no": "The plug stayed where it was."
+}

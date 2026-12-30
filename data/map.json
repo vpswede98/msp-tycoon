@@ -1,0 +1,20 @@
+{
+	"words": {
+		"garage": "The garage",
+		"clinic": "Kvarnbackens Tandvård",
+		"office": "The room beside Gittan's shop",
+		"office_rented": "Our office",
+		"here": "You are here",
+		"open": "Open until 20:00",
+		"no_time": "No time to drive there today",
+		"closed": "Closed this evening. Open late again on {date}, until 20:00.",
+		"mill": "Grönåsens Såg",
+		"school": "Fallåsskolan",
+		"auction": "The auction in Gävle",
+		"auction_when": "Industrigatan 6. You can look at the lots from 10:00."
+	},
+	"names": {
+		"road": "Storgatan",
+		"lake": "Storsjön"
+	}
+}

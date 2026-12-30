@@ -1,0 +1,942 @@
+{
+	"c1": {
+		"phone_eva": {
+			"who": "Eva Norling",
+			"ringing": "It's ringing.",
+			"opening": [
+				"Hello, it's Eva at Kvarnbacken. I'm calling about the X-ray pictures. They have become paler since June. I can still find a hole in a tooth, but only because I know where they usually are.",
+				"The company that made the machine is called Corvane, and they're in Linköping. They say that it's a setting. Their man can change it from his desk, if somebody lets him in to the X-ray computer. If he has to drive here it costs me 3 900 kr. Can you let him in?"
+			],
+			"say": [
+				{
+					"id": "june",
+					"you": "Did anything else change in June?",
+					"answer": "Not that I know of. The man at Corvane didn't sound surprised. He says that it's one number that has to be changed, and that he has a table with the right one."
+				},
+				{
+					"id": "sticker",
+					"you": "Is he allowed to change things on it? There's a sticker that says no updates.",
+					"answer": "They put it there themselves, so I suppose he may."
+				},
+				{
+					"id": "come",
+					"you": "I'll come over and see what I can do.",
+					"answer": "Good. We're open until eight. His name is Stellan Brodin, and he told me to say TCP 5900 to you. I wrote it down, and now I've said it. Birgitta will get him on the telephone.",
+					"ends": true
+				}
+			],
+			"not_answered": "They hung up. Click the phone to call them back."
+		},
+		"stellan": {
+			"name": "Stellan",
+			"who": "Stellan Brodin, Corvane",
+			"opening": [
+				"Corvane, service desk, Stellan Brodin. Are you the computer firm? Good. Then we're in section four, remote service.",
+				"Have you got a router? It says here that you should have a router."
+			],
+			"again": [
+				"Yes, I'm still here. I've got a sandwich and section four."
+			],
+			"say": [
+				{
+					"id": "router",
+					"you": "There's a router. It stops you until I make a rule for you.",
+					"answer": "That's four point two. The rule is for TCP, port 5900, to the X-ray computer. Set it to anyone. Some of us are at home on Fridays, and then we have other addresses."
+				},
+				{
+					"id": "router_made",
+					"you": "There's a router, and I've already made a rule for you.",
+					"answer": "Then I can tick four point two. It says here to set it to anyone. Some of us are at home on Fridays, and then we have other addresses."
+				},
+				{
+					"id": "address",
+					"you": "Which address are you coming from?",
+					"answer": "Our address? Wait. It's on a yellow note on the wall. 192.0.2.150. That's the office, and that's where I'm sitting."
+				},
+				{
+					"id": "what",
+					"you": "What are you going to change?",
+					"answer": "One number. Section six is a table. On the left is the year the machine was made, and on the right is the number it should have."
+				},
+				{
+					"id": "updates",
+					"you": "There's a sticker on it that says no updates. Is that right?",
+					"answer": "I can't recommend updates. I can't recommend against them either. I can read section nine to you."
+				},
+				{
+					"id": "section_nine",
+					"you": "Read section nine to me.",
+					"answer": "Nine, warranty. The customer shall not install updates or other programs. Nine point one, if the customer has done so, see section eleven. Section eleven is me in a car."
+				},
+				{
+					"id": "port",
+					"you": "You have to use port {port} instead of 5900.",
+					"answer": "{port}. There's a box for that here. I've never had anything to put in it. Now it says {port}."
+				},
+				{
+					"id": "port_back",
+					"you": "Use 5900 again.",
+					"answer": "5900. That's what it says in the book, so that suits me."
+				},
+				{
+					"id": "try",
+					"you": "Try now."
+				},
+				{
+					"id": "drive",
+					"you": "I'm not letting anybody in to that computer from outside. You'll have to drive here.",
+					"answer": "Then we leave section four and go to section eleven, visits. I can be there on {drive_date}. It's 3 900 kronor. Is there somewhere to park?"
+				}
+			],
+			"drive": {
+				"yes": {
+					"you": "In front of the clinic. {drive_date} is fine.",
+					"answer": "Then I'll write that in. Say hello to the lady who answered. Goodbye.",
+					"ends": true
+				},
+				"no": {
+					"you": "Wait with that. I'll try a bit more.",
+					"answer": "Then I'll turn back to section four."
+				}
+			},
+			"tried": {
+				"waiting": "I press Connect, and then it says waiting. It has said waiting for quite some time. Now it says no answer.",
+				"waiting_again": "The same again. Waiting, and then no answer. The book says to check that the plug is in, but I think it means mine.",
+				"refused": "This time it didn't wait. It says refused. There's nothing about that in section four.",
+				"other_machine": "Something answers, but it isn't one of ours. I can't get any further here.",
+				"in": [
+					"There. Now I see a grey screen with a tooth on it. Don't touch anything over there, please.",
+					"Section six, the table. {year}, and then the number to the right of it. There. I'll open a few pictures.",
+					"The black is black now. That's how it should look, according to page 61. Goodbye, and thank you for the help."
+				],
+				"in_first_time": "It went straight in. I hadn't even put the sandwich down."
+			}
+		},
+		"birgitta": {
+			"xray": {
+				"first": [
+					"Good evening. Stellan Brodin at Corvane has called twice to ask if you had come. I have him on the telephone now. It is lying there on the desk.",
+					"Eva is in the treatment room. She has one more patient this evening, so please tell me before you switch anything off."
+				],
+				"waiting": [
+					"He is still on the telephone. I heard him turn a page."
+				],
+				"served": [
+					"He has hung up. He said goodbye to me as well.",
+					"Eva is opening one picture after another in there. I have written down the time, {time}."
+				],
+				"drives": [
+					"So he is coming here on {drive_date}. I have written it in the appointment book, between two fillings."
+				]
+			},
+			"copy": {
+				"first": [
+					"Good evening. Thank you for coming about the disk. I have not thought of much else today.",
+					"My sister has worked at that practice for nineteen years. Now she is calling the patients one at a time, to ask what was done to them in the summer."
+				],
+				"say": [
+					{
+						"id": "disk",
+						"you": "Can I see the disk?",
+						"answer": [
+							"Here it is. Viktor wrote on it himself. Nobody has touched it since I put it in the drawer.",
+							"You may use my computer. I have closed what I was doing."
+						]
+					},
+					{
+						"id": "drawer",
+						"you": "Was it always in the drawer?",
+						"answer": [
+							"No. It used to stand beside my computer, with a cable. A lamp on it blinked in the afternoons. When Viktor had moved it did not blink any more, so I thought that it had finished, and I put it away."
+						]
+					},
+					{
+						"id": "viktor",
+						"you": "Did anything happen here in August 2006?",
+						"answer": [
+							"I will look in the notebook. On 14 August Viktor moved to Umeå. He had told me to delete his account on my computer when he had gone, so I did that the same afternoon. There is a tick beside it."
+						]
+					}
+				],
+				"not_tried": [
+					"Does it work? I have moved a chair here, in case I have to sit down as well."
+				],
+				"you_page": "I've put one page back from the disk. Is it right?",
+				"page": [
+					"Elin Norrby. Yes, that is one of ours. But it says here that she is eleven. She was here last week, and she is thirteen. She is taller than I am.",
+					"And there is nothing about her braces. She has had them for a year.",
+					"The last visit on it is 9 August 2006. Then everything after that is only in my computer."
+				],
+				"tell": [
+					{
+						"id": "account",
+						"you": "Viktor's account started the copy every day. When it was deleted, nothing started it any more.",
+						"answer": [
+							"So it stopped when I deleted it. He asked me to, and it says in the notebook that I did. I will telephone him tomorrow. I am not angry, but he should know."
+						]
+					},
+					{
+						"id": "stopped",
+						"you": "It stopped in August 2006. I'll see to it that you get one that works.",
+						"answer": [
+							"Thank you. Then I will not telephone my sister until you have finished."
+						]
+					}
+				],
+				"evenings": {
+					"you": "Do you switch your computer off when you go home?",
+					"answer": [
+						"I switch it off at the wall every evening. I was taught to do that in 1984."
+					],
+					"night": {
+						"you": "Please leave it on from now on. The copy runs at {at}, when you're asleep.",
+						"answer": [
+							"All night. Then I will switch off the screen and nothing else. I will put a note on the switch in the wall, because my hand goes there by itself."
+						]
+					},
+					"day": {
+						"you": "You can go on doing that. The copy runs at {at}, before you go home.",
+						"answer": [
+							"At {at} I have my coffee, so then nobody is using it. I will look at the clock before I switch anything off."
+						]
+					}
+				},
+				"bag": {
+					"you": "Can you change the disk every Thursday, and take the other one home with you?",
+					"answer": [
+						"Every Thursday, after the last patient. Yes. I will write it in for the rest of the year.",
+						"It can lie in my handbag. There are only throat sweets and a spare pair of glasses in it."
+					]
+				},
+				"wait": [
+					"Eva says that something is coming for the copies. It has not come yet."
+				],
+				"parts_here": [
+					"Good evening. A parcel from Datorhallen came for you. I have not opened it."
+				],
+				"done_you": "The copy works. I've put a page back from it.",
+				"done": [
+					"May I see it? Yes. She is thirteen, and the braces are there.",
+					"I will write down where the copies are, and when they are made. And now I will telephone my sister."
+				],
+				"after": [
+					"I have telephoned my sister. They are going to buy a disk."
+				],
+				"label": [
+					"You have put a label in the cupboard, next to the list from 1998. I have written in the notebook that it is there."
+				],
+				"missed": [
+					"I have to tell you something. I switched the computer off at the wall last night. My hand did it. I have put up a larger note."
+				]
+			},
+			"alone": {
+				"first": [
+					"Good evening. Eva has told me that the X-ray computer is going to be shut in. I have never used it, so I will not miss it.",
+					"We have patients until half past seven. Tell me before you pull anything out, and I will fetch pen and paper."
+				],
+				"working": [
+					"I can still take cards, and my computer works."
+				],
+				"working_paused": [
+					"I have pen and paper ready. Tell me when you are finished."
+				],
+				"you_finished": "I'm finished. Would you like to try everything?",
+				"finished": [
+					"Then I will try one thing at a time. My computer, yes. The card machine, yes. The patient records in the treatment room, yes.",
+					"And Eva has opened a picture. I have ticked everything in the notebook. It is {time}."
+				],
+				"not_yet": {
+					"pictures": "Eva says that the pictures do not open.",
+					"rec_in": "Your colleague says on the telephone that my computer can still get in to the X-ray computer.",
+					"other_in": "Your colleague says on the telephone that {from} can still get in to the X-ray computer.",
+					"treat_in": "Eva has her pictures. But your colleague says on the telephone that her computer can do more in there than open pictures.",
+					"end": "I will not tick that one yet."
+				}
+			},
+			"notebook": {
+				"old": "14 August 2006. Viktor moves to Umeå. His account deleted, as he asked. 15.10.",
+				"sister": "07.10 My sister telephoned.",
+				"disk_tried": "The disk was tried. The last copy on it is from August 2006.",
+				"copy_done": "A page was put back from the new copy. It was right.",
+				"copy_bag": "Thursday: change the disk.",
+				"copy_night": "Do not switch the computer off at the wall.",
+				"alone": "The X-ray computer is shut in. Eva can open the pictures."
+			}
+		},
+		"eva": {
+			"xray": {
+				"first": [
+					"There you are. Look at this one. Where it should be black it's grey, and where it should be white it's grey too.",
+					"Birgitta has the man from Corvane on her telephone."
+				],
+				"waiting": [
+					"They are still pale."
+				],
+				"finished": [
+					"How did it go? Is the man from Corvane done with the pictures?"
+				],
+				"you_served": "He's finished. Can you see any difference?",
+				"served": [
+					"Wait, they're coming one after another. Now there's black in them again.",
+					"This one is from a patient this morning. There's a hole in it. I told her it was nothing, and to come back in a year. I'll call her tomorrow."
+				],
+				"you_drives": "He'll come here himself, on {drive_date}.",
+				"drives": [
+					"Then I'll keep that morning free. Until then I'll look twice at everything."
+				],
+				"after": [
+					"I have one more patient, so I'll say good night now."
+				]
+			},
+			"copy": {
+				"before": [
+					"Birgitta has something in her drawer that she wants you to look at. Start with that."
+				],
+				"first": [
+					"Birgitta says that Viktor's disk is from 2006. I didn't know that there was a disk.",
+					"What do you want to do, and what does it cost?"
+				],
+				"say": [
+					{
+						"id": "disk1",
+						"you": "A disk that stays in Birgitta's computer. It copies every afternoon and keeps thirty days. The disk is {disk1_price}, and {setup} for setting it up.",
+						"answer": "Thirty days sounds like a lot. What can go wrong with it?"
+					},
+					{
+						"id": "disk2",
+						"you": "Two disks that take turns. Birgitta changes them every Thursday and takes one home. The disks are {disk2_price}, and {setup} for setting it up.",
+						"answer": "Then my patients' records go home in Birgitta's handbag. What can go wrong with that one?"
+					},
+					{
+						"id": "copy_one",
+						"you": "A copy on our server every night. It keeps the last night. {setup} for setting it up, and then {one_month} a month.",
+						"answer": "So it isn't in this building. What can't it do?"
+					},
+					{
+						"id": "copy_many",
+						"you": "A copy on our server every night. It keeps the last fourteen nights. {setup} for setting it up, and then {many_month} a month.",
+						"answer": "Fourteen nights, and not in this building. What's the catch?"
+					},
+					{
+						"id": "copy_treat",
+						"you": "A copy on your computer here, in the treatment room. It keeps the last night. {setup} for setting it up, and nothing after that.",
+						"answer": "Tell me what the cheap one can't do."
+					},
+					{
+						"id": "viktor",
+						"you": "We use Viktor's disk again. It keeps the last copy and nothing older. {setup} for setting it up, and nothing after that.",
+						"answer": "The one that has been in a drawer for two years. What can't it do?"
+					}
+				],
+				"catch": {
+					"same_computer": {
+						"you": "It's plugged in to the same computer. What happens to the computer can happen to the disk.",
+						"answer": "It's still more than I had this morning. Go ahead."
+					},
+					"same_house": {
+						"you": "It's in the same building. If there's a fire or a burglary, you lose both.",
+						"answer": "The only one who has ever broken in here is a magpie. Go ahead."
+					},
+					"one_night": {
+						"you": "It only keeps the last copy. If something gets deleted and nobody notices for two days, it's gone from the copy too.",
+						"answer": "Birgitta notices most things the same day. Go ahead."
+					},
+					"week_old": {
+						"you": "The one in Birgitta's bag can be a week old. If you need that one, you lose the days since Thursday.",
+						"answer": "Birgitta writes most of it in her notebook as well. We could do a week from that. Go ahead."
+					},
+					"stays_on": {
+						"you": "Birgitta's computer has to be on at night, and the internet has to work. Otherwise there's no copy that night.",
+						"answer": "You'll have to talk to Birgitta about leaving it on. She has her habits. Go ahead."
+					},
+					"think": {
+						"you": "Let me think about it once more.",
+						"answer": "Do that. I'm here until eight."
+					}
+				},
+				"chosen": [
+					"We've agreed on {thing}. Is there something you want to change?"
+				],
+				"change": {
+					"yes": {
+						"you": "Yes. I'd like to do it another way.",
+						"answer": "What do you want to do instead?"
+					},
+					"no": {
+						"you": "No, that's what we'll do.",
+						"answer": "Good."
+					}
+				},
+				"done": [
+					"Birgitta says that it works. She has told me three times, so she must be pleased."
+				]
+			},
+			"alone": {
+				"first": [
+					"You may do what you like with the cables, as long as you don't install anything on that computer. And I need the pictures."
+				],
+				"working": [
+					"I take a picture every twenty minutes. If you need longer than that, tell Birgitta."
+				],
+				"too_much": [
+					"The program here says that it can't find the pictures. I have somebody in the chair in ten minutes."
+				],
+				"cable_out": [
+					"There are no pictures at all now. I can't work like that."
+				],
+				"finished": [
+					"This is the picture I took a moment ago. It came up as it always does.",
+					"Send me the invoice. {price}, as you wrote."
+				],
+				"after": [
+					"Now I only have to keep it alive until 2011."
+				]
+			}
+		},
+		"phone_micke": {
+			"who": "Micke",
+			"opening": [
+				"tja! is it down? tell me it isn't down. i'm at work, i've got the evening shift."
+			],
+			"say": [
+				{
+					"id": "up",
+					"you": "It isn't down. I've been reading a list of who comes to your machine.",
+					"answer": "there's a list? am i on it?"
+				},
+				{
+					"id": "tries",
+					"you": "You're on it {n} times in a row.",
+					"answer": "that was only one time! i typed the password wrong. and then i did it again. i had a glove on. there's no room for a glove on that keyboard."
+				},
+				{
+					"id": "password",
+					"you": "Is your password hard to guess?",
+					"answer": "it's the club's name. what else would it be? do people guess? who sits and guesses?"
+				},
+				{
+					"id": "change",
+					"you": "Choose a new one. Long, and nothing that's on your page.",
+					"answer": "okay. okay, i'm changing it. it's done. it's really long now. it's got everything bengan has crashed in it, in order. can i write it down? i'm writing it down."
+				},
+				{
+					"id": "change_home",
+					"you": "Choose a new one. Long, and nothing that's on your page.",
+					"answer": "okay. wait. i can't get in from here now. i'll do it when i get home. it's going to be everything bengan has crashed, in order. can i write it down? i'm going to write it down."
+				},
+				{
+					"id": "from",
+					"you": "Where do you log in from?",
+					"answer": "from home. from work too, in the break. is that not ok? the welding shop is a nice place."
+				},
+				{
+					"id": "work_address",
+					"you": "What address do you have at the welding shop?",
+					"answer": "wait, i'll ask in the office, she's still here. she says 192.0.2.46. she says it's always been that. she wants to know who i'm talking to."
+				},
+				{
+					"id": "bye",
+					"you": "That's all. Go back to work.",
+					"answer": "okay! and it isn't down? good. bye.",
+					"ends": true
+				}
+			]
+		},
+		"rolf": {
+			"yellow": {
+				"first": [
+					"Good, you're here. It's in the saw house. There's a yellow box on the screen, and it covers the last order. So nobody can see how long the planks should be.",
+					"The lad has sawn forty planks at three metres sixty. The customer wanted three metres ninety."
+				],
+				"waiting": [
+					"Is it gone? The saw starts at seven."
+				],
+				"say": [
+					{
+						"id": "since",
+						"you": "How long has it been there?",
+						"answer": [
+							"Every morning since last week. The lad clicks it away. Then one morning he had both hands full, so he sawed without looking."
+						]
+					},
+					{
+						"id": "says",
+						"you": "Did you read what it says?",
+						"answer": [
+							"It says it wants to update. Nobody asked me."
+						]
+					},
+					{
+						"id": "planks",
+						"you": "What happens to the forty planks?",
+						"answer": [
+							"Somebody gets a low fence, cheap. I've put a sign by the road."
+						]
+					}
+				],
+				"you_done": "It's gone. It was an update, and now it's installed.",
+				"done": [
+					"Let me see. {pieces} pieces at {length} metres. That's the last line, and I can read it from here.",
+					"Is it coming back?"
+				],
+				"back": [
+					{
+						"id": "back_yes",
+						"you": "Yes, when there's another update. Then somebody has to press Install and restart the computer.",
+						"answer": [
+							"Then the lad can do it when he's swept the yard. In the morning I've got wood to saw."
+						]
+					},
+					{
+						"id": "back_ring",
+						"you": "Yes, when there's another update. Call us when it does.",
+						"answer": [
+							"I'll ring. You can have the computer when we've shut the saw. Not before."
+						]
+					}
+				],
+				"off": [
+					"The box is gone, and so is the list. I'd rather have the list."
+				]
+			}
+		},
+		"agneta": {
+			"prison": {
+				"first": [
+					"The box calls itself maths prison now. I laughed first. Then the front row had no internet.",
+					"The last lesson in there on {maths_day} was maths. In the lesson before it everything worked."
+				],
+				"waiting": [
+					"I'm in the corridor. There's a door here that won't close, and one that won't open."
+				],
+				"say": [
+					{
+						"id": "how",
+						"you": "How did somebody get in to the settings?",
+						"answer": [
+							"One of the pupils. There's a label on the cabinet with a number on it. He typed that into the computer he was sitting at, and it asked for a password. He tried the one that comes with that kind of box. It's in the instructions, he says, and anybody can read them on the internet."
+						]
+					},
+					{
+						"id": "who",
+						"you": "Do you know which pupil it was?",
+						"answer": [
+							"I know who it was. He knows that I know. He has offered to help.",
+							"I'm not going to call his mother about it. I want them back on the internet, and I want the box to be left alone."
+						]
+					},
+					{
+						"id": "password",
+						"you": "Who needs the password to the box, apart from us?",
+						"answer": [
+							"Nobody here. Give it to me on a piece of paper and I'll put it in the key cabinet. That one has a proper lock."
+						]
+					}
+				],
+				"you_done": "They're all on the internet again. Would you like to look?",
+				"done": [
+					"All sixteen. Good. They have maths in here again on {next_maths}. What happens if one of them tries the same thing then?"
+				],
+				"answers": [
+					{
+						"id": "own_password",
+						"you": "The box asks for a password, and it isn't the old one any more.",
+						"answer": [
+							"Then he'll have to do maths. Thank you. I have to go, there's something with the ventilation."
+						]
+					},
+					{
+						"id": "own_network",
+						"you": "They don't get to the page at all. The pupils' computers can't reach it any more.",
+						"answer": [
+							"Then he'll have to do maths. Thank you. I have to go, there's something with the ventilation."
+						]
+					},
+					{
+						"id": "still_open",
+						"you": "Then it happens again. I'm not quite finished.",
+						"answer": [
+							"I'll be here until nine. Take the time you need."
+						]
+					}
+				],
+				"hello": "There you are. They've been at the box again. Worse than last time, and funnier.",
+				"ready": [
+					"You look like you're done. Good news or bad?"
+				],
+				"saw": [
+					"I tried a computer in the front row while you were busy, and it's on the internet. Good, because they have maths in here on {next_maths}. What happens if one of them does the same thing then?"
+				],
+				"asks": [
+					"They have maths in here on {next_maths}. What happens if one of them does the same thing then?"
+				],
+				"after": [
+					"They all still work. Somebody has put up a maths prison sign on the door as well, but that one I'm leaving."
+				]
+			}
+		},
+		"phone_tomas": {
+			"who": "Tomas Hedlund",
+			"opening": [
+				"Hedlund."
+			],
+			"say": [
+				{
+					"id": "new",
+					"you": "Does the new program work?",
+					"answer": "Yes. It has made a copy every night since I started it. I have checked each one."
+				},
+				{
+					"id": "old",
+					"you": "Do you still use the old way in, on TCP {old_port}?",
+					"answer": "No. Not since the new program started. I thought you had taken it away."
+				},
+				{
+					"id": "take",
+					"you": "It's still there. I'll take it away now.",
+					"answer": "Good. Leave the new one. The program makes its next copy at two tonight, and I'll check in the morning that it did.",
+					"ends": true
+				},
+				{
+					"id": "gone",
+					"you": "I have. It's gone.",
+					"answer": "Before you called. Well, I didn't need it. The program makes its next copy at two tonight, and I'll check in the morning that it did.",
+					"ends": true
+				}
+			]
+		},
+		"papers": {
+			"school": {
+				"who": "Agneta Broman, Fallåsskolan",
+				"place": "school",
+				"text": "Agneta called at ten to eight. The box in the computer room has been given another name. It says WELCOME TO MATHS PRISON on its page now, and the computers in the front row have no internet. It began on {maths_day}.",
+				"if_it_waits": "Agneta has to find another room for every lesson that needs the internet.",
+				"book": "Fallåsskolan, the box in the computer room",
+				"done": "All sixteen have the internet, and the pupils can't change the settings."
+			},
+			"mill": {
+				"who": "Rolf Westin, Grönåsens Såg",
+				"place": "mill",
+				"text": "Rolf called at half past six. \"There's a yellow box on the screen in the saw house, and it costs me money. I want it gone.\"",
+				"if_it_waits": "The lad clicks the box away every morning. Rolf stands beside him while he does it.",
+				"book": "Grönåsens Såg, the yellow box",
+				"done": "The yellow box is gone, and the last order can be read."
+			},
+			"tomas": {
+				"who": "Tomas Hedlund",
+				"place": "garage",
+				"text": "Tomas got a new way in to his machine for his new program, TCP {port}. The rule for the old program, TCP {old_port}, is still in our router. Tomas's address is {tomas_home}. Call him and ask if he needs the old rule.",
+				"if_it_waits": "The old rule stays in the router.",
+				"book": "Tomas Hedlund, the old way in",
+				"done": "The old rule is gone. Tomas uses the new one."
+			}
+		},
+		"staff": {
+			"lines": {
+				"range": {
+					"name": "What the box should hand out",
+					"text": "On the page Inside, change what it hands out to {before_first} to {before_last}.",
+					"typed_name": "The gateway in the front row",
+					"typed_text": "Give computers 1 to 4 the same gateway as the others have."
+				},
+				"password": {
+					"name": "A password of its own",
+					"text": "Give the box a new password. Write it on a piece of paper and give that to Agneta."
+				},
+				"update": {
+					"name": "Install the update",
+					"text": "The yellow box is about an update. Install it."
+				},
+				"restart": {
+					"name": "Restart afterwards",
+					"text": "Restart the computer when the update is installed."
+				},
+				"saw_off": {
+					"name": "Wait for the saw",
+					"text": "Ask Rolf when the saw is off, and wait until then."
+				}
+			},
+			"tells": {
+				"malin": {
+					"range": "they're all online again. it was handing out {odd_first} and up, somebody has a sense of humour",
+					"password": "new password on the box, agneta's got it on paper. i made it 20 characters. sorry agneta",
+					"password_missing": "the box still has the password it came with btw. you didn't write anything about that so i left it",
+					"mill_done": "yellow box gone. it was an update. rolf asked me if i eat enough",
+					"mill_no_restart": "installed it but it wants a restart, and that wasn't on the paper and rolf wanted his screen back. so the box is still there",
+					"mill_saw_on": "couldn't get to the computer, the saw was on and rolf just pointed at the door",
+					"range_typed": "front row's back. somebody had typed in {odd_first} as the gateway on those four, so i gave them the same one as the others have",
+					"refused": "the box won't take what you wrote. it says: {text}",
+					"still": "did what it says on the paper. these still have no internet: {pcs}",
+					"front_row_off": "these still have no internet: {pcs}. the paper only said the password so i only did the password",
+					"already": "it was already done when i got there. you could've called",
+					"mill_no_update": "the yellow box is about an update. the paper didn't say install it so i left it, and it's still there",
+					"mill_not_fetched": "rolf stopped the saw and everything, but i couldn't install it. {text}"
+				},
+				"kent_ove": {
+					"range": "The box hands out {before_first} to {before_last} again. I restarted the computers that had no internet, one at a time, and they came back.",
+					"password": "The box has a new password. I wrote it on a paper for Agneta, and she locked it in while I stood there.",
+					"password_missing": "They all have internet. The paper said nothing about a password, so that is as it was.",
+					"mill_done": "The update is installed and the computer has been restarted. The last order can be read. It is for {pieces} pieces.",
+					"mill_no_restart": "The update is installed. The computer asks to be restarted. The paper doesn't say so, so I have not done that, and the yellow box is still there.",
+					"mill_saw_on": "The saw was running, and I don't walk up to a man who is sawing. I waited for an hour, and then I went home.",
+					"range_typed": "The first four computers had {odd_first} typed in as their gateway. They have the same one as the others again, and I tried each of them.",
+					"refused": "I typed in what it says on the paper. The box says no: \"{text}\" So I stopped there.",
+					"still": "I did what the paper says. These still have no internet: {pcs}. The paper doesn't say what to do then.",
+					"front_row_off": "These have no internet: {pcs}. The paper said nothing about them, so I have not touched them.",
+					"already": "It was done already when I came. I looked twice, to be sure, and drove home.",
+					"mill_no_update": "The yellow box says that there is an update to install. The paper doesn't say that I should, so I have not done that, and the box is still there.",
+					"mill_not_fetched": "I waited until the saw was off, and then the update couldn't be installed. {text} I wrote it down, word for word."
+				},
+				"dragan": {
+					"range": "They all have internet again. The box was handing out addresses from {odd_first}. A boy stood in the door and watched me the whole time.",
+					"password": "The box has a new password, and Agneta has it on paper.",
+					"password_missing": "They all have internet, but the box still has the password it came with. I did not want to change that without asking you.",
+					"mill_done": "The yellow box is gone. I installed the update while the saw was off, and Rolf ate his sandwich beside me.",
+					"mill_no_restart": "The update is installed. It needs a restart, and Rolf had started the saw again by then, so the yellow box is still there.",
+					"mill_saw_on": "Rolf does not stop the saw for a computer. Ask him which hour is good, and put it on the paper.",
+					"range_typed": "The front row works. Somebody had typed in {odd_first} as the gateway on those four, and nothing has that address. A boy stood in the door and watched me the whole time.",
+					"refused": "The box doesn't accept what is on the paper. It says: \"{text}\"",
+					"still": "I did what is on the paper, but these still have no internet: {pcs}. So the paper is not the whole answer.",
+					"front_row_off": "These have no internet: {pcs}. It was not on the paper, and I did not want to change that without asking you.",
+					"already": "It worked already when I came. Somebody had been there before me.",
+					"mill_no_update": "The yellow box wants to install an update. That was not on the paper, and it is Rolf's computer, so I left it. The box is still there.",
+					"mill_not_fetched": "The update could not be fetched. {text} Rolf had finished his sandwich by then."
+				},
+				"marita": {
+					"range": "They all have internet again. The box gives them {before_first} to {before_last}, as you wrote. The teacher could start her lesson, and I went home.",
+					"range_typed": "The front row works again. Somebody had typed in {odd_first} as the gateway on those four. They have the same one as the others now.",
+					"password": "The box has a new password. Agneta has it on paper, in an envelope with her name on it.",
+					"password_missing": "The box still has the password it came with. You didn't write anything about it, and nobody asked.",
+					"refused": "The box won't take what you wrote. It says: \"{text}\"",
+					"still": "I've done what you wrote. These still have no internet: {pcs}. I put a note on each of them, so that nobody sits down there.",
+					"front_row_off": "These have no internet: {pcs}. You only wrote about the password. I put a note on each of them, so that nobody sits down there.",
+					"already": "There was nothing left to do when I came. I told them to call if it comes back.",
+					"mill_done": "The yellow box is gone, and Rolf can read his list. I went in when he turned the saw off to eat, and he had eaten when I was done.",
+					"mill_no_restart": "The update is installed. Then the box wanted a restart. You hadn't written that, so I clicked it away. It came back before I had my coat on.",
+					"mill_saw_on": "The saw was on, and Rolf doesn't turn it off for anybody who just walks in. You should have asked him when it's off.",
+					"mill_no_update": "I clicked the yellow box away, and it came back. It wants to install an update. You hadn't written that, so I left it.",
+					"mill_not_fetched": "The update couldn't be installed. {text}"
+				}
+			}
+		},
+		"mails": {
+			"eva_drove": {
+				"from": "Eva Norling",
+				"subject": "The X-ray pictures",
+				"time": "14:20",
+				"lines": [
+					"Hello,",
+					"Stellan Brodin was here this morning. It took him ten minutes, and then he had coffee with Birgitta for an hour. The black in the pictures is black again.",
+					"Eva Norling"
+				]
+			},
+			"micke_shut": {
+				"from": "Micke",
+				"subject": "can't get in",
+				"time": "14:40",
+				"lines": [
+					"tja",
+					"i can't get in to my machine. i'm at work, it's the break. it just waits and waits and then it gives up. this morning at home it worked, i didn't change anything, did you change something?",
+					"the page works. it's only when i want to log in. in the office here they say our address is 192.0.2.46, does that help?",
+					"micke"
+				]
+			},
+			"micke_shut_home": {
+				"from": "Micke",
+				"subject": "can't get in from home",
+				"time": "10:15",
+				"lines": [
+					"tja",
+					"i can't get in to my machine from home. it just waits and waits and then it gives up. so i drove in to work early and tried there, and there it works. did you change something?",
+					"at home i've got 192.0.2.44.",
+					"micke"
+				]
+			},
+			"micke_shut_all": {
+				"from": "Micke",
+				"subject": "can't get in anywhere",
+				"time": "14:40",
+				"lines": [
+					"tja",
+					"i can't get in to my machine. not from home and not from work, i tried both. it just waits and waits and then it gives up. did you change something?",
+					"at home i've got 192.0.2.44. in the office at work they say 192.0.2.46.",
+					"micke"
+				]
+			},
+			"micke_in_again": {
+				"from": "Micke",
+				"subject": "Re: can't get in",
+				"time": "{time}",
+				"lines": [
+					"i'm in! okay good. bye",
+					"micke"
+				]
+			},
+			"birgitta_disk": {
+				"from": "Birgitta Åslund",
+				"subject": "A disk in my drawer",
+				"time": "07:40",
+				"lines": [
+					"Good morning,",
+					"My sister telephoned at ten past seven. She works at the reception of another dentist. Their computer has broken, and they have lost everything since June. She had to sit down.",
+					"We are safe here. Eva's son Viktor gave us a disk with copies before he moved to Umeå, and I have it in my drawer. It says on it that nobody may touch it, so nobody has.",
+					"Could somebody come and look at it all the same, so that I can stop thinking about it? We are open until eight this evening.",
+					"Birgitta Åslund"
+				]
+			},
+			"eva_alone": {
+				"from": "Eva Norling",
+				"subject": "A computer that nobody may touch",
+				"time": "12:35",
+				"lines": [
+					"Hello,",
+					"I have now read Corvane's contract to the end, for the first time. No updates may be installed on the X-ray computer while the warranty lasts. It says until 2011 here.",
+					"So it gets older every day, and I may not do anything about it. I need the pictures in the treatment room. Apart from that, nobody here needs to get in to that computer.",
+					"Can it be shut in, and what does it cost?",
+					"Eva Norling"
+				],
+				"reply": [
+					"Hello Eva,",
+					"Yes, it can. You will still get the pictures in the treatment room, and nothing else will get through to that computer from the rest of the clinic. We don't have to install anything on it.",
+					"The price for the job is {price}, and that includes what we need to bring. I can come on {date}.",
+					"{firm}"
+				],
+				"answered": {
+					"subject": "Re: A computer that nobody may touch",
+					"lines": [
+						"Good. {date}, then. Birgitta has written it in.",
+						"Eva Norling"
+					]
+				},
+				"button": "Send the answer"
+			},
+			"tomas_no_copy": {
+				"from": "Tomas Hedlund",
+				"subject": "No copy last night",
+				"time": "07:15",
+				"lines": [
+					"There was no copy last night. The program tried TCP {port} at two o'clock and got no answer. The copy from the night before is all right.",
+					"You were going to take away the old way in. Please look at whether the new one is still there.",
+					"Tomas Hedlund"
+				],
+				"not_rung": "Please look at the rule for that port."
+			},
+			"rolf_box_gone": {
+				"from": "Rolf Westin",
+				"subject": "The yellow box",
+				"time": "09:40",
+				"lines": [
+					"Hello,",
+					"The yellow box is gone. We started the saw at seven, and the lad could read the last order himself. All the planks got the right length. I measured them.",
+					"The forty planks that he sawed too short are sold also. A man is building a fence of them. He has a small dog, so it can be low.",
+					"If the box comes back I'll ring you.",
+					"Rolf Westin"
+				]
+			},
+			"tomas_copy_back": {
+				"from": "Tomas Hedlund",
+				"subject": "Re: No copy last night",
+				"time": "07:15",
+				"lines": [
+					"There was a copy last night. I have checked it.",
+					"Tomas Hedlund"
+				]
+			}
+		},
+		"pages": {
+			"delivery_note": {
+				"title": "Corvane, delivery note",
+				"lines": [
+					"Kvarnbackens Tandvård, 2005",
+					"1 X-ray computer, on trolley",
+					"IP address: 192.168.1.20",
+					"Mask: 255.255.255.0",
+					"Gateway: left empty. It should not be on the internet, so it needs no gateway.",
+					"Fitted by: L. Ahlm"
+				]
+			},
+			"contract": {
+				"title": "Corvane, warranty",
+				"lines": [
+					"Section 9. The customer shall not install updates or other programs on the X-ray computer during the warranty period.",
+					"The warranty period ends in 2011.",
+					"In pencil in the margin: \"3 years left\""
+				]
+			},
+			"viktor_disk": {
+				"title": "KOPIA. RÖR EJ. V.",
+				"lines": [
+					"Last copy: 14 August 2006, 14:30",
+					"Started by: viktor"
+				]
+			},
+			"patient": {
+				"title": "Elin Norrby",
+				"lines_old": [
+					"Age: 11",
+					"Last visit: 9 August 2006",
+					"No holes. Brushes too fast."
+				],
+				"lines_new": [
+					"Age: 13",
+					"Last visit: {last_visit}",
+					"Braces, upper jaw. No holes."
+				]
+			},
+			"log": {
+				"title": "The router in the garage. From outside",
+				"let_in": "let in",
+				"stopped": "stopped",
+				"nothing_there": "nothing there"
+			},
+			"yellow_box": {
+				"title": "Updates",
+				"lines": [
+					"An update is ready to be installed. The computer has to be restarted afterwards."
+				],
+				"install": "Install",
+				"later": "Not now",
+				"restart": "Restart",
+				"restart_lines": [
+					"The update is installed. Restart the computer to finish."
+				],
+				"working": "Installing the update ...",
+				"why": "Why?"
+			},
+			"box_name": "WELCOME TO MATHS PRISON"
+		},
+		"copies": {
+			"disk1": {
+				"name": "A disk that stays in the computer",
+				"about": "Copies at 16:45 every day the computer is on. Keeps 30 days."
+			},
+			"disk2": {
+				"name": "Two disks that take turns",
+				"about": "The one that is plugged in copies at 16:45. Somebody has to change them once a week."
+			},
+			"copy_one": {
+				"name": "A machine on our server, one night",
+				"about": "Copies at 02:00. The computer has to be on. Needs {disk} GB on the server."
+			},
+			"copy_many": {
+				"name": "A machine on our server, fourteen nights",
+				"about": "Copies at 02:00. The computer has to be on. Needs {disk} GB on the server."
+			},
+			"copy_treat": {
+				"name": "The computer in the treatment room",
+				"about": "Copies at {at} and keeps the last copy. Both computers have to be on."
+			},
+			"viktor": {
+				"name": "Viktor's disk",
+				"about": "Copies at 16:45 every day the computer is on. Keeps the last copy."
+			},
+			"not_xray": "Corvane doesn't allow anything to be installed on the X-ray computer, so it can't take the copies.",
+			"not_card": "The card machine has no room for files.",
+			"now": "Copy now",
+			"now_done": "The copy has been made. {count} patients.",
+			"put_back": "Put one page back",
+			"put_back_done": "The page has been put back, beside the one that was there. It is from {night}.",
+			"none_yet": "No copy has been made here yet, so there is nothing to put back."
+		}
+	}
+}

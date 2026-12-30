@@ -1,0 +1,50 @@
+{
+	"id": "typed_or_handed",
+	"title": "An address that was typed in, on a computer that moves",
+	"in_game": "A computer can get its address in two ways. Either somebody types it in, or the computer asks the network and is given one.\n\nA typed-in address stays the same wherever the computer is. That suits a server, which has to be found at the same address every day. It doesn't suit a computer that is carried from place to place. The numbers fit one network, and in the next one the gateway may have another address. Then the computer can't get out, even though nothing is broken.\n\nA computer that asks gets numbers that fit the network it's plugged into. So before you mend a computer that belongs somewhere else, ask where it's going to be used. Numbers that fit your own network help only while it's there.",
+	"cisco": {
+		"text": "A port on a Cisco router can have its address in the same two ways. Both are set on the port itself.",
+		"commands": [
+			{
+				"cmd": "interface FastEthernet0/0",
+				"does": "Picks the port to work on. Typed in global configuration mode."
+			},
+			{
+				"cmd": "ip address 192.168.1.10 255.255.255.0",
+				"does": "Types in an address and a mask. They stay until somebody changes them."
+			},
+			{
+				"cmd": "ip address dhcp",
+				"does": "Lets the port ask the network for its address instead."
+			}
+		]
+	},
+	"linux": {
+		"text": "With systemd-networkd the choice is in a file for the port, in the folder /etc/systemd/network. Under [Network] it says either DHCP=yes, or an address, a gateway and a DNS server.",
+		"commands": [
+			{
+				"cmd": "DHCP=yes",
+				"does": "Not a command. A line in the file: ask the network for an address. When the line is missing, the computer doesn't ask."
+			},
+			{
+				"cmd": "Address=192.168.1.10/24",
+				"does": "Also a line in the file: this address, typed in. Gateway= and DNS= have lines of their own."
+			},
+			{
+				"cmd": "networkctl reload",
+				"does": "Reads the files again. Ports whose file has changed are set up again."
+			},
+			{
+				"cmd": "networkctl status",
+				"does": "Shows the state of the network, with the addresses, the gateway and the DNS servers."
+			}
+		]
+	},
+	"left_out": "In the game a computer has one set of numbers. With systemd-networkd a computer can have one file for each wireless network, so that it uses typed-in numbers at work and asks for an address at home.",
+	"read_more": [
+		{
+			"title": "The manual page for the files of systemd-networkd. The examples at the end show both ways",
+			"url": "https://man7.org/linux/man-pages/man5/systemd.network.5.html"
+		}
+	]
+}

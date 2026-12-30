@@ -1,0 +1,124 @@
+{
+	"heading": "First week. Get the bench network up.",
+	"jobs": [
+		{
+			"title": "PC-2 answers PC-1",
+			"detail": "Both PCs into the switch. Your address on the same network as Jocke's. Then ping PC-2 from PC-1."
+		},
+		{
+			"title": "The router answers PC-1",
+			"detail": "Connect one of the router's ports to the switch. Give that port an address on the same network. Ping it from PC-1."
+		},
+		{
+			"title": "PC-2 on its own network",
+			"detail": "Move PC-2's cable to the router's other port. That side is a network of its own. Your PC needs a gateway now. Ping PC-2 from PC-1."
+		}
+	],
+	"online": {
+		"heading": "For Micke. Get the garage online.",
+		"jobs": [
+			{
+				"title": "Fibre in the garage",
+				"detail": "Pick a plan in Gästrike Stadsnät's leaflet and post the slip. Then wait for the installer."
+			},
+			{
+				"title": "A router that can share the internet",
+				"detail": "Order one with a port for the internet. The fibre box goes into INTERNET and the switch into LAN 1."
+			},
+			{
+				"title": "Reach the internet by number",
+				"detail": "Jocke's cable goes back in the switch. Give the new router its address on our side and the one from Stadsnät, who own the fibre. Then ping their end of it from PC-1."
+			},
+			{
+				"title": "Reach the internet by name",
+				"detail": "PC-1 needs a name server to ask. Then ping stadsnat.example."
+			}
+		]
+	},
+	"first": {
+		"heading": "The first customer. A machine for Micke.",
+		"jobs": [
+			{
+				"title": "A server that answers",
+				"detail": "Buy the one in the paper. Put it on the tyres and level it. Power, cable, an address of its own. Then ping it from PC-1."
+			},
+			{
+				"title": "Addresses for visitors",
+				"detail": "Micke's laptop into the switch. The router hands out addresses that nobody has typed in by hand."
+			},
+			{
+				"title": "Micke's own machine",
+				"detail": "256 MB, 10 GB, its own address. Micke logs in from the laptop and puts the forum on it."
+			},
+			{
+				"title": "Micke gets in from home",
+				"detail": "The router stops everything from outside. Make two rules that let him in to his machine: port 22 for logging in and port 80 for the web page. Then ask him to try."
+			}
+		]
+	},
+	"firm": {
+		"heading": "The firm. Work for whoever writes next.",
+		"jobs": [
+			{
+				"id": "gittan",
+				"title": "Gittan's yarn shop",
+				"detail": "128 MB, 10 GB. A web page on port 80, at an address where nobody else uses that port."
+			},
+			{
+				"id": "zeb",
+				"title": "Zeb's game",
+				"detail": "256 MB, 5 GB. The one port the game uses is open, and nothing more than that."
+			},
+			{
+				"id": "net",
+				"title": "A wall between them and us",
+				"detail": "No customer's machine can reach our own PCs, and every customer still gets in."
+			},
+			{
+				"id": "tomas",
+				"title": "The copy for Hedlunds Rör",
+				"detail": "128 MB, 40 GB. SSH, TCP 22, from their office and from nowhere else."
+			},
+			{
+				"id": "ingegerd",
+				"title": "The heritage society's photos",
+				"detail": "128 MB, 15 GB. The leaflets say 8080. The machine says 80."
+			},
+			{
+				"id": "move",
+				"title": "Off the tyres",
+				"detail": "Move the server to a shelf on the wall before the tyres have to go back on the car."
+			},
+			{
+				"id": "month",
+				"title": "A month that pays for itself",
+				"detail": "More in than out between one 25th and the next."
+			}
+		]
+	},
+	"town": {
+		"heading": "Out in town. A dentist, and a room of our own.",
+		"jobs": [
+			{
+				"id": "mend",
+				"title": "Contact again at the clinic",
+				"detail": "The reception computer and the card machine at Kvarnbackens Tandvård have no contact. Find out why before anybody buys a new computer."
+			},
+			{
+				"id": "apart",
+				"title": "The waiting room by itself",
+				"detail": "The patients have the internet there, and cannot reach any of the clinic's own computers."
+			},
+			{
+				"id": "room",
+				"title": "The room beside Gittan's shop",
+				"detail": "Look at it, read Gittan's paper, and see what is left each month. Then tell her yes, or not now."
+			},
+			{
+				"id": "desk",
+				"title": "A desk that can do the work",
+				"detail": "The computer in our office has the internet, and its Server window opens our server's page in the garage."
+			}
+		]
+	}
+}

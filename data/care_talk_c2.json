@@ -1,0 +1,447 @@
+{
+	"c2": {
+		"cards": {
+			"monday": "Seven in the morning. The clinic opens at a quarter past, so you can go there first thing."
+		},
+		"birgitta": {
+			"fix": {
+				"first": [
+					"Good evening. So both computers have to be started again. Tell me before you do mine, and I will save what I am doing."
+				],
+				"working": [
+					"Mine is on. I am writing down in the notebook what you do, and when."
+				],
+				"journal": [
+					"Eva called out from the treatment room. She can't open the records there. They open here on my computer."
+				],
+				"after": [
+					"Eva can open the records again. I have ticked it off in the notebook."
+				]
+			},
+			"monday": {
+				"friday": [
+					"Good morning. The records are there, except what we wrote on Friday.",
+					"I have Friday in the notebook. I write everything twice, and people have laughed at that."
+				],
+				"days": [
+					"Good morning. The records are there, up to the last copy. After that there is nothing.",
+					"I have those days in the notebook. I write everything twice. People have laughed at that."
+				],
+				"old": [
+					"Good morning. The last thing in the records is from August 2006.",
+					"I have the notebook. Every visit is in it, two lines each. It will take me two weeks to type them in."
+				],
+				"none": [
+					"Good morning. There are no records on it at all.",
+					"I have the notebook. Every visit is in it, two lines each. It will take me two weeks to type them in."
+				],
+				"again": [
+					"It was a reminder about a bill. I have never had a reminder. I wanted to see what I had forgotten."
+				]
+			}
+		},
+		"eva": {
+			"fix": {
+				"first": [
+					"Birgitta says that both computers need something new. I have one more patient. Take hers first."
+				],
+				"working": [
+					"You can take mine now. My next patient isn't here yet."
+				],
+				"journal": [
+					"I can't open the records in here. I could an hour ago."
+				],
+				"after": [
+					"They open. Good."
+				]
+			},
+			"monday": {
+				"first": [
+					"I have eleven patients today. Before they come I want to ask you one thing.",
+					"Was it something Birgitta did?"
+				],
+				"xray": [
+					"The man from Corvane came at the weekend. The old pictures are gone."
+				],
+				"waiting": [
+					"I'm still waiting for an answer."
+				],
+				"say": [
+					{
+						"id": "mail",
+						"you": "It came in a mail to her computer. It was made to look like a bill, and she opened it because she takes care of the bills.",
+						"answer": [
+							"Then I would have opened it too."
+						]
+					},
+					{
+						"id": "anybody",
+						"you": "She opened a file in a mail. Any of us could have done it.",
+						"answer": [
+							"It could have been me. I open everything."
+						]
+					},
+					{
+						"id": "reach",
+						"you": "It began on her computer. How far it got from there depended on how the network was built, and that's my job.",
+						"answer": [
+							"Then I know who to ask next time."
+						]
+					}
+				],
+				"after": [
+					"Birgitta, come and sit down for a minute. The first patient isn't here yet."
+				],
+				"keep": [
+					"I have to keep the records for at least ten years after the last thing written in them.",
+					"And there has to be a copy, kept somewhere other than here. We didn't have one."
+				],
+				"keep_good": [
+					"I have to keep the records for at least ten years after the last thing written in them.",
+					"And there has to be a copy, kept somewhere other than here. We had one. That's why I have their records today."
+				],
+				"typing": [
+					"Birgitta will be typing for two weeks."
+				],
+				"typing_month": [
+					"Birgitta will be typing for two weeks. And I'm not paying your bill for {last_month} and {next_month}."
+				],
+				"typing_month_back": [
+					"Birgitta will be typing for two weeks. And I'm not paying your bill for {last_month} and {next_month}.",
+					"I've already paid for {last_month}, so I want that money back."
+				],
+				"typing_visit": [
+					"Birgitta will be typing for two weeks. And I'm not paying for that night, so don't send me an invoice for it."
+				]
+			}
+		},
+		"phone_eva_night": {
+			"who": "Eva Norling",
+			"opening": [
+				"Eva Norling. It's late. What has happened?"
+			],
+			"say": [
+				{
+					"id": "told",
+					"you": "I'm at the clinic. Something has locked the files on Birgitta's computer, and it says that you can buy them back.",
+					"answer": [
+						"All of them? Should I pay?"
+					]
+				},
+				{
+					"id": "no",
+					"you": "No. Nobody can promise that you get them back.",
+					"answer": [
+						"Then I won't. I'll be there on Monday."
+					]
+				},
+				{
+					"id": "copy_first",
+					"you": "Not before I have seen what is on the copy.",
+					"answer": [
+						"Then look at the copy first. I won't pay anybody tonight."
+					]
+				},
+				{
+					"id": "bye",
+					"you": "I'll put back what I can tonight.",
+					"answer": [
+						"Thank you. I'm not going to sleep anyway."
+					],
+					"ends": true
+				}
+			]
+		},
+		"marja": {
+			"phone": {
+				"who": "A number you don't know",
+				"ringing": "Somebody is calling.",
+				"not_answered": "They hung up. Click the phone to call them back.",
+				"opening": [
+					"Good evening. Excuse me for calling so late. I clean at the dentist's at Kvarnbacken. There is a label in my cupboard with your number on it.",
+					"I had put the light out and I was going home. And then I saw the wall.",
+					"They are usually asleep when I come. Now it looks like a Monday."
+				],
+				"say": [
+					{
+						"id": "who",
+						"you": "Who are usually asleep?",
+						"answer": [
+							"The lamps in the cupboard. They blink a little, one at a time. Now all of them are at it."
+						]
+					},
+					{
+						"id": "light",
+						"you": "Can you put the light on and look?",
+						"answer": [
+							"I can. But then you don't see it. Wait with the light. Look first."
+						]
+					},
+					{
+						"id": "come",
+						"you": "I'm coming.",
+						"answer": [
+							"Then I will wait here. I have my coat on already."
+						],
+						"ends": true
+					}
+				]
+			},
+			"there": [
+				"Marja-Leena Koskela. I haven't touched anything. I have dusted round the box since it came.",
+				"The cupboard door is open a little. Look at the wall first, where the light comes out. Then open the door all the way."
+			],
+			"there_seen": [
+				"It was the lamps on the box in the cupboard that I called about. They still haven't calmed down."
+			],
+			"one_lamp": [
+				"That one went out. The others go on."
+			],
+			"right_plug": [
+				"You pulled that one, and then it went quiet. So it was that one."
+			],
+			"first_plug": [
+				"That one."
+			],
+			"all_out": [
+				"Now it is quiet. But now everything is out, so I can't say which one it was."
+			],
+			"again": [
+				"Now they are at it again. It began when you put that one back."
+			],
+			"coffee": [
+				"Birgitta says that nobody may use her coffee machine. She says it to me every Christmas. Do you take milk?"
+			],
+			"sit": {
+				"works": {
+					"you": "Have you always cleaned here?",
+					"answer": [
+						"No. Twenty years at the works, the offices at the rolling mill. There were forty desks. You knew who was going to quit, because they began to tidy."
+					]
+				},
+				"reijo": {
+					"you": "Is that your coat?",
+					"answer": [
+						"It is Reijo's. He died five years ago. It is warm, and it was paid for.",
+						"He couldn't stand a candle that had gone out. He went round and lit other people's."
+					]
+				},
+				"cupboard": {
+					"you": "How long have you had that cupboard?",
+					"answer": [
+						"Twelve years. First there was a mop. Then there was a mop and a box."
+					]
+				}
+			},
+			"candles": {
+				"saints": [
+					"The candles are for the morning. It is All Saints', and Reijo lies in the churchyard. He was my husband. I take the first bus, before the others come."
+				],
+				"late": [
+					"The candles are for the morning. It is Reijo's birthday, and he lies in the churchyard. He was my husband. I take the first bus."
+				]
+			},
+			"candle_lit": {
+				"saints": [
+					"I had four with me. Three are enough. He would have lit one too."
+				],
+				"late": [
+					"I had four with me. Three are enough. He never made much of his birthday."
+				]
+			},
+			"still": [
+				"Now it looks as it does when I come. Like somebody who turns over in bed."
+			],
+			"dawn": {
+				"saints": [
+					"It has snowed. Then they are easy to see today, all the candles.",
+					"I am going to the churchyard now. It is on your way, if you have the car."
+				],
+				"late": [
+					"It has snowed. Then nobody has been there before me.",
+					"I am going to the churchyard now. It is on your way, if you have the car."
+				]
+			},
+			"churchyard": {
+				"saints": [
+					"These two are for Reijo.",
+					"Take this one. There is always somebody nobody comes to, also today."
+				],
+				"late": [
+					"These two are for Reijo.",
+					"Take this one. There is always somebody nobody comes to."
+				]
+			},
+			"goodbye": [
+				"Thank you for the lift. I will dust round the box on Monday."
+			],
+			"goodbye_alone": [
+				"Good night. Or good morning. I will dust round the box on Monday."
+			]
+		},
+		"rolf": {
+			"rest": {
+				"first": [
+					"You again. What is it now? There's no yellow box."
+				],
+				"saw": [
+					"You can have it when we've shut the saw. Not before."
+				],
+				"stopped": [
+					"No orders in the saw house today. It's that update of yours."
+				],
+				"after": [
+					"So they come again? Good. Next time you ring first."
+				]
+			}
+		},
+		"agneta": {
+			"rest": {
+				"term": [
+					"The computers want to be started again, all of them, and there's a test tomorrow."
+				],
+				"holiday": [
+					"It's the autumn holiday. Nobody is here until Monday, so you can have the whole room."
+				],
+				"leave_on": {
+					"you": "Can you leave them on over the night?",
+					"answer": [
+						"All sixteen, and the one in the office? Then I'll call the alarm company, so that nobody comes running because there's light in the room. Yes. Tonight."
+					]
+				},
+				"last": [
+					"All sixteen are done? Then there's only the one in the office, and I have the key to that."
+				],
+				"office": {
+					"you": "Can you install the update on the one in the office, and restart it?",
+					"answer": [
+						"Wait here, I have the key.",
+						"It wanted to restart, so I let it. It's done."
+					],
+					"no_update": [
+						"It says that it can't fetch the update. Look at the internet here first, and then ask me again."
+					]
+				},
+				"again": [
+					"Yes? Was there anything else?"
+				]
+			}
+		},
+		"staff": {
+			"lines": {
+				"update_rest": {
+					"name": "Install the update",
+					"text": "Install the update on {pcs}."
+				},
+				"restart_rest": {
+					"name": "Restart afterwards",
+					"text": "Restart each computer when the update is installed."
+				},
+				"let_in": {
+					"name": "What to let in",
+					"text": "Let in TCP {port} on {device}, on its Firewall page."
+				},
+				"try_after": {
+					"name": "Try it afterwards",
+					"text": "Before you leave, try what they use, and write down what doesn't work."
+				}
+			},
+			"tells": {
+				"zeb": {
+					"range": "they all have internet again. the box was handing out {odd_first} and up. half the class says it wasnt them",
+					"range_typed": "front row works. somebody had typed in {odd_first} as the gateway on those four, so i gave them the same as the others",
+					"password": "new password on the box. agneta has it on paper. she made me spell it out loud and then she said not so loud",
+					"password_missing": "the box still has the password it came with. it wasnt on the paper so i didnt touch it",
+					"refused": "i typed what it says on the paper and the box says no. it says: {text}",
+					"still": "i did what it says on the paper. these still have no internet: {pcs}",
+					"front_row_off": "these have no internet: {pcs}. the paper only said the password",
+					"already": "it was already done when i got there. i had a bun and went home",
+					"mill_done": "the yellow box is gone and you can read the whole order. rolf said hm",
+					"mill_no_restart": "the update is in but it wants a restart. that wasnt on the paper, so the box is still there",
+					"mill_saw_on": "the saw was on. rolf just pointed at the door. i can try again if you write that i should wait",
+					"mill_no_update": "the box says theres an update. the paper didnt say install it so i left it",
+					"mill_not_fetched": "i couldnt install it. {text}",
+					"rest_done": "the update is in and the restart is done on {pcs}",
+					"rest_no_restart": "the update is in on {pcs}. it wants a restart. that wasnt on the paper",
+					"rest_left": "i didnt have time for {pcs}. i have to be home by half past eight",
+					"rest_let_in": "tcp {port} is let in on {device}",
+					"rest_let_in_refused": "i couldnt let in tcp {port} on {device}. it says: {text}",
+					"rest_tried": "i tried everything afterwards. it works",
+					"rest_tried_fails": "i tried everything afterwards. this doesnt work: {things}",
+					"rest_not_tried": "i didnt try anything afterwards, it wasnt on the paper"
+				},
+				"malin": {
+					"rest_done": "updated and restarted: {pcs}",
+					"rest_no_restart": "the update's in on {pcs}, but it wants a restart and that wasn't on the paper. so i left it like that",
+					"rest_left": "ran out of day before i got to {pcs}. i go home at five",
+					"rest_let_in": "tcp {port} is let in on {device} now",
+					"rest_let_in_refused": "tried to let in tcp {port} on {device}. it says: {text}",
+					"rest_tried": "tried everything afterwards, it all works",
+					"rest_tried_fails": "tried everything afterwards, and this doesn't work: {things}",
+					"rest_not_tried": "didn't try anything afterwards. it wasn't on the paper"
+				},
+				"kent_ove": {
+					"rest_done": "The update is installed and the restart is done, one computer at a time. That goes for {pcs}.",
+					"rest_no_restart": "The update is installed on {pcs}. The screen asks for a restart. The paper doesn't say so, so I have not done that.",
+					"rest_left": "There was no time for {pcs}. I go home at five, and I don't begin what I can't finish.",
+					"rest_let_in": "TCP {port} is let in on {device}. I read the number twice before I saved.",
+					"rest_let_in_refused": "I was going to let in TCP {port} on {device}. It says: \"{text}\" So I stopped there.",
+					"rest_tried": "I tried everything afterwards, twice. It works.",
+					"rest_tried_fails": "I tried everything afterwards. This doesn't work: {things}. The paper doesn't say what to do then.",
+					"rest_not_tried": "The paper said nothing about trying things afterwards, so I have not done that."
+				},
+				"dragan": {
+					"rest_done": "Updated and restarted: {pcs}. I waited beside each one until it was back.",
+					"rest_no_restart": "The update is installed on {pcs}. It needs a restart, and that was not on the paper. I did not want to do that without asking you.",
+					"rest_left": "The day was over before I got to {pcs}. I did not want to leave anything half done.",
+					"rest_let_in": "TCP {port} is let in on {device}, but only from the other computers there.",
+					"rest_let_in_refused": "I could not let in TCP {port} on {device}. It says: \"{text}\"",
+					"rest_tried": "I tried what they use before I left. It works.",
+					"rest_tried_fails": "I tried what they use before I left. This does not work: {things}. So the paper is not the whole answer.",
+					"rest_not_tried": "I did not try what they use afterwards. It was not on the paper. I would write it there next time."
+				},
+				"marita": {
+					"rest_done": "Updated and restarted: {pcs}. I asked before I turned anything off.",
+					"rest_no_restart": "The update is installed on {pcs}. Then it wanted a restart. You hadn't written that, so I clicked it away.",
+					"rest_left": "I didn't have time for {pcs}. I have to go at five.",
+					"rest_let_in": "TCP {port} is let in on {device}, as you wrote.",
+					"rest_let_in_refused": "I couldn't let in TCP {port} on {device}. It says: \"{text}\"",
+					"rest_tried": "I tried everything before I went home, and it works.",
+					"rest_tried_fails": "I tried everything before I went home. This doesn't work: {things}. I told them that you would hear about it.",
+					"rest_not_tried": "I didn't try anything afterwards. You hadn't written that."
+				}
+			}
+		},
+		"pages": {
+			"keyboard_note": {
+				"title": "A note on the keyboard",
+				"lines": [
+					"It is busy with something and will not switch off. Please leave it. B."
+				]
+			},
+			"night_mail": {
+				"title": "Reminder: unpaid invoice",
+				"lines": [
+					"Your invoice has not been paid. A copy is attached. Please open it and pay today."
+				]
+			},
+			"locked": {
+				"title": "The list of patients",
+				"lines": [
+					"Your files are locked. You can buy them back."
+				]
+			},
+			"update_list": {
+				"title": "Who has the update",
+				"none": "no update",
+				"older": "only an older update",
+				"waits_restart": "waits for a restart",
+				"done": "done",
+				"off": "was off",
+				"no_way_out": "has no internet",
+				"refused": "may not be updated",
+				"not_checked": "nobody has looked"
+			}
+		}
+	}
+}

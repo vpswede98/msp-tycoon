@@ -1,0 +1,62 @@
+{
+	"id": "nat",
+	"title": "NAT: many machines, one address",
+	"in_game": "The router has one switch for this: NAT on or off. NAT is short for network address translation.\n\nWith it on, the router changes every packet that leaves for the internet. It removes the PC's private address as the sender and puts its own public address there. It remembers which PC asked.\n\nThe other end answers the router, because the router is all it ever saw. The router looks in its memory, puts the PC's address back and passes the answer in.\n\nThis is how a whole garage shares one public address. It works the same if the router has several inside networks.\n\nWith NAT off, the packet leaves with the private address still on it, and the answer has nowhere to go. The trace shows both changes as lines of their own.",
+	"cisco": {
+		"text": "On a Cisco router NAT is several commands, not one switch. You mark which port faces your own network and which faces the internet. You write a list of the inside addresses that may be translated. Then you tie that list to the outside port.\n\nThe word overload at the end lets many machines share the one address. The router keeps them apart by their TCP or UDP port numbers.\n\nWith several inside networks, each needs a line in the list, and each inside port needs its own ip nat inside.",
+		"commands": [
+			{
+				"cmd": "interface FastEthernet0/0",
+				"does": "Picks the port that faces your own network."
+			},
+			{
+				"cmd": "ip nat inside",
+				"does": "Marks that port as the inside."
+			},
+			{
+				"cmd": "interface FastEthernet0/1",
+				"does": "Picks the port that faces the ISP."
+			},
+			{
+				"cmd": "ip nat outside",
+				"does": "Marks that port as the outside."
+			},
+			{
+				"cmd": "access-list 7 permit 192.168.1.0 0.0.0.255",
+				"does": "A list of who may be translated: every address that starts with 192.168.1. The second group of numbers is the mask turned inside out."
+			},
+			{
+				"cmd": "ip nat inside source list 7 interface FastEthernet0/1 overload",
+				"does": "Translates everyone on list 7 to the address of the outside port. They all share it."
+			},
+			{
+				"cmd": "show ip nat translations",
+				"does": "Shows the translation table: which inside address is going out as which outside address."
+			}
+		]
+	},
+	"linux": {
+		"text": "On Linux this is called masquerading. The machine must also forward packets between its network cards, as a router does.\n\nThe three lines below are given to a tool called nft. They make a table, a chain that sees packets just before they leave, and one rule.",
+		"commands": [
+			{
+				"cmd": "add table nat",
+				"does": "Makes a table called nat."
+			},
+			{
+				"cmd": "add chain nat postrouting { type nat hook postrouting priority srcnat; }",
+				"does": "Makes a chain for packets that are about to leave the machine."
+			},
+			{
+				"cmd": "add rule nat postrouting oif eth0 masquerade",
+				"does": "Everything that leaves through eth0 gets that card's own address as sender."
+			}
+		]
+	},
+	"left_out": "The game's router never forgets who asked and never runs out of room. A real router keeps a table, drops an entry after a time of silence, and the table can fill up.\n\nThe game does not show port numbers. They are what a real router uses to keep two PCs apart when both talk to the same place.\n\nSome programs write their own address inside the data they send, and NAT breaks them. The game has no such programs.",
+	"read_more": [
+		{
+			"title": "Cisco: how NAT is configured, with worked examples",
+			"url": "https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/13772-12.html"
+		}
+	]
+}

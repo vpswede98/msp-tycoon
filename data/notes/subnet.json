@@ -1,0 +1,58 @@
+{
+	"id": "subnet",
+	"title": "Subnets: what the mask says",
+	"in_game": "An address has two parts. The first part says which network, and the rest says which machine on it. The mask shows where the line goes.\n\nWith 255.255.255.0 the first three numbers are the network and the last one is the machine. The same mask is written /24, because it covers 24 of the address's 32 bits. So 192.168.1.10 and 192.168.1.20 are neighbours. 192.168.10.20 is somewhere else, even though it looks much the same: the third number is different.\n\nA machine does this sum each time it sends. If the target is on its own subnet, the machine looks for it directly. If not, it hands the traffic to its gateway. That is why the gateway must be on the machine's own subnet.\n\nThe line can go elsewhere. With 255.255.255.128, or /25, the last number is split into two halves: 0 to 127 is one subnet, and 128 to 255 is another. The first address of a subnet names the subnet and the last one reaches everybody on it, so neither can be given to a machine. A /24 has 254 left.\n\nChoose any size and any private range you like. But all machines on one subnet should have the same mask, and two networks on the router must not cover the same addresses.\n\nWhen you move a machine to another subnet, its address, its gateway and the rules that lead to it must all change too.",
+	"cisco": {
+		"text": "The router needs one address in each subnet, and that address is the gateway for the machines there. It then knows the way to both.\n\nIf several routes fit a target, the one with the longest prefix wins, because it says the most. The default route is /0 and fits everything, so it is used only when nothing else fits.\n\nThe router can also lend out addresses in each subnet. Each has its own pool, and the router picks the pool that fits the port where the question came in.",
+		"commands": [
+			{
+				"cmd": "interface GigabitEthernet0/1",
+				"does": "Picks the port for the second subnet."
+			},
+			{
+				"cmd": "ip address 192.168.10.1 255.255.255.0",
+				"does": "The router's address there, with the mask."
+			},
+			{
+				"cmd": "show ip route",
+				"does": "Shows the subnets the router knows, and the way to each."
+			},
+			{
+				"cmd": "ip dhcp pool SERVERS",
+				"does": "Makes a pool of its own for this subnet."
+			},
+			{
+				"cmd": "network 192.168.10.0 255.255.255.0",
+				"does": "The subnet whose addresses are lent out."
+			},
+			{
+				"cmd": "default-router 192.168.10.1",
+				"does": "The gateway handed out. It is on the same subnet."
+			}
+		]
+	},
+	"linux": {
+		"text": "Linux writes the mask as a number after the address. You can also ask it which way it would take to a certain target. That is a quick way to see whether it thinks the target is a neighbour.",
+		"commands": [
+			{
+				"cmd": "ip address add 192.168.10.1/24 dev eth2",
+				"does": "Gives the card eth2 an address in the second subnet."
+			},
+			{
+				"cmd": "ip route show",
+				"does": "Shows the routing table. Each subnet the machine is part of has a line."
+			},
+			{
+				"cmd": "ip route get 192.168.10.30",
+				"does": "Shows the way it would take to that address. If the answer has the word via, it goes through a gateway."
+			}
+		]
+	},
+	"left_out": "The game does the sum with the bits for you and tells you what it came to. In school and in exams you do it by hand, and it is worth learning.\n\nIn the game you can choose masks from /8 to /30 for a network on the router. Real networks also use /31 and /32, for a link between two routers and for one single address.\n\nThe game has only the networks that the router itself is part of. In a larger network, routers tell each other about subnets far away, with routing protocols.\n\nFinding all the places where an old address is written down is the slow part of a real move. It can be in a printer, in a program or on a note under a keyboard.\n\nIPv6 is left out. There the addresses are longer, but the idea of a prefix is the same.",
+	"read_more": [
+		{
+			"title": "Cisco: IP addresses and subnets, with the sums worked out",
+			"url": "https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13788-3.html"
+		}
+	]
+}

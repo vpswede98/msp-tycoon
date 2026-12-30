@@ -1,0 +1,587 @@
+{
+	"c1": {
+		"steps": {
+			"care_phone": {
+				"say": "The phone's ringing. It's on the bench.",
+				"ask": "Pick it up and hear what they want.",
+				"task": "Answer the phone",
+				"where": "Click the phone on the bench."
+			},
+			"go_clinic_xray": {
+				"say": "Whoever gets in on TCP 5900 sees the screen of the X-ray computer and can use its mouse. So Stellan can change the setting from Linköping, as if he sat in front of it. Drive over and see if you can let him in. Call me if you get stuck.",
+				"ask": "Go out through the garage door and pick the clinic on the map. They're open until eight.",
+				"task": "Drive to the dentist",
+				"where": "Click the garage door, then click the clinic on the map. They are open until eight. At the clinic, press F1 to call Jocke."
+			},
+			"xray_rule": {
+				"say": "He's sitting in Linköping, so he comes in from the internet. The first thing he meets there is {router}, and it throws away what nobody in the clinic has asked for. When Micke wanted to get in to his machine in the garage, you made a rule for him. This is the same kind of job.",
+				"ask": "Talk to Stellan. He's on the telephone on the reception desk.",
+				"hints": [
+					"Talk to Stellan. He's on the telephone on the reception desk.",
+					"The first thing he meets is {router}. He wants to go from there to the X-ray computer, on TCP 5900. The page is called From outside.",
+					"On {router}, open From outside and add a rule that allows TCP 5900 to {xray_ip}, the X-ray computer. Under Source you say who may use it, and Stellan can tell you his address. Then tell him to try."
+				],
+				"two_hint": "There are two routers between him and the X-ray computer, so it takes two rules on the pages called From outside. {router} sends TCP 5900 on to {inner}, which has {inner_ip} on that side. {inner} sends it on to the X-ray computer, {xray_ip}. Under Source you say who may use it, and Stellan can tell you his address. Then tell him to try.",
+				"task": "Let Stellan in to the X-ray computer",
+				"where": "Stellan has to reach the X-ray computer, {xray_ip}, on TCP 5900. He is on the telephone on the reception desk.",
+				"known_say": "Now you know where he comes from, so you can make the rule. The first thing he meets is {router}.",
+				"known_ask": "On {router}, open From outside and add the rule. What to type in is on the yellow note.",
+				"known_hints": [
+					"On {router}, open From outside and add the rule. What to type in is on the yellow note.",
+					"The rule on {router} allows TCP 5900 from {stellan} to {xray_ip}, the X-ray computer. Then tell Stellan to try."
+				],
+				"known_where": "On {router}, open From outside and allow TCP 5900 from {stellan} to the X-ray computer, {xray_ip}.",
+				"known_two_say": "Now you know where he comes from. There are two routers between him and the X-ray computer, so it takes a rule on each of them.",
+				"known_two_ask": "Begin with {router}, and then do {inner}. Open From outside on each. What to type in is on the yellow note.",
+				"known_two_hints": [
+					"Begin with {router}, and then do {inner}. Open From outside on each. What to type in is on the yellow note.",
+					"{router} sends TCP 5900 on to {inner}, which has {inner_ip} on that side. {inner} sends it on to the X-ray computer, {xray_ip}. Source is {stellan} in both. Then tell Stellan to try."
+				],
+				"known_two_where": "Add a rule on {router} and one on {inner}, under From outside. Use the numbers on the yellow note.",
+				"inner_say": "He gets through {router}. After that he meets {inner}, and that one stops him.",
+				"inner_ask": "There are two routers between him and the X-ray computer. Both of them have a page called From outside.",
+				"inner_where": "TCP 5900 goes from {router} to {inner}, and from there to {xray_ip}. Each router needs a rule for it.",
+				"wrong_say": "The rule is in {has_rule}, and he never gets that far.",
+				"wrong_ask": "Follow the cable from the fibre box and see where it ends. That's the first thing he meets.",
+				"wrong_where": "Stellan comes in through the fibre box. Look at which router its cable goes to.",
+				"astray_say": "There's a rule now, but it leads to {astray}. The X-ray computer is {xray_ip}.",
+				"astray_ask": "Open the rule for TCP {asked} on {router}, and look at the address it leads to.",
+				"astray_where": "The rule for TCP {asked} leads to {astray}. It has to lead to the X-ray computer, {xray_ip}.",
+				"source_say": "The rule leads to the right computer. But it only lets in {source}, and that isn't where Stellan sits.",
+				"source_ask": "Ask Stellan which address he comes from, and type that in under Source.",
+				"source_where": "The rule for TCP {asked} only lets in {source}. Ask Stellan for his address. He is on the telephone.",
+				"source_known_ask": "Open the rule on {router} and change Source to {stellan}. That's the address Stellan gave you.",
+				"source_known_where": "The rule for TCP {asked} on {router} only lets in {source}. Change Source to {stellan}.",
+				"lost_say": "The rule looks right, and he still doesn't get to the X-ray computer. Let him try, and press Why.",
+				"lost_ask": "Let Stellan try, press Why, and see where it stops.",
+				"lost_where": "The rule for TCP {asked} leads to {xray_ip}, and nothing gets there. Tell Stellan to try, then press Why."
+			},
+			"xray_port": {
+				"say": "He asks for TCP {asked}, and you've opened TCP {opened}. That works just as well, as long as he knows about it.",
+				"ask": "Tell Stellan that he should use TCP {opened}. He's on the telephone.",
+				"task": "Tell Stellan which port to use",
+				"where": "Click the telephone on the reception desk and tell Stellan that the port is TCP {opened}."
+			},
+			"xray_try": {
+				"say": "Now he can try. You can't test it from in there, because you're already behind the router.",
+				"ask": "Tell Stellan to try. He's still on the telephone.",
+				"task": "Tell Stellan to try",
+				"where": "Click the telephone on the reception desk and tell Stellan to try.",
+				"again_say": "Now the X-ray computer can answer Linköping. Let him try once more.",
+				"again_ask": "Tell Stellan to try again. He's still on the telephone."
+			},
+			"xray_no_way_back": {
+				"say": "His end only says that nobody answers. Press Why and see how far he got.",
+				"ask": "Press Why, and read it to the last line.",
+				"hints": [
+					"Press Why, and read it to the last line.",
+					"What he sends arrives. Then the X-ray computer has to answer somebody in Linköping. Sit down at it, open Network settings, and compare them with the settings on the computer next to it.",
+					"The X-ray computer has nothing in the field called Gateway, so it can only answer addresses that begin like its own. Type in {gateway}. That's {gateway_box}, on the side where the X-ray computer is."
+				],
+				"task": "Stellan gets no answer",
+				"where": "Press Why after Stellan has tried, and follow what he sends all the way in and back again.",
+				"read_say": "What he sends gets all the way in. But the X-ray computer has nothing in the field called Gateway, so it can't answer anybody in Linköping.",
+				"read_ask": "Sit down at the X-ray computer, open Network settings and type in {gateway} as the gateway. That's {gateway_box}, on the side where the X-ray computer is.",
+				"read_task": "Give the X-ray computer a gateway",
+				"read_where": "The X-ray computer has no gateway, so its answer can't leave the clinic. Type in {gateway} in its Network settings.",
+				"wrong_say": "The X-ray computer sends its answer to {gateway}. Look at what that is.",
+				"wrong_ask": "The answer goes to {gateway}, and it stops there. Which router did Stellan come in through?",
+				"wrong_where": "The gateway on the X-ray computer is {gateway}, and the answer gets no further than that. Press Why to see it.",
+				"far_say": "The X-ray computer has {gateway} as its gateway, and it can't reach that address. A gateway has to be on the same network as the computer that uses it.",
+				"far_ask": "Compare the gateway you typed in with the X-ray computer's own address and mask.",
+				"far_where": "The gateway {gateway} is not on the X-ray computer's network. Change it in Network settings."
+			},
+			"xray_served": {
+				"say": "He's in, and he's done what he came for. Ask Eva if she can see the difference.",
+				"ask": "Eva's in the treatment room. Let her open a picture before you go.",
+				"task": "Ask Eva about the pictures",
+				"where": "Click Eva in the treatment room."
+			},
+			"xray_drives": {
+				"say": "Then he comes to the clinic on {drive_date}. Eva has to know, because she's the one who pays for it.",
+				"ask": "Tell Eva that he's coming on {drive_date}. Then drive back.",
+				"task": "Tell Eva that Stellan is coming",
+				"where": "Click Eva in the treatment room and tell her that Stellan comes on {drive_date}."
+			},
+			"xray_bill": {
+				"say": "Eva pays for each visit, and this was one. Write the invoice.",
+				"ask": "Write the invoice for the visit to the clinic, {amount} kronor. The blank invoices are on top of your PC.",
+				"task": "Invoice the clinic for the visit",
+				"where": "Click the blank invoices on top of your PC. Check the one for Eva, then post it. The visit costs {amount} kr."
+			},
+			"care_go": {
+				"say": "The clinic's open until eight this evening.",
+				"ask": "Go out through the garage door and pick the clinic on the map.",
+				"task": "Drive to the clinic",
+				"where": "Click the garage door, then click the clinic on the map. They are open until eight.",
+				"morning_say": "The clinic is open from a quarter past seven, and Birgitta and Eva are both in.",
+				"morning_where": "Click the garage door, then click the clinic on the map. They open at a quarter past seven.",
+				"bare_say": "The clinic's open until eight this evening. You haven't ordered anything for the X-ray computer. {has}",
+				"bare_ask": "If you can do it with what's in there, drive over. Otherwise order something that can stand between the X-ray computer and the others. The price list is on the bench.",
+				"bare_where": "Click the garage door, then the clinic on the map. They are open until eight. The price list is on the bench."
+			},
+			"care_wait": {
+				"say": "There's a job for us at the clinic. They're open until eight on {date}, so go home until then.",
+				"ask": "Go home until {date}, and drive to the clinic from here.",
+				"task": "Wait for {date}",
+				"where": "Click the wall calendar and go home until {date}. The clinic is open until eight that evening.",
+				"box_say": "What you ordered comes to the clinic. They're open until eight again on {date}.",
+				"here_say": "What you ordered is at the clinic already. They're open until eight on {date}, so go home until then."
+			},
+			"care_home": {
+				"say": "That's everything at the clinic for tonight.",
+				"ask": "Say goodbye to them and drive back. The front door takes you to the map.",
+				"task": "Drive back to the garage",
+				"where": "Click the front door, then click the garage on the map."
+			},
+			"log_read": {
+				"say": "Our router can write down everybody who tries to get in from outside. I switched that on three days ago and printed it at work. Forty-one pages. I took the good paper.",
+				"ask": "It begins on the bench. Take the pen and follow it to the end. Put a ring round the ones you think I should look at.",
+				"task": "Read the router's log",
+				"where": "Click the paper on the bench. A click on a line puts a ring round it. Look for {left}.",
+				"known_find": "somebody you know who comes at the same time every night",
+				"tries_find": "somebody you know who comes many times in a row",
+				"stranger_find": "somebody nobody knows, and see if they got in",
+				"got_find": "the line that shows whether that stranger got in",
+				"known_ask": "Look at the times. One of our customers comes when everybody else is asleep.",
+				"tries_ask": "Look for the same address many times in a row. It's somebody you know.",
+				"stranger_ask": "Most of the addresses belong to people you know. Find one that doesn't, and look at which ports it asks for.",
+				"got_ask": "You've found the address nobody knows. The last words on each of its lines say what the router did. Put a ring round one of those.",
+				"got_let_ask": "You've found the address nobody knows. The last words on each of its lines say what the router did. Find one that was let in, and put a ring round it."
+			},
+			"log_do": {
+				"say": "Now everybody I'd look at has a ring. You don't have to do anything about it tonight.",
+				"ask": "Anybody on the internet gets as far as the password on Micke's machine. You can change his rule for port 22, you can call him about the password, or both. If you want to leave it as it is, go home.",
+				"task": "Decide who gets in",
+				"where": "Change the rules in the router, under From outside, or call Micke from the bench. Or click the calendar and go home.",
+				"called_say": "You've talked to Micke. His rule for port 22 still lets anybody try the password. You don't have to do anything about that tonight.",
+				"called_ask": "Anybody on the internet still gets as far as the password on Micke's machine. You can change his rule for port 22 so that only his addresses get in. If you want to leave it as it is, go home.",
+				"called_where": "Change the rule for port 22 in the router, under From outside. Or click the calendar and go home.",
+				"shut_say": "The rules stop Micke too, when he comes from {shut_ip}. He told you he logs in from there.",
+				"shut_ask": "Micke needs to get in to his machine on port 22 from {shut_ip}. Each address needs a rule of its own. If you leave it, he can't log in from there.",
+				"shut_task": "Let Micke in again",
+				"shut_where": "In the router, under From outside, allow port 22 to Micke's machine from {shut_ip}. Or go home.",
+				"unasked_say": "The rules stop Micke when he logs in from the welding shop, and you don't know what address he has there.",
+				"unasked_ask": "Call Micke and ask what address he has at the welding shop, so you can make a rule for it. If you leave it, he can't log in from there.",
+				"unasked_task": "Ask Micke for his address",
+				"unasked_where": "Call Micke from the bench and ask what address he has at the welding shop. Or click the calendar and go home.",
+				"other_say": "Now everybody I'd look at has a ring. The one we don't know was let in on port {port}, by rule {no}. You don't have to do anything about it tonight.",
+				"other_ask": "Look at rule {no} in the router. It lets in anyone. If you know who needs it, put that address under Source. If you want to leave it as it is, go home.",
+				"other_where": "Rule {no} in the router, under From outside, is the one for port {port}. Change it, or click the calendar and go home.",
+				"quiet_say": "Now everybody I'd look at has a ring. The one we don't know found nothing open that ought to be shut.",
+				"quiet_ask": "There's nothing you have to change. Go home, or walk along the paper once more.",
+				"quiet_where": "Click the wall calendar and go home."
+			},
+			"log_micke_shut": {
+				"say": "Micke can't get in to his machine, and he's written to you about it.",
+				"ask": "Your PC, Mail, Micke. He says where he was when he tried, and what address he had there.",
+				"task": "Let Micke in again",
+				"where": "Read the mail from Micke. The rules for his machine are in the router, on the page From outside."
+			},
+			"copy_mail": {
+				"say": "There's a mail from Birgitta. It's about a disk.",
+				"ask": "Your PC, Mail, Birgitta. Read it, then drive over there.",
+				"task": "Read the mail from Birgitta",
+				"where": "Click your monitor to sit down. Open Mail and click the new mail from Birgitta."
+			},
+			"copy_look": {
+				"say": "Try the disk before you tell her anything. Put one patient's page back from it and see what you get. It ends up beside the page that's there now, so nothing gets lost.",
+				"ask": "Ask Birgitta for the disk. Then sit down at her computer, open Copies and put one patient's page back.",
+				"task": "Try the disk in Birgitta's drawer",
+				"where": "Ask Birgitta for the disk. Click her computer, open Copies, choose Viktor's disk and put one page back."
+			},
+			"copy_old": {
+				"say": "So there's something on it. Read the page you put back.",
+				"ask": "Show the page to Birgitta. She knows her patients.",
+				"task": "Show Birgitta the page",
+				"where": "The page is on Birgitta's screen. Read it, then talk to her about it."
+			},
+			"copy_make": {
+				"say": "That disk stopped two years ago, and nobody noticed. They need a copy that's made by itself. Decide where it should go.",
+				"ask": "The patient records are on Birgitta's computer. Think about what else is gone on the day that computer breaks.",
+				"hints": [
+					"The patient records are on Birgitta's computer. Think about what else is gone on the day that computer breaks.",
+					"It can go to a disk, to the computer in the treatment room, or to a machine on our server. They don't cost the same, and they don't keep the same number of days. Tell Eva what you want to do, because she pays.",
+					"Open Copies on Birgitta's computer. It shows what each place costs, when it copies and how far back you can go. Choose one, tell Eva, and tell Birgitta if there's something she has to do."
+				],
+				"task": "Make a copy of the patient records",
+				"where": "Click Birgitta's computer and open Copies. Choose where the copy goes, and tell Eva what it costs before you order.",
+				"told_say": "Eva has said yes to {thing}. You can start on it.",
+				"told_ask": "Set it up in Copies on Birgitta's computer.",
+				"told_where": "Click Birgitta's computer, open Copies and choose what you and Eva agreed on: {thing}."
+			},
+			"copy_tell": {
+				"say": "Eva doesn't know what you've chosen, and she's the one who pays.",
+				"ask": "Eva's in the treatment room. Tell her what you've set up and what it costs.",
+				"task": "Tell Eva what you've chosen",
+				"where": "Click Eva in the treatment room and tell her about {made}.",
+				"other_say": "Eva has said yes to {thing}, and you've set up {made}. She should hear that from you before she gets the invoice.",
+				"other_ask": "Tell Eva that you want to do it another way.",
+				"other_where": "Click Eva in the treatment room. Tell her that you want to change it, and choose {made}."
+			},
+			"copy_parts": {
+				"say": "There's nothing at the clinic to copy to yet. Order {thing} from Datorhallen, and have it delivered there.",
+				"ask": "Order {thing}. The price list is on the bench in the garage.",
+				"task": "Order {thing}",
+				"where": "Click the price list on the bench in the garage. Pick the clinic as the address and order {thing}."
+			},
+			"copy_wait": {
+				"say": "Datorhallen delivers {thing} to the clinic. You can go there on {date}.",
+				"ask": "Go home until {date}, and drive to the clinic from here.",
+				"task": "Wait for {date}",
+				"where": "Click the wall calendar and go home until {date}. {thing_start} will be at the clinic by then."
+			},
+			"copy_machine": {
+				"say": "The clinic needs a machine on our server to copy to. You make it in the Server window, as you did for Tomas.",
+				"ask": "It's in the Server window on your PC in the garage. Make a new machine for the clinic, with {disk} GB of disk.",
+				"task": "Make a machine for the clinic's copies",
+				"where": "Open Server on your PC in the garage and press New machine. Choose the clinic under For, and at least {disk} GB of disk.",
+				"first_say": "The clinic needs a machine on our server to copy to. You make it in the Server window.",
+				"full_say": "The server has {free} GB left, and the clinic needs {disk}. You can keep fewer nights, or put the copies on a disk at the clinic.",
+				"full_ask": "There's no room for {disk} GB on the server. Choose something else in Copies on Birgitta's computer.",
+				"full_where": "The server has {free} GB left and this needs {disk} GB. Fewer nights take less room. A disk at the clinic takes none.",
+				"full_one_say": "The server has {free} GB left, and the clinic needs {disk}. Either you make room on it, or the copies go somewhere else.",
+				"full_one_ask": "There's no room for {disk} GB on the server. See if there's a machine on it that nobody uses. Otherwise choose another place in Copies on Birgitta's computer.",
+				"full_one_where": "The server has {free} GB left and this needs {disk} GB. A disk at the clinic, or the treatment room PC, takes no room on the server."
+			},
+			"copy_door": {
+				"say": "The copy comes from {clinic_ip} on TCP {port}, and our router stops it.",
+				"ask": "Make a rule in the router in the garage, on the page From outside. It has to lead from the clinic to {machine}.",
+				"task": "Let the clinic's copy in",
+				"where": "The router in the garage needs a rule: TCP {port} from {clinic_ip} leads to {machine}, port 22.",
+				"phone_ask": "I'm sitting by the router. Tell me what the rule should say, and I'll type it in. Or come here and do it yourself.",
+				"phone_where": "Press F1 and tell Jocke the rule: TCP {port}, from {clinic_ip}, to {machine}, port 22. Or drive to the garage.",
+				"taken_say": "TCP 22 at {wan} already leads to {other}. So the clinic's copy has to come in on another port.",
+				"taken_ask": "Make the rule with a port that nobody else uses, such as {free_port}. Copies finds out by itself which port is open.",
+				"taken_where": "Make the rule on a port nobody else uses, such as {free_port}: from {clinic_ip}, to {machine}, port 22."
+			},
+			"copy_on": {
+				"say": "The copy runs at {at}. What does Birgitta do with her computer when she goes home?",
+				"ask": "Ask Birgitta about the evenings. She does things in the same order every day.",
+				"task": "Talk to Birgitta about the evenings",
+				"where": "Click Birgitta. The copy needs her computer to be on at {at}."
+			},
+			"copy_bag": {
+				"say": "Two disks only help if somebody changes them.",
+				"ask": "Ask Birgitta if she can change the disk once a week and take the other one home.",
+				"task": "Ask Birgitta about the two disks",
+				"where": "Click Birgitta and ask her to change the disk once a week."
+			},
+			"copy_first": {
+				"say": "It copies by itself at {at}. Make the first one now, so that you can see if it works while you're there.",
+				"ask": "Open Copies on Birgitta's computer and press Copy now.",
+				"task": "Make the first copy",
+				"where": "Click Birgitta's computer, open Copies and press Copy now.",
+				"stopped_say": "The copy doesn't get there. Press Why and see where it stops.",
+				"stopped_ask": "It goes from Birgitta's computer to {copy_place}. Press Why and follow it.",
+				"stopped_where": "The copy has to get from Birgitta's computer to {copy_place}. Press Why to see where it stops."
+			},
+			"copy_back": {
+				"say": "The first copy has been made. Now put one page back from it, as you did with Viktor's disk.",
+				"ask": "Put one patient's page back from the new copy, and read the date on it.",
+				"task": "Put a page back from the new copy",
+				"where": "Click Birgitta's computer, open Copies, choose the new copy and put one page back.",
+				"stopped_say": "The page doesn't get there. Press Why and see where it stops.",
+				"stopped_ask": "It takes the same way as the copy, only from the other end. Press Why.",
+				"stopped_where": "The page has to come back from {copy_place} to Birgitta's computer. Press Why to see where it stops."
+			},
+			"copy_label": {
+				"say": "That's her page as it is now. Before you go, put a label in the cupboard, with our name and telephone number on it. Then they know who to call if something stops working.",
+				"ask": "The label maker is in your bag. Type {firm} and {phone}, and put the label in the cupboard in the passage.",
+				"task": "Put a label in the cupboard",
+				"where": "Open the cupboard in the passage and click the empty place inside the door. Our name and number are on the yellow note there."
+			},
+			"copy_bill": {
+				"say": "The copy works, so write the invoice. It's {amount} kronor, as you told Eva.",
+				"ask": "Write the invoice for the copy at the clinic, {amount} kronor. The blank invoices are on top of your PC.",
+				"task": "Invoice the clinic for the copy",
+				"where": "Click the blank invoices on top of your PC. Check the one for Eva, then post it. {amount} kr, as you told Eva."
+			},
+			"alone_ask": {
+				"say": "There's a mail from Eva. She's read the contract for the X-ray computer, and she wants to know something.",
+				"ask": "Your PC, Mail, Eva. Read it and answer her.",
+				"task": "Answer Eva",
+				"where": "Click your monitor to sit down. Open the new mail from Eva and send her the answer."
+			},
+			"alone_parts": {
+				"say": "Before you order anything, look at our drawing of the clinic. It's on the wall over my table. {has}",
+				"ask": "You need something that can stand between the X-ray computer and the others and let through one port. Is there anything in there that can? If not, the price list on the bench in the garage shows what you can have sent there.",
+				"task": "Decide what to bring to the clinic",
+				"where": "Drawing over Jocke's table, price list on the bench. Order anything missing, then use the calendar until {date}.",
+				"office_say": "Before you order anything, look at our drawing of the clinic. It's on the long wall in our office. {has}",
+				"office_where": "Drawing on the office's long wall, price list in the garage. Order anything missing, then use the calendar until {date}.",
+				"has_r8": "The R8 is in there already, and it can have several networks.",
+				"has_r5": "There's one router in the cupboard, and we still have our old R5.",
+				"has_none": "There's one router in the cupboard, and it has a single network inside.",
+				"money_say": "There's {money} kronor in the account, and an R5 costs {r5_price}. Order it anyway. I'll pay for it, and you pay me when Eva has paid."
+			},
+			"alone_make": {
+				"say": "The treatment room fetches the pictures on TCP 104. That has to work. Nothing else in the building should get through to the X-ray computer. How you do it is up to you.",
+				"ask": "The X-ray computer needs a network of its own, behind a router that decides what gets through. Start with that. When it's done you try it from each computer.",
+				"plain_box": "Start with what's on the floor of the cupboard, and unpack it. The X-ray computer has to stand on the other side of a router, so that the router decides what gets through.",
+				"plain_box_r8": "Start with the R8 on the floor of the cupboard, and put it in place of the clinic's own router. It can have several networks, so the X-ray computer can get one of its own.",
+				"plain_none": "Something has to stand between the X-ray computer and the others and let through one port. An R5 is enough. If you haven't got one here, the price list is on the bench in the garage.",
+				"plain_taken": "The R5 in there already has a job, and there's only room for one. Order an R8. It can have several networks, so the X-ray computer can get one of its own. The price list is on the bench in the garage.",
+				"plain_net": "The X-ray computer needs a network of its own. You make it on the page Networks on {router}. Then move the X-ray computer's cable from the switch to a port on the router that belongs to that network.",
+				"plain_net_vlan": "The X-ray computer needs a network of its own. You make it on the page Networks on {router}, on the cable to the switch, with a VLAN tag. On the S24V, put the X-ray computer's port in the VLAN with the same number, and let the port to the router carry it too.",
+				"plain_net_address": "Give the X-ray computer an address in its new network, with the router's address there as gateway. The picture program in the treatment room then has to ask the new address.",
+				"plain_net_open": "Now the router decides what gets through. On the page Networks, let the clinic's network reach only TCP 104 in the X-ray computer's network. The other networks may reach nothing there.",
+				"plain_front": "The cables in the cupboard come first. Move the X-ray computer's cable from the switch to a LAN port on {front}. Then run a cable from the switch to INTERNET on {front}. Now {front} stands between it and the others.",
+				"plain_front_address": "On the page Internet, {front} needs a free address in the clinic's network. Inside, it needs a network that nobody else in there uses. Give the X-ray computer an address in that one, with {front} as gateway.",
+				"plain_front_open": "On {front}, open From outside and make one rule: TCP 104 to the X-ray computer, with the treatment room's address as the source. The picture program in the treatment room then has to ask the address {front} has in the clinic's network.",
+				"plain_test": "Then sit down at one computer at a time and try it. Ask the X-ray computer on TCP 104 and 5900, and ping it as well. Only the pictures, on 104, should get through.",
+				"plain_front_test": "Then sit down at one computer at a time and try it. The address to try is the one {front} has in the clinic's network, not the X-ray computer's own. Ask it on TCP 104 and 5900. Only the treatment room should get through, and only on 104.",
+				"task": "Shut the X-ray computer in",
+				"where": "The treatment room has to get the pictures on TCP 104. Nothing else may reach the X-ray computer. Tell Birgitta before you unplug anything.",
+				"box_where": "What you ordered is on the floor of the cupboard in the passage. Unpack it. Tell Birgitta before you unplug anything.",
+				"paused_where": "The treatment room has to get the pictures on TCP 104. Nothing else may get through to the X-ray computer.",
+				"box_paused_where": "What you ordered is on the floor of the cupboard in the passage. Unpack it."
+			},
+			"alone_too_much": {
+				"say": "Now Eva can't get the pictures.",
+				"ask": "Try TCP 104 from the treatment room's computer and press Why.",
+				"task": "The pictures do not open",
+				"where": "The treatment room has to reach the X-ray computer on TCP 104. Press Why to see where it stops.",
+				"address_say": "The X-ray computer isn't at {old_ip} any more. The program in the treatment room still asks for the pictures there.",
+				"address_ask": "Sit down in the treatment room. In the picture program you can type in which address it should ask.",
+				"address_where": "In the picture program on the treatment room's computer, change the address from {old_ip} to {new_ip}."
+			},
+			"alone_too_little": {
+				"say": "Eva has her pictures. But {from} still gets through to the X-ray computer: {ports}.",
+				"ask": "Try it from {from} and press Why. Look at what lets it through.",
+				"task": "Something still gets in",
+				"where": "This still gets from {from} to the X-ray computer: {ports}. Press Why to see the way.",
+				"shut_say": "Nobody else in the building gets through to the X-ray computer now.",
+				"shut_ask": "That way in is closed. Now check that the treatment room still gets the pictures, on TCP 104.",
+				"shut_task": "Nobody else gets in now",
+				"shut_where": "That way in is closed. Now check that the treatment room still gets the pictures, on TCP 104.",
+				"treat_say": "Eva has her pictures. But the treatment room's computer gets through with more than that: {ports}. It only needs TCP 104.",
+				"treat_ask": "Look at what the treatment room is allowed to do. It should be one port.",
+				"treat_where": "The treatment room's computer needs TCP 104 and nothing more. This gets through as well: {ports}.",
+				"silent_say": "No answer comes back to {from}, and that looks good. But press Why. What it sends still arrives.",
+				"silent_ask": "It has to be stopped before it gets to the X-ray computer. Press Why and see what lets it through.",
+				"silent_where": "{from_start} still reaches the X-ray computer: {ports}. Press Why to see the way.",
+				"guest_say": "Eva has her pictures. But {from} still gets through to the X-ray computer: {ports}.",
+				"guest_ask": "{why}",
+				"guest_where": "{from_start} still reaches the X-ray computer through {through}: {ports}.",
+				"wireless_say": "Eva has her pictures. But the X-ray computer is on the same network as the wireless box. The patients use its wireless, so their computers still get through.",
+				"wireless_ask": "The wireless box can't keep its wireless apart from what is plugged into it. The X-ray computer has to stand behind another router.",
+				"wireless_where": "The patients' wireless and the X-ray computer are on the same network. Put another router in front of the X-ray computer.",
+				"cable_say": "{from_start} and the X-ray computer are still plugged into the same network. They get no answer from each other now, because the addresses don't match. Anybody who types in an address that does match gets in.",
+				"cable_ask": "Follow the cable from the X-ray computer. See what else is on the same switch, in the same network.",
+				"cable_where": "Between {from} and the X-ray computer there has to be a router that decides what gets through."
+			},
+			"alone_street": {
+				"say": "Nobody in the building gets through to it now. But from the internet there's still a way in, through {router}.",
+				"ask": "Look at the page From outside on {router}. Stellan is finished, so he doesn't need his way in any more.",
+				"task": "Close the way in from the internet",
+				"where": "The X-ray computer can still be reached from the internet. Take away its rule on {router}, under From outside."
+			},
+			"alone_left": {
+				"say": "The X-ray computer is shut in. But this has stopped working: {things}.",
+				"ask": "Get this back: {things}. Look at the last cable or setting you changed.",
+				"task": "Something else has stopped working",
+				"where": "Not working now: {things}. Look at what you changed last, or press Why."
+			},
+			"alone_show": {
+				"say": "Only the pictures get through now. Let them try everything before you go.",
+				"ask": "Talk to Birgitta. She tries things one at a time.",
+				"task": "Let Birgitta try everything",
+				"where": "Click Birgitta and tell her that you are finished."
+			},
+			"alone_bill": {
+				"say": "Write the invoice for the clinic. {amount} kronor, as you wrote to Eva.",
+				"ask": "Write the invoice for the X-ray computer, {amount} kronor. The blank invoices are on top of your PC.",
+				"task": "Invoice the clinic for the job",
+				"where": "Click the blank invoices on top of your PC. Check the one for Eva, then post it. {amount} kr, as in your mail to Eva."
+			},
+			"papers": {
+				"say": "There are three papers on the hooks at our office. One is from the school, one is from the sawmill, and one is about an old rule for Tomas.",
+				"ask": "Drive to the office and read them. There's time for all three today, so you only have to decide where to begin.",
+				"task": "Read the papers on the hooks",
+				"where": "Click the garage door, then click our office on the map. The papers hang on the hooks by the door.",
+				"two_say": "There are two papers on the hooks at our office: {places}.",
+				"two_ask": "Drive to the office and read them. There's time for both today, so you only have to decide where to begin.",
+				"send_where": "Click the garage door, then our office on the map. The papers hang by the door. {who} can take the school or the sawmill.",
+				"one_say": "There's a paper on the hooks at our office. It's from {places}.",
+				"one_ask": "Drive to the office and read it.",
+				"one_where": "Click the garage door, then click our office on the map. The paper hangs on the hooks by the door."
+			},
+			"paper_school": {
+				"say": "Somebody has been in the settings. Get the front row back on the internet first. After that, see to it that nobody in that room can do it again.",
+				"ask": "Sit down at a computer in the front row and look at its address. Then look at the page called Inside on {box}.",
+				"hints": [
+					"Sit down at a computer in the front row and look at its address. Then look at the page called Inside on {box}.",
+					"Compare what it hands out now with what it handed out before: {before_first} to {before_last}. Then ask Agneta how somebody could get in to the page.",
+					"Hand out {before_first} to {before_last} again, and let one of the computers in the front row ask for an address again. Then either give the box a password of its own, or give the computer room a network that can't reach the page. Either one is enough."
+				],
+				"task": "Put the school's box right",
+				"where": "Give the front row working addresses, and keep the pupils out of the settings. The box is in the grey cabinet.",
+				"again_say": "All sixteen are on the internet. But anybody in that room can still open the box's page and log in.",
+				"again_ask": "Ask Agneta how somebody could get in to the page.",
+				"again_where": "The page called Inside on {box} says who can open it, and with which password. The pupils must not get in there any more.",
+				"renew_say": "The box has addresses to hand out again, but the computers that got none before haven't asked since. Let one of them ask again, and the rest will follow.",
+				"renew_ask": "Sit down at one of the computers without an address and let it ask again.",
+				"renew_task": "Let one of the computers ask again",
+				"renew_where": "Click the computer marked {asks}. Press \"Ask again\" in the network settings, or type ipconfig /renew in the command prompt.",
+				"renew_any_where": "Click any computer that has no address. Press \"Ask again\" in the network settings, or type ipconfig /renew in the command prompt.",
+				"more_say": "Somebody has been in the settings, and it's not only the front row any more. {off_say} Get them back first. After that, see to it that nobody in that room can do it again.",
+				"more_where": "{off_where} Keep the pupils out of the settings. The box is in the grey cabinet.",
+				"typed_ask": "Sit down at a computer in the front row and open Network settings. Then do the same in the row behind, and compare.",
+				"typed_hints": [
+					"Sit down at a computer in the front row and open Network settings. Then do the same in the row behind, and compare.",
+					"Look at the gateway. In the front row it's {odd_first}, and nothing in there has that address. Then ask Agneta how somebody could get in to the box's page.",
+					"Type in the same gateway in the front row as the others have. Then either give the box a password of its own, or give the computer room a network that can't reach the page. Either one is enough."
+				]
+			},
+			"paper_mill": {
+				"say": "Read what it says in the yellow box before you do anything about it.",
+				"ask": "Go to the saw house, at the far end of the yard, past the red shed. Sit down at the computer there and read the yellow box.",
+				"task": "Get rid of the yellow box in the saw house",
+				"where": "The saw house is at the far end of the yard, past the red shed. Read the yellow box on the computer there.",
+				"restart_say": "It's installed. Now it wants to be restarted, and until then the box stays where it is.",
+				"restart_ask": "Restart the computer in the saw house.",
+				"restart_where": "Sit down at the computer in the saw house and press Restart in the yellow box. It takes a few minutes.",
+				"online_say": "It can't fetch the update. Press Why and see how far it gets.",
+				"online_ask": "The update comes from the internet. See if the computer in the saw house gets out.",
+				"online_where": "The computer in the saw house has to reach the internet to fetch the update. Press Why to see where it stops."
+			},
+			"paper_tomas": {
+				"say": "The rule for Tomas's old program is still in our router. Ask him before you take it away.",
+				"ask": "Call Tomas. You do it from his paper, on the hooks at our office.",
+				"task": "Ask Tomas about the old way in",
+				"where": "Click the paper on the hook and call Tomas.",
+				"rang_say": "Tomas doesn't use his old way in any more, so the rule can go.",
+				"rang_ask": "In the router in the garage, under From outside, take away the rule for {tomas_home}, port {old_port}. He uses port {port}, so leave that one.",
+				"rang_where": "In the garage, open From outside in the router. Take away the rule for {tomas_home}, port {old_port}. Keep port {port}.",
+				"rang_task": "Take away Tomas's old rule"
+			},
+			"papers_left": {
+				"say": "That one's done. There's more on the hooks.",
+				"ask": "This is left: {places}. There's time for it today.",
+				"task": "Go on with the next job",
+				"where": "Left today: {places}. Click the way out and pick the next place on the map.",
+				"mill_where": "Left today: {places}. Click your car and pick the next place on the map.",
+				"call_say": "Now there's only Tomas's old rule left for you.",
+				"call_ask": "Only Tomas's old rule is left. Drive to our office and call him from his paper on the hooks.",
+				"call_task": "Call Tomas about his old rule",
+				"call_where": "Tomas's old rule is left. Drive to our office, click his paper on the hooks and call him.",
+				"mill_call_where": "Tomas's old rule is left. Walk back past the red shed to your car, drive to our office and call him from his paper on the hooks.",
+				"mill_rang_where": "Tomas's old rule is left. Walk back past the red shed to your car, drive to the garage and open From outside in the router.",
+				"rang_say": "Now there's only Tomas's old rule left for you.",
+				"rang_ask": "Drive to the garage and take away Tomas's old rule. It's in the router, under From outside.",
+				"rang_task": "Take away Tomas's old rule",
+				"rang_where": "Tomas's old rule is left. Drive to the garage and open From outside in the router.",
+				"begin_say": "It doesn't matter which one you take first.",
+				"begin_ask": "These are waiting: {places}. There's time for all of it today.",
+				"begin_task": "Choose where to begin",
+				"begin_where": "Waiting today: {places}. {how}"
+			},
+			"papers_done": {
+				"say": "The hooks are empty. The school, the sawmill and Tomas are all sorted.",
+				"ask": "Drive back to the garage and go home.",
+				"task": "Go home",
+				"where": "Drive to the garage, click the wall calendar and go home.",
+				"home_ask": "There's nothing left to do today. Go home.",
+				"home_where": "Click the wall calendar and go home."
+			},
+			"papers_sent": {
+				"say": "{who} has the paper now. There's nothing more for you to do about it today.",
+				"ask": "Go home. {who} goes to {place} on {go_date}, and tells you the same day how it went.",
+				"task": "{who} is taking care of it",
+				"where": "{who} goes to {place} on {go_date}. Click the wall calendar and go home."
+			},
+			"paper_missed": {
+				"say": "Tomas has written. There was no copy last night.",
+				"ask": "Read his mail, then look at his rules in the router. The one for TCP {port} has to be there.",
+				"task": "Let Tomas's copy in again",
+				"where": "In the garage, open From outside in the router. Tomas needs a rule for TCP {port}, from {tomas_home} to {tomas_ip}."
+			}
+		},
+		"waits": {
+			"care_phone": "The phone in the garage is ringing.",
+			"xray_bill": "The invoice to Eva isn't written yet. The blank invoices are on top of your PC in the garage.",
+			"log_read": "Jocke has something to show you in the garage.",
+			"log_micke_shut": "Micke has written to you. His mail and the router are both in the garage.",
+			"copy_mail": "Birgitta has written to you. Her mail is on your PC in the garage.",
+			"copy_parts": "The clinic's copy needs something that isn't ordered yet. The price list is on the bench in the garage.",
+			"copy_bill": "The invoice to Eva isn't written yet. The blank invoices are on top of your PC in the garage.",
+			"alone_ask": "Eva has written to you. You answer her from your PC in the garage.",
+			"alone_bill": "The invoice to Eva isn't written yet. The blank invoices are on top of your PC in the garage.",
+			"papers": "There are papers on the hooks at our office.",
+			"paper_missed": "Tomas has written to you. His mail and the router are both in the garage."
+		},
+		"remarks": {
+			"ring_tomas": "Tomas. Two o'clock, every night. That's his copy.",
+			"ring_micke": "That's Micke's address, {n} times close together, and let in every time. The router doesn't see what he does after that. Ask him.",
+			"ring_micke_work": "192.0.2.46. I don't know whose that is, but it only wants to get to Micke's machine. Call him and ask.",
+			"ring_stranger": "{stranger_ip}. I don't know that one either. Look at the ports it asks for, one after the other, and how long it takes over each.",
+			"ring_second": "First it tries {wan}, and then {second}. So it doesn't know who we are. It takes the numbers in order.",
+			"ring_stopped": "Not one of its lines says let in. It didn't get to see anything of ours.",
+			"ring_stopped_here": "That one didn't get in. Look at the rest of its lines before you put the pen down.",
+			"ring_web": "Port 80, let in. That's a page anybody may read, so that's how it should be.",
+			"ring_let_in": "Port {port}, let in. That's rule {no}, and it's for anybody. This one leads to {machine}. From there it can try as many passwords as it likes.",
+			"ring_server_page": "Port 443, let in. That's the page where our server is run. Rule {no} is for anybody, and I've said what I think about that.",
+			"ring_nobody": "That's just somebody reading {who}'s page. You can leave that one.",
+			"micke_two_rules": "One for his home and one for the welding shop. Nobody else gets as far as his password now.",
+			"copy_same_disk": "That disk is plugged in to the same computer all day.",
+			"copy_open": "The rule for the clinic's copy is for anybody. The copy itself only comes from {clinic_ip}.",
+			"alone_out": "Now the others can't get at the X-ray computer. It can still start talking to them, if it wants to. Nobody has asked us to change that, so it's up to you.",
+			"alone_street": "It's shut in from the inside. From the street you can still walk straight up to it."
+		},
+		"notes": {
+			"xray_rule": "Source: {stellan}\nPort: TCP 5900\nDestination: {xray_ip}",
+			"xray_rule_two": "on {outer}\nSource: {stellan}\nPort: TCP 5900\nDestination: {inner_ip}\n\non {inner}\nSource: {stellan}\nPort: TCP 5900\nDestination: {xray_ip}",
+			"xray_rule_last": "on {last_router}\nSource: {stellan}\nPort: TCP 5900\nDestination: {xray_ip}",
+			"xray_no_way_back_read": "X-ray computer\nGateway: {gateway}",
+			"copy_door": "allow TCP {port}\nfrom {clinic_ip}\nto {machine}\nport 22",
+			"copy_label": "{firm}\n{phone}",
+			"alone_make": "pictures\nTCP 104\nX-ray computer\n{xray_ip}",
+			"paper_school": "handed out before\n{before_first}\nto {before_last}",
+			"paper_tomas_rang": "take away\n{tomas_home}\nport {old_port}\nkeep\nport {port}"
+		},
+		"bills": {
+			"say": "There are {bill_count} invoices to write to the clinic: {bills}.",
+			"ask": "Write {bill_count} invoices to Eva: {bills}. The blank invoices are on top of your PC.",
+			"task": "Write {bill_count} invoices to the clinic",
+			"where": "Click the blank invoices on top of your PC. There are {bill_count} for Eva: {bills}. Post one, then press Newer for the next.",
+			"one": "{amount} kr for {what}",
+			"counts": ["no", "one", "two", "three", "four"],
+			"visit": "the visit",
+			"copy": "the copy",
+			"alone": "the X-ray computer",
+			"night": "the night"
+		},
+		"names": {
+			"ask_stellan": "ask Stellan",
+			"s_box": "the box in the cabinet",
+			"s_r8": "the R8 in the cabinet",
+			"disk1": "a disk that stays in the computer",
+			"disk2": "two disks that take turns",
+			"disk_usb": "the disk",
+			"disk_usb_2": "the two disks",
+			"viktor": "Viktor's disk",
+			"copy_treat": "a copy on the treatment room's computer",
+			"copy_one": "a copy on our server that keeps one night",
+			"copy_many": "a copy on our server that keeps fourteen nights",
+			"shared": "TCP 445 (shared files)",
+			"screen": "TCP 5900 (its screen)",
+			"pictures_port": "TCP 104 (the pictures)",
+			"ping": "ping",
+			"to_treat": "the treatment room's computer",
+			"to_disk": "the disk",
+			"to_machine": "the machine on our server",
+			"k_guest": "a patient's computer",
+			"care_school": "the school",
+			"care_mill": "the sawmill",
+			"care_tomas": "Tomas's old rule",
+			"how": "Click the way out and pick the place on the map.",
+			"off_say": "{n} of the sixteen have no internet.",
+			"off_say_all": "Not one of the sixteen has internet.",
+			"off_where": "{n} of the sixteen computers need working addresses.",
+			"off_where_all": "All sixteen computers need working addresses.",
+			"how_ring": "You call Tomas from his paper, and drive to the others from the map.",
+			"how_rang": "Pick a place on the map. Tomas's rule is in the garage."
+		}
+	}
+}

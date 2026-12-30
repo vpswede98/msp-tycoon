@@ -1,0 +1,62 @@
+{
+	"id": "wall_sockets",
+	"title": "Wall sockets and the panel in the cupboard",
+	"in_game": "A network socket in a wall is only the end of a cable. The other end is in the cupboard, on a strip of sockets called a patch panel. Socket 3 in the panel leads to socket 3 in the room, and nowhere else. The panel is not a switch. It has no power, no lamps and no settings, and it does not join its sockets to each other.\n\nSo a wall socket is dead until somebody connects it at both ends. In the cupboard, a short cable goes from the panel to a port on the switch or the router. In the room, a short cable goes from the wall to the machine.\n\nThe numbers do not have to match. Wall socket 3 can sit in port 9 on the switch, and it is port 9 that decides which network the room gets. To follow a cable, read the number on the wall, find the same number on the panel, and see where the short cable goes. If a room gets no link, check all three cables: the one in the room, the one in the wall and the one in the cupboard.\n\nA list on the cupboard door helps only as long as somebody keeps it up to date. Rooms change names. Numbers do not, so trust the numbers.",
+	"cisco": {
+		"text": "The switch cannot see the panel. It only knows its own ports. But you can write on each port where it leads, and you can ask what it hears there. LLDP is a way for network boxes to tell their neighbours who they are. On the Cisco switch in this example it is off until you turn it on, and the box at the other end must use it too.",
+		"commands": [
+			{
+				"cmd": "lldp run",
+				"does": "Turns LLDP on for the switch. It is given in global configuration mode. On some switches each port must be told as well."
+			},
+			{
+				"cmd": "interface GigabitEthernet0/9",
+				"does": "Picks the port to work on."
+			},
+			{
+				"cmd": "description Wall 3, reception",
+				"does": "Writes a note on the port. It changes nothing else."
+			},
+			{
+				"cmd": "end",
+				"does": "Leaves the settings mode. The show commands are given outside it."
+			},
+			{
+				"cmd": "show interfaces GigabitEthernet0/9 description",
+				"does": "Shows whether the port is up, and the note."
+			},
+			{
+				"cmd": "show mac address-table interface GigabitEthernet0/9",
+				"does": "Lists the hardware addresses heard on that port. Several addresses can mean that there is another switch in the room."
+			},
+			{
+				"cmd": "show lldp neighbors",
+				"does": "Lists the neighbours that have told who they are, and on which port."
+			}
+		]
+	},
+	"linux": {
+		"text": "With a Linux laptop you can go to a wall socket, plug in, and find out where it leads. For the last line, the program lldpd must be running on the laptop, and the switch must use LLDP.",
+		"commands": [
+			{
+				"cmd": "ethtool eth0",
+				"does": "Shows the settings of the network port."
+			},
+			{
+				"cmd": "ethtool -p eth0 10",
+				"does": "Makes a lamp on the laptop's own network port blink for ten seconds, on ports that can do it. It helps when a machine has several ports that look the same."
+			},
+			{
+				"cmd": "lldpcli show neighbors",
+				"does": "Shows the switch at the other end, if it tells who it is."
+			}
+		]
+	},
+	"left_out": "In the game the cables in the wall are always whole and always numbered in the same way at both ends. In real life neither is certain. A cable can be damaged, or have no number at all. Then you use a small sender that you connect at one end, and a probe that finds the signal at the other. There is also a tester that tells you which socket you have reached.\n\nInside a house the game does not count the length of the cables. The usual limit is 90 metres for the cable in the wall, and 100 metres in all with the short cables at both ends. Every socket should have a label that says where in the cupboard it ends, and the same should be written in a list.",
+	"read_more": [
+		{
+			"title": "Fluke Networks: ways to find out where a cable goes",
+			"url": "https://www.flukenetworks.com/blog/cabling-chronicles/best-cable-tracking"
+		}
+	]
+}

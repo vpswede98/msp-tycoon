@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://game/materials/shaders/wood.gdshader" id="1"]
+
+[resource]
+resource_name = "AucBirch"
+shader = ExtResource("1")
+shader_parameter/base = Color(0.7490, 0.6431, 0.4784, 1)
+shader_parameter/roughness = 0.4
+shader_parameter/grain = Color(0.6392, 0.5255, 0.3529, 1)
+shader_parameter/varnish = 0.5

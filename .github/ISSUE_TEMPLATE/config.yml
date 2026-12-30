@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Open Tasks & Good First Issues
+    url: https://github.com/vpswede98/msp-tycoon/blob/main/docs/TASKS.md
+    about: Browse concrete Small, Medium, and Major tasks ready to claim.
+  - name: Game Progression & Contributor Roadmap
+    url: https://github.com/vpswede98/msp-tycoon/blob/main/docs/GAME_PROGRESSION.md
+    about: Read the full Chapters 1–5 roadmap and Chapter 2d / Chapter 3 plans.
+  - name: Contributing & Architecture Guide
+    url: https://github.com/vpswede98/msp-tycoon/blob/main/CONTRIBUTING.md
+    about: 5-minute Godot 4.8 setup, codebase map, and how commands & tests work.

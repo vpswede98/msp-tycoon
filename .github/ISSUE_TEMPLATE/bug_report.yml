@@ -1,0 +1,29 @@
+name: Bug report
+description: Report a crash, broken behaviour, or wrong game state.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: game_date
+    attributes:
+      label: Date in the game (and place)
+      placeholder: "e.g. Monday 13 October, at the dentist's clinic"
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What were you doing, what did you expect, and what happened instead?
+      placeholder: "Describe the steps in plain words."
+    validations:
+      required: true
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Screenshot and save file (optional, very helpful)
+      description: |
+        Drag a screenshot and your `save.json` into this box (zip `save.json` if GitHub refuses `.json`).
+        On Windows, paste `%APPDATA%\Godot\app_userdata\MSP-Tycoon\` into a folder address bar to find `save.json`.
+  - type: input
+    id: version
+    attributes:
+      label: Build or download version
+      placeholder: "e.g. latest download from msp-tycoon.com, or git commit hash"
