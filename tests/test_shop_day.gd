@@ -243,6 +243,7 @@ func test_somebody_notices() -> void:
 	Care.forced_c2 = 1
 	Care.forced_c3 = 1
 	h._sim.firm.care.began = 1
+	Care.open_net(h._sim)      # who is out there once it has begun: see Care.begin()
 	h._sim.firm.care.stage = Care.LAMP
 	h._sim.firm.care.lamp = Care.blank_lamp()
 	h._sim.firm.care.lamp["hangs"] = true
@@ -267,6 +268,46 @@ func test_nobody_goes_there() -> void:
 	does(h, ShopDriveCommand.new("table"))
 	works(h, "wait", "you", "hour")
 	equal((day(h)["orders"] as Array).size(), 1, "somebody buys something at 10:25")
+
+
+## Nobody drives there at all. The second time Jocke goes there by himself: the work is done as on any other second day, it is paid, and nobody is asked again.
+func test_nobody_goes_there_on_either_day() -> void:
+	for who: String in ["malin", "nobody"]:
+		var h: GameHost = shop(who)
+		var events: Array = does(h, EndDayCommand.new())["events"]
+		equal([day(h)["stage"], day(h)["missed"]], ["today", 1], who + ": he expects us the next day")
+		var last: int = h._sim.firm.day
+		events.append_array(does(h, EndDayCommand.new())["events"])
+		equal([day(h)["stage"], day(h)["missed"]], ["over", 2], who + ": and never a third")
+		equal(faults(h).filter(func(id: String) -> bool: return id != "notice"), [], who + ": Jocke has done all of it")
+		equal(order(h, "rolf").get("where", ""), "new", who + ": and Rolf has bought his barometer")
+		orders_are_right(h, who)
+		check(not Guide.step(h.get_state()).begins_with("shop_"), who + ": nobody is brought back for what is over: " + Guide.step(h.get_state()))
+		# Past two bill days: it is paid on the first of them.
+		for _evening: int in 60:
+			if h._sim.firm.day > GameDate.day_of(2009, 3, 25):
+				break
+			events.append_array(does(h, EndDayCommand.new())["events"])
+		var told: Array = events.filter(func(event: Dictionary) -> bool: return str(event["type"]) == "shop_jocke")
+		equal(told.map(func(event: Dictionary) -> Array: return [event["day"], event["amount"]]), [[last + 1, 4800]], who + ": it is told once, the day after")
+		equal(events.filter(func(event: Dictionary) -> bool: return str(event["type"]) == "shop_paid").map(func(event: Dictionary) -> int: return int(event["amount"])), [4800], who + ": and paid once")
+		equal(events.filter(func(event: Dictionary) -> bool: return str(event["type"]) == "shop_again").size(), 1, who + ": we were asked once more")
+
+
+## Until 1 January 2027 he asked for ever, so a save can hold any number of days nobody came.
+func test_a_save_from_when_he_asked_for_ever() -> void:
+	for missed: int in [1, 3, 5]:
+		for stage: String in ["today", "waiting"]:
+			var h: GameHost = shop()
+			day(h)["missed"] = missed
+			if stage == "waiting":
+				day(h).merge({"stage": stage, "day": h._sim.firm.day + 1}, true)
+			h = reloaded(h)
+			for _day: int in 3:
+				if ShopDay.is_over(h._sim.firm):
+					break
+				does(h, EndDayCommand.new())
+			equal(day(h)["stage"], "over", "%d days, %s: it comes to an end" % [missed, stage])
 
 
 func test_nothing_is_done_and_jocke_does_it() -> void:

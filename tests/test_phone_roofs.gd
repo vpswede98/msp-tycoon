@@ -11,7 +11,7 @@ func _notification(what: int) -> void:
 			one.forced = -1
 
 
-## The road stands, and the garage has a way for everything else that counts as 10. `before` is whether it was there when the letter came.
+## The road stands, and the garage has a way for everything else that counts as 10, which the servers' network may use. `before` is whether it was there when the letter came.
 func _with_a_road(first: String = "homes", before: bool = true) -> GameHost:
 	var key: String = "phone_roofs_%s_%s" % [first, before]
 	if not _kept.has(key):
@@ -29,6 +29,10 @@ func _with_a_road(first: String = "homes", before: bool = true) -> GameHost:
 		if str(h.get_state()["devices"]["router5"]["wan"]["mode"] if h.get_state()["devices"]["router5"].has("wan") else "") != "auto":
 			does(h, SetInternetCommand.new("router5", "auto"))
 		does(h, SetRouteCommand.new("router5", 0, "0.0.0.0", "0.0.0.0", str(its_road["our_ip"]), 10))
+		# Jocke has let nothing start from the customers' machines towards the office, so the route alone is no way out for the server.
+		equal(PhoneWeek.gets_out_without_the_line(h._sim), false, "the route is there, and the router stops the servers' network")
+		does(h, SetReachCommand.new("router5", RoofWay.server_net(h._sim).id, RoofWay.their_net(h._sim).id, true))
+		equal(PhoneWeek.gets_out_without_the_line(h._sim), true, "the server gets out through the office with the street dark")
 		_kept[key] = JSON.stringify(h.to_save())
 	spring_opened()
 	Routes.forced = 1

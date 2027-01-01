@@ -294,7 +294,8 @@ func _follow(h: GameHost, label: String) -> void:
 ## Her page, for Per and for somebody nobody knows.
 func _page_works(h: GameHost, label: String) -> void:
 	equal(Tries.stopped_at_door(h._sim, Customers.INGEGERD), {}, label + ": her page from Per's home")
-	equal(connects(h, "net:unknown", Guide.name_leads_to(h.get_state(), Customers.INGEGERD), 8080)["code"], "OK", label + ": and from anywhere")
+	# Whoever is out there is no computer of ours, so it is asked of the network and not as a command.
+	equal(h._sim.connect_port(str(h._sim.firm.customers.value("unknown_visitor")), Ip.parse(Guide.name_leads_to(h.get_state(), Customers.INGEGERD)), 8080)["code"], "OK", label + ": and from anywhere")
 
 
 ## The bills first, and Per after that.
@@ -374,7 +375,7 @@ func _card(h: GameHost, events: Array, says: String) -> void:
 ## He has a way in already, or his aunt is no customer: then nobody asks for one, and the evening is as it was.
 func test_when_there_is_nothing_to_ask_for() -> void:
 	with_per = true
-	var h: GameHost = owes(func(it: GameHost) -> void: does(it, AddRuleCommand.new("router5", _way_in(it))))
+	var h: GameHost = owes(func(it: GameHost) -> void: _lets_in(it))
 	equal([_per(h), Guide.step(h.get_state())], [{}, "bill_decide"], "he can do it himself")
 	h = owes(func(it: GameHost) -> void: it._sim.delete_machine(PerDoor.machine(it._sim).id))
 	equal(_per(h), {}, "she has no machine, so there is nothing to let him in to")

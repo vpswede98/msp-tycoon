@@ -99,6 +99,8 @@ static func waiting(firm: Firm) -> Array[Dictionary]:
 		out.append({"day": GameDate.working_day_from(maxi(firm.day + 1, Bill.date("solveig"))), "text": str(texts["solveig"]), "unforeseen": true})
 	elif str(its["wife"]) == "calls":
 		out.append({"day": GameDate.working_day_from(firm.day + 1), "text": str(texts["solveig"]), "unforeseen": true})
+		if int(its["wife_tries"]) + 1 >= int(Bill.value("solveig_most")):
+			out[-1]["then"] = -1  # she writes instead, and a mail is no evening of its own
 	return out
 
 

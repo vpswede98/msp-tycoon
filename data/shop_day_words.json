@@ -366,7 +366,8 @@
 			"strays": ["One order came to the old computer after we had opened. Somebody still remembered the old address.", "{count} orders came to the old computer after we had opened. Others still remembered the old address."],
 			"twice": ["One order was in both places. The shop was open while the last piece was sent.", "{count} orders were in both places. The shop was open while the last piece was sent."],
 			"papers": ["One order was only on paper when the old computer went out.", "{count} orders were only on paper when the old computer went out."],
-			"jocke": "Jocke did what was left after the second day."
+			"jocke": "Jocke did what was left after the second day.",
+			"jocke_alone": "We didn't get there on either day, so Jocke did all of it."
 		}
 	},
 	"looks": {

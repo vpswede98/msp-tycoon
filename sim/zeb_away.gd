@@ -1,6 +1,6 @@
 class_name ZebAway
 extends RefCounted
-## "Can I have the boy?": the day Zeb has an exam, a customer calls the firm and there is nobody to send. And what Zeb calls about on the 19th of December.
+## "Can I have the boy?": the day Zeb has an exam, a customer calls the firm and there is nobody to send. And what Zeb calls about when that customer has been helped.
 ##
 ## He is not on the phone from anywhere, so none of it is one of his calls in Zeb.order(). What has been done is kept in Zeb.boy and Zeb.form.
 ##

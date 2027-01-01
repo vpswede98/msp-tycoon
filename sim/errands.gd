@@ -537,6 +537,7 @@ static func left_key(firm: Firm) -> String:
 	return "%spapers_%d" % [Firm.LEFT, ",".join(firm.errands.open_papers().map(func(one: Dictionary) -> String: return str(one["id"]))).hash()]
 
 
+## "hook" is there for a paper on a hook. It is done beside whatever else there is, so it takes nobody's evening: see Bill.bag_day().
 static func waiting(firm: Firm) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var errands: Errands = firm.errands
@@ -545,11 +546,11 @@ static func waiting(firm: Firm) -> Array[Dictionary]:
 			out.append({"day": OutWork.open_day_from(firm, firm.day + 1), "text": str(file()["calendar"]["errands"])})
 		return out
 	if keeps_us(firm) and not firm.has_seen(left_key(firm)):
-		out.append({"day": firm.day + 1, "text": str(file()["calendar"]["wait"]), "told": true})
+		out.append({"day": firm.day + 1, "text": str(file()["calendar"]["wait"]), "told": true, "hook": true})
 	# The day somebody else does it stands on the paper, so the calendar never jumps past the evening before it.
 	for one: Dictionary in errands.open_papers():
 		if info(str(one["id"])).has("lost_after"):
-			out.append({"day": lost_day(one) if bool(one["warned"]) else warn_day(one), "text": str((info(str(one["id"]))["calendar"] as Dictionary)["lost" if bool(one["warned"]) else "last"]), "told": true})
+			out.append({"day": lost_day(one) if bool(one["warned"]) else warn_day(one), "text": str((info(str(one["id"]))["calendar"] as Dictionary)["lost" if bool(one["warned"]) else "last"]), "told": true, "hook": true})
 			if str(one["id"]) == PerDoor.ID and bool(one["warned"]):
 				out[-1]["then"] = -1  # the meeting is no evening of ours
 	return out

@@ -156,7 +156,8 @@ func test_our_own_is_paid_wherever_it_lies() -> void:
 		equal(got(h, h._sim.firm.day), 798, pile + ": it is paid")
 		bag(h, "owe", "hours")
 		equal(got(h, h._sim.firm.day), 798 + 900, "and two hours of the evening")
-	check(not str(heard[0]).contains("I got it today") and str(heard[1]).contains("I got it today") and str(heard[2]).contains("I got it today"), "in his own words: %s" % [heard])
+	var rule: String = "I pay a bill the day I get it"
+	check(not str(heard[0]).contains(rule) and str(heard[1]).contains(rule) and str(heard[2]).contains(rule), "in his own words: %s" % [heard])
 
 
 func test_the_hospitals_two_letters() -> void:
@@ -238,7 +239,7 @@ func test_switched_off() -> void:
 	go(h, "office")
 	for text: Dictionary in does(h, BillDoorCommand.new(""))["says"]:
 		whole(str(text["text"]))
-	check(str(does(h, BillDoorCommand.new("take"))["says"][0]["text"]).contains("calls first"), "he needs somebody who does")
+	check(str(does(h, BillDoorCommand.new("take"))["says"][0]["text"]).contains("tells me first"), "he needs somebody who does")
 	equal([got(h, h._sim.firm.day), GuideBill.step(h.get_state())], [798, "bill_on"], "exact money, and his machine goes on again")
 	machine_power(h, true)
 	equal(GuideBill.step(h.get_state()), "", "on")
@@ -303,8 +304,9 @@ func test_nobody_is_there_when_he_comes() -> void:
 	comes(h)
 	bag(h, "sit")
 	bag(h, "open", "ours_2")
-	seen = until_day(h, h._sim.firm.day + 3)
+	seen = until_day(h, h._sim.firm.day + 1)
 	check(types(seen).has("bill_comes_again"), "whoever goes home in the middle goes on another evening: %s" % [types(seen)])
+	equal(int(bill(h)["comes"]), h._sim.firm.day, "the one after, since he was here on the first")
 	go(h, "office")
 	bag(h, "sit")
 	equal(bill(h)["read"], ["ours_2"], "with what was done already")

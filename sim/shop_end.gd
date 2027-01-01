@@ -215,31 +215,37 @@ static func finish_day(sim: NetworkSim) -> void:
 	sim._settle()
 
 
-## What is so now is what the day came to. The first order through ours is Rolf's, when there is a way for it. What is wrong on the second day is done by Jocke.
+## What is so now is what the day came to. The first order through ours is Rolf's, when there is a way for it. What is wrong on the second day is done by Jocke,
+## and so is everything when nobody has come there for the second time.
 static func close(sim: NetworkSim) -> void:
 	var its: Dictionary = ShopDay.of(sim.firm)
 	var day_ends: int = int(its["day"]) * NameMemory.DAY + ShopDay.minutes("ends")
 	ShopClock.run(sim, day_ends)
-	if not bool(its["begun"]):
-		its["stage"] = ShopDay.WAITING
+	var is_absent: bool = not bool(its["begun"])
+	var is_last: bool = ShopDay.is_last_day(sim.firm)
+	if is_absent:
 		its["missed"] += 1
+	if is_absent and not is_last:
+		its["stage"] = ShopDay.WAITING
 		its["day"] = GameDate.working_day_from(int(its["day"]) + 1)
 		_home(sim)
 		return
 	if not (its["own"] as Dictionary).is_empty():
 		its["own"] = {}
 	var is_done: bool = faults(sim).is_empty()
-	if not is_done and int(its["nth"]) == 1:
+	if not is_done and not is_last:
 		its["stage"] = ShopDay.WAITING
 		its["nth"] = 2
 		its["day"] = GameDate.working_day_from(int(its["day"]) + 1)
 		_say_leave(sim, "tomorrow" if int(its["day"]) == day_ends / NameMemory.DAY + 1 else "later", day_ends)
 		_home(sim)
 		return
-	_say_leave(sim, "done" if is_done else "jocke", day_ends)
+	if not is_absent:
+		_say_leave(sim, "done" if is_done else "jocke", day_ends)
 	if not is_done:
+		its["begun"] = true
 		ShopHands.rest(sim)
-		ShopClock.cause(its, "jocke")
+		ShopClock.cause(its, "jocke_alone" if is_absent else "jocke")
 	var last: Dictionary = ShopDay.value("last")
 	var found: Dictionary = ShopClock.where(sim, ShopClock.owner_of(last), sim.name_memory.address(ShopDay.host_name(ShopClock.owner_of(last))))
 	if str(found["where"]) == "new" and not (its["orders"] as Array).any(func(one: Dictionary) -> bool: return str(one["id"]) == str(last["id"])):

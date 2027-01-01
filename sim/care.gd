@@ -419,12 +419,23 @@ static func may_bring(firm: Firm) -> bool:
 # ---------------------------------------------------------------------------
 # The days
 
-## The first day this may begin, or -1 while the school is not over with.
+## The first day this may begin, or -1 while the school is not over with. Whoever works for us has their first pay before it, and that day is known.
 static func _first_day(firm: Firm) -> int:
-	if not is_open() or firm.care.is_on() or firm.school.stage != SchoolJob.OVER or (firm.staff.works_here() and firm.staff.months == 0):
+	if not is_open() or firm.care.is_on() or firm.school.stage != SchoolJob.OVER:
 		return -1
 	var begins: Dictionary = value("begins")
-	return maxi(GameDate.day_of(int(begins["year"]), int(begins["month"]), int(begins["day"])), firm.school.day + int(begins["after_school"]))
+	var out: int = maxi(GameDate.day_of(int(begins["year"]), int(begins["month"]), int(begins["day"])), firm.school.day + int(begins["after_school"]))
+	return maxi(out, _first_pay_day(firm)) if _waits_for_pay(firm) else out
+
+
+static func _waits_for_pay(firm: Firm) -> bool:
+	return firm.staff.works_here() and firm.staff.months == 0
+
+
+## The next 25th, or the day after the last one they work here when that comes first.
+static func _first_pay_day(firm: Firm) -> int:
+	var bill: int = OutWork._bill_day_from(firm, firm.day + 1)
+	return mini(bill, maxi(firm.staff.end_day, firm.day) + 1) if firm.staff.end_day >= 0 else bill
 
 
 ## The evening that comes next, or "".
@@ -493,6 +504,8 @@ static func _fits_day(firm: Firm, evening: String, at: int) -> bool:
 
 ## True when it can come today. `joins` is for a day with something in it already: then some of them do not wait for as many days as they would otherwise.
 static func is_day_for(firm: Firm, evening: String, joins: bool = false) -> bool:
+	if evening == XRAY and _waits_for_pay(firm):
+		return false
 	var facts: Dictionary = value("evenings")[evening]
 	var from: int = _first_day(firm) if evening == XRAY else int(firm.care.done[firm.care.stage]) + int(facts["after"])
 	if joins and facts.has("joins"):

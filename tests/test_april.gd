@@ -25,6 +25,17 @@ func test_it_comes_on_the_first_of_april() -> void:
 		equal(event["for"], its(h)["other"]["name"], "the card says from whom")
 
 
+## Nobody ever drives to Barometerboden. The spring goes on all the same.
+func test_the_letter_comes_although_nobody_went_there() -> void:
+	drives = false
+	for who: String in ["malin", "nobody"]:
+		var h: GameHost = came("shop", who)
+		letter(h)
+		equal([firm(h)["date"]["text"], _other(h).get("who", "")], ["Wednesday 1 April", "homes"], who)
+		equal([ShopDay.of(sim(h).firm)["missed"], ShopDay.is_over(sim(h).firm)], [2, true], who + ": he expected us on two days")
+	drives = true
+
+
 func test_without_anybody_big_the_homes_write() -> void:
 	var h: GameHost = came("")
 	letter(h)
@@ -117,6 +128,7 @@ func test_micke_calls_about_the_race() -> void:
 		RaceDay.forced = 1
 		Rings.forced = 1      # without anything that can go round there is no race day
 		var h: GameHost = came()
+		pays(h)
 		letter(h)
 		does(h, NoteSeenCommand.new(OwnPay.page_key(int((firm(h)["months"] as Array)[-1]["day"]))))      # March's page
 		answers(h, "no")
@@ -127,7 +139,7 @@ func test_micke_calls_about_the_race() -> void:
 		same(reloaded(h).get_state(), h.get_state(), "in the middle of the call")
 		_filled(calls_up(h, "micke", line), line)
 		equal(_other(h)["race"], line.trim_prefix("race_"), "and RaceDay has been told")
-		equal(_step(h), "race_order" if line == "race_yes" else "", "and then it is about the cable, or nothing more")
+		equal([_step(h), GuideRace.step(h.get_state())], ["", "race_order" if line == "race_yes" else ""], "and then it is about the cable, or nothing more")
 		equal(firm(h)["race"]["state"], RaceDay.TOLD if line == "race_yes" else RaceDay.NO, "the Saturday is agreed, or it is not")
 
 

@@ -1,6 +1,9 @@
 extends "res://tests/case_spring.gd"
 ## Base for the tests of the own pay, 1 April and the last 25th. came(first, who) gives a host in the days after January with it decided who got us first and who works
-## here. Nobody does anything at the first home, since that day has its own tests: Jocke puts it right. to_day() goes home until a day, and letter() until the one of 1 April.
+## here. Nobody does anything at the first home or at Barometerboden, since those days have their own tests: Jocke puts it right. to_day() goes home until a day, and letter() until the one of 1 April.
+
+## Whether anybody goes to Barometerboden on the days we are expected there.
+var drives: bool = true
 
 const RIGHT: Dictionary = {"homes": [24000, 8700], "shop": [9500, 6200]}
 
@@ -34,7 +37,7 @@ func came(first: String = "homes", who: String = "malin", money: int = 28000) ->
 	return h
 
 
-## Home until that day. The first of the homes is done on the way there.
+## Home until that day. The first of the homes, or Barometerboden, is done on the way there.
 func to_day(h: GameHost, year: int, month: int, day: int) -> void:
 	goes_on(h, func() -> bool: return sim(h).firm.day >= GameDate.day_of(year, month, day))
 
@@ -47,6 +50,9 @@ func goes_on(h: GameHost, until_when: Callable, days: int = 200) -> void:
 		if HomeDay.is_the_morning(f):
 			does(h, VisitHomeCommand.new())      # there and home again: after two days of that Jocke does the rest
 			does(h, LeaveHomeCommand.new())
+		if drives and ShopDay.is_today(f) and not bool(ShopDay.of(f)["begun"]):
+			does(h, ShopDriveCommand.new(ShopDay.TABLE))      # the same there: nobody touches anything until five, and Jocke does it on the second day
+			does(h, ShopWorkCommand.new("five", "", ShopWork.YOU))
 		last = sim(h).end_day(f.day + 1)
 	check(false, "it never comes: %s" % firm(h)["date"]["text"])
 

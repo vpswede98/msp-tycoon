@@ -17,6 +17,7 @@
 	},
 	"kept_for": [5, 60, 1440],
 	"scrap_after": 9,
+	"missed_most": 2,
 	"works": {
 		"say": {"at": "", "quarters": 0, "who": ["you"], "hows": ["12:30", "15:00", "17:00"]},
 		"out": {"at": "table", "quarters": 2, "pc": true, "who": ["you", "ours"]},

@@ -43,7 +43,7 @@ func test_what_nobody_orders_moves_the_saturday() -> void:
 	while int(firm(h)["day"]) < GameDate.day_of(2009, 1, 12):
 		does(h, EndDayCommand.new())
 		evenings.append(firm(h)["date"]["text"])
-	equal(evenings, ["Wednesday 14 January"], "home without ordering, and back on the last evening it can be ordered for the one after")
+	equal(evenings, ["Thursday 8 January", "Wednesday 14 January"], "what was left is there once more the next evening, and then it is the last evening it can be ordered for the Saturday after")
 	equal(str(roofs(h)["state"]), "ordered", "nothing was ordered, so nobody goes up on the 10th")
 	equal(roofs(h)["date"], "Saturday 17 January", "and it is the next one instead")
 	order_what_is_missing(h)

@@ -34,6 +34,9 @@ const MAY_NEED_PLAYER: PackedStringArray = ["office_ip_changed"]
 ## Something that happened can also say so itself, with "needs_player".
 
 const LEFT_AT_CLINIC := Firm.LEFT + OutWork.CLINIC
+## Jobs that are gone when their day is: somebody is on the phone, in the door or expects us today. Whether there is another day for it is in the calendar,
+## so nobody is brought back the next evening to find that it is over.
+const ONLY_TODAY: PackedStringArray = ["bill_wife", "bill_door"]
 
 ## The last day it may go on to. -1 leaves that to what is on its way.
 var to_day: int = -1
@@ -132,11 +135,15 @@ static func _what_is_left(sim: NetworkSim, step: String) -> PackedStringArray:
 	var is_papers: bool = step == "" or step.begins_with("paper") or step.begins_with("errand")  # that is what the guide calls them
 	if is_papers and not sim.firm.errands.open_papers().is_empty():
 		out.append(Errands.left_key(sim.firm))
-	elif step != "":
+	elif step != "" and not _is_only_today(step):
 		out.append((Firm.LEFT + step).left(Firm.SEEN_KEY_MAX))
 	if not sim.firm.errands.is_hanging(OutWork.CLINIC) and _is_dentist_waiting(sim):
 		out.append(LEFT_AT_CLINIC)
 	return out
+
+
+static func _is_only_today(step: String) -> bool:
+	return ONLY_TODAY.has(step) or GuideShop.STEPS.has(step) or GuideMarch.STEPS.has(step)
 
 
 ## The first evening before `until` with something to do when nothing happens until then, or -1. The guide is asked as if it were that evening:
@@ -245,7 +252,12 @@ func apply(sim: NetworkSim) -> Dictionary:
 		here = sim.get_state()
 	if to_day == -1 and not sim.firm.night_call.is_on() and not NightGuest.is_on(sim.firm) and not ends_phone:
 		var step: String = Guide.step_after_page(GuideSites.seen_from_garage(here) if GuideSites.has_calendar(here) else here)
-		sim.firm.note_left(str(until["left"]), _what_is_left(sim, "" if Guide.is_idle(step) or step == "box_here" else step))
+		var there: PackedStringArray = _what_is_left(sim, "" if Guide.is_idle(step) or step == "box_here" else step)
+		var left: String = str(until["left"])
+		# Something else comes tomorrow, and the job is left tonight all the same.
+		if left == "" and not Guide.is_idle(step) and step != "box_here" and not there.is_empty() and there[0] != LEFT_AT_CLINIC:
+			left = there[0]
+		sim.firm.note_left(left, there)
 	var ends_guest: bool = NightGuest.is_on(sim.firm)
 	if ends_guest:
 		NightGuest.leave(sim)

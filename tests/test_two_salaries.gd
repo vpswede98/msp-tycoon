@@ -70,7 +70,7 @@ func test_a_month_that_does_not_count_says_why() -> void:
 	for line: Dictionary in lines_of_month(h):
 		lent += int(line["amount"]) if str(line["kind"]) == Firm.JOCKE else 0
 	check(lent > 0, "Jocke had to lend")
-	equal(said(h), "This one doesn't count. Jocke lent %s kr of it." % SchoolWork.kr(lent), "and it says how much")
+	equal(said(h), "This one doesn't count. Jocke had to lend you %s kr." % SchoolWork.kr(lent), "and it says how much")
 	equal(OwnPay.counted(rules(h).pay), 0, "none of them counts")
 
 
@@ -79,7 +79,7 @@ func test_alone_only_the_own_pay_counts() -> void:
 	pays(h)
 	to_day(h, 2009, 2, 25)
 	equal(brought("salary").size(), 0, "nobody else is paid")
-	check(said(h).contains("Nobody else works here") and said(h).contains("one month"), said(h))
+	check(said(h).contains("Nobody else here is paid by the month") and said(h).contains("one month"), said(h))
 
 
 func test_the_last_one_has_something_left() -> void:

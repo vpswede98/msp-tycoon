@@ -16,6 +16,11 @@ func shop(who: String = "malin") -> GameHost:
 		else:
 			does(h, HangNoteCommand.new())
 			until(h, "chairs")
+			if who == "marita":
+				# She only writes when none of the first three was taken.
+				go(h, "office")
+				does(h, HireCommand.new("nobody"))
+				until(h, "chairs")
 			to_before(h, who)
 		until(h, "shop")
 		calls_up(h, "shop")
@@ -25,6 +30,7 @@ func shop(who: String = "malin") -> GameHost:
 				break
 			does(h, EndDayCommand.new())
 		equal(day(h).get("stage", "nothing"), "today", "the morning has come")
+		equal(h._sim.firm.staff.hired, "" if who == "nobody" else who, "and it is %s who works here" % who)
 		_kept[key] = JSON.stringify(h.to_save())
 	var out: GameHost = host()
 	check(out.load_save(JSON.parse_string(_kept[key]) as Dictionary), "the morning loads")

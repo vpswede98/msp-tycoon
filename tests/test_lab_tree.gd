@@ -388,11 +388,13 @@ func test_an_address_behind_a_shut_port() -> void:
 	var n: Dictionary = _triangle(h)
 	for pair: Array in [["b", "10.0.0.102"], ["c", "10.0.0.103"]]:
 		does(h, LabVlanIpCommand.new(n[pair[0]], 1, {"ip": pair[1], "mask": M}))
-	var desks: Array[String] = _desks(h, [n["a"], n["b"]])
-	for from: String in [desks[0], desks[1], n["b"]]:
-		gives(h, from, "10.0.0.103", "OK", "to C")
-	var way: Dictionary = gives(h, n["c"], "10.0.0.102", "OK", "from C to B")
-	check(devices_in(way["forward"]).has(n["a"]), "by the root, since the cable between them waits: %s" % [devices_in(way["forward"])])
+	# No switch sends a ping here, so it is the computers that ask, and the switches that answer.
+	var desks: Array[String] = _desks(h, [n["a"], n["b"], n["c"]])
+	gives(h, desks[0], "10.0.0.103", "OK", "from A to C")
+	for one: Array in [[desks[1], "10.0.0.103", "from B to C"], [desks[2], "10.0.0.102", "from C to B"]]:
+		var way: Dictionary = gives(h, one[0], one[1], "OK", one[2])
+		for side: String in ["forward", "back"]:
+			check(devices_in(way[side]).has(n["a"]), "%s, %s: by the root, since the cable between them waits: %s" % [one[2], side, devices_in(way[side])])
 
 
 func test_it_is_kept_and_taken_back() -> void:

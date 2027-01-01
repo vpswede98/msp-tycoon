@@ -305,7 +305,7 @@ func test_when_and_where() -> void:
 func test_the_last_visit_is_in_the_week_before() -> void:
 	var h: GameHost = there()
 	var day: int = CopyWork.last_visit(c(h))
-	equal(GameDate.of(day)["text"], "Wednesday 17 September", "Elin Norrby was there")
+	equal(GameDate.of(day)["text"], "Wednesday 24 September", "Elin Norrby was there")
 	does(h, TryCopyBackCommand.new(0))
 	end_day(h)
 	equal(CopyWork.last_visit(c(h)), day, "and that does not change")

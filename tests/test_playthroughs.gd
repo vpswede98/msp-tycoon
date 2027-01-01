@@ -461,6 +461,17 @@ func test_a_write_protected_folder() -> void:
 	var id: String = Playthroughs.put_down(host().to_save(), "Protected")
 	var folder: String = ProjectSettings.globalize_path(Playthroughs.root.path_join(id)).replace("/", "\\")
 	OS.execute("icacls", [folder, "/deny", "%s:(OI)(CI)(W,D,DC)" % OS.get_environment("USERNAME")])
+	var path: String = Playthroughs.root.path_join(id)
+	if DirAccess.rename_absolute(path, path + "_tried") == OK:
+		# An administrator can have the right to go past what a folder forbids. Then there is nothing here that stands in the way, and only the words can be looked at.
+		print("      a folder that is protected can be moved all the same by whoever runs this, so that it is refused was not tested")
+		equal(DirAccess.rename_absolute(path + "_tried", path), OK, "it is put back")
+		OS.execute("icacls", [folder, "/remove:d", OS.get_environment("USERNAME")])
+		var words: String = Playthroughs._failed("protected").format({"folder": folder})
+		check(not words.contains("another program") and words.contains(id), "it says what it is, and which folder: " + words)
+		check(Playthroughs.throw_away(id), "and it goes")
+		_empty(HOME)
+		return
 	var is_gone: bool = Playthroughs.throw_away(id)
 	var why: String = Playthroughs.last_error
 	OS.execute("icacls", [folder, "/remove:d", OS.get_environment("USERNAME")])

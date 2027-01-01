@@ -96,8 +96,9 @@ static func new_day(sim: NetworkSim, out: Array[Dictionary]) -> void:
 
 
 ## The 25th, and something is off. Eva says why there is no money, once until it has worked again.
+## Whoever has left the clinic's paper on its hook has read there that she does not pay on that day, and is not brought in for it.
 static func not_paid(firm: Firm, gone: Array, month: String) -> Dictionary:
 	var said: bool = firm.clinic.mails.any(func(mail: Dictionary) -> bool: return str(mail["id"]) == UNPAID and not bool(mail.get("over", false)))
 	if not said:
 		firm.clinic.write(UNPAID, firm.day, -1, {"month": month, "things": OutWork.things_text(gone)})
-	return {"type": "clinic_not_paid", "day": firm.day, "needs_player": not said}
+	return {"type": "clinic_not_paid", "day": firm.day, "needs_player": not said and not firm.errands.is_hanging(OutWork.CLINIC)}

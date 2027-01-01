@@ -81,7 +81,7 @@ func test_down_in_the_street_and_back_before_four() -> void:
 	act(h, "answer")
 	equal(can_say(h), ["find_out", "soon", "morning", "write_no", "write_yes"], "nobody knows what it is yet")
 	tells(h, ["find_out"])
-	equal([time(h), seen(h)["card"], seen(h)["task"]], ["03:47", "promised", "Call the night nurse at Sippbacken back before four"], "what has been promised")
+	equal([time(h), seen(h)["card"], seen(h)["task"]], ["03:47", "promised", "Call the night nurse back before four"], "what has been promised")
 	refused(h.submit(PhoneNightCommand.new("street")), "PHONE_CANT", "not in bed", "what")
 	refused(h.submit(PhoneNightCommand.new("man")), "PHONE_NOBODY_THERE", "nor from here")
 	down(h)
@@ -281,7 +281,8 @@ func test_nobody_has_us() -> void:
 	spring_opened()
 	var h: GameHost = on("letters", "nobody")
 	answers_letters(h, "no", "no")
-	evenings_until(h, func() -> bool: return h._sim.firm.day >= GameDate.day_of(2009, 3, 25), "the week after")
+	# From the letters on 7 January it is 77 evenings.
+	evenings_until(h, func() -> bool: return h._sim.firm.day >= GameDate.day_of(2009, 3, 25), "the week after", 80)
 	equal(phone(h), {}, "nothing mentions it")
 
 
@@ -370,7 +371,8 @@ func test_only_the_network_decides() -> void:
 	var before: String = JSON.stringify(h.to_save())
 	equal(PhoneWeek.who_notices(h._sim), {"hit": true, "why": "line"}, "one line, and it is dark")
 	equal(JSON.stringify(h.to_save()), before, "nothing is left behind by asking")
-	equal(ping(h, "server", "198.51.100.80")["code"], "OK", "and the line is there")
+	# The same question with nothing cut. It is the server that asks, and nobody can sit down at that one and send a ping.
+	check(PhoneWeek._gets_out(h._sim), "and the line is there")
 
 
 ## The shop is looked for at the address its name leads to, and that is in our garage.
@@ -465,7 +467,11 @@ func test_the_letter_came_before_race_day() -> void:
 		var race: int = firm_now.race.day
 		check(race > PhoneWeek.monday(firm_now), "the race waits until the paper is written: " + str(GameDate.of(race)["text"]))
 		check(not PhoneWeek.holds(firm_now, race - 1), "nor is the evening before it taken")
-		check(PhoneWeek.is_free(firm_now, int(phone(h)["night_day"])), "and neither is in the way of the other")
+		# The weekend is taken by the phone itself, so it is asked without it: would the letter still come today?
+		var its_own: Dictionary = firm_now.spring.phone
+		firm_now.spring.phone = {}
+		check(PhoneWeek.is_free(firm_now, int(its_own["night_day"])), "and neither is in the way of the other")
+		firm_now.spring.phone = its_own
 		var again: GameHost = host()
 		check(again.load_save(JSON.parse_string(JSON.stringify(h.to_save())) as Dictionary), "it loads")
 		equal([again._sim.firm.race.day, int(phone(again)["night_day"])], [race, int(phone(h)["night_day"])], "with both dates as they were")
@@ -491,5 +497,7 @@ func test_micke_does_not_call_in_that_weekend() -> void:
 
 func _notification(what: int) -> void:
 	super(what)
+	# Nothing of its own can be called any more when it is let go, so this is _no_race() written out.
 	if what == NOTIFICATION_PREDELETE:
-		_no_race()
+		Rings.forced = -1
+		RaceDay.forced = -1

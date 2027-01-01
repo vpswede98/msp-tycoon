@@ -11,6 +11,15 @@ func test_nothing_of_it_when_it_is_off() -> void:
 	check(not ZebDays.is_whole_day(GameDate.day_of(2009, 3, 5)), "and Zeb is at school")
 
 
+func test_it_comes_although_nobody_went_to_barometerboden() -> void:
+	drives = false
+	for who: String in ["malin", "nobody"]:
+		var h: GameHost = begun(who, 0)
+		equal(int(ShopDay.of(h._sim.firm)["missed"]), 2, who + ": he expected us on two days")
+		equal([March.stage(h._sim.firm), firm(h)["date"]["text"]], ["practice", "Monday 2 March"], who + ": and March is as it always is")
+	drives = true
+
+
 func test_the_first_monday() -> void:
 	var h: GameHost = begun()
 	equal(str(firm(h)["date"]["text"]), "Monday 2 March", "the day")
@@ -198,6 +207,7 @@ func test_the_player_changes_the_paper_while_he_waits() -> void:
 
 func test_one_choice_home_at_every_point() -> void:
 	var h: GameHost = begun()
+	equal(firm(h)["rest"]["text"], "Monday 9 March", "he is only here with the form today, so nobody comes back for it tomorrow")
 	for _i: int in 5:
 		if March.stage(h._sim.firm) == "over":
 			break

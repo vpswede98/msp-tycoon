@@ -18,8 +18,8 @@ func time(h: GameHost) -> String:
 
 
 ## One evening at a time, whatever comes.
-func evenings_until(h: GameHost, there: Callable, what: String) -> void:
-	for _day: int in WAITED:
+func evenings_until(h: GameHost, there: Callable, what: String, most: int = WAITED) -> void:
+	for _day: int in most:
 		if there.call():
 			return
 		if ShopDay.is_today(h._sim.firm) and not bool(ShopDay.of(h._sim.firm)["begun"]):

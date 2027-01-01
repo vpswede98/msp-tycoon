@@ -67,9 +67,17 @@ static func is_over(firm: Firm) -> bool:
 	return is_on(firm) and str(of(firm)["stage"]) == OVER
 
 
-## It is ahead, or going on. March does not begin before it is over.
+## It is ahead, or going on. March does not begin before it is over. On the last day he expects us it is over when that day is.
 static func is_awaited(firm: Firm) -> bool:
-	return is_on(firm) and not is_over(firm) or _can_come(firm)
+	return is_on(firm) and not is_over(firm) and not is_last_day(firm) or _can_come(firm)
+
+
+## He does not expect us once more after today. What is not done tonight, Jocke does: see ShopEnd.close().
+static func is_last_day(firm: Firm) -> bool:
+	if not is_today(firm):
+		return false
+	var its: Dictionary = of(firm)
+	return int(its["nth"]) > 1 if bool(its["begun"]) else int(its["missed"]) + 1 >= int(value("missed_most"))
 
 
 ## The player stands in the packing room.
@@ -125,7 +133,7 @@ static func waiting(firm: Firm) -> Array[Dictionary]:
 	var texts: Dictionary = words("calendar")
 	if _can_come(firm):
 		out.append({"day": next(firm, firm.day + 1), "text": str(texts["first"]), "told": true})
-	elif is_on(firm) and not is_over(firm):
+	elif is_on(firm) and not is_over(firm) and not is_last_day(firm):
 		var its: Dictionary = of(firm)
 		out.append({"day": maxi(tomorrow, int(its["day"])), "text": str(texts["first" if int(its["nth"]) == 1 and not bool(its["begun"]) else "again"]), "told": true})
 	elif is_on(firm) and firm.day < int(of(firm)["scrap"]):
@@ -142,7 +150,7 @@ static func taken(firm: Firm) -> Array[int]:
 	return out
 
 
-## What the day brings. Whoever has not begun is expected on the next working day instead.
+## What the day brings. Whoever has not begun is expected on the next working day instead. The second time nobody comes Jocke does all of it, and that is told once.
 static func new_day(sim: NetworkSim, out: Array[Dictionary]) -> void:
 	var firm: Firm = sim.firm
 	if next(firm, firm.day) == firm.day:
@@ -156,7 +164,10 @@ static func new_day(sim: NetworkSim, out: Array[Dictionary]) -> void:
 		return
 	var its: Dictionary = of(firm)
 	if str(its["stage"]) == TODAY:
+		var has_begun: bool = its["begun"]
 		ShopEnd.close(sim)
+		if is_over(firm) and not has_begun:
+			out.append({"type": "shop_jocke", "day": firm.day, "amount": int(SpringJob.value("shop")["once"])})
 	if not bool(its["told"]):
 		_after_the_night(sim, out)
 	if str(its["stage"]) == WAITING and firm.day >= int(its["day"]) and GameDate.is_working_day(firm.day):

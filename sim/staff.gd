@@ -326,7 +326,7 @@ static func money(firm: Firm) -> Array[Dictionary]:
 		out.append({"type": "hours_paid", "day": firm.day, "amount": sum, "who": staff.hired})
 	var pay: int = staff.earned
 	staff.brought -= pay + (int(value("mobile_month")) if staff.things.has("mobile") else 0)
-	out.append({"type": "salary", "day": firm.day, "amount": pay, "who": who, "first": staff.months == 0, "lent": firm._pay(pay, str(book["salary"]).format({"month": month, "who": info(who)["called"]}), Firm.OUT), "needs_player": staff.months == 0})
+	out.append({"type": "salary", "day": firm.day, "amount": pay, "who": who, "first": staff.months == 0, "lent": firm._pay(pay, str(book["salary"]).format({"month": month, "who": info(who)["called"]}), Firm.OUT)})
 	if staff.things.has("mobile"):
 		firm._pay(int(value("mobile_month")), str(book["mobile_month"]).format({"month": month}), Firm.OUT)
 	staff.earned = 0

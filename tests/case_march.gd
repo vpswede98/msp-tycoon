@@ -17,9 +17,13 @@ func state_of(h: GameHost) -> Dictionary:
 	return h._sim.firm.spring.march
 
 
+## Whether anybody goes to Barometerboden on the days we are expected there.
+var drives: bool = true
+
+
 ## The last evening before the first Monday, kept for each kind of firm.
 func before(who: String, homes: int, lines: Dictionary, zeb: bool) -> GameHost:
-	var key: String = "march_%s_%d_%s_%s" % [who, homes, JSON.stringify(lines), zeb]
+	var key: String = "march_%s_%d_%s_%s" % [who, homes, JSON.stringify(lines), zeb] + ("" if drives else "_stays")
 	spring_opened()
 	Zeb.forced = 1
 	Standard.forced = 1 if homes > 0 else 0
@@ -52,12 +56,12 @@ func before(who: String, homes: int, lines: Dictionary, zeb: bool) -> GameHost:
 	return out
 
 
-## Whoever took Barometerboden first has had that day behind them for a month. We are there and touch nothing, and Jocke does it on the second day.
+## Whoever took Barometerboden first has had that day behind them for a month. We are there and touch nothing, or stay away, and Jocke does it on the second day.
 func _shop_is_moved(h: GameHost) -> void:
 	for _day: int in 20:
 		if ShopDay.is_over(h._sim.firm):
 			break
-		if ShopDay.is_today(h._sim.firm) and not bool(ShopDay.of(h._sim.firm)["begun"]):
+		if drives and ShopDay.is_today(h._sim.firm) and not bool(ShopDay.of(h._sim.firm)["begun"]):
 			does(h, ShopDriveCommand.new(ShopDay.TABLE))
 			does(h, ShopWorkCommand.new("five", "", ShopWork.YOU))
 		does(h, EndDayCommand.new())
@@ -68,6 +72,7 @@ func _shop_is_moved(h: GameHost) -> void:
 ## case_february.gd. `lines` are what the last paper says, when it is not the one that holds everywhere.
 func after_february(who: String = "malin", way: String = "plain", lines: Dictionary = BEST, zeb: bool = true) -> GameHost:
 	var key: String = "after_february_%s_%s_%s_%s" % [who, way, JSON.stringify(lines), zeb]
+	spring_opened()  # also when the evening is kept: the test before this one has let go of what was shut
 	Zeb.forced = 1
 	if not _kept.has(key):
 		var h: GameHost = paper_day(who, way)

@@ -535,8 +535,8 @@ func _goes_on(h: GameHost, label: String) -> void:
 	go(h, "garage")
 	var from: int = h._sim.firm.day
 	for _day: int in 30:
-		var asked: String = Guide.step(h.get_state())      # February, March and April have evenings of their own: see test_february, test_march and test_april
-		check(not GuideSpring.owns(asked) or GuideStandard.owns(asked) or GuideBill.owns(asked) or GuideMarch.STEPS.has(asked) or GuideSpring.LATER.has(asked), "%s: nobody asks for it on %s" % [label, _date(h)])
+		var asked: String = Guide.step(h.get_state())      # Barometerboden, February, March and April have evenings of their own: see test_shop_day, test_february, test_march and test_april
+		check(not GuideSpring.owns(asked) or GuideStandard.owns(asked) or GuideBill.owns(asked) or GuideMarch.STEPS.has(asked) or GuideShop.STEPS.has(asked) or GuideSpring.LATER.has(asked), "%s: nobody asks for it on %s" % [label, _date(h)])
 		does(h, EndDayCommand.new())
 	check(h._sim.firm.day >= from + 28, label + ": a month has gone by")
 	var april: Array = (OtherOne.words("calendar") as Dictionary).values() + (ThirdMonth.words("calendar") as Dictionary).values()

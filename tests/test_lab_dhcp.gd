@@ -129,7 +129,7 @@ func _found(h: LabHost) -> Array:
 func test_a_port_without_a_light() -> void:
 	var h: LabHost = lab()
 	var d: String = serving(h, "10.0.0.5")
-	var s: String = put(h, "s8v")
+	var s: String = put(h, "k24")  # a port can only be shut by typing
 	join(h, d + "/eth0", s + "/1")
 	var typist: String = at(h, "10.0.0.7")
 	join(h, typist + "/eth0", s + "/3")

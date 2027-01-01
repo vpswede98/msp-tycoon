@@ -8,6 +8,9 @@ const MOST_STEPS := 14
 const PULLED: Array = [[1, false], [1, true], [2, false], [2, true], [3, false]]
 ## Before the final: as it is, with the switch from the car and one cable, with it and both, or both on the small one, which goes round.
 const BREAKS: PackedStringArray = ["plain", "big", "both", "small_both"]
+## There are 16 ways into the final, since a cable that is rolled up can't be the second one. When the car has been over one cable, 13 of them have two cables left in
+## and 3, those with both in the switch from the car, have three. Each goes on as it is, or with any one of those pulled out: 13 x 3 + 3 x 4.
+const ORDERS := 51
 ## Which cable in a ring is pulled out when he asks for one of them.
 var turn: int = 0
 
@@ -19,7 +22,7 @@ func test_every_order_leads_to_the_evening() -> void:
 			for also: int in range(-1, 4):
 				if _goes(pulled, at_break, also, "pipe"):
 					tried += 1
-	check(tried > 60, "%d orders" % tried)
+	equal(tried, ORDERS, "as many orders as the game has")
 
 
 ## The other ways past where the cars come out: round behind them, where the car in the final never gets, so that another cable is driven over, or none.

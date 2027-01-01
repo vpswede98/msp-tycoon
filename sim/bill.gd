@@ -190,9 +190,9 @@ static func _missed(firm: Firm, out: Array[Dictionary]) -> void:
 		out.append(_event(firm, "bill_comes_again"))
 
 
-## The first evening he can come from this day on: one with nothing else in it, or -1 when his wife is home before that.
+## The first evening he can come from this day on: one with nothing in it but papers on the hooks, or -1 when his wife is home before that.
 static func bag_day(firm: Firm, from: int) -> int:
-	var others: Array = firm._waiting().filter(func(event: Dictionary) -> bool: return not event.has("bill") and int(event.get("then", event["day"])) != -1).map(func(event: Dictionary) -> int: return int(event["day"]))
+	var others: Array = firm._waiting().filter(func(event: Dictionary) -> bool: return not event.has("bill") and not event.has("hook") and int(event.get("then", event["day"])) != -1).map(func(event: Dictionary) -> int: return int(event["day"]))
 	var at: int = GameDate.working_day_from(from)
 	while at <= date("bag_last"):
 		if not others.has(at) and not PhoneWeek.holds(firm, at) or at == firm.day:

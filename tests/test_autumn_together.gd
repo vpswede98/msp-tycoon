@@ -101,6 +101,9 @@ class Both extends "res://tests/story_care.gd":
 		return out
 
 	func _act(step: String, state: Dictionary) -> void:
+		if step.begins_with("barbro_") and str(state["place"]["at"]) == OutWork.OFFICE:
+			_help_barbro(step, state)
+			return
 		if not step.begins_with("zeb_") or step == "zeb_wait":
 			super(step, state)
 			return
@@ -130,6 +133,22 @@ class Both extends "res://tests/story_care.gd":
 				does(h, HangUpZebCommand.new("done"))
 			"zeb_left":
 				_to("garage")
+			_:
+				_problem("nobody knows how to do %s" % step)
+
+	## She stands in the office at the end of August: see WalkIn.
+	func _help_barbro(step: String, state: Dictionary) -> void:
+		match step:
+			"barbro_here", "barbro_here_last", "barbro_here_again", "barbro_here_again_last":
+				does(h, TalkCommand.new("barbro"))
+				does(h, TalkCommand.new("barbro", "yes"))
+			"barbro_cable":
+				does(h, ConnectCableCommand.new("b_pc/eth0", str((Guide.free_ports(state, OutWork.OFFICE_ROUTER, NetworkSim.WAN) as Array)[0])))
+			"barbro_address", "barbro_no_address", "barbro_numbers":
+				does(h, SetPcAutoCommand.new("b_pc"))
+			"barbro_done", "barbro_home":
+				does(h, TalkCommand.new("barbro"))
+				does(h, TalkCommand.new("barbro", "done"))
 			_:
 				_problem("nobody knows how to do %s" % step)
 
