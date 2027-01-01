@@ -61,9 +61,9 @@ godot --path .
 | All tests matching a word | `godot --headless --path . --script res://tests/run_tests.gd -- care` |
 | Player-text lint (no developer remarks in player text) | `godot --headless --path . --script res://tests/run_tests.gd -- test_player_text` |
 | Adversarial command-security checks | `godot --headless --path . --script res://tests/run_tests.gd -- test_sender` |
-| Every suite (232 files; slow — run in shards or via CI) | `godot --headless --path . --script res://tests/run_tests.gd` |
+| Every suite (about 300 files; slow — run in shards or via CI) | `godot --headless --path . --script res://tests/run_tests.gd` |
 
-**What PR CI runs:** Every pull request runs headless Godot 4.8 `--import` plus a fast core suite of unit tests (network engine, commands, ping parser, saves, security, player text, determinism) on Ubuntu in ~2–3 minutes. A nightly/manual workflow runs the full 232-suite sharded test matrix. Before opening a PR, run every test file touched by your area locally as well.
+**What PR CI runs:** Every pull request runs headless Godot 4.8 `--import` plus a fast core suite of unit tests (network engine, commands, ping parser, saves, security, player text, determinism) on Ubuntu in about 4 minutes, and the test files it touches. A nightly/manual workflow runs every suite on Windows, in parts. Before opening a PR, run every test file touched by your area locally as well.
 
 ---
 
@@ -111,8 +111,8 @@ MSP-Tycoon is built around a strict **command-driven, headless simulation** so t
 | `net/` | `GameHost`, `SaveFile`, rule guards (`NightRules`, `PlaceRules`), `StandardRun`, and `net/commands/*` | Every state mutation goes through a `NetCommand` registered in `net/commands/net_command.gd`. Refused commands change nothing. |
 | `game/` | 3D rooms (`garage/`, `places/`), interactive devices (`devices/`), cables (`cables/`), characters (`friend/`), player controller (`player/`), audio (`audio/`) | Reads state from `GameHost`, submits `NetCommand`s on player actions. |
 | `ui/` | Paper sheets (`ui/sheets/`), in-game PC desktop & apps (`ui/pc_screen/`), HUD (`hud.gd`), pause menu | Must fit cleanly at both `1920x1080` and `3440x1440` with zero overlap or clipping. |
-| `data/` | All game copy, prices, hardware specs, customer configs, and 49 real-world Reality notes (`data/notes/*.json`) | Valid UTF-8 JSON, no duplicate keys, no developer remarks or internal fields visible to players. |
-| `tests/` | 232 headless unit suites (`test_*.gd`), test fixtures (`tests/saves/`), and scripted GPU walks | Every bug fix or new rule ships with a test that fails without the fix. |
+| `data/` | All game copy, prices, hardware specs, customer configs, and 64 real-world Reality notes (`data/notes/*.json`) | Valid UTF-8 JSON, no duplicate keys, no developer remarks or internal fields visible to players. |
+| `tests/` | About 300 headless unit suites (`test_*.gd`), test fixtures (`tests/saves/`), and scripted GPU walks | Every bug fix or new rule ships with a test that fails without the fix. |
 | `tools/` | Procedural generators: Blender models (`tools/blender/`), Python audio synthesis (`tools/audio/`), Godot room builders (`tools/godot/build_*.gd`), economy balance scripts (`tools/sim/`) | **Edit the generator script, never hand-edit generated `.glb`, `.wav`, or `.tscn` files.** |
 | `docs/` | Roadmap ([GAME_PROGRESSION.md](docs/GAME_PROGRESSION.md)), [CHAPTER_2D_PLAN.md](docs/CHAPTER_2D_PLAN.md), [CHAPTER_3_PLAN.md](docs/CHAPTER_3_PLAN.md), [TASKS.md](docs/TASKS.md), [ART_DIRECTION.md](docs/ART_DIRECTION.md), [NOTE_CHECKS.md](docs/NOTE_CHECKS.md) | Keep links working and facts verified. |
 
