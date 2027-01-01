@@ -3,6 +3,8 @@
 Thank you for looking at MSP-Tycoon. Whether you want to fix a networking bug, verify a Cisco/Linux command, improve Linux/macOS support, build a 3D model, or help build Chapter 2d and Chapter 3 multiplayer, this guide shows how the codebase fits together and how to get a first PR working cleanly.
 
 > **Using AI to contribute?** You are welcome to use Claude, Codex, Gemini, Copilot, or any other AI tool for code, tests, Blender scripts, or bug hunting. Point your agent at [CLAUDE.md](CLAUDE.md), [AGENTS.md](AGENTS.md), and this file. Our only requirement: **test your change and run the game yourself before opening a PR.**
+>
+> **Some of your AI plan left over?** We welcome AI-assisted help on issues labelled `ai-contribution-welcome`, through [InvitedHands](https://github.com/invitedhands/invitedhands). What we accept: [.github/ai-contributions.yml](.github/ai-contributions.yml). For these pull requests nobody has to run the game first: the tests run on the pull request, and a maintainer runs the game before it is merged.
 
 ---
 

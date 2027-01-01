@@ -1,0 +1,90 @@
+# What volunteers' AI assistants may do here, through InvitedHands: https://github.com/invitedhands/invitedhands
+# "enabled: false" stops all of it at once, and so does deleting this file.
+version: 1
+enabled: true
+
+invitation:
+  message: "A game about running a small IT firm, where the networks follow real rules. Small, tested changes help us most."
+
+about:
+  purpose: "A free 3D PC game in Godot 4.8. The player runs an IT firm and learns real networking by doing it."
+  stage: growing
+  risk: low
+  priorities: [reliability, simplicity]
+  not_wanted:
+    - "Changes that only reformat or rename."
+    - "New addons, packages or asset packs."
+    - "New story, people or places that the issue does not ask for."
+
+tasks:
+  # A person puts this label on an issue, and that approves this one issue as it is written. An edit ends the approval.
+  eligible_labels: ["ai-contribution-welcome"]
+  approvers: ["vpswede98"]
+  types: [documentation, tests, bugfix, improvement]
+  max_active: 2
+
+# Suggestions of how to split a large issue. Nothing is built from them before the parts are approved one by one.
+plans:
+  eligible_labels: ["ai-plan-welcome"]
+
+changes:
+  max_files: 8
+  max_diff_lines: 400
+  protected_paths:
+    # They decide whether a test passes.
+    - "tests/run_tests.gd"
+    - "tests/case.gd"
+    - "tests/saves"
+    # Made by scripts or in the editor, and looked at by a person.
+    - "assets"
+    - "addons"
+    - "tools"
+    - "*.tscn"
+    - "*.import"
+    - "project.godot"
+    - "export_presets.cfg"
+    - "docs/ART_DIRECTION.md"
+
+instructions:
+  general: |
+    - Typed GDScript for Godot 4.8, tabs, LF line endings. Follow the code around it.
+    - `sim/` holds the rules and never touches nodes, scenes or the interface. Every change of state is a command in `net/commands/`.
+    - Each failure has a cause the player can trace. Nothing breaks at random, and all chance in `sim/` comes from the one seeded generator.
+    - Old saves must still load. A new field gets a default when it is missing.
+    - Nothing unfinished may be visible to the player: no greyed-out buttons, no placeholder text.
+    - Text for the player is short, in plain English, and understood the first time. Say what is wrong and what to do. No exclamation marks.
+    - No real company names outside `data/notes/`. Leave `data/notes/` alone unless the issue asks for it: each fact there has to be confirmed on an official page.
+    - You cannot run the game. Say in the summary what a person has to look at in it.
+  bugfix: |
+    - Write a test that fails because of the fault, then mend the fault.
+  tests: |
+    - Extend `res://tests/case.gd` and use its `check()` and `equal()`, never `assert()`.
+    - Never make a test weaker so that it passes.
+  improvement: |
+    - Bring a test in `tests/` for each new rule, also for wrong input.
+  reviews: |
+    - Ask first whether the change follows how real equipment behaves.
+    - Then look for values of other types than expected, missing keys in a Dictionary, and old saves.
+
+review_checklist:
+  correctness:
+    - "The new test would fail without the change."
+    - "Code in sim/ uses no nodes, scenes or interface."
+    - "A save from before this change still loads."
+    - "Every new text for the player can be understood by somebody who has only seen the game up to there."
+  security:
+    - "A command still checks on the host who sent it and what it contains."
+
+quality:
+  independent_reviews: 2
+  # .github/workflows/tests.yml runs the core tests, and every test file that the change touches, on each pull request.
+  require_independent_test_run: false
+
+submission:
+  mode: verified_only
+  max_open_pull_requests: 2
+  max_pull_requests_per_week: 3
+
+guidelines:
+  - CONTRIBUTING.md
+  - CLAUDE.md
