@@ -121,7 +121,7 @@ jobs:
           mkdir -p ~/.cache/godot-bin
           curl -fsSL -o godot.zip \
             "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_win64.exe.zip"
-          unzip -q godot.zip -d ~/.cache/godot-bin
+          7z x -y -o"$HOME/.cache/godot-bin" godot.zip > /dev/null
           rm -f godot.zip
 
       - name: Fonts the papers ask for
