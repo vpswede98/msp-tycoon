@@ -367,7 +367,7 @@
 			"twice": ["One order was in both places. The shop was open while the last piece was sent.", "{count} orders were in both places. The shop was open while the last piece was sent."],
 			"papers": ["One order was only on paper when the old computer went out.", "{count} orders were only on paper when the old computer went out."],
 			"jocke": "Jocke did what was left after the second day.",
-			"jocke_alone": "We didn't get there on either day, so Jocke did all of it."
+			"jocke_alone": "Nobody came on the first day or the second, so Jocke did all of it."
 		}
 	},
 	"looks": {

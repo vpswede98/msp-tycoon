@@ -160,6 +160,16 @@ func test_a_wrong_time() -> void:
 	equal(PhoneRota.how_it_went(phone(h)), "all_homes", "eleven pages")
 
 
+## She has begun to write, and is then told that the home is back: nobody writes all eleven pages after that.
+func test_told_that_it_is_over() -> void:
+	var its: Dictionary = {"hit": true, "why": "line", "who": "homes", "calls": [{"who": PhoneNight.ABOUT_IT[0], "said": "find_out"}], "writes": "yes", "when": "", "promised_at": -1}
+	equal(PhoneRota.how_it_went(its), "all_homes", "she wrote until it was over")
+	its["when"] = "is_back"
+	equal(PhoneRota.how_it_went(its), "at_once", "she could stop")
+	its["promised_at"] = 240
+	equal(PhoneRota.how_it_went(its), "right", "and it had been promised")
+
+
 ## In bed until four: she calls, and has begun.
 func test_a_promise_that_is_not_kept() -> void:
 	var h: GameHost = night()

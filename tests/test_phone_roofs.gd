@@ -45,10 +45,20 @@ func _with_a_road(first: String = "homes", before: bool = true) -> GameHost:
 	return out
 
 
+## Where the server's way to the list ends with the street dark, for whoever reads a red test.
+func _stopped_at(h: GameHost) -> String:
+	var dark: NetworkSim = PhoneWeek._with_the_street_dark(h._sim)
+	var copy: Dictionary = PhoneWeek.value("copy")
+	PhoneWeek._reaches_the_list(dark, phone(h)["lets_in"], copy)
+	var gate: String = str(copy["gate"])
+	var tried: Dictionary = dark.connect_port(str(copy["from"]), dark.port_address(gate + "/" + NetworkSim.WAN), int(copy["port"]))
+	return "%s at %s: %s. From outside it is asked by %s, and the rules there are %s" % [tried["code"], tried["fail_device"], tried["text"], Ip.to_text(IspLines.address_of(dark, OutWork.OFFICE)), dark.dev(gate).rules]
+
+
 func test_a_night_of_sleep() -> void:
 	var h: GameHost = _with_a_road()
 	equal(phone(h)["lets_in"], ["garage", "office"], "the home knows both ways")
-	equal(PhoneWeek.who_notices(h._sim), {"hit": false, "why": "roofs"}, "the list is reached over the roofs")
+	equal(PhoneWeek.who_notices(h._sim), {"hit": false, "why": "roofs"}, "the list is reached over the roofs: " + _stopped_at(h))
 	if not PhoneNight.is_on(h._sim.firm):
 		does(h, EndDayCommand.new())
 	to_first(h)
@@ -85,4 +95,4 @@ func test_a_road_the_home_does_not_let_in() -> void:
 	to_third(h)
 	equal([time(h), str(phone(h)["rings"])], ["03:45", "third"], "she calls")
 	to_monday(h)
-	check(str(its(h)["phone"]["paper"]["monday"]).contains("only lets in the garage's address"), "and the reason is that rule")
+	check(str(its(h)["phone"]["paper"]["monday"]).contains("only let in the garage's address"), "and the reason is that rule")

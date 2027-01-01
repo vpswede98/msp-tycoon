@@ -93,7 +93,7 @@
 		"saw_print_apart": "I printed a page from the office, and nothing came out. The printer has {to}, and the office has {from}.",
 		"saw_print": "I printed a page from the office, and nothing came out.",
 		"saw_alarm_other": "I called the alarm centre and asked them to try. They didn't get in. The router sends them to the {thing}.",
-		"saw_alarm_moved": "The alarm centre doesn't get in. The paper lets in {value}, and that is the number they had before they moved.",
+		"saw_alarm_moved": "I called the alarm centre and asked them to try. They didn't get in. The router lets in {value}, and that isn't the number they have now.",
 		"saw_alarm_none": "I called the alarm centre and asked them to try. Nothing in the router lets them in.",
 		"saw_alarm": "I called the alarm centre and asked them to try. They didn't get in to the alarm box.",
 		"saw_phone": "My phone gets no internet on the visitors' wireless.",

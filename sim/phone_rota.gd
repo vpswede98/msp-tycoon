@@ -89,7 +89,8 @@ static func how_it_went(its: Dictionary) -> String:
 	var heard: bool = (its["calls"] as Array).any(func(one: Dictionary) -> bool: return PhoneNight.ABOUT_IT.has(str(one["who"])) and str(one["said"]) != "")
 	if not heard:
 		return "nobody"
-	if str(its["writes"]) == "yes":
+	# Somebody who was told that it is over has stopped writing.
+	if str(its["writes"]) == "yes" and str(its["when"]) != "is_back":
 		return "all_" + str(its["who"])
 	if str(its["when"]) in ["half_past", "knew", "is_back"]:
 		return "right" if int(its["promised_at"]) >= 0 else "at_once"

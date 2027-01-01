@@ -81,7 +81,7 @@
 				"For that, the router in the office needs one more route: to 0.0.0.0, which means everything else, with the mask 0.0.0.0, through the router in the garage. Let it count as 10. The office's own line counts as 1, so the spare one is only used when the router sees that its own line is gone.",
 				"It's nothing we need this winter. But it's one route, and it costs nothing."
 			],
-			"shut": "It can work the other way round too: the garage can go out through the office. But the router in the garage still stops the customers' machines from starting anything in that direction, and the server that takes our copies every night is one of them."
+			"shut": "It can work the other way round too: if the garage's own line goes down, it can use the office's. But our server is on the same network as the customers' machines, and the router in the garage doesn't let that network start anything towards the office. That has to be opened first."
 		},
 		"blown": {
 			"text": "What happens when it blows?",
