@@ -66,7 +66,7 @@ again. Tell the user what you changed and what still bothers you.
 Chapter 1 and Chapter 2 Stages (a)–(c) are built and playable. The public roadmap, Chapter 2d and Chapter 3 contributor specs, and open tasks are in `docs/GAME_PROGRESSION.md`, `docs/CHAPTER_2D_PLAN.md`, `docs/CHAPTER_3_PLAN.md`, `docs/TASKS.md`, and `CONTRIBUTING.md`.
 Nothing of a later chapter may be visible in the game until it is finished and opened.
 
-Follow `CONTRIBUTING.md` for architecture, testing, and PR scope. Unsolicited new single-player story, places, or characters are not accepted, because the single-player story is written as a whole.
+Follow `CONTRIBUTING.md` for architecture, testing, and PR scope. New story, places and people begin as an issue, where the idea is talked through first, because the story is one whole.
 
 People are modelled by their own rules, crude and flat-faceted, while the room stays
 careful: see "Characters" in `docs/ART_DIRECTION.md`.
@@ -252,12 +252,13 @@ Every simplified feature ships with a note in `data/notes/` containing:
 
 Steps:
 
-1. For anything beyond a small fix, write a short plan first.
+1. Find the issue, or open one: nothing is built without it. Make a branch named after its number, such as `23-chapter-2`. For anything beyond
+   a small fix, write a short plan in the issue first.
 2. Write or update tests in `tests/` for every change in `sim/`.
 3. Run the tests.
 4. Run the game. Read the errors, take a screenshot and try the feature.
 5. Fix problems before saying it is done. Report what you tested and what you did not.
-6. Commit one feature at a time with a clear message.
+6. Commit one feature at a time with a clear message, and send a pull request that closes the issue.
 
 Run the tests with this command. It exits with a non-zero code when a test fails. Words after `--` run only the files with one of them in
 their name.
