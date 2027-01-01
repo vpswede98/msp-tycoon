@@ -131,10 +131,13 @@ Open an issue with what the game says, what is true, and where it can be read.
 Start with **[CONTRIBUTING.md](CONTRIBUTING.md)** (5-minute setup, codebase map, and PR rules) and pick a scoped item from **[docs/TASKS.md](docs/TASKS.md)** or the **[Issues](https://github.com/vpswede98/msp-tycoon/issues)** tab:
 
 - **Good first issues (1–4 hours):** Windows-style `ping -n`, reality-note accuracy fixes, custom app icon, test-flag cleanup.
-- **Medium tasks:** Inner-router WAN → LAN firewall fix, router DNS forwarding, Linux/macOS support & open fonts, Chapter 2d Standards & 3D Care Home.
+- **Medium tasks:** Inner-router WAN → LAN firewall fix, router DNS forwarding, Linux/macOS support & open fonts.
+- **Chapter 2, the last part:** it is built, on a branch of its own, and needs trying and mending: [#23](https://github.com/vpswede98/msp-tycoon/issues/23).
 - **Major tracks (no upstream dependencies):** Chapter 3 headless economy simulator (Track 1) and multi-company delta-sync server & stress harness (Track 2) — see [docs/CHAPTER_3_PLAN.md](docs/CHAPTER_3_PLAN.md#7-contributor-workstreams).
 
-Comment on an existing issue to claim it (or open a proposal issue for new work), so that nobody does the work twice. Bug fixes, networking engine improvements, platform work, and roadmap tracks are welcome. Unsolicited new single-player story, places, and people are not, because the story is written as a whole — neither are style-only sweeps.
+Comment on an existing issue to claim it (or open a proposal issue for new work), so that nobody does the work twice. Bug fixes, networking engine improvements, platform work, and roadmap tracks are welcome. So are new story, places and people, when the idea is talked through in its issue first, so that it fits with the rest. Sweeps that only change the style are not.
+
+We work the same way ourselves: first an issue, then a branch for it, then a pull request. The issues and branches are full of spoilers.
 
 ### Use AI
 

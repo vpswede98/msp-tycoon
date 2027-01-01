@@ -3,6 +3,22 @@
 Thank you for looking at MSP-Tycoon. Whether you want to fix a networking bug, verify a Cisco/Linux command, improve Linux/macOS support, build a 3D model, or help build Chapter 2d and Chapter 3 multiplayer, this guide shows how the codebase fits together and how to get a first PR working cleanly.
 
 > **Using AI to contribute?** You are welcome to use Claude, Codex, Gemini, Copilot, or any other AI tool for code, tests, Blender scripts, or bug hunting. Point your agent at [CLAUDE.md](CLAUDE.md), [AGENTS.md](AGENTS.md), and this file. Our only requirement: **test your change and run the game yourself before opening a PR.**
+>
+> **Some of your AI plan left over?** We welcome AI-assisted help on issues labelled `ai-contribution-welcome`, through [InvitedHands](https://github.com/invitedhands/invitedhands). What we accept: [.github/ai-contributions.yml](.github/ai-contributions.yml). For these pull requests nobody has to run the game first: the tests run on the pull request, and a maintainer runs the game before it is merged.
+
+---
+
+## How we work
+
+Everybody works the same way, the maintainer too:
+
+1. **First an issue.** Without an issue nothing is built: not a fix, a feature, a place or a piece of the story.
+2. **Then a branch for that issue**, named after its number, such as `23-chapter-2`. From outside, the branch lies in your own fork.
+3. **Then a pull request** with `Closes #23` in it. `main` is changed only that way.
+
+Big things are one issue with smaller ones under it, and can have a branch of their own that the smaller pull requests go to. The issue says which.
+
+**There are spoilers everywhere.** Plans for the story lie in the issues and on the branches before they are in the game. Play first if you want to be surprised.
 
 ---
 
@@ -199,8 +215,10 @@ Browse **[docs/TASKS.md](docs/TASKS.md)** or the **[GitHub Issues](https://githu
 - Any of the scoped tasks in [docs/TASKS.md](docs/TASKS.md), [docs/CHAPTER_2D_PLAN.md](docs/CHAPTER_2D_PLAN.md), and [docs/CHAPTER_3_PLAN.md](docs/CHAPTER_3_PLAN.md).
 - Playtest reports with screenshots and `save.json`.
 
+- New story, customers, places and people, when they begin as an issue. The story is one whole, so the idea is talked through there first: who they are, when it happens and what the player does.
+
 **Not accepted:**
-- Unsolicited new single-player story, customers, places, or characters (the single-player story is written as a whole).
+- Anything without an issue.
 - Formatting-only sweeps, style-only rewrites, or unapproved addons/dependencies.
 
 ---
@@ -217,7 +235,7 @@ Browse **[docs/TASKS.md](docs/TASKS.md)** or the **[GitHub Issues](https://githu
 
 ## 8. Before Opening a Pull Request
 
-1. Comment on the relevant issue (or open a proposal issue for work not listed yet).
+1. There is an issue for it, and your branch is named after its number.
 2. Run the relevant unit tests **and** `test_player_text` (if you touched any text in `data/`).
 3. Launch the game in Godot and test the changed behavior yourself (including cancel, wrong input, and reload).
 4. Keep PRs focused on one problem or track.

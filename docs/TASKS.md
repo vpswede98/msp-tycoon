@@ -1,6 +1,6 @@
 # Open Tasks & Contributor Board
 
-Concrete, scoped work ready to pick up in **MSP-Tycoon**. Every task below maps 1-to-1 to a GitHub issue.
+Concrete, scoped work ready to pick up in **MSP-Tycoon**. Every task below has a GitHub issue, and nothing is built without one.
 
 **To claim a task:** comment on its linked issue so nobody duplicates work (do not open a second issue). For work not listed here, open a proposal using the **Propose a change** issue template.
 
@@ -68,18 +68,13 @@ Self-contained fixes with clear boundaries and fast unit tests.
 - **Where:** `ui/paper_theme.gd`, `ui/paper_looks.gd`, `CREDITS.md`, `docs/ART_DIRECTION.md`, `README.md`.
 - **Done when:** Open-licensed fallback fonts (recorded in `CREDITS.md`) keep paper sheets and PC windows readable when Windows fonts are absent; screenshots verified at `1920x1080` on Linux/macOS.
 
-### 8. Chapter 2d — Mail-Order Standards & Canary Rollout — [Issue #8](https://github.com/vpswede98/msp-tycoon/issues/8)
-- **Context:** The Care Homes Standard prototype is already built in `sim/standard.gd`, `net/standard_run.gd`, and `ui/sheets/standard_sheet.gd`.
-- **Scope:** Extend `Standard` & `StandardRun` to support Path B (Mail-Order firm hosted on the garage G240/G140) and staged v2 canary rollouts (test on site 1 first, then push to sites 2 & 3).
-- **Spec:** [CHAPTER_2D_PLAN.md](CHAPTER_2D_PLAN.md#5-how-a-standard-works-already-prototyped-in-simstandardgd).
+### Chapter 2, the last part: [Issue #23](https://github.com/vpswede98/msp-tycoon/issues/23)
+- It is built, and lies on the branch `23-chapter-2`. It has not been run as a whole yet, so there is a lot to try and to mend.
+- It takes over what was #8, #9 and #10.
+- **How to help:** get the branch, try something, and say in the issue what broke. Pull requests go to that branch.
 
-### 9. Chapter 2d — Economy & Two-Salary Balance Harness — [Issue #9](https://github.com/vpswede98/msp-tycoon/issues/9)
-- **Scope:** Build the headless balance simulator (`tools/sim/stage_d_money.gd`) and `sim/deal_work.gd` proving that both Care Homes and Mail-Order routes carry two salaries (employee + player's own `own_pay`) cleanly without either direction strictly dominating every route.
-- **Spec:** [CHAPTER_2D_PLAN.md](CHAPTER_2D_PLAN.md#6-remaining-build-tracks--module-contracts).
-
-### 10. Chapter 2d — Procedural 3D Care Home 1 — [Issue #10](https://github.com/vpswede98/msp-tycoon/issues/10)
-- **Scope:** Build Care Home 1 (`tools/blender/make_care_home.py`, `tools/godot/build_care_home.gd`, `game/places/care_home_room.gd`) matching [ART_DIRECTION.md](ART_DIRECTION.md): office PC, medicine-list PC, printer, visitor Wi-Fi, and alarm box.
-- **Spec:** [CHAPTER_2D_PLAN.md](CHAPTER_2D_PLAN.md#3-story--the-two-competing-directions).
+### Race day, with the player in a car: [Issue #15](https://github.com/vpswede98/msp-tycoon/issues/15)
+- Seven smaller issues, #16 to #22. #16, the rules, comes first. It builds on `23-chapter-2`.
 
 ---
 
