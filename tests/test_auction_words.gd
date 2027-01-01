@@ -163,7 +163,8 @@ func test_what_she_calls_out() -> void:
 		equal(AuctionTalk.spoken(int(pair[0])), pair[1], str(pair[0]))
 	for lot: String in Auction.lot_ids():
 		_clean(AuctionTalk.calls(lot), "calls " + lot)
-		check(AuctionTalk.calls(lot).ends_with(AuctionTalk.spoken(int(Auction.lot_info(lot)["start"])) + "."), lot + " begins at the price in the data")
+		var start: String = AuctionTalk.spoken(int(Auction.lot_info(lot)["start"]))
+		check(AuctionTalk.calls(lot).ends_with(" " + start + "?"), "%s asks for the price in the data, %s: %s" % [lot, start, AuctionTalk.calls(lot)])
 	for who: String in ["you", "jacket", "harbour"]:
 		for at_index: int in 4:
 			_clean(AuctionTalk.calls_bid(who, 450, at_index), "bid " + who)

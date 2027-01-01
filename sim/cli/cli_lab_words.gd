@@ -30,7 +30,8 @@ static func _made_for(model: String) -> Dictionary:
 	var own: Dictionary = OutWork.read_file(LAB_PATH)
 	var port: Dictionary = own["ports"][model]
 	var kind: String = "router" if ROUTERS.has(model) else model
-	var out: Dictionary = {"port": port, "modes": (base["modes"] as Dictionary).merged(own["modes"]), "says": (base["says"] as Dictionary).merged(own["says"]), "commands": [], "lacks": []}
+	var out: Dictionary = {"port": port, "modes": (base["modes"] as Dictionary).merged(own["modes"]), "says": (base["says"] as Dictionary).merged(own["says"]), "commands": [], "lacks": [],
+			"rule_words": own["rule_words"], "rule_holes": own["rule_holes"]}
 	if kind == "router":
 		(out["modes"] as Dictionary).merge(own["modes_router"], true)
 	out["holes"] = (base["holes"] as Dictionary).merged(own["holes"]).merged({"<if>": "%s%s%d" % [port["word"], port["slot"], 1], "<port>": "%s%s%d" % [port["word"], port["slot"], 1],
@@ -42,6 +43,7 @@ static func _made_for(model: String) -> Dictionary:
 	for entry: Dictionary in base["commands"]:
 		if (own["takes"][model] as Array).has(entry["does"]):
 			var taken: Dictionary = entry.duplicate(true)
+			taken.erase("when")  # a sheet has its rings and its spanning tree whatever the story has come to
 			if entry["does"] in ["exit", "end", "do"]:
 				(taken["modes"] as Array).append_array(own["deeper"])
 			elif (own["in_group"] as Array).has(entry["does"]):

@@ -75,7 +75,7 @@ func _run() -> void:
 	print("TRACK loaded in %d ms, made in %d ms" % [loaded - began, Time.get_ticks_msec() - loaded])
 	_camera = Camera3D.new()
 	_camera.near = 0.03
-	_camera.far = 420.0
+	_camera.far = Places.reach(RaceDay.SITE)  # as the player's own
 	_camera.environment = _room.environment
 	_view.add_child(_camera)
 	_camera.current = true

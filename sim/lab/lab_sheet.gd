@@ -550,7 +550,10 @@ static func _read_cables(sim: LabSim, cables: Array) -> bool:
 		var id: int = whole((raw as Dictionary).get("id", null))
 		var a: String = _text(raw, "a")
 		var b: String = _text(raw, "b")
-		if id < 1 or id >= HIGHEST or sim.has_cable(id) or not sim.has_port(a) or not sim.has_port(b) or sim.device_of(a) == sim.device_of(b) or sim.port_in_use(a) or sim.port_in_use(b):
+		if id < 1 or id >= HIGHEST or sim.has_cable(id) or not sim.has_port(a) or not sim.has_port(b) or sim.port_in_use(a) or sim.port_in_use(b):
+			return false
+		# Only a switch can have a cable back to itself, as in ConnectCableCommand.
+		if a == b or (sim.device_of(a) == sim.device_of(b) and not sim.is_switch(sim.device_of(a))):
 			return false
 		sim._next_cable_id = id
 		sim._join(a, b)

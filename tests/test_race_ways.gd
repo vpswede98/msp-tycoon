@@ -122,7 +122,10 @@ func test_out_of_the_hut_it_goes_round_the_corner() -> void:
 		for k: int in 21:
 			var at: Vector2 = trail.points[i].lerp(trail.points[i + 1], k / 20.0)
 			check(not RaceWays.HUT.has_point(at), "it does not go through the hut: %s in %s" % [at, trail.points])
-	equal(trail.points[-1], Vector2(-36.0, 8.5), "and it follows")
+	# The last bit is in the hand: what lies on the ground ends where they were less than a new point ago.
+	var ends := Vector2(-36.0, 8.5)
+	check(trail.points[-1].distance_to(ends) < RaceTrail.NEW_POINT, "and it follows: %s, and they stand at %s" % [trail.points[-1], ends])
+	check(absf(trail.metres(ends) - (RaceWays.long_of(trail.points) + trail.points[-1].distance_to(ends))) < 0.01, "and the bit in the hand counts: %.1f metres" % trail.metres(ends))
 	trail.free()
 	ways.room.free()
 
@@ -196,6 +199,24 @@ func test_back_the_same_way_winds_it_in() -> void:
 	check(most > 20.0 and least < 5.0, "%.1f metres out, and %.1f when he is back" % [most, least])
 	trail.free()
 	ways.room.free()
+
+
+## Nobody walks back in their own footsteps. Half a metre beside them, on either side, it is wound in all the same, and no bit of it is laid again.
+func test_back_beside_it_winds_it_in_too() -> void:
+	for aside: float in [-0.5, -0.25, 0.0, 0.25, 0.5]:
+		var ways: Field = _field()
+		var trail: RaceTrail = _trail(ways, "kiosk")
+		_walks(trail, [Vector2(-17.3, 6.2), Vector2(-17.3, 2.0), Vector2(-10.0, 0.5), Vector2(4.0, 2.0)])
+		var most: float = trail.metres(Vector2(4.0, 2.0))
+		var before: float = most
+		for to: Vector2 in [Vector2(-9.0, 0.6 + aside), Vector2(-16.0, 1.7 + aside)]:
+			_walks(trail, [Vector2(4.0, 2.0), Vector2(4.0, 2.0 + aside), to] if to.x > -10.0 else [Vector2(-9.0, 0.6 + aside), to])
+			var now: float = trail.metres(to)
+			check(now < before - 5.0, "%.1f to the side: %.1f metres, and then %.1f at %s: %s" % [aside, before, now, to, trail.points])
+			before = now
+		check(most > 20.0 and before < 7.0, "%.1f to the side: %.1f metres out, and %.1f when he is back: %s" % [aside, most, before, trail.points])
+		trail.free()
+		ways.room.free()
 
 
 func test_through_the_pipe_and_back_out() -> void:

@@ -54,7 +54,7 @@ func _run() -> void:
 	_view.add_child(_room)
 	_camera = Camera3D.new()
 	_camera.near = 0.03
-	_camera.far = 160.0
+	_camera.far = Places.reach(ShopDay.SITE)  # as the player's own
 	_camera.environment = _room.environment
 	_view.add_child(_camera)
 	_camera.current = true

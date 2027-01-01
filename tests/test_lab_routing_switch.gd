@@ -158,7 +158,11 @@ func test_05_no_way_back() -> void:
 	gives(h, n["a"], "10.0.99.5", "OK", "VLAN 10 has one")
 	gives(h, n["b"], "10.0.99.5", "NO_RETURN_ROUTE", "VLAN 20 has none")
 	writes(h, n["b"], "10.0.99.5", "Request timed out.", "it got there, and nothing came back")
-	finds(h, "NO_RETURN_ROUTE", "the way back")
+	# Both ways between the two are lost for one reason: R1 has no route to VLAN 20. The server was put out first and is asked first, so what is told of
+	# is what R1 throws away on its way to VLAN 20.
+	finds(h, "NO_ROUTE", "the way back")
+	var lost: Array = LabCheck.findings(h.sheet()).filter(func(one: Dictionary) -> bool: return one["what"] == "NO_ROUTE")
+	equal(lost.map(func(one: Dictionary) -> String: return one["about"][0]), [n["r"]], "once, and about the router that has no route")
 
 
 # 6. Wrong in one place: the computer has the right numbers and is plugged in to a port in another VLAN.

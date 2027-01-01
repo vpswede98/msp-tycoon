@@ -9,10 +9,10 @@ const LINK := "0.0.0.3"
 
 ## Switches OSPF on. `networks` are ["10.0.1.0", "0.0.0.255"], with the area as a third when it is not 0.
 func ospf(h: LabHost, id: String, networks: Array, more: Dictionary = {}) -> void:
-	does(h, LabOspfCommand.new(id, _set(networks, more)))
+	does(h, LabOspfCommand.new(id, _told(networks, more)))
 
 
-func _set(networks: Array, more: Dictionary = {}) -> Dictionary:
+func _told(networks: Array, more: Dictionary = {}) -> Dictionary:
 	var its: Dictionary = LabOspf.blank()
 	for one: Array in networks:
 		its["networks"].append({"ip": one[0], "wild": one[1], "area": one[2] if one.size() > 2 else 0})
@@ -386,13 +386,13 @@ func test_what_is_refused() -> void:
 	var h: LabHost = lab()
 	var r: String = put(h, "r40")
 	var small: String = put(h, "r5")
-	says_no(h, LabOspfCommand.new(small, _set(EVERYTHING)), "LAB_NO_OSPF", "an R5")
-	says_no(h, LabOspfCommand.new("d99", _set([])), "LAB_NO_OSPF", "nothing at all")
+	says_no(h, LabOspfCommand.new(small, _told(EVERYTHING)), "LAB_NO_OSPF", "an R5")
+	says_no(h, LabOspfCommand.new("d99", _told([])), "LAB_NO_OSPF", "nothing at all")
 	for wrong: Array in [[{"process": 65536}, "LAB_OSPF_PROCESS"], [{"id": "1.1.1"}, "LAB_OSPF_ID"], [{"id": "0.0.0.0"}, "LAB_OSPF_ID"], [{"default": "maybe"}, "LAB_NOTHING"],
 			[{"passive": [9]}, "UNKNOWN_NET"], [{"sides": {"1": side(70000)}}, "LAB_OSPF_COST"], [{"sides": {"1": side(0, -1)}}, "LAB_OSPF_SECONDS"], [{"sides": {"9": side()}}, "UNKNOWN_NET"]]:
-		says_no(h, LabOspfCommand.new(r, _set(EVERYTHING, wrong[0])), wrong[1], str(wrong[0]))
+		says_no(h, LabOspfCommand.new(r, _told(EVERYTHING, wrong[0])), wrong[1], str(wrong[0]))
 	for wrong: Array in [[[["10.0.0", LAN]], "LAB_OSPF_NETWORK"], [[["10.0.0.0", "255.255.255.0"]], "LAB_OSPF_WILD_MASK"], [[["10.0.0.0", "0.0.7.0"]], "LAB_OSPF_WILD"], [[["10.0.0.0", LAN, -1]], "LAB_OSPF_AREA"],
 			[[["10.0.0.0", LAN, 4294967296]], "LAB_OSPF_AREA"], [[["10.0.0.0", LAN], ["10.0.0.0", LAN, 1]], "LAB_OSPF_TWICE"]]:
-		says_no(h, LabOspfCommand.new(r, _set(wrong[0])), wrong[1], str(wrong[0]))
-	does(h, LabOspfCommand.new(r, _set([["10.0.0.0", LAN, 4294967295]])))
+		says_no(h, LabOspfCommand.new(r, _told(wrong[0])), wrong[1], str(wrong[0]))
+	does(h, LabOspfCommand.new(r, _told([["10.0.0.0", LAN, 4294967295]])))
 	equal(device(h, r)["ospf"]["set"]["networks"][0]["area"], 4294967295, "the highest area there is")

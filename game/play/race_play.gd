@@ -162,6 +162,10 @@ func _on_change(before: Dictionary) -> void:
 	_show_light(before.is_empty())
 	for spot: Interactable in _spots("leave"):
 		spot.enabled = true
+	# When the last race is over nothing is plugged in or joined any more. It is only rolled up.
+	for kind: String in [RaceCables.CRUSHED, RaceCables.LOOSE]:
+		for spot: Interactable in _spots(kind):
+			spot.enabled = RaceDay.WORKING.has(stage())
 
 
 ## How high a foot is there: the ground, the floor of the hut, and what was driven out that can be stepped up on.

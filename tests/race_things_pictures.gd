@@ -66,7 +66,7 @@ func _run() -> void:
 	_view.add_child(_room)
 	_camera = Camera3D.new()
 	_camera.near = 0.03
-	_camera.far = 160.0
+	_camera.far = Places.reach(RaceDay.SITE)  # their yard is no place in the game: the player only ever sees them in the gravel pit, with the camera from there
 	_camera.environment = _air(LIGHTS[_args.get("light", "day")])
 	_view.add_child(_camera)
 	_camera.current = true

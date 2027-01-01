@@ -8,6 +8,7 @@ const TAUT := 0.60               ## a walk that stays nearer than this to the st
 const AT_THE_GATE := 0.14        ## where the cars come out it lies where it was laid: on the ramp, or beside it
 const LONGEST := 25.0
 const BACK := 1.1                ## how close to the cable somebody who walks back along it is
+const PAST_A_BEND := 0.30        ## so near a bend the bit after it is wound in
 const RISES := 1.1               ## metres before the hands that it leaves the ground
 
 var port: String = ""
@@ -23,6 +24,7 @@ var _plug: Node3D
 var _drawn := PackedVector2Array()
 var _is_inside: bool = true
 var _passed := PackedVector2Array()    ## where they have gone since the last bend
+var _winds: bool = false               ## they are on their way back along it
 
 
 func begin(ways: RaceWays, port_id: String, mouth: Transform3D, spot_id: String, lane: int, colour: Color) -> void:
@@ -60,18 +62,23 @@ func follow(feet: Vector3) -> void:
 	var last: int = points.size() - 1
 	var tip: Vector2 = points[last]
 	var is_bent: bool = last > 0 and not _ways._is_through(points[last - 1], tip)
-	if is_bent:
-		var near: Vector2 = Geometry2D.get_closest_point_to_segment(at, points[last - 1], tip)
-		if near.distance_to(tip) > 0.25 and near.distance_to(at) < BACK:
-			points[last] = near
+	# Along the last bit of it, or along the one before when the last is no more than the steps it takes to turn round.
+	for bend: int in [last, last - 1]:
+		if bend < 1 or _ways._is_through(points[bend - 1], points[bend]) or points[bend].distance_to(tip) >= BACK + PAST_A_BEND:
+			break
+		var near: Vector2 = Geometry2D.get_closest_point_to_segment(at, points[bend - 1], points[bend])
+		if near.distance_to(points[bend]) > 0.25 and near.distance_to(at) < BACK:
+			points.resize(bend + 1)
+			points[bend] = near
 			_passed.clear()
-			if last > 1 and near.distance_to(points[last - 1]) < 0.3:
-				points.remove_at(last)
+			_winds = true
+			if bend > 1 and near.distance_to(points[bend - 1]) < PAST_A_BEND:
+				points.remove_at(bend)
 			return
-	elif last == 0 and at.distance_to(tip) < NEW_POINT:
+	# It lies a bit to the side of where they went. Whoever winds it in and walks beside it has not turned round again.
+	if at.distance_to(tip) < (BACK + PAST_A_BEND if _winds else NEW_POINT):
 		return
-	if at.distance_to(tip) < NEW_POINT:
-		return
+	_winds = false
 	if is_bent and tip != RaceWays.HUT_CORNER and points[last - 1].distance_to(at) < LONGEST:
 		_passed.append(tip)
 		if _is_nearly_straight(points[last - 1], at):
@@ -92,6 +99,7 @@ func _is_nearly_straight(from: Vector2, to: Vector2) -> bool:
 ## Through the pipe from one end to the other. Back again takes it out of there.
 func go_through(from: Vector2, to: Vector2) -> void:
 	_passed.clear()
+	_winds = false
 	if points.size() > 2 and _ways._is_through(points[-2], points[-1]) and points[-1].distance_to(from) < 0.3:
 		points.remove_at(points.size() - 1)
 		return

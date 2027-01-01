@@ -358,12 +358,28 @@ func test_turned_off() -> void:
 
 ## A cable from a switch back to itself.
 func test_back_to_itself() -> void:
-	var h: LabHost = lab()
-	var a: String = put(h, "s8v", "A")
-	join(h, a + "/1", a + "/2")
-	equal([waits(h, a), tree(h, a)["ports"]["2"]["role"]], [["2"], "back"], "the higher port waits")
-	group(h, a, [1, 2])
-	equal([became(h, a, 1), waits(h, a)], [["alone", "itself", 0], ["2"]], "a group doesn't help")
+	for model: String in ["s8v", "m24"]:
+		var h: LabHost = lab()
+		var a: String = put(h, model, "A")
+		join(h, a + "/1", a + "/2")
+		equal([waits(h, a), tree(h, a)["ports"]["2"]["role"]], [["2"], "back"], model + ": the higher port waits")
+		group(h, a, [1, 2])
+		equal([became(h, a, 1), waits(h, a)], [["alone", "itself", 0], ["2"]], model + ": a group doesn't help")
+		var other: LabHost = lab()
+		check(other.load_save(JSON.parse_string(JSON.stringify(h.sheet().to_save()))), model + ": it can be saved and read")
+		equal(JSON.stringify(other.get_state()["devices"]), JSON.stringify(h.get_state()["devices"]), model + ": and is the same")
+		says_no(h, ConnectCableCommand.new(a + "/3", a + "/3"), "SAME_DEVICE", model + ": a port to itself")
+	var routers: LabHost = lab()
+	var r: String = put(routers, "r40", "R")
+	says_no(routers, ConnectCableCommand.new(r + "/port1", r + "/port2"), "SAME_DEVICE", "a router is no switch")
+
+
+## The notes that say what is left out say what is true on a sheet, where messages can go round.
+func test_the_notes_know_of_rings() -> void:
+	for id: String in ["vlan", "trunk", "cable_snap"]:
+		var note: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/notes/%s.json" % id))
+		equal([NoteSheet.as_it_is(note, true)["left_out"], NoteSheet.as_it_is(note, false)["left_out"]], [note["left_out_loops"], note["left_out"]], id)
+		check(not str(NoteSheet.as_it_is(note, true)["left_out"]).contains("nothing goes round"), id + ": it doesn't say that nothing goes round")
 
 
 ## The address of a switch is reached and answers by the port that is open.

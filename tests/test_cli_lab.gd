@@ -355,7 +355,10 @@ func test_13_the_root_of_the_tree() -> void:
 	_typed_again(h, two, "m24")
 	conf(h, one, ["vlan 20", "exit", "spanning-tree vlan 20 priority 4096", "span vlan 1 root sec", "%spanning-tree vlan 1 priority 1000", "%spanning-tree vlan 1 priority", "%spanning-tree vlan 1 priority 65536"])
 	equal(device(h, one)["tree_first"], {"1": 28672, "20": 4096}, "one number for each VLAN")
-	check(shows(h, one, "show spanning-tree").has("VLAN0020") and shows(h, one, "show spanning-tree").has("VLAN0001"), "all of them after each other")
+	has_line(shows(h, one, "show spanning-tree vlan 20"), "Nothing answers at the other end of any port in VLAN 20.", "no port with a light carries it yet")
+	conf(h, one, ["interface g0/1", "switchport mode trunk"])
+	for line: String in ["VLAN0001", "VLAN0020"]:
+		has_line(shows(h, one, "show spanning-tree"), line, "all of them after each other")
 	conf(h, one, ["no spanning-tree vlan 1 priority", "no spanning-tree vlan 20 priority"])
 	check(not device(h, one).has("tree_first"), "as from the start")
 	conf(h, two, ["spanning-tree vlan 1 priority 0"])
@@ -377,7 +380,7 @@ func test_14_two_cables_as_one() -> void:
 	has_line(said, "Po3                 Root FWD 3         P2p", "one port, and it costs less")
 	check(not "\n".join(said).contains("BLK"), "nothing waits")
 	var ports: Dictionary = device(h, one)["ports"]
-	equal([ports["1"]["trunk"], ports["2"]["trunk"], ports["1"]["allowed"], ports["2"]["allowed"]], [true, true, [10], [10]], "what is typed for the group goes for both ports")
+	equal([ports["1"]["mode"], ports["2"]["mode"], ports["1"]["allowed"], ports["2"]["allowed"]], ["trunk", "trunk", [10], [10]], "what is typed for the group goes for both ports")
 	var lines: Array[String] = settings(h, one)
 	for line: String in ["interface Port-channel1", " switchport mode trunk", " channel-group 1 mode active"]:
 		has_line(lines, line, "in the settings")

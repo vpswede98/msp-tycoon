@@ -43,6 +43,7 @@ func _ready() -> void:
 	_switch = SwitchSheet.new()
 	_server = ServerSheet.new()
 	_note = NoteSheet.new()
+	_note.has_rings = true
 	for sheet: Sheet in [_with_internet, _routed, _switch, _server, _note]:
 		add_child(sheet)
 		sheet.opened.connect(func() -> void: sounded.emit("paper", -6.0))

@@ -31,9 +31,10 @@ func validate(sim: NetworkSim) -> Dictionary:
 	for port_id: String in [port_a, port_b]:
 		if sim.is_wireless(port_id):
 			return refuse("WIRELESS", sim.error_text("WIRELESS_NO_SOCKET", {"device": sim.device_name(sim.device_of(port_id))}))
-	# Two wall sockets are far apart, and are both called the wall. A cable from a switch back to itself is a mistake that anybody can make.
+	# Two wall sockets are far apart, and are both called the wall. A cable from a switch back to itself is a mistake that anybody can make, and on
+	# a sheet in network mode it can be made whatever the story has come to.
 	if port_a == port_b or (sim.device_of(port_a) == sim.device_of(port_b) and sim.device_kind(sim.device_of(port_a)) != "panel" \
-			and not (sim.device_kind(sim.device_of(port_a)) == "switch" and Rings.is_open())):
+			and not (sim.is_switch(sim.device_of(port_a)) and (sim is LabSim or Rings.is_open()))):
 		return refuse("SAME_DEVICE", sim.error_text("SAME_DEVICE", {"device": sim.device_name(sim.device_of(port_a))}))
 	for port_id: String in [port_a, port_b]:
 		if sim.port_in_use(port_id):
