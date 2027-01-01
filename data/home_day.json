@@ -3,6 +3,7 @@
 	"starts": "10:00",
 	"supper": "17:00",
 	"step": 30,
+	"missed_most": 2,
 	"house": {
 		"list": ["12:00", "16:00"],
 		"talked": "11:00",

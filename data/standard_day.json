@@ -442,7 +442,7 @@
 	"room": {
 		"clock": "It's {clock}.",
 		"alone": {
-			"intro": "The other two homes should get what Sippbacken has. Write down how you did it there, and take the paper with you.",
+			"intro": "The other two homes should get what Sippbacken has. Write down how it's done there, and take the paper with you.",
 			"next": "Paper {version} is written out. Go to a home with it: the buttons are to the right. You can also change a line and write it out again.",
 			"send": "Go there with paper {version}",
 			"send_to": "Go to {place}",
@@ -475,7 +475,7 @@
 			"read": "{who} has been there with paper {version}, and something doesn't hold."
 		},
 		"alone": {
-			"begins": "I'm at work, and nobody else can go there in the daytime. So you do all three yourself. Write it down first, or you'll have to work it out again in each house.",
+			"begins": "I'm at work, and nobody else can go there in the daytime. So you do the other two yourself. Write it down first, or you'll have to work it out again in each house.",
 			"goes": "What you look up there takes half an hour of your own day each time.",
 			"send": "Drive to {places} with the paper.",
 			"task": "Drive to {places}",

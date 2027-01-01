@@ -118,5 +118,6 @@ func down(h: GameHost) -> void:
 	act(h, "street")
 
 
+## Home from the night, to the next evening with something in it: the Monday or later.
 func to_monday(h: GameHost) -> Array:
 	return does(h, EndDayCommand.new())["events"]

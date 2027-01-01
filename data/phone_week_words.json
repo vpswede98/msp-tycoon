@@ -198,8 +198,9 @@
 		"home": "Go in and up again"
 	},
 	"line": {"back": "Call {who}", "wait_bed": "Sleep", "wait_street": "Stay for a while"},
+	"caller": {"homes": "Sippbacken", "shop": "Lagerlund"},
 	"who_card": {"homes": "the night nurse", "shop": "Sixten Lagerlund"},
-	"calendar": {"night": "the first weekend of your week with the phone", "rota": "who has the phone next week"},
+	"calendar": {"night": "the first weekend of your week with the phone"},
 	"rota": {
 		"title": "Who has the phone",
 		"head": "Calls from ten at night to six in the morning",
@@ -226,15 +227,15 @@
 		"managers": {"homes": "Inger Stavling", "shop": "Sixten Lagerlund"}
 	},
 	"jocke_monday": {
-		"slept": "The line to the garage was dead for three hours on Saturday morning, and nobody noticed. The server went out through the office instead, over the roofs. That's the best thing we've ever bought.",
-		"rule": "The server did get out on Saturday morning, over the roofs and through the office. But Sippbacken only lets in the garage's address, and the office has another one. I've added that one now.",
-		"at_once": "{Who} called on Saturday morning and got a straight answer, and it was right. That's more than most people get.",
-		"right": "{Who} says that you promised to find out, and that you did. That's more than most people get.",
-		"some": "{Who} says that it got sorted out, but that you never gave a time that was right.",
-		"all_homes": "The night nurse at Sippbacken wrote eleven pages by hand on Saturday morning. The copy was made at half past four.",
-		"all_shop": "Lagerlund sat up until breakfast and wrote to a man in Bergen. The page was up again at half past four.",
-		"nobody": "{Who} called on Saturday morning, and nobody answered. We've promised that somebody does.",
-		"rota": "Somebody has to have the phone next week too."
+		"slept": "The line to the garage was dead for three hours the first night you had the phone, and nobody noticed. The server went out through the office instead, over the roofs. That's the best thing we've ever bought.",
+		"rule": "The server did get out that night, over the roofs and through the office. But Sippbacken only lets in the garage's address, and the office has another one. I've added that one now.",
+		"at_once": "I've heard about the night {caller} called. You gave a straight answer at once, and it was right. That's more than most people get.",
+		"right": "I've heard about the night {caller} called. You promised to find out what was wrong, and you did. That's more than most people get.",
+		"some": "I've heard about the night {caller} called. It got sorted out, but you never gave a time that was right.",
+		"all_homes": "The night nurse at Sippbacken wrote eleven pages by hand the first night you had the phone. The copy was made at half past four.",
+		"all_shop": "The first night you had the phone, Lagerlund sat up until breakfast and wrote to a man in Bergen. The page was up again at half past four.",
+		"nobody": "{Who} called the first night you had the phone, and nobody answered. We've promised that somebody does.",
+		"rota": "Somebody has to have the phone at night from now on too."
 	},
 	"lamp": {"who": "the garage", "text": "The garage, {down} to {up}, through the office"},
 	"desk": {

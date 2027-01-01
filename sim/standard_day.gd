@@ -69,9 +69,9 @@ static func _date() -> int:
 	return GameDate.day_of(int(at["year"]), int(at["month"]), int(at["day"]))
 
 
-## The day it comes, from this day on, or -1. Only a home that the player has done can be written down. SpringDays.paper_day() is where it is asked.
+## The day it comes, from this day on, or -1. Only a home that is done can be written down, by the player or by Jocke. SpringDays.paper_day() is where it is asked.
 static func next(firm: Firm, from: int) -> int:
-	if firm.standard.is_on() or not HomeDay.is_over(firm):
+	if firm.standard.is_on() or not HomeDay.is_over(firm) and not HomeDay.is_jockes_turn(firm):
 		return -1
 	return first_day(firm, from)
 

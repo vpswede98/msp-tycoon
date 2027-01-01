@@ -22,6 +22,7 @@ const WAYS: Dictionary = {
 	"other_numbers": ["numbers", {}],
 	"router_254": ["numbers", {}],
 	"lends_none": ["lends", {}],
+	"away": ["", {}],
 }
 
 
@@ -42,6 +43,10 @@ func done(who: String = "malin", way: String = "plain") -> GameHost:
 				does(h, LeaveHomeCommand.new())
 				if not HomeDay.is_over(h._sim.firm):
 					does(h, EndDayCommand.new())
+		elif way == "away":
+			h = morning(who)
+			for _day: int in 2:
+				does(h, EndDayCommand.new(h._sim.firm.day + 1))      # nobody of ours has ever been there
 		else:
 			h = there(who, EVERYTHING, ["lift"] if way == "lift" else [])
 			call("_way_" + way, h)

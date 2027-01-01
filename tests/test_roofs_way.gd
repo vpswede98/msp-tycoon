@@ -154,6 +154,15 @@ func test_a_poor_aim_is_slow() -> void:
 	equal([str((roofs(h)["nights"] as Array)[-1]["state"]), int((roofs(h)["nights"] as Array)[-1]["minutes"])], ["done", 22], "now it is quick")
 
 
+## That the server is shut in is said while it is so, and not after somebody has opened for it.
+func test_he_says_that_the_server_is_shut_in() -> void:
+	var h: GameHost = at("reached")
+	var shut: String = str(Roofs.words()["asked"]["more"]["shut"])
+	equal(RoofTalk.answer(h.get_state(), RoofTalk.MORE)[-1], shut, "the router keeps the customers' machines from the antenna")
+	does(h, SetReachCommand.new("router5", RoofWay.server_net(h._sim).id, RoofWay.their_net(h._sim).id, true))
+	check(not RoofTalk.answer(h.get_state(), RoofTalk.MORE).has(shut), "and now it doesn't")
+
+
 ## What Jocke says when he is asked what else it can do: one more route, and the office gets out on the internet through the garage when its own line is gone.
 func test_the_spare_road_he_tells_of() -> void:
 	var h: GameHost = at("reached")

@@ -1249,7 +1249,7 @@
 		},
 		"way_write": {
 			"say": "{way_begins}",
-			"ask": "Write down how you did Sippbacken. For each line, choose what is the same everywhere and what has to be looked up on the spot.",
+			"ask": "Write down how it's done at Sippbacken. For each line, choose what is the same everywhere and what has to be looked up on the spot.",
 			"task": "Write down how it's done at Sippbacken",
 			"where": "{way_way}The paper is on your desk. Click it."
 		},

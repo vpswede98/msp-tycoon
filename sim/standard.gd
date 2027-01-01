@@ -534,6 +534,7 @@ static func snapshot(sim: NetworkSim) -> Dictionary:
 	if not standard.story.is_empty():
 		out["story"] = StandardDay.snapshot(sim)
 		out["places"][0]["plan"] = StandardWay.plan(sim, order()[0])["things"]  # where the player put them
+		out["places"][0]["jockes"] = HomeDay.is_all_jockes(sim.firm)
 		out["places"][0]["hours"] = hours_text(int(HomeDay.of(sim.firm)["took"])) if int(HomeDay.of(sim.firm)["took"]) > 0 else ""
 	return out
 

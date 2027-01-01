@@ -41,14 +41,102 @@ func test_not_going_there() -> void:
 	var h: GameHost = morning()
 	var reply: Dictionary = does(h, EndDayCommand.new())
 	equal([_date(h), clock(h)], ["Thursday 29 January", "09:45"], "the next working day")
-	check(_events(reply).has("home_again"), "and it is said: %s" % str(_events(reply)))
+	equal(_events(reply).count("home_again"), 1, "and it is said once: %s" % str(_events(reply)))
+	equal(int(day(h)["missed"]), 1, "one day")
+	_on_the_friday(h)
+	h = reloaded(h)
+	day(h)["missed"] = 0
 	does(h, EndDayCommand.new())
-	does(h, EndDayCommand.new())
-	equal(_date(h), "Monday 2 February", "never on a Saturday")
-	equal(int(day(h)["missed"]), 3, "three times")
+	equal([_date(h), day(h)["stage"]], ["Monday 2 February", "morning"], "never on a Saturday")
 	does(h, VisitHomeCommand.new())
 	equal(int(day(h)["nth"]), 1, "it is still the first day")
 	check("\n".join(PackedStringArray(HomeEnd.pad(h._sim))).contains("later than we had said"), "it stands on the pad")
+
+
+## The same morning, as if it had been a Friday.
+func _on_the_friday(h: GameHost) -> void:
+	h._sim.firm.day = GameDate.day_of(2009, 1, 30)
+	day(h)["day"] = h._sim.firm.day
+
+
+func _a_day(h: GameHost) -> Array:
+	return does(h, EndDayCommand.new(h._sim.firm.day + 1))["events"]
+
+
+func _told(events: Array, type: String) -> Array:
+	return events.filter(func(event: Dictionary) -> bool: return str(event["type"]) == type).map(func(event: Dictionary) -> int: return int(event["day"]))
+
+
+## Nobody goes there at all. After the second day Jocke does it, with the same result as when we have been there twice and left it, and it is paid on the same day.
+func test_nobody_goes_there_on_either_day() -> void:
+	for who: String in ["malin", "nobody"]:
+		for says: Array in [[], ["lift", "password"]]:
+			var label: String = "%s with %s" % [who, says]
+			var h: GameHost = morning(who, [], says)
+			does(h, EndDayCommand.new())
+			equal([_date(h), day(h)["stage"]], ["Thursday 29 January", "morning"], label + ": she waits for us once more")
+			check(not str(firm(h)["rest"]["left"]).contains("home_go"), label + ": and not a third time: %s" % [firm(h)["rest"]])
+			check(SpringDays.waiting(h._sim.firm).any(func(one: Dictionary) -> bool: return str(one["text"]).begins_with("the other two homes")), label + ": what comes after it is in the calendar")
+			var events: Array = _a_day(h)
+			equal([day(h)["stage"], day(h)["missed"], day(h)["nth"], day(h)["took"]], ["over", 2, 1, 0], label + ": Jocke has been there")
+			equal(_told(events, "home_jocke"), [GameDate.day_of(2009, 1, 30)], label + ": and it is said")
+			equal(wrong(h), [], label + ": everything works")
+			var how: Dictionary = HomeEnd.how_it_is(h._sim)
+			equal([how["address"], how["number"], how["alarm"], how["lift"]], ["203.0.113.131", "192.168.10.1", "192.168.10.50", "192.168.10.77" if not says.is_empty() else ""], label + ": as the paper will say")
+			check(not Guide.step(h.get_state()).begins_with("home_"), label + ": nobody is asked to go there")
+			equal(HomeEnd.pad(h._sim), [], label + ": and there is no pad from a day nobody had")
+			h = reloaded(h)
+			for _day: int in 60:
+				if h._sim.firm.day > GameDate.day_of(2009, 3, 25):
+					break
+				events.append_array(_a_day(h))
+			equal(_told(events, "home_jocke").size(), 1, label + ": said once")
+			equal(_told(events, "home_again") + _told(events, "home_second"), [], label + ": and she never asks again")
+			equal(_told(events, "home_paid"), [GameDate.day_of(2009, 2, 25)], label + ": paid once, with the bills of February")
+
+
+## There on the first day, and never again. She waits for us on two more, and the rest is Jocke's. He goes on a working day.
+func test_nobody_goes_back_there() -> void:
+	var h: GameHost = there("malin")
+	works(h, "box", "shelf")
+	does(h, LeaveHomeCommand.new())
+	var events: Array = []
+	for _day: int in 8:
+		if HomeDay.is_over(h._sim.firm):
+			break
+		events.append_array(_a_day(h))
+	equal([_date(h), day(h)["stage"]], ["Monday 2 February", "over"], "after Thursday and Friday, and not on the Saturday")
+	equal([_told(events, "home_jocke"), _told(events, "home_jocke_rest")], [[], [h._sim.firm.day]], "he did the rest")
+	equal(wrong(h), [], "and it works")
+	check(str(HomeEnd.pad(h._sim)).contains("Jocke did the rest on Monday 2 February."), "it stands on the pad: %s" % str(HomeEnd.pad(h._sim)))
+	reloaded(h)
+
+
+## Until 1 January 2027 she waited for ever, so a save can hold any number of days nobody came.
+func test_a_save_from_when_she_waited_for_ever() -> void:
+	for missed: int in [2, 5]:
+		for stage: String in ["morning", "waiting"]:
+			var h: GameHost = morning()
+			day(h)["missed"] = missed
+			if stage == "waiting":
+				_on_the_friday(h)
+				h._sim.firm.day += 1
+				day(h).merge({"stage": stage, "day": GameDate.working_day_from(h._sim.firm.day)}, true)
+				HomeDay.lay_out(h._sim)
+			h = reloaded(h)
+			for _evening: int in 2:
+				if not HomeDay.is_over(h._sim.firm):
+					does(h, EndDayCommand.new())
+			equal([day(h)["stage"], wrong(h)], ["over", []], "%d days, %s: it comes to an end" % [missed, stage])
+	# Whoever goes there after all has the second day too.
+	var late: GameHost = morning()
+	day(late)["missed"] = 5
+	late = reloaded(late)
+	does(late, VisitHomeCommand.new())
+	does(late, LeaveHomeCommand.new())
+	_a_day(late)
+	does(late, VisitHomeCommand.new())
+	equal([day(late)["stage"], day(late)["nth"]], ["there", 2], "the next day")
 
 
 func test_only_that_place_and_only_that_way() -> void:

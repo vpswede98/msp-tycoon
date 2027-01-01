@@ -2,7 +2,7 @@ extends "res://tests/case_spring.gd"
 ## Base for the tests of the own pay, 1 April and the last 25th. came(first, who) gives a host in the days after January with it decided who got us first and who works
 ## here. Nobody does anything at the first home or at Barometerboden, since those days have their own tests: Jocke puts it right. to_day() goes home until a day, and letter() until the one of 1 April.
 
-## Whether anybody goes to Barometerboden on the days we are expected there.
+## Whether anybody goes to the first home, or to Barometerboden, on the days we are expected there.
 var drives: bool = true
 
 const RIGHT: Dictionary = {"homes": [24000, 8700], "shop": [9500, 6200]}
@@ -47,7 +47,7 @@ func goes_on(h: GameHost, until_when: Callable, days: int = 200) -> void:
 	for _day: int in days:
 		if until_when.call():
 			return
-		if HomeDay.is_the_morning(f):
+		if drives and HomeDay.is_the_morning(f):
 			does(h, VisitHomeCommand.new())      # there and home again: after two days of that Jocke does the rest
 			does(h, LeaveHomeCommand.new())
 		if drives and ShopDay.is_today(f) and not bool(ShopDay.of(f)["begun"]):

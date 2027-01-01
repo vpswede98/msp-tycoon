@@ -16,7 +16,7 @@ const STREET := "street"
 
 const WAITS := "waits"        ## the letter has come
 const NIGHT := "night"
-const MONDAY := "monday"      ## nobody has written on the paper yet
+const MONDAY := "monday"      ## the night is over, and nobody has written on the paper yet. It can be any day after it: the name is from when it was always the Monday, and saves have it
 const AFTER := "after"
 const STAGES: PackedStringArray = ["waits", "night", "monday", "after"]
 
@@ -94,7 +94,7 @@ static func is_free(firm: Firm, night: int) -> bool:
 	return true
 
 
-## The night, the weekend and the Monday are taken by this: for whoever looks for an evening of their own.
+## The night, the weekend and the Monday are taken by this: for whoever looks for an evening of their own. Nobody asks for anything the day after such a weekend.
 static func holds(firm: Firm, day: int) -> bool:
 	return taken(firm).has(day)
 
@@ -110,17 +110,13 @@ static func taken(firm: Firm) -> Array[int]:
 	return [night, night + 1, night + 2, night + 3]
 
 
-## For Firm._waiting(). Nobody knows of the letter before it has come, and nobody says that it has.
-## The paper on Monday is a job that can be left, and then the way home leads past it: see EndDayCommand.rest().
+## For Firm._waiting(). Nobody knows of the letter before it has come, and nobody says that it has. The paper after the night is not here: it hangs on the wall until the next
+## evening with something else in it, and brings nobody in by itself. See EndDayCommand.
 static func waiting(firm: Firm) -> Array[Dictionary]:
 	if not is_on(firm):
 		return []
-	var texts: Dictionary = words()["calendar"]
-	match str(of(firm)["stage"]):
-		WAITS:
-			return [{"day": maxi(firm.day + 1, int(of(firm)["night_day"])), "text": str(texts["night"]), "told": true}]
-		NIGHT:
-			return [{"day": monday(firm), "text": str(texts["rota"]), "told": true}]
+	if str(of(firm)["stage"]) == WAITS:
+		return [{"day": maxi(firm.day + 1, int(of(firm)["night_day"])), "text": str(words()["calendar"]["night"]), "told": true}]
 	return []
 
 
@@ -132,17 +128,11 @@ static func new_day(sim: NetworkSim, out: Array[Dictionary]) -> void:
 	if not is_on(firm):
 		return
 	var its: Dictionary = of(firm)
-	match str(its["stage"]):
-		WAITS:
-			if firm.day == int(its["night_day"]):
-				out.append(event(firm, "phone_week"))
-			elif firm.day > int(its["night_day"]):  # something else had that night
-				its.merge({"stage": AFTER, "over": true, "rota": PhoneRota.PLAYER, "rota_day": firm.day}, true)
-		MONDAY:
-			if firm.day == monday(firm):
-				out.append(event(firm, "phone_rota"))
-			elif firm.day >= GameDate.add_working_days(monday(firm), int((value("rota") as Dictionary)["wait"])):
-				PhoneRota.set_to(firm, PhoneRota.PLAYER)
+	if str(its["stage"]) == WAITS:
+		if firm.day == int(its["night_day"]):
+			out.append(event(firm, "phone_week"))
+		elif firm.day > int(its["night_day"]):  # something else had that night
+			its.merge({"stage": AFTER, "over": true, "rota": PhoneRota.PLAYER, "rota_day": firm.day}, true)
 	PhoneRota.new_day(firm, out)
 
 
@@ -250,7 +240,7 @@ static func fill(firm: Firm, text: String, more: Dictionary = {}) -> String:
 			"down": str(value("down")), "up": str(value("up")), "off": SchoolWork.kr(int((value("rota") as Dictionary)["off"]))}
 	if not its.is_empty():
 		var who: String = str(all["who_card"][its["who"]])
-		out.merge({"date": GameDate.short_text(int(its["night_day"]) + 1), "who": who, "Who": who.left(1).to_upper() + who.substr(1), "customer": str(all["customer"][its["who"]]),
+		out.merge({"date": GameDate.short_text(int(its["night_day"]) + 1), "who": who, "Who": who.left(1).to_upper() + who.substr(1), "customer": str(all["customer"][its["who"]]), "caller": str(all["caller"][its["who"]]),
 				"manager": str(all["rota"]["managers"][its["who"]])})
 	out.merge(more, true)
 	return text.format(out)

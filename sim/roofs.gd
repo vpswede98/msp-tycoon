@@ -376,7 +376,7 @@ static func snapshot(sim: NetworkSim) -> Dictionary:
 	var its: Roofs = sim.firm.roofs
 	var out: Dictionary = its.to_save()
 	out.merge({"signal": its.strength(), "quality": its.quality(), "holds": its.holds(), "date": str(GameDate.of(its.day)["text"]), "time": GameDate.time_text(RoofDays.begins(its.day)),
-			"needs": missing(sim), "coming": coming(sim), "called_before": its.last_call > its.told_day})
+			"needs": missing(sim), "coming": coming(sim), "called_before": its.last_call > its.told_day, "server_shut": RoofWay.is_server_shut_in(sim)})
 	if its.is_up_there():
 		out.merge(RoofWay.snapshot(sim))
 	return out

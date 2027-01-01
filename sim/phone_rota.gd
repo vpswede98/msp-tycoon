@@ -1,7 +1,8 @@
 class_name PhoneRota
 extends RefCounted
 ## Who has the phone at night: a paper on the wall in our office, with a name for each of the seven days. Each answer says what it costs before it is chosen, and holds until
-## another name is written there. See PhoneWeek.
+## another name is written there. It waits for the next evening that has something else in it, three days after the night or twelve. Whoever goes home with the card on it has let the
+## player's own name stand. See PhoneWeek and EndDayCommand.
 
 const PLAYER := "player"
 const STAFF := "staff"
@@ -79,7 +80,7 @@ static func money(firm: Firm) -> Array[Dictionary]:
 
 
 # ---------------------------------------------------------------------------
-# What Jocke says on Monday
+# What Jocke says about that night when the paper waits. It can be twelve days ago, so he names the night and no day
 
 ## How it went, in the name of what is said about it.
 static func how_it_went(its: Dictionary) -> String:

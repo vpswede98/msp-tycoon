@@ -14,5 +14,5 @@
 	"minutes": {"rune_again": 4, "third_again": 10, "soon": 10, "call": 2, "rise": 1, "street": 3, "home": 3, "man": 1, "line": 1, "coffee": 4, "ring": 1},
 	"copy": {"gate": "ha_box", "from": "server", "to": "ha_medicine", "port": 8090, "list_port": 8080},
 	"out_there": {"address": "198.51.100.10", "port": 80},
-	"rota": {"staff_week": 1400, "off": 300, "wait": 3, "jocke_day": {"year": 2009, "month": 4, "day": 16}}
+	"rota": {"staff_week": 1400, "off": 300, "jocke_day": {"year": 2009, "month": 4, "day": 16}}
 }

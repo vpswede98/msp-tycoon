@@ -30,6 +30,13 @@ static func office_net(sim: NetworkSim) -> RouterNet:
 	return found if found != null else router.nets[0]
 
 
+## The server cannot start anything towards our office: the garage's router keeps its network from the antenna's. Answers go back all the same.
+static func is_server_shut_in(sim: NetworkSim) -> bool:
+	var ours: RouterNet = server_net(sim)
+	var theirs: RouterNet = their_net(sim)
+	return ours != null and theirs != null and ours != theirs and not ours.reach.has(theirs.id) and not ours.only.has(theirs.id)
+
+
 static func _net_with(router: NetworkSim.SimDevice, address: int) -> RouterNet:
 	for net: RouterNet in router.nets:
 		if address >= 0 and net.holds(address):

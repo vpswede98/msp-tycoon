@@ -36,6 +36,17 @@ func test_the_letter_comes_although_nobody_went_there() -> void:
 	drives = true
 
 
+## The same with the first home: the paper, March and the letter come.
+func test_the_letter_comes_although_nobody_went_to_the_first_home() -> void:
+	drives = false
+	for who: String in ["malin", "nobody"]:
+		var h: GameHost = came("homes", who)
+		letter(h)
+		equal([firm(h)["date"]["text"], _other(h).get("who", "")], ["Wednesday 1 April", "shop"], who)
+		equal([HomeDay.of(sim(h).firm)["missed"], HomeDay.is_over(sim(h).firm), StandardDay.is_over(sim(h).firm)], [2, true, true], who + ": Jocke did it, and the other two homes came after it")
+	drives = true
+
+
 func test_without_anybody_big_the_homes_write() -> void:
 	var h: GameHost = came("")
 	letter(h)

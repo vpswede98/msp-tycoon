@@ -29,6 +29,16 @@ func test_every_way_can_be_told() -> void:
 		reloaded(h)
 
 
+## Whoever has never been at Sippbacken has the paper all the same, from what Jocke did there, and nothing says that it was the player's work.
+func test_the_paper_from_a_home_jocke_did() -> void:
+	for who: String in ["malin", "nobody"]:
+		for way: String in ["away", "plain"]:
+			var h: GameHost = paper_day(who, way)
+			var first: Dictionary = place(h, "sippbacken")
+			equal([first["jockes"], first["been"], first["works"], first["hours"] == ""], [way == "away", true, true, way == "away"], "%s, %s: whose it is" % [who, way])
+			equal(Guide.step(h.get_state()), "way_write", "%s, %s: it can be written" % [who, way])
+
+
 ## A port of the router for the visitors is there in every home, so this line can be the same everywhere.
 func test_a_port_of_the_router_is_the_same_everywhere() -> void:
 	var h: GameHost = paper_day("malin", "router_in_office")

@@ -20,7 +20,10 @@ extends NetCommand
 ## the first event is {"type": "night_over", "day"}.
 ##
 ## Another night somebody calls from the clinic: see NightGuest.is_due(). The reply is the same, with {"type": "night_phone", "day"}. Going home
-## ends that night too, and leads to the next day. The night with the phone is the same, with {"type": "phone_night", "day"}, and leads to the Monday: see PhoneNight.
+## ends that night too, and leads to the next day. The night with the phone is the same, with {"type": "phone_night", "day"}, and leads to the next evening with something in it, from
+## the Monday on: see PhoneNight.
+## The paper about who has the phone brings nobody in and keeps nobody here: the way home is the same as without it. It is one of the things on the first evening that comes for
+## another reason, and then the last event is {"type": "phone_rota", "day"}. Whoever goes home with the card on it has left the name that was there. See PhoneRota.
 ## When the way home leads to that very day and there is nothing to do on it, the call comes at once:
 ## then days have passed, and the event is the last one.
 
@@ -72,9 +75,8 @@ static func rest(sim: NetworkSim, state: Dictionary) -> Dictionary:
 	if NightGuest.is_on(sim.firm):
 		return {"day": sim.firm.day + 1, "text": str(GameDate.of(sim.firm.day + 1)["text"]), "idle": true, "known": true, "waits": false, "why": "", "passes": false, "over": false,
 				"hooks": [], "left": ""}
-	if PhoneNight.is_on(sim.firm):
-		return {"day": PhoneWeek.monday(sim.firm), "text": str(GameDate.of(PhoneWeek.monday(sim.firm))["text"]), "idle": true, "known": true, "waits": false, "why": "", "passes": false, "over": false,
-				"hooks": [], "left": ""}
+	var has_paper: bool = GuidePhone.hangs(state) and Guide.step(state) == GuidePhone.PAPER
+	state = GuidePhone.without(state)
 	# Whoever ends the day in the office is told what one in the garage would be: the days are the same.
 	if GuideSites.has_calendar(state):
 		state = GuideSites.seen_from_garage(state)
@@ -102,11 +104,13 @@ static func rest(sim: NetworkSim, state: Dictionary) -> Dictionary:
 		if int(job["day"]) >= 0:
 			needed = {"day": job["day"], "known": true}
 			left = str(job["left"])
+	if PhoneNight.is_on(sim.firm) and int(needed["day"]) < PhoneWeek.monday(sim.firm):
+		needed["day"] = PhoneWeek.monday(sim.firm)  # after that night the weekend is for sleeping
 	var hooks: Array = GuideErrands.fitting(_as_if(sim, state, sim.firm.day + 1)) if idle and not over and not sim.firm.night_call.is_on() and int(needed["day"]) == sim.firm.day + 1 else []
 	if not hooks.is_empty():
 		needed["known"] = true  # there is a reason to come back tomorrow whatever else comes, so the date gives nothing away
-	return {"day": needed["day"], "text": str(GameDate.of(int(needed["day"]))["text"]), "idle": idle, "known": needed["known"],
-			"waits": not idle and step != "box_here" and not sim.firm.night_call.is_on(),
+	return {"day": needed["day"], "text": str(GameDate.of(int(needed["day"]))["text"]), "idle": idle and not has_paper, "known": needed["known"],
+			"waits": has_paper or not idle and step != "box_here" and not sim.firm.night_call.is_on(),
 			"why": needed.get("why", ""), "passes": bool(needed["known"]) and sim.firm.passes_something(int(needed["day"])), "over": over,
 			"hooks": hooks, "left": left}
 
@@ -143,7 +147,7 @@ static func _what_is_left(sim: NetworkSim, step: String) -> PackedStringArray:
 
 
 static func _is_only_today(step: String) -> bool:
-	return ONLY_TODAY.has(step) or GuideShop.STEPS.has(step) or GuideMarch.STEPS.has(step)
+	return ONLY_TODAY.has(step) or GuideShop.STEPS.has(step) or GuideMarch.STEPS.has(step) or GuideStandard.STEPS.has(step)
 
 
 ## The first evening before `until` with something to do when nothing happens until then, or -1. The guide is asked as if it were that evening:
@@ -219,9 +223,9 @@ static func _is_first_money(event: Dictionary) -> bool:
 	return str(event["type"]) == "paid" and int(event.get("invoice", 0)) == 1
 
 
-## Nothing waits, no page has come and no paper on the hooks can be done.
+## Nothing waits, no page has come and no paper on the hooks can be done. The one about who has the phone is no evening by itself.
 static func _is_free(state: Dictionary) -> bool:
-	return Guide.is_idle(Guide.step(state)) and GuideErrands.fitting(state).is_empty()
+	return Guide.is_idle(Guide.step(GuidePhone.without(state))) and GuideErrands.fitting(state).is_empty()
 
 
 ## Nobody else picks up the phone in the garage.
@@ -236,6 +240,9 @@ func apply(sim: NetworkSim) -> Dictionary:
 	if sim.firm.note_story_over(bool(until["over"])):
 		here = sim.get_state()
 		until = rest(sim, here)
+	if GuidePhone.hangs(here) and Guide.step(here) == GuidePhone.PAPER:
+		PhoneRota.set_to(sim.firm, PhoneRota.PLAYER)  # the card said so, and the player went home
+		here = sim.get_state()
 	# A customer who has written about a stop is read first.
 	if sim.is_night_call_due() and Guide.minded_by(here) == "" and Guide.late_for(here) == "":
 		sim.begin_night()
@@ -250,7 +257,8 @@ func apply(sim: NetworkSim) -> Dictionary:
 	if ends_phone:
 		PhoneNight.leave(sim)
 		here = sim.get_state()
-	if to_day == -1 and not sim.firm.night_call.is_on() and not NightGuest.is_on(sim.firm) and not ends_phone:
+	here = GuidePhone.without(here)
+	if to_day == -1 and not sim.firm.night_call.is_on() and not NightGuest.is_on(sim.firm):
 		var step: String = Guide.step_after_page(GuideSites.seen_from_garage(here) if GuideSites.has_calendar(here) else here)
 		var there: PackedStringArray = _what_is_left(sim, "" if Guide.is_idle(step) or step == "box_here" else step)
 		var left: String = str(until["left"])
@@ -261,7 +269,7 @@ func apply(sim: NetworkSim) -> Dictionary:
 	var ends_guest: bool = NightGuest.is_on(sim.firm)
 	if ends_guest:
 		NightGuest.leave(sim)
-		here = sim.get_state()
+		here = GuidePhone.without(sim.get_state())
 	var ends_night: bool = sim.firm.night_call.is_on()
 	var in_office: bool = sim.place == OutWork.OFFICE and GuideSites.has_calendar(here)
 	var left_on_bench: String = GuideSites.waiting_elsewhere(here) if in_office else ""
@@ -273,13 +281,11 @@ func apply(sim: NetworkSim) -> Dictionary:
 		sim.end_night()
 	if ends_night or ends_guest:
 		last = from + 1
-	if ends_phone:
-		last = PhoneWeek.monday(sim.firm)
 	# One day is one day, whatever the guide says.
 	var before: String = Guide.step_after_page(here) if last > from + 1 else ""
 	# From the dentist's first call on the evening the calendar names is the evening the player is back. Only what
 	# nobody could foresee comes before it, and that says so itself. A letter to read is not that: it lies there.
-	var by_calendar: bool = to_day == -1 and not ends_night and not ends_guest and not ends_phone and GuideSites.is_on(here)
+	var by_calendar: bool = to_day == -1 and not ends_night and not ends_guest and GuideSites.is_on(here)
 	var promised: int = -1   ## the day the button named, when it named one
 	if by_calendar or to_day == -1 and str(until["left"]) != "" and not ends_night and not ends_guest:
 		last = int(until["day"])
@@ -306,13 +312,16 @@ func apply(sim: NetworkSim) -> Dictionary:
 			by_calendar = GuideSites.is_on(sim.get_state())
 			last = int(rest(sim, sim.get_state())["day"]) if by_calendar else last
 			continue
+		# The same with the Monday after the night with the phone: whoever wanted something that day keeps off it, and the paper alone is no evening.
+		if ends_phone and by_calendar and sim.firm.day == last and last == PhoneWeek.monday(sim.firm) and _is_free(sim.get_state()):
+			last = int(rest(sim, sim.get_state())["day"])
+			promised = -1
+			continue
 		if sim.firm.day == last:
 			break
-		if ends_phone:
-			continue
 		if by_calendar and not today.any(func(event: Dictionary) -> bool: return MAY_NEED_PLAYER.has(str(event["type"]))):
 			continue
-		var now: Dictionary = sim.get_state()
+		var now: Dictionary = GuidePhone.without(sim.get_state())
 		var step: String = Guide.step_on_the_way(now)
 		# Eva's letter is no evening of its own: it lies on the bench until there is one.
 		if Guide.is_idle(step) or step == "read_contract" and Guide.is_idle(before):
@@ -340,6 +349,8 @@ func apply(sim: NetworkSim) -> Dictionary:
 				events.append({"type": "micke_there", "day": sim.firm.day})
 	if Standard.is_open() and not SpringJob.is_open() and sim.firm.rented.has(OutWork.OFFICE) and not HomeDay.is_awaited(sim.firm):
 		StandardRun.begin(sim)
+	if sim.firm.day > from and not NightGuest.is_on(sim.firm) and GuidePhone.is_for_today(sim.get_state()):
+		events.append({"type": GuidePhone.PAPER, "day": sim.firm.day})
 	if promised > sim.firm.day:
 		out["promised"] = promised
 	out.merge({"day": sim.firm.day, "days": sim.firm.day - from, "events": events, "months": sim.firm.months().slice(closed).duplicate(true)})

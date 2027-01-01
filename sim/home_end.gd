@@ -246,6 +246,8 @@ static func price_halves(firm: Firm) -> int:
 static func pad(sim: NetworkSim) -> Array:
 	var firm: Firm = sim.firm
 	var its: Dictionary = HomeDay.of(firm)
+	if HomeDay.is_all_jockes(firm):
+		return []      # nobody of ours has been there to write one
 	var texts: Dictionary = HomeDay.words("pad")
 	var price: int = price_halves(firm)
 	var numbers: Dictionary = {"took": figure(int(its["took"])) if price >= 0 else time_text(int(its["took"])), "all": int((firm.spring.envelope["lines"] as Dictionary).get("hours", 0)), "each": figure(price)}
@@ -267,8 +269,11 @@ static func pad(sim: NetworkSim) -> Array:
 	return out
 
 
-## The day Jocke does what is left.
+## The day Jocke does what is left. When nobody has come for the second time it is that day itself which is kept: see HomeDay.new_day().
 static func jocke_day(firm: Firm) -> int:
+	var its: Dictionary = HomeDay.of(firm)
+	if str(its["stage"]) in [HomeDay.WAITING, HomeDay.OVER] and int(its["missed"]) >= int(HomeDay.value("missed_most")):
+		return int(its["day"])
 	return GameDate.working_day_from(int(HomeDay.of(firm)["day"]) + 1)
 
 

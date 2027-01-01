@@ -1,7 +1,8 @@
 class_name HomeDay
 extends RefCounted
 ## "The first one by hand": a working day at Sippbacken, the first of the three homes, from ten in the morning until supper at five. It comes only when the
-## envelope was won, five working days after it was opened. What is not finished by five is done on the next working day.
+## envelope was won, five working days after it was opened. What is not finished by five is done on the next working day. Whoever does not go there is expected once more, and
+## after the second working day nobody came Jocke does it: see HomeRun.
 ##
 ## This class holds the state, which is a dictionary in SpringJob.day_one, and says when the day comes, who is there, what can be looked at and what a save
 ## may hold. The work and its clock are in HomeWork, what is asked and the end of it in HomeEnd, and what is said in HomeTalk. The figures are in
@@ -75,10 +76,24 @@ static func is_the_morning(firm: Firm) -> bool:
 ## It is ahead, or going on. The paper with how we do it is not written before it is over: see StandardRun.begin().
 static func is_awaited(firm: Firm) -> bool:
 	if is_on(firm):
-		return not is_over(firm)
+		return not is_over(firm) and not is_jockes_turn(firm)
 	if firm.standard.is_on():
 		return false
 	return SpringJob.is_open() and not firm.spring.has_come_to(SpringJob.OVER) or _can_come(firm)
+
+
+## Nobody has come on as many days as she waits for us. Then Jocke goes there on the next working day, whoever was there before. On the morning of the last of those days this is
+## true already: what comes afterwards is in the calendar, and a player who goes there all the same has the day as it always is.
+static func is_jockes_turn(firm: Firm) -> bool:
+	if not is_on(firm):
+		return false
+	var most: int = int(value("missed_most"))
+	return is_the_morning(firm) and int(of(firm)["missed"]) + 1 >= most or str(of(firm)["stage"]) == WAITING and int(of(firm)["missed"]) >= most
+
+
+## The player has never worked there: Jocke has done all of it. After a day there what is left is done on the second, and that is counted in "nth".
+static func is_all_jockes(firm: Firm) -> bool:
+	return is_over(firm) and int(of(firm)["nth"]) == 1 and not (of(firm)["left"] as Array).is_empty()
 
 
 # ---------------------------------------------------------------------------
@@ -98,7 +113,7 @@ static func waiting(firm: Firm) -> Array[Dictionary]:
 	var tomorrow: int = GameDate.working_day_from(firm.day + 1)
 	if _can_come(firm):
 		return [{"day": next(firm, firm.day + 1), "text": str(words("calendar")["first"]), "told": true}]
-	if not is_on(firm) or is_over(firm):
+	if not is_on(firm) or is_over(firm) or is_jockes_turn(firm):
 		return []
 	var its: Dictionary = of(firm)
 	return [{"day": maxi(tomorrow, int(its["day"])), "text": str(words("calendar")["first" if int(its["nth"]) == 1 else "again"]), "told": true}]
@@ -111,7 +126,7 @@ static func taken(firm: Firm) -> Array[int]:
 	return out
 
 
-## What the day brings. Whoever does not go there is expected on the next working day instead.
+## What the day brings. Whoever does not go there is expected on the next working day instead. The second time Jocke goes, and that is told once.
 static func new_day(sim: NetworkSim, out: Array[Dictionary]) -> void:
 	var firm: Firm = sim.firm
 	if next(firm, firm.day) == firm.day:
@@ -133,8 +148,26 @@ static func new_day(sim: NetworkSim, out: Array[Dictionary]) -> void:
 		lay_out(sim)
 	if int(its["missed"]) > 0 and int(its["nth"]) == 1:
 		event = "home_again"
-	if firm.day >= int(its["day"]) and GameDate.is_working_day(firm.day):
-		_begin(sim, event, out)
+	if firm.day < int(its["day"]) or not GameDate.is_working_day(firm.day):
+		return
+	if is_jockes_turn(firm):
+		_jocke_goes(sim)
+		out.append({"type": "home_jocke" if is_all_jockes(firm) else "home_jocke_rest", "day": firm.day})
+		return
+	_begin(sim, event, out)
+
+
+## The same as when something is left after our second day, and what did not work before he came is "left".
+static func _jocke_goes(sim: NetworkSim) -> void:
+	var its: Dictionary = of(sim.firm)
+	its["cable"] = HERE
+	sim.dev(HomeWork.PHONE).present = true
+	sim._settle()
+	its["left"] = HomeEnd.faults(sim).map(func(fault: Dictionary) -> String: return str(fault["id"]))
+	HomeRun.finish(sim)
+	its["stage"] = OVER
+	lay_out(sim)
+	sim._settle()
 
 
 static func _begin(sim: NetworkSim, event: String, out: Array[Dictionary]) -> void:
@@ -226,6 +259,7 @@ static func leave(sim: NetworkSim, out: Dictionary) -> Dictionary:
 	var its: Dictionary = of(sim.firm)
 	out.merge({"place": NetworkSim.GARAGE, "pad": []})
 	HomeWork.clear_away(sim)
+	its["missed"] = mini(int(its["missed"]), int(value("missed_most")) - 1)      # in a save from when she waited for ever it can be more, and now we have been there
 	if not bool(its["done"]) and (its["left"] as Array).is_empty():
 		its["stage"] = WAITING
 		its["day"] = GameDate.working_day_from(sim.firm.day + 1)

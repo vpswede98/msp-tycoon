@@ -33,7 +33,7 @@ func test_it_begins_when_the_player_goes_home() -> void:
 	refused(h.submit(PhoneNightCommand.new("wait")), "PHONE_RINGS", "not before it is answered")
 	refused(h.submit(PhoneNightCommand.new("sing")), "PHONE_CANT", "nor that", "what")
 	refused(h.submit(PhoneSayCommand.new("wrong")), "PHONE_SILENT", "nobody is there yet")
-	equal(int(firm(h)["rest"]["day"]), PhoneWeek.monday(h._sim.firm), "home leads to Monday")
+	check(int(firm(h)["rest"]["day"]) >= PhoneWeek.monday(h._sim.firm), "home leads past the weekend: " + str(firm(h)["rest"]["text"]))
 
 
 ## He gets the two numbers right only when somebody says what is wrong with them.
@@ -100,8 +100,9 @@ func test_down_in_the_street_and_back_before_four() -> void:
 	act(h, "wait")
 	equal([time(h), seen(h)["over"], seen(h)["card"]], ["05:00", true, "over"], "light")
 	var events: Array = to_monday(h)
-	equal([GameDate.of(h._sim.firm.day)["text"], phone(h)["stage"]], [GameDate.of(PhoneWeek.monday(h._sim.firm))["text"], "monday"], "Monday")
-	check(events.any(func(one: Dictionary) -> bool: return str(one["type"]) == "phone_rota"), "with the paper")
+	check(h._sim.firm.day >= PhoneWeek.monday(h._sim.firm), "the Monday or later: " + str(GameDate.of(h._sim.firm.day)["text"]))
+	equal(phone(h)["stage"], "monday", "and nobody has written on the paper")
+	equal(events.any(func(one: Dictionary) -> bool: return str(one["type"]) == "phone_rota"), GuidePhone.is_for_today(h.get_state()), "it is told of when it is one of this evening's things")
 	equal(PhoneRota.how_it_went(phone(h)), "right", "and it is said that it went well")
 
 
@@ -172,7 +173,7 @@ func test_a_promise_that_is_not_kept() -> void:
 	check(tells(h, ["bye"]) != "", "good night")
 
 
-## Every answer, and none, to each of the calls, from the state itself: whatever is said the night ends, nothing is said twice in the same words, and Monday comes.
+## Every answer, and none, to each of the calls, from the state itself: whatever is said the night ends, nothing is said twice in the same words, and the weekend is over.
 func test_every_way_through_ends() -> void:
 	for first: String in ["homes", "shop"]:
 		for reads: bool in [false, true]:
@@ -213,15 +214,15 @@ func test_every_way_through_ends() -> void:
 						h = again
 					if steps == 119:
 						does(h, EndDayCommand.new())
-				check(not PhoneNight.is_on(h._sim.firm) and h._sim.firm.day == PhoneWeek.monday(h._sim.firm), "%s %d ends on Monday: %s" % [first, draw, way])
+				check(not PhoneNight.is_on(h._sim.firm) and h._sim.firm.day >= PhoneWeek.monday(h._sim.firm), "%s %d ends, on the Monday or later: %s" % [first, draw, way])
 
 
 func test_nobody_answers_at_all() -> void:
 	for first: String in ["homes", "shop"]:
 		var h: GameHost = night(first)
 		to_monday(h)
-		equal([h._sim.firm.day == PhoneWeek.monday(h._sim.firm), phone(h)["stage"], PhoneRota.how_it_went(phone(h))], [true, "monday", "nobody"], first + ": it ends, and it is said on Monday")
-		check(PhoneRota.said_on_monday(h._sim.firm).begins_with({"homes": "The night nurse", "shop": "Sixten Lagerlund"}[first] + " called on Saturday morning, and nobody answered."), first + ": by name: " + PhoneRota.said_on_monday(h._sim.firm))
+		equal([h._sim.firm.day >= PhoneWeek.monday(h._sim.firm), phone(h)["stage"], PhoneRota.how_it_went(phone(h))], [true, "monday", "nobody"], first + ": it ends, and it is said afterwards")
+		check(PhoneRota.said_on_monday(h._sim.firm).begins_with({"homes": "The night nurse", "shop": "Sixten Lagerlund"}[first] + " called the first night you had the phone, and nobody answered."), first + ": by name: " + PhoneRota.said_on_monday(h._sim.firm))
 		equal((phone(h)["calls"] as Array).map(func(one: Dictionary) -> String: return str(one["who"])), ["rune_first", "rune_second", "first", "third", "third_again"], first + ": who has called")
 		does(h, EndDayCommand.new())
 
@@ -289,12 +290,13 @@ func test_nobody_has_us() -> void:
 # ---------------------------------------------------------------------------
 # Who has the phone
 
+## In the office on the first evening after the night that has something in it, the Monday or later. Nobody has written on the paper.
 func _on_monday(first: String = "homes", who: String = "malin") -> GameHost:
 	var h: GameHost = night(first, who)
 	to_monday(h)
 	refused(h.submit(PhoneRotaCommand.new("player")), "PHONE_PAPER_AT_OFFICE", "it hangs in the office")
 	go(h, "office")
-	equal(Guide.step(h.get_state()), "phone_rota", "the card says so")
+	equal(GuidePhone.step(h.get_state()), "phone_rota", "it is there to be written on, whatever else the card says first")
 	return h
 
 
@@ -326,9 +328,10 @@ func test_each_name_on_the_paper() -> void:
 		equal([str(paper["days"][0]["name"]), str(paper["days"][6]["name"]), str(paper["struck"])], [written, written, "" if who == "player" else "You"], who + ": the paper as it hangs there")
 		refused(h.submit(PhoneRotaCommand.new(who)), "PHONE_SAME_NAME", "it is there", "who")
 		check(Guide.step(h.get_state()) != "phone_rota", "it is decided")
+		var written_on: int = int(phone(h)["rota_day"])
 		_to(h, 4, 27)
 		equal(_lines(h, "The phone at night"), [-2800] if who == "staff" else [], who + ": two weeks in April")
-		equal(_lines(h, "nobody answers after ten"), [-300, -300] if who == "nobody" else [], who + ": what is taken off")
+		equal(_lines(h, "nobody answers after ten"), ([-300, -300] if written_on < GameDate.day_of(2009, 3, 25) else [-300]) if who == "nobody" else [], "%s: what is taken off, written on %s" % [who, GameDate.of(written_on)["text"]])
 		equal(bool(phone(h)["mentioned"]), who == "jocke", who + ": a customer mentions him once")
 		equal(phone(h)["rota"], who, "it holds until it is changed there")
 
@@ -338,15 +341,6 @@ func test_the_letter_after_the_night() -> void:
 	var h: GameHost = _on_monday()
 	does(h, ReadLetterCommand.new("street"))
 	equal([bool(phone(h)["opened"]), bool(phone(h)["letter_read"])], [true, false], "open, and it was not read in time")
-
-
-func test_a_paper_nobody_writes_on() -> void:
-	var h: GameHost = night()
-	to_monday(h)
-	for _day: int in 3:
-		equal(phone(h)["rota"], "", "still open")
-		does(h, EndDayCommand.new(h._sim.firm.day + 1))
-	equal([phone(h)["stage"], phone(h)["rota"]], ["after", "player"], "the name that was there stays")
 
 
 func test_whoever_leaves_leaves_the_phone() -> void:
@@ -465,7 +459,7 @@ func test_the_letter_came_before_race_day() -> void:
 		equal(GameDate.of(int(phone(h)["night_day"]))["text"], GameDate.of(GameDate.day_of(2009, 4, 17))["text"], "the night before the first Saturday Micke could have")
 		RaceDay.told(h._sim, yes)
 		var race: int = firm_now.race.day
-		check(race > PhoneWeek.monday(firm_now), "the race waits until the paper is written: " + str(GameDate.of(race)["text"]))
+		check(race > PhoneWeek.monday(firm_now), "the race waits until the weekend with the phone is over: " + str(GameDate.of(race)["text"]))
 		check(not PhoneWeek.holds(firm_now, race - 1), "nor is the evening before it taken")
 		# The weekend is taken by the phone itself, so it is asked without it: would the letter still come today?
 		var its_own: Dictionary = firm_now.spring.phone

@@ -249,7 +249,7 @@ func _show_strip() -> void:
 	elif str(_how["at"]) == shown:
 		_print([_say("there", {"place": home["name"]})])
 	elif shown == str((_how["places"] as Array)[0]["id"]):
-		_print([_say("yours"), _say("ask")])
+		_print([_say("jockes" if bool(((_how["places"] as Array)[0] as Dictionary).get("jockes", false)) else "yours"), _say("ask")])
 	else:
 		_print([_say("ask")])
 
@@ -440,7 +440,7 @@ func _home_row(home: Dictionary, is_first: bool) -> Control:
 	its_name.theme_type_variation = "Hand"
 	under.add_child(its_name)
 	if is_first:
-		under.add_child(make_text(_say("yours_short")))
+		under.add_child(make_text(_say("jockes_short" if bool(home.get("jockes", false)) else "yours_short")))
 	elif not bool(home["been"]):
 		under.add_child(make_text(_say("never")))
 	else:

@@ -72,6 +72,8 @@ static func answer(state: Dictionary, id: String) -> Array[String]:
 	var out: Array[String] = []
 	if id != NEEDS:
 		out.append_array(_ask(id)["reply"] as Array)
+		if id == MORE and bool(_of(state)["server_shut"]):
+			out.append(str(_ask(id)["shut"]))  # only while it is so
 		return out
 	var its: Dictionary = _of(state)
 	var words: Dictionary = _ask(NEEDS)

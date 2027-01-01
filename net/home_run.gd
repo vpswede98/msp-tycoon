@@ -1,6 +1,6 @@
 class_name HomeRun
 extends RefCounted
-## What is left at Sippbacken when we have been there twice, Jocke does on the next working day. He begins from the beginning: everything out of its box once more, on
+## What is left at Sippbacken when we have been there twice, or when nobody has come on two days, Jocke does on the next working day. He begins from the beginning: everything out of its box once more, on
 ## the shelf in the lift room, one cable through the pipe, and then the same lines that the paper will have. So nothing the player did can be in his way.
 
 const S := preload("res://sim/standard.gd")

@@ -1,8 +1,9 @@
 class_name GuidePhone
 extends RefCounted
-## What the card says in the week with the phone: what has been promised that night, and the paper on the Monday after. It reads the state, names one step and changes nothing.
+## What the card says in the week with the phone: what has been promised that night, and the paper that hangs on the wall after it. It reads the state, names one step and changes nothing.
 ## Nobody is told of the letter, or to look out of the window. The words are in data/site_steps.json and data/phone_week_words.json. See PhoneWeek.
 
+const PAPER := "phone_rota"
 const STEPS: PackedStringArray = ["phone_night", "phone_rota"]
 
 
@@ -17,7 +18,29 @@ static func is_night(state: Dictionary) -> bool:
 static func step(state: Dictionary) -> String:
 	if is_night(state):
 		return "phone_night"
-	return "phone_rota" if str(of(state).get("stage", "")) == PhoneWeek.MONDAY and str(state["place"]["at"]) in [NetworkSim.GARAGE, OutWork.OFFICE] else ""
+	return PAPER if hangs(state) and str(state["place"]["at"]) in [NetworkSim.GARAGE, OutWork.OFFICE] else ""
+
+
+## The paper about who has the phone hangs there, and nobody has written on it.
+static func hangs(state: Dictionary) -> bool:
+	return str(of(state).get("stage", "")) == PhoneWeek.MONDAY
+
+
+## The same state with that night behind us and the paper written, for whoever asks what else there is: it is no reason to come in, and none to stay. Only for asking.
+static func without(state: Dictionary) -> Dictionary:
+	if not is_night(state) and not hangs(state):
+		return state
+	var then: Dictionary = state.duplicate()
+	then["firm"] = (state["firm"] as Dictionary).duplicate()
+	then["firm"]["spring"] = (state["firm"]["spring"] as Dictionary).duplicate()
+	then["firm"]["spring"]["phone"] = of(state).duplicate()
+	then["firm"]["spring"]["phone"]["stage"] = PhoneWeek.AFTER
+	return then
+
+
+## It is one of this evening's things, and the black card says so. Not on a day that is somewhere else from the morning on.
+static func is_for_today(state: Dictionary) -> bool:
+	return step(state) == PAPER and not GuideAuction.is_first(state) and not GuideSpring.is_first(state) and not GuideRoofs.is_first(state) and not GuideRace.is_first(state)
 
 
 static func values(state: Dictionary) -> Dictionary:

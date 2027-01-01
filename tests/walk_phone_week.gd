@@ -5,8 +5,8 @@ extends "res://tests/walk_spring.gd"
 ##
 ## letter   the desk with two bills and an envelope, the letter read and laid back, and nobody who points at it
 ## bed      from the garage to bed, the two calls about the outboard, the pause menu, and the light on the ceiling
-## street   a quarter to four: the call, the blind, down, the man, the coffee, the call back, the lamp that goes out, light, and Monday
-## loaded   closed in the middle of a call and opened again, no call back, and home to Monday
+## street   a quarter to four: the call, the blind, down, the man, the coffee, the call back, the lamp that goes out, light, and the evening after
+## loaded   closed in the middle of a call and opened again, no call back, and home
 ## asleep   nobody answers at all, and the night ends all the same
 ## monday   the paper: every name with the mouse on it, one that is chosen, another one, and after a load
 ## shop     the same night when Barometerboden came first, as far as his kitchen
@@ -177,11 +177,11 @@ func _light_on_the_ceiling(picture: String) -> void:
 
 
 func _until_monday() -> void:
-	check("Monday comes", await until(func() -> bool: return night() == null and not bool(game.get("_day_busy")), 60.0), step())
+	check("the next evening comes", await until(func() -> bool: return night() == null and not bool(game.get("_day_busy")), 60.0), step())
 	await wait(1.5)
-	check("it is the paper that waits", step() == "phone_rota", step())
+	check("the paper hangs there", str(its()["stage"]) == "monday", step())
 	check("the player can walk", player.can_walk and player.can_look and Pointer.is_held())
-	_where_we_are("Monday")
+	_where_we_are("the evening after the night")
 
 
 # ---------------------------------------------------------------------------
@@ -225,7 +225,7 @@ func _part_monday() -> void:
 	var h: GameHost = _case.call("night") as GameHost
 	h.submit(EndDayCommand.new())
 	await _begin(_in_office(h))
-	_where_we_are("Monday in the office")
+	_where_we_are("that evening in the office")
 	_tag("who has the phone")
 	await look(Vector3(0.75, 0, 2.2), Vector3(2.08, 1.72, 1.72))
 	await wait(0.4)
