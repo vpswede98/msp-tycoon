@@ -87,9 +87,14 @@ jobs:
           fi
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             # The test files this pull request touches, when they are not in the list already.
-            while read -r s; do
+            mapfile -t TOUCHED < <(git diff --name-only --diff-filter=d HEAD^1 HEAD -- tests | sed -nE 's#^tests/(test_[a-z0-9_]+)\.gd$#\1#p')
+            if [ ${#TOUCHED[@]} -gt 12 ]; then
+              echo "${#TOUCHED[@]} test files are touched: too many for here. Start this workflow by hand with the mode full." | tee -a "$GITHUB_STEP_SUMMARY"
+              TOUCHED=()
+            fi
+            for s in "${TOUCHED[@]}"; do
               [[ " ${SUITES[*]} " == *" $s "* ]] || SUITES+=("$s")
-            done < <(git diff --name-only --diff-filter=d HEAD^1 HEAD -- tests | sed -nE 's#^tests/(test_[a-z0-9_]+)\.gd$#\1#p')
+            done
           fi
           FAILED=0
           for s in "${SUITES[@]}"; do
