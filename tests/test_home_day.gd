@@ -72,7 +72,7 @@ func test_nobody_goes_there_on_either_day() -> void:
 	for who: String in ["malin", "nobody"]:
 		for says: Array in [[], ["lift", "password"]]:
 			var label: String = "%s with %s" % [who, says]
-			var h: GameHost = morning(who, [], says)
+			var h: GameHost = morning(who, says, says)  # nothing else was found in January
 			does(h, EndDayCommand.new())
 			equal([_date(h), day(h)["stage"]], ["Thursday 29 January", "morning"], label + ": she waits for us once more")
 			check(not str(firm(h)["rest"]["left"]).contains("home_go"), label + ": and not a third time: %s" % [firm(h)["rest"]])
@@ -128,6 +128,7 @@ func test_a_save_from_when_she_waited_for_ever() -> void:
 				if not HomeDay.is_over(h._sim.firm):
 					does(h, EndDayCommand.new())
 			equal([day(h)["stage"], wrong(h)], ["over", []], "%d days, %s: it comes to an end" % [missed, stage])
+			reloaded(h)
 	# Whoever goes there after all has the second day too.
 	var late: GameHost = morning()
 	day(late)["missed"] = 5

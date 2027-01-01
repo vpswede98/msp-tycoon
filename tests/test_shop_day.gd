@@ -302,12 +302,14 @@ func test_a_save_from_when_he_asked_for_ever() -> void:
 			day(h)["missed"] = missed
 			if stage == "waiting":
 				day(h).merge({"stage": stage, "day": h._sim.firm.day + 1}, true)
+				ShopDay.lay_out(h._sim)  # as ShopEnd.close() leaves it: until he expects us again the place is not on the map
 			h = reloaded(h)
 			for _day: int in 3:
 				if ShopDay.is_over(h._sim.firm):
 					break
 				does(h, EndDayCommand.new())
 			equal(day(h)["stage"], "over", "%d days, %s: it comes to an end" % [missed, stage])
+			reloaded(h)
 
 
 func test_nothing_is_done_and_jocke_does_it() -> void:

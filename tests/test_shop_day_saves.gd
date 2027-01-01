@@ -26,6 +26,19 @@ func test_saved_after_every_step() -> void:
 			equal(JSON.stringify(saved.to_save()), JSON.stringify(straight.to_save()), "the same as without saving, %s" % who)
 
 
+## Nobody goes there at all. It is saved every time a new day has come: when he expects us again, when Jocke has been there, and twice after that.
+func test_saved_every_day_when_nobody_goes_there() -> void:
+	for who: String in ["malin", "nobody"]:
+		var straight: GameHost = shop(who)
+		var saved: GameHost = shop(who)
+		for evening: int in 4:
+			does(straight, EndDayCommand.new())
+			does(saved, EndDayCommand.new())
+			saved = reloaded(saved)
+			equal(JSON.stringify(saved.to_save()), JSON.stringify(straight.to_save()), "%s, evening %d: the same as without saving" % [who, evening + 1])
+		equal([day(saved)["stage"], day(saved)["missed"]], ["over", 2], who + ": and Jocke has been there")
+
+
 func test_what_does_not_hang_together() -> void:
 	var h: GameHost = shop()
 	does(h, ShopDriveCommand.new("table"))

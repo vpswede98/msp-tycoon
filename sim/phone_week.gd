@@ -224,7 +224,7 @@ static func _reaches_the_list(other: NetworkSim, lets_in: Array, copy: Dictionar
 		var from: int = IspLines.address_of(other, site)
 		if site == NetworkSim.GARAGE and from < 0:
 			continue
-		other.add_rule(gate, {"action": FirewallRule.ALLOW, "from": Ip.to_text(from), "outside": 1, "proto": "tcp", "port": int(copy["port"]), "to_ip": SiteCheck._address(other.dev(list)), "to_port": int(copy["list_port"])})
+		other.add_rule(gate, {"action": FirewallRule.ALLOW, "from": Ip.to_text(from), "outside": 1, "proto": "tcp", "port": int(copy["port"]), "to_ip": Ip.to_text(SiteCheck._address(other.dev(list))), "to_port": int(copy["list_port"])})
 		other.dev(gate).rules.push_front(other.dev(gate).rules.pop_back())
 	other._settle()
 	return str(other.connect_port(str(copy["from"]), other.port_address(gate + "/" + NetworkSim.WAN), int(copy["port"]))["code"]) == "OK"

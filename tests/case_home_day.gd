@@ -12,7 +12,9 @@ const MASK := "255.255.255.0"
 var _table: Array[String] = []
 
 
+## Only what was found can be promised: the game offers no other lines, and refuses a save with one.
 func morning(who: String = "malin", seen: Array = EVERYTHING, says: Array = []) -> GameHost:
+	check(says.all(func(id: String) -> bool: return seen.has(id)), "what stands on the paper was found in January: %s of %s" % [says, seen])
 	var h: GameHost = on("over", "malin" if who == "marita" else who)
 	var paper: Dictionary = rules(h).envelope
 	paper["found"] = {}

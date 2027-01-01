@@ -98,9 +98,11 @@ func _words(step: String, state: Dictionary) -> Dictionary:
 	if GuideCare.owns(step):
 		return GuideCare.texts(state, step)
 	var isp: Dictionary = OutWork.read_file("res://data/isp.json")
+	# As on the screen: FriendLines fills in what waits somewhere else.
+	var lines := FriendLines.new(state, OutWork.read_file("res://data/friend.json"), isp, OutWork.read_file("res://data/letters.json"))
 	var out: Dictionary = {"note": ""}
 	for key: String in ["say", "ask", "task", "where"]:
-		out[key] = SiteLines.step(state, isp, step, key) if GuideSites.owns(step) else "(%s: %s)" % [step, key]
+		out[key] = lines.step(step, key) if GuideSites.owns(step) else "(%s: %s)" % [step, key]
 	out["hints"] = [out["ask"]]
 	return out
 
