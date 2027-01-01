@@ -436,7 +436,9 @@ func test_what_jocke_says_while_we_wait() -> void:
 	calls_up(h, "homes")
 	calls_up(h, "shop")
 	calls_up(h, "shop", "april")
-	equal([its(h)["stage"], Guide.step(h.get_state())], ["over", "wait_salary"], "and the first payday is still to come")
+	equal([its(h)["stage"], Guide.step(h.get_state())], ["over", "own_pay"], "somebody big pays from now on, so there is the own pay to decide about")
+	does(h, SetOwnPayCommand.new(true))
+	equal(Guide.step(h.get_state()), "wait_salary", "and the first payday is still to come")
 	equal(SiteLines.step(h.get_state(), isp, "wait_salary", "say"), "The next date is the 25th. That's when Malin gets paid.", "which is what he says")
 
 
@@ -535,8 +537,8 @@ func _goes_on(h: GameHost, label: String) -> void:
 	go(h, "garage")
 	var from: int = h._sim.firm.day
 	for _day: int in 30:
-		var asked: String = Guide.step(h.get_state())      # Barometerboden, February, March and April have evenings of their own: see test_shop_day, test_february, test_march and test_april
-		check(not GuideSpring.owns(asked) or GuideStandard.owns(asked) or GuideBill.owns(asked) or GuideMarch.STEPS.has(asked) or GuideShop.STEPS.has(asked) or GuideSpring.LATER.has(asked), "%s: nobody asks for it on %s" % [label, _date(h)])
+		var asked: String = Guide.step(h.get_state())      # Barometerboden, February, March, April and the week with the phone have evenings of their own: see test_shop_day, test_february, test_march, test_april and test_phone_week
+		check(not GuideSpring.owns(asked) or GuideStandard.owns(asked) or GuideBill.owns(asked) or GuideMarch.STEPS.has(asked) or GuideShop.STEPS.has(asked) or GuidePhone.STEPS.has(asked) or GuideSpring.LATER.has(asked), "%s: nobody asks for it on %s" % [label, _date(h)])
 		does(h, EndDayCommand.new())
 	check(h._sim.firm.day >= from + 28, label + ": a month has gone by")
 	var april: Array = (OtherOne.words("calendar") as Dictionary).values() + (ThirdMonth.words("calendar") as Dictionary).values()

@@ -4,6 +4,8 @@ extends "res://tests/case_care.gd"
 ## step that does not lead on, words that are not filled in, an evening with nothing in it, a calendar that promised another day.
 ## tests/story_care_print.gd prints it and tests/test_guide_care.gd judges it.
 
+## So many days may pass with nothing in them. More only where a test has closed what comes in between.
+var most_days: int = 31
 ## What there is to choose, and what is chosen when nothing else is said.
 var plan: Dictionary = {"stellan": "in", "copy": "copy_treat", "wall": "r5", "papers": ["care_school", "care_mill", "care_tomas"], "careless": false, "micke": "leave", "read": true, "until": 5}
 ## Every step is saved and loaded again, and has to be the same.
@@ -188,7 +190,7 @@ func _go_home() -> void:
 	var surprise: bool = (reply["events"] as Array).any(func(one: Dictionary) -> bool: return bool(one.get("needs_player", false)) and str(one["type"]) in ["micke_shut", "tomas_no_copy", "staff_errand"] or str(one["type"]) == "trouble")
 	if int(firm(h)["day"]) != int(before["day"]) and not surprise:
 		_problem("the calendar said %s, and it was %s when they came back" % [before["text"], firm(h)["date"]["text"]])
-	if int(firm(h)["day"]) - day > 31:
+	if int(firm(h)["day"]) - day > most_days:
 		_problem("%d days with nothing in them" % (int(firm(h)["day"]) - day))
 	_day_begins(reply)
 
