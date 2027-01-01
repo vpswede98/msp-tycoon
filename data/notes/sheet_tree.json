@@ -1,0 +1,70 @@
+{
+	"id": "sheet_tree",
+	"title": "Two cables between the same switches",
+	"in_game": "What is meant for everybody goes out through every port of a switch but the one it came in by. With two ways between the same two switches it comes back by the other one, and is passed on again, for ever. So one of the ways has to be shut, or the two have to count as one.\n\nShutting one is what spanning tree does, and it does it by itself. In each VLAN the switches first choose a root. It is the one with the lowest number: 32768 from the start, and the VLAN is added to it. If several have the same, the one with the lowest hardware address is chosen. On the sheet that is the one you put out first. On a real network it is often the oldest switch, in some cupboard. That is why somebody gives a lower number to the switch that ought to be the root.\n\nThen every other switch keeps the port with the cheapest way to the root. A cable of 1 Gbit/s costs 4, and one of 100 Mbit/s costs 19. The K24 has ports of 100 Mbit/s, and all the other switches here have 1 Gbit/s. When two ways cost the same, the way through the switch with the lower number is kept, and then the way from the lower port at the other end.\n\nEvery port that is left over is shut. It is a spare, not a fault: pull the other cable out, and it opens.\n\nCounting as one is something you ask for. Put the ports in a group on both switches. They talk to each other with LACP and use all the cables as one line. If one is lost, the others go on. Spanning tree sees one port, and shuts nothing between those two.\n\nFour things have to be right. The ports are in a group at both ends. At least one end asks, which is called active, since two that only answer never begin. All cables from the group end in one group on one switch. And all ports in the group are set alike, with the same VLANs. The number of the group is the switch's own, and may be another at the other end.\n\nWith two cables a group is not twice as fast for one computer. A conversation goes by one of the cables, and another conversation may go by the other.",
+	"cisco": {
+		"text": "Here the switch becomes the root for VLAN 10, and two of its ports count as one.\n\nWhat is typed for the port-channel goes for all the ports in it. Type it there and not in one of the ports, or they are no longer alike.",
+		"commands": [
+			{
+				"cmd": "spanning-tree vlan 10 root primary",
+				"does": "Takes 24576 in VLAN 10, or a number below the lowest there is."
+			},
+			{
+				"cmd": "spanning-tree vlan 10 priority 4096",
+				"does": "The same, with a number of your own. It goes in steps of 4096."
+			},
+			{
+				"cmd": "show spanning-tree vlan 10",
+				"does": "Who is the root in VLAN 10, and what each port does. BLK is one that is shut."
+			},
+			{
+				"cmd": "interface range GigabitEthernet0/1 - 2",
+				"does": "Goes to both ports at once."
+			},
+			{
+				"cmd": "channel-group 1 mode active",
+				"does": "Puts them in group 1, and asks the other end with LACP. With passive they only answer."
+			},
+			{
+				"cmd": "interface port-channel 1",
+				"does": "Goes to the two as one port, to set its VLANs."
+			},
+			{
+				"cmd": "show etherchannel summary",
+				"does": "The groups. P is a port that is one of several, I works alone, and s is held back."
+			}
+		]
+	},
+	"linux": {
+		"text": "On Linux several network cards that count as one are called a bond. The name for LACP there is 802.3ad, after the first standard for it.\n\nbr0 is a bridge, and bond0 the bond.",
+		"commands": [
+			{
+				"cmd": "ip link set dev br0 type bridge priority 4096",
+				"does": "The bridge's number when the root is chosen."
+			},
+			{
+				"cmd": "modprobe bonding mode=802.3ad miimon=100",
+				"does": "Makes bond0, with LACP. It looks ten times a second whether each card has a link."
+			},
+			{
+				"cmd": "ip link set eth0 master bond0",
+				"does": "Puts a card in the bond. Do the same with the next one."
+			},
+			{
+				"cmd": "cat /proc/net/bonding/bond0",
+				"does": "Shows the bond, and how each card in it is doing."
+			}
+		]
+	},
+	"left_out": "On the sheet a port that gets no answer in LACP works as an ordinary port. A Catalyst 2960 with IOS 15.0 does that. Others, such as a Catalyst 9300, keep the port shut until somebody answers, and then nothing gets through at all. Set both ends right, and it makes no difference.\n\nA switch without settings and the ports of a small router have no spanning tree. Whether they pass on what the others tell each other depends on the make. Where that matters, the sheet says that it doesn't know.\n\nWhen a port in the group is set otherwise than the rest, the sheet holds back that one, and goes by the lowest port. On a real switch it can be another of them, since it goes by what was typed first.\n\nThe costs are the older, short ones that Cisco's switches have from the start. A group of two costs 3 at 1 Gbit/s and 12 at 100 Mbit/s. What a group of more than two costs, the sheet doesn't know. Where that decides which port is shut, it says so. Other makes, and newer settings, count with much larger numbers. That can make another port the spare.\n\nYou can't change the cost or the number of a port here, only that of the switch. Nor can you tell a port that it only ever has a computer on it.\n\nThere are ways to join cables without LACP: one that asks nobody, called on, and Cisco's own PAgP. They are not here. A port with an address of its own can't be in a group here either, and a server or a router can't be at the other end of one.\n\nWhich of the cables a conversation takes can't be told beforehand. The drawing always shows it on the first one that works.\n\nThe table that show spanning-tree prints here leaves out the hardware addresses, the times, and the number of each port.",
+	"read_more": [
+		{
+			"title": "Cisco Press: what spanning tree goes by, and how it is set",
+			"url": "https://www.ciscopress.com/articles/article.asp?p=2832407&seqNum=6"
+		},
+		{
+			"title": "The Linux kernel's own page about bonds",
+			"url": "https://docs.kernel.org/networking/bonding.html"
+		}
+	]
+}

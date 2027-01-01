@@ -50,6 +50,10 @@ func validate(sim: NetworkSim) -> Dictionary:
 	if str(sim.firm.item_info(str(order["item"])).get("kind", "")) == "disk":
 		return refuse("GOES_INSIDE", sim.error_text("DISK_GOES_IN", {"name": sim.firm.said(str(order["item"]))}))
 	if order.has("site"):
+		var use: Dictionary = Sites.takes(sim, str(order["site"]), str(order["item"]))
+		if use.has("for"):
+			# There is no room for it beside the old one.
+			return refuse("TAKES_A_PLACE", sim.error_text("GOES_IN_ITS_PLACE", {"name": sim.firm.said(str(order["item"])), "device": sim.device_name(str(use["instead_of"]))}))
 		var full: String = Sites.taken_by(sim, str(order["site"]), str(order["item"]))
 		return found if full == "" else refuse("NO_ROOM", sim.error_text("POST_FULL", {"name": sim.firm.said(str(order["item"])), "device": sim.device_name(full)}))
 	var values: Dictionary = {"name": sim.firm.said(str(order["item"]))}

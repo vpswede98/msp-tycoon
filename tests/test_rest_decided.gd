@@ -86,3 +86,7 @@ func test_the_calendar_has_their_days() -> void:
 		check(notes.has(day) and "Dragan to the school" in (notes[day] as PackedStringArray), "%d: %s" % [day, str(notes.get(day))])
 		while h._sim.firm.day <= day:
 			_next_day(h)
+		# There are more computers than one day has room for, so he goes there again by himself, and the last day is the one that stands there.
+		for one: Dictionary in h._sim.firm.errands.papers:
+			if str(one["id"]) == "rest_school" and one.get("tells", null) is Dictionary:
+				day = int(one["tells"]["day"])

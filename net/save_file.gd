@@ -5,7 +5,7 @@ extends RefCounted
 
 const DEFAULT_PATH := "user://save.json"
 const BROKEN_NAME := "save_broken%s.json"   ## "", then "_2", "_3": an older one is never written over
-const VERSION := 10
+const VERSION := 11
 const ERRORS_PATH := "res://data/command_errors.json"
 const DEVICES_PATH := "res://data/devices.json"
 const CUSTOMERS_PATH := "res://data/customers.json"
@@ -23,10 +23,10 @@ const BEFORE := ".old"
 ## What these are called is a whole number, a yes or no, words or an address, everywhere in a save: see is_sound().
 const NUMBERS: PackedStringArray = ["day", "clock", "money", "loan", "amount", "balance", "in", "out", "price", "arrive_day", "return_until", "next_order_id",
 		"plan_day", "install_day", "back_at", "minutes", "planned", "took", "minded_at", "asked_day", "done_at", "next_cable_id", "lease_count", "next_rule_id",
-		"memory", "disk", "next_machine_id", "sent_day", "due_day", "paid_day", "reply_at", "named_day", "named_at"]
+		"memory", "disk", "next_machine_id", "sent_day", "due_day", "paid_day", "reply_at", "named_day", "named_at", "distance"]
 const FLAGS: PackedStringArray = ["present", "stored", "wan_leased", "nat", "on", "web", "ssh", "power", "level", "by_hand"]
 const WORDS: PackedStringArray = ["name", "text", "month", "beside", "want"]
-const ADDRESSES: PackedStringArray = ["ip", "wan_ip", "wan_mask", "mask", "gateway", "dns", "wan_gateway", "extra_ip", "customer_ip", "name_ip"]
+const ADDRESSES: PackedStringArray = ["ip", "wan_ip", "wan_mask", "mask", "gateway", "dns", "wan_gateway", "extra_ip", "customer_ip", "name_ip", "via"]
 ## What stands in these are words for a text, or what somebody has told: anything can be called anything there.
 const LOOSE: PackedStringArray = ["values", "told", "knows", "looked"]
 ## All of these and "id". Most of the ten thousand names in a save are none of them.
@@ -53,6 +53,9 @@ static var _erased: String = ""
 static var _last_no: Dictionary[String, int] = {}
 static var _in_place: Dictionary[String, String] = {}
 
+## Where the last write() found a save that somebody else has put there, and left it alone.
+static var _others: String = ""
+
 
 ## True when the last read() found the save held by another program, so that nothing could be read.
 static func is_unread(path: String = DEFAULT_PATH) -> bool:
@@ -61,10 +64,16 @@ static func is_unread(path: String = DEFAULT_PATH) -> bool:
 
 ## Write a save. Returns false, with a sentence in last_error, when the file could not be written or could not be put in place.
 ##
+## When the save in place is neither the one that was read nor the one that was written last, somebody else has put it there: a second window of the
+## game, or the player with a backup. Then nothing is written, and is_others() is true until accept() is called or it is gone. With `over` it is
+## written all the same.
+##
 ## "kept" is for read() alone: "no" is one higher than any save there was, and "after" is the checksum of the save this one is written after.
 ## The time of a file is never asked. It can go backwards, and a copied save keeps its old one.
-static func write(data: Dictionary, path: String = DEFAULT_PATH) -> bool:
+static func write(data: Dictionary, path: String = DEFAULT_PATH, over: bool = false) -> bool:
 	last_error = ""
+	if _others == path:
+		_others = ""
 	if _unread == path and _is_any(path) and not (_erased == path and erase(path)):
 		last_error = _sentence("SAVE_LOCKED", {})
 		return false
@@ -75,6 +84,8 @@ static func write(data: Dictionary, path: String = DEFAULT_PATH) -> bool:
 			return false
 	if not _last_no.has(path):
 		_remember(path, _look_at_all(path))
+	if not over and _is_somebody_elses(path):
+		return false
 	var was_there: bool = FileAccess.file_exists(path + NEW[0]) or FileAccess.file_exists(path + NEW[1])
 	var temp_path: String = ""
 	var file: FileAccess = null
@@ -112,13 +123,81 @@ static func write(data: Dictionary, path: String = DEFAULT_PATH) -> bool:
 		DirAccess.remove_absolute(temp_path)
 		last_error = _sentence("SAVE_NOT_WRITTEN", {})
 		return false
-	if (FileAccess.file_exists(path) and not _move(path, path + BEFORE)) or not _move(temp_path, path):
+	var room: String = _make_room(path, over)
+	if room == "others":
+		DirAccess.remove_absolute(temp_path)
+		return _leave_it(path)
+	if room == "held" or not _move(temp_path, path):
 		# It is whole and has the highest number. read() finds it if nothing is written after it.
 		last_error = _sentence("SAVE_HELD", {})
 		return false
 	_in_place[path] = _sum(text.to_utf8_buffer())
 	_clear_new(path)
 	return true
+
+
+## True when the last write() was refused because somebody else's save lies there.
+static func is_others(path: String = DEFAULT_PATH) -> bool:
+	return _others == path
+
+
+## The player has decided about the one in place, which has this checksum. The next write() goes over it, if it is still the same one.
+static func accept(path: String, sum: String) -> void:
+	_in_place[path] = sum
+	_last_no[path] = maxi(int(_last_no.get(path, 0)), int(_look_at(path)["no"]))
+	if _others == path:
+		_others = ""
+
+
+## As if the game had been started again: whatever lies there is what the next write() goes on from.
+static func forget(path: String) -> void:
+	_in_place.erase(path)
+	_last_no.erase(path)
+	if _others == path:
+		_others = ""
+
+
+## The checksum of what was last read or written there, "" when nothing was. It is not asked of the disk, which can have lost it since.
+static func known_sum(path: String) -> String:
+	return str(_in_place.get(path, ""))
+
+
+static func _is_somebody_elses(path: String) -> bool:
+	var sum: String = FileAccess.get_md5(path) if FileAccess.file_exists(path) else ""
+	if sum == "" or sum == str(_in_place.get(path, "")):
+		return false
+	match str(_look_at(path)["how"]):
+		"whole":
+			return not _leave_it(path)
+		"half":
+			# Nobody can play it. It is kept beside the others, and is no reason to stop.
+			_put_aside(path)
+			_in_place[path] = sum
+	return false
+
+
+## Always false, which is what write() answers.
+static func _leave_it(path: String) -> bool:
+	_others = path
+	last_error = _sentence("SAVE_OTHERS", {})
+	return false
+
+
+## The one in place becomes the one before. It is looked at once more in the same moment. "" when there is room, "held" or "others".
+static func _make_room(path: String, over: bool) -> String:
+	for pause: int in patience:
+		OS.delay_msec(pause)
+		if not FileAccess.file_exists(path):
+			return ""
+		var sum: String = FileAccess.get_md5(path)
+		if sum == "":
+			continue
+		if not over and sum != str(_in_place.get(path, "")):
+			return "others"
+		_remove(path + BEFORE)
+		if not FileAccess.file_exists(path + BEFORE) and DirAccess.rename_absolute(path, path + BEFORE) == OK:
+			return ""
+	return "held"
 
 
 ## The names the next save can be written under, the best one first. What is there is emptied, so the newest whole one is never among them, and
@@ -240,10 +319,15 @@ static func _open(path: String, mode: FileAccess.ModeFlags) -> FileAccess:
 ##
 ## While another program holds one that may be the newest, {} is returned, last_error says so, and nothing is written over any of them. What
 ## cannot be used is put beside the others as save_broken.json. last_error says that when it cost the player something.
-static func read(path: String = DEFAULT_PATH, takes: Callable = Callable()) -> Dictionary:
+##
+## With `stays`, nothing is moved when there is no other one to go on from: {} is returned, last_error says so, and every file is as it was. What
+## was stopped in the middle of the first save there ever was is not counted. It says nothing, and nobody has had it.
+static func read(path: String = DEFAULT_PATH, takes: Callable = Callable(), stays: bool = false) -> Dictionary:
 	last_error = ""
 	_unread = ""
 	_erased = ""
+	if _others == path:
+		_others = ""
 	var all: Array[Dictionary] = _look_at_all(path)
 	_remember(path, all)
 	var found: Dictionary = {}
@@ -264,6 +348,12 @@ static func read(path: String = DEFAULT_PATH, takes: Callable = Callable()) -> D
 	var bad: Array[Dictionary] = all.filter(func(one: Dictionary) -> bool: return str(one["how"]) == "refused" or (str(one["how"]) == "half" and str(all[0]["how"]) != "whole"))
 	if bad.is_empty() and found.is_empty():
 		return {}
+	if stays and found.is_empty():
+		if not _is_only_begun(all):
+			last_error = str(bad[0].get("why", ""))
+			if last_error == "":
+				last_error = _sentence("SAVE_DAMAGED", {})
+		return {}
 	var names: PackedStringArray = _put_all_aside(path, PackedStringArray(bad.map(func(one: Dictionary) -> String: return str(one["file"]))))
 	last_error = _what_it_cost(path, found, bad, names)
 	if found.is_empty():
@@ -271,6 +361,31 @@ static func read(path: String = DEFAULT_PATH, takes: Callable = Callable()) -> D
 	if str(all[0]["how"]) == "whole" or not FileAccess.file_exists(path):
 		_settle(path, found)
 	return found["data"] as Dictionary
+
+
+## What there is to go on from, for a list of saves. Nothing is moved, written or remembered, so this may also be asked from another thread.
+## {"how": "missing", "held", "broken", "newer" or "good", "file", "data"}. The last two are for a good one.
+static func look(path: String) -> Dictionary:
+	var all: Array[Dictionary] = _look_at_all(path)
+	if _is_only_begun(all):
+		return {"how": "missing"}
+	while not _is_newest_held(all):
+		var found: Dictionary = _newest(all)
+		if found.is_empty():
+			return {"how": "broken"}
+		var data: Dictionary = found["data"] as Dictionary
+		var version: Variant = data["version"]
+		if (version is float or version is int) and int(version) > VERSION:
+			return {"how": "newer"}
+		if data.get("firm", null) is Dictionary and is_sound(data):
+			return {"how": "good", "file": found["file"], "data": data}
+		found["how"] = "refused"
+	return {"how": "held"}
+
+
+## Nothing at all, or only the beginning of a save that was never finished.
+static func _is_only_begun(all: Array[Dictionary]) -> bool:
+	return range(all.size()).all(func(at: int) -> bool: return str(all[at]["how"]) == "missing" or (at in [1, 2] and str(all[at]["how"]) == "half"))
 
 
 ## True when another program holds one that may be the newest. The one before does not matter while there is a whole one in place.
@@ -404,6 +519,8 @@ static func migrate(data: Dictionary) -> Dictionary:
 		return migrate(_to_version_9(data))
 	if version == 9:
 		return migrate(_to_version_10(data))
+	if version == 10:
+		return migrate(_to_version_11(data))
 	return {}
 
 
@@ -655,6 +772,14 @@ static func _to_version_9(old: Dictionary) -> Dictionary:
 ## Version 10 added the computers' own firewalls and the night at the clinic: "guard" and "ill" on every computer that gets updates, "night", "plan"
 ## and "list" in the clinic's autumn, which of a copy's nights are bad, and the papers Zeb has been out with. Only what has begun has any of it, and
 ## none of it has happened in an older game.
+static func _to_version_11(old: Dictionary) -> Dictionary:
+	if not old.get("firm", null) is Dictionary:
+		return {}
+	var data: Dictionary = old.duplicate(true)
+	data["version"] = 11
+	return data
+
+
 static func _to_version_10(old: Dictionary) -> Dictionary:
 	if not (old.get("firm", null) is Dictionary and old.get("devices", null) is Dictionary):
 		return {}

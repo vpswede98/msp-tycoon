@@ -44,6 +44,9 @@ signal second_address_requested(ip: String)
 signal net_requested(id: int, net: Dictionary)
 signal net_remove_requested(id: int)
 signal reach_requested(from_id: int, to_id: int, on: bool)
+## The way to another network, through the router at `via`. `id` is 0 for a new one.
+signal route_requested(id: int, to: String, mask: String, via: String, distance: int)
+signal route_remove_requested(id: int)
 ## Keep the settings through a power cut. Only a router that forgets has the button.
 signal save_requested
 ## Give the router a password of its own. The word is typed on the page and judged by password_fault(). It stays there: nobody else in the game needs to
@@ -60,6 +63,7 @@ signal page_shown
 const Filter := preload("res://ui/address_filter.gd")
 const Dates := preload("res://ui/sheets/calendar_sheet.gd")
 const Loose := preload("res://ui/sheets/loose_sheet.gd")
+const RoutesPart := preload("res://ui/sheets/routes_part.gd")
 
 const PAGES: PackedStringArray = ["Inside", "Internet"]
 ## The reality note that goes with each page, and the one beside the switch.
@@ -70,6 +74,7 @@ const FORWARD_NOTE := "port_forward"
 const SECOND_NOTE := "second_address"
 const OUTSIDE_PAGE := "From outside"
 const NETS_PAGE := "Networks"
+const ROUTES_PAGE := "Routes"
 const NETS_NOTE := "between_networks"
 const SUBNET_NOTE := "subnet"
 const PAGE_NOTE := "router_page"
@@ -85,8 +90,8 @@ const NET_COLUMNS: Dictionary = {"name": 206.0, "ip": 206.0, "mask": 206.0, "por
 ## What a step can point at, and the page each one is on.
 const SHORTEST_PASSWORD := 8
 const LONGEST_PASSWORD := 32
-const WANTED: Dictionary = {"lan": 0, "internet": 1, "internet_fixed": 1, "nat": 1, "dhcp": 0, "rules": 2, "second": 1, "nets": 3, "reach": 3, "password": 0, "ports": 3}
-const LAN_PORTS: PackedStringArray = ["lan1", "lan2", "lan3", "lan4"]
+const WANTED: Dictionary = {"lan": 0, "internet": 1, "internet_fixed": 1, "nat": 1, "dhcp": 0, "rules": 2, "second": 1, "nets": 3, "reach": 3, "password": 0, "ports": 3, "routes": 3}
+const LAN_PORTS: Dictionary = {"lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"}
 ## As high as its tallest usual page.
 const ROOM_FOR := 860.0
 const NARROW := Vector2(860, 380)
@@ -111,6 +116,8 @@ const UNDER_HEIGHT := 30.0            ## the red line under a rule that is never
 ## under the mouse, and it must not go too.
 const SAME_CLICK_MS := 450
 
+var _sockets: Dictionary = LAN_PORTS  # port -> what stands beside it. See make_routed()
+var _first: int = FIRST_NET       # the network whose values are on the page Inside, or -1 for a router without that page
 var _state: Dictionary = {}
 var _firm: Dictionary = {}
 var _start: PanelContainer       # over the pages of a router that forgets: since when it is on, and Save
@@ -213,6 +220,9 @@ var _pair_boxes: Dictionary = {} # "nothing", "some", "all" -> CheckBox
 var _pair_ports: Dictionary = {} # "ports" -> the same as _lan
 var _pair_problem: Label
 var _pair_buttons: Dictionary = {}  # [from, to] -> the button that says what gets through
+var _routes_room: int = 0        # how many routes it holds, or 0 for one that has no such part
+var _routes_part: RoutesPart     # stands in the place of the page while it is open
+var _routes_ways: Array[Control] = []  # where it is opened from: on Networks, and on Internet for a router without that page
 var _todo: Array = []            # what is still to be asked of the host for one change
 
 
@@ -223,13 +233,14 @@ func _init() -> void:
 	tilt_degrees = -0.5
 	set_title("Router")
 	var note: Button = add_header_button("Reality note", "note")
-	note.pressed.connect(func() -> void: note_requested.emit(NETS_NOTE if _is_on_nets() else PAGE_NOTES[_tabs.current_tab]))
+	note.pressed.connect(func() -> void: note_requested.emit(RoutesPart.NOTE if _is_on_routes() else NETS_NOTE if _is_on_nets() else PAGE_NOTES[_tabs.current_tab]))
 
 	_build_start()
 	_tabs = TabBar.new()
 	for page_name: String in PAGES:
 		_tabs.add_tab(page_name)
 	_tabs.tab_changed.connect(_show_page)
+	_tabs.tab_clicked.connect(func(_index: int) -> void: _close_routes())
 	content.add_child(_tabs)
 	var card := PanelContainer.new()
 	card.theme_type_variation = "Field"
@@ -277,6 +288,9 @@ func show_router(device: Dictionary, firm: Dictionary = {}) -> void:
 		if _nets_page != null:
 			_close_pair()
 			_empty_net()
+		if _routes_part != null:
+			_routes_part.empty()
+			_close_routes()
 		_turn_to_wanted()
 	if not _keep_typed.has(0):
 		_fill_inside()
@@ -314,6 +328,10 @@ func show_result(reply: Dictionary) -> void:
 		return
 	if asked in ["net", "unnet", "reach"]:
 		_answer_nets(asked, bool(reply.get("ok", false)), text, str(reply.get("field", "")))
+		refit()
+		return
+	if asked in ["route", "unroute"]:
+		_routes_part.answer(asked, bool(reply.get("ok", false)), text, str(reply.get("field", "")))
 		refit()
 		return
 	if asked in ["dhcp", "second", "rule", "change", "unrule", "move"]:
@@ -387,7 +405,7 @@ func set_wanted(field: String, rule_id: int = -1, between: PackedStringArray = P
 	refit()
 
 
-## Which of the later parts the router has: "dhcp", "outside", "second", "nets" and "log" (it has been printed). A key that is left out
+## Which of the later parts the router has: "dhcp", "outside", "second", "nets", "routes" (how many it holds) and "log" (it has been printed). A key that is left out
 ## stays as it was. All are off at first, and then nothing of them is on the sheet.
 func set_features(features: Dictionary) -> void:
 	_dhcp_on = bool(features.get("dhcp", _dhcp_on))
@@ -403,6 +421,8 @@ func set_features(features: Dictionary) -> void:
 	_nets_on = bool(features.get("nets", _nets_on))
 	if _nets_on and _nets_page == null:
 		_build_nets()
+	_routes_room = int(features.get("routes", _routes_room))
+	_place_routes()
 	if _second_on and _second_part == null:
 		_build_second(_pages[1])
 	if _second_part != null:
@@ -435,10 +455,24 @@ func set_features(features: Dictionary) -> void:
 	refit()
 
 
+## Other words for some of what is on it. Asked for before set_features().
+func set_words(words: Dictionary) -> void:
+	_own_words = _own_words.merged(words, true)
+
+
+## This is for a router where each port is a network of its own, with no internet side: only the page Networks is left. `sockets` is
+## {port: what stands beside it}. Asked for once, before set_features().
+func make_routed(sockets: Dictionary) -> void:
+	_sockets = sockets
+	_first = -1
+	for index: int in PAGES.size():
+		_tabs.set_tab_hidden(index, true)
+
+
 ## Another router than the last one: its pages are not left open where somebody read about the first.
 func begin_at_front() -> void:
 	if not is_open:
-		_tabs.current_tab = 0
+		_tabs.current_tab = 0 if _first > 0 else _tabs.tab_count - 1
 
 
 ## Only before the sheet is opened. On an open one the player turns the pages, and the card says
@@ -447,11 +481,21 @@ func _turn_to_wanted() -> void:
 	if _wanted == "" or is_open:
 		return
 	var page: int = int(WANTED[_wanted])
-	if page == 3:
+	if _wanted == "routes" and _routes_room == 0:
+		return
+	if _wanted == "routes" and not _nets_on:
+		_tabs.current_tab = 1
+	elif page == 3:
 		if _nets_on:
 			_tabs.current_tab = _tabs.tab_count - 1
 	elif page < PAGES.size() or _outside_on:
 		_tabs.current_tab = page
+	if _wanted == "routes":
+		_open_routes()
+
+
+func _is_on_routes() -> bool:
+	return _routes_part != null and _routes_part.visible
 
 
 func _is_on_nets() -> bool:
@@ -708,9 +752,9 @@ func _fill_internet() -> void:
 func _fill_now() -> void:
 	var ports: Dictionary = _state.get("ports", {}) as Dictionary
 	var cables := PackedStringArray()
-	for index: int in LAN_PORTS.size():
-		var plugged: bool = bool((ports.get(LAN_PORTS[index], {}) as Dictionary).get("link", false))
-		cables.append("LAN %d %s" % [index + 1, "link" if plugged else "no cable"])
+	for port: String in _sockets:
+		var plugged: bool = bool((ports.get(port, {}) as Dictionary).get("link", false))
+		cables.append("%s %s" % [_sockets[port], "link" if plugged else "no cable"])
 	_lan_cables.text = "Ports: " + ", ".join(cables) + "."
 
 	var wan: Dictionary = _state.get("wan", {}) as Dictionary
@@ -746,18 +790,20 @@ func _show_page(index: int) -> void:
 		# What was said about one page means nothing under another.
 		_pages_at = index
 		_say("", false)
+		if _routes_part != null:
+			_routes_part.visible = false
 	for page_index: int in _pages.size():
-		_pages[page_index].visible = page_index == index and not _is_on_nets()
+		_pages[page_index].visible = page_index == index and not _is_on_nets() and not _is_on_routes()
 	if _nets_page != null:
-		_nets_page.visible = _is_on_nets()
+		_nets_page.visible = _is_on_nets() and not _is_on_routes()
 	_size_for_page()
 	refit()
 	page_shown.emit()
 
 
-## The page that is open: "Inside", "Internet", "From outside" or "Networks".
+## The page that is open: "Inside", "Internet", "From outside", "Networks" or "Routes".
 func page_name() -> String:
-	return _tabs.get_tab_title(_tabs.current_tab)
+	return ROUTES_PAGE if _is_on_routes() else _tabs.get_tab_title(_tabs.current_tab)
 
 
 func _size_for_page() -> void:
@@ -766,9 +812,13 @@ func _size_for_page() -> void:
 		corner_of = NETS
 	elif _outside_on:
 		corner_of = RULES_TWO if _is_told_apart() else RULES
+	if _routes_room > 0 and corner_of.x < RULES.x:
+		corner_of = RULES
 	corner_of.y = ROOM_FOR
 	if _is_on_nets():
 		sheet_size = NETS
+	elif _is_on_routes():
+		sheet_size = RULES
 	elif not _outside_on and not _nets_on:
 		sheet_size = NARROW
 	elif _tabs.current_tab < PAGES.size():
@@ -785,10 +835,12 @@ func _show_wanted() -> void:
 			here = _wanted == "internet_fixed" and _fixed.button_pressed
 		elif key == "internet_fixed":
 			here = here and not _fixed.button_pressed
+		elif key == "routes_nets" or key == "routes_internet":
+			here = _wanted == "routes"
 		(_pointers[key] as Control).visible = here and (key != "rules" or _wanted_rule < 0 or _editing >= 0)
-		if key in ["nets", "reach", "ports", "password"]:
+		if key in ["nets", "reach", "ports", "password", "routes", "routes_nets", "routes_internet"]:
 			# These stand before a heading, which moves in when there is no arrow.
-			(_pointers[key] as Control).get_parent_control().visible = key == _wanted
+			(_pointers[key] as Control).get_parent_control().visible = here
 	match _wanted:
 		"internet":
 			_first_focus = _auto
@@ -801,7 +853,10 @@ func _show_wanted() -> void:
 		"password" when _page_go != null and _page_go.is_visible_in_tree():
 			_first_focus = _page_word
 		_:
-			if _is_on_nets():
+			if _is_on_routes():
+				var held: Control = get_viewport().gui_get_focus_owner() if is_open and is_inside_tree() else null
+				_first_focus = held if held != null and _routes_part.is_ancestor_of(held) and held.is_visible_in_tree() else _routes_part.first_field()
+			elif _is_on_nets():
 				var held: Control = get_viewport().gui_get_focus_owner() if is_open and is_inside_tree() else null
 				_first_focus = held if held != null and _nets_page.is_ancestor_of(held) and held.is_visible_in_tree() else _edit(_pair_ports, "ports") if not _pair.is_empty() else _edit(_net, "name")
 			elif _is_on_rules():
@@ -1396,6 +1451,8 @@ func _fill_added() -> void:
 		_fill_log()
 	if _nets_page != null:
 		_fill_nets()
+	if _routes_part != null:
+		_routes_part.fill(_state, _routes_room)
 	_size_for_page()
 
 
@@ -1753,6 +1810,12 @@ func _cancel_form() -> void:
 
 
 func _cancel() -> void:
+	if _is_on_routes():
+		if _routes_part.is_changing():
+			_routes_part.cancel()
+		else:
+			_close_routes()
+		return
 	if _is_on_rules() and (_editing >= 0 or _copied):
 		_cancel_form()
 		return
@@ -1952,7 +2015,7 @@ func _build_nets() -> void:
 	_nets_page.add_child(table)
 	var heads: HBoxContainer = _columns()
 	table.add_child(_in_line(heads, 28.0, Paper.PENCIL))
-	for head: Array in [["name", "Name"], ["ip", "Router's address"], ["mask", "Mask"], ["port", "LAN port"], ["dhcp", "Hands out"]]:
+	for head: Array in [["name", "Name"], ["ip", "Router's address"], ["mask", "Mask"], ["port", "LAN port" if _first > 0 else "Port"], ["dhcp", "Hands out"]]:
 		heads.add_child(_cell(str(head[1]), float(NET_COLUMNS[head[0]]), "Small"))
 	_net_scroll = _list_in(table)
 	_net_list = _net_scroll.get_child(0) as VBoxContainer
@@ -1984,7 +2047,7 @@ func _build_nets() -> void:
 	var how := HBoxContainer.new()
 	how.add_theme_constant_override("separation", 12)
 	form.add_child(how)
-	_net["how"] = _choice(how, "This cable carries", [["whole", "only this network"], ["shared", "several networks"]])
+	_net["how"] = _choice(how, "This cable carries", [["whole", "only this network"], ["shared", str(_own_words.get("cable_shared", "several networks"))]])
 	for box: CheckBox in ((_net["how"] as Dictionary)["boxes"] as Dictionary).values():
 		box.toggled.connect(func(_on: bool) -> void: _follow_net())
 	_net["tag"] = _slim_field(how, "VLAN tag", "", 90.0, _send_net)
@@ -2064,7 +2127,7 @@ func _port_choice(row: Container) -> Dictionary:
 	cell.add_theme_constant_override("separation", 0)
 	cell.custom_minimum_size.x = NET_COLUMNS["port"]
 	row.add_child(cell)
-	var mark: Control = _caption(cell, "LAN port")
+	var mark: Control = _caption(cell, "LAN port" if _first > 0 else "Port")
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 16)
@@ -2072,12 +2135,12 @@ func _port_choice(row: Container) -> Dictionary:
 	cell.add_child(grid)
 	var group := ButtonGroup.new()
 	var boxes: Dictionary = {}
-	for index: int in LAN_PORTS.size():
+	for port: String in _sockets:
 		var box := CheckBox.new()
-		box.text = "LAN %d" % (index + 1)
+		box.text = str(_sockets[port])
 		box.button_group = group
 		grid.add_child(box)
-		boxes[LAN_PORTS[index]] = box
+		boxes[port] = box
 	return {"boxes": boxes, "mark": mark, "cell": cell}
 
 
@@ -2094,12 +2157,12 @@ func _net_with(id: int) -> Dictionary:
 
 func _net_name(id: int) -> String:
 	var called: String = str(_net_with(id).get("name", ""))
-	return called if called != "" else "Inside" if id == FIRST_NET else "Network %d" % id
+	return called if called != "" else "Inside" if id == _first else "Network %d" % id
 
 
 ## What the first network has is also on the page Inside, and that is the one that counts.
 func _net_value(net: Dictionary, key: String) -> Variant:
-	if int(net.get("id", 0)) == FIRST_NET:
+	if int(net.get("id", 0)) == _first:
 		if key == "dhcp":
 			return _state.get("dhcp", {})
 		return (_state.get("lan", {}) as Dictionary).get(key, net.get(key, ""))
@@ -2199,19 +2262,23 @@ func _net_row(net: Dictionary) -> Control:
 
 ## Where its cable goes. The first network has every port that no other took whole.
 func _port_words(net: Dictionary) -> String:
-	if int(net.get("id", 0)) == FIRST_NET:
+	if int(net.get("id", 0)) == _first:
 		var free := PackedStringArray()
-		for index: int in LAN_PORTS.size():
-			var port: String = LAN_PORTS[index]
+		for port: String in _sockets:
 			if not _nets().any(func(other: Dictionary) -> bool: return int(other.get("id", 0)) != FIRST_NET and str(other.get("port", "")) == port and int(other.get("tag", 0)) == 0):
-				free.append(str(index + 1))
+				free.append(str(_sockets.keys().find(port) + 1))
 		return "LAN " + ", ".join(free) if not free.is_empty() else "no port left"
-	var port_id: String = str(net.get("port", ""))
-	var words: String = "LAN %d" % (LAN_PORTS.find(port_id) + 1)
+	var port_id: String = _port_of(net)
+	var words: String = str(_sockets.get(port_id, port_id))
 	if int(net.get("tag", 0)) > 0:
 		words += ", tag %d" % int(net["tag"])
 	var linked: bool = bool(((_state.get("ports", {}) as Dictionary).get(port_id, {}) as Dictionary).get("link", false))
 	return words if linked else words + ", no cable"
+
+
+## The first network of a router without the page Inside is in its first port, and stays there.
+func _port_of(net: Dictionary) -> String:
+	return str(_sockets.keys()[0]) if _first < 0 and int(net.get("id", 0)) == FIRST_NET else str(net.get("port", ""))
 
 
 ## The one cross the job is about, so that it is not mistaken for the one beside it.
@@ -2298,7 +2365,7 @@ func _net_box() -> CheckBox:
 ## The tag has a field only when the port is shared, and the range only when it is used.
 func _follow_net() -> void:
 	(_edit(_net, "tag").get_parent() as Control).visible = _picked_net("how") == "shared"
-	_net_range.visible = _net_box().button_pressed and _net_editing != FIRST_NET
+	_net_range.visible = _net_box().button_pressed and _net_editing != _first
 
 
 func _write_net_form() -> void:
@@ -2309,8 +2376,11 @@ func _write_net_form() -> void:
 	_net_full.text = "The router holds %d networks. Remove one to make room." % MOST_NETS if full else ""
 	_net_cancel.visible = _net_editing > 0
 	for part: Control in _net_values:
-		part.visible = _net_editing != FIRST_NET
-	_net_line.visible = _net_editing == FIRST_NET
+		part.visible = _net_editing != _first
+	_net_line.visible = _net_editing == _first
+	if _first < 0 and _net_editing == FIRST_NET:
+		for part: Control in [(_net["port"] as Dictionary)["cell"] as Control, _net_values[3]]:
+			part.visible = false
 	_follow_net()
 
 
@@ -2326,7 +2396,7 @@ func _fill_net_form(net: Dictionary) -> void:
 	var tag: int = int(net.get("tag", 0))
 	_edit(_net, "tag").text = str(tag) if tag > 0 else ""
 	_pick_net("how", "shared" if tag > 0 else "whole")
-	_pick_net("port", str(net.get("port", "")))
+	_pick_net("port", _port_of(net))
 	_write_net_form()
 
 
@@ -2372,7 +2442,7 @@ func _typed_net() -> Dictionary:
 	if called == "":
 		_mark_form(_net, _net_problem, "name", "Give it a name. It is only for you, any name will do.")
 		return {}
-	if _net_editing == FIRST_NET:
+	if _net_editing == _first:
 		var first: Dictionary = _net_with(FIRST_NET).duplicate(true)
 		first.erase("id")
 		first["name"] = called
@@ -2384,7 +2454,7 @@ func _typed_net() -> Dictionary:
 			return {}
 	var port: String = _picked_net("port")
 	if port == "":
-		_mark_form(_net, _net_problem, "port", "Which LAN port does its cable go in?")
+		_mark_form(_net, _net_problem, "port", "Which LAN port does its cable go in?" if _first > 0 else "Which port does its cable go in?")
 		return {}
 	var tag: int = 0
 	if _picked_net("how") == "shared":
@@ -2397,7 +2467,7 @@ func _typed_net() -> Dictionary:
 		if on and _typed(_net, key) == "":
 			_mark_form(_net, _net_problem, key, "To hand out addresses the router needs the first and the last of them.")
 			return {}
-	var net: Dictionary = {"name": called, "ip": _typed(_net, "ip"), "mask": _typed(_net, "mask"), "port": port, "tag": tag,
+	var net: Dictionary = {"name": called, "ip": _typed(_net, "ip"), "mask": _typed(_net, "mask"), "port": port if port != "" and str(_net_with(_net_editing).get("port", port)) != "" else "", "tag": tag,
 			"dhcp": {"on": on, "first": _typed(_net, "first"), "last": _typed(_net, "last")}}
 	if _net_editing > 0:
 		net["reach"] = (_net_with(_net_editing).get("reach", []) as Array).duplicate()
@@ -2446,6 +2516,75 @@ func _answer_nets(asked: String, ok: bool, text: String, field: String) -> void:
 		# A tick goes back to what the router is really doing.
 		_fill_nets()
 		_say(text, true)
+
+
+# ---------------------------------------------------------------------------
+# Routes: the networks it is not on itself. See routes_part.gd.
+
+## Build what is needed for it, and show the way in where it belongs: on Networks, or last on Internet for a router without that page.
+func _place_routes() -> void:
+	if _routes_room > 0 and _routes_part == null:
+		_routes_part = RoutesPart.new(self)
+		_pages[0].get_parent().add_child(_routes_part)
+		_routes_part.back_requested.connect(_close_routes)
+		_routes_part.set_requested.connect(func(id: int, to: String, mask: String, via: String, distance: int) -> void:
+			_asked = "route"
+			route_requested.emit(id, to, mask, via, distance))
+		_routes_part.remove_requested.connect(func(id: int) -> void:
+			_asked = "unroute"
+			route_remove_requested.emit(id))
+		_routes_ways = [_way_to_routes("routes_internet"), null]
+		_pages[1].add_child(_routes_ways[0])
+	if _routes_room > 0 and _nets_page != null and _routes_ways[1] == null:
+		_routes_ways[1] = _way_to_routes("routes_nets")
+		_nets_page.add_child(_routes_ways[1])
+	if _routes_part == null:
+		return
+	_routes_ways[0].visible = _routes_room > 0 and not _nets_on
+	if _routes_ways[1] != null:
+		_routes_ways[1].visible = _routes_room > 0 and _nets_on
+	if _routes_room == 0:
+		_close_routes()
+
+
+## A line with the button that opens it.
+func _way_to_routes(pointer: String) -> Control:
+	var part := VBoxContainer.new()
+	part.add_theme_constant_override("separation", 6)
+	part.add_child(HSeparator.new())
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
+	part.add_child(row)
+	row.add_child(_pointer_slot(pointer, false))
+	var line: Label = make_text(_own("routes_way"), "Small")
+	line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(line)
+	var open: Button = make_button(_own("routes_open"))
+	open.name = "OpenRoutes"
+	open.pressed.connect(func() -> void:
+		_open_routes()
+		_routes_part.first_field().grab_focus())
+	row.add_child(open)
+	return part
+
+
+func _open_routes() -> void:
+	if _routes_room == 0 or _is_on_routes():
+		return
+	_say("", false)
+	_routes_part.visible = true
+	_show_page(_tabs.current_tab)
+	_show_wanted()
+
+
+func _close_routes() -> void:
+	if not _is_on_routes():
+		return
+	_say("", false)
+	_routes_part.visible = false
+	_show_page(_tabs.current_tab)
+	_show_wanted()
 
 
 # ---------------------------------------------------------------------------

@@ -29,6 +29,7 @@ var _result_word: Label
 var _result: Label
 var _twice: TwiceUnder
 var _once_line: Label
+var _counts_line: Label                    ## whether it is one of the three months: see OwnPay
 var _ways: HBoxContainer
 var _ready_for_more: Label
 var _not_yet: Button
@@ -74,6 +75,9 @@ func _init() -> void:
 	_once_line = make_text("", "Small")
 	_once_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	page.add_child(_once_line)
+	_counts_line = make_text("", "HandSmall")
+	_counts_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	page.add_child(_counts_line)
 
 	content.add_child(_space(4.0))
 	_ways = HBoxContainer.new()
@@ -104,6 +108,8 @@ func show_month(words: Dictionary, firm: Dictionary, closing: bool) -> void:
 	var left: int = int(month.get("in", 0)) - int(month.get("out", 0))
 	_result_word.text = _word("left" if left >= 0 else "short")
 	_result.text = Paper.kr(absi(left))
+	_counts_line.text = str(((firm.get("spring", {}) as Dictionary).get("pay", {}) as Dictionary).get("said", ""))
+	_counts_line.visible = _counts_line.text != ""
 	_ready_for_more.text = _word("ready")
 	_not_yet.text = _word("not_yet")
 	_go_on.text = _word("go_on")

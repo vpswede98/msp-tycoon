@@ -144,7 +144,7 @@ static func _is_ready(firm: Firm) -> bool:
 
 ## An ordinary day at his school.
 static func _is_school_day(day: int) -> bool:
-	return GameDate.is_working_day(day) and not ZebDays.is_whole_day(day) and not (value("holidays") as Array).any(func(span: Array) -> bool: return SchoolWork._is_between(day, span))
+	return GameDate.is_working_day(day) and not ZebDays.is_holiday(day) and not (value("holidays") as Array).any(func(span: Array) -> bool: return SchoolWork._is_between(day, span))
 
 
 static func _school_day_from(day: int) -> int:
@@ -167,6 +167,11 @@ static func _boy_day(firm: Firm, from: int) -> int:
 		return _first_from(from)
 	var day: int = int(firm.zeb.boy["day"])
 	return day if day >= from else _school_day_from(from)
+
+
+## The day Lars-Åke calls when that is still to come, or -1.
+static func boy_day(firm: Firm) -> int:
+	return _boy_day(firm, firm.day) if _is_ready(firm) and str(firm.zeb.boy.get("state", WAITS)) == WAITS else -1
 
 
 ## The day Zeb calls about his practice weeks. It has a date of its own, and it is never before Lars-Åke has been helped.
@@ -258,9 +263,21 @@ static func _zeb_calls(sim: NetworkSim, out: Array[Dictionary]) -> void:
 		form["state"] = WAITS
 		form["day"] = GameDate.add_working_days(firm.day, 1)
 		return
-	form["state"] = RINGS
-	form["day"] = firm.day
-	out.append({"type": "boy_form", "day": firm.day, "needs_player": true})
+	var latest: int = Zeb.day_named(str(value("form")["date"])) + FullDays.value("small_waits")
+	if firm.day < latest and (FullDays.has_company(firm, latest + 1) or Zeb.is_due(sim) or Care.next_stage(firm) != "" and Care.is_day_for(firm, Care.next_stage(firm))):
+		return  # he calls when something else has been done that day: see FullDays
+	out.append_array(ring_form(firm))
+
+
+## Lars-Åke has been helped, and it is the day for it.
+static func is_form_due(sim: NetworkSim) -> bool:
+	var firm: Firm = sim.firm
+	return _is_ready(firm) and str(firm.zeb.boy.get("state", "")) == DONE and str(firm.zeb.form.get("state", WAITS)) == WAITS and firm.day >= _form_day(firm, firm.day) and not _is_taken(sim)
+
+
+static func ring_form(firm: Firm) -> Array[Dictionary]:
+	firm.zeb.form = {"state": RINGS, "day": firm.day}
+	return [{"type": "boy_form", "day": firm.day, "needs_player": true}]
 
 
 ## What is on its way, for Firm._waiting(). Both are there from the day he works for us and knows his job, so that the story does not end before them.
@@ -290,6 +307,8 @@ static func waiting(firm: Firm) -> Array[Dictionary]:
 			var day: int = _form_day(firm, from)
 			if not held:
 				out.append({"day": day, "text": words_of["form"]})
+				if FullDays.has_company(firm):
+					out[-1]["then"] = -1
 		RINGS:
 			out.append({"day": GameDate.add_working_days(firm.day, 1), "text": words_of["form"], "told": true, "unforeseen": true})
 	return out

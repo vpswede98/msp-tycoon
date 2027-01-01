@@ -64,6 +64,12 @@ var care: Care
 var walk_in: WalkIn
 ## The Saturday in Gävle. In the state and in a save only once Jocke has come with the catalogue. See Auction.
 var auction: Auction
+## January and on: two letters, somebody at ten in the morning, and a price in an envelope. In the state and in a save only once the letters have come. See SpringJob.
+var spring: SpringJob
+## The antenna on the roof. In the state and in a save only once Jocke has called from up there. See Roofs.
+var roofs: Roofs
+## Race day. In the state and in a save only once Micke has had an answer. See RaceDay.
+var race: RaceDay
 var staff: Staff
 ## The ISP's lines to other places than the garage: place -> {"plan", "state", "day", "ip"}. See IspLines.
 var lines: Dictionary = {}
@@ -91,6 +97,8 @@ var _online: Array[bool] = [false, false, false, false]
 var _seen: Dictionary = {}
 ## Among the things seen: the last evening of the story has been.
 const STORY_OVER := "story_over"
+## Among the things seen: a job that could be done was left the evening before. What follows is its name.
+const LEFT := "left_"
 ## When the player answered Micke's first mail and when he wrote back, in minutes after
 ## midnight that evening, or -1.
 var _reply_at: int = -1
@@ -123,6 +131,9 @@ func _init() -> void:
 	care = Care.new()
 	walk_in = WalkIn.new()
 	auction = Auction.new()
+	spring = SpringJob.new()
+	roofs = Roofs.new()
+	race = RaceDay.new()
 	staff = Staff.new()
 	reset()
 
@@ -175,6 +186,9 @@ func reset() -> void:
 	care.reset()
 	walk_in.reset()
 	auction.reset()
+	spring.reset()
+	roofs.reset()
+	race.reset()
 	staff.reset()
 	mill.reset()
 	last_try = {}
@@ -237,7 +251,7 @@ func evening() -> int:
 ## How late it can get, in minutes after midnight. An evening ends before midnight. The night at the clinic goes on until the morning, and the
 ## day is still the one it began on: 02:00 is 1560.
 func latest_clock() -> int:
-	return int(_clock_value("last_in_the_night" if NightGuest.is_on(self) else "last"))
+	return int(_clock_value("last_in_the_night" if NightGuest.is_on(self) or PhoneNight.is_on(self) else "last"))
 
 
 ## When the work of a stop at night begins.
@@ -382,6 +396,10 @@ func is_wanted(item: Dictionary) -> bool:
 			return Care.is_c3_open() and care.has_come_to(Care.LAMP)
 		"auction":
 			return Auction.is_for_sale(self)
+		"roofs":
+			return Roofs.is_for_sale(self)
+		"race":
+			return RaceDay.is_for_sale(self)
 	return customers.has_written(str(item["from"]))
 
 
@@ -485,6 +503,12 @@ func needed() -> Dictionary:
 	return out
 
 
+## True when all that is on its way goes by itself: money, a report, a parcel that waits inside the door. None of it is a reason to come back.
+func is_only_told() -> bool:
+	var coming: Array[Dictionary] = on_its_way()
+	return not coming.is_empty() and coming.all(func(event: Dictionary) -> bool: return int(event.get("then", event["day"])) <= day)
+
+
 ## True when nobody is going to write, ring or come any more, whatever the player does: the last customer has paid, and nothing is on its way.
 func is_at_the_end() -> bool:
 	return mill.sent_on >= 0 and office.has_come_to(OfficeStep.RENTED) and _waiting().is_empty()
@@ -540,6 +564,8 @@ func _waiting() -> Array[Dictionary]:
 			waiting.append({"day": int(order["arrive_day"]), "text": text, "told": true})
 			if _fibre_state == "ordered" or (Care.is_open() and care.is_on() and str(order.get("site", "")) == OutWork.CLINIC):
 				waiting[-1]["then"] = -1  # it stands inside the door until the fibre is in, or in the clinic's cupboard until they are open late
+			if RoofDays.is_for_saturday(self, order) or RaceDay.is_for_race(self, order):
+				waiting[-1]["then"] = -1
 	if not _next_plan.is_empty():
 		var text: String = str((_isp.get("events", {}) as Dictionary).get("plan", "")).format(
 				{"plan": str(plan_info(_next_plan).get("name", _next_plan))})
@@ -576,21 +602,19 @@ func _waiting() -> Array[Dictionary]:
 	waiting.append_array(Care.waiting(self))
 	waiting.append_array(WalkIn.waiting(self))
 	waiting.append_array(AuctionDays.waiting(self))
-	# Somebody of ours comes back and tells how it went. That is no evening of its own when there is another with something in it. If it did not go
-	# as it should, that calls the player back by itself.
-	if waiting.any(_is_an_evening):
-		for event: Dictionary in waiting:
-			if event.get("report", false):
-				event["then"] = -1
+	waiting.append_array(SpringDays.waiting(self))
+	waiting.append_array(RoofDays.waiting(self))
+	waiting.append_array(RaceDay.waiting(self))
+	# Somebody of ours comes back and tells how it went. That is never an evening of its own. If it did not go as it should, that calls the player
+	# back by itself.
+	for event: Dictionary in waiting:
+		if event.get("report", false):
+			event["then"] = -1
 	# The page of an ordinary month is no evening of its own when there soon is another.
 	for event: Dictionary in waiting:
 		if str(event["text"]) == customers.calendar_line("month") and _comes_soon(waiting, int(event["day"])):
 			event["then"] = -1
 	return waiting
-
-
-func _is_an_evening(event: Dictionary) -> bool:
-	return not event.get("report", false) and not event.get("held", false) and int(event.get("then", event["day"])) > day
 
 
 ## True when the month that is added up that day can be read on an evening with something else in
@@ -698,11 +722,11 @@ func _note_day(paid: int) -> int:
 	return GameDate.working_day_from(paid + int(customers.value("note_days")))
 
 
-## The day something ordered today is here. The shop drives nothing out on a day it is closed.
+## The day something ordered today, or on another day, is here. The shop drives nothing out on a day it is closed.
 ## What is bought from somebody else comes the day they said.
-func delivery_day(item_id: String) -> int:
+func delivery_day(item_id: String, ordered: int = -1) -> int:
 	var item: Dictionary = item_info(item_id)
-	var at: int = day + int(item.get("days", _shop.get("arrive_days", 1)))
+	var at: int = (day if ordered < 0 else ordered) + int(item.get("days", _shop.get("arrive_days", 1)))
 	return at if item.has("sold_by") else GameDate.working_day_from(at)
 
 
@@ -712,6 +736,16 @@ func online_done(index: int) -> bool:
 
 func has_seen(key: String) -> bool:
 	return _seen.has(key)
+
+
+## The player goes home from a job that could have been done. `what` is the one it was, or "" when the way home leads past it because it was left the
+## evening before too. `there` is all that can still be left: what is done, or gone, is left no more. See EndDayCommand.rest().
+func note_left(what: String, there: PackedStringArray) -> void:
+	for key: String in _seen.keys():
+		if key.begins_with(LEFT) and not there.has(key):
+			_seen.erase(key)
+	if what != "":
+		_seen[what] = true
 
 
 ## True for a key that NoteSeenCommand accepts: 1 to 40 of a-z, 0-9 and "_".
@@ -784,6 +818,8 @@ func order_extra(site: String = NetworkSim.GARAGE) -> void:
 ## Something the player did took its time. `type` is the name of the command. The night the
 ## power is out does not get later than the morning.
 func spend_time(type: String, share: int = 1) -> void:
+	if HomeDay.is_there(self) or StandardDay.is_on(self) and standard.at != "":
+		return  # there it goes with the work: see HomeClock
 	var minutes: int = (minutes_for(type) + night_call.minutes_for(type)) * share
 	clock = mini(clock + minutes, night_call.latest()) if night_call.is_on() else clock + minutes
 
@@ -879,6 +915,7 @@ func advance_day(server_on: bool = false, clinic_off: Array = [], second_on: boo
 		if str(order["state"]) == "ordered" and int(order["arrive_day"]) == day:
 			_deliver(order)
 			var event: String = str(item_info(str(order["item"])).get("event", OutWork.DELIVERED[str(order["site"])] if order.has("site") else "arrived"))
+			event = "roofs_box" if RoofDays.is_for_saturday(self, order) else event
 			happened.append({"type": event, "day": day, "order_id": int(order["id"]), "item": str(order["item"])})
 	_follow_net()
 	if not _next_plan.is_empty() and _plan_day == day:
@@ -903,7 +940,8 @@ func advance_day(server_on: bool = false, clinic_off: Array = [], second_on: boo
 		_extra_day = day
 		happened.append({"type": "extra_active", "day": day, "ip": extra_address()})
 	happened.append_array(customers.move_visit(day))
-	for paid: Dictionary in customers.payments(day, int(_isp.get("bill_day", 0)), Zeb.WHO if zeb.has_free_server() else ""):
+	var late: String = Bill.late(self)
+	for paid: Dictionary in customers.payments(day, int(_isp.get("bill_day", 0)), Zeb.WHO if zeb.has_free_server() else "", late):
 		var event: Dictionary = paid["event"] as Dictionary
 		if int(paid["amount"]) > 0:
 			_write(int(paid["amount"]), str(paid["text"]), IN)
@@ -944,7 +982,14 @@ func advance_day(server_on: bool = false, clinic_off: Array = [], second_on: boo
 	happened.append_array(Errands.money(self))
 	happened.append_array(Zeb.money(self))  # what his calls brought is there when somebody else is paid
 	happened.append_array(CareWork.money(self))
+	happened.append_array(StandardDay.money(self))
+	happened.append_array(Bill.money(self, late))
+	happened.append_array(ShopEnd.money(self))  # what the shop pays comes in before anybody gets a salary
+	happened.append_array(SpringMoney.money(self))
+	happened.append_array(HomeEnd.money(self))
 	happened.append_array(Staff.money(self))
+	happened.append_array(PhoneRota.money(self))
+	happened.append_array(OwnPay.money(self))
 	if int(date["day"]) == int(_money_value("repay_day")):
 		var back: int = mini(loan, money - int(_money_value("keep_on_repay_day")))
 		if back > 0:
@@ -959,6 +1004,7 @@ func advance_day(server_on: bool = false, clinic_off: Array = [], second_on: boo
 		var unpaid: Array = happened.filter(func(event: Dictionary) -> bool: return str(event["type"]) == "not_paid")
 		if not unpaid.is_empty():
 			_months[-1]["not_paid"] = unpaid.map(func(event: Dictionary) -> String: return str(event["customer"]))
+		OwnPay.close(self, happened)
 	happened.append_array(customers.letters(day))
 	if net.is_coming() and day >= net.day:
 		net.come_to(NetStep.ASKED, day)
@@ -1036,6 +1082,12 @@ func to_save() -> Dictionary:
 	out["last_try"] = last_try.duplicate()
 	if auction.is_on():
 		out["auction"] = auction.to_save()
+	if spring.is_on():
+		out["spring"] = spring.to_save()
+	if roofs.is_on():
+		out["roofs"] = roofs.to_save()
+	if race.is_on():
+		out["race"] = race.to_save()
 	return out
 
 
@@ -1173,11 +1225,18 @@ func load_save(data: Dictionary) -> bool:
 		return false
 	if data.has("care") and (not data["care"] is Dictionary or not data.has("errands") or not care.load_save(data["care"] as Dictionary)):
 		return false
-	# A save from before her has nothing of her. Whoever is past her first day never hears of her.
+	# A save from before her has nothing of her. Whoever is past her last day never hears of her.
 	if data.has("walk_in") and (not data["walk_in"] is Dictionary or not walk_in.load_save(data["walk_in"] as Dictionary)):
 		return false
 	# The same for the auction, which is only there once it has been told of.
 	if data.has("auction") and (not data["auction"] is Dictionary or not auction.load_save(data["auction"] as Dictionary)):
+		return false
+	# And for January.
+	if data.has("spring") and (not data["spring"] is Dictionary or not data.has("staff") or not spring.load_save(data["spring"] as Dictionary)):
+		return false
+	if data.has("roofs") and (not data["roofs"] is Dictionary or not roofs.load_save(data["roofs"] as Dictionary)):
+		return false
+	if data.has("race") and (not data["race"] is Dictionary or not race.load_save(data["race"] as Dictionary)):
 		return false
 	if office.has_come_to(OfficeStep.RENTED) != ours.has(OutWork.OFFICE) and data.has("office"):
 		return false

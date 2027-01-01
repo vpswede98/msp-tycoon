@@ -64,7 +64,7 @@ func _open_thing(thing: String) -> void:
 			_game._isp_sheet.call("show_offer", _game._isp, _firm())
 			_show_sheet(_game._isp_sheet)
 		"pricelist":
-			_game._shop_sheet.set("wanted_site", MillWork.MILL if MillGuide.is_shopping(_state) else "garage")
+			_game._shop_sheet.set("wanted_site", MillWork.MILL if MillGuide.is_shopping(_state) else OutWork.OFFICE if GuideRoofs.step(_state) == GuideRoofs.ORDER else "garage")
 			_game._shop_sheet.call("show_list", _game._shop, _firm())
 			_show_sheet(_game._shop_sheet)
 		CareErrands.THING:
@@ -90,6 +90,11 @@ func _open_thing(thing: String) -> void:
 				_game._month_sheet.call("show_month", _game._month_words, _firm(), false)
 				_show_sheet(_game._month_sheet)
 				_host.submit(NoteSeenCommand.new(Guide.page_key(_state)))
+				return
+			if OwnPay.is_page_new(_state):
+				_game._month_sheet.call("show_month", _game._month_words, _firm(), false)
+				_show_sheet(_game._month_sheet)
+				_host.submit(NoteSeenCommand.new(OwnPay.page_key(int((_firm()["months"] as Array)[-1]["day"]))))
 				return
 			_game._cashbook_sheet.call("show_book", _firm())
 			_show_sheet(_game._cashbook_sheet)
@@ -374,6 +379,14 @@ func _on_net_remove(net_id: int) -> void:
 	_game._router5_sheet.call("show_result", _host.submit(RemoveRouterNetCommand.new(_game._router_at, net_id)))
 
 
+func _on_route(id: int, to: String, mask: String, via: String, distance: int) -> void:
+	_game._router5_sheet.call("show_result", _host.submit(SetRouteCommand.new(_game._router_at, id, to, mask, via, distance)))
+
+
+func _on_route_remove(id: int) -> void:
+	_game._router5_sheet.call("show_result", _host.submit(RemoveRouteCommand.new(_game._router_at, id)))
+
+
 func _on_reach(from_id: int, to_id: int, on: bool) -> void:
 	_game._router5_sheet.call("show_result", _host.submit(SetReachCommand.new(_game._router_at, from_id, to_id, on)))
 
@@ -585,6 +598,16 @@ func _on_second_address(ip: String) -> void:
 	_game._router5_sheet.call("show_result", reply)
 
 
+## Yes or not yet, in the cash book.
+func _on_own_pay(wants: bool) -> void:
+	var reply: Dictionary = _host.submit(SetOwnPayCommand.new(wants))
+	if not bool(reply["ok"]):
+		_hud.say(str(reply["text"]), 5.0)
+		return
+	_sounds.play("pencil_line", -10.0)
+	_game._save()
+
+
 ## The month's page is read, and the evening is over.
 func _on_month_read() -> void:
 	_host.submit(CloseChapterCommand.new())
@@ -602,6 +625,7 @@ func _build_sheets() -> void:
 	_game._isp_sheet = IspSheetScript.new() as Sheet
 	_game._shop_sheet = ShopSheetScript.new() as Sheet
 	_game._cashbook_sheet = CashbookSheetScript.new() as Sheet
+	(_game._cashbook_sheet as CashbookSheetScript).own_pay.asked.connect(_on_own_pay)
 	_game._calendar_sheet = CalendarSheetScript.new() as Sheet
 	_game._router5_sheet = Router5SheetScript.new() as Sheet
 	_game._paper_sheet = PaperSheetScript.new() as Sheet
@@ -629,7 +653,10 @@ func _build_sheets() -> void:
 	_game._router_sheet.note_requested.connect(_open_note)
 	_game._router_sheet.apply_requested.connect(_on_router_apply)
 	_game._pause.resume_requested.connect(_close_sheet)
-	_game._pause.start_over_requested.connect(_game._evenings._start_over)
+	_game._pause.start_screen_requested.connect(_game._to_the_start_screen)
+	_game._pause.copy_requested.connect(_game._save_copy)
+	_game._pause.save_here_requested.connect(_game._save_over_the_other)
+	_game._pause.own_save = GarageGame.save_path
 	_game._pause.quit_requested.connect(_game._quit)
 	_game._pause.graphics_changed.connect(_game._on_graphics_changed)
 	_game._pause.sensitivity_changed.connect(_game._on_sensitivity_changed)
@@ -663,6 +690,8 @@ func _build_sheets() -> void:
 	_game._router5_sheet.connect("net_requested", _on_net)
 	_game._router5_sheet.connect("net_remove_requested", _on_net_remove)
 	_game._router5_sheet.connect("reach_requested", _on_reach)
+	_game._router5_sheet.connect("route_requested", _on_route)
+	_game._router5_sheet.connect("route_remove_requested", _on_route_remove)
 	_game._switch_sheet.connect("vlan_set_requested", _on_vlan)
 	_game._switch_sheet.connect("vlan_remove_requested", _on_vlan_remove)
 	_game._switch_sheet.connect("port_vlan_requested", _on_port_vlan)

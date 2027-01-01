@@ -1,0 +1,74 @@
+{
+	"id": "routing_switch",
+	"title": "A switch that routes",
+	"in_game": "An ordinary switch keeps its VLANs apart and can't join them. For that there has to be a router with an address in each VLAN. With one cable between the router and the switch, everything that goes from one VLAN to another passes that cable twice.\n\nSome switches have the router inside. Each VLAN can then have an address on the switch itself. The computers in the VLAN use it as their gateway, and the switch passes things on between the VLANs without anything leaving the box.\n\nAn address in a VLAN is only in use while two things are true. The VLAN has to be in the switch's list, and at least one port that carries it has to have a light. Otherwise the address does not answer, and the switch knows no way to that network.\n\nA port can also be taken out of the VLANs and have an address of its own, as on a router. That is common for the cable that goes on to the next router.\n\nThe switch knows the networks it has an address on. To everything else it needs a route, as any router does. A single route to everything, through the next router, is often enough.",
+	"cisco": {
+		"text": "Some switches that can route have it switched off from the start, so ip routing is the first line. Once it is on, ip default-gateway is not used any more: the way out is a route.\n\nThe lines that begin with interface vlan are for an address in a VLAN, and those after no switchport for a port on its own.",
+		"commands": [
+			{
+				"cmd": "ip routing",
+				"does": "Switches routing on."
+			},
+			{
+				"cmd": "interface vlan 20",
+				"does": "Goes to the switch's own interface in VLAN 20."
+			},
+			{
+				"cmd": "ip address 192.168.20.1 255.255.255.0",
+				"does": "The address that is the gateway in that VLAN."
+			},
+			{
+				"cmd": "no switchport",
+				"does": "For a port you have chosen: takes it out of the VLANs, so that it can have an address."
+			},
+			{
+				"cmd": "ip route 0.0.0.0 0.0.0.0 10.0.0.1",
+				"does": "Everything else goes to the next router, 10.0.0.1."
+			},
+			{
+				"cmd": "show ip interface brief",
+				"does": "Lists the interfaces with their addresses, and whether each of them is up."
+			},
+			{
+				"cmd": "show ip route",
+				"does": "Lists the networks the switch knows the way to."
+			}
+		]
+	},
+	"linux": {
+		"text": "A Linux machine with a bridge, called br0 here, can do the same. The bridge must have VLAN filtering switched on. The first four lines are repeated for each VLAN.",
+		"commands": [
+			{
+				"cmd": "bridge vlan add dev br0 vid 20 self",
+				"does": "Lets the machine itself hear VLAN 20 on the bridge."
+			},
+			{
+				"cmd": "ip link add link br0 name br0.20 type vlan id 20",
+				"does": "Makes the interface br0.20 for that VLAN."
+			},
+			{
+				"cmd": "ip address add 192.168.20.1/24 dev br0.20",
+				"does": "The address that is the gateway in that VLAN."
+			},
+			{
+				"cmd": "ip link set br0.20 up",
+				"does": "Switches it on."
+			},
+			{
+				"cmd": "sysctl -w net.ipv4.ip_forward=1",
+				"does": "Lets the machine pass things on from one network to another."
+			}
+		]
+	},
+	"left_out": "The switch on the shelf routes from the start. On some real ones that has to be switched on first.\n\nIt lets every VLAN start something toward every other. Lists of what may pass are left out here.\n\nOn some real switches an interface in a VLAN can be told to stay up without any light in the VLAN. Here it always follows the ports.\n\nHow fast it is does not show. A real switch passes things on between VLANs in its own circuits, which is the reason for having one.",
+	"read_more": [
+		{
+			"title": "Cisco Press: routing between VLANs in a switch, and why an interface stays down",
+			"url": "https://www.ciscopress.com/articles/article.asp?p=2990405&seqNum=3"
+		},
+		{
+			"title": "Cisco Press: a port on a switch used as a router's",
+			"url": "https://www.ciscopress.com/articles/article.asp?p=2990405&seqNum=4"
+		}
+	]
+}

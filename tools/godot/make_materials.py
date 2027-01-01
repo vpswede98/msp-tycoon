@@ -278,4 +278,42 @@ write("ShopPane", "clinic_glass", {"tint": "#A9B6B4", "clear": 0.035, "shine": 0
 # Flat panes in front of her eyes: as ordinary glass a ceiling lamp fills them, and she has two white holes there.
 write("BirgittaLens", "clinic_glass", {"tint": "#B9CBD6", "clear": 0.14, "shine": 0.25, "smears": 0.0})
 write("ShelfGlass", "clinic_glass", {"tint": "#8FB3A6", "clear": 0.16, "shine": 0.30, "smears": 0.10})
-print("MATERIALS_OK", len(SURFACE) + len(WOOD) + 23)
+# The roof in January. One sky for all of them: game/places/roof_room.gd sets the hour, and nothing of it is written here.
+for name in ("RoofTown", "RoofWindows", "RoofSmoke", "RoofNear", "RoofSnow", "RoofTorch", "RoofRope", "RoofSkaters"):
+    write(name, "roof_" + name[4:].lower(), {})
+# The race track. Its light, its wind and how wet it is are set by game/places/track_room.gd.
+for name in ("TrackGround", "TrackDitch", "TrackWood", "TrackTyre", "TrackWater"):
+    write(name, "track_" + name[5:].lower(), {})
+write("TrackPosts", "outside", {"haze_most": 0.0})
+write("TrackHut", "track_hut", {})
+write("TrackHutDoor", "track_hut", {})
+write("TrackPane", "clinic_glass", {"tint": "#A9B4B0", "clear": 0.06, "shine": 0.14, "smears": 0.16})
+# Sippbacken: yellow weave from 1996 with a strip of anemones under the ceiling, green lino that is polished every day, and the old concrete.
+write("SippWall", "sippbacken_wall", {"paint": "#E4DCC2", "lower": "#CFC193", "mark": "#57503F", "wash": 1.0, "border": 2.225})
+write("SippWallHall", "sippbacken_wall", {"paint": "#E4DCC2", "lower": "#CFC193", "mark": "#57503F", "wash": 1.0, "border": 2.325, "wear": 0.8})
+write("SippWallPlain", "sippbacken_wall", {"paint": "#DDD3B6", "mark": "#5F584A", "wear": 0.45})
+write("SippWallDay", "sippbacken_wall", {"paint": "#DAD3BA", "mark": "#5F584A", "wear": 0.6, "border": 2.325})
+write("SippWallKitchen", "sippbacken_wall", {"paint": "#DCD7C4", "mark": "#6A5F48", "wear": 0.5})
+write("SippWallRoom", "sippbacken_wall", {"paint": "#CFCDB8", "mark": "#5F584A", "wear": 0.4})
+write("SippConcrete", "sippbacken_wall", {"paint": "#D6D0BD", "mark": "#57503F", "wear": 0.5, "concrete": 1.0})
+write("SippWallLift", "sippbacken_wall", {"paint": "#B7B2A2", "mark": "#4B473D", "wear": 0.7, "shabby": 1.0})
+write("SippConcreteBare", "sippbacken_wall", {"paint": "#A29E92", "mark": "#4B473D", "wear": 0.5, "concrete": 1.0, "shabby": 1.0})
+write("SippFloor", "sippbacken_floor", {"base": "#71796A", "vein": "#4F584C"})
+write("SippFloorKitchen", "sippbacken_floor", {"base": "#8E8570", "vein": "#6A614E", "kitchen": 1.0})
+write("SippFloorLift", "sippbacken_floor", {"base": "#6B6A62", "vein": "#4F4D46", "shabby": 1.0})
+write("SippCeiling", "wall_block", {"blocks": 0.0, "paint": "#DAD5C6", "patch_size": 0.0})
+# Barometerboden: stained boards under a paper from the forties, a floor worn along one man's way, and one material for all that stands there.
+write("BaroWall", "barometerboden_wall", {})
+write("BaroCeiling", "barometerboden_wall", {"boards": 1.0, "paper": "#CDC1A0"})
+write("BaroFloor", "barometerboden_floor", {})
+write("BaroClean", "barometerboden_floor", {"clean": 1.0})
+write("BaroThings", "barometerboden_things", {})
+write("BaroDial", "barometerboden_dial", {})
+write("BaroPane", "clinic_glass", {"tint": "#A9B3AE", "clear": 0.030, "shine": 0.10, "smears": 0.04})
+write("BaroDialPane", "clinic_glass", {"tint": "#C6CCC4", "clear": 0.022, "shine": 0.16, "smears": 0.0})
+# The race day: one material for all that was driven or carried there, the cloth of the tent, the sheet in the horse box and its picture.
+write("RaceThings", "race_things", {})
+write("RaceCanvas", "race_canvas", {})
+write("RaceSheet", "race_sheet", {})
+write("RacePane", "clinic_glass", {"tint": "#8FA0A2", "clear": 0.10, "shine": 0.34, "smears": 0.14})
+print("MATERIALS_OK", len(SURFACE) + len(WOOD) + 56)

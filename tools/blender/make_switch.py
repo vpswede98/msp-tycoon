@@ -19,7 +19,7 @@ FRONT = -D / 2
 FASCIA = 0.012
 PITCH = 0.014
 ROW_Z = (FOOT + 0.02775, FOOT + 0.01325)  # top row, bottom row
-LAMP_Z = (FOOT + 0.0349, FOOT + 0.0420)  # the lights of both rows, over the top one
+LAMP_Z = (FOOT + 0.0420, FOOT + 0.0349)  # the lights of both rows, over the top one: the upper lights belong to the upper ports
 
 m = kit.Model("Switch")
 body = m.root
@@ -47,9 +47,9 @@ for col, x in enumerate(columns):
     for row in range(2):
         number = col * 2 + row + 1
         kit.rj45_socket(m, body, number, x, ROW_Z[row], FRONT, tab_up=(row == 0), lamp_z=LAMP_Z[row])
-        point = 0.0009 if row == 0 else -0.0009
+        point = -0.0009 if row == 0 else 0.0009  # up for the upper port, down for the lower
         body.poly([(x - 0.0009, FRONT - 0.0003, LAMP_Z[row] + point), (x + 0.0009, FRONT - 0.0003, LAMP_Z[row] + point),
-                   (x, FRONT - 0.0003, LAMP_Z[row] - point)][::1 if row else -1], "PrintLight")
+                   (x, FRONT - 0.0003, LAMP_Z[row] - point)][::-1 if row else 1], "PrintLight")
         label_z = FOOT + H - 0.0056 if row == 0 else FOOT + 0.0040
         body.text(str(number), 0.0034, (x, FRONT - 0.0003, label_z), "PrintLight")
 

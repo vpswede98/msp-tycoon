@@ -61,6 +61,8 @@ func open_note(note_id: String) -> bool:
 ## Open a note that is already loaded.
 func open_note_data(note: Dictionary) -> void:
 	_note = note
+	if note.has("left_out_loops") and Rings.is_open():
+		_note = note.merged({"left_out": note["left_out_loops"]}, true)
 	set_title(str(note.get("title", "Reality note")))
 	_shown_keys.clear()
 	_tabs.clear_tabs()

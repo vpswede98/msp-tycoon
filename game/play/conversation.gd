@@ -6,6 +6,7 @@ extends GamePart
 
 const TURN_SECONDS := 0.45
 const TALK_PITCH := deg_to_rad(25.0)   ## as far up or down as one looks at somebody, however close they are
+const BELOW_A_FACE := 0.30             ## metres: the eyes rest on the hands of somebody who sits right in front
 const WAIT_SECONDS := 1.6         ## of dark, while they are away to look at it
 const WALK_SECONDS := 2.2         ## as long as it takes to read where he went, after his steps have gone
 const WALK_STEPS := 3
@@ -106,7 +107,10 @@ func _start(person_id: String, person: Node3D, person_name: String, voice: Strin
 	if person != null:
 		if person.has_method("look_at_player"):
 			person.call("look_at_player", true)
-		_turn_to(_mouth(), TALK_PITCH)
+		if person.has_method("sits_near") and bool(person.call("sits_near")):     # so near and so low that the sheet with the words would hide all but the face
+			_turn_to(_mouth() + Vector3.DOWN * BELOW_A_FACE)
+		else:
+			_turn_to(_mouth(), TALK_PITCH)
 	begun.emit(who)
 
 

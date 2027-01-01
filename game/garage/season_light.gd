@@ -208,6 +208,11 @@ func setup(room: Node) -> void:
 	_find_lamps(room)
 
 
+## What the garden and the street are made of now, for a copy of them somewhere else.
+func outside_materials() -> Array:
+	return _outside
+
+
 ## The graphics level was changed: some lamps throw a shadow only on the higher ones.
 func show_level() -> void:
 	_show(_amount)

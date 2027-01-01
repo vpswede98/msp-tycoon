@@ -28,7 +28,7 @@ func read(data: Dictionary) -> void:
 func validate(sim: NetworkSim) -> Dictionary:
 	if not sim.has_device(from_device):
 		return refuse("UNKNOWN_DEVICE", sim.error_text("UNKNOWN_DEVICE", {"device": from_device}))
-	if sim.device_kind(from_device) != "pc":
+	if not sim.is_sender(from_device):
 		return refuse("NOT_A_PC", sim.error_text("NOT_A_PC", {"device": sim.device_name(from_device)}))
 	if not sim.is_present(from_device):
 		return refuse("NOT_HERE", sim.error_text("NOT_IN_THE_ROOM", {"device": sim.device_name(from_device)}))

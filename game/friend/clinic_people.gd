@@ -11,7 +11,7 @@ extends Node3D
 ## Birgitta's desk is 0.27 in front of that and its top at 0.72; notebook_spot() is where her notebook
 ## lies. Everybody faces +Z.
 
-enum Who { BIRGITTA, EVA, ZEB, GITTAN, ROLF, AGNETA, PUPIL, MALIN, KENT_OVE, DRAGAN, MARITA, MOA, LINUS, SARA, JOSEF, ERIK, ALI, TEACHER, BARBRO, MARJA, MARJA_SITS }
+enum Who { BIRGITTA, EVA, ZEB, GITTAN, ROLF, AGNETA, PUPIL, MALIN, KENT_OVE, DRAGAN, MARITA, MOA, LINUS, SARA, JOSEF, ERIK, ALI, TEACHER, BARBRO, MARJA, MARJA_SITS, MALIN_SITS, KENT_OVE_SITS, DRAGAN_SITS, MARITA_SITS, MANAGER, NURSE, ELECTRICIAN, AUNT, SIXTEN, SIXTEN_SITS, TOMAS, TOMAS_SITS, NEPHEW, POLISHER }
 
 const MODELS: Dictionary[Who, String] = {
 	Who.BIRGITTA: "res://assets/models/birgitta.glb",
@@ -35,6 +35,20 @@ const MODELS: Dictionary[Who, String] = {
 	Who.BARBRO: "res://assets/models/barbro.glb",
 	Who.MARJA: "res://assets/models/marja_standing.glb",
 	Who.MARJA_SITS: "res://assets/models/marja_sitting.glb",
+	Who.MALIN_SITS: "res://assets/models/malin_sitting.glb",
+	Who.KENT_OVE_SITS: "res://assets/models/kent_ove_sitting.glb",
+	Who.DRAGAN_SITS: "res://assets/models/dragan_sitting.glb",
+	Who.MARITA_SITS: "res://assets/models/marita_sitting.glb",
+	Who.MANAGER: "res://assets/models/sipp_manager.glb",
+	Who.NURSE: "res://assets/models/sipp_nurse.glb",
+	Who.ELECTRICIAN: "res://assets/models/sipp_electrician.glb",
+	Who.AUNT: "res://assets/models/sipp_aunt.glb",
+	Who.SIXTEN: "res://assets/models/sixten.glb",
+	Who.SIXTEN_SITS: "res://assets/models/sixten_sitting.glb",
+	Who.TOMAS: "res://assets/models/tomas.glb",
+	Who.TOMAS_SITS: "res://assets/models/tomas_sitting.glb",
+	Who.NEPHEW: "res://assets/models/sipp_nephew.glb",
+	Who.POLISHER: "res://assets/models/sipp_polishman.glb",
 }
 ## How the head is held in the model itself: yaw toward their left, and down.
 const HELD: Dictionary[Who, Vector2] = {
@@ -42,6 +56,11 @@ const HELD: Dictionary[Who, Vector2] = {
 	Who.AGNETA: Vector2(0.10, 0.03), Who.PUPIL: Vector2(0.09, 0.14), Who.MALIN: Vector2(-0.10, 0.08), Who.KENT_OVE: Vector2(0.06, 0.04), Who.DRAGAN: Vector2(0.05, 0.0), Who.MARITA: Vector2(-0.08, -0.03),
 	Who.MOA: Vector2(0.0, 0.10), Who.LINUS: Vector2(0.0, 0.10), Who.SARA: Vector2(0.0, 0.10), Who.JOSEF: Vector2(0.0, 0.10), Who.ERIK: Vector2(0.0, 0.10), Who.ALI: Vector2(0.0, 0.10), Who.TEACHER: Vector2(0.0, 0.03),
 	Who.MARJA: Vector2(0.05, 0.05), Who.MARJA_SITS: Vector2(0.05, 0.05),
+	Who.MALIN_SITS: Vector2(-0.10, 0.08), Who.KENT_OVE_SITS: Vector2(0.06, 0.04), Who.DRAGAN_SITS: Vector2(0.05, 0.0), Who.MARITA_SITS: Vector2(-0.08, -0.03),
+	Who.MANAGER: Vector2(-0.20, 0.09), Who.NURSE: Vector2(0.10, 0.16), Who.ELECTRICIAN: Vector2(-0.15, 0.035), Who.AUNT: Vector2(0.0, -0.12),
+	Who.SIXTEN: Vector2(0.0, 0.0), Who.SIXTEN_SITS: Vector2(0.0, 0.0),
+	Who.TOMAS: Vector2(0.0, -0.07), Who.TOMAS_SITS: Vector2(-0.09, 0.05),
+	Who.NEPHEW: Vector2(0.0, 0.0), Who.POLISHER: Vector2(0.0, 0.10),
 }
 const SIDES: Array[String] = ["L", "R"]
 const STEP := 1.0 / 120.0
@@ -122,6 +141,8 @@ var _yaw: JockeStandingView.Spring
 var _pitch: JockeStandingView.Spring
 var _tilt: JockeStandingView.Spring
 var _shrug: JockeStandingView.Spring
+## For those who walk about in a room. Null for everybody else.
+var _gait: Gait
 
 
 func _ready() -> void:
@@ -136,7 +157,9 @@ func _ready() -> void:
 	# Heavier and older is slower.
 	var pace: float = {Who.BIRGITTA: 0.85, Who.EVA: 1.25, Who.ZEB: 1.0, Who.GITTAN: 0.8, Who.ROLF: 0.72, Who.AGNETA: 0.95, Who.PUPIL: 1.3,
 			Who.MALIN: 1.35, Who.KENT_OVE: 0.75, Who.DRAGAN: 0.9, Who.MARITA: 1.2,
-			Who.MOA: 0.9, Who.LINUS: 1.5, Who.SARA: 1.2, Who.JOSEF: 0.8, Who.ERIK: 0.95, Who.ALI: 1.25, Who.TEACHER: 0.85, Who.BARBRO: 0.72, Who.MARJA: 0.75, Who.MARJA_SITS: 0.75}[who]
+			Who.MOA: 0.9, Who.LINUS: 1.5, Who.SARA: 1.2, Who.JOSEF: 0.8, Who.ERIK: 0.95, Who.ALI: 1.25, Who.TEACHER: 0.85, Who.BARBRO: 0.72, Who.MARJA: 0.75, Who.MARJA_SITS: 0.75,
+			Who.MALIN_SITS: 1.35, Who.KENT_OVE_SITS: 0.75, Who.DRAGAN_SITS: 0.9, Who.MARITA_SITS: 1.2,
+			Who.MANAGER: 1.2, Who.NURSE: 0.8, Who.ELECTRICIAN: 0.7, Who.AUNT: 0.85, Who.SIXTEN: 0.72, Who.SIXTEN_SITS: 0.72, Who.TOMAS: 0.7, Who.TOMAS_SITS: 0.7, Who.NEPHEW: 1.0, Who.POLISHER: 0.8}[who]
 	_sway = _spring(0.65 * pace, 0.72, 0.010)
 	_lean = _spring(0.70 * pace, 0.78)
 	_roll = _spring(0.70 * pace, 0.66)
@@ -210,6 +233,13 @@ func is_talking() -> bool:
 	return _talking
 
 
+## How they get about, made the first time it is asked for. They have to be in the tree, and standing.
+func gait() -> Gait:
+	if _gait == null:
+		_gait = Gait.new(self)
+	return _gait
+
+
 ## Where the voice comes from.
 func mouth() -> Vector3:
 	var head: Node3D = _parts.get("Head") as Node3D
@@ -255,6 +285,8 @@ func _process(delta: float) -> void:
 		if _next_act <= 0.0:
 			_act()
 	_work(delta)
+	if _gait != null:
+		_gait.process(delta)
 	_aim()
 	# Springs are stepped in small even slices, so they move the same at any frame rate.
 	_left_over += delta
@@ -491,7 +523,7 @@ func _pose() -> void:
 		hips.x = _sway.value + sin(_clock * 0.57 + float(who)) * 0.0025
 		var over: float = asin(clampf(hips.x / HIP_HEIGHT, -0.1, 0.1))
 		_parts["Legs"].transform = Transform3D(Basis(Vector3.BACK, -over), _rest["Legs"])
-		hips.y = -HIP_HEIGHT * (1.0 - cos(over))
+		hips.y = -HIP_HEIGHT * (1.0 - cos(over)) - (_gait.sinks() if _gait != null else 0.0)
 	var torso := Transform3D(Basis(Vector3.UP, _twist.value) * Basis(Vector3.RIGHT, _lean.value + breath * 0.004)
 			* Basis(Vector3.BACK, _roll.value), _rest["Torso"] + hips)
 	_parts["Torso"].transform = torso
@@ -502,6 +534,8 @@ func _pose() -> void:
 			* Basis(Vector3.BACK, _tilt.value - _roll.value), _rest["Head"])
 	for side: String in SIDES:
 		_pose_arm(side, from_rest, breath)
+	if _gait != null:
+		_gait.pose()
 
 
 func _pose_arm(side: String, from_rest: Transform3D, breath: float) -> void:

@@ -1,0 +1,485 @@
+{
+	"first": {
+		"year": 2009,
+		"month": 2,
+		"day": 10
+	},
+	"begins": "09:00",
+	"begins_late": {
+		"malin": "10:00"
+	},
+	"last": "15:00",
+	"son": "14:00",
+	"most": 4,
+	"half": 30,
+	"book": {
+		"all": "Inger Stavling, the three homes, {month}",
+		"some": "Inger Stavling, {places}, {month}"
+	},
+	"plain": {
+		"numbers": "The things in the other two homes have numbers in 192.168.10 typed in, and look for the router on 192.168.10.1. At Sippbacken you chose other numbers, so the paper starts with 192.168.10 instead of yours.",
+		"lends": "The computers in the other two homes ask the router for their numbers. At Sippbacken your router lends none, so the paper starts with a router that lends 100 to 200.",
+		"visitors": "At Sippbacken the visitors' internet doesn't go through a port of its own, so the paper starts with port 6 of the switch.",
+		"router": "At Sippbacken you did it without the router from the car, so the paper starts with how it is done with that one."
+	},
+	"lines": {
+		"visitors_port": {
+			"before": "Visitors have a network of their own, in ",
+			"value": "{port}",
+			"after": " of the router.",
+			"same": "{who} puts the visitors' cable in {port} of the router, at every home.",
+			"look": "{who} looks for a free port on the router at each home, and puts the visitors' cable there.",
+			"leave": "{who} makes no network for visitors. Their box stays on the home's network."
+		},
+		"lift_shut": {
+			"before": "The lift firm ",
+			"value": "isn't let in",
+			"after": ".",
+			"same": "{who} lets no lift firm in at any home.",
+			"look": "{who} looks for a lift at each home, and lets the lift firm in if there is one.",
+			"leave": "{who} lets no lift firm in."
+		}
+	},
+	"you": {
+		"outside": {
+			"same": "You type {wan} into the router at every home.",
+			"look": "You read the number on the fibre box at each home, and type in that one.",
+			"leave": "You leave the internet side of the router alone. On a new router it is empty."
+		},
+		"inside": {
+			"same": "You set the router to {net}, and to lend {first} to {last}, at every home.",
+			"look": "You set the router to {net}, and to lend only addresses that aren't in use there.",
+			"leave": "You leave this alone. A new router is on 192.168.1, and lends 100 to 150."
+		},
+		"visitors": {
+			"same": "You put port {hole} of the switch in network {tag}, at every home.",
+			"look": "You find the port of the visitors' box at each home, and put it in network {tag}.",
+			"leave": "You make no network for visitors. Their box stays on the home's network."
+		},
+		"visitors_port": {
+			"same": "You put the visitors' cable in {port} of the router, at every home.",
+			"look": "You look for a free port on the router at each home, and put the visitors' cable there.",
+			"leave": "You make no network for visitors. Their box stays on the home's network."
+		},
+		"apart": {
+			"same": "You shut the way between visitors and the home's computers, everywhere.",
+			"look": "You ask the manager of each home what visitors should get to, and do that.",
+			"leave": "You shut nothing. In a new router every network gets to every other."
+		},
+		"alarm": {
+			"same": "You let the alarm centre in to {net}.{alarm} at every home.",
+			"look": "You read the number on the alarm box at each home, and let them in there.",
+			"leave": "You let no alarm centre in."
+		},
+		"lift": {
+			"same": "You let the lift firm in to {net}.{lift} at every home.",
+			"look": "You look for a lift at each home, and let the lift firm in if there is one.",
+			"leave": "You let no lift firm in."
+		},
+		"lift_shut": {
+			"same": "You let no lift firm in at any home.",
+			"look": "You look for a lift at each home, and let the lift firm in if there is one.",
+			"leave": "You let no lift firm in."
+		}
+	},
+	"voices": {
+		"kent_ove": {
+			"nothing": "Every line was crossed out, so I didn't open a single box.",
+			"all_in": "I did what it says on the paper, from the top to the bottom.",
+			"went_in": "Lines {lines} are done as it says.",
+			"went_in_one": "Line {lines} is done as it says.",
+			"gone": "What you've crossed out since last time I have taken away.",
+			"look_inside_moved": "The {thing} has {number} typed in. The router would have lent that one out to somebody else, so here it lends from {first}.",
+			"look_visitors": "I followed the cable from the visitors' box. It ends in port {hole} of the switch, so that's the port I put in network {tag}.",
+			"look_visitors_moved": "The switch is an old S8, and an S8 only has one network in it. {port} on the router was free, so the visitors' cable sits there now. They have a network of their own.",
+			"look_visitors_router": "The visitors' box had no cable at all. I put one in, to {port} on the router, and gave that a network of its own.",
+			"look_visitors_port": "{port} on the router was free, so the visitors' cable sits there now, with a network of its own.",
+			"look_apart_open": "I asked the manager. Those who visit want to print their photographs, and she wants them to be able to. So nothing is shut.",
+			"no_visitors": "There's no network for visitors here, so there was nothing to shut.",
+			"look_alarm": "There's a sticker on the alarm box with {value} on it. That's the number I let the alarm centre in to.",
+			"look_lift_none": "There's no lift. There's no upstairs either.",
+			"refused_switch": "Line {line} can't be done here. The switch is an old S8, and there is nothing in it to set. I've left it alone.",
+			"refused_off": "Line {line} can't be done. The router won't take {value}, because it has no network with that number in it. I've left it alone.",
+			"refused": "Line {line} can't be done. The router answers: {text} I've left it alone.",
+			"time": "I got as far as line {line}. After {hours} the manager stood in the door with her coat on. I pack up when I'm asked to.",
+			"tried": "Then I tried the one furthest away, and after that the rest.",
+			"tried_so_far": "What I got done works. I tried it.",
+			"tried_works": "Then I tried the one furthest away. That one works, and so do the rest.",
+			"saw_net_empty": "No computer gets out on the internet. There is nothing typed in on the internet side of the router.",
+			"saw_net_wrong": "No computer gets out on the internet. The router has {value}. The sticker on the fibre box has another number.",
+			"saw_net": "The {thing} doesn't get out on the internet.",
+			"saw_medicine_apart": "The office doesn't get the medicine list. The office computer is on {from}, and the medicine computer on {to}.",
+			"saw_medicine": "The office doesn't get the medicine list.",
+			"saw_medicine_two": "The office doesn't get the medicine list. The medicine computer and the {thing} have the same number, {value}. Two subscribers, one number.",
+			"saw_print_two": "The printer stays quiet. It has the same number as the {thing}, {value}.",
+			"saw_print_apart": "The printer stays quiet. It has {to}, and the office has {from}.",
+			"saw_print": "The printer stays quiet when the office prints.",
+			"saw_alarm_other": "I called the alarm centre and they tried. They came to the {thing} instead. That's where the router sends them.",
+			"saw_alarm_none": "I called the alarm centre and they tried. They're not let in. There's no line about them in the router.",
+			"saw_alarm": "I called the alarm centre and they tried. They don't get to the alarm box.",
+			"saw_phone": "The visitors' wireless is there, but it leads nowhere. The manager tried it with her own telephone.",
+			"saw_phone_either": "The visitors' wireless leads nowhere either.",
+			"saw_apart": "The manager tried the visitors' wireless with her own telephone, and got in to the {thing}. A visitor shouldn't.",
+			"saw_nobody": "I asked the lift firm to try as well. There's no lift here, and they got in to the {thing} all the same.",
+			"saw_nobody_other": "Anybody on the internet gets in to the {thing}. Nobody should.",
+			"saw_nobody_alarm": "The alarm centre gets in to the {thing} too. They have no business there.",
+			"by_hand": "I did what was left by hand, one box at a time. It works."
+		},
+		"dragan": {
+			"nothing": "Every line was crossed out. I did not touch anything.",
+			"all_in": "I have done all of it, the way it is written.",
+			"went_in": "Lines {lines} are done the way they are written.",
+			"went_in_one": "Line {lines} is done the way it is written.",
+			"gone": "I have removed what you crossed out after the last time.",
+			"look_inside_moved": "The {thing} has {number} typed in. The router must not lend that number to another machine, so here it lends from {first}.",
+			"look_visitors": "The visitors' box is in port {hole} of the switch. I have put that port in network {tag}.",
+			"look_visitors_moved": "The switch is an old S8. It can only hold one network. {port} on the router was free, so I moved the visitors' cable to it. Now they are by themselves.",
+			"look_visitors_router": "The visitors' box had no cable. I have put one from it to {port} on the router. That is a network of its own now.",
+			"look_visitors_port": "{port} on the router was free. I have moved the visitors' cable to it, and made a network of its own there.",
+			"look_apart_open": "I asked the manager. Visitors print their photos here, and she wants to keep that. So I have shut nothing between them and the computers.",
+			"no_visitors": "There is no network for visitors here, so there was nothing to shut.",
+			"look_alarm": "The sticker on the alarm box says {value}. I have let the alarm centre in to that number.",
+			"look_lift_none": "I asked for the lift. They laughed. The house has one floor.",
+			"refused_switch": "Line {line} was not possible. The switch is an old S8, and it has no settings. Nothing is changed there.",
+			"refused_off": "Line {line} was not possible. The router does not accept {value}, because it has no network with that number in it. Nothing is changed there.",
+			"refused": "Line {line} was not possible. The router said: {text} Nothing is changed there.",
+			"time": "I came to line {line}. After {hours} they needed the office again. They were polite about it.",
+			"tried": "Before I left I tried everything together with the one who works tonight.",
+			"tried_so_far": "What is done works. I have tried it.",
+			"tried_works": "I tried everything together with the one who works tonight, and it works.",
+			"saw_net_empty": "No computer has internet. The internet side of the router is empty.",
+			"saw_net_wrong": "No computer has internet. The router has {value}, and on the fibre box there is another number.",
+			"saw_net": "The {thing} has no internet.",
+			"saw_medicine_apart": "The office does not reach the medicine list. The office computer has {from}, and the medicine computer has {to}. This one must be done first.",
+			"saw_medicine": "The office does not reach the medicine list. This one must be done first.",
+			"saw_medicine_two": "The office does not reach the medicine list. The medicine computer and the {thing} both have {value}. This one must be done first.",
+			"saw_print_two": "The office cannot print. The printer and the {thing} both have {value}.",
+			"saw_print_apart": "The office cannot print. The printer has {to}, and the office has {from}.",
+			"saw_print": "The office cannot print.",
+			"saw_alarm_other": "I called the alarm centre, and they tried. They were sent to the {thing}. The router does that.",
+			"saw_alarm_none": "I called the alarm centre, and they tried. The router does not let them in. Nothing in it says that it should.",
+			"saw_alarm": "I called the alarm centre, and they tried. They do not reach the alarm box.",
+			"saw_phone": "On the visitors' wireless my phone has no internet.",
+			"saw_phone_either": "On the visitors' wireless my phone has no internet either.",
+			"saw_apart": "On the visitors' wireless my phone reached the {thing}. For a visitor that must not be possible.",
+			"saw_nobody": "I also called the lift firm. There is no lift here, but they reached the {thing}.",
+			"saw_nobody_other": "From the internet anybody can reach the {thing}. That must not be possible.",
+			"saw_nobody_alarm": "The alarm centre can also reach the {thing}. That is not for them.",
+			"by_hand": "I have done the rest by hand. It works."
+		},
+		"marita": {
+			"nothing": "Every line was crossed out, so I had a coffee and came back.",
+			"all_in": "All of it is in, just as you wrote it.",
+			"went_in": "Lines {lines} are in, just as you wrote them.",
+			"went_in_one": "Line {lines} is in, just as you wrote it.",
+			"gone": "What you'd crossed out since last time is gone.",
+			"look_inside_moved": "The {thing} has {number} typed in, and the router was about to give that to somebody else. So here it lends from {first}.",
+			"look_visitors": "Here the visitors' box is in port {hole} of the switch. That's the one I put in network {tag}.",
+			"look_visitors_moved": "The switch is an old S8 with one network and no more. {port} on the router was free, so I moved the visitors' cable there. Now they've got their own.",
+			"look_visitors_router": "Nobody had plugged in the visitors' box. I put a cable from it to {port} on the router, and they've got a network of their own there.",
+			"look_visitors_port": "{port} on the router was free, so I moved the visitors' cable there. They've got a network of their own on it.",
+			"look_apart_open": "You wanted me to ask the manager, so I did. She lets visitors print their photos and means to go on with it. I've shut nothing.",
+			"no_visitors": "There's no network for visitors here, so there was nothing to shut.",
+			"look_alarm": "It says {value} on the alarm box. I let the alarm centre in to that.",
+			"look_lift_none": "No lift. I walked round the house twice, and it's all on the ground floor.",
+			"refused_switch": "Line {line} didn't go in. The switch is an old S8, and there's no page to open for it. It's as it was.",
+			"refused_off": "Line {line} didn't go in. The router says no to {value}, because it has no network with that number in it. It's as it was.",
+			"refused": "Line {line} didn't go in. This is what the router said: {text} It's as it was.",
+			"time": "I got to line {line}. They'd lent me the office for {hours}, and the manager had somebody waiting. I'd have thrown me out as well.",
+			"tried": "I tried everything before I left. This is what doesn't work.",
+			"tried_so_far": "I tried what I'd got done, and it works.",
+			"tried_works": "I tried everything before I left. It works, and nobody stood in the doorway.",
+			"saw_net_empty": "Nobody has any internet. There's nothing written on the internet side of the router.",
+			"saw_net_wrong": "Nobody has any internet. It says {value} in the router, and another number on the fibre box.",
+			"saw_net": "The {thing} has no internet.",
+			"saw_medicine_apart": "The office can't get at the medicine list. The office computer says {from}, and the medicine computer says {to}.",
+			"saw_medicine": "The office can't get at the medicine list.",
+			"saw_medicine_two": "The office can't get at the medicine list. The medicine computer and the {thing} both say {value}.",
+			"saw_print_two": "I tried to print, and stood there waiting. The printer and the {thing} both say {value}.",
+			"saw_print_apart": "I tried to print, and stood there waiting. The printer says {to}, and the office says {from}.",
+			"saw_print": "I tried to print, and stood there waiting.",
+			"saw_alarm_other": "I got the alarm centre on the phone and had them try. They ended up at the {thing}, because that's where the router sends them.",
+			"saw_alarm_none": "I got the alarm centre on the phone and had them try. They didn't get in. There's nothing about them in the router.",
+			"saw_alarm": "I got the alarm centre on the phone and had them try. They didn't get to the alarm box.",
+			"saw_phone": "There's no internet in the visitors' wireless. I tried it with my phone.",
+			"saw_phone_either": "There's none in the visitors' wireless either.",
+			"saw_apart": "I went on to the visitors' wireless with my phone and got straight in to the {thing}. A visitor shouldn't.",
+			"saw_nobody": "I had the lift firm try too. They haven't got a lift here, but they got in to the {thing}.",
+			"saw_nobody_other": "Anybody on the internet can get in to the {thing}. Nobody should.",
+			"saw_nobody_alarm": "The alarm centre gets in to the {thing} as well, and it's none of their business.",
+			"by_hand": "I did what was left by hand, so that it would get done. It works."
+		},
+		"you": {
+			"nothing": "Every line is crossed out, so nothing was touched.",
+			"all_in": "Everything on the paper went in.",
+			"went_in": "Lines {lines} went in.",
+			"went_in_one": "Line {lines} went in.",
+			"gone": "What was crossed out since the last time is removed.",
+			"look_inside_moved": "The {thing} has {number} typed in. At Sippbacken the router lends that number out, so here it lends from {first}.",
+			"look_visitors": "The visitors' box sits in port {hole} of the switch, so that port is in network {tag}.",
+			"look_visitors_moved": "The switch is an old S8 and holds one network. {port} was free on the router, so the visitors' cable goes there now. They have a network of their own.",
+			"look_visitors_router": "The visitors' box had no cable. It has one now, to {port} on the router, with a network of its own.",
+			"look_visitors_port": "{port} was free on the router, so the visitors' cable goes there now, with a network of its own.",
+			"look_apart_open": "The manager wants visitors to be able to print their photos, so the way to the home's computers is open.",
+			"no_visitors": "There is no network for visitors here, so there was nothing to shut.",
+			"look_alarm": "The sticker on the alarm box says {value}. The alarm centre is let in to that.",
+			"look_lift_none": "There is no lift. Everybody lives on the ground floor.",
+			"refused_switch": "Line {line} stopped at the switch. It is an old S8 and has no settings. It is as it was.",
+			"refused_off": "Line {line} stopped. The router doesn't take {value}, since it has no network with that number in it. It is as it was.",
+			"refused": "Line {line} stopped. The router said: {text} It is as it was.",
+			"time": "Got as far as line {line}. After {hours} they wanted their office back.",
+			"tried": "Tried everything before leaving. This doesn't work.",
+			"tried_so_far": "What there was time for works.",
+			"tried_works": "Tried everything before leaving, and it works.",
+			"saw_net_empty": "The computers have no internet. The internet side of the router is empty.",
+			"saw_net_wrong": "The computers have no internet. The router has {value}, and the sticker on the fibre box says something else.",
+			"saw_net": "The {thing} has no internet.",
+			"saw_medicine_apart": "The office can't open the medicine list. The office computer has {from}, and the medicine computer has {to}.",
+			"saw_medicine": "The office can't open the medicine list.",
+			"saw_medicine_two": "The office can't open the medicine list. The medicine computer and the {thing} both have {value}.",
+			"saw_print_two": "Nothing comes out of the printer. It has the same number as the {thing}, {value}.",
+			"saw_print_apart": "Nothing comes out of the printer. It has {to}, and the office has {from}.",
+			"saw_print": "Nothing comes out of the printer.",
+			"saw_alarm_other": "The alarm centre tried, and didn't get in. The router sends them to the {thing}.",
+			"saw_alarm_none": "The alarm centre tried, and didn't get in. Nothing in the router lets them.",
+			"saw_alarm": "The alarm centre tried, and didn't get in to the alarm box.",
+			"saw_phone": "A phone gets no internet on the visitors' wireless.",
+			"saw_phone_either": "A phone gets no internet on the visitors' wireless either.",
+			"saw_apart": "A phone on the visitors' wireless gets in to the {thing}. Visitors shouldn't be able to.",
+			"saw_nobody": "The lift firm tried too. There is no lift here, but they get in to the {thing}.",
+			"saw_nobody_other": "From the internet anybody gets in to the {thing}. Nobody should.",
+			"saw_nobody_alarm": "The alarm centre gets in to the {thing} as well, and that isn't for them.",
+			"by_hand": "Jocke has done what was left here by hand. It works."
+		}
+	},
+	"calendar": {
+		"first": "the other two homes, from nine in the morning",
+		"again": "what is left to do in the other two homes"
+	},
+	"plan": {
+		"corridor": "the day room and the corridor",
+		"old": {
+			"look": "switch",
+			"closed": true,
+			"room": "office",
+			"name": "the old S8 switch",
+			"says": "A Tallnet S8, without the V. It was here before you came. All eight ports are one network, and it has no settings.",
+			"at": {
+				"box": [
+					1130,
+					130,
+					336,
+					62
+				],
+				"label": [
+					1136,
+					118
+				]
+			}
+		},
+		"says": {
+			"ha_office": "The manager's computer. {typed}",
+			"ha_day": "Cards, mostly. {typed}",
+			"ha_print": "{typed}",
+			"ha_medicine": "The medicine list. {typed} The office reads the list on port 8080.",
+			"ha_alarm": "Smoke and doors. {typed} The alarm centre comes in to it on port 5200.",
+			"ha_lift": "Two floors. {typed}"
+		},
+		"typed": "{ip} is typed in.",
+		"asks": "It asks the router for its number.",
+		"office": {
+			"rooms": {
+				"office": [
+					706,
+					84,
+					800,
+					400
+				],
+				"day": [
+					706,
+					504,
+					800,
+					344
+				]
+			},
+			"things": {
+				"ha_office": {
+					"at": {
+						"box": [
+							770,
+							140,
+							92,
+							66
+						],
+						"label": [
+							878,
+							164
+						]
+					}
+				},
+				"ha_print": {
+					"at": {
+						"box": [
+							1220,
+							146,
+							84,
+							56
+						],
+						"label": [
+							1320,
+							170
+						]
+					}
+				},
+				"ha_old": {
+					"at": {
+						"box": [
+							740,
+							262,
+							336,
+							62
+						],
+						"label": [
+							746,
+							250
+						]
+					}
+				},
+				"ha_medicine": {
+					"at": {
+						"box": [
+							770,
+							560,
+							92,
+							66
+						],
+						"label": [
+							878,
+							584
+						]
+					}
+				},
+				"ha_day": {
+					"at": {
+						"box": [
+							1204,
+							560,
+							92,
+							66
+						],
+						"label": [
+							1312,
+							584
+						]
+					}
+				},
+				"ha_air": {
+					"at": {
+						"box": [
+							770,
+							712,
+							330,
+							100
+						],
+						"label": [
+							776,
+							700
+						]
+					}
+				},
+				"ha_phone": {
+					"at": {
+						"box": [
+							1240,
+							712,
+							40,
+							64
+						],
+						"label": [
+							1296,
+							738
+						]
+					}
+				}
+			},
+			"box": {
+				"room": "office",
+				"at": {
+					"box": [
+						940,
+						366,
+						330,
+						100
+					],
+					"label": [
+						946,
+						354
+					]
+				}
+			},
+			"switch": {
+				"room": "office",
+				"at": {
+					"box": [
+						1130,
+						262,
+						336,
+						62
+					],
+					"label": [
+						1136,
+						250
+					]
+				}
+			}
+		}
+	},
+	"inger": {"who": "manager", "text": "You can have both offices on {date}, from nine in the morning."},
+	"room": {
+		"clock": "It's {clock}.",
+		"alone": {
+			"intro": "The other two homes should get what Sippbacken has. Write down how you did it there, and take the paper with you.",
+			"next": "Paper {version} is written out. Go to a home with it: the buttons are to the right. You can also change a line and write it out again.",
+			"send": "Go there with paper {version}",
+			"send_to": "Go to {place}",
+			"back_of_it": "On the back of the paper, in your own handwriting",
+			"again": "Read what you wrote there",
+			"had_it": "You have been here with paper {version}. Change a line on it first.",
+			"go": "Go there without the paper",
+			"mend": "Go there and mend it by hand"
+		},
+		"alone_card": {
+			"write": "Choose what you do with each line, and write it out.",
+			"send": "Go to a home with paper {version}.",
+			"say": "I've never been to those homes. When you have been to one, there's a list beside its drawing. Click Why? by a cross to see what is wrong."
+		},
+		"hang": "Hang it on the wall",
+		"carried": "Click the wall beside the hooks to hang it there. Right click puts it back on the desk.",
+		"hang_here": "Hang the paper here",
+		"holding": "Holding the paper",
+		"back": "Right click puts it back on the desk.",
+		"mark_hang": "hang it here",
+		"mark_paper": "the paper",
+		"hung": "The paper hangs beside the hooks. Whoever goes to one of the homes can read it there."
+	},
+	"card": {
+		"ours": {
+			"begins": "{work}, so {who} goes to the other two homes. {who} has nothing to go by there but what you write.",
+			"goes": "{who} does what it says on the paper and nothing else.",
+			"send": "Send {who} to {places} with the paper.",
+			"task": "Send {who} to {places}",
+			"read": "{who} has been there with paper {version}, and something doesn't hold."
+		},
+		"alone": {
+			"begins": "I'm at work, and nobody else can go there in the daytime. So you do all three yourself. Write it down first, or you'll have to work it out again in each house.",
+			"goes": "What you look up there takes half an hour of your own day each time.",
+			"send": "Drive to {places} with the paper.",
+			"task": "Drive to {places}",
+			"read": "You've been there with paper {version}, and something doesn't hold."
+		},
+		"work": {
+			"zeb": "I'm at work and Zeb is at school",
+			"none": "I'm at work"
+		}
+	}
+}

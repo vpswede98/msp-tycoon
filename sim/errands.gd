@@ -199,11 +199,11 @@ static func new_day(sim: NetworkSim) -> Array[Dictionary]:
 		var facts: Dictionary = info(str(one["id"]))
 		if facts.has("lost_after") and sim.firm.day >= lost_day(one):
 			_lose(sim, one)
-			out.append({"type": "errand_lost", "day": sim.firm.day, "errand": one["id"], "needs_player": true})
+			out.append({"type": "errand_lost", "day": sim.firm.day, "errand": one["id"], "needs_player": str(one["id"]) != PerDoor.ID})  # that is told when there is something else to come in for
 		elif facts.has("lost_after") and not bool(one["warned"]) and sim.firm.day >= warn_day(one):
 			one["warned"] = true
 			out.append({"type": "errand_warned", "day": sim.firm.day, "errand": one["id"], "needs_player": true})
-	if keeps_us(sim.firm):
+	if keeps_us(sim.firm) and not sim.firm.has_seen(left_key(sim.firm)):
 		out.append({"type": "errands_wait", "day": sim.firm.day, "needs_player": true})
 	return out
 
@@ -288,6 +288,8 @@ static func works(sim: NetworkSim, id: String) -> bool:
 			return bool(tomas_gets_in(sim)["ok"])
 		"school":
 			return sim.firm.school.stage == SchoolJob.OVER
+		PerDoor.ID:
+			return bool(PerDoor.gets_in(sim)["ok"])
 	return false
 
 
@@ -356,6 +358,11 @@ static func pay_for(sim: NetworkSim, id: String) -> int:
 static func is_done_today(state: Dictionary, id: String) -> bool:
 	return ((state["firm"].get("errands", {}) as Dictionary).get("papers", []) as Array).any(func(one: Dictionary) -> bool:
 		return str(one["id"]) == id and str(one["state"]) == DONE and int(one["done_day"]) == int(state["firm"]["day"]))
+
+
+## Per got in today, and that was the last of the papers to be done.
+static func is_per_just_done(state: Dictionary) -> bool:
+	return is_done_today(state, PerDoor.ID)
 
 
 ## Tomas's new way in is what was done last, today. After another customer nobody comes back to it.
@@ -485,7 +492,16 @@ static func port() -> int:
 
 
 static func answer(_sim: NetworkSim, id: String, line: String) -> String:
-	return str((((info(id)["phone"] as Dictionary)["lines"] as Dictionary)[line] as Dictionary)["answer"]).format({"port": port()} if info(id).has("door") else {})
+	return str((((info(id)["phone"] as Dictionary)["lines"] as Dictionary)[line] as Dictionary)["answer"]).format(door_values(id))
+
+
+## What an answer can name of the way in they want, with whole numbers.
+static func door_values(id: String) -> Dictionary:
+	var out: Dictionary = {}
+	var wanted: Dictionary = info(id).get("door", {})
+	for key: String in wanted:
+		out[key] = int(wanted[key]) if wanted[key] is float else wanted[key]
+	return out
 
 
 # ---------------------------------------------------------------------------
@@ -502,17 +518,23 @@ static func money(firm: Firm) -> Array[Dictionary]:
 	return out
 
 
-## Something on the hooks waits for the player tomorrow. The school's own paper has its own days, and a paper that somebody of ours has taken
+## Something on the hooks waits for the player tomorrow. The school's own paper has its own days, and so has Per's, and a paper that somebody of ours has taken
 ## is theirs until they have been there. Nor does one that a planned night takes care of. The calendar and the morning both ask here.
 static func waits_for_us(firm: Firm) -> bool:
 	return firm.errands.open_papers().any(func(one: Dictionary) -> bool:
-		return str(one["id"]) != "school" and CareWork.taken(firm, one).is_empty() and not UpdatePlan.covers(firm, str(one["id"])))
+		return not str(one["id"]) in ["school", PerDoor.ID] and CareWork.taken(firm, one).is_empty() and not UpdatePlan.covers(firm, str(one["id"])))
 
 
 ## True while the papers keep the days from passing. The first ones do until one of them is done, and what is left of them can hang for as long
 ## as the player likes. The autumn goes no further before its papers are done, so those do for as long as one waits for us.
 static func keeps_us(firm: Firm) -> bool:
 	return firm.errands.is_first_choice() or (firm.care.is_on() and waits_for_us(firm))
+
+
+## What Firm.note_left() is given when these papers are left for another evening. Whoever leaves the same ones twice is not brought back to them evening
+## after evening.
+static func left_key(firm: Firm) -> String:
+	return "%spapers_%d" % [Firm.LEFT, ",".join(firm.errands.open_papers().map(func(one: Dictionary) -> String: return str(one["id"]))).hash()]
 
 
 static func waiting(firm: Firm) -> Array[Dictionary]:
@@ -522,12 +544,14 @@ static func waiting(firm: Firm) -> Array[Dictionary]:
 		if is_open() and firm.mill.sent_on >= 0:
 			out.append({"day": OutWork.open_day_from(firm, firm.day + 1), "text": str(file()["calendar"]["errands"])})
 		return out
-	if keeps_us(firm):
+	if keeps_us(firm) and not firm.has_seen(left_key(firm)):
 		out.append({"day": firm.day + 1, "text": str(file()["calendar"]["wait"]), "told": true})
 	# The day somebody else does it stands on the paper, so the calendar never jumps past the evening before it.
 	for one: Dictionary in errands.open_papers():
 		if info(str(one["id"])).has("lost_after"):
 			out.append({"day": lost_day(one) if bool(one["warned"]) else warn_day(one), "text": str((info(str(one["id"]))["calendar"] as Dictionary)["lost" if bool(one["warned"]) else "last"]), "told": true})
+			if str(one["id"]) == PerDoor.ID and bool(one["warned"]):
+				out[-1]["then"] = -1  # the meeting is no evening of ours
 	return out
 
 
@@ -553,7 +577,11 @@ static func snapshot(sim: NetworkSim) -> Dictionary:
 		entry["over"] = str(facts.get("lost" if str(one["state"]) == LOST else "done", "")) if str(one["state"]) != OPEN else ""
 		if Care.papers().has(str(one["id"])):
 			entry["text"] = str(entry["text"]).format(CareTalk.values(sim))
+		elif str(one["id"]) == PerDoor.ID:
+			entry["text"] = str(entry["text"]).format({"meeting": PerDoor.meeting(one)})
 		(out["papers"] as Array).append(entry)
 	if not errands.paper("tomas").is_empty() and str(errands.paper("tomas")["state"]) == OPEN:
 		out["tomas"] = tomas_gets_in(sim)
+	if str(errands.paper(PerDoor.ID).get("state", "")) == OPEN:
+		out["per"] = PerDoor.gets_in(sim)
 	return out

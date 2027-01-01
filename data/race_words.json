@@ -1,0 +1,439 @@
+{
+	"calendar": {
+		"order": "the cable for Micke's race has to be ordered",
+		"race": "Micke's race, at the gravel pit",
+		"monday": "the Monday after the race"
+	},
+	"book": "Vrångbo MK, race day",
+	"book_less": "Vrångbo MK, race day, less {cost} kr for the cable",
+	"big": {
+		"k24": "Tallnet K24 in the caravan",
+		"s24v": "Tallnet S24V in the caravan"
+	},
+	"works": {
+		"times": "the timing box at the finish line",
+		"sheet": "the big screen",
+		"page": "the club's page",
+		"cards": "the card machine in the kiosk"
+	},
+	"spots": {
+		"hut": "the club's hut",
+		"caravan": "the caravan",
+		"sheet": "the horse box",
+		"finish": "the finish line",
+		"kiosk": "the kiosk"
+	},
+	"heats": [
+		{
+			"name": "heat one",
+			"winner": "Sonja Ek",
+			"time": "0:46.2"
+		},
+		{
+			"name": "heat two",
+			"winner": "Tompa Grahn",
+			"time": "0:45.1"
+		},
+		{
+			"name": "heat three",
+			"winner": "Bengan",
+			"time": "0:47.8"
+		},
+		{
+			"name": "the final",
+			"winner": "Sonja Ek",
+			"time": "0:44.7"
+		}
+	],
+	"people": {
+		"micke": {
+			"name": "Micke",
+			"says": {
+				"morning": [
+					"you came. good. bengan has walked round the track twice already.",
+					"this is what i need. my laptop is in the caravan, and it has to hear the timing box at the finish line. the computer in the horse box has to hear my laptop. that's the big screen.",
+					"the internet is in the hut up on the slope. my laptop needs it for the club's page, and lasse needs it for his card machine.",
+					"there are three small switches from work, one in the caravan, one at the finish line and one in the kiosk. the cable is by the caravan."
+				],
+				"morning_again": [
+					"the timing box, my laptop, the big screen and lasse's card machine. when all four work i can start them."
+				],
+				"ready": [
+					"i rolled over the line with the engine off, and it's up there. my own time. it's a terrible time.",
+					"do we start?"
+				],
+				"heats": [
+					"did you see that? the time was on the screen before he'd got his foot off the pedal."
+				],
+				"crushed": [
+					"something's stopped. nobody has won anything until it's going again."
+				],
+				"storm": [
+					"everything went at the same time. the clock, the screen and the card machine. my laptop says no answer from anybody.",
+					"i haven't touched anything. i've been standing here with the megaphone the whole time."
+				],
+				"mended": [
+					"we do heat three once more. bengan says he wasn't ready anyway."
+				],
+				"break": [
+					"one thing. in the final they drive as if there was no monday. last year one of them came out through the rope by the third corner.",
+					"there are two cables to the finish line now. can't we have both? if one gets run over?"
+				],
+				"break_plain": [
+					"everybody has had a sausage. do we drive the final?"
+				],
+				"break_ready": [
+					"both of them in, and it still works. do we drive the final?"
+				],
+				"final": [
+					"shh. it's the final."
+				],
+				"stopped": [
+					"something's stopped. they're waiting in their cars, and everybody's looking at me."
+				],
+				"evening": [
+					"one winner. one. nobody has shouted at me all day.",
+					"it's on the page already. i'm going to sit in the caravan for a while and look at it."
+				]
+			},
+			"begin": {
+				"morning": "It works. You can start them.",
+				"break": "You can start the final."
+			}
+		},
+		"bengan": {
+			"name": "Bengan",
+			"says": {
+				"morning": [
+					"Mind the third corner. I rolled there last year, and the year before that."
+				],
+				"heats": [
+					"You can stand there if you like. They hardly ever come this far."
+				],
+				"storm": [
+					"Me? I've been tidying. There was an end of a cable lying in the grass by the kiosk, right where people walk. I plugged it in so nobody would trip over it."
+				],
+				"mended": [
+					"Was that me?"
+				],
+				"break": [
+					"It was only the one end. The hole was empty."
+				],
+				"evening": [
+					"Did you get the roll? I hope somebody got the roll."
+				]
+			}
+		},
+		"lasse": {
+			"name": "Lasse",
+			"says": {
+				"morning": [
+					"The card machine is from the bank, and it's on loan until Tuesday. It has to have a network cable, they said. If it doesn't get one we take cash, as we always have."
+				],
+				"heats": [
+					"It takes cards. A man bought one sausage with a card. Eighteen kronor. I've written it down on paper as well."
+				],
+				"crushed": [
+					"Your cable's flat out there, if that means anything to you."
+				],
+				"storm": [
+					"The card machine says no contact. It worked when Bengan was in here for a coffee, and then he bent down to something under the table and it stopped."
+				],
+				"mended": [
+					"It takes cards again. I've got the last six on paper."
+				],
+				"break": [
+					"Eleven coffees before noon. That's a record."
+				],
+				"final": [
+					"I've got the times on paper as well. You never know."
+				],
+				"stopped": [
+					"We've got the paper as well."
+				],
+				"evening": [
+					"The notes first, and then it's coins. I count it twice, that's how I do it.",
+					"And there's cake left. Take it. My wife says I'm not to bring it home."
+				],
+				"evening_bought": [
+					"It's {kr} kronor for you, and not {all}. Micke had to buy the cable himself, and that was {cost} out of the same tin. I've got the receipt here."
+				],
+				"evening_paid": [
+					"The tin balances. It has never done that before."
+				]
+			}
+		},
+		"zeb": {
+			"name": "Zeb",
+			"says": {
+				"morning": [
+					"i've made a list of what can go wrong here. there are fourteen things on it.",
+					"the timing box stands on the bench by the pole on this side. the switch is beside it."
+				],
+				"heats": [
+					"fourteen things to keep an eye on, and right now there's nothing wrong with any of them."
+				],
+				"crushed": [
+					"number three on the list. cable where the cars come out."
+				],
+				"storm": [
+					"it all went in the same second. it wasn't one thing and then the next. and the lamps on this switch flash all at once, every one of them.",
+					"what was left on the drum i laid over to the kiosk, in case we have to move the box. one end is in the switch here. the other end was just lying in the grass."
+				],
+				"mended": [
+					"this wasn't on the list. i've written it down as fifteen."
+				],
+				"break": [
+					"if we have two cables here i can cross out number three."
+				],
+				"final": [
+					"i'm not looking at the cars. i'm looking at the lamp."
+				],
+				"stopped": [
+					"that's number three on the list. a car on top of a cable."
+				],
+				"spared": [
+					"number three happened, and the clock went on. i've crossed it out."
+				],
+				"evening": [
+					"most of the list never happened. i'm keeping it for next year."
+				]
+			}
+		},
+		"jocke": {
+			"name": "Jocke",
+			"says": {
+				"morning": [
+					"The generator's going. I've put it behind the horse box so we don't have to hear it.",
+					"Take a drum by its handle and walk. The cable lies where you've walked, and the drum shows how much is left."
+				],
+				"heats": [
+					"The generator hasn't coughed once. That's my whole list."
+				],
+				"storm": [
+					"Go and look at the lamps. In the caravan, in the kiosk, at the finish line. Then think about what's different from this morning."
+				],
+				"break": [
+					"There's a switch with settings in the car. Put that in the caravan instead of the small one, and it can keep one cable waiting until it's needed."
+				],
+				"final": [
+					"This is the one they'll talk about until next year."
+				],
+				"evening": [
+					"The generator can stand here till everybody's gone. Roll up the cable while there's sun."
+				]
+			}
+		},
+		"rolf": {
+			"name": "Rolf",
+			"says": {
+				"morning": [
+					"I bring planks. There is one over the ditch, that one is good to walk on.",
+					"They come out there, the cars. Everything on the ground there is flat after."
+				],
+				"heats": [
+					"I raced here in 1987. The engine was from a saw."
+				],
+				"crushed": [
+					"They come out there. I said it. Take the ramp, it is by the road."
+				],
+				"break": [
+					"My plank is good for people. A car goes beside it, over what lies there."
+				],
+				"evening": [
+					"The planks I take home. Good planks."
+				]
+			}
+		},
+		"gittan": {
+			"name": "Gittan",
+			"says": {
+				"morning": [
+					"I know the mothers of two of those drivers. One of them does not know that he is here."
+				],
+				"heats": [
+					"Number thirty-eight is Sonja. I taught her to swim."
+				],
+				"storm": [
+					"Everything went quiet. Is that meant to happen?"
+				],
+				"evening": [
+					"Well. Nobody broke anything. I will tell the mothers."
+				]
+			}
+		}
+	},
+	"mails": {
+		"race_monday": {
+			"from": "Micke",
+			"subject": "one winner",
+			"time": "07:12",
+			"lines": [
+				"the results were on the page before people had got home. sonja ek won, by a second and a half, and nobody has written that she didn't.",
+				"there are three pages in the forum. all three are about bengan's roll. i've put it on the page with the time under it.",
+				"lasse has counted the tin once more, and it still balances. he's told everybody twice."
+			]
+		},
+		"race_without_us": {
+			"from": "Micke",
+			"subject": "the race",
+			"time": "07:40",
+			"lines": [
+				"we drove on saturday anyway. lasse took the times with his phone.",
+				"there are eleven pages in the forum about who won. two people have the trophy, one week each.",
+				"maybe next year."
+			]
+		}
+	},
+	"play": {
+		"lamp": "Take down the start lamp for Micke",
+		"lamp_down": "The start lamp is in the car. The nail is still in the window.",
+		"yellow": "Look at the yellow lamp",
+		"mark_lamp": "The start lamp",
+		"mark_yellow": "The yellow lamp",
+		"drum": "Take the drum by its handle",
+		"drum_left": "{metres} metres left on it.",
+		"put_drum": "Right click puts the drum down.",
+		"plug_drum": "Plug in the end of the cable: {port}",
+		"plug_drum_last": "Plug in the other end: {port}",
+		"plug_drum_out": "Pull the end out again: {port}",
+		"drum_empty": "That was all there is on this drum. Take the other one, or walk back along the cable and go a shorter way.",
+		"drum_low": "There are less than ten metres left on this drum.",
+		"drum_back": "The end is out, and the cable is back on the drum.",
+		"drum_has_end": "One end of this drum's cable is in a port. Plug the other end in first, or pull it out.",
+		"in_use": "That port is in use. Pull its plug first, or pick a free port.",
+		"laid": "{metres} metres laid. {left} metres left on the drum.",
+		"laid_open": "{metres} metres laid, and {left} left on the drum. Where the cars drive out it lies on the bare ground.",
+		"pipe_put": "Let the drum through the pipe",
+		"pipe_short": "There isn't enough left on this drum to reach through the pipe.",
+		"pipe_done": "The drum has rolled out at the other end of the pipe. Go round and take it there.",
+		"pipe_first": "Plug the end of the cable into a port first.",
+		"road": "The cable from {from} to {to}, {metres} metres",
+		"roll_up": "Roll up the cable from {from} to {to}",
+		"roll_at_end": "Begin at one of its ends.",
+		"rolled": "{metres} metres rolled up.",
+		"past": {
+			"": "",
+			"pipe": "It goes through the pipe under the cars' way out.",
+			"ramp": "It lies in the groove of a ramp.",
+			"round": "It goes round behind where the cars stand.",
+			"open": "It lies on the bare ground where the cars drive out.",
+			"plank": "It lies beside the plank over the ditch."
+		},
+		"crushed": "Join the cable where it was driven over",
+		"crushed_how": "It's flat, and broken in the middle.",
+		"mended": "You cut the flat piece out and put a joint there. The cable is whole again.",
+		"loose": "Pick up the loose plug",
+		"of_cable": "The cable from {from} to {to}.",
+		"hold_plug": "Holding the plug of the cable from {from} to {to}",
+		"hold_plug_how": "Click a free port with it. Right click lays it down.",
+		"plug_down": "The plug lies in the grass, beside what it was in.",
+		"no_further": "The cable isn't longer than that. The plug lies in the grass again.",
+		"patch_end": "An ordinary cable is 25 metres, and that was all of it. Take a drum for a longer way.",
+		"line_port": "This is the line the internet comes in on. It's in the right port.",
+		"big": "Take the switch out of the car",
+		"big_how": "It goes in the caravan, where the small switch stands. Right click puts it back in the car.",
+		"big_place": "Put it where the small switch stands",
+		"big_in": "Every plug is moved over from the small switch, in the same order. The small one is in the car.",
+		"car": "Jocke's car",
+		"car_evening": "Get in the car",
+		"door_open": "Open the door",
+		"door_shut": "Shut the door",
+		"card_drum": "Click a port with the drum in your hand, and the end of the cable goes in there.",
+		"card_laying": "{metres} metres left on the drum. The cable lies where you walk. Click a port where it ends.",
+		"card_laying_to": "{metres} metres left on the drum, and {far} in a straight line to {to}. The cable lies where you walk.",
+		"card_rolling": "Walk along the cable. There are {metres} metres of it left on the ground.",
+		"card_evening": "The last car with a trailer drove off at half past five.",
+		"card_final": {
+			"task": "Watch the final",
+			"where": "It's the last time round."
+		},
+		"paid": "Lasse counts out {kr} kr from the tin.",
+		"calls": {
+			"line": "{heat}. on the line.",
+			"heat": "{heat} is over. {winner} wins. {time}.",
+			"crushed": "stop. somebody drove over a cable, and something doesn't work any more.",
+			"lamp_turned": "it drove right over the cable, and the clock never stopped. the other one took over. so the yellow lamp in the caravan must be green now.",
+			"lamp_dark": "it drove right over the cable that was waiting. everything goes by the other one, so the clock never stopped.",
+			"storm": "stop, stop. the clock's gone, and so is the screen. stay where you are, everybody.",
+			"over": "that was the final. {winner} wins. {time}, and it was on the screen before i could say it."
+		},
+		"marks": {
+			"drum": "A drum of cable",
+			"end_in": "The cable goes in here",
+			"socket": "Its network port",
+			"plug": "The loose plug",
+			"crushed": "Driven over here",
+			"laptop": "Micke's laptop",
+			"boot": "The switch in the car",
+			"big": "It goes here",
+			"car": "The car",
+			"roll": "An end of a cable"
+		},
+		"looks": {
+			"race_coffee_list": [
+				"Read the coffee list",
+				"Who has had coffee, and who hasn't paid for it. Bengan is on it twice. Rolf has paid in advance."
+			],
+			"race_extinguisher": [
+				"Look at the fire extinguisher",
+				"The fire extinguisher. It hangs where one can reach it from the door."
+			],
+			"race_phone_jack": [
+				"Look at the phone jack",
+				"The phone line comes in here, and goes on to the router beside it."
+			],
+			"race_map": [
+				"Look at the drawing of the track",
+				"Three corners and the finish line. 340 metres round, and Sören has measured it with his own steps."
+			],
+			"race_cups": [
+				"Look at the shelf",
+				"What the club has won. The shelf was made for more."
+			],
+			"race_snow": [
+				"Look at the snow",
+				"What is left of the winter. It lies in the shade behind the hut, and there is gravel in it."
+			],
+			"race_screen": [
+				"Look at the old machine",
+				"A sieve that shook the stones out of the gravel. It has stood here since they stopped digging."
+			],
+			"race_pipe_east": [
+				"Look into the pipe",
+				"It goes right under the way the cars come out. There is light at the other end."
+			],
+			"race_pipe_west": [
+				"Look into the pipe",
+				"It goes right under the way the cars come out. There is light at the other end."
+			],
+			"race_hut_hole": [
+				"Look at the hole in the wall",
+				"A hole for a cable, straight out through the wall."
+			]
+		},
+		"board": {
+			"title": "times_{date}",
+			"heat": "heat",
+			"final": "the final",
+			"winners": "winners",
+			"place": "place",
+			"car": "car",
+			"driver": "driver",
+			"time": "time",
+			"waiting": "waiting for micke's laptop",
+			"no_time": "no contact with the timing box",
+			"drivers": {
+				"1": "Micke",
+				"2": "Bengan",
+				"3": "Anki",
+				"4": "Tompa Grahn",
+				"5": "Sonja Ek",
+				"6": "Roffe",
+				"7": "Lillen",
+				"8": "Jimmy and Linda"
+			}
+		}
+	},
+	"yellow": "Two cables lead to the same place, so the switch lets one of them wait. That's why its lamp is yellow."
+}

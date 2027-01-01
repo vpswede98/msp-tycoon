@@ -34,6 +34,8 @@ var places: Dictionary = {}
 ## The home the player is at to do it by hand, or "", and how it was when they came there.
 var at: String = ""
 var came_to: String = ""
+## The day of it in the story: see StandardDay.blank(). Empty while the paper is only tried, and then not in a save either.
+var story: Dictionary = {}
 
 
 ## Whether anything of this comes at all: "open_standard" in data/site_work.json. A test can say otherwise, as with OutWork.forced.
@@ -68,7 +70,7 @@ func is_on() -> bool:
 
 ## Something of it can be seen and done.
 func is_shown() -> bool:
-	return is_on() and (trial or is_open())
+	return is_on() and (trial or is_open() or not story.is_empty() and SpringJob.is_open())
 
 
 ## "halves" is the time it has taken in half hours. "version" is the paper that was there last, 0 for none, and "choices" what it said. "refused"
@@ -82,10 +84,14 @@ func reset() -> void:
 	var fresh := Standard.new()
 	for key: String in to_save():
 		set(key, fresh.get(key))
+	story = {}
 
 
 func to_save() -> Dictionary:
-	return {"trial": trial, "papers": papers.duplicate(true), "places": places.duplicate(true), "at": at, "came_to": came_to}
+	var out: Dictionary = {"trial": trial, "papers": papers.duplicate(true), "places": places.duplicate(true), "at": at, "came_to": came_to}
+	if not story.is_empty():
+		out["story"] = story.duplicate(true)
+	return out
 
 
 ## Take over what to_save() gave. Returns false, with nothing changed, when it cannot be used.
@@ -108,8 +114,12 @@ func load_save(data: Dictionary) -> bool:
 			return false
 	if str(usable["at"]) != "" and not order().slice(1).has(str(usable["at"])):
 		return false
+	var day_of_it: Variant = ClinicJob.whole(data.get("story", {}))
+	if not StandardDay.is_sound(day_of_it, homes):
+		return false
 	for key: String in usable:
 		set(key, usable[key])
+	story = day_of_it
 	return true
 
 
@@ -201,25 +211,10 @@ static func address(sim: NetworkSim, device_id: String) -> int:
 	return SiteCheck._address(sim.dev(device_id)) if sim.has_device(device_id) else -1
 
 
-## What the player's own numbers are, read off the first home as it stands: {"wan", "net": "192.168.10", "first", "last", "tag", "hole", "alarm", "lift"}.
+## What the numbers on the paper are: the player's own, read off the first home as it stands, or those of data/standard.json when the player's way can't be written
+## down. See StandardWay.read().
 static func values(sim: NetworkSim) -> Dictionary:
-	var first: String = order()[0]
-	var box: NetworkSim.SimDevice = sim.dev(thing(sim, first, "box"))
-	var switch: NetworkSim.SimDevice = sim.dev(thing(sim, first, "switch"))
-	var home: RouterNet = box.nets[0]
-	var out: Dictionary = {"wan": Ip.to_text(sim.port_address(box.id + "/" + NetworkSim.WAN)), "net": Ip.to_text(home.ip).get_basename(),
-			"first": _last_part(home.dhcp_first), "last": _last_part(home.dhcp_last), "tag": 0, "hole": 0, "alarm": 0, "lift": 0}
-	for net: RouterNet in box.nets:
-		if net.tag > 0:
-			out["tag"] = net.tag
-	for port_name: String in switch.port_order:
-		var port: NetworkSim.SimPort = switch.ports[port_name] as NetworkSim.SimPort
-		if not port.trunk and port.vlan == int(out["tag"]):
-			out["hole"] = int(port_name)
-	for what: String in ["alarm", "lift"]:
-		for rule: Dictionary in rules_for(sim, first, what):
-			out[what] = _last_part(Ip.parse(str(rule["to_ip"])))
-	return out
+	return StandardWay.read(sim, order()[0]) if str(sim.firm.standard.story.get("plain", "")) == "" else StandardWay.plain()
 
 
 static func _last_part(ip: int) -> int:
@@ -233,7 +228,14 @@ static func outsider(sim: NetworkSim, what: String) -> int:
 
 ## The openings in a home's router that are for them.
 static func rules_for(sim: NetworkSim, site: String, what: String) -> Array:
-	return sim.dev(thing(sim, site, "box")).rules.filter(func(rule: Dictionary) -> bool: return Ip.parse(str(rule["from"])) == outsider(sim, what))
+	var theirs: Array = [outsider(sim, what)] + (March.known_numbers(sim.firm).map(Ip.parse) if what == MarchPaper.ALARM else [])
+	return sim.dev(thing(sim, site, "box")).rules.filter(func(rule: Dictionary) -> bool: return theirs.has(Ip.parse(str(rule["from"]))))
+
+
+## The numbers the paper has for them. Somebody outside can have moved since it was written.
+static func on_paper(sim: NetworkSim, what: String) -> Array:
+	var typed: Array = March.on_paper(sim.firm) if what == MarchPaper.ALARM else []
+	return typed if not typed.is_empty() else [Ip.to_text(outsider(sim, what))]
 
 
 ## The longest run of numbers without anything typed in it, inside of what the first home lends: {"first", "last", "in_the_way": the things that were}.
@@ -296,6 +298,8 @@ static func _judge(sim: NetworkSim, site: String) -> Array:
 				if str(tried["code"]) != "OK" or (needs[need] as Dictionary).has("to") and ended_at(tried) != str(needs[need]["to"]):
 					result = _from_outside(sim, site, needs[need], tried).merged({"need": need})
 					break
+			if id == "lift" and not result.is_empty() and site == HomeDay.place() and HomeDay.is_on(sim.firm) and not HomeDay.has_promised(sim.firm, "lift"):
+				continue  # nobody has asked for that there
 		out.append({"id": id, "ok": result.is_empty(), "result": result})
 	return out
 
@@ -339,10 +343,10 @@ static func _reached_by_visitors(sim: NetworkSim, site: String) -> Dictionary:
 
 
 ## Whoever gets in from outside to something that is not for them: [{"from", "to", "result"}]. The alarm centre is for the alarm box and the
-## lift firm for the lift.
-static func intruders(sim: NetworkSim, site: String) -> Array:
+## lift firm for the lift. `door` is the router they come to.
+static func intruders(sim: NetworkSim, site: String, door: String = "box") -> Array:
 	var out: Array = []
-	var box: NetworkSim.SimDevice = sim.dev(thing(sim, site, "box"))
+	var box: NetworkSim.SimDevice = sim.dev(thing(sim, site, door))
 	var outside: int = sim.port_address(box.id + "/" + NetworkSim.WAN)
 	if outside < 0:
 		return out
@@ -399,6 +403,8 @@ static func saw(sim: NetworkSim, site: String, check: Dictionary, net_is_down: b
 			var open: Array = rules_for(sim, site, "alarm")
 			if open.is_empty():
 				return _tell("saw_alarm_none")
+			if not open.any(func(rule: Dictionary) -> bool: return Ip.parse(str(rule["from"])) == outsider(sim, "alarm")):
+				return _tell("saw_alarm_moved", {"value": " and ".join(PackedStringArray(open.map(func(rule: Dictionary) -> String: return str(rule["from"]))))})
 			for info: Dictionary in sim.site_info(site)["devices"]:
 				if str(info["id"]) != thing(sim, site, "alarm") and address(sim, str(info["id"])) == Ip.parse(str(open[0]["to_ip"])):
 					return _tell("saw_alarm_other", {"thing": _named(info["id"])})
@@ -435,9 +441,9 @@ static func _twin(sim: NetworkSim, site: String, device_id: String) -> String:
 
 # ---------------------------------------------------------------------------
 
-## For a save: the homes are there when this has begun, and only then.
+## For a save: the homes are there when this has begun, and only then. The first of them is there before that when we have done it with our own hands: see HomeDay.
 static func fits(sim: NetworkSim) -> bool:
-	if not order().all(func(site: String) -> bool: return Sites.is_known(sim, site) == sim.firm.standard.is_on()):
+	if not order().all(func(site: String) -> bool: return Sites.is_known(sim, site) == (sim.firm.standard.is_on() or site == HomeDay.place() and HomeDay.is_on(sim.firm))):
 		return false
 	if sim.firm.standard.is_on():
 		IspLines.add_more(sim, PART)
@@ -493,14 +499,16 @@ static func hours_text(halves: int) -> String:
 ##  "at", "hours", "over", "by_hand", "given": see given()}. A line has a "fact" when somebody who does it by hand has to know more than the line says.
 static func snapshot(sim: NetworkSim) -> Dictionary:
 	var standard: Standard = sim.firm.standard
-	var called: String = str(Staff.info(who())["called"])
+	var called: String = StandardDay.called(sim.firm)
 	var with: Dictionary = values(sim).merged({"who": called}).merged(given(sim))
-	var out: Dictionary = {"who": who(), "called": called, "version": standard.version(), "next": standard.next_version(), "paper": {} if standard.papers.is_empty() else (standard.papers[-1] as Dictionary).duplicate(),
+	with["port"] = "LAN " + str(with["port"]).trim_prefix("lan")
+	var texts_of: Dictionary = StandardDay.lines(sim)
+	var out: Dictionary = {"who": StandardDay.goes(sim.firm), "called": called, "version": standard.version(), "next": standard.next_version(), "paper": {} if standard.papers.is_empty() else (standard.papers[-1] as Dictionary).duplicate(),
 			"lines": [], "places": [], "at": standard.at, "hours": "", "over": true}
 	for id: String in LINES:
 		var line: Dictionary = {"id": id}
-		for key: String in file()["lines"][id]:
-			line[key] = str(file()["lines"][id][key]).format(with)
+		for key: String in texts_of[id]:
+			line[key] = str(texts_of[id][key]).format(with)
 		(out["lines"] as Array).append(line)
 	var halves: int = 0
 	for site: String in order():
@@ -515,12 +523,18 @@ static func snapshot(sim: NetworkSim) -> Dictionary:
 				"hand": its["hand"], "been": is_known, "works": faults == 0, "faults": faults, "hours": hours_text(int(its["halves"])) if int(its["halves"]) > 0 else "",
 				"checks": found.map(func(one: Dictionary) -> Dictionary: return {"id": one["id"], "text": texts[str(one["id"])], "ok": one["ok"], "result": (one["result"] as Dictionary).duplicate(true)}) if is_known else [],
 				"tells": _told(its["tells"] as Array),
-				"drawing": drawing(sim, site, is_known), "says": _says(site)})
+				"drawing": drawing(sim, site, is_known), "says": _says(sim, site)})
 		halves += int(its["halves"])
 		out["over"] = bool(out["over"]) and faults == 0
 	out["hours"] = hours_text(halves) if halves > 0 else ""
 	out["by_hand"] = hours_text(int(file()["hours"]["by_hand"]) * (order().size() - 1))
 	out["given"] = given(sim)
+	if March.is_asked(sim.firm):
+		out["asked"] = March.asked_about(sim)
+	if not standard.story.is_empty():
+		out["story"] = StandardDay.snapshot(sim)
+		out["places"][0]["plan"] = StandardWay.plan(sim, order()[0])["things"]  # where the player put them
+		out["places"][0]["hours"] = hours_text(int(HomeDay.of(sim.firm)["took"])) if int(HomeDay.of(sim.firm)["took"]) > 0 else ""
 	return out
 
 
@@ -530,9 +544,10 @@ static func _told(tells: Array) -> Array:
 	var first := PackedStringArray()
 	var different: Array = []
 	var last := PackedStringArray()
+	var by: String = str(tells[0]["values"].get("by", "")) if not tells.is_empty() else ""
 	for one: Dictionary in tells:
 		var id: String = one["id"]
-		var text: String = str(file()["tells"][id]).format(one["values"])
+		var text: String = StandardDay.voice(by, StandardDay.told(by, id).format(one["values"]))
 		if id.begins_with("saw_") or id.begins_with("tried") or id == "time":
 			last.append(text)
 		elif id.begins_with("look_") or id.begins_with("refused") or id == "no_visitors":
@@ -545,20 +560,21 @@ static func _told(tells: Array) -> Array:
 ## What nobody has to find out: the same at every home, and written small on the paper.
 static func given(sim: NetworkSim) -> Dictionary:
 	return {"mask": str(file()["network"]["mask"]), "gateway": str(file()["network"]["gateway"]),
-			"alarm_centre": Ip.to_text(outsider(sim, "alarm")), "alarm_port": int(file()["ports"]["alarm"]),
+			"alarm_centre": " and ".join(PackedStringArray(on_paper(sim, "alarm"))), "alarm_port": int(file()["ports"]["alarm"]),
 			"lift_firm": Ip.to_text(outsider(sim, "lift")), "lift_port": int(file()["ports"]["lift"])}
 
 
-static func _says(site: String) -> Dictionary:
+static func _says(sim: NetworkSim, site: String) -> Dictionary:
 	var out: Dictionary = {}
-	for id: String in file()["plan"][site]["things"]:
-		out[id] = str(file()["plan"][site]["things"][id]["says"])
+	var things: Dictionary = StandardWay.plan(sim, site)["things"]
+	for id: String in things:
+		out[id] = str(things[id]["says"])
 	return out
 
 
 ## The drawing of a home, in the shape CallLayout draws: see ZebCall.drawing(). Before anybody has been there it has the cables and no numbers.
 static func drawing(sim: NetworkSim, site: String, is_known: bool) -> Dictionary:
-	var plan: Dictionary = file()["plan"][site]
+	var plan: Dictionary = StandardWay.plan(sim, site)
 	var out: Dictionary = {"id": site, "title": "%s, %s" % [Sites.called(sim, site), plan["door"]], "rooms": (plan["rooms"] as Array).duplicate(true), "things": [], "lines": [], "tried": []}
 	for id: String in plan["things"]:
 		var facts: Dictionary = plan["things"][id]
@@ -582,8 +598,9 @@ static func drawing(sim: NetworkSim, site: String, is_known: bool) -> Dictionary
 				continue
 			var port: NetworkSim.SimPort = device.ports[port_name] as NetworkSim.SimPort
 			var is_own: bool = is_known and (not port.trunk and port.vlan > 1 if look == "switch" else device.net_limit > 1 and ZebCall._net_at(device, port_id) >= 0)
-			(entry["ends"] as Array).append({"id": port_id, "name": port.label, "known": true, "to": sim.peer_of(port_id), "own": is_own, "lamp": ""})
-			if sim.peer_of(port_id) != "" and port_id < sim.peer_of(port_id):
-				(out["lines"] as Array).append({"a": port_id, "b": sim.peer_of(port_id), "known": "told", "idea": false, "planned": false, "alone": false})
+			var other: String = StandardWay.peer(sim, port_id)
+			(entry["ends"] as Array).append({"id": port_id, "name": port.label, "known": true, "to": other, "own": is_own, "lamp": ""})
+			if other != "" and port_id < other:
+				(out["lines"] as Array).append({"a": port_id, "b": other, "known": "told", "idea": false, "planned": false, "alone": false})
 		(out["things"] as Array).append(entry)
 	return out

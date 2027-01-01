@@ -98,7 +98,7 @@ func change(before: Dictionary) -> void:
 	if not _is_there():
 		return
 	if not _is_held:
-		_room().set_start_lamp("window" if bool(_lamp()["hangs"]) else "counter")
+		_room().set_start_lamp("" if RaceErrand.is_lamp_out(_state) else "window" if bool(_lamp()["hangs"]) else "counter")
 	_all_of_it_answers()
 	_show_note()
 	_see_a_try(before)
@@ -282,7 +282,7 @@ func _show_phone() -> void:
 	var spot: Interactable = _spot()
 	if spot == null:
 		return
-	var wanted: bool = str(_play.office()["desk"]) != "" and (_can_call() or CareLines.is_morning_call(_state))
+	var wanted: bool = str(_play.office()["desk"]) != "" and (_can_call() or CareLines.is_morning_call(_state) or _game._places.spring.is_wanted())
 	spot.enabled = wanted
 	if wanted and phone() == null:
 		_own_phone = MobileView.new()
@@ -445,7 +445,7 @@ func card_line() -> String:
 
 ## Whoever called in the morning has hung up. The card says how to get them back.
 func quiet_card() -> Dictionary:
-	if not CareLines.is_morning_call(_state) or not _game._places.outing.has_rung_off():
+	if not (CareLines.is_morning_call(_state) or _game._places.spring.rings()) or not _game._places.outing.has_rung_off():
 		return {}
 	return {"task": str(_words["quiet_task"]), "where": str(_words["quiet_where"])}
 

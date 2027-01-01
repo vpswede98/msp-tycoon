@@ -1,0 +1,39 @@
+{
+	"own_pay": {"months": 3},
+	"disks": 1190,
+	"boxes": {"after": 8},
+	"hours": {
+		"to_sell": 20,
+		"sold": [3, 6, 10, 12, 14, 17, 20],
+		"homes": {"first": 20, "then": 10},
+		"homes_first": {"first": 8, "then": 4},
+		"shop": {"first": 12, "then": 5},
+		"shop_first": {"first": 7, "then": 3}
+	},
+	"driving": {
+		"homes": {"first": 6, "then": 4},
+		"homes_first": {"first": 3, "then": 2}
+	},
+	"other": {
+		"letter": {"year": 2009, "month": 4, "day": 1},
+		"after": 25,
+		"waits": 5,
+		"evenings": 3,
+		"begins": 3,
+		"race_last": 8,
+		"done_after": {"homes": 9, "homes_first": 5, "shop": 6, "shop_first": 5},
+		"job_hours": {"paper": 6, "each_home": 9, "move": 10},
+		"most": {"homes": 129000, "shop": 86000},
+		"parts": {"homes": 3, "shop": 2}
+	},
+	"third": {
+		"last_after": 3,
+		"visits": 3,
+		"cable_kr": 20,
+		"calls": [
+			{"who": "gittan", "kr": 900},
+			{"who": "birgitta", "kr": 1800},
+			{"who": "micke", "kr": 1350}
+		]
+	}
+}

@@ -2,9 +2,10 @@ extends "res://tests/case_care_c3.gd"
 ## The days of the two evenings after the Monday, the plug that made room for something else, and both ways it can end.
 
 ## The Monday done, the lamp, the end of the week, and the morning they call when no lamp shows the clinic.
-const ROWS: Array = [["2008-11-03", "2008-11-12", "2008-11-21", "2008-11-24"], ["2008-11-10", "2008-11-19", "2008-11-28", "2008-12-01"], ["2008-11-17", "2008-11-26", "2008-12-05", "2008-12-08"],
-		["2008-11-24", "2008-12-03", "2008-12-12", "2008-12-15"], ["2008-12-01", "2008-12-10", "2009-01-02", "2009-01-05"], ["2008-12-08", "2008-12-17", "2009-01-02", "2009-01-05"],
-		["2008-12-15", "2008-12-29", "2009-01-09", "2009-01-12"]]
+## The lamp comes on the Monday itself when that has room for it. This is the day it comes at the latest: together with the petrol station when that is near.
+const ROWS: Array = [["2008-11-03", "2008-11-18", "2008-11-28", "2008-12-01"], ["2008-11-10", "2008-11-18", "2008-11-28", "2008-12-01"], ["2008-11-17", "2008-11-18", "2008-11-28", "2008-12-01"],
+		["2008-11-24", "2008-11-25", "2008-12-05", "2008-12-08"], ["2008-12-01", "2008-12-02", "2008-12-12", "2008-12-15"],
+		["2008-12-08", "2008-12-09", "2008-12-19", "2008-12-22"], ["2008-12-15", "2008-12-16", "2009-01-02", "2009-01-05"]]
 const EXAM := "2008-12-09"
 const FORM := "2008-12-19"
 
@@ -68,9 +69,7 @@ func test_every_row_of_the_calendar() -> void:
 		firm_now.care.lamp["sees"] = true
 		var watched: int = Care.next_day(firm_now)
 		equal(_date(watched), row[2], "the Monday done %s: the end of the week" % row[0])
-		var days: Array = [mack, lamp, watched, Zeb.day_named(EXAM), Zeb.day_named(FORM)]
-		for day: int in days:
-			equal(days.count(day), 1, "the Monday done %s: %s belongs to one of them" % [row[0], _date(day)])
+		check(watched - lamp >= 7, "the Monday done %s: the lamp hangs there for a week first" % row[0])
 
 
 func test_the_evening_and_the_calendar_agree() -> void:
@@ -82,7 +81,7 @@ func test_the_evening_and_the_calendar_agree() -> void:
 		if day > Zeb.day_named(EXAM):
 			# Every morning goes through ZebAway.new_day(), so by now Lars-Åke has called on the day of the exam.
 			firm_now.zeb.boy = {"state": ZebAway.DONE, "day": Zeb.day_named(EXAM)}
-		equal(Care._is_day_for(firm_now, Care.LAMP), day == lamp, "%s" % _date(day))
+		equal(Care.is_day_for(firm_now, Care.LAMP), day == lamp, "%s" % _date(day))
 
 
 ## His exam has been told two weeks ahead, and the lamp can be left alone for as long as anybody likes.

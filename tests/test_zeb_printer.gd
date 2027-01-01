@@ -54,9 +54,10 @@ func gone_home(way: Array = WAYS["alone"][0]) -> GameHost:
 	return h
 
 
-## Zeb's mother is on the phone.
+## Zeb's mother is on the phone. As when she has called once before, she does not wait for company here: what is looked at is what comes of the answer.
 func mum_calls() -> GameHost:
 	var h: GameHost = gone_home()
+	h._sim.firm.note_seen(ZebAlone.HAS_CALLED)
 	until(h, func() -> bool: return ZebAlone.is_calling(h._sim.firm))
 	return h
 
@@ -392,7 +393,9 @@ func test_she_calls_the_day_after() -> void:
 	refused(h.submit(AnswerMumCommand.new("two_days")), "NOT_RINGING", "she has not called")
 	h = reloaded(h)
 	until(h, func() -> bool: return ZebAlone.is_calling(h._sim.firm))
-	equal(h._sim.firm.day, GameDate.add_working_days(today, 1), "then she does")
+	# She calls when something else has been done that day. Here nobody does anything, so she calls by herself when she has waited long enough.
+	var first: int = GameDate.add_working_days(today, 1)
+	check(h._sim.firm.day >= first and h._sim.firm.day <= GameDate.working_day_from(first + FullDays.value("small_waits")), "then she does: %s" % GameDate.of(h._sim.firm.day)["text"])
 	h = reloaded(h)
 	var its: Dictionary = z(h)["mum"]
 	equal([its["who"], (its["lines"] as Array).size(), (its["choices"] as Array).map(func(one: Dictionary) -> String: return str(one["id"]))], ["Karin, Zeb's mother", 4, Array(ZebAlone.CHOICES)], "with what she says")
@@ -489,18 +492,11 @@ func test_the_book() -> void:
 	close_it()
 
 
-## The clinic's evenings and her call are never the same evening.
+## She never calls in the middle of something at the clinic, and nothing there begins while she is on the phone.
 func test_the_clinic_and_his_mother() -> void:
 	var h: GameHost = gone_home()
 	var firm_of: Firm = h._sim.firm
 	var hers: Dictionary = mum(h).duplicate()
-	for evening: String in Care.STAGES:
-		if evening in [Care.NONE, Care.MONDAY]:
-			continue
-		firm_of.zeb.mum = {}
-		var day: int = Care._fitting_day(firm_of, evening, firm_of.day + 1)
-		firm_of.zeb.mum = hers.merged({"day": day}, true)
-		check(Care._fitting_day(firm_of, evening, firm_of.day + 1) > day, "%s: that day is hers, so it comes later" % evening)
 	# The player is busy with one of them on her day, so she calls on the next working day.
 	firm_of.zeb.mum = hers.merged({"day": firm_of.day}, true)
 	var before: Array = [firm_of.care.began, firm_of.care.stage]
@@ -512,7 +508,7 @@ func test_the_clinic_and_his_mother() -> void:
 	firm_of.care.stage = before[1]
 	# And while she is on the phone none of them begins.
 	h = mum_calls()
-	check(ZebAlone.mum_takes_evening(h._sim.firm) and not Care._is_quiet(h._sim, Care.PAPERS), "nothing else begins that evening")
+	check(ZebAlone.mum_takes_evening(h._sim.firm) and not Care.is_quiet_for(h._sim, Care.PAPERS), "nothing else begins that evening")
 	does(h, AnswerMumCommand.new("two_days"))
 	check(not ZebAlone.mum_takes_evening(h._sim.firm), "and then the evening is free")
 	close_it()

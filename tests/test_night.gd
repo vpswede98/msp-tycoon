@@ -23,7 +23,7 @@ func test_the_phone_rings_the_same_night() -> void:
 		var reply: Dictionary = does(h, EndDayCommand.new(asked))
 		equal([reply["day"], reply["days"], reply["events"], reply["months"]], [110, 0, [{"type": "night_call", "day": 110}], []], "asked for %d" % asked)
 		equal([firm(h)["day"], firm(h)["clock"], night(h)["date"]["text"]], [110, 140, GameDate.of(111)["text"]], "02:20 the night after")
-		equal(firm(h)["rest"], {"day": 111, "text": GameDate.of(111)["text"], "idle": false, "known": true, "waits": false, "why": "", "passes": false, "over": false, "hooks": [], "soon": -1, "soon_text": ""}, "the calendar leads to the next evening")
+		equal(firm(h)["rest"], {"day": 111, "text": GameDate.of(111)["text"], "idle": false, "known": true, "waits": false, "why": "", "passes": false, "over": false, "hooks": [], "left": ""}, "the calendar leads to the next evening")
 		equal(night(h)["plugs"].keys().size(), 9, "everything was plugged in")
 		check(night(h)["plugs"].values().all(func(on: bool) -> bool: return on), "all of it")
 

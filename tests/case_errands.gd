@@ -7,6 +7,12 @@ static var _ready_save: String = ""
 static var _kept: Dictionary = {}
 
 
+## The runner keeps what a test has set for the files after it.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		WalkIn.forced = -1
+
+
 ## The evening before anything of it.
 func firm_ready(money: Array = []) -> GameHost:
 	if _ready_save == "":
@@ -26,6 +32,7 @@ func firm_ready(money: Array = []) -> GameHost:
 	MillWork.forced = 1
 	Errands.forced = 1
 	Staff.forced = 0  # the way the game is. What has to do with the note in the window asks for it
+	WalkIn.forced = 0  # Barbro comes the evening the school writes. She has tests of her own, and tests/test_thin_days.gd has them both
 	var out: GameHost = host()
 	check(out.load_save(JSON.parse_string(_ready_save) as Dictionary), "the start loads")
 	if not money.is_empty():

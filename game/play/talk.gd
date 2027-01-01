@@ -10,6 +10,8 @@ const HOLDS_BACK := 7.0
 const CORRECTIONS: PackedStringArray = ["net_open", "net_link", "net_own_pc", "net_customer", "net_untag", "net_tag"]
 
 var _left: String = ""  ## what was left to do in the new office the last time he looked
+var _says_key: String = "say"  ## which of his lines about the step it was the last time, and the mail he told of with it, or {}
+var _says_mail: Dictionary = {}
 
 
 ## What he says when the wall stands, once.
@@ -222,6 +224,12 @@ func _say_step() -> void:
 	_game._said_ask = _step_line("ask")
 	_drop_part_remark()
 	_game._repeated = ""
+	if _game._guide_step == GuideRoofs.CALL:
+		# It is he who calls, so there is nobody in the garage to say it.
+		_game._step_said = ""
+		_game._explained = ""
+		_hud.say(_step_line("say"), 7.0)
+		return
 	var line: String = _step_line("say")
 	if _game._places.play() != null and _game._step_said != "" and _hud.spoken_text() == _game._step_said:
 		# It is done, so nobody needs the rest of how to do it.
@@ -229,13 +237,15 @@ func _say_step() -> void:
 		_game._line_shown_at = -INF
 		_game._line_ready_at = 0.0
 		_game._line_ends_at = _now()
-	var short: bool = _game._told.has(line) or (_game._guide_step == "cable_pc1" and _has_begun())
-	_game._step_said = _step_line("ask") if short else line
+	var short: bool = (_game._told.has(line) and _game._guide_step != GuideConsole.FOUND_OUT) or (_game._guide_step == "cable_pc1" and _has_begun())
+	_says_key = "ask" if short else "say"
 	# A mail that has come is told once, whatever he was going to say.
-	var mail: Dictionary = _waiting_mail()
-	if not mail.is_empty() and not _game._told.has("mail/" + str(mail["id"])):
-		_game._told["mail/" + str(mail["id"])] = true
-		_game._step_said = SiteLines.with_mail(_state, _game._guide_step, "say", _game._step_said, sender_of(mail))
+	_says_mail = _waiting_mail()
+	if not _says_mail.is_empty() and _game._told.has("mail/" + str(_says_mail["id"])):
+		_says_mail = {}
+	if not _says_mail.is_empty():
+		_game._told["mail/" + str(_says_mail["id"])] = true
+	_game._step_said = _step_words()
 	_friend_say(_game._step_said, 0.5)
 	_game._explained = "" if short or line == _step_line("ask") or SiteLines.GREETINGS.has(_game._guide_step) else _game._step_said
 	_game._told[line] = true
@@ -256,6 +266,9 @@ func _say_again() -> void:
 	var middle: Dictionary = _game._places.play().in_the_middle_of() if _game._places.play() != null else {}
 	if not middle.is_empty():
 		_friend_say(str(middle["say"]), 0.0, true)
+		return
+	if _game._guide_step == GuideRoofs.CALL:
+		_hud.say(_step_line("ask"), 7.0)
 		return
 	if GuideCare.owns(_game._guide_step):
 		_care_hint()
@@ -429,6 +442,23 @@ func _friend_say(text: String, delay: float, at_once: bool = false, by_micke: bo
 	_game._line_ready_at = earliest if at_once else maxf(maxf(earliest, _game._line_ready_at), _game._line_shown_at + 1.6)
 
 
+## What he says about the step now, with the mail that has come if this is where he tells of it.
+func _step_words() -> String:
+	var line: String = _step_line(_says_key)
+	return line if _says_mail.is_empty() else SiteLines.with_mail(_state, _game._guide_step, "say", line, sender_of(_says_mail))
+
+
+## The switch can be given one name after another while he waits for his turn. He reads the one that stands there when he speaks.
+func _read_the_name_again() -> void:
+	if not GuideConsole.owns(_game._guide_step) or _game._pending_line != _game._step_said:
+		return
+	var line: String = _step_words()
+	if _game._explained == _game._step_said:
+		_game._explained = line
+	_game._step_said = line
+	_game._pending_line = line
+
+
 ## In a new game each of the three papers on the screen is explained the first time it is
 ## there: first what Jocke says, then the step, then the note with what to type in. Whoever
 ## has a ping through has understood them. True when a slip was put up.
@@ -546,6 +576,7 @@ func _friend_process() -> void:
 	# He lets the server finish starting before he has an opinion on it.
 	if not _game._pending_at_once and not _night.is_on() and _now() < _game._server_on_at + ServerBoot.SECONDS + 0.4:
 		return
+	_read_the_name_again()
 	# Long enough to read twice. The step card keeps the instruction after he stops.
 	var seconds: float = Hud.reading_time(_game._pending_line)
 	_game._speaker = _game._micke if _game._pending_by_micke else _night.jocke()
@@ -576,6 +607,8 @@ func _is_beside() -> bool:
 
 ## A syllable of the line being written out: the speaker's voice, from where he sits.
 func _on_spoke() -> void:
+	if _game._places.shop.syllable():
+		return
 	if _game._places.play() != null:
 		_game._places.play().syllable()
 		return

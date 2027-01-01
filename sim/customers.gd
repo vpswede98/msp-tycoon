@@ -404,8 +404,8 @@ func move_visit(today: int) -> Array[Dictionary]:
 ## day, and on the bill day the monthly price from the month after the invoice. Nobody pays
 ## for a month that ends while they are cut off, or for one they were given for free: those
 ## have the amount 0 and only an event.
-## `free` is somebody whose server is part of their pay.
-func payments(today: int, bill_day: int, free: String = "") -> Array[Dictionary]:
+## `free` is somebody whose server is part of their pay, and `late` somebody who does not pay although nothing is wrong: see Bill.
+func payments(today: int, bill_day: int, free: String = "", late: String = "") -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var date: Dictionary = GameDate.of(today)
 	for sent: Dictionary in _invoices:
@@ -421,7 +421,7 @@ func payments(today: int, bill_day: int, free: String = "") -> Array[Dictionary]
 			})
 		var sent_date: Dictionary = GameDate.of(int(sent["sent_day"]))
 		var later_month: bool = int(date["year"]) * 12 + int(date["month"]) > int(sent_date["year"]) * 12 + int(sent_date["month"])
-		if int(date["day"]) != bill_day or not later_month or customer == free:
+		if int(date["day"]) != bill_day or not later_month or customer in [free, late] or bool(of(customer).get("left", false)):
 			continue
 		var person: Dictionary = of(customer)
 		var kept: String = ""
@@ -542,7 +542,7 @@ func note_failed(customer: String, code: String, today: int) -> Array[Dictionary
 func who_minds(when: String, from: int, until: int) -> Array[String]:
 	var out: Array[String] = []
 	for customer: String in _people:
-		if has_come_to("reached", customer) and str(info("minds", customer)) == when and _is_off_at(customer, from, until):
+		if has_come_to("reached", customer) and not bool(of(customer).get("left", false)) and str(info("minds", customer)) == when and _is_off_at(customer, from, until):
 			out.append(customer)
 	return out
 
@@ -642,6 +642,8 @@ func _load_person(customer: String, saved: Dictionary) -> Dictionary:
 	for key: String in ["reply_at", "named_day", "named_at"]:
 		out[key] = int(saved.get(key, -1)) if Firm._is_number(saved.get(key, -1)) else -1
 	out["beside"] = str(saved.get("beside", ""))
+	if saved.get("left", false) == true:
+		out["left"] = true
 	out["name_ip"] = Ip.parse(str(saved.get("name_ip", "")))
 	var trouble: Dictionary = saved["trouble"] as Dictionary
 	if not trouble.is_empty() and not trouble.has("code"):

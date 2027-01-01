@@ -105,7 +105,7 @@ static func _ask_from_home(sim: NetworkSim, customer: String) -> Array[Dictionar
 static func _try_everyone(sim: NetworkSim) -> Array[Dictionary]:
 	var happened: Array[Dictionary] = []
 	for customer: String in sim.firm.customers.ids():
-		if not sim.firm.customers.has_come_to("reached", customer):
+		if not sim.firm.customers.has_come_to("reached", customer) or Bill.is_quiet(sim, customer):
 			continue
 		var code: String = str(_tries_from_home(sim, customer, false)[-1]["code"])
 		if code == "OK":
@@ -127,6 +127,7 @@ static func _tries_from_home(sim: NetworkSim, customer: String, wish: bool) -> A
 	var tries: Array[Dictionary] = []
 	for door: Dictionary in sim.firm.customers.doors(customer):
 		var tried: Dictionary = _from_home(sim, customer, door, sim.firm.customers.size_of(customer, wish))
+		NameMemory.note(sim, customer, tried)
 		tries.append(tried)
 		if str(tried["code"]) != "OK":
 			return tries
@@ -180,7 +181,7 @@ static func _install_forum(sim: NetworkSim, result: Dictionary) -> void:
 ## One connection from a customer's own place, by name.
 static func _from_home(sim: NetworkSim, customer: String, door: Dictionary, size: Dictionary) -> Dictionary:
 	var home: String = str(sim.firm.customers.of(customer)["home"])
-	var target: int = int(sim.firm.customers.of(customer)["name_ip"])
+	var target: int = NameMemory.where_from(sim, customer)
 	var result: Dictionary = TraceWords._blank_connect(sim, home, Ip.to_text(target), int(door["port"]), str(door["proto"]))
 	result["name"] = str(sim.firm.customers.info("host_name", customer))
 	result["resolved"] = Ip.to_text(target)

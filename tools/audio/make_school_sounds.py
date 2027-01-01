@@ -15,7 +15,7 @@ import sys
 import numpy as np
 
 import make_sounds as base
-from make_place_sounds import ease, heavy, lever, line, on_the_phone, spoken, syllable, voice_birgitta
+from make_place_sounds import ease, heavy, lever, line, on_the_phone, spoken, syllable, voice_birgitta, voice_gittan
 from make_room_sounds import as_event, as_loop, tone, unit, wander, write_half
 from make_sawmill_sounds import room
 from make_sounds import RATE, SEED, burst, creak, grains, lowpass, mix, modes, noise, samples
@@ -373,7 +373,7 @@ VOICES = [("voice_agneta", 531, 7, voice_agneta), ("voice_pupil", 532, 7, voice_
           ("voice_malin", 533, 7, voice_malin), ("voice_kent_ove", 534, 7, voice_kent_ove), ("voice_dragan", 535, 7, voice_dragan),
           ("voice_malin_phone", 536, 7, rung(voice_malin)), ("voice_kent_ove_phone", 537, 7, rung(voice_kent_ove)), ("voice_dragan_phone", 538, 7, rung(voice_dragan)),
           ("voice_marita", 543, 7, voice_marita), ("voice_marita_phone", 544, 7, rung(voice_marita)),
-          ("voice_tomas_phone", 539, 7, rung(voice_tomas)), ("voice_birgitta_phone", 540, 7, rung(voice_birgitta))]
+          ("voice_tomas_phone", 539, 7, rung(voice_tomas)), ("voice_birgitta_phone", 540, 7, rung(voice_birgitta)), ("voice_gittan_phone", 545, 7, rung(voice_gittan))]
 
 
 def build(only=None):

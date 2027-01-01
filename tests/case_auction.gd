@@ -14,21 +14,21 @@ func auction_opened(console: bool = true) -> void:
 	opened()
 	Care.forced = 0
 	Auction.forced = 1
-	Auction.forced_console = 1 if console else 0
+	Console.forced = 1 if console else 0
 
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_PREDELETE:
 		Auction.forced = -1
-		Auction.forced_console = -1
+		Console.forced = -1
 		Care.forced = -1
 
 
 func at(stage: Variant, who: String = "nobody") -> GameHost:
 	if not STAGES.has(str(stage)):
 		return super(stage, who)
-	auction_opened(Auction.forced_console != 0)
-	var key: String = "auction_%s_%d" % [stage, Auction.forced_console]
+	auction_opened(Console.forced != 0)
+	var key: String = "auction_%s_%d" % [stage, Console.forced]
 	if not _kept.has(key):
 		var h: GameHost
 		if str(stage) == "told":

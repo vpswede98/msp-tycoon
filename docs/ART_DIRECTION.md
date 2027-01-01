@@ -45,6 +45,23 @@ the desk with a heel mark on it, a box with "Viktors. Rör ej" on the filing cab
   Birgitta has the crocheted cushion, the notebook, the plant and the fish.
 - **Never:** a tooth as a logo, a poster of teeth, a smile, turquoise gradients, a wall of glass.
 
+**Barometerboden, the packing room: thirty clocks that all go, and a gap in the middle of them.** The room behind
+a shop in Gävle that closed in 1994, in a house from the 1890s with walls half a metre thick. January 2009. Sixten
+Lagerlund sells by post. The gap is where the tall clock stood, until the computer came.
+
+- **Light:** one green enamel lamp low over the packing table, warm and small, and the snow in the yard through one
+  deep window. What is not under the lamp is in the colour of old paper. After three in the afternoon the lamp is alone.
+- **Surfaces:** yellow-green wallpaper with a small printed twig, paler where something has hung. Brown stained boards to the
+  height of a table. Floorboards painted grey, worn to the wood along the ways one man has walked for thirty years.
+- **The clocks:** ten kinds, thirty of them on the walls. No two of a kind have the same colour, age or time. Hung where
+  there was a nail, never in rows. The barometers agree with each other to the breadth of a line. The hygrometer over
+  the coffee agrees with nobody.
+- **Whose it is:** everything has a number in pencil, and an old number struck out. The router says "RÖR EJ. S.L.", the
+  tower under the table stands behind a carton of keys, and on the lid of the printer hangs a small brass bell.
+- **Sound:** the six nearest clocks one by one, low, each in time with its own pendulum. The rest are one soft bed.
+  At the hour they strike, the first four minutes early and the last three minutes late, and nobody talks.
+- **Never:** cogwheels as ornament, steam and brass for its own sake, a clock that stands still, a wall of clocks in a grid.
+
 ## Who left what here
 
 Every object must be on one of these lists, or have a reason like them.
@@ -333,6 +350,24 @@ first. The movement is `game/friend/auction_people.gd`, the models `tools/blende
   red quilted coat with the rubber plant from the reception; a duffel coat with the paper against her nose. They
   move little, never together, and nobody stands like the one beside them.
 
+**Barometerboden, January 2009**
+
+- **Sixten Lagerlund**, who sells clocks by post. Old, thin and straight, white hair and a white
+  moustache, a grey warehouse coat with three pens in a row, a tie, since the shop is open. *His:* a watch on each wrist,
+  round steel on the left and square gold on the right, and he reads both. The spectacles hang on a cord and are only for
+  small numbers. A curl of wood wool on one shoulder that nobody has told him about. When the clocks strike his hands lie
+  still, and he goes on where he was. He is exact, never a joke and never to be pitied.
+
+**At the race, April 2009**, by `tools/blender/make_race_people.py`. They move as P-O and the blue jacket do.
+
+- **Lasse**, 61, treasurer of the folkrace club. A pear: shoulders that slope and a belly that does not. A petrol-and-sand
+  skiing jacket from 1987, and over it his wife's apron, made for somebody a head shorter. *His:* the telephone he took the
+  times with last year, on a cord round his neck. He trusts paper more: a block in the apron, a pencil behind his ear. The
+  glasses are up on his forehead, and he will look for them.
+- **Bengan**, 47, who has rolled in the third corner two years running. Short, broad, bow-legged. An oxide-red driver's
+  overall with the zip down, tape round one knee, a plaster over one eye and a nose that has been straighter. *His:* a collar
+  of foam that he has worn all day, and his helmet hung upside down from the back of his belt, one side of it scraped white.
+
 An arm begins inside the body and is closed at the top. Then there is still a shoulder when the hand goes up.
 
 Clothes that turn over clothes that do not (a cardigan over a skirt) need room: the lower one is
@@ -354,6 +389,9 @@ like a face.
 | **Lärka** | Mobile phones, the cheapest in the shop | Three digits and nothing else: `130` | Lower-case name. The dots over the ä are two birds on a wire, and one of them is leaving |
 | **Årsunda Båt & Motor** | Boats and outboards; the calendar in the office is theirs | None | Plain capitals under a flat picture of a rowing boat in the evening: six colours, no outlines |
 | **Tordyn** | Small diesel engines and generators | Letter + power class: `D6` | Stencilled capitals, sprayed on by hand and never quite level |
+| **Skogsbo** | Caravans | Length in centimetres: `440` | Upright lower-case letters along a brown and orange stripe |
+| **Målvakt** | Time boxes for races | `tm-` + digit: `tm-2` | Plain lower-case, white on grey, with the model on the same line |
+| **Synvida** | Projectors | Letter + light: `P18` | Small thin capitals beside the lens |
 | **Kvitta** | Card machines | `K` + one digit: `K2` | Lower-case name, grey on grey. The keys carry the only colour |
 | **Corvane** | Computers for X-ray pictures, sold with a sticker that forbids everything | `CX-` + digit: `CX-2` | Petrol stripe down a white front, on somebody else's case |
 | **Kortcentral** | The company behind the card payments. Only a name on receipts and displays | None | Typed, never drawn |

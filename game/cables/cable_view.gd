@@ -194,12 +194,22 @@ func _process(delta: float) -> void:
 	_dirty = false
 	for end: int in 2:
 		var xform: Transform3D = _targets[end]
-		var depth: float = (SEAT_DEPTH if _seated[end] and not _bare[end] else 0.0) - _pull[end]
+		var depth: float = (_depth(end) if _seated[end] and not _bare[end] else 0.0) - _pull[end]
 		xform.origin -= xform.basis.z * depth
 		_plugs[end].global_transform = xform
 	_run = TubeScript.smooth_path(_points(), 0.02)
-	_tube.mesh = TubeScript.build_tube(_run, radius, 6)
+	_tube.mesh = _mesh_along(_run)
 	_tube.global_transform = Transform3D.IDENTITY
+
+
+## How far the plug at this end goes into its socket.
+func _depth(_end: int) -> float:
+	return SEAT_DEPTH
+
+
+## What the cable itself looks like, along the way it is drawn.
+func _mesh_along(run: PackedVector3Array) -> ArrayMesh:
+	return TubeScript.build_tube(run, radius, 6)
 
 
 ## Too stiff to hang in a point: out of a wall it falls straight, and goes round in a bow below the plug, unless that hangs loose with its cable upwards.

@@ -388,10 +388,14 @@ func _run() -> void:
 
 	# Pause menu.
 	var pause: Control = Pause.new()
-	holder.add_child(pause)
+	var full_hd := Control.new()  # the room of these tests is larger than a screen
+	full_hd.size = SCREEN
+	holder.add_child(full_hd)
+	full_hd.add_child(pause)
 	var events: Array = []
 	pause.connect("resume_requested", func() -> void: events.append("resume"))
-	pause.connect("start_over_requested", func() -> void: events.append("start_over"))
+	pause.connect("start_screen_requested", func() -> void: events.append("start_screen"))
+	pause.connect("copy_requested", func(copy_name: String) -> void: events.append("copy:" + copy_name))
 	pause.connect("quit_requested", func() -> void: events.append("quit"))
 	pause.connect("save_requested", func() -> void: events.append("save"))
 	pause.connect("graphics_changed", func(preset: String) -> void: events.append("graphics:" + preset))
@@ -399,6 +403,17 @@ func _run() -> void:
 	pause.call("open_menu")
 	await _settle()
 	_check(events.is_empty(), "opening the menu changes nothing")
+	# At the switch the list of keys is at its longest. The last buttons stay on the screen.
+	pause.call("set_has_drawing", true)
+	pause.call("set_own_keys", (JSON.parse_string(FileAccess.get_file_as_string("res://data/place_prompts.json")) as Dictionary)["console"]["keys"])
+	pause.call("set_saved_text", "Saved at 10:09 by your own clock. In the game it is Saturday 29 November.")
+	pause.call("open_menu")
+	await _settle()
+	var last: Rect2 = _find_button(pause, "Quit to desktop").get_global_rect()
+	_check(last.end.y <= SCREEN.y - 8.0, "'Quit to desktop' is on the screen with all the keys there are: %s of %s" % [last.end.y, SCREEN.y])
+	pause.call("set_own_keys", [])
+	pause.call("set_has_drawing", false)
+	pause.call("set_saved_text", "")
 	_check(_find_label_containing(pause, "Saved") == null, "with nothing said about saving there is no line about it")
 	_find_button(pause, "Save now").pressed.emit()
 	_check(events == ["save"], "'Save now' asks the game to save")
@@ -438,23 +453,48 @@ func _run() -> void:
 	_check(Settings.fullscreen and box.text == "Fullscreen: on", "fullscreen toggle saves and says on")
 	box.button_pressed = false
 	events.clear()
-	_find_button(pause, "Start over").pressed.emit()
+	# A copy with a name.
+	_find_button(pause, "Save a copy with a name").pressed.emit()
 	await _frames(2)
-	_check(_find_label_containing(pause, "The saved game is thrown away too.") != null
-			and _find_button(pause, "Keep it").is_visible_in_tree(), "Start over asks first")
-	_check(events.is_empty(), "asking does not start over")
-	_find_button(pause, "Keep it").pressed.emit()
+	_check(events.is_empty() and _find_button(pause, "Save the copy").is_visible_in_tree(), "a copy asks for a name first")
+	_find_button(pause, "No copy").pressed.emit()
 	await _frames(2)
-	_check(events.is_empty() and pause.visible and not _find_button(pause, "Keep it").is_visible_in_tree(), "'Keep it' backs out")
-	_find_button(pause, "Start over").pressed.emit()
+	_check(events.is_empty() and pause.visible and not _find_button(pause, "No copy").is_visible_in_tree(), "'No copy' backs out")
+	_find_button(pause, "Save a copy with a name").pressed.emit()
 	await _frames(2)
 	await _press_escape()
-	_check(events.is_empty() and bool(pause.get("is_open")), "Esc backs out of the question, not out of the menu")
-	_find_button(pause, "Start over").pressed.emit()
+	_check(events.is_empty() and bool(pause.get("is_open")), "Esc backs out of the name, not out of the menu")
+	_find_button(pause, "Save a copy with a name").pressed.emit()
 	await _frames(2)
-	_visible_button(pause, "Start over").pressed.emit()
+	(pause.get("_copy_name") as LineEdit).text = "Before the sawmill"
+	_find_button(pause, "Save the copy").pressed.emit()
+	_check(events == ["copy:Before the sawmill"], "the name goes to the game: %s" % str(events))
+	pause.call("show_copy", false, "The disk is full.")
+	await _frames(2)
+	_check(_find_label(pause, "The disk is full.").is_visible_in_tree() and _find_button(pause, "Save the copy").is_visible_in_tree(), "what went wrong is said, and the name can be sent again")
+	pause.call("show_copy", true, "Saved as Before the sawmill.")
+	await _frames(2)
+	_check(_find_label(pause, "Saved as Before the sawmill.").is_visible_in_tree() and not _find_button(pause, "Save the copy").is_visible_in_tree(), "and where it went when it worked")
+	events.clear()
+	# Leaving when it could not be saved.
+	_find_button(pause, "To the start screen").pressed.emit()
+	_check(events == ["start_screen"], "'To the start screen' asks the game")
+	events.clear()
+	pause.call("ask_to_leave", "The game could not be saved.", func() -> void: events.append("left"))
+	await _frames(2)
+	_check(_find_label_containing(pause, "what you have done since it was last saved is lost") != null
+			and _find_button(pause, "Stay here").is_visible_in_tree() and not _find_button(pause, "Quit to desktop").is_visible_in_tree(), "leaving without a save asks first")
+	await _press_escape()
+	_check(events.is_empty() and bool(pause.get("is_open")) and not _find_button(pause, "Stay here").is_visible_in_tree(), "Esc stays")
+	pause.call("ask_to_leave", "The game could not be saved.", func() -> void: events.append("left"))
+	await _frames(2)
+	_find_button(pause, "Leave without saving").pressed.emit()
+	_check(events.is_empty(), "a click that came with the question does not answer it")
+	await create_timer(0.6).timeout
+	_find_button(pause, "Leave without saving").pressed.emit()
+	_check(events == ["left"], "and it leaves when that is what the player wants")
+	pause.call("close_sheet")
 	await _settle()
-	_check(events == ["start_over"] and not pause.visible, "confirming starts over once and closes")
 	events.clear()
 	pause.call("open_menu")
 	await _settle()
@@ -1294,25 +1334,21 @@ func _calendar_sheet(holder: Control) -> void:
 	_check((page.get("week_numbers") as PackedInt32Array) == PackedInt32Array([1, 2, 3, 4, 5]), "calendar: the weeks are numbered")
 	_check(_find_label(calendar, "Monday 11 February: fibre installed") != null, "calendar: a waiting day in another month is written under the page")
 	_check(_find_label(calendar, "Today is Wednesday 30 January.") != null, "calendar: today in words")
-	_check(_visible_button(calendar, "Go home") != null and _visible_button(calendar, "Only until tomorrow") == null, "calendar: when it cannot be known until when, it says Go home")
-	firm["rest"] = {"day": 14, "text": "Mon 11 February", "soon": 3, "soon_text": "Thu 31 January"}
+	_check(_visible_button(calendar, "Go home") != null, "calendar: when it cannot be known until when, it says Go home")
+	firm["rest"] = {"day": 14, "text": "Mon 11 February"}
 	calendar.call("show_days", firm)
 	await _frames(3)
 	var home: Button = _visible_button(calendar, "Go home until Mon 11 February")
-	var tomorrow: Button = _visible_button(calendar, "Only until tomorrow")
-	_check(home != null and tomorrow != null and home.has_focus(), "calendar: the main button says until when, and Enter is for that one")
+	_check(home != null and home.has_focus(), "calendar: the button says until when, and Enter is for it")
 	home.pressed.emit()
 	home.pressed.emit()
 	_check(asked == [-1], "calendar: a double click goes home once")
 	await create_timer(0.5).timeout
-	tomorrow.pressed.emit()
-	home.pressed.emit()
-	_check(asked == [-1, 3], "calendar: only until tomorrow asks for tomorrow's number, once (got %s)" % [asked])
 	firm["rest"] = {"day": 3, "text": "Thu 31 January"}
 	calendar.call("show_days", firm)
 	await _frames(3)
-	_check(_visible_button(calendar, "Go home until Thu 31 January") != null and _visible_button(calendar, "Only until tomorrow") == null,
-			"calendar: with something to do tomorrow there is one way home, not two of the same")
+	_check(_visible_button(calendar, "Go home until Thu 31 January") != null and calendar.find_children("*", "Button", true, false).filter(func(one: Button) -> bool: return one.text.contains("until")).size() == 1,
+			"calendar: there is one way home")
 
 	firm = _firm(9)
 	firm["fibre"] = {"state": "ordered", "plan": "foretag", "next_plan": "", "install_day": 14}

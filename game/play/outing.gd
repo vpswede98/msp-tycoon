@@ -7,6 +7,7 @@ const RING_SECONDS := 26.0       ## before they ring off
 const QUIET_SECONDS := 14.0      ## until they try again
 const FIRST_RING := 3.5          ## after the evening has begun
 const RING_DB := -9.0
+const JOCKE_CALLS := "call_jocke"  ## the talk with him when he is on the roof of our office
 
 var map: MapSheet
 var words: Dictionary = {}
@@ -70,11 +71,16 @@ func _mobile() -> Node3D:
 
 ## Where the player is, somebody who calls can be heard.
 func _is_in_hearing() -> bool:
-	return _game._places.is_garage() or (_game._places.at == OutWork.OFFICE and CareLines.is_morning_call(_state) and _phone() != null)
+	return _game._places.is_garage() or (_game._places.at == OutWork.OFFICE and (CareLines.is_morning_call(_state) or _game._places.spring.rings()) and _phone() != null)
 
 
 func _is_wanted() -> bool:
-	return str(_firm()["clinic"]["state"]) == ClinicJob.RANG or bool(_firm()["mill"].get("calls", false)) or CareLines.eva_rings(_state) or CareLines.is_night_call(_state)
+	return _is_somebody_else() or RoofTalk.is_calling(_state)
+
+
+## Somebody other than Jocke. They come first, and then he waits until they have hung up.
+func _is_somebody_else() -> bool:
+	return str(_firm()["clinic"]["state"]) == ClinicJob.RANG or bool(_firm()["mill"].get("calls", false)) or CareLines.eva_rings(_state) or CareLines.is_night_call(_state) or _game._places.spring.rings()
 
 
 ## "" when it is an evening like others, and otherwise how far the night at the clinic has come: see NightGuest.
@@ -93,7 +99,7 @@ func on_state() -> void:
 	_show_jocke()
 	# It stays on the bench in the garage. A call that ends in our office comes by here too, and must not show it there.
 	var at_home: bool = _game._places.is_garage()
-	var there: bool = at_home and (_is_wanted() or _phone_talks() or _can_ring())
+	var there: bool = at_home and (_is_wanted() or _phone_talks() or _can_ring() or _game._places.spring.is_wanted())
 	# It lies on the bench from the first time it has rung there, also when nobody is ringing.
 	_mobile().visible = there or (at_home and (str(_firm()["clinic"]["state"]) != ClinicJob.NONE or str(_firm()["mill"]["storm"]) != MillJob.NONE))
 	(_mobile().get_node("UsePhone") as Interactable).enabled = there
@@ -149,7 +155,8 @@ func process() -> void:
 	_ring(not _ringing)
 	_next_at = _now() + (RING_SECONDS if _ringing else QUIET_SECONDS)
 	if not _ringing:
-		_hud.say(str(PlaceTalk.caller(_state)["not_answered"]), 5.0)
+		var said: String = prompt("not_answered") if _game._places.spring.rings() else str(PlaceTalk.caller(_state)["not_answered"]) if _is_somebody_else() else RoofTalk.hung_up()
+		_hud.say(said, 5.0)
 
 
 func _ring(on: bool) -> void:
@@ -168,6 +175,9 @@ func _ring(on: bool) -> void:
 func _pick_up() -> void:
 	# Whoever has rung off can be rung back.
 	_ring(false)
+	if not _is_somebody_else():
+		_answer_jocke()
+		return
 	var caller: Dictionary = PlaceTalk.caller(_state)
 	var reply: Dictionary = _host.submit(AnswerPhoneCommand.new())
 	if not bool(reply["ok"]):
@@ -178,6 +188,27 @@ func _pick_up() -> void:
 	_game._places.talks.begin_call(str(caller["who"]), str(caller["id"]), PlaceTalk.opening(_state))
 
 
+## He stands on the roof of our office, and wants a yes or a no.
+func _answer_jocke() -> void:
+	_sounds.play("phone_pick_up", -4.0)
+	_game._on_phone = true
+	_game._places.talks.begin_lines(JOCKE_CALLS, null, RoofTalk.who(), "jocke", RoofTalk.opening(_state), _to_jocke)
+
+
+## A question first, or the answer. When he has it there is nothing left but to hang up.
+func _to_jocke() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if not RoofTalk.is_calling(_state):
+		return out
+	for id: String in RoofTalk.asks(_state):
+		out.append({"id": id, "text": RoofTalk.question(id), "command": AskRoofsCommand.new(id).to_dict()})
+	var date: String = str((_firm()["roofs"] as Dictionary)["date"])
+	for yes: bool in [true, false]:
+		out.append({"id": "yes" if yes else "no", "text": RoofTalk.says(yes), "command": AnswerRoofsCommand.new(yes).to_dict(),
+				"after": func() -> Array: return RoofTalk.after_answer(_state, yes, date)})
+	return out
+
+
 ## Micke is at work, and has his phone in his pocket.
 func _ring_micke() -> void:
 	_sounds.play("phone_pick_up", -4.0)
@@ -186,7 +217,7 @@ func _ring_micke() -> void:
 
 
 func _on_talk_ended(who: String) -> void:
-	if who != PlaceTalk.PHONE and not (who in [CareLines.MICKE, CareLines.TOMAS, LampsPlay.EVA] and _game._on_phone):
+	if who != PlaceTalk.PHONE and who != JOCKE_CALLS and not (who in [CareLines.MICKE, CareLines.TOMAS, LampsPlay.EVA] and _game._on_phone):
 		return
 	_sounds.play("phone_hang_up", -4.0)
 	_game._on_phone = false
@@ -257,6 +288,10 @@ func foot() -> String:
 static func foot_at(from: Dictionary, place: String, at_home: bool, is_beside: bool) -> String:
 	if place == ChurchyardPlay.PLACE:
 		return ""
+	if place == Roofs.SITE:
+		return str(from["foot_ring"])
+	if place == RaceDay.SITE:
+		return str(from["foot_ask"])
 	if at_home:
 		return str(from["foot_again" if is_beside else "foot_ring"])
 	if place == Auction.SITE:
@@ -297,6 +332,20 @@ func go(place: String) -> void:
 		command = GoToAuctionCommand.new()
 	elif _game._places.at == Auction.SITE:
 		command = LeaveAuctionCommand.new()
+	elif place == SpringJob.SITE:
+		command = VisitHomeCommand.new()
+	elif _game._places.at == SpringJob.SITE:
+		command = LeaveHomeCommand.new()
+	elif place == RaceDay.SITE:
+		command = GoToRaceCommand.new()
+	elif _game._places.at == RaceDay.SITE:
+		command = LeaveRaceCommand.new()
+	elif place == ShopDay.SITE or _game._places.at == ShopDay.SITE:
+		command = ShopDriveCommand.new(ShopDay.TABLE if place == ShopDay.SITE else ShopDay.OURS)
+	elif place == HomeDay.place():
+		command = VisitHomeCommand.new()
+	elif _game._places.at == HomeDay.place():
+		command = LeaveHomeCommand.new()
 	await _game._places.go(place, card, func() -> bool:
 		reply[0] = _host.submit(command)
 		return bool(reply[0]["ok"]), trip.arrive)
@@ -304,4 +353,10 @@ func go(place: String) -> void:
 		trip.break_off()
 		_hud.say(str(reply[0]["text"]), 6.0)
 		return
+	if place == HomeDay.place():
+		(_game._places.plays[place] as HomeDayPlay).say_at_the_door(reply[0])
+	elif reply[0].has("pad"):
+		(_game._places.plays[HomeDay.place()] as HomeDayPlay).tell_at_home(reply[0])
+	elif reply[0].has("says"):
+		(_game._places.plays[SpringJob.SITE] as HomePlay).tell_the_rest(reply[0]["says"])
 	_game._save()

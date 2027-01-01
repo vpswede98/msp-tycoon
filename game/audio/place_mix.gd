@@ -52,6 +52,15 @@ const LOOPS: Dictionary[String, Dictionary] = {
 		"auction_fan": ["Places/Fan", Vector3.ZERO, -21.0, 1.8, 0.0],
 		"outside_low": ["Places/Middle", Vector3(0, 0.5, -3.3), -31.0, 3.0, 0.0],
 	},
+	# The whole town, from above it, and nothing in the way.
+	"roof": {"roof_air": ["Start", Vector3(-3.0, 2.0, 1.0), -19.0, 14.0, 0.0]},
+	# People live here. It is quiet, and nowhere silent.
+	"barometerboden": {},          # thirty clocks have a sound of their own: ClockWallMix
+	"home": {
+		"outside_low": ["Hall/Mat", Vector3(0, 1.4, 1.8), -36.0, 2.5, 0.0],
+		"fridge_hum": ["Kitchen/Fridge", Vector3(0, 0.5, 0), -25.0, 1.0, 5.5],
+	},
+	"track": {},
 }
 
 ## What happens: [marker, metres from it, dB, where it is that loud, where it is gone].
@@ -113,6 +122,22 @@ const EVENTS: Dictionary[String, Dictionary] = {
 		"feet": ["Places/Middle", Vector3(0, -1.2, 0), -11.0, 1.7, 0.0],
 		"car": ["Places/Middle", Vector3(0, -0.6, -15.0), -22.0, 10.0, 0.0],
 	},
+	# The rink is a few streets away to the left, the church behind the houses to the right, and the street three floors down.
+	"roof": {
+		"roof_gust": ["Places/StandChimney", Vector3(0.5, 1.9, 0), -18.0, 4.0, 0.0],
+		"skates_far": ["Start", Vector3(-46.0, -14.0, 40.0), -25.0, 60.0, 0.0],
+		"bell_far": ["Start", Vector3(-70.0, 8.0, -20.0), -23.0, 75.0, 0.0],
+		"car": ["Start", Vector3(0, -10.5, -9.0), -25.0, 13.0, 0.0],
+	},
+	"barometerboden": {},
+	"home": {
+		"tv": ["DayRoom/Tv", Vector3(0, 0.9, 0), -21.0, 2.0, 11.0],
+		"budgie": ["DayRoom/Cage/Bird", Vector3.ZERO, -17.0, 1.6, 14.0],
+		"tick": ["Hall/Clock", Vector3.ZERO, -27.0, 1.0, 4.5],
+		"radiator": ["DayRoom/RadiatorB", Vector3(0, 0.35, 0), -22.0, 1.0, 7.0],
+		"car": ["Hall/Mat", Vector3(0, 0.6, 27.0), -25.0, 22.0, 0.0],
+	},
+	"track": {},
 }
 
 ## Seconds between two of them, or between two rows: from, to.
@@ -137,6 +162,10 @@ const PAUSE: Dictionary[String, Dictionary] = {
 	},
 	"churchyard": {"car": Vector2(90, 240)},
 	"auction": {"murmur_a": Vector2(0.3, 4.0), "murmur_b": Vector2(1.0, 7.0), "murmur_c": Vector2(3.0, 14.0), "cough": Vector2(25, 90), "feet": Vector2(2.5, 11.0), "car": Vector2(30, 110)},
+	"roof": {"roof_gust": Vector2(9, 34), "skates_far": Vector2(3.0, 14.0), "bell_far": Vector2(170, 420), "car": Vector2(28, 90)},
+	"barometerboden": {},
+	"home": {"tv": Vector2(0.6, 5.0), "budgie": Vector2(3.0, 26.0), "tick": Vector2(0.99, 1.01), "radiator": Vector2(60, 190), "car": Vector2(70, 220)},
+	"track": {},
 }
 
 ## What goes past goes this far, half on each side of its place.
@@ -147,6 +176,10 @@ const PASSES: Dictionary[String, Dictionary] = {
 	"school": {},
 	"churchyard": {"car": Vector3(36.0, 0, 0)},
 	"auction": {"car": Vector3(34.0, 0, 0)},
+	"roof": {"car": Vector3(44.0, 0, 0)},
+	"barometerboden": {},
+	"home": {"car": Vector3(40.0, 0, 0)},
+	"track": {},
 }
 
 ## What people do, and what they do it with: [marker, metres from it, dB]. The rest is given a place by whoever plays it.
@@ -175,6 +208,10 @@ const HANDS: Dictionary[String, Dictionary] = {
 	},
 	"churchyard": {"gate_iron": ["Start", Vector3(-0.5, 0.6, -2.1), -6.0]},
 	"auction": {"steel_door_open": ["YardDoor", Vector3(0.4, 1.0, 0), -3.0], "steel_door_shut": ["YardDoor", Vector3(0.4, 1.0, 0), -1.0]},
+	"roof": {},
+	"barometerboden": {},
+	"home": {},
+	"track": {},
 }
 
 ## Seats of vinyl, by the name of their place. Everybody else sits on cloth, which says nothing.
@@ -183,21 +220,25 @@ const VINYL_DB := -7.0
 
 ## Whose voice is whose: in the room, and at the other end of a call.
 const VOICES: Dictionary[String, Array] = {
-	"eva": ["voice_eva", "voice_eva_phone"], "birgitta": ["voice_birgitta", "voice_birgitta_phone"], "zeb": ["voice_zeb", "voice_zeb_phone"], "gittan": ["voice_gittan", ""],
-	"rolf": ["voice_sawyer", "voice_sawyer_phone"], "tomas": ["", "voice_tomas_phone"], "stellan": ["", "voice_stellan_phone"],
+	"eva": ["voice_eva", "voice_eva_phone"], "birgitta": ["voice_birgitta", "voice_birgitta_phone"], "zeb": ["voice_zeb", "voice_zeb_phone"], "gittan": ["voice_gittan", "voice_gittan_phone"],
+	"rolf": ["voice_sawyer", "voice_sawyer_phone"], "tomas": ["voice_tomas", "voice_tomas_phone"], "solveig": ["", "voice_solveig_phone"], "stellan": ["", "voice_stellan_phone"],
 	"agneta": ["voice_agneta", ""], "teacher": ["voice_birgitta", ""], "barbro": ["voice_birgitta", ""], "pupil": ["voice_pupil", ""],
 	"moa": ["voice_pupil", ""], "linus": ["voice_pupil", ""], "sara": ["voice_pupil", ""], "josef": ["voice_pupil", ""], "erik": ["voice_pupil", ""], "ali": ["voice_pupil", ""],
 	"malin": ["voice_malin", "voice_malin_phone"], "kent_ove": ["voice_kent_ove", "voice_kent_ove_phone"], "dragan": ["voice_dragan", "voice_dragan_phone"], "marita": ["voice_marita", "voice_marita_phone"],
 	"jocke": ["voice_low", "voice_jocke_phone"], "micke": ["voice_high", "voice_phone"],
 	"marja": ["voice_marja", "voice_marja_phone"],
+	"manager": ["voice_manager", "voice_manager_phone"], "lagerlund": ["voice_lagerlund", "voice_lagerlund_phone"], "nurse": ["voice_night_nurse", ""], "electrician": ["voice_electrician", ""],
+	"aunt": ["voice_aunt", ""],
+	"nephew": ["voice_nephew", ""], "polisher": ["voice_polisher", ""], "driver": ["voice_driver", ""], "alarm_centre": ["", "voice_alarm_centre_phone"],
 	"majvor": ["voice_majvor", ""], "auction_clerk": ["voice_auction_clerk", ""], "blue_jacket": ["voice_blue_jacket", ""], "ann_christine": ["voice_ann_christine", ""], "p_o": ["voice_p_o", ""],
+	"bengan": ["voice_blue_jacket", ""], "lasse": ["voice_p_o", ""],
 }
 ## The five in Gävle by what they are there, which is what the rest of the game calls them.
 const AT_THE_AUCTION: Dictionary[String, String] = {"auctioneer": "majvor", "clerk": "auction_clerk", "jacket": "blue_jacket", "harbour": "ann_christine", "po": "p_o",
 		"crowd_1": "blue_jacket", "crowd_2": "p_o", "crowd_3": "kent_ove", "crowd_4": "pupil", "crowd_5": "p_o", "crowd_6": "auction_clerk", "crowd_7": "marita", "crowd_8": "birgitta"}
 ## Those who have a voice in common have it higher or lower.
 const PITCH: Dictionary[String, float] = {"teacher": 1.16, "barbro": 0.88, "moa": 0.86, "linus": 1.20, "sara": 1.08, "josef": 0.74, "erik": 0.66, "ali": 0.94,
-		"crowd_1": 0.92, "crowd_2": 0.88, "crowd_3": 0.93, "crowd_4": 0.86, "crowd_5": 1.09, "crowd_6": 0.85, "crowd_7": 1.06, "crowd_8": 1.12}
+		"crowd_1": 0.92, "crowd_2": 0.88, "crowd_3": 0.93, "crowd_4": 0.86, "crowd_5": 1.09, "crowd_6": 0.85, "crowd_7": 1.06, "crowd_8": 1.12, "bengan": 1.05, "lasse": 0.90}
 const VOICE_DB := -5.0
 const PHONE_DB := -9.0
 const VACUUM_DB := -9.0      ## as PHONE_DB: in the files it is 10 dB under whoever speaks
@@ -263,6 +304,7 @@ var _vacuum: AudioStreamPlayer  # behind Marja-Leena on the telephone
 
 ## `place` is "clinic" or "office", `room` its scene in the tree. Calling it again changes nothing.
 func setup(place: String, room: Node3D, bank: SoundBank) -> void:
+	place = "home" if place == "sippbacken" else place      # the same house, another day
 	if _room != null:
 		return
 	if not EVENTS.has(place):
@@ -272,8 +314,12 @@ func setup(place: String, room: Node3D, bank: SoundBank) -> void:
 	_room = room
 	_bank = bank
 	_rng.randomize()
-	if room.has_signal("door_moved"):
-		room.connect("door_moved", _on_school_door if place == "school" else _on_yard_door if place == "auction" else _on_door_moved)
+	if room.has_signal("door_moved") and place != ShopDay.SITE:      # ClockWallMix has that door
+		room.connect("door_moved", _on_school_door if place == "school" else _on_yard_door if place == "auction" else _on_home_door if place == "home" else _on_door_moved)
+	if room.has_signal("door_refused"):
+		room.connect("door_refused", func(which: String) -> void:
+			if _here:
+				_bank.play_at("door_locked", _home_door(which), -4.0))
 	if room.has_signal("strips_moved"):
 		room.connect("strips_moved", func() -> void:
 			if _here:
@@ -600,7 +646,7 @@ func advance(seconds: float) -> void:
 	for source: String in _wait:
 		_wait[source] -= seconds
 		# The water does not stop for anybody.
-		if _wait[source] <= 0.0 and (_hush <= 0.0 or source in ["bubbles", "hood_tick"] or (source in SAWS and _row.has(source))):
+		if _wait[source] <= 0.0 and (_hush <= 0.0 or source in ["bubbles", "hood_tick", "tick"] or (source in SAWS and _row.has(source))):
 			_next(source)
 
 
@@ -726,6 +772,8 @@ func _can(source: String) -> bool:
 			return _hour >= SAW_FROM and _hour < SAW_ENDS
 		"loader", "boards":
 			return _hour < YARD_ENDS
+		"skates_far":
+			return _snow and _hour < EVENING_ENDS
 		"printer":
 			return _prints
 		"bell":
@@ -830,6 +878,14 @@ func _new_row(source: String) -> Array:
 		"murmur_a", "murmur_b", "murmur_c":
 			for i: int in _rng.randi_range(1, 3):
 				row.append(["auction_murmur", _rng.randf_range(2.2, 4.2)])
+		"tv":
+			for i: int in _rng.randi_range(2, 5):
+				row.append(["tv_talk", _rng.randf_range(4.6, 7.4)])
+		"budgie":
+			for i: int in _rng.randi_range(1, 4):
+				row.append(["budgie", _rng.randf_range(1.6, 4.0)])
+		"tick":
+			row.append(["clock_second", 0.0])
 		"cough":
 			row.append(["auction_cough", 0.0])
 		"feet":
@@ -837,6 +893,14 @@ func _new_row(source: String) -> Array:
 			_spot["feet"] = Vector3(_rng.randf_range(-2.5, 2.5), 0, _rng.randf_range(-2.0, 2.0))
 			for i: int in _rng.randi_range(1, 3):
 				row.append(["carpet_step", _rng.randf_range(0.45, 0.9)])
+		"skates_far":
+			# Somebody takes a few strokes and glides. It is never the same one twice, or from the same end of the ice.
+			_spot["skates_far"] = Vector3(_rng.randf_range(-22.0, 22.0), 0, _rng.randf_range(-9.0, 9.0))
+			var stroke: float = _rng.randf_range(0.75, 1.25)
+			for i: int in _rng.randi_range(2, 6):
+				row.append(["skates_far", stroke * _rng.randf_range(0.85, 1.2)])
+		"roof_gust", "bell_far":
+			row.append([source, 0.0])
 		"shift":
 			row.append(["vinyl_shift", 0.0])
 		"drip", "drip_shed", "drip_saw":
@@ -953,6 +1017,16 @@ func _on_school_door(open: bool) -> void:
 func _on_yard_door(open: bool) -> void:
 	if _here:
 		play("steel_door_" + ("open" if open else "shut"))
+
+
+## Every door in the home is heard where it hangs. The one to the street is of glass.
+func _on_home_door(which: String, open: bool) -> void:
+	if _here:
+		_bank.play_at(("glass_door_" if which == "entrance" else "clinic_door_") + ("open" if open else "shut"), _home_door(which), -5.0)
+
+
+func _home_door(which: String) -> Vector3:
+	return (_room.get_node("Doors").get_node(which) as Node3D).global_position + Vector3(0, 1.0, 0)
 
 
 func _on_paper_changed(on: bool) -> void:

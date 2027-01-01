@@ -182,10 +182,11 @@ func test_copy_costs_what_eva_said_yes_to() -> void:
 		Care.look(h._sim)
 		equal(_due(h), ["copy %d" % pair[1]], str(pair[0]))
 		var firm_now: Firm = h._sim.firm
-		firm_now.day = GameDate.day_of(2008, 9, 25)
+		var bill: int = OutWork._bill_day_from(firm_now, today)
+		firm_now.day = bill
 		var paid: Array = CareWork.money(firm_now)
 		equal(paid.map(func(one: Dictionary) -> int: return int(one.get("amount", -1))), [pair[2]] if pair[2] > 0 else [], "%s: on the 25th" % pair[0])
-		firm_now.day = GameDate.day_of(2008, 10, 25)
+		firm_now.day = OutWork._bill_day_from(firm_now, bill + 1)
 		equal(CareWork.money(firm_now).map(func(one: Dictionary) -> String: return str(one["type"])), ["care_not_paid"] if pair[2] > 0 else [], "%s: none was made since" % pair[0])
 		firm_now.day = today
 
@@ -225,7 +226,7 @@ func test_a_box_at_the_clinic_makes_no_evening() -> void:
 	while GameDate.weekday_of(int(firm(h)["day"])) != 3:
 		end_day(h, int(firm(h)["day"]) + 1)
 	does(h, OrderItemCommand.new("disk_usb", "clinic"))
-	equal(GameDate.of(int(h._sim.firm.needed()["day"]))["text"], "Monday 29 September", "they are open again on Monday")
+	equal(int(h._sim.firm.needed()["day"]), int(firm(h)["day"]) + 4, "they are open again on Monday")
 	Care.forced = 0
 	check(h._sim.firm._waiting().any(func(one: Dictionary) -> bool: return int(one["day"]) == int(firm(h)["day"]) + 1 and not one.has("then")), "before this, as it was")
 	Care.forced = 1

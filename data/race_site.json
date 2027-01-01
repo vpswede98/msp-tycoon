@@ -1,0 +1,167 @@
+{
+	"track": {
+		"name": "the gravel pit",
+		"line": {
+			"box": "t_line",
+			"label": "line to the club's hut",
+			"start": {
+				"plan": "foretag",
+				"ip": "203.0.113.86"
+			}
+		},
+		"devices": [
+			{
+				"id": "t_line",
+				"name": "Phone line box in the hut",
+				"kind": "fibrebox",
+				"ports": [
+					"lan"
+				],
+				"labels": {
+					"lan": "network port"
+				},
+				"spot": "hut"
+			},
+			{
+				"id": "t_router",
+				"name": "Club's Tallnet R3",
+				"kind": "nat_router",
+				"model": "r3",
+				"ports": [
+					"wan",
+					"lan1",
+					"lan2",
+					"lan3",
+					"lan4"
+				],
+				"labels": {
+					"wan": "INTERNET",
+					"lan1": "LAN 1",
+					"lan2": "LAN 2",
+					"lan3": "LAN 3",
+					"lan4": "LAN 4"
+				},
+				"lan_label": "LAN ports",
+				"spot": "hut",
+				"lan": {
+					"name": "Club",
+					"ip": "192.168.1.1",
+					"mask": "255.255.255.0",
+					"dhcp": {
+						"first": "192.168.1.100",
+						"last": "192.168.1.150"
+					}
+				},
+				"wan": {
+					"ip": "203.0.113.86",
+					"mask": "255.255.255.0",
+					"gateway": "203.0.113.1"
+				},
+				"dns": "198.51.100.53"
+			},
+			{
+				"id": "t_van",
+				"name": "Tallnet S8 in the caravan",
+				"kind": "switch",
+				"model": "s8",
+				"vlan_name": "Default",
+				"port_count": 8,
+				"label_prefix": "port ",
+				"spot": "caravan"
+			},
+			{
+				"id": "t_fin",
+				"name": "Tallnet S8 at the finish line",
+				"kind": "switch",
+				"model": "s8",
+				"vlan_name": "Default",
+				"port_count": 8,
+				"label_prefix": "port ",
+				"spot": "finish"
+			},
+			{
+				"id": "t_kio",
+				"name": "Tallnet S8 in the kiosk",
+				"kind": "switch",
+				"model": "s8",
+				"vlan_name": "Default",
+				"port_count": 8,
+				"label_prefix": "port ",
+				"spot": "kiosk"
+			},
+			{
+				"id": "t_big",
+				"name": "switch from Jocke's car",
+				"kind": "switch",
+				"model": "s24v",
+				"vlan_name": "Default",
+				"port_count": 24,
+				"label_prefix": "port ",
+				"spot": "caravan",
+				"present": false
+			},
+			{
+				"id": "t_laptop",
+				"name": "Micke's laptop in the caravan",
+				"kind": "pc",
+				"auto": true,
+				"chooses": true,
+				"ports": [
+					"eth0"
+				],
+				"labels": {
+					"eth0": "network port"
+				},
+				"spot": "caravan"
+			},
+			{
+				"id": "t_screen",
+				"name": "Computer in the horse box",
+				"kind": "pc",
+				"auto": true,
+				"chooses": true,
+				"ports": [
+					"eth0"
+				],
+				"labels": {
+					"eth0": "network port"
+				},
+				"spot": "sheet"
+			},
+			{
+				"id": "t_times",
+				"name": "Timing box",
+				"kind": "card",
+				"auto": true,
+				"chooses": true,
+				"ports": [
+					"eth0"
+				],
+				"labels": {
+					"eth0": "network port"
+				},
+				"spot": "finish"
+			},
+			{
+				"id": "t_cards",
+				"name": "Card machine in the kiosk",
+				"kind": "card",
+				"auto": true,
+				"chooses": true,
+				"ports": [
+					"eth0"
+				],
+				"labels": {
+					"eth0": "network port"
+				},
+				"spot": "kiosk"
+			}
+		],
+		"cables": [
+			[
+				"t_line/lan",
+				"t_router/wan"
+			]
+		]
+	}
+}

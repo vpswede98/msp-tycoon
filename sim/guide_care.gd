@@ -37,18 +37,20 @@ static func file() -> Dictionary:
 
 
 static func owns(step_id: String) -> bool:
-	return STEPS.has(step_id) or GuideCareC2.owns(step_id) or GuideCareC3.owns(step_id)
+	return STEPS.has(step_id) or GuideCareC2.owns(step_id) or GuideCareC3.owns(step_id) or GuideConsole.owns(step_id)
 
 
 ## Its place among the steps of the whole autumn.
 static func place_of(step_id: String) -> int:
+	if GuideConsole.owns(step_id):
+		return STEPS.size() + GuideCareC2.STEPS.size() + GuideCareC3.STEPS.size() + GuideConsole.STEPS.find(step_id)
 	if GuideCareC3.owns(step_id):
 		return STEPS.size() + GuideCareC2.STEPS.size() + GuideCareC3.STEPS.find(step_id)
 	return STEPS.size() + GuideCareC2.STEPS.find(step_id) if GuideCareC2.owns(step_id) else STEPS.find(step_id)
 
 
 static func is_idle(step_id: String) -> bool:
-	return IDLE.has(step_id) or GuideCareC2.is_idle(step_id) or GuideCareC3.is_idle(step_id)
+	return IDLE.has(step_id) or GuideCareC2.is_idle(step_id) or GuideCareC3.is_idle(step_id) or GuideConsole.is_idle(step_id)
 
 
 static func is_on(state: Dictionary) -> bool:
@@ -589,6 +591,8 @@ static func gateway_fault(state: Dictionary) -> String:
 # Where it happens
 
 static func targets(state: Dictionary, step_id: String) -> Dictionary:
+	if GuideConsole.owns(step_id):
+		return GuideConsole.targets(state, step_id)
 	if GuideCareC3.owns(step_id):
 		return GuideCareC3.targets(state, step_id)
 	if GuideCareC2.owns(step_id):
@@ -678,6 +682,8 @@ static func _stopped_at(state: Dictionary) -> String:
 
 ## The sets of words that hold now, the one that fits best first: "inner" stands for "inner_say", "inner_ask" and the rest.
 static func variants(state: Dictionary, step_id: String) -> Array[String]:
+	if GuideConsole.owns(step_id):
+		return GuideConsole.variants(state, step_id)
 	if GuideCareC3.owns(step_id):
 		return GuideCareC3.variants(state, step_id)
 	if GuideCareC2.owns(step_id):
@@ -862,6 +868,8 @@ static func by_the_door_here(state: Dictionary, line: String) -> String:
 
 
 static func _texts(state: Dictionary, step_id: String) -> Dictionary:
+	if GuideConsole.owns(step_id):
+		return GuideConsole.texts(state, step_id)
 	if BILLS.has(step_id) and (_care(state)["due"] as Array).size() > 1:
 		return _texts_of_bills(state)
 	if GuideCareC3.owns(step_id):
@@ -939,6 +947,8 @@ static func fill(text: String, filled: Dictionary) -> String:
 ## What somebody who is somewhere else hears about a step that waits for them, or "" when it has no words of its own.
 ## With "_been" after the step it is for those who came from there today and have been told already.
 static func waits(step_id: String) -> String:
+	if GuideConsole.owns(step_id):
+		return ""  # nobody waits for it
 	var plain: String = step_id.trim_suffix("_been")
 	if GuideCareC3.owns(plain):
 		return GuideCareC3.waits(step_id)
@@ -949,6 +959,8 @@ static func waits(step_id: String) -> String:
 
 ## The id of the reality note that belongs to a step, or "". Only those after the Monday have one here: the others open from their windows.
 static func note_of(state: Dictionary, step_id: String) -> String:
+	if GuideConsole.owns(step_id):
+		return GuideConsole.note_of(step_id)
 	return GuideCareC3.note_of(state, step_id) if GuideCareC3.owns(step_id) else ""
 
 

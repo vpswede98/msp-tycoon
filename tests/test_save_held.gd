@@ -320,8 +320,10 @@ func test_a_copied_save_wins() -> void:
 	check(SaveFile.write({"version": 1, "day": 8}, PATH), "played on")
 	_put(PATH, _save_text(3, 1, "x"))
 	equal(int(SaveFile.read(PATH).get("day", 0)), 3, "one with a low number")
-	# Copied while the game is on, and then the game is played further.
+	# Copied while the game is on, and then the game is played further: the player says which it is to be.
 	_put(PATH, _save_text(20, 900, "x"))
+	check(not SaveFile.write({"version": 1, "day": 4}, PATH) and SaveFile.is_others(PATH), "nothing is written over it by itself")
+	SaveFile.accept(PATH, FileAccess.get_md5(PATH))
 	check(SaveFile.write({"version": 1, "day": 4}, PATH), "the game that is on is saved")
 	DirAccess.remove_absolute(PATH)
 	equal(int(SaveFile.read(PATH).get("day", 0)), 20, "the one that was copied there became the one before")
@@ -454,6 +456,7 @@ func test_a_held_tmp_is_gone_round() -> void:
 	_put(PATH, _save_text(5, 5, ""))
 	_put(PATH + ".tmp2", _save_text(3, 3, "x"))
 	_put(PATH + ".tmp", _save_text(4, 4, "x"))
+	SaveFile.forget(PATH)  # it is another day
 	var process: int = _hold(5000, PATH + ".tmp")
 	check(SaveFile.write({"version": 1, "day": 6}, PATH), "written: " + SaveFile.last_error)
 	check(OS.is_process_running(process), "while it was held")
@@ -465,6 +468,7 @@ func test_a_held_tmp_is_gone_round() -> void:
 	_put(PATH + ".old", _save_text(4, 4, ""))
 	_put(PATH + ".tmp2", _save_text(5, 5, ""))
 	_put(PATH + ".tmp", "{")
+	SaveFile.forget(PATH)
 	process = _hold(5000, PATH + ".tmp")
 	SaveFile.write({"version": 1, "day": 6}, PATH)
 	check(OS.is_process_running(process), "while it was held")

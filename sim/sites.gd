@@ -31,6 +31,8 @@ static func read_all() -> Dictionary:
 	var out: Dictionary = OutWork.read_file(NetworkSim.SITES_PATH).duplicate()
 	out.merge(OutWork.read_file(Zeb.SITES_PATH))
 	out.merge(OutWork.read_file(Standard.SITES_PATH))
+	out.merge(OutWork.read_file(RaceDay.SITES_PATH))
+	out.merge(OutWork.read_file(ShopDay.SITES_PATH))
 	return out
 
 
@@ -86,25 +88,37 @@ static func add_devices(sim: NetworkSim, site: String) -> void:
 # ---------------------------------------------------------------------------
 # What a box remembers
 
-## True for a model that forgets what it is set to when the power goes, unless its Save button has been pressed.
+## True for a model that forgets what it is set to when the power goes, unless somebody has saved it.
+static func forgets(sim: NetworkSim, device: NetworkSim.SimDevice) -> bool:
+	return has_button(sim, device) or Console.is_typed(sim, device)
+
+
+## True for one of those with a page, and a Save button on it.
 static func has_button(sim: NetworkSim, device: NetworkSim.SimDevice) -> bool:
 	return str((sim._models.get(device.model, {}) as Dictionary).get("saves", "")) == BUTTON
 
 
-## Everything a router is set to, as plain values. Nothing it was handed by others is in it.
+## Everything a router or a switch is set to, as plain values. Nothing it was handed by others is in it.
 static func settings(device: NetworkSim.SimDevice) -> Dictionary:
+	if device.kind == "switch":
+		return Console.settings(device)
 	var wan: NetworkSim.SimPort = device.ports[NetworkSim.WAN] as NetworkSim.SimPort
 	var typed: bool = device.wan_mode == "fixed"
-	return {
+	var out: Dictionary = {
 		"wan_mode": device.wan_mode, "wan_ip": Ip.to_text(wan.ip) if typed else "", "wan_mask": Ip.to_text(wan.mask) if typed else "",
 		"wan_gateway": Ip.to_text(device.wan_gateway) if typed else "", "dns": Ip.to_text(device.dns), "nat": device.nat,
 		"extra_ip": Ip.to_text(device.extra_ip), "rules": device.rules.duplicate(true), "next_rule_id": device.next_rule_id,
 		"nets": device.nets.map(func(net: RouterNet) -> Dictionary: return net.to_dict()),
 	}
+	if not device.routes.is_empty():
+		out["routes"] = Routes.to_plain(device)
+	return out
 
 
-## Set a router to what settings() gave. Returns false when no command could have set it so.
+## Set it to what settings() gave. Returns false when no command could have set it so.
 static func take_settings(sim: NetworkSim, device: NetworkSim.SimDevice, kept: Dictionary) -> bool:
+	if device.kind == "switch":
+		return Console.take_settings(sim, device, kept)
 	var wanted: Dictionary = kept.duplicate(true)
 	if not wanted.get("nets", null) is Array:
 		return false
@@ -113,7 +127,8 @@ static func take_settings(sim: NetworkSim, device: NetworkSim.SimDevice, kept: D
 			return false
 		raw["dhcp"]["leases"] = {}
 	device.rules = []
-	if not str(wanted.get("wan_mode", "")) in ["none", "fixed", "auto"] or not SimSave._load_nets(sim, device, wanted) or not SimSave._load_door(sim, device, wanted):
+	if not str(wanted.get("wan_mode", "")) in ["none", "fixed", "auto"] or not SimSave._load_nets(sim, device, wanted) or not SimSave._load_door(sim, device, wanted) \
+			or not Routes.load_plain(sim, device, wanted):
 		return false
 	device.wan_mode = str(wanted["wan_mode"])
 	device.wan_leased = false
@@ -137,12 +152,12 @@ static func keep_settings(device: NetworkSim.SimDevice) -> void:
 static func after_restart(sim: NetworkSim, device: NetworkSim.SimDevice) -> Dictionary:
 	if not device.kept.is_empty():
 		return device.kept
-	return settings(sim._new_device(device.info, device.site))
+	return Console.blank(device) if device.kind == "switch" else settings(sim._new_device(device.info, device.site))
 
 
 ## True when something on it would be gone after a power cut.
 static func is_unsaved(sim: NetworkSim, device: NetworkSim.SimDevice) -> bool:
-	return has_button(sim, device) and settings(device) != after_restart(sim, device)
+	return forgets(sim, device) and settings(device) != after_restart(sim, device)
 
 
 ## The power has been gone in this place and is back. Whatever nobody saved is forgotten, and
@@ -166,8 +181,11 @@ static func restart_one(sim: NetworkSim, device_id: String, day: int, minutes: i
 
 
 static func _forget(sim: NetworkSim, device: NetworkSim.SimDevice) -> void:
-	if has_button(sim, device):
+	if forgets(sim, device):
+		var called: String = device.called
 		take_settings(sim, device, after_restart(sim, device).duplicate(true))
+		if device.kind == "switch":
+			Console.note_start(sim, device, called)
 	if device.wan_leased:
 		IspLines._release(device)
 	for net: RouterNet in device.nets:
@@ -189,7 +207,19 @@ static func _note_started(sim: NetworkSim, site: String, day: int, minutes: int)
 ## Which device in a place an item becomes when it is put there, and which one it can take the
 ## place of: {"device", "instead_of"}, or {} when there is no use for it there.
 static func takes(sim: NetworkSim, site: String, item_id: String) -> Dictionary:
-	return (sim.site_info(site).get("takes", {}) as Dictionary).get(item_id, {}) as Dictionary
+	return use_of(sim.site_info(site), item_id)
+
+
+## The same from what data/sites.json says of the place. What is only there for routes, or for the roof, has no use before there are any.
+static func use_of(info: Dictionary, item_id: String) -> Dictionary:
+	var found: Dictionary = (info.get("takes", {}) as Dictionary).get(item_id, {}) as Dictionary
+	return {} if (str(found.get("for", "")) == "routes" and not Routes.is_open()) or (str(found.get("for", "")) == "roofs" and not Roofs.is_open()) else found
+
+
+## True when another model stands where this order was put: it has made way for a better one, and only its papers are left.
+static func has_made_way(sim: NetworkSim, order: Dictionary) -> bool:
+	var device: NetworkSim.SimDevice = sim.dev(str(order.get("device", "")))
+	return str(order.get("site", "")) == OutWork.OFFICE and device != null and device.kind == "nat_router" and device.model != str(sim.firm.item_info(str(order["item"])).get("model", device.model))
 
 
 ## Everything an order becomes there: some come as a pair.

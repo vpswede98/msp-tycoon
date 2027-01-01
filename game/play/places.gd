@@ -32,6 +32,11 @@ const REACH: Dictionary[String, float] = {
 	SchoolDay.SITE: 200.0,
 	ChurchyardPlay.PLACE: 90.0,
 	Auction.SITE: 130.0,
+	Roofs.SITE: RoofRoom.REACH,
+	SpringJob.SITE: 160.0,
+	RaceDay.SITE: 260.0,
+	ShopDay.SITE: 90.0,
+	"sippbacken": 160.0,
 }
 
 var scenes: Dictionary[String, String] = {}  ## the other places: name -> scene file
@@ -40,6 +45,12 @@ var outing: Outing                           ## the phone, the door, the map and
 var talks: Conversation
 var errands: CareErrands                     ## the router's log and what else the clinic's autumn leaves in the garage
 var auction: AuctionErrand                   ## the catalogue from Gävle
+var spring: SpringCalls                      ## the telephone in January
+var price: SpringPad                         ## the price for the three homes, in the garage and in the office
+var race: RaceErrand                         ## the yellow lamp, the start lamp and the drums before race day
+var shop: ShopPhone                          ## who is called on the day at Barometerboden, and what they say
+var shop_evening: ShopEvening                ## the pad when that day is over
+var evening: HomeEvening                     ## what it took at Sippbacken, on the pad, when the player is home again
 var at: String = GARAGE
 var took: Dictionary = {}                    ## the last change: seconds to "load", and to "swap"
 
@@ -58,18 +69,51 @@ func setup(game: GarageGame) -> void:
 	outing = Outing.new(game)
 	errands = CareErrands.new(game)
 	auction = AuctionErrand.new(game)
+	spring = SpringCalls.new(game)
+	price = SpringPad.new(game)
+	race = RaceErrand.new(game)
+	shop = ShopPhone.new(game)
+	shop_evening = ShopEvening.new(game)
+	evening = HomeEvening.new(game)
 	add_place(OutWork.CLINIC, "res://game/places/clinic.tscn", ClinicPlay.new(game))
 	add_place(OutWork.OFFICE, "res://game/places/office.tscn", OfficePlay.new(game))
 	add_place(MillWork.MILL, "res://game/places/sawmill.tscn", MillPlay.new(game))
 	add_place(SchoolDay.SITE, "res://game/places/school.tscn", SchoolPlay.new(game))
 	add_place(ChurchyardPlay.PLACE, "res://game/places/churchyard.tscn", ChurchyardPlay.new(game))
 	add_place(Auction.SITE, AuctionPlay.scene, AuctionPlay.new(game))
+	add_place(Roofs.SITE, RoofPlay.SCENE, RoofPlay.new(game))
+	add_place(SpringJob.SITE, HomePlay.SCENE, HomePlay.new(game))
+	add_place(RaceDay.SITE, RacePlay.scene, RacePlay.new(game))
+	add_place(ShopDay.SITE, BaroPlay.SCENE, BaroPlay.new(game))
+	add_place(HomeDay.place(), HomePlay.SCENE, HomeDayPlay.new(game))
 
 
 func add_place(place: String, scene: String, its_play: PlacePlay) -> void:
 	scenes[place] = scene
 	plays[place] = its_play
 	its_play.place = place
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		_let_go()
+
+
+## The game is over, for this time. The jobs of a place know each other in circles, and nobody ever lets go of a circle: what they keep, such as the
+## pictures of the papers on a wall, would be there for as long as the program runs.
+func _let_go() -> void:
+	var parts: Array[GamePart] = []
+	parts.append_array(plays.values())
+	var i: int = 0
+	while i < parts.size():
+		for property: Dictionary in parts[i].get_property_list():
+			if int(property["usage"]) & PROPERTY_USAGE_SCRIPT_VARIABLE and int(property["type"]) == TYPE_OBJECT:
+				var other: Variant = parts[i].get(str(property["name"]))
+				if is_instance_valid(other) and other is GamePart:
+					parts[i].set(str(property["name"]), null)
+					if not parts.has(other):
+						parts.append(other)
+		i += 1
 
 
 ## The picture tests ask this too, so that they never show more than the player gets to see.
@@ -86,6 +130,9 @@ func build() -> void:
 	outing.build()
 	errands.build()
 	auction.build()
+	spring.build()
+	price.build()
+	shop.build()
 	for its_play: PlacePlay in plays.values():
 		its_play.build()
 	_game._errands.build()
@@ -119,6 +166,27 @@ static func cable_words(words: Dictionary, from: String, was: String) -> String:
 	return str(words["held" if was == "" else "held_pulled"]).format({"from": from, "was": was})
 
 
+## What stands at the foot of the view while a paper is held up before the eyes, wherever that is: as Hud.set_prompt() takes it, or [].
+func paper_prompt() -> Array:
+	var ours: Array = price.paper_prompt() + evening.paper_prompt() + shop_evening.paper_prompt()
+	return ours if not ours.is_empty() else play().paper_prompt() if play() != null else []
+
+
+## The left button, before what is under the dot. True when what is in the hands took it.
+func click() -> bool:
+	return price.click() or evening.click() or shop_evening.click() or play() != null and play().click()
+
+
+## The right button, and Escape. True when something was put back.
+func put_back() -> bool:
+	return price.put_back() or evening.put_back() or shop_evening.put_back() or play() != null and play().put_back()
+
+
+## Both hands are about something, and the right button is for that.
+func is_holding() -> bool:
+	return price.is_held() or evening.is_held() or shop_evening.is_held() or play() != null and play().is_holding()
+
+
 ## Nothing is clicked through a wall. The garage has none inside.
 func hides(item: Interactable, eye: Vector3) -> bool:
 	return play() != null and play().is_behind_a_wall(item, eye)
@@ -148,8 +216,17 @@ func cable_home() -> Node:
 	return _place.get_node("Cables")
 
 
+## Where a cable from this device hangs. Somebody can join something in the garage while the player is elsewhere, and that cable is not in the other room.
+func cable_home_of(device_id: String) -> Node:
+	return cable_home() if play() == null or play().owns(device_id) else _game.get_node("Cables")
+
+
 func on_state(before: Dictionary) -> void:
 	auction.on_state()
+	price.on_state()
+	race.on_state()
+	shop.on_state()
+	shop_evening.on_state()
 	if is_garage():
 		outing.on_state()
 		errands.on_state()
@@ -163,6 +240,10 @@ func process(delta: float) -> void:
 	outing.process()
 	_game._zeb.process()
 	talks.process()
+	price.process(delta)
+	shop.process()
+	shop_evening.process(delta)
+	evening.process(delta)
 	if play() != null and not _changing:
 		play().process(delta)
 
@@ -358,6 +439,7 @@ func _back_to_garage() -> void:
 	outing.on_state()
 	errands.on_state()
 	auction.on_state()
+	price.on_state()
 
 
 ## Bounced light fades over several seconds, so the last room would still hang on these walls.

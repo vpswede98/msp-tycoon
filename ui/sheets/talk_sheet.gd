@@ -22,7 +22,7 @@ const ROW := 42.0
 const LETTERS_PER_SECOND := 42.0
 const LETTERS_PER_SYLLABLE := 3
 const FOOT := 30.0
-const LEAST_ROWS := 3
+const GROWS := 0.20               ## seconds the paper takes to make room for what can be answered
 
 ## How fast it is written. Tests make it quicker.
 var pace: float = 1.0
@@ -44,11 +44,14 @@ var _choices: Array = []          # what can be said now: [{"id", "text"}]
 var _list: Array = []             # every line there has been a choice of: {"id", "text", "done", "said": the player has said it, "new": waits for the question}
 var _waits: bool = false          # a line was said, and the answer has not come
 var _phone: bool = false
+var _foot: HBoxContainer
+var _growth: Tween
+var _shown: bool = false          # the new lines have their room, and are there to be said
 
 
 func _init() -> void:
 	super()
-	sheet_size = Vector2(WIDTH, 260)
+	sheet_size = Vector2(WIDTH, 0)
 	_paper.taped = false
 	_header.visible = false
 	(_header.get_parent().get_child(1) as Control).visible = false
@@ -75,8 +78,11 @@ func _init() -> void:
 	_said.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	content.add_child(_said)
 
-	var foot := HBoxContainer.new()
+	# At the bottom of the paper, wherever the top of it is.
+	_foot = HBoxContainer.new()
+	var foot: HBoxContainer = _foot
 	foot.add_theme_constant_override("separation", 14)
+	foot.size_flags_vertical = Control.SIZE_EXPAND | Control.SIZE_SHRINK_END
 	content.add_child(foot)
 	_rows = VBoxContainer.new()
 	_rows.add_theme_constant_override("separation", 0)
@@ -128,8 +134,10 @@ func show_talk(talk: Dictionary) -> void:
 	_first_focus = _go_on if not _go_on.disabled else first_choice()
 	if _first_focus == null:
 		_first_focus = _leave
+	sheet_size.y = _paper.size.y if is_open else 0.0   # no smaller at once than it was
 	refit()
 	open_sheet()
+	(func() -> void: _grow_to(not _writing and not has_more())).call_deferred()
 
 
 ## The host did not take the line: {"ok", "text"}. It can be said again, or something else can.
@@ -153,7 +161,7 @@ func show_result(reply: Dictionary) -> void:
 
 
 func is_writing() -> bool:
-	return _writing
+	return _writing or (_growth != null and _growth.is_running() and _shown)
 
 
 ## There is another sentence after this one.
@@ -215,16 +223,55 @@ func _show_you(you: String) -> void:
 	_you.custom_minimum_size = Vector2(0.0, maxf(needed, _you.custom_minimum_size.y if is_open else 0.0))
 
 
-## Room for the longest sentence from the start, so that the lines under it stay where they are.
+## Room for the longest of these sentences, so that the paper does not change between them.
 func _reserve() -> void:
 	var font: Font = _said.get_theme_font("font")
-	var rows: int = LEAST_ROWS
+	var rows: int = 1
 	for text: String in _texts:
 		var high: float = font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, SAID_WIDTH, SAID_SIZE, -1,
 				TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND).y
 		rows = maxi(rows, roundi(high / font.get_height(SAID_SIZE)))
 	var needed: float = float(rows) * (font.get_height(SAID_SIZE) + float(_said.get_theme_constant("line_spacing")))
-	_said.custom_minimum_size.y = maxf(needed, _said.custom_minimum_size.y if is_open else 0.0)
+	_said.custom_minimum_size.y = needed
+
+
+## The paper is as high as what is on it. It gets its height over a moment, upwards, and what is at the bottom of it stays where it is. `for_answers`: the lines that are
+## new get their room first and are seen when they have it.
+func _grow_to(for_answers: bool) -> void:
+	if _growth != null:
+		_growth.kill()
+	_growth = null
+	var high: float = _margin.get_combined_minimum_size().y
+	if for_answers:
+		var rows: float = 0.0
+		for row: Node in _rows.get_children():
+			rows += (row as SayRow).custom_minimum_size.y
+		high += maxf(0.0, rows - _foot.get_combined_minimum_size().y)
+	_shown = for_answers
+	if not is_inside_tree() or not is_open or absf(high - _paper.size.y) < 1.0:
+		_set_high(high)
+		_all_there()
+		return
+	_growth = create_tween()
+	_growth.tween_method(_set_high, _paper.size.y, high, GROWS / maxf(pace, 1.0)).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_growth.tween_callback(_all_there)
+
+
+func _set_high(high: float) -> void:
+	sheet_size.y = high
+	_layout()
+
+
+func _all_there() -> void:
+	_growth = null
+	if not _shown:
+		sheet_size.y = 0.0
+		_layout()
+		return
+	_show_rows()
+	sheet_size.y = 0.0
+	refit()
+	_focus_on_answer()
 
 
 func _fill_rows() -> void:
@@ -243,13 +290,13 @@ func _fill_rows() -> void:
 	_show_rows()
 
 
-## While somebody talks the lines are there in grey, and cannot be said yet. A new one keeps its room and is not drawn: it
-## would answer what has not been asked.
+## While somebody talks the lines are there in grey, and cannot be said yet. A new one is not there at all: it would answer what has not been asked. The
+## paper makes room for it when it is its turn.
 func _show_rows() -> void:
 	var may: bool = not _writing and _at >= _texts.size() - 1 and not _waits
 	for row: Node in _rows.get_children():
 		(row as SayRow).set_waiting(not may)
-		(row as SayRow).modulate.a = 0.0 if bool(row.get_meta("new")) and not may and not _waits else 1.0
+		(row as SayRow).visible = not bool(row.get_meta("new")) or _waits or (may and _shown)
 	_go_on.visible = true
 	_go_on.disabled = _at >= _texts.size() - 1 and not _writing
 	_go_on.modulate.a = 0.0 if _go_on.disabled else 1.0
@@ -273,6 +320,7 @@ func _begin() -> void:
 	_said.text = _texts[_at] if _at < _texts.size() else ""
 	_written = 0.0
 	_syllables = 0
+	_shown = false
 	_writing = _said.text != ""
 	_said.visible_characters = 0 if _writing else -1
 	_show_rows()
@@ -298,9 +346,14 @@ func _end_writing() -> void:
 	_writing = false
 	_said.visible_characters = -1
 	_show_rows()
-	if _at < _texts.size() - 1 or not is_inside_tree():
+	if _at >= _texts.size() - 1:
+		_grow_to(true)
+
+
+## The last word has been said. The keyboard goes to what can be answered.
+func _focus_on_answer() -> void:
+	if not is_inside_tree() or not is_open or covered:
 		return
-	# The last word has been said. The keyboard goes to what can be answered.
 	var next: Control = first_choice() if first_choice() != null else _leave
 	next.grab_focus()
 

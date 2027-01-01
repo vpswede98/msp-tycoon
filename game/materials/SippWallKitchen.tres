@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://game/materials/shaders/sippbacken_wall.gdshader" id="1"]
+
+[resource]
+resource_name = "SippWallKitchen"
+shader = ExtResource("1")
+shader_parameter/paint = Color(0.8627, 0.8431, 0.7686, 1)
+shader_parameter/mark = Color(0.4157, 0.3725, 0.2824, 1)
+shader_parameter/wear = 0.5

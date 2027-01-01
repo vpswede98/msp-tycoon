@@ -27,6 +27,8 @@ func validate(sim: NetworkSim) -> Dictionary:
 	if order.is_empty() or not order.has("site") or str(order["state"]) != "placed":
 		return refuse("NOT_PLACED", sim.error_text("NOT_PUT_IN_PLACE"))
 	var values: Dictionary = {"name": sim.firm.said(str(order["item"]))}
+	if Sites.has_made_way(sim, order):
+		return refuse("TOOK_A_PLACE", sim.error_text("REPLACED_THERE", {"name": values["name"], "new": sim.device_name(str(order["device"]))}))
 	if (str(order["site"]) == MillWork.MILL and str(order["device"]) != str(Sites.takes(sim, str(order["site"]), str(order["item"]))["device"])) or str(order["device"]) == str(Sites.takes(sim, str(order["site"]), str(order["item"])).get("instead_of", "")):
 		return refuse("TOOK_A_PLACE", sim.error_text("TOOK_A_PLACE", values))
 	if bool(Sites.takes(sim, str(order["site"]), str(order["item"])).get("cable", false)):

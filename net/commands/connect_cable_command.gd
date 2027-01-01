@@ -31,15 +31,16 @@ func validate(sim: NetworkSim) -> Dictionary:
 	for port_id: String in [port_a, port_b]:
 		if sim.is_wireless(port_id):
 			return refuse("WIRELESS", sim.error_text("WIRELESS_NO_SOCKET", {"device": sim.device_name(sim.device_of(port_id))}))
-	# Two wall sockets are far apart, and are both called the wall.
-	if port_a == port_b or (sim.device_of(port_a) == sim.device_of(port_b) and sim.device_kind(sim.device_of(port_a)) != "panel"):
+	# Two wall sockets are far apart, and are both called the wall. A cable from a switch back to itself is a mistake that anybody can make.
+	if port_a == port_b or (sim.device_of(port_a) == sim.device_of(port_b) and sim.device_kind(sim.device_of(port_a)) != "panel" \
+			and not (sim.device_kind(sim.device_of(port_a)) == "switch" and Rings.is_open())):
 		return refuse("SAME_DEVICE", sim.error_text("SAME_DEVICE", {"device": sim.device_name(sim.device_of(port_a))}))
 	for port_id: String in [port_a, port_b]:
 		if sim.port_in_use(port_id):
 			return refuse("PORT_IN_USE", sim.error_text("PORT_IN_USE", {"port": port_id}))
 	if CableLength.medium(sim, port_a) != CableLength.medium(sim, port_b):
 		return refuse("WRONG_PLUG", sim.error_text("WRONG_PLUG"))
-	var why: String = MillYard.why_not(sim, port_a, port_b)
+	var why: String = MillYard.why_not(sim, port_a, port_b) + RaceRoads.why_not(sim, port_a, port_b)
 	if why != "":
 		return refuse(why, sim.error_text(why))
 	return accept() if MillGlass.side_of(sim.device_of(port_a)) == "" or CableLength.medium(sim, port_a) == CableLength.COPPER or MillGlass.is_laid(sim) else refuse("GLASS_NOT_IN", sim.error_text("GLASS_NOT_IN"))

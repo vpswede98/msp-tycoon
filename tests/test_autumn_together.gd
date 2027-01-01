@@ -420,8 +420,10 @@ func test_the_game_of_25_september() -> void:
 	_switch_off()
 
 
+## The clinic's part after the papers is closed here: since the days were put together it comes before Zeb is done. test_full_days.gd plays all of it from July.
 func test_from_july_with_everything_on() -> void:
 	_switch_on()
+	Care.forced_c2 = 0
 	_play("from July, Zeb's summer and the clinic at once", _loaded("res://tests/saves/v7_nobody.json"))
 	_switch_off()
 

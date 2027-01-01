@@ -23,6 +23,23 @@ var role: String = ""
 # switch only: whether it can be told about VLANs, and those it has, [{"id", "name"}] by number.
 var managed: bool = false
 var vlans: Array[Dictionary] = []
+## What its prompt says when somebody types to it, or "" for the name of its model.
+var called: String = ""
+## The numbers of the VLANs that spanning tree is turned off in, the lowest first. It is on in all the others.
+var stp_off: Array[int] = []
+## On a sheet in network mode only: the VLANs in which it has another number than the ordinary one when the switches choose where their tree begins, as in
+## LabTree, and the ports that are in a group with others, as in LabBundle.
+var tree_first: Dictionary = {}
+var bundles: Dictionary = {}
+# One that is only set by typing to it, see Console: whether its plug is in, whether nobody of ours has got in to it yet, and which computer
+# the blue cable goes to, or "".
+var plugged: bool = true
+var locked: bool = false
+var console_to: String = ""
+## Its password as it stands in its settings, scrambled as in SecretWord, or "" for none. It is saved and forgotten like the rest of them.
+var secret: String = ""
+## Whoever types at it has given that password, and has not left since. False when there is none.
+var let_in: bool = false
 # nat_router only. The addresses inside are in `nets`, the one on the internet is on "wan".
 # The LAN ports show the address of the network that has them whole.
 var nets: Array[RouterNet] = []
@@ -32,7 +49,7 @@ var wan_mode: String = "none"
 var wan_gateway: int = -1
 var wan_leased: bool = false
 var wan_from: String = ""  # the router that handed out the address on the internet side, "" for the ISP
-## nat_router outside the garage only: what was saved on it last, as in Sites.settings(), or {}.
+## Outside the garage only, for a box that forgets: what was saved on it last, as in Sites.settings(), or {}.
 var kept: Dictionary = {}
 ## Outside the garage only: when it was last without power, or -1.
 var started_day: int = -1
@@ -52,6 +69,8 @@ var nat: bool = true
 # nat_router only: what it lets in from outside.
 var rules: Array[Dictionary] = []  # in order, each as in FirewallRule
 var next_rule_id: int = 1
+# nat_router only: the networks somebody has told it the way to, [{"id", "to", "mask", "via", "distance"}]. See Routes.
+var routes: Array[Dictionary] = []
 ## True for a host that asks the network for its address. Only one that "chooses" can be given one by hand.
 var auto: bool = false
 # vm only: a machine on the server.
@@ -65,3 +84,11 @@ var vlan: int = 0  # the tag on what it sends and takes, 0 for none
 ## What it answers on, for a host on the internet or a thing outside the garage: [{"proto", "port"}].
 var listens: Array = []
 var info: Dictionary = {}
+
+
+## Whether it has this VLAN. A port can be left in one that is gone, on a switch that lets it stay there.
+func knows(id: int) -> bool:
+	for known: Dictionary in vlans:
+		if int(known["id"]) == id:
+			return true
+	return false

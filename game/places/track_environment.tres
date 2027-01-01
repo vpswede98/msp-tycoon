@@ -1,0 +1,41 @@
+[gd_resource type="Environment" format=3]
+
+[ext_resource type="Shader" path="res://game/materials/shaders/track_sky.gdshader" id="1_mpcuq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0ynpx"]
+shader = ExtResource("1_mpcuq")
+shader_parameter/sky_light = null
+shader_parameter/haze = null
+shader_parameter/haze_from = null
+shader_parameter/haze_reach = null
+shader_parameter/haze_most = null
+shader_parameter/melt = null
+shader_parameter/snow_colour = null
+shader_parameter/sky_high = null
+shader_parameter/sky_low = null
+shader_parameter/sun_way = null
+shader_parameter/sun_shine = null
+shader_parameter/sun_round = null
+shader_parameter/cloud = null
+
+[sub_resource type="Sky" id="Sky_vr7jg"]
+sky_material = SubResource("ShaderMaterial_0ynpx")
+process_mode = 2
+radiance_size = 2
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_vr7jg")
+ambient_light_source = 3
+ambient_light_energy = 0.8
+reflected_light_source = 2
+tonemap_mode = 4
+ssao_enabled = true
+ssao_radius = 0.7
+ssao_intensity = 1.8
+glow_enabled = true
+glow_intensity = 0.35
+glow_bloom = 0.02
+glow_hdr_threshold = 1.6
+fog_enabled = true
+fog_density = 1.0

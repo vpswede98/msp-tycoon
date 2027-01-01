@@ -203,9 +203,9 @@ func _calendar() -> void:
 	firm["rest"]["known"] = false
 	sheet.show_days(firm)
 	_check(not _says(sheet, "Friday 25 April"), "but not when nobody has told the player that day")
-	# A job that can be done tonight: tomorrow is the first button, and going further the second.
+	# A job that can be done tonight is named, and the button is alone.
 	firm = _firm(120)
-	firm["rest"] = {"day": 149, "text": "Wednesday 25 June", "known": true, "idle": false, "waits": true, "soon": 121, "soon_text": "Wednesday 28 May"}
+	firm["rest"] = {"day": 121, "text": "Wednesday 28 May", "known": true, "idle": false, "waits": true}
 	firm["to_do"] = "connect the new room"
 	sheet.show_days(firm)
 	await _settle()
@@ -224,34 +224,34 @@ func _calendar() -> void:
 	firm["to_do"] = "connect the new room"
 	sheet.show_days(firm)
 	await _settle()
-	var near: Button = sheet.get("_tomorrow") as Button
-	var far: Button = sheet.get("_go_home") as Button
-	_check(near.text == "Go home until tomorrow" and near.get_index() < far.get_index() and near.size.y > far.size.y, "tomorrow is the big one, and first")
-	_check((near.get_node("Mark") as Control).visible and not (far.get_node("Mark") as Control).visible, "and has the tick")
-	_check(far.is_visible_in_tree() and far.text == "Go home until Wednesday 25 June", "further is still possible: " + far.text)
+	var button: Button = sheet.get("_go_home") as Button
+	_check(button.text == "Go home until Wednesday 28 May" and _ways_home(sheet) == 1, "one way home, until the first evening it can be done: " + button.text)
 	await _shot("calendar_job_waits")
-	# Nothing to do tonight: the short way goes to the next evening with something in it.
-	firm["rest"].merge({"idle": true, "waits": false, "passes": true, "why": "the month is added up", "soon": 126, "soon_text": "Monday 2 June"}, true)
+	firm["rest"].merge({"day": 149, "text": "Wednesday 25 June", "idle": true, "waits": false, "passes": true, "why": "the month is added up"}, true)
 	sheet.show_days(firm)
 	await _settle()
-	_check_page(sheet, "two ways home with a date")
-	_check(near.is_visible_in_tree() and near.text == "Only until Monday 2 June" and far.get_index() < near.get_index(), "the short way says until when: " + near.text)
-	await _shot("calendar_two_dates")
-	firm["rest"]["soon_text"] = ""
-	sheet.show_days(firm)
-	_check(near.text == "Only until something happens before that", "and not the day when nobody has told it")
-	firm["rest"]["soon"] = -1
-	sheet.show_days(firm)
-	_check(not near.is_visible_in_tree(), "one way home when nothing comes before that")
+	_check_page(sheet, "one way home with a date")
+	_check(button.text == "Go home until Wednesday 25 June" and _ways_home(sheet) == 1, "it says until when: " + button.text)
+	_check(not _says(sheet, "There is a mail"), "and nothing about mail")
+	firm["rest"]["known"] = false
 	firm["unread"] = true
 	sheet.show_days(firm)
-	_check(near.is_visible_in_tree() and near.text == "Only until tomorrow", "an unread mail is something for tomorrow")
+	await _settle()
+	_check(button.text == "Go home until something happens" and _ways_home(sheet) == 1, "and not the day when nobody has told it")
+	_check(_says(sheet, "There is a mail on the computer you haven't read yet."), "an unread mail is said before the player goes")
+	_check_page(sheet, "a mail nobody has read")
+	await _shot("calendar_unread")
 	await _night(sheet)
 	for day: int in range(0, 700, 28):
 		sheet.show_days(_firm(day))
 		await process_frame
 		_check_page(sheet, "an empty page, day %d" % day)
 	sheet.queue_free()
+
+
+## How many buttons on the page lead home.
+func _ways_home(sheet: Node) -> int:
+	return sheet.find_children("*", "Button", true, false).filter(func(one: Button) -> bool: return one.is_visible_in_tree() and one.text != "Close").size()
 
 
 ## Woken by the power cut: the date is the one after midnight.
@@ -266,7 +266,7 @@ func _night(sheet: CalendarSheet) -> void:
 	var date: Dictionary = firm["night"]["date"]
 	_check(_says(sheet, "It is the small hours of %s." % date["text"]) and not _says(sheet, "Today is"), "at night it says which night it is")
 	_check(int(sheet.get("_page").get("today")) == int(date["day"]), "and the ring is round the new date")
-	_check((sheet.get("_go_home") as Button).text == "Go home and sleep" and not (sheet.get("_tomorrow") as Button).visible, "there is one way home, to bed")
+	_check((sheet.get("_go_home") as Button).text == "Go home and sleep", "there is one way home, to bed")
 	_check_page(sheet, "the calendar at night")
 	await _shot("calendar_night")
 

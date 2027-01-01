@@ -63,6 +63,11 @@ func test_every_line_at_every_stage() -> void:
 			steps.append(_steps_of(on_the_way, stage))
 			continue
 		var h: GameHost = at(stage)
+		if stage == "over":
+			# With the second-hand switch on the counter he speaks of that instead: tests/test_console_days.gd.
+			equal(Guide.step(h.get_state()), "console_plug", "the switch comes first")
+			h = yard_without_switch()
+			to_over(h)
 		steps.append(_steps_of(h, stage))
 		if stage != "told" and stage != "over":
 			_talk_to_all(h, stage)

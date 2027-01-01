@@ -151,7 +151,7 @@ func _show_cables() -> void:
 		var id: int = cable["id"]
 		alive[id] = true
 		if not _game._cables.has(id):
-			var view: CableView = _new_cable_view()
+			var view: CableView = _new_cable_view(_game._places.cable_home_of(str(cable["a"]).get_slice("/", 0)))
 			view.cable_id = id
 			view.port_a = cable["a"]
 			view.port_b = cable["b"]
@@ -205,11 +205,11 @@ func _show_own_hand(camera: Camera3D, delta: float) -> void:
 	_own_hand.follow(Transform3D(camera.global_basis, _game._held.plug_middle(_game._held_end)), _hand_on, camera)
 
 
-func _new_cable_view() -> CableView:
+func _new_cable_view(home: Node = null) -> CableView:
 	var view := CableView.new()
 	view.colour = CABLE_COLOURS[_game._next_colour % CABLE_COLOURS.size()]
 	_game._next_colour += 1
-	_game._places.cable_home().add_child(view)
+	(home if home != null else _game._places.cable_home()).add_child(view)
 	return view
 
 

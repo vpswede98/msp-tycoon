@@ -12,13 +12,20 @@ extends RefCounted
 ## Nothing here changes anything. NetworkSim walks a packet from one router to the next and
 ## asks here who is on the piece of network in between.
 
+## Two of the things that follow() finds. The second one begins with this: in a VLAN that the switch does not have.
+const SHUT := "shut"
+const GONE := "gone"
+## The port is in a group of ports that count as one, and is set otherwise than the rest of them. Only on a sheet in network mode.
+const APART := "apart"
+
+
 ## Every port with an address of its own that this side of a device can reach without a
 ## router. A machine that is off is in the list too. Each entry says how to get there:
 ## {"device", "port", "net": the router's network or 0, "cables": [ids], "passed": [{"device",
 ## "in", "out", "kind", "vlan", "tag"}], "start": the port it left through}.
 ##
-## `net` is which of a router's inside networks is asked for. With `blind` every VLAN and tag
-## is ignored: then it is who the cables lead to. A device without power neither hears anything
+## `net` is which of a router's inside networks is asked for. With `blind` every VLAN, every tag
+## and every port that is shut is ignored: then it is who the cables lead to. A device without power neither hears anything
 ## nor passes it on. With `dark` that does not count.
 ##
 ## While something is worked out that leaves the cables alone, each answer is kept: see remember(). So nobody changes what
@@ -57,11 +64,17 @@ static func remember(sim: NetworkSim, on: bool) -> bool:
 	var was: bool = sim._keeps_ways
 	sim._keeps_ways = on
 	if on and not was:
-		var laid_out: Array = _laid_out(sim)
-		if sim._ways_for != laid_out:
-			sim._ways_for = laid_out
-			sim._ways = {}
+		look_again(sim)
 	return was
+
+
+## Forgets what was found, the rings too, when something that it goes by has changed since.
+static func look_again(sim: NetworkSim) -> void:
+	var laid_out: Array = _laid_out(sim)
+	if sim._ways_for != laid_out:
+		sim._ways_for = laid_out
+		sim._ways = {}
+		sim._rings = {}
 
 
 ## Everything that segment() goes by: the cables, who has power, the VLANs, the routers' networks, the machines on the servers and the ISP's lines. What
@@ -70,7 +83,7 @@ static func _laid_out(sim: NetworkSim) -> Array:
 	var firm: Firm = sim.firm
 	var night: NightCall = firm.night_call
 	var out: Array = [sim._cables.duplicate(), sim._sleepers, sim.people.values(), str(firm.care.lamp.get("off", "")), (firm.care.night["off"] as Array).duplicate() if NightGuest.is_on(firm) else [],
-			night.is_on(), night.is_live(), night.plugs.duplicate(), MillGlass.BOX_OF.values().map(func(id: String) -> bool: return sim.has_device(id) and MillGlass.has_lead_in(sim, id)), sim.hosting.second["page_port"]]
+			night.is_on(), night.is_live(), night.plugs.duplicate(), MillGlass.BOX_OF.values().map(func(id: String) -> bool: return sim.has_device(id) and MillGlass.has_lead_in(sim, id)), sim.hosting.second["page_port"], sim.air_up, Rings.is_open()]
 	for site: String in sim.known:
 		out.append(IspLines.is_open(sim, site))
 	for machine: NetworkSim.SimDevice in sim.hosting.machines():
@@ -78,12 +91,19 @@ static func _laid_out(sim: NetworkSim) -> Array:
 	for device_id: String in sim._device_order:
 		var device: NetworkSim.SimDevice = sim._devices[device_id] as NetworkSim.SimDevice
 		out.append(device.dead)
+		out.append(device.plugged)
 		out.append(device.net_limit)
 		for net: RouterNet in device.nets:
 			out.append([net.id, net.port, net.tag])
+		if device.kind == AirLink.KIND:
+			out.append(device.present)
 		if device.managed:
+			# The ports of a VLAN that has been taken away stand still, and so does one that is shut.
+			out.append(device.vlans.map(func(known: Dictionary) -> int: return int(known["id"])))
+			out.append(device.stp_off.duplicate())
+			out.append([device.tree_first.duplicate(), device.bundles.duplicate(true)])
 			for port: NetworkSim.SimPort in device.ports.values():
-				out.append([port.trunk, port.vlan, port.allowed.duplicate()])
+				out.append([port.trunk, port.vlan, port.allowed.duplicate(), port.shut])
 	return out
 
 
@@ -102,6 +122,8 @@ static func _look_around(sim: NetworkSim, device: NetworkSim.SimDevice, port_nam
 		seen[box + "/" + box_port] = true
 		queue.append({"port": box + "/" + box_port, "hole": sim.dev(box).ports[box_port], "tag": 0, "cables": [], "start": port_name,
 				"passed": [{"device": box, "in": "", "out": box_port, "kind": "fibre_in"}]})
+	elif LabVlanIp.leaves(device, port_name, net):
+		LabVlanIp.leave(device, net, blind, Rings.find(sim, dark)["held"] as Dictionary if not blind else {}, queue, seen)
 	elif device.kind == "nat_router" and port_name != NetworkSim.WAN:
 		var tag: int = net.tag if not blind else 0
 		var ports: PackedStringArray = sim.net_ports(device, net)
@@ -178,12 +200,16 @@ static func _key(port_id: String, tag: int) -> String:
 ## to look for it by its name again.
 static func _spread(sim: NetworkSim, queue: Array[Dictionary], seen: Dictionary, blind: bool, dark: bool) -> Array[Dictionary]:
 	var found: Array[Dictionary] = []
+	# Whoever asks only where the cables lead goes through the ports that the switches have shut to break a ring too.
+	var rings: Dictionary = Rings.find(sim, dark) if not blind else Rings.NONE
+	var spare: Dictionary = rings["spare"] as Dictionary
+	var off: Dictionary = rings.get("off", {})
 	while not queue.is_empty():
 		var item: Dictionary = queue.pop_front() as Dictionary
 		var from_port: String = str(item["port"])
 		var tag: int = int(item["tag"])
 		var port: NetworkSim.SimPort = item["hole"]
-		if port == null or port.cable_id < 0:
+		if port == null or port.cable_id < 0 or (not spare.is_empty() and spare.has(_key(from_port, tag))) or (not off.is_empty() and off.has(from_port)):
 			continue
 		var peer_id: String = sim.other_end(port.cable_id, from_port)
 		var key: String = _key(peer_id, tag)
@@ -200,7 +226,9 @@ static func _spread(sim: NetworkSim, queue: Array[Dictionary], seen: Dictionary,
 		var port_name: String = sim.port_name_of(peer_id)
 		match device.kind:
 			"switch":
-				_flood(item, cables, device, port_name, device.port_order, "switch", queue, seen, blind)
+				if device.ports.has(LabVlanIp.OWN):
+					LabVlanIp.hear_own(device, port_name, item, cables, blind, rings["held"] as Dictionary, found)
+				_flood(item, cables, device, port_name, device.port_order, "switch", queue, seen, blind, rings["held"] as Dictionary)
 			"panel":
 				# A wall socket is the same cable going on in the next room, tags and all.
 				var out_name: String = other_side(device, port_name)
@@ -212,11 +240,16 @@ static func _spread(sim: NetworkSim, queue: Array[Dictionary], seen: Dictionary,
 					through.append({"device": device.id, "in": port_name, "out": out_name, "kind": "wall"})
 					queue.append({"port": out_id, "hole": out_port, "tag": tag, "cables": cables, "passed": through, "start": item["start"]})
 			"fibrebox":
-				if tag == 0 and IspLines.is_open(sim, device.site):
+				if tag == 0 and IspLines.is_open(sim, sim.line_of(device)):
 					var passed: Array = (item["passed"] as Array).duplicate()
 					passed.append({"device": device.id, "in": port_name, "out": "", "kind": "fibre_out"})
-					found.append(_entry(NetworkSim.ISP, IspLines.port_of(device.site), item, cables, passed))
+					found.append(_entry(NetworkSim.ISP, IspLines.port_of(sim.line_of(device)), item, cables, passed))
+			AirLink.KIND:
+				AirLink.cross(sim, device, item, cables, queue, seen, dark)
 			"nat_router":
+				if device.managed:
+					LabVlanIp.hear(device, port_name, item, cables, queue, seen, blind, rings["held"] as Dictionary, found)
+					continue
 				if port_name == NetworkSim.WAN:
 					if tag == 0:
 						found.append(_entry(device.id, port_name, item, cables, item["passed"]))
@@ -273,20 +306,22 @@ static func far_end(sim: NetworkSim, port_id: String) -> Dictionary:
 
 ## Out through every other cabled port of a switch that carries it.
 static func _flood(item: Dictionary, cables: Array, device: NetworkSim.SimDevice, in_name: String, ports: PackedStringArray, kind: String,
-		queue: Array[Dictionary], seen: Dictionary, blind: bool) -> void:
+		queue: Array[Dictionary], seen: Dictionary, blind: bool, held: Dictionary = {}) -> void:
 	var tag: int = int(item["tag"])
 	var reads_tags: bool = device.managed and not blind
 	var vlan: int = (device.ports[in_name] as NetworkSim.SimPort).vlan_of(tag) if reads_tags else 0
-	if vlan < 0:
+	if vlan < 0 or (reads_tags and (not device.knows(vlan) or (device.ports[in_name] as NetworkSim.SimPort).shut)):
+		return
+	if not held.is_empty() and (held.get(device.id + "/" + in_name, {}) as Dictionary).has(vlan):
 		return
 	for other_name: String in ports:
 		var other: NetworkSim.SimPort = device.ports[other_name] as NetworkSim.SimPort
-		if other.cable_id < 0 or other_name == in_name:
+		if other.cable_id < 0 or other_name == in_name or (reads_tags and other.shut):
 			continue
 		var out_tag: int = other.tag_of(vlan) if reads_tags else tag
 		var other_id: String = device.id + "/" + other_name
 		var key: String = _key(other_id, out_tag)
-		if out_tag < 0 or seen.has(key):
+		if out_tag < 0 or seen.has(key) or (not held.is_empty() and (held.get(other_id, {}) as Dictionary).has(vlan)):
 			continue
 		seen[key] = true
 		var passed: Array = (item["passed"] as Array).duplicate()
@@ -300,7 +335,7 @@ static func _flood(item: Dictionary, cables: Array, device: NetworkSim.SimDevice
 ## Why this side of a device cannot hear the one that has `address`. Returns {} when nobody
 ## has it, or when no cable leads there. Otherwise {"variant", "at": how many of the entry's
 ## "passed" it got through, "entry": the way the cables go, "values"}. `variant` names what
-## stopped it and picks the words of VLAN_MISMATCH.
+## stopped it and picks the words of VLAN_MISMATCH. For a port that is shut it is SHUT, and the words are those of PORT_SHUT.
 static func why_not(sim: NetworkSim, device: NetworkSim.SimDevice, port_name: String, net: RouterNet, address: int) -> Dictionary:
 	for entry: Dictionary in segment(sim, device, port_name, net, true):
 		if sim.answers_at(entry, address):
@@ -316,6 +351,14 @@ static func follow(sim: NetworkSim, device: NetworkSim.SimDevice, net: RouterNet
 	var passed: Array = entry["passed"] as Array
 	var values: Dictionary = {"sender": device.name, "other": last.name, "tag": tag}
 	var bare: Dictionary = {}  # the last trunk that sent it on without a tag
+	if not passed.is_empty() and str(passed[0]["kind"]) == "own":
+		# It was to leave a switch that has the address itself.
+		var from: String = str(passed[0]["out"])
+		var kept_in: String = LabVlanIp.held_in(sim, device, net, from, values)
+		if kept_in != "":
+			return {"variant": kept_in, "at": 0, "port": from, "entry": entry, "values": values}
+		tag = (device.ports[from] as NetworkSim.SimPort).tag_of(net.tag if net != null else (device.ports[LabVlanIp.OWN] as NetworkSim.SimPort).vlan)
+		passed.remove_at(0)
 	for at: int in passed.size():
 		var step: Dictionary = passed[at] as Dictionary
 		var between: NetworkSim.SimDevice = sim.dev(str(step["device"]))
@@ -330,11 +373,27 @@ static func follow(sim: NetworkSim, device: NetworkSim.SimDevice, net: RouterNet
 		var vlan: int = in_port.vlan_of(tag)
 		values.merge({"tag": tag, "in_port": in_port.label, "out_port": out_port.label, "in_vlan": sim.vlan_text(between, vlan if vlan >= 0 else in_port.vlan),
 				"out_vlan": sim.vlan_text(between, out_port.vlan)}, true)
+		if in_port.shut:
+			values["shut_port"] = in_port.label
+			return {"variant": SHUT, "at": at, "entry": entry, "values": values}
+		if sim.is_held_apart(between, in_port.name, values):
+			return {"variant": APART, "at": at, "entry": entry, "values": values}
 		if vlan < 0:
 			var why: String = "tagged"
 			if in_port.trunk:
 				why = "not_allowed"
 			return {"variant": why, "at": at, "entry": entry, "values": values}
+		if not between.knows(vlan):
+			values["gone"] = values["in_vlan"]
+			return {"variant": GONE if not in_port.trunk else GONE + ("_tag" if tag > 0 else "_native"), "at": at, "entry": entry, "values": values}
+		if out_port.shut:
+			values["shut_port"] = out_port.label
+			return {"variant": SHUT, "at": at, "port": out_port.name, "entry": entry, "values": values}
+		if sim.is_held_apart(between, out_port.name, values):
+			return {"variant": APART, "at": at, "port": out_port.name, "entry": entry, "values": values}
+		if not out_port.trunk and not between.knows(out_port.vlan):
+			values["gone"] = values["out_vlan"]
+			return {"variant": GONE + "_out", "at": at, "port": out_port.name, "entry": entry, "values": values}
 		if out_port.tag_of(vlan) < 0:
 			# On a trunk it is the tag that says which VLAN it is in, or that there was none.
 			var from: String = "" if not in_port.trunk else ("from_tag" if tag > 0 else "from_native")
@@ -343,6 +402,8 @@ static func follow(sim: NetworkSim, device: NetworkSim.SimDevice, net: RouterNet
 		bare = {"native": vlan, "at": between.name, "out_port": out_port.label} if out_port.trunk and tag == 0 else {}
 		step["vlan"] = vlan
 		step["tag"] = tag
+	if entry.has("came_in"):
+		return {"variant": LabVlanIp.refused(sim, last, entry, tag, values), "at": passed.size(), "entry": entry, "values": values}
 	values.merge({"tag": tag, "at": last.name, "came": sim.tag_text(tag), "wants": sim.tag_text(0)}, true)
 	var variant: String = "host"
 	var wanted: int = last.vlan

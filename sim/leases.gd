@@ -31,7 +31,7 @@ static func set_time(sim: NetworkSim, router: NetworkSim.SimDevice, net: RouterN
 	if minutes == net.lease_minutes:
 		return
 	for asker: String in net.leases.keys() if minutes == 0 else []:
-		if not hears(sim, router, net, asker):
+		if not hears(sim, router, net, asker, true):
 			net.give_back(asker)
 	net.lend_for(minutes, sim.now())
 
@@ -41,8 +41,9 @@ static func renew(sim: NetworkSim, net: RouterNet, asker: String) -> void:
 		net.renewed[asker] = sim.now()
 
 
-## True when this one uses the address it was lent here, and can ask to go on doing so.
-static func hears(sim: NetworkSim, router: NetworkSim.SimDevice, net: RouterNet, asker: String) -> bool:
+## True when this one uses the address it was lent here, and can ask to go on doing so. Nobody can while something goes round and round there, but with
+## `is_there` that does not count.
+static func hears(sim: NetworkSim, router: NetworkSim.SimDevice, net: RouterNet, asker: String, is_there: bool = false) -> bool:
 	if not sim._here.is_empty() and router.site == SchoolDay.SITE:
 		return net.dhcp_on and router.present and (sim._here.get(asker, []) as Array).has(net)
 	var device: NetworkSim.SimDevice = sim.dev(asker)
@@ -56,6 +57,8 @@ static func hears(sim: NetworkSim, router: NetworkSim.SimDevice, net: RouterNet,
 			return false
 		port_name = NetworkSim.WAN
 	elif not device.auto:
+		return false
+	if not is_there and not Rings.at(sim, device, port_name).is_empty():
 		return false
 	return (device.ports[port_name] as NetworkSim.SimPort).ip == int(net.leases[asker]) \
 			and Wires.segment(sim, device, port_name).any(func(entry: Dictionary) -> bool:

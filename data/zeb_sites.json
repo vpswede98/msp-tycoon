@@ -235,7 +235,7 @@
 		"name": "the petrol station and the car wash",
 		"by_phone": true,
 		"follows": {"site": "two", "from": "pump_", "to": "mk_", "names": {"pump_box": "mk_r", "pump_till": "mk_kent"}},
-		"after_monday": 2,
+		"after_monday": 0,
 		"minutes": {"kent": 1, "yard": 4, "new_numbers": 8, "open_for": 6},
 		"lends": {"first": 100, "last": 150},
 		"outer_later": "the address that it gets on INTERNET",

@@ -1,0 +1,26 @@
+{
+	"barometerboden": {
+		"name": "Barometerboden",
+		"by_phone": true,
+		"by_staff": true,
+		"line": {"box": "bb_jack", "label": "line to Barometerboden", "start": {"plan": "foretag", "ip": "203.0.113.147"}},
+		"services": [],
+		"devices": [
+			{"id": "bb_jack", "name": "Telephone socket at Barometerboden", "kind": "fibrebox", "ports": ["lan"], "labels": {"lan": "telephone line"}},
+			{
+				"id": "bb_box", "name": "Small router at Barometerboden", "kind": "nat_router", "model": "r3", "ports": ["wan", "lan1", "lan2", "lan3", "lan4"],
+				"labels": {"wan": "LINE", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"}, "lan_label": "LAN ports",
+				"lan": {"name": "Barometerboden", "ip": "192.168.1.1", "mask": "255.255.255.0", "dhcp": {"first": "192.168.1.100", "last": "192.168.1.150"}},
+				"wan": {"ip": "203.0.113.147", "mask": "255.255.255.0", "gateway": "203.0.113.1"}, "dns": "198.51.100.53"
+			},
+			{
+				"id": "bb_pc", "name": "Computer under the packing table", "kind": "pc", "ports": ["eth0"], "labels": {"eth0": "network port"},
+				"ip": "192.168.1.10", "mask": "255.255.255.0", "gateway": "192.168.1.1", "dns": "198.51.100.53", "listens": [{"proto": "tcp", "port": 443}]
+			},
+			{"id": "bb_printer", "name": "Order printer at Barometerboden", "kind": "pc", "auto": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
+			{"id": "bb_lap", "name": "Sixten Lagerlund's portable computer", "kind": "pc", "auto": true, "ports": ["eth0"], "labels": {"eth0": "network port"}}
+		],
+		"cables": [["bb_jack/lan", "bb_box/wan"], ["bb_box/lan1", "bb_pc/eth0"], ["bb_box/lan2", "bb_lap/eth0"]],
+		"guest": "", "own": [], "needs": []
+	}
+}

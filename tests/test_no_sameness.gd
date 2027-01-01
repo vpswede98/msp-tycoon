@@ -43,11 +43,43 @@ const EVENINGS: Array[Array] = [
 	["2008-12-17", "care/lamp", [HANDS]],
 	["2008-12-19", "zeb/cobbler", [PEOPLE, MEND]],
 	["2009-01-02", "care/watched", [NEW]],
+	["2009-01-07", "spring/letters", [MONEY, PEOPLE]],
+	["2009-01-10", "roofs", [HANDS, NEW, PLAN]],
+	["2009-01-13", "spring/chairs", [PEOPLE]],
+	["2009-01-19", "spring/home", [NEW, MONEY, HANDS]],
+	["2009-01-21", "spring/answer", [MONEY, PEOPLE]],
+	["2009-01-28", "spring/shop_day", [NEW, HANDS, PEOPLE, MONEY]],
+	["2009-02-10", "spring/standard", [PLAN, PEOPLE, MONEY]],
+	["2009-02-26", "spring/bill", [PEOPLE, MONEY, HANDS, NEW]],
+	["2009-03-02", "spring/practice", [PEOPLE, PLAN, NEW]],
+	["2009-03-09", "spring/everywhere", [MEND, PEOPLE]],
+	["2009-03-20", "spring/phone", [NEW, PEOPLE]],
+	["2009-03-23", "spring/rota", [MONEY, PEOPLE]],
+	["2009-04-01", "spring/other", [MONEY, PEOPLE]],
+	["2009-04-18", "race", [NEW, HANDS, PEOPLE]],
+	["2009-04-25", "spring/last", [HANDS, PEOPLE]],
 ]
 
 
 func _is_on(key: String) -> bool:
-	return Auction.is_open() if key == "auction" else true
+	return Roofs.is_open() if key == "roofs" else RaceDay.is_open() if key == "race" else Auction.is_open() if key == "auction" else SpringJob.is_open() if key.begins_with("spring/") else true
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		SpringJob.forced = -1
+
+
+## January is in the table before it is in the game.
+func test_it_holds_with_january_too() -> void:
+	SpringJob.forced = 1
+	check(_is_on("spring/home"), "it is on")
+	test_never_two_of_mending_in_a_row()
+	test_what_five_evenings_hold()
+	var checked: Array = EVENINGS.map(func(evening: Array) -> String: return evening[1])
+	for evening: String in ["letters", "chairs", "home", "answer", "shop_day", "standard", "bill", "practice", "everywhere", "phone", "rota", "other", "last"]:
+		check(checked.has("spring/" + evening), evening + " is in the table")
+	SpringJob.forced = -1
 
 
 func _main(evening: Array) -> String:

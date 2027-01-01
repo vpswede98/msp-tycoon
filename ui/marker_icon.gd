@@ -3,11 +3,13 @@ extends Control
 ## One icon from the hand-drawn set: marker line, one colour, a little uneven on purpose.
 ## The stroke is 2 pixels at 1080p for a 24-pixel icon and grows with the icon.
 ##
-## Icons: note, close, tick, cross, dash, arrow, cable, pin, scissors, phone, letter.
+## Icons: note, close, tick, cross, dash, arrow, cable, pin, scissors, phone, letter, and for the sheet in network mode hand, pen, ring, undo,
+## redo, table, pages.
 
 const Paper := preload("res://ui/paper_theme.gd")
 const NAMES: PackedStringArray = ["note", "close", "tick", "cross", "dash", "arrow", "cable", "pin",
-		"scissors", "phone", "letter"]
+		"scissors", "phone", "letter",
+		"hand", "pen", "ring", "undo", "redo", "table", "pages"]
 
 var icon: String = "note":
 	set(value):
@@ -92,6 +94,30 @@ static func strokes_for(icon_name: String) -> Array[PackedVector2Array]:
 			strokes.append(PackedVector2Array([Vector2(0.09, 0.24), Vector2(0.91, 0.22), Vector2(0.92, 0.79),
 					Vector2(0.10, 0.80), Vector2(0.09, 0.24)]))
 			strokes.append(PackedVector2Array([Vector2(0.09, 0.24), Vector2(0.50, 0.56), Vector2(0.91, 0.22)]))
+		"hand":
+			strokes.append(PackedVector2Array([Vector2(0.24, 0.10), Vector2(0.25, 0.76), Vector2(0.42, 0.61), Vector2(0.55, 0.90),
+					Vector2(0.67, 0.84), Vector2(0.54, 0.57), Vector2(0.77, 0.56), Vector2(0.24, 0.10)]))
+		"pen":
+			strokes.append(PackedVector2Array([Vector2(0.13, 0.88), Vector2(0.19, 0.66), Vector2(0.71, 0.12), Vector2(0.88, 0.29),
+					Vector2(0.35, 0.82), Vector2(0.13, 0.88)]))
+			strokes.append(PackedVector2Array([Vector2(0.60, 0.24), Vector2(0.77, 0.41)]))
+		"ring":
+			strokes.append(PackedVector2Array([Vector2(0.30, 0.16), Vector2(0.72, 0.14), Vector2(0.90, 0.38), Vector2(0.87, 0.72),
+					Vector2(0.64, 0.88), Vector2(0.26, 0.86), Vector2(0.09, 0.62), Vector2(0.12, 0.30), Vector2(0.38, 0.11)]))
+		"undo":
+			strokes.append(PackedVector2Array([Vector2(0.30, 0.16), Vector2(0.11, 0.36), Vector2(0.33, 0.54)]))
+			strokes.append(PackedVector2Array([Vector2(0.11, 0.36), Vector2(0.58, 0.34), Vector2(0.84, 0.48), Vector2(0.83, 0.72), Vector2(0.62, 0.86), Vector2(0.34, 0.85)]))
+		"redo":
+			strokes.append(PackedVector2Array([Vector2(0.70, 0.16), Vector2(0.89, 0.36), Vector2(0.67, 0.54)]))
+			strokes.append(PackedVector2Array([Vector2(0.89, 0.36), Vector2(0.42, 0.34), Vector2(0.16, 0.48), Vector2(0.17, 0.72), Vector2(0.38, 0.86), Vector2(0.66, 0.85)]))
+		"table":
+			strokes.append(PackedVector2Array([Vector2(0.10, 0.14), Vector2(0.90, 0.12), Vector2(0.91, 0.87), Vector2(0.11, 0.88), Vector2(0.10, 0.14)]))
+			strokes.append(PackedVector2Array([Vector2(0.10, 0.37), Vector2(0.90, 0.36)]))
+			strokes.append(PackedVector2Array([Vector2(0.11, 0.62), Vector2(0.91, 0.61)]))
+			strokes.append(PackedVector2Array([Vector2(0.37, 0.13), Vector2(0.38, 0.88)]))
+		"pages":
+			strokes.append(PackedVector2Array([Vector2(0.12, 0.26), Vector2(0.66, 0.25), Vector2(0.67, 0.90), Vector2(0.13, 0.91), Vector2(0.12, 0.26)]))
+			strokes.append(PackedVector2Array([Vector2(0.31, 0.24), Vector2(0.31, 0.10), Vector2(0.87, 0.09), Vector2(0.88, 0.74), Vector2(0.68, 0.75)]))
 	return strokes
 
 

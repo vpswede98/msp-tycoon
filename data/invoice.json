@@ -41,7 +41,7 @@
 			"posted": "Posted {date}. He should pay by {due}."
 		},
 		"tomas": {
-			"address": ["Hedlunds Rör", "Tomas Hedlund", "Verkstadsgatan 9", "Sandviken"],
+			"address": ["Tolvans Rör", "Tomas Hedlund", "Verkstadsgatan 9", "Sandviken"],
 			"line": "Room for a copy of the firm's files every night: {memory} MB memory, {disk} GB disk",
 			"line_under": "First month. Then the same on the 25th of every month.",
 			"posted": "Posted {date}. He pays the day he gets it."
@@ -90,7 +90,7 @@
 		"hours": "Quantity",
 		"work": "{hours} h"
 	},
-	"giro": "555-0143",
+	"giro": "174-0605",
 	"phone": "070-174 06 41",
 	"mark": "Invoice {number}",
 	"older": "Older",

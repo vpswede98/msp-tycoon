@@ -7,9 +7,36 @@ extends RefCounted
 ## something that can be sent over the network or written to a replay log.
 
 const TYPES: Dictionary = {
+	"phone_night": "res://net/commands/phone_night_command.gd",
+	"phone_say": "res://net/commands/phone_say_command.gd",
+	"phone_rota": "res://net/commands/phone_rota_command.gd",
+	"shop_work": "res://net/commands/shop_work_command.gd",
+	"shop_drive": "res://net/commands/shop_drive_command.gd",
+	"shop_look": "res://net/commands/shop_look_command.gd",
+	"shop_name": "res://net/commands/shop_name_command.gd",
+	"set_own_pay": "res://net/commands/set_own_pay_command.gd",
+	"read_letter": "res://net/commands/read_letter_command.gd",
+	"spring_call": "res://net/commands/spring_call_command.gd",
+	"skip_note": "res://net/commands/skip_note_command.gd",
+	"build_table": "res://net/commands/build_table_command.gd",
+	"visit_home": "res://net/commands/visit_home_command.gd",
+	"leave_home": "res://net/commands/leave_home_command.gd",
+	"look_at_home": "res://net/commands/look_at_home_command.gd",
+	"measure_home": "res://net/commands/measure_home_command.gd",
+	"write_pad": "res://net/commands/write_pad_command.gd",
+	"write_offer": "res://net/commands/write_offer_command.gd",
+	"shut_envelope": "res://net/commands/shut_envelope_command.gd",
+	"home_work": "res://net/commands/home_work_command.gd",
+	"home_ask": "res://net/commands/home_ask_command.gd",
+	"home_moment": "res://net/commands/home_moment_command.gd",
 	"make_standard": "res://net/commands/make_standard_command.gd",
 	"change_standard": "res://net/commands/change_standard_command.gd",
 	"use_standard": "res://net/commands/use_standard_command.gd",
+	"sign_form": "res://net/commands/sign_form_command.gd",
+	"send_paper": "res://net/commands/send_paper_command.gd",
+	"judge_line": "res://net/commands/judge_line_command.gd",
+	"roll_out": "res://net/commands/roll_out_command.gd",
+	"write_why": "res://net/commands/write_why_command.gd",
 	"connect_cable": "res://net/commands/connect_cable_command.gd",
 	"disconnect_cable": "res://net/commands/disconnect_cable_command.gd",
 	"set_pc_address": "res://net/commands/set_pc_address_command.gd",
@@ -31,6 +58,13 @@ const TYPES: Dictionary = {
 	"buy_for_staff": "res://net/commands/buy_for_staff_command.gd",
 	"give_notice": "res://net/commands/give_notice_command.gd",
 	"hang_note": "res://net/commands/hang_note_command.gd",
+	"hang_standard": "res://net/commands/hang_standard_command.gd",
+	"bill_way": "res://net/commands/bill_way_command.gd",
+	"bill_call": "res://net/commands/bill_call_command.gd",
+	"bill_bag": "res://net/commands/bill_bag_command.gd",
+	"bill_invoice": "res://net/commands/bill_invoice_command.gd",
+	"bill_mail": "res://net/commands/bill_mail_command.gd",
+	"bill_door": "res://net/commands/bill_door_command.gd",
 	"hire": "res://net/commands/hire_command.gd",
 	"meet": "res://net/commands/meet_command.gd",
 	"ring_errand": "res://net/commands/ring_errand_command.gd",
@@ -73,6 +107,8 @@ const TYPES: Dictionary = {
 	"set_router_net": "res://net/commands/set_router_net_command.gd",
 	"remove_router_net": "res://net/commands/remove_router_net_command.gd",
 	"set_reach": "res://net/commands/set_reach_command.gd",
+	"set_route": "res://net/commands/set_route_command.gd",
+	"remove_route": "res://net/commands/remove_route_command.gd",
 	"night_look": "res://net/commands/night_look_command.gd",
 	"night_door": "res://net/commands/night_door_command.gd",
 	"roll_generator": "res://net/commands/roll_generator_command.gd",
@@ -172,6 +208,37 @@ const TYPES: Dictionary = {
 	"carry_lot": "res://net/commands/carry_lot_command.gd",
 	"buy_from_jacket": "res://net/commands/buy_from_jacket_command.gd",
 	"leave_auction": "res://net/commands/leave_auction_command.gd",
+	"take_lamp": "res://net/commands/take_lamp_command.gd",
+	"go_to_race": "res://net/commands/go_to_race_command.gd",
+	"race_talk": "res://net/commands/race_talk_command.gd",
+	"lay_cable": "res://net/commands/lay_cable_command.gd",
+	"plug_road": "res://net/commands/plug_road_command.gd",
+	"mend_road": "res://net/commands/mend_road_command.gd",
+	"roll_up": "res://net/commands/roll_up_command.gd",
+	"start_race": "res://net/commands/start_race_command.gd",
+	"next_heat": "res://net/commands/next_heat_command.gd",
+	"race_switch": "res://net/commands/race_switch_command.gd",
+	"race_pay": "res://net/commands/race_pay_command.gd",
+	"leave_race": "res://net/commands/leave_race_command.gd",
+	"answer_roofs": "res://net/commands/answer_roofs_command.gd",
+	"ask_roofs": "res://net/commands/ask_roofs_command.gd",
+	"go_up": "res://net/commands/go_up_command.gd",
+	"go_down": "res://net/commands/go_down_command.gd",
+	"mount_dish": "res://net/commands/mount_dish_command.gd",
+	"aim_dish": "res://net/commands/aim_dish_command.gd",
+	"clamp_dish": "res://net/commands/clamp_dish_command.gd",
+	"drop_cable": "res://net/commands/drop_cable_command.gd",
+	"set_ports_vlan": "res://net/commands/set_ports_vlan_command.gd",
+	"set_name": "res://net/commands/set_name_command.gd",
+	"set_spanning_tree": "res://net/commands/set_spanning_tree_command.gd",
+	"open_console": "res://net/commands/open_console_command.gd",
+	"close_console": "res://net/commands/close_console_command.gd",
+	"set_secret": "res://net/commands/set_secret_command.gd",
+	"set_ports_shut": "res://net/commands/set_ports_shut_command.gd",
+	"restart_device": "res://net/commands/restart_device_command.gd",
+	"empty_device": "res://net/commands/empty_device_command.gd",
+	"power_plug": "res://net/commands/power_plug_command.gd",
+	"plug_console": "res://net/commands/plug_console_command.gd",
 }
 
 
@@ -212,7 +279,11 @@ func apply(_sim: NetworkSim) -> Dictionary:
 ## of the right kind: a missing or broken one is never filled in with something that does
 ## something.
 static func from_dict(data: Dictionary) -> NetCommand:
-	var path: String = str(TYPES.get(str(data.get("type", "")), ""))
+	return read_as(str(TYPES.get(str(data.get("type", "")), "")), data)
+
+
+## The same for the command in this file, or null for "".
+static func read_as(path: String, data: Dictionary) -> NetCommand:
 	if path.is_empty():
 		return null
 	var script: GDScript = load(path) as GDScript

@@ -47,6 +47,12 @@ static func judge(sim: NetworkSim) -> Dictionary:
 				continue
 			line.merge(way)
 			(out["reaches"] as Array).append(line)
+	for machine: NetworkSim.SimDevice in sim.hosting.machines():
+		# Nobody gets at a machine whose network stands still. That is no way to keep it apart.
+		var ring: Dictionary = Rings.at(sim, machine, Hosting.PORT) if not machine.customer.is_empty() else {}
+		# Whoever has been there before is asked for by name further down.
+		if not ring.is_empty() and not (sim.firm.customers.has(machine.customer) and sim.firm.customers.has_come_to("reached", machine.customer)):
+			(out["cut_off"] as Array).append({"customer": machine.customer, "code": Rings.CODE, "text": Rings.text(sim, ring, "plain")})
 	for customer: String in sim.firm.customers.ids():
 		if sim.firm.customers.has_come_to("reached", customer):
 			var stopped: Dictionary = sim.stopped_at_door(customer)

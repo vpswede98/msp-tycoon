@@ -12,6 +12,8 @@ var cable_id: int = -1
 var trunk: bool = false
 var vlan: int = 1
 var allowed: Array[int] = []
+## Somebody has shut it down on the switch. Its cable is in, and nothing gets in or out.
+var shut: bool = false
 
 
 ## The VLAN that something with this tag is in when it comes in here, or -1 when it is dropped.

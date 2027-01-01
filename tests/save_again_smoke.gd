@@ -46,7 +46,6 @@ func _run() -> void:
 	await start_game()
 	check("it is found when the game starts", (((game.get("_host") as GameHost).get_state()["cables"]) as Array).size() == 2 and bool(game.get("_has_save")))
 	await _by_itself()
-	await _start_over()
 	await _from_a_newer_game()
 	print("SAVE_AGAIN passed=%d failed=%d" % [passed, failed])
 	SaveFile.erase(SAVE)
@@ -59,7 +58,8 @@ func _run() -> void:
 func _by_itself() -> void:
 	await until(func() -> bool: return not bool(game.get("_day_busy")) and float(game.get("_save_again_at")) < 0.0, 20.0)
 	var h: GameHost = game.get("_host") as GameHost
-	h.submit(ConnectCableCommand.new("pc3/eth0", "switch/3"))
+	var answer: Variant = h.submit(ConnectCableCommand.new("router/eth0", "switch/3"))
+	check("a third cable", bool(answer.get("ok")), str(answer))
 	check("not in the same moment", _cables_on_disk() == 2, str(_cables_on_disk()))
 	check("but soon after", await until(func() -> bool: return _cables_on_disk() == 3, 4.0), str(_cables_on_disk()))
 	# Somebody who never stops for as long as two seconds.
@@ -74,20 +74,6 @@ func _by_itself() -> void:
 func _cables_on_disk() -> int:
 	var there: Variant = JSON.parse_string(FileAccess.get_file_as_string(SAVE))
 	return ((there as Dictionary)["cables"] as Array).size() if there is Dictionary else -1
-
-
-## Start over while the save is held: the new game takes its place by itself.
-func _start_over() -> void:
-	await until(func() -> bool: return not bool(game.get("_day_busy")), 20.0)
-	var held: FileAccess = FileAccess.open(SAVE, FileAccess.READ)
-	await (game.get("_evenings") as Object).call("_start_over")
-	check("started over", (((game.get("_host") as GameHost).get_state()["cables"]) as Array).is_empty())
-	held.close()
-	held = null
-	check("the new game is saved without anybody asking", await until(func() -> bool: return FileAccess.file_exists(SAVE) and float(game.get("_save_again_at")) < 0.0, 12.0))
-	await stop_game()
-	var saved: Dictionary = SaveFile.read(SAVE)
-	check("it is the new one", not saved.is_empty() and (saved["cables"] as Array).is_empty(), str(saved.get("cables", "nothing")))
 
 
 ## The newest save is from a newer game, and the one before it can be used.

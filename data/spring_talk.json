@@ -1,0 +1,104 @@
+{
+	"home": {
+		"manager": {
+			"name": "Inger Stavling",
+			"first": [
+				"Inger Stavling. I've got eleven minutes, and then I have to talk to a family upstairs.",
+				"Here's a paper with the four things I won't do without. When I compare the two prices, I count a whole year. Ask me about the rest now, and look around on your own afterwards."
+			],
+			"again": ["I'm listening. Take the most important thing first."],
+			"gone": ["That was my eleven minutes. The others know this house at least as well as I do, so ask them."],
+			"door": ["Wait, you need this. It's a paper with the four things I won't do without. And when I compare the two prices, I count a whole year."],
+			"say": [
+				{"id": "today", "minutes": 3, "you": "What do you pay today?", "answer": "{today_kr} kronor a month for all three houses, to a firm in Västerås. They answer the telephone. The last time one of them was here in person was in the spring of 2007."},
+				{"id": "alarm", "minutes": 2, "find": "alarm", "you": "How does the alarm work?", "answer": "Everybody who lives here has a cord to pull. Then the box in the lift room calls the alarm centre, on the old telephone line. If anybody is going to touch it, the alarm centre has to know before, or they send a car."},
+				{"id": "off", "minutes": 2, "find": "medicine", "you": "Which computer can't be switched off?", "answer": "The one with the medicine list, in the day room. When that one is off somebody has to remember who has had what, and I don't want anybody here to have to remember that."},
+				{"id": "floor", "minutes": 1, "find": "floor", "you": "Is there a time when we'd be in the way?", "answer": "Between twelve and two on Mondays, Wednesdays and Fridays. The floor in the corridor is polished then. A man with a ladder didn't believe it, and he broke his wrist."},
+				{"id": "visitors", "minutes": 2, "find": "visitors", "you": "Do those who visit need anything from us?", "answer": "They ask for the internet, every single day. I'd like to say yes. But they can't be let in where the medicine list is."},
+				{"id": "houses", "minutes": 3, "you": "What are the other two houses like?", "answer": "At Kråkvilan the fibre and everything else is in the laundry, and at Lindvreten it's in the cellar, where I have to duck. There are as many computers in each of them as here. More than that I can't tell you."}
+			]
+		},
+		"nurse": {
+			"name": "Yvonne",
+			"first": ["I'm Yvonne. I work nights. I finished an hour ago, and I'm getting warm before I cycle home."],
+			"again": ["I've got a little coffee left. Ask if there's anything."],
+			"after": ["Good night, then. I'm off to bed as soon as I've finished my coffee."],
+			"say": [
+				{"id": "night", "find": "medicine", "you": "What's it like here at night?", "answer": "I'm alone with nine people. I look in the medicine list at one and at five. Twice it's been gone, because somebody far away was restarting something, and then I sat there with a torch and the paper from the week before."},
+				{"id": "want", "you": "What would you like to be better?", "answer": "That a person answers. I called the firm in Västerås at three in the morning once, and a tape told me that they open at eight."}
+			]
+		},
+		"electrician": {
+			"name": "Karl-Erik Ström",
+			"first": ["Karl-Erik Ström, room E2. I was an electrician for forty-one years. That's a good tape measure you've got."],
+			"again": ["Ask me. The others in here only ask me if I'm cold."],
+			"after": ["I'll sit here for a while. Somebody has to see to it that you do it properly."],
+			"say": [
+				{"id": "wall", "find": "pipe", "seen": ["wall_concrete", "wall_thin", "pipe_through"], "you": "What are the walls in here made of?", "answer": "Plasterboard, nearly all of them. But the one between the office and the lift room is concrete. You don't drill in that one. There's a pipe through it up by the ceiling, for the old telephone."},
+				{"id": "sockets", "find": "sockets", "seen": ["outlet_1", "outlet_2", "outlet_3", "outlet_4", "outlet_5", "outlet_6", "outlet_7", "outlet_8", "outlet_panel", "ha_old"], "you": "Do the network sockets in the walls work?", "answer": "All eight. I watched them being put in. They end under the desk in the office, and only three of them are used."},
+				{"id": "lift", "find": "lift", "seen": ["ha_lift", "lift_button"], "you": "What does the box for the lift do?", "answer": "It writes down when the lift has had trouble. A man comes four times a year with a cable and reads it. He told me that he could do that from his kitchen, if somebody just plugged it in."},
+				{"id": "bell", "seen": ["door_bell"], "you": "Did you put in that doorbell yourself?", "answer": "On my second day here. They walked straight in. Now they ring first."}
+			]
+		},
+		"aunt": {
+			"name": "Elsa Rönn",
+			"first": ["There you are. You're thinner than the last time you came to see me."],
+			"again": ["How is your mother? Tell her that I've still got her good scissors."],
+			"after": ["Button up your coat when you go. It's cold out there."],
+			"say": [
+				{"id": "phones", "find": "visitors", "you": "What do people do when they visit you?", "answer": "They walk over to the window and hold up their telephones. Then they go and read the notice in the hall, and then they put the telephone away. That's when we start talking."},
+				{"id": "mitten", "seen": ["board"], "you": "Is that your blue mitten?", "answer": "It is now. It was lying all alone on the hat shelf."},
+				{"id": "house", "seen": ["room_e1"], "you": "Is that your house, in the picture on the door?", "answer": "For fifty-two years. A family with a dog has it now. I look at it when I go out, and then I shut the door."}
+			]
+		},
+		"malin": {
+			"before": ["it smells of buns in here. ok. i'll take the other end, just say where"],
+			"now": ["i'm still holding the end. where next"]
+		},
+		"kent_ove": {
+			"before": ["Measure first and talk afterwards, I say. I'll take the other end."],
+			"now": ["Say where you want it, and I'll walk there with the end."]
+		},
+		"dragan": {
+			"before": ["It is quiet here. That is good. I will hold the other end for you."],
+			"now": ["Where shall I stand with it now?"]
+		},
+		"marita": {
+			"before": ["They've got order in here. Give me the other end and say where."],
+			"now": ["I've still got the end. Is there anything more to measure?"]
+		}
+	},
+	"chairs": {
+		"malin": {
+			"before": ["hi. i've never been to one of these. do i just sit here"],
+			"now": ["you can ask whatever you like. i've already missed my bus"],
+			"asked": ["was that all? i'd got an answer ready for something about teamwork"],
+			"after": ["so do i come in tomorrow, or do you call me"],
+			"not_you": "ok. well, you've got my mail if you change your mind",
+			"nobody": "so nobody gets it? ok. that's almost better"
+		},
+		"kent_ove": {
+			"before": ["Good evening. I got here a bit before four, so I've been sitting here for a while."],
+			"now": ["Ask away. If I don't know, I'll say so."],
+			"asked": ["Then I've said what I can. The rest is on page two."],
+			"after": ["I've got my own tools, so you don't have to buy any. Just say where I'm going first."],
+			"not_you": "I see. Well, there's a shelf at home that I've promised to put up.",
+			"nobody": "Nobody at all? Well. I'm in the telephone book."
+		},
+		"dragan": {
+			"before": ["Good evening. I can wait if you want to talk to somebody else first. I do not drive until nine."],
+			"now": ["Please. Ask what you want to know, and not what is polite."],
+			"asked": ["Thank you for asking about the work first."],
+			"after": ["Tell me where I go first. I know the streets, so I will find it."],
+			"not_you": "I understand. You have my letter, if something changes.",
+			"nobody": "Then it is you who goes there at ten. I wish you good luck with it."
+		},
+		"marita": {
+			"before": ["Good evening. I'm the one from the haulage firm."],
+			"now": ["Go on, ask me something."],
+			"asked": ["Right. When do I get to know?"],
+			"after": ["I'll start by finding out where you keep things. Then I'll move them."],
+			"nobody": "Then I've at least seen what it looks like in here. Goodbye."
+		}
+	}
+}

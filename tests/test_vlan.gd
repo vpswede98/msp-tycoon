@@ -74,7 +74,7 @@ func test_the_way_out_from_a_machine_is_told_too() -> void:
 
 func test_every_way_a_vlan_stops_it_has_words() -> void:
 	var entry: Dictionary = (JSON.parse_string(FileAccess.get_file_as_string("res://data/result_codes.json")) as Dictionary)["codes"]["VLAN_MISMATCH"]
-	for variant: String in ["", "trunk", "not_allowed", "native", "from_tag", "from_native", "tagged", "host", "machine", "router", "no_net", "inside"]:
+	for variant: String in ["", "trunk", "not_allowed", "native", "from_tag", "from_native", "tagged", "host", "machine", "router", "no_net", "inside", "gone", "gone_out", "gone_tag", "gone_native"]:
 		for key: String in ["title", "text", "plain", "check", "hop"]:
 			check(str(entry.get(key + ("_" + variant if variant != "" else ""), "")) != "", "%s for '%s'" % [key, variant])
 
@@ -220,6 +220,59 @@ func test_a_cable_too_many_joins_them_again() -> void:
 	does(h, SetPortVlanCommand.new("switch", "20", "access", 20))
 	cable(h, "switch/20", "router5/lan3")
 	equal(ping(h, "pc1", SERVER)["code"], "OK", "both VLANs in ports of one inside network")
+
+
+## The switch in the garage made into one that is typed to, with its cable in PC-1. A VLAN that goes leaves its ports where they are.
+func _typed(h: GameHost) -> void:
+	var its: NetworkSim.SimDevice = h._sim.dev("switch")
+	h._sim._become(its, "k24")
+	its.plugged = true
+	its.console_to = "pc1"
+
+
+func test_a_vlan_that_is_not_on_the_switch() -> void:
+	var h: GameHost = boxes()
+	_typed(h)
+	vlan(h, 10)
+	moved(h, "micke", HOME["micke"], "192.168.1.1", 10)
+	access(h, "1", 10)
+	trunk(h, "5", 1, [10])
+	equal(ping(h, "pc1", HOME["micke"])["code"], "OK", "with a tag over a trunk")
+	does(h, RemoveVlanCommand.new("switch", 10))
+	stops(h, "pc1", HOME["micke"], "VLAN_MISMATCH", ["port 1 is in VLAN 10, and there is no VLAN 10 on this switch"], "in at an ordinary port")
+	stops(h, "pc1", "203.0.113.1", "VLAN_MISMATCH", ["port 1", "no VLAN 10"], "nor out to anywhere else")
+	var out_of_it: Dictionary = h._sim._walk("vm1", Ip.parse(HOME["micke"]), Ip.parse("192.168.1.10"), "ping", false, [], [])
+	equal([out_of_it["code"], out_of_it["variant"]], ["VLAN_MISMATCH", "gone_tag"], "in with a tag")
+	access(h, "1", 1)
+	stops(h, "pc1", HOME["micke"], "VLAN_MISMATCH", ["It came without a tag", "with the tag 10"], "PC-1 is in another one now, and goes all the way to the server without a tag")
+	trunk(h, "5", 10, [])
+	stops(h, "pc1", HOME["gittan"], "VLAN_MISMATCH", ["port 5"], "nothing gets in where the native one is not there")
+	out_of_it = h._sim._walk("vm2", Ip.parse(HOME["gittan"]), Ip.parse("192.168.1.10"), "ping", false, [], [])
+	equal([out_of_it["code"], out_of_it["variant"]], ["VLAN_MISMATCH", "gone_native"], "nor out")
+	vlan(h, 10)
+	access(h, "1", 10)
+	equal(ping(h, "pc1", HOME["gittan"])["code"], "OK", "made again, and all of it lives")
+
+
+func test_no_address_through_a_dead_port() -> void:
+	var h: GameHost = host()
+	online(h)
+	micke_here(h)
+	_typed(h)
+	dhcp(h)
+	vlan(h, 10)
+	for port: String in ["6", "24"]:
+		access(h, port, 10)
+	equal(device(h, "laptop")["ports"]["eth0"]["ip"], "192.168.1.100", "both ends in 10")
+	does(h, RemoveVlanCommand.new("switch", 10))
+	equal(device(h, "laptop")["ports"]["eth0"]["ip"], "", "gone with the VLAN")
+	stops(h, "laptop", "192.168.1.1", "NO_LEASE", ["Tallnet R5", "no VLAN 10 on"], "and the reason is that it is not there")
+	for port: String in ["6", "24"]:
+		access(h, port, 1)
+	does(h, SetPortsShutCommand.new("switch", ["24"], true))
+	stops(h, "laptop", "192.168.1.1", "NO_LEASE", ["Tallnet R5", "port 24 is shut down"], "or the port that is shut")
+	does(h, SetPortsShutCommand.new("switch", ["24"], false))
+	equal(device(h, "laptop")["ports"]["eth0"]["ip"], "192.168.1.100", "and it has one again")
 
 
 func test_dhcp_on_each_network() -> void:

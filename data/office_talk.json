@@ -86,8 +86,8 @@
 	"barbro": {
 		"name": "Barbro",
 		"first": [
-			"Good evening. My name is Barbro. I had my hair done in here every Friday for thirty years, and tonight I saw that there's a light on and letters on the window.",
-			"I have a computer in my trolley. It was my grandson's before I got it. At Easter he took it home with him to put some pictures on it, and since he gave it back it has had no internet.",
+			"Good evening. My name is Barbro. I had my hair done in here for thirty years, and tonight I saw that there's a light on and letters on the window.",
+			"I have a computer in my trolley. It was my grandson's before I got it. A while ago he took it home with him to put some pictures on it, and since he gave it back it has had no internet.",
 			"He says there's nothing wrong with it. It worked at his place. Could you have a look?"
 		],
 		"back": [
@@ -97,6 +97,11 @@
 			"Do you have time to look at my computer?"
 		],
 		"say": [
+			{"id": "last_yes", "you": "Put it on the counter, and I'll have a look.", "answer": "There it is, and here's the cable. The little thing that clicks has come off it. I think it was the cat.", "ends": true},
+			{"id": "last_later", "you": "Not today. Can you come back in a week?", "answer": "Of course. I'll hold my hand on it until then.", "ends": true},
+			{"id": "last_try", "you": "I can't get it to work in here today. Take this cable home and try with that.", "answer": "Then I'll try it tonight. If it doesn't work, I know where you are.", "ends": true},
+			{"id": "last_nothing", "you": "Take this one. I've got a whole box of them.", "answer": "Then thank you. I'll put some tape on the old one, so that I don't mix them up. Goodbye, and don't sit here all evening.", "ends": true},
+			{"id": "last_twenty", "you": "Twenty kronor, and it's yours.", "answer": "Here you are, two tens. I have them for the trolley. Goodbye, and don't sit here all evening.", "ends": true},
 			{
 				"id": "yes",
 				"you": "Put it on the counter, and I'll have a look.",
@@ -105,8 +110,8 @@
 			},
 			{
 				"id": "later",
-				"you": "Not tonight. Can you come back next Friday?",
-				"answer": "Of course. I'm in town on Fridays anyway. I'll come by next week.",
+				"you": "Not tonight. Can you come back in a week?",
+				"answer": "Of course. I'm in town every week anyway. I'll come by in a week, at the same time.",
 				"ends": true
 			},
 			{
@@ -134,6 +139,14 @@
 				"ends": true
 			}
 		],
+		"last_first": ["Good afternoon. My name is Barbro. I walk past here on my way to the bus, and there's always a light on.", "I have a computer in my trolley. The internet comes and goes. It stays if I hold my hand on the cable, but then I can't type."],
+		"last_known": ["Good afternoon. It's me again, with the computer. The internet comes and goes.", "It stays if I hold my hand on the cable, but then I can't type."],
+		"last_back": ["Good afternoon. Here I am again. Do you have time for my computer today?"],
+		"last_again": ["Do you have time to look at my computer?"],
+		"last_no_cable": ["Is it only the cable, do you think?"],
+		"last_not_yet": ["It says that there's no internet. And I'm not even touching it."],
+		"last_works": ["Now it stays in by itself. And I can use both hands."],
+		"last_out": ["So it was only the cable. Can I buy one like that from you?"],
 		"no_cable": [
 			"Does it work without a cable? At home there's one that goes into the side of it."
 		],

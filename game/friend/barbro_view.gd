@@ -1,6 +1,6 @@
 class_name BarbroView
 extends ClinicPeople
-## Barbro at the counter, a hand on the grip of her trolley. She looks more at the room than at the computer: she sat here every Friday
+## Barbro at the counter, a hand on the grip of her trolley. She looks more at the room than at the computer: she sat here every week
 ## for thirty years. Used like ClinicPeople.
 
 const TROLLEY := "res://assets/models/barbro_trolley.glb"

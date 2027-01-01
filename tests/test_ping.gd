@@ -320,10 +320,12 @@ func test_every_code_has_a_plain_sentence() -> void:
 	# what only the later customers can in test_customers_c.gd and test_only_from.gd.
 	for code: String in ["NO_LEASE", "MACHINE_OFF", "PORT_CLOSED", "BLOCKED_BY_FIREWALL",
 			"VLAN_MISMATCH", "BLOCKED_BETWEEN_NETWORKS",  # test_vlan.gd
+			"PORT_SHUT",  # test_console_ports.gd
 			"NO_POWER",  # test_night.gd
 			"BLOCKED_BY_THE_COMPUTER",  # test_c2_ground.gd
 			"LINK_COMES_AND_GOES", "CABLE_TOO_LONG",  # test_cable_length.gd
 			"SAME_ON_BOTH_SIDES",  # test_site_rules.gd
+			"LOOP",  # test_rings.gd
 			"MACHINE_TOO_SMALL", "NAME_POINTS_ELSEWHERE", "WRONG_MACHINE", "OPEN_TO_STRANGERS"]:
 		seen[code] = true
 	for code: String in codes:

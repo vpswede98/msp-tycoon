@@ -1,0 +1,187 @@
+{
+	"paper": {
+		"heading": "{his_name}, {his_firm}",
+		"month": "{month}: {amount} kr. Not paid.",
+		"sum": "Owes {sum} kr",
+		"phone": "Phone {phone}",
+		"reminded": "Reminder sent on {date}.",
+		"no_answer": "Nothing has come from the reminder.",
+		"called": "Called him on {date}.",
+		"comes": "He comes on {date} at {at}, with his post.",
+		"comes_tonight": "He comes tonight, with his post."
+	},
+	"ways": {
+		"reminder": {"name": "Write a reminder", "cost": "Free. It takes until {remind_day}.", "again": "It was sent on {reminded}. He gets one, and not two."},
+		"call": {"name": "Call him", "cost": "A quarter of an hour."},
+		"slices": {"name": "Let him pay a part each month", "cost": "He owes {sum} kr. With {part} kr a month he would be done in {months} months.", "first": "Call him first. He hasn't heard about it yet.", "again": "He said no to that."},
+		"off": {"name": "Switch off his machine", "cost": "There is no copy tonight. He'll see it in the morning. It's done in the Server window, like always.", "again": "It's off. There is no copy tonight."},
+		"let_go": {"name": "Let it go", "cost": "{sum} kr that we don't get. It's crossed out in the cash book, and this paper goes in the bin.", "sure": "Yes, cross out {sum}"}
+	},
+	"reminder": {
+		"title": "Reminder",
+		"lines": ["To {his_firm}.", "We haven't been paid for {months_text}. It comes to {sum} kr.", "{firm}"],
+		"sent": "It's in the post. It takes a day or two."
+	},
+	"bag_when": {"day": "on {bag_date}, at {bag_at}", "tonight": "tonight, at {bag_at}", "soon": "tonight, in half an hour"},
+	"call": {
+		"tomas": {
+			"": {"say": "", "answer": "Hedlund."},
+			"about": {"say": "It's {firm}. We haven't been paid for {months_text}.", "answer": "My wife does the books."},
+			"came": {"say": "Have you got what we sent?", "answer": "It'll be on her desk. All the post is."},
+			"came_reminder": {"say": "Have the bills come, and the reminder?", "answer": "They'll be on her desk. All the post is."},
+			"copy": {"say": "Is something wrong with the copy?", "answer": "No. It's been there every morning. I check. {minds}"},
+			"away": {"say": "Is she away?", "answer": "She slipped on the ice outside the bakery on the ninth of January and broke her hip. First she was in the hospital, and now she's learning to walk again. She comes home on the third of April."},
+			"when": {"say": "When can you pay?", "answer": "When she's home."},
+			"bring": {"say": "Bring the post here. I'll sit with you.", "answer": "It isn't mine to open. {why}Well, somebody has to. I'll be at your office {bag_when}."},
+			"bye": {"say": "Then I'll call again.", "answer": "Do that. I've got water on the floor here."}
+		},
+		"why": "She's in the hospital with a broken hip, since January, and she's done the books for thirty-one years. ",
+		"slices": {"say": "You can pay {part} a month until it's done.", "answer": "I don't owe people money in slices."},
+		"minds": {
+			"never": "It hasn't been off once.",
+			"told": "And you've told me first each time you had to switch it off.",
+			"once": "Once it was off and nobody had told me. You remember that.",
+			"twice": "Twice it was off and nobody had told me. I took that off the bill."
+		},
+		"solveig": {
+			"pick_up": {"say": "", "answer": "This is {wife_name}, {his}'s wife. I came home on the third of April, and tonight I've sat down with my pencil. "},
+			"let_go": {"say": "", "answer": "I've found {bills} from you, for {months_text}, and I've looked for a reminder. {reminder}Did you mean to give us the money?"},
+			"nothing": {"say": "", "answer": "I've found {bills} from you, for {months_text}. {reminder}Did you think we weren't going to pay?"},
+			"no_reminder": "There isn't one. ",
+			"has_reminder": "There is one, from {reminded}, and it wasn't opened. ",
+			"waited": {"say": "", "answer": "Somebody has sorted my post in three piles. Who thought that {what} could wait?"},
+			"in_order": {"say": "", "answer": "Somebody has sorted my post in three piles. It was in order. I looked for a mistake and there wasn't one."},
+			"yes": {"say": "Yes. You had enough on your desk.", "answer": "That's for me to say, when I've seen what's on it. {sum}, and it's paid today."},
+			"no": {"say": "No. We should have said so.", "answer": "Yes. {his} would have passed it on. {sum}, and it's paid today."},
+			"thought": {"say": "Yes, after a while.", "answer": "In thirty-one years nobody has had to think that. {sum}, and it's paid today."},
+			"wondered": {"say": "We wondered. It wasn't like you.", "answer": "No, it wasn't. {sum}, and it's paid today."},
+			"me": {"say": "I did.", "answer": "Then I know who to ask the next time. It's been seen to now."},
+			"both": {"say": "We both did. There was a lot in that bag.", "answer": "There was a pencil in the drawer. But all right, he'd never sat there before. It's been seen to now."},
+			"good": {"say": "Good. He did most of it himself.", "answer": "He says it was you. One of you is being polite."}
+		},
+		"solveig_what": {"tax": "the tax office", "van": "the insurance on the van", "pipes": "the wholesaler", "rent": "the rent", "tyres": "the tyre place", "wedding": "a wedding invitation"}
+	},
+	"bag": {
+		"arrives": ["Evening. It's all here. I took it off her desk as it lay, so the last that came is on top.", "I've been to the cash machine and looked. There's {cash} on the account. That's what there is."],
+		"again": ["Evening. We weren't done."],
+		"piles": {"week": "This week", "wait": "It can wait", "away": "Away"},
+		"slip": "This week: {sum} kr",
+		"over": "That's more than there is.",
+		"under": "That's enough for it.",
+		"front": {
+			"ours_1": "{firm}", "ours_2": "{firm}", "ours_3": "{firm}", "remind": "{firm}", "lottery": "You have been chosen", "hers": "The hospital", "office": "The hospital", "tyres": "Däckboden, Verkstadsgatan",
+			"rent": "Sätra Lokaler", "tax": "The tax office", "pipes": "Norrlands Rörgross", "van": "The van's insurance", "wedding": "By hand, no sender"
+		},
+		"letters": {
+			"ours_1": {"date": "25 January", "lines": ["Invoice to {his_firm}.", "The copy at night, January.", "To pay: 399 kr"]},
+			"ours_2": {"date": "25 February", "lines": ["Invoice to {his_firm}.", "The copy at night, February.", "To pay: 399 kr"]},
+			"ours_3": {"date": "25 March", "lines": ["Invoice to {his_firm}.", "The copy at night, March.", "To pay: 399 kr"]},
+			"remind": {"date": "{reminded}", "lines": ["To {his_firm}.", "We haven't been paid for {months_text}. It comes to {sum} kr.", "{firm}"]},
+			"lottery": {"date": "23 February", "lines": ["Dear neighbour,", "You are one of the few in your street who have been chosen. A silver car may already be yours.", "Scratch the field, and send in 95 kr for the tickets."]},
+			"tyres": {"date": "19 February", "lines": ["Second reminder.", "Four winter tyres for the van, fitted in November: 3 200 kr.", "To be paid at once. The next letter comes from the debt collectors."]},
+			"rent": {"date": "17 February", "lines": ["Rent for the workshop in Sätra, March.", "4 800 kr, to be paid by 27 February."]},
+			"tax": {"date": "17 February", "lines": ["Your tax return for January has not come in. It should have been here on 12 February.", "What is to be paid for January, from the last time you sent one in: 6 940 kr.", "Send in the return, and pay the sum, as soon as you can."]},
+			"pipes": {"date": "13 February", "lines": ["Invoice. Pipes and valves collected in January.", "14 860 kr, to be paid by 28 February.", "Customers with an unpaid invoice pay cash at the counter."]},
+			"office": {"date": "11 February", "lines": ["From the technical office.", "We close our books for the winter on 6 March. We have no invoice from you for January, 43 hours, valves and pipes in the culvert.", "Please send it before that day, or it has to wait until April."]},
+			"hers": {"date": "20 February", "lines": ["To {wife_name}'s family.", "{wife} goes home on Friday 3 April, at eleven o'clock. Somebody has to meet her at the entrance, with a car that is easy to get into.", "She needs a chair with arms to sit in."]},
+			"van": {"date": "6 February", "lines": ["Insurance for the van, March and on.", "2 310 kr, to be paid by 1 March."]},
+			"wedding": {"date": "1 February", "lines": ["We're getting married on 16 May, and we want both of you there.", "Tell us by 20 February if you're coming, so that we know how many chairs.", "Your nephew, and Lina"]}
+		},
+		"opens": {
+			"ours_1": "That one's yours too.", "ours_2": "That's yours.", "ours_3": "Yours.", "remind": "That's from you. I never saw it.",
+			"lottery": "What would I do with a silver car?",
+			"tyres": "They were next door to us, before we moved. I thought that was paid.",
+			"rent": "He's all right, the landlord. He calls before he writes.",
+			"tax": "She sends that one in. I didn't know there was a day for it.",
+			"pipes": "I get everything from them. I was there this morning.",
+			"office": "January. That was the culvert. I haven't sent them anything.",
+			"hers": "Eleven. I'll have to borrow a car. She can't climb up in the van.",
+			"van": "I drive that every day.",
+			"wedding": "He's the one who set up the copy for me. He asked me on the phone, and I said I'd ask Solveig."
+		},
+		"his": "That one I'll open at home.",
+		"his_too": "That one too.",
+		"valves": {"say": "You look after their valves. It can be about that.", "answer": "I thought it was about her. You're right, it can be."},
+		"last_bill": {"say": "When did you last send a bill?", "answer": ["...", "She writes them. I write down the hours. They're here."]},
+		"pad": {"heading": "From the pad in his jacket", "lines": ["January", "The hospital, technical office. The culvert, valves and pipes.", "43 hours, at 420 kr"]},
+		"invoice": {
+			"title": "Invoice", "from": "{his_firm}",
+			"labels": {"to": "To", "what": "What for", "hours": "Hours", "each": "Price for an hour", "sum": "To pay", "days": "To be paid within"},
+			"offers": {"office": "The hospital, technical office", "ward": "The hospital, the ward where she is", "pipes": "Norrlands Rörgross"},
+			"days": "{days} days", "button": "Write it out", "no_days": "Say how long they have to pay it.",
+			"written": "18 060. Is that all there is to it? Then I'll take it there tomorrow myself. If they pay in ten days it's here on {invoice_day}, and people can wait that long if I call them.",
+			"written_late": "18 060. Is that all there is to it? I'll take it there tomorrow myself. In thirty days, then. It's no help this week, but it's there.",
+			"written_closed": "18 060. Is that all there is to it? They've closed their books, so it won't be paid before April. But now it's written."
+		},
+		"hat": {"say": "That's all of it.", "answer": "Then I know what I'm doing tomorrow."},
+		"short": "There's no money for {names} this week. They'll have to wait until there is.",
+		"ours": {"week": ["And yours I pay now."], "wait": ["No. Yours I pay now.", "I pay a bill the day I get it."], "away": ["No. Yours I pay now.", "I pay a bill the day I get it."]},
+		"owe": "What do I owe you for tonight?",
+		"owes": {
+			"nothing": {"say": "Nothing.", "answer": "Right. Then I'll go and see her before they lock the doors."},
+			"hours": {"say": "Two hours, {evening_sum}.", "answer": "{evening_sum}. There. Then I'll go and see her before they lock the doors."},
+			"pipes": {"say": "You can do our pipes some day.", "answer": "Which pipes? ... That washbasin. Yes, I can hear it from here. It's on my list."}
+		},
+		"asks": {"more": "There's more in the bag.", "lay": "Where do we lay that one?", "done": "That was the whole bag."},
+		"write_one": "Then we write a bill. Now.",
+		"room": {
+			"comes_in": "{his} comes in with a carrier bag full of post.", "take": "Take out the next envelope", "take_last": "Take out the last envelope", "empty": "The bag is empty", "lay_first": "Lay the open letter in a pile first",
+			"open": "Open it", "back_in": "Right click puts it back in the bag.", "to_table": "Lower it, and choose a pile", "to_him": "Give it back to him", "back": "Right click puts it back on the table.",
+			"lay": {"week": "Lay it here: paid this week", "wait": "Lay it here: it can wait", "away": "Lay it here: thrown away"}, "read": "Read this again: {front}", "unlaid": "Pick up the letter that has no pile",
+			"hold": "Holding a letter: {front}", "form": "Write the hospital's bill with him", "talk": "Talk to {his}",
+			"marks": {"bag": "the next one", "pile": "lay it here", "tomas": "talk to him", "paper": "read this", "letter": "this one has no pile"},
+			"card_take": "{left} left in the bag. Click the bag to take out the next envelope. {so_far}", "card_open": "Click to open the envelope.", "card_read": "Read it. Click when you're done.",
+			"card_lay": "Click the pile it should lie in. Right click puts it down.", "card_done": "The bag is empty. You can still move letters from one pile to another. Click {his} when you're done. {so_far}",
+			"so_far": "This week: {week} kr, of the {cash} kr he has.", "card_unlaid": "One letter has no pile yet. Click it to pick it up.",
+			"paper": "Read the paper about {his}'s bills", "crossed": "{sum} kr is crossed out in the cash book. The paper is in the bin.",
+			"off_how": "Choose {his}'s machine in the Server window and click \"Stop\".", "leaves": "Let him go"
+		},
+		"prints": {"couple": "Tomas och Solveig", "town": "Sandviken", "win": "SILVER", "whoever": "To whoever lives at this address", "scratch": "SCRATCH HERE", "second": "REMINDER 2", "paid": ["PORTO", "BETALT"]},
+		"names": {"tyres": "the tyres", "tax": "the tax", "rent": "the rent", "pipes": "the wholesaler", "van": "the van"}
+	},
+	"door": {
+		"tomas": ["{sum}. It's exact.", "My wife's in the hospital with a broken hip. She does the books. I didn't know that anything had come."],
+		"take": {"say": "Thank you. I'm sorry about that.", "answer": "Yes. But I need somebody who tells me first. The copy goes somewhere else at the end of March."},
+		"slot": "An envelope from Tomas Hedlund lay inside the door this morning, with {sum} kr in it. Exact money."
+	},
+	"mails": {
+		"no_copy": {"from": "his_name", "subject": "No copy last night", "time": "07:00", "lines": ["There was no copy last night. The program got no answer.", "{his_name}"]},
+		"no_copy_again": {"from": "his_name", "subject": "No copy last night either", "time": "07:00", "lines": ["There was no copy last night either. Is something broken at yours?", "{his_name}"]},
+		"copy_back": {"from": "his_name", "subject": "Re: No copy last night", "time": "07:00", "lines": ["There was a copy last night. I have checked it.", "{his_name}"]},
+		"heard": {"from": "his_name", "subject": "The bills", "time": "07:00", "lines": ["I called Jocke, since nobody wrote back about the copy. He told me what it is about.", "I will be at your office tonight with the money.", "{his_name}"]},
+		"leaving": {"from": "his_name", "subject": "The copy", "time": "16:20", "lines": ["From tonight our computer copies to somebody else. March is paid. You can take our machine away.", "It worked all the time we had it.", "{his_name}"]},
+		"after": {"from": "his_name", "subject": "The post", "time": "06:40", "lines": []},
+		"solveig": {"from": "wife_name", "subject": "Your bills", "time": "19:50", "lines": ["I have called you three times, so now I am writing instead.", "I found {bills} from you on my desk, for {months_text}. {sum} kr is paid today.", "{wife_name}"]},
+		"solveig_bag": {"from": "wife_name", "subject": "My post", "time": "19:50", "lines": ["I have called you three times, so now I am writing instead.", "Somebody has sorted my post in three piles. I have gone through them, and everything in them is paid now.", "{wife_name}"]}
+	},
+	"reply": {"button": "Write what it's about", "lines": ["Hello {his}. The bills for {months_text} aren't paid. It's {sum} kr in all, so I switched your machine off.", "It goes on again when they are."]},
+	"after": {
+		"tax": "The tax office wrote again, with a fee.",
+		"van": "The insurance company has written. From 14 March the van isn't insured, and it costs for each day.",
+		"pipes": "I pay cash for pipes at the counter, and it's dearer. It's like that until they have their money.",
+		"rent": "The landlord called about the rent. He wasn't angry.",
+		"tyres": "The tyres have gone to the debt collectors. They want more than the tyre place did.",
+		"wedding": "My nephew called. They had counted me in and didn't know if they could.",
+		"hers": "One of the hospital's letters was about {wife}. I opened it on the Sunday. She has to be met on 3 April, at eleven.",
+		"office": "The other one wanted a bill for January. I wrote it that night, and they got it the day before they closed. It's paid in April.",
+		"office_closed": "The hospital has my bill for January. They had closed their books, so it's paid in April.",
+		"office_open": "The hospital got a bill from me for January. It took me three evenings. It's paid in April.",
+		"invoice": "The hospital has paid for January.",
+		"invoice_late": "The hospital has the bill for January. It isn't paid yet, but it's been sent.",
+		"nothing": "What there was to pay in the bag is paid.",
+		"copy": "There was a copy this morning.",
+		"no_copy": "There was no copy this morning."
+	},
+	"book": {"unpaid": "{his_name}, {month}: not paid", "paid": "{his_name}, {month}", "let_go": "{his_name}, {months_text}: crossed out, {sum} kr", "evening": "{his_name}, an evening with his post, 2 hours"},
+	"calendar": {"evening": "the bills that aren't paid", "reminder": "what the reminder brings", "bag": "{his} comes to the office with his post, at {bag_at}", "after": "what became of the post", "solveig": "somebody who has found our bills"},
+	"card": {
+		"way_office": "Go to our office. ",
+		"said": "{his} said half past six, and he's never late.",
+		"said_tonight": "{his} is coming tonight, and he's never late.",
+		"decide_first": "I was going to ask if I could borrow the long ladder. But I looked at the page for February. {his} hasn't paid. He always pays a bill the day he gets it.",
+		"decide_reminder": "Nothing has come from {his}, and he should have got the reminder by now.",
+		"decide_copy": "{his} got no copy last night, and he wonders why. Nobody has told him.",
+		"decide_missed": "{his} stood outside with his post and nobody was there. He went home again.",
+		"months": {"1": "one bill", "2": "two bills", "3": "three bills"}
+	}
+}

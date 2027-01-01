@@ -298,6 +298,10 @@ static func owners(customers: Array, firm: Dictionary) -> Array:
 	var stage: int = Care.STAGES.find(str((firm.get("care", {}) as Dictionary).get("stage", "")))
 	if stage >= Care.STAGES.find(Care.COPY):
 		out.append({"id": OutWork.CLINIC, "name": str(OutWork.read_file("res://data/server.json")["words"]["clinic"])})
+	var shop: Dictionary = (firm.get("spring", {}) as Dictionary).get("shop_day", {})
+	if bool(shop.get("is_today", false)):
+		for owner_id: String in ShopDay.OWNERS:
+			out.append({"id": owner_id, "name": str(ShopDay.words("owners_long")[owner_id])})
 	return out
 
 

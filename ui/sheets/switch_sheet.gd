@@ -24,6 +24,9 @@ signal note_requested(note_id: String)
 const NOTE_ID := "vlan"
 ## While the trunk is picked.
 const TRUNK_NOTE_ID := "trunk"
+## After looking at a port that is shut, or that something goes round and round in.
+const RING_NOTE_ID := "spanning_tree"
+const RING_LINES := 3
 const PORT_COUNT := 24
 const MOST_VLANS := 24
 const HIGHEST_ID := 4094
@@ -79,6 +82,7 @@ var _trunk_port: String = ""
 var _trunk_apply: Button
 var _trunk_cancel: Button
 var _status: Label
+var _saw_ring: bool = false      # the port last pointed at is part of a ring
 var _pointers: Dictionary = {}   # "vlan", "ports", "trunk" -> the drawn arrow
 var _wanted: String = ""
 var _renaming: int = 0
@@ -93,7 +97,7 @@ func _init() -> void:
 	sheet_size = Vector2(1240, 860)
 	set_title("Switch")
 	var note: Button = add_header_button("Reality note", "note")
-	note.pressed.connect(func() -> void: note_requested.emit(TRUNK_NOTE_ID if _chosen == TRUNK else NOTE_ID))
+	note.pressed.connect(func() -> void: note_requested.emit(RING_NOTE_ID if _saw_ring else TRUNK_NOTE_ID if _chosen == TRUNK else NOTE_ID))
 	# Esc first takes back what is half done. The Close control always closes.
 	_close_button.pressed.disconnect(_cancel)
 	_close_button.pressed.connect(close_sheet)
@@ -418,8 +422,14 @@ func _fill() -> void:
 		face.is_trunk = managed and _is_trunk(port)
 		face.has_cable = _plugged.has(port)
 		face.has_link = bool(_port_state(port).get("link", false))
+		face.waits = bool(_port_state(port).get("waits", false))
+		face.is_loud = bool(_port_state(port).get("storm", false))
 		face.is_alone = alone.has(port)
 		face.z_index = 1 if face.is_alone else 0
+	# What is said of a ring needs more than one line. The room for it is there from the start, so that nothing moves under the mouse.
+	var in_ring: bool = _ports.keys().any(func(port: String) -> bool: return _port_state(port).has("held") or _port_state(port).has("storm"))
+	_about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if in_ring else TextServer.AUTOWRAP_OFF
+	_about.custom_minimum_size.y = _about.get_line_height() * RING_LINES if in_ring else 0
 	_write_alone(alone)
 	_fill_list()
 	_trunk_row.set_pressed_no_signal(_chosen == TRUNK)
@@ -507,20 +517,42 @@ func _write_about() -> void:
 	if port == "":
 		_about.text = "Point at a port to see what is plugged in."
 		return
+	_saw_ring = _port_state(port).has("held") or _port_state(port).has("storm")
 	var text: String = "Port %s: %s." % [port, _plugged.get(port, "nothing plugged in")]
 	if _is_managed():
 		var id: int = vlan_of(port)
 		if _is_trunk(port):
 			text += " Trunk: %s with a tag, %d without." % [_numbers(_allowed(port)), id]
+		elif id == 0:
+			text += " In no VLAN. It has an address of its own%s." % ("" if str(_port_state(port).get("ip", "")) == "" else ", %s" % _port_state(port)["ip"])
 		else:
-			text += " VLAN %d, %s." % [id, name_of(id)]
+			text += " %s." % called(id)
 		var others := PackedStringArray()
 		for other: String in _ports:
 			if other != port and _plugged.has(other) and _share(port, other):
 				others.append(str(_plugged[other]))
-		if _plugged.has(port) and not others.is_empty():
+		var waits: String = _waits_for(port)
+		if waits != "":
+			text += " " + waits
+		elif bool(_port_state(port).get("storm", false)):
+			text += " Something goes round and round here, and nothing else gets through. Ping from a computer and press Why: it says which cable to pull."
+		elif _plugged.has(port) and not others.is_empty():
 			text += " Together with %s." % (", ".join(others) if others.size() < 4 else ", ".join(others.slice(0, 3)) + " and %d more" % (others.size() - 3))
 	_about.text = text
+
+
+## Why the switch has shut this port, or "". On a trunk it can be in some of its VLANs only.
+func _waits_for(port: String) -> String:
+	var held: Array = _port_state(port).get("held", []) as Array
+	if held.is_empty():
+		return ""
+	var since: String = str(held[0]["since"])
+	var ids: Array[int] = []
+	for one: Dictionary in held:
+		ids.append(int(one["vlan"]))
+	if bool(_port_state(port).get("waits", false)):
+		return "Its lamp is yellow: the switch has shut it, since port %s already leads to the same place. It opens by itself if that way is lost." % since
+	return "The switch lets nothing in %s through here, since port %s already leads to the same place. It opens by itself if that way is lost." % [("VLAN %s" if ids.size() == 1 else "VLANs %s") % _numbers(ids), since]
 
 
 func _show_wanted() -> void:
@@ -572,6 +604,11 @@ func name_of(id: int) -> String:
 	return ""
 
 
+## "VLAN 10, Sales", or only "VLAN 1" when it has no name. `goes_on` when more of the sentence follows, which then takes a comma after the name.
+func called(id: int, goes_on: bool = false) -> String:
+	return "VLAN %d" % id if name_of(id) == "" else "VLAN %d, %s%s" % [id, name_of(id), "," if goes_on else ""]
+
+
 func _port_state(port: String) -> Dictionary:
 	return (_state.get("ports", {}) as Dictionary).get(port, {}) as Dictionary
 
@@ -604,14 +641,14 @@ func vlans_of(port: String) -> Array[int]:
 
 func _share(port: String, other: String) -> bool:
 	var there: Array[int] = vlans_of(other)
-	return vlans_of(port).any(func(id: int) -> bool: return there.has(id))
+	return vlans_of(port).any(func(id: int) -> bool: return id > 0 and there.has(id))
 
 
 ## Ports with a cable that no other cable shares a VLAN with.
 func _alone_ports() -> PackedStringArray:
 	var alone := PackedStringArray()
 	for port: String in _ports:
-		if _plugged.has(port) and not _plugged.keys().any(func(other: String) -> bool: return other != port and _share(port, other)):
+		if _plugged.has(port) and vlan_of(port) > 0 and not _plugged.keys().any(func(other: String) -> bool: return other != port and _share(port, other)):
 			alone.append(port)
 	return alone
 
@@ -678,9 +715,11 @@ func _on_port(port: String) -> void:
 		_say("Port %s is in VLAN %d already. Pick another VLAN to move it." % [port, _chosen], false)
 		return
 	_asked = "port"
-	_said = "Port %s is in VLAN %d, %s." % [port, _chosen, name_of(_chosen)]
+	_said = "Port %s is in %s." % [port, called(_chosen)]
 	if _is_trunk(port):
-		_said = "Port %s is no longer a trunk. It is in VLAN %d, %s, and nothing else." % [port, _chosen, name_of(_chosen)]
+		_said = "Port %s is no longer a trunk. It is in %s and nothing else." % [port, called(_chosen, true)]
+	elif vlan_of(port) == 0:
+		_said = "Port %s has no address of its own any more. It is in %s." % [port, called(_chosen)]
 	_say("", false)
 	port_vlan_requested.emit(port, "access", _chosen, [])
 
@@ -735,7 +774,7 @@ func _on_no() -> void:
 
 func _send_remove() -> void:
 	_asked = "remove"
-	_said = "VLAN %d, %s, is gone." % [_chosen, name_of(_chosen)]
+	_said = "%s is gone." % called(_chosen, true)
 	vlan_remove_requested.emit(_chosen)
 
 
@@ -786,7 +825,7 @@ func _fill_trunk() -> void:
 		var row := HBoxContainer.new()
 		_trunk_list.add_child(row)
 		var called: Label = _line("Small")
-		called.text = "%d, %s" % [id, str((raw as Dictionary).get("name", ""))]
+		called.text = called(id).trim_prefix("VLAN ")
 		row.add_child(called)
 		var tag := CheckBox.new()
 		tag.custom_minimum_size.x = 104.0
@@ -873,7 +912,7 @@ func _send() -> void:
 			_mark("number", "It needs a number, from 2 to %d." % HIGHEST_ID)
 			return
 		if _has(id):
-			_mark("number", "There is already a VLAN %d: %s." % [id, name_of(id)])
+			_mark("number", "There is already a VLAN %d%s." % [id, ": " + name_of(id) if name_of(id) != "" else ""])
 			return
 		if id < 2 or id > HIGHEST_ID:
 			_mark("number", "The number has to be from 2 to %d." % HIGHEST_ID)
@@ -1086,7 +1125,7 @@ static func draw_tape(on: CanvasItem, area: Rect2, ids: Array[int], patterns: Ar
 		return
 	if ids.is_empty():
 		return
-	var text: String = str(ids[0])
+	var text: String = str(ids[0]) if ids[0] > 0 else "IP"
 	var line: float = area.position.y + (18.0 if number_first else area.size.y - 5.0)
 	if patterns[0] == 0:
 		line = area.position.y + 26.0
@@ -1143,7 +1182,7 @@ class SwitchFront:
 
 	## The small one has eight ports in one row, and no ears for a rack.
 	func show_model(id: String) -> void:
-		model = {"s24v": "S24V", "s8v": "S8V"}.get(id, "S24")
+		model = {"s24v": "S24V", "s8v": "S8V", "m24": "M24"}.get(id, "S24")
 		custom_minimum_size = Vector2(PORTS_AT.x + PORT_SIZE.x * float(SMALL_PORTS) + 40.0, 146.0) if is_small() else Vector2(1176.0, 248.0)
 		for child: Node in get_children():
 			var face := child as PortFace
@@ -1178,13 +1217,13 @@ class SwitchFront:
 		draw_string(font, Vector2(74, 200), "PWR", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, PRINT)
 		var side: float = PORTS_AT.x + PORT_SIZE.x * 12.0 + BLOCK_GAP + 22.0
 		var end: float = size.x - EAR_WIDE - 16.0
-		if model == "S24V":
+		if model != "S24":
 			# The socket for the cable that came in the box and stays there.
 			draw_rect(Rect2(side, 44, 46, 38), GROOVE, true)
 			draw_rect(Rect2(side + 14, 36, 18, 9), GROOVE, true)
 			draw_rect(Rect2(side, 44, 46, 38), Color("7fa3b5"), false, 2.0)
 			draw_string(font, Vector2(side - 2, 102), "CONSOLE", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, PRINT)
-		var y: float = 130.0 if model == "S24V" else 40.0
+		var y: float = 130.0 if model != "S24" else 40.0
 		while y < size.y - 34.0:
 			draw_rect(Rect2(side, y, end - side, 5), GROOVE, true)
 			y += 14.0
@@ -1219,6 +1258,8 @@ class PortFace:
 	var in_hand: bool = false        # it is in the VLAN that is picked
 	var has_cable: bool = false
 	var has_link: bool = false
+	var waits: bool = false          # the switch has shut it, since another one leads to the same place
+	var is_loud: bool = false        # something goes round and round on it
 	var is_alone: bool = false
 	var in_one_row: bool = false     # on a small switch
 
@@ -1265,7 +1306,9 @@ class PortFace:
 			draw_rect(tab.grow_individual(-3.0, 0.0, -3.0, 3.0) if up else tab.grow_individual(-3.0, 3.0, -3.0, 0.0), PLUG, true)
 			draw_circle(hole.get_center(), 11.0, CABLE, true, -1.0, true)
 			draw_arc(hole.get_center(), 11.0, 0.0, TAU, 24, HOLE, 1.5, true)
-		draw_rect(Rect2(hole.position.x + 1.0, tab.position.y + (0.0 if up else 2.0), 9.0, 4.0), Colours.LINK_GREEN if has_link else HOLE, true)
+		draw_rect(Rect2(hole.position.x + 1.0, tab.position.y + (0.0 if up else 2.0), 9.0, 4.0), (Colours.ACTIVITY_AMBER if waits else Colours.LINK_GREEN) if has_link else HOLE, true)
+		if is_loud:
+			draw_rect(Rect2(hole.end.x - 10.0, tab.position.y + (0.0 if up else 2.0), 9.0, 4.0), Colours.ACTIVITY_AMBER, true)
 
 	## Gone round once and a bit, as when something is circled in a hurry.
 	func _draw_ring() -> void:

@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://game/materials/shaders/sippbacken_wall.gdshader" id="1"]
+
+[resource]
+resource_name = "SippWallLift"
+shader = ExtResource("1")
+shader_parameter/paint = Color(0.7176, 0.6980, 0.6353, 1)
+shader_parameter/mark = Color(0.2941, 0.2784, 0.2392, 1)
+shader_parameter/wear = 0.7
+shader_parameter/shabby = 1.0

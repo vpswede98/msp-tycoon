@@ -408,10 +408,10 @@
 			"swaps": {"r8": "l_box"},
 			"take": "Good. Build it like it is on the drawing.",
 			"takes": [
-				"ok. i do it now, when the last ones have gone home. ill call you tomorrow and tell you how it went"
+				"ok. i do it now, when the last ones have gone home. ill call you when the league has been here"
 			],
 			"built": [
-				"its zeb. i built it yesterday evening, and today the league was here"
+				"its zeb. i built it the same evening, and now the league has been here"
 			],
 			"ends_it": "conny has given me a coke. are we done, can i go home",
 			"built_right": "everything conny had still works. and the league sits with their phones and forgets that its their turn",

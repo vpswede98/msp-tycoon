@@ -13,6 +13,7 @@ const CASES: Dictionary[String, AABB] = {
 	"router_w4": AABB(Vector3(-0.0945, 0, -0.0625), Vector3(0.189, 0.0360, 0.125)),
 	"k24": AABB(Vector3(-0.241, 0, -0.185), Vector3(0.482, 0.048, 0.285)),            # deeper behind its marks than in front of them
 	"switch8": AABB(Vector3(-0.0803, 0, -0.050), Vector3(0.1606, 0.0285, 0.100)),
+	"switch8v": AABB(Vector3(-0.115, 0, -0.065), Vector3(0.230, 0.0400, 0.130)),
 	"tower": AABB(Vector3(-0.0945, 0, -0.2273), Vector3(0.189, 0.429, 0.4516)),
 }
 const MODELS := "res://assets/models/"

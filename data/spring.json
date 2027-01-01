@@ -1,0 +1,14 @@
+{
+	"letters": {"year": 2009, "month": 1, "day": 7},
+	"letters_wait": 3,
+	"chairs_after": 4,
+	"chairs_wait": 2,
+	"marita_after": 2,
+	"visit_after": 8,
+	"opens_after": 2,
+	"starts_after": 5,
+	"calls_most": 3,
+	"visit": {"at": "09:50", "leaves": "09:35", "minutes": 11, "drive": 15},
+	"asks": {"homes": ["what", "who_else"], "shop": ["what", "today"]},
+	"shop": {"once": 4800, "month": 5700, "today": 6300}
+}

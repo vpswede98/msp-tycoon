@@ -65,13 +65,13 @@
 		"wall/phone": "A telephone. The receiver lies beside it."
 	},
 	"selling": {
-		"begin": "Eleven o'clock. We sell what's left, and then you can all go home.",
+		"begin": "We sell what's left, and then you can all go home.",
 		"calls": {
-			"21": "Lot twenty-one. A switch, twenty-four ports. Who'll give me {start}.",
-			"22": "Lot twenty-two. Two antennas. Who'll give me {start}.",
-			"23": "Lot twenty-three. A box of chargers. Who'll give me {start}.",
-			"24": "Lot twenty-four. A server, as it stands. Who'll give me {start}.",
-			"25": "Lot twenty-five. The coffee machine. Who'll give me {start}."
+			"21": "Lot twenty-one. A switch, twenty-four ports. Who'll give me {start}?",
+			"22": "Lot twenty-two. Two antennas. Who'll give me {start}?",
+			"23": "Lot twenty-three. A box of chargers. Who'll give me {start}?",
+			"24": "Lot twenty-four. A server, as it stands. Who'll give me {start}?",
+			"25": "Lot twenty-five. The coffee machine. Who'll give me {start}?"
 		},
 		"you": ["{kr}, at the back.", "{kr}. Thank you.", "{kr}. I see you."],
 		"jacket": ["{kr}, the blue jacket.", "{kr}, blue jacket.", "{kr}. There he is."],

@@ -249,6 +249,9 @@ func _place() -> void:
 	# What a click does never lies under it. This is for the prompt at the foot of the view.
 	if _line.visible and _tag.visible and _line.get_rect().grow(6.0 * u).intersects(_tag.get_rect()):
 		_tag.position.y = _line.position.y - _tag.size.y - 22.0 * u
+	# And while a paper is held up it stands right above whoever is speaking.
+	if _prompt_low and _speech.visible and not _side:
+		_tag.position.y = minf(_tag.position.y, _speech.position.y - _tag.size.y - 14.0 * u)
 	_tag_home = _tag.position
 	_clear_of_marks()
 
@@ -605,6 +608,19 @@ func speak(who: String, text: String, seconds: float) -> void:
 	_speech_tween.tween_callback(_place)
 
 
+## Somebody goes on: `more` is written out after what already stands there, in the same box. For numbers that are read out one after the other.
+func speak_on(who: String, already: String, more: String, seconds: float) -> void:
+	var there: bool = _speech.visible and _spoken == already and already != ""
+	speak(who, more if already == "" else already + " " + more, seconds)
+	if already == "":
+		return
+	_said = float(already.length())
+	_speech_label.visible_characters = already.length()
+	if there:
+		_speech.modulate.a = 1.0
+		_speech_tween.custom_step(0.12)
+
+
 ## Writes a spoken line out letter by letter and says when a syllable falls.
 func _process(delta: float) -> void:
 	_look_after_kept(delta)
@@ -678,6 +694,9 @@ class StickyNote:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		rotation_degrees = -1.4
 
+	## What does not fit on a line goes on below, further in: it is still the same line.
+	const FURTHER_IN := "    "
+
 	func _size_px() -> int:
 		return roundi(27.0 * unit)
 
@@ -704,7 +723,7 @@ class StickyNote:
 				var longer: String = word if row == "" else row + " " + word
 				if row.strip_edges() != "" and hand != null and hand.get_string_size(longer, HORIZONTAL_ALIGNMENT_LEFT, -1, _size_px()).x > room:
 					out.append(row)
-					longer = word
+					longer = FURTHER_IN + word
 				row = longer
 			out.append(row)
 		return out

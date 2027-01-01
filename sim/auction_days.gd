@@ -44,12 +44,13 @@ static func _is_free_saturday(firm: Firm, saturday: int, told: int, taken: Array
 
 ## The days somebody else has, as far as they are known.
 static func _taken_days(firm: Firm) -> Array[int]:
-	var out: Array[int] = [Care.next_day(firm), ZebAlone.mum_day(firm)]
+	var out: Array[int] = [Care.next_day(firm), ZebAlone.mum_day(firm), RaceDay.taken(firm)]
+	out.append_array(SpringDays.taken(firm))
 	out.append_array(ZebAway.dated_days(firm))
 	if firm.care.is_on() and firm.care.day == firm.day:
 		out.append(firm.day)  # it has begun this evening
 	if Zeb.is_open() and firm.zeb.stage == Zeb.WORKS and firm.zeb.ring_day >= firm.day:
-		out.append(firm.zeb.ring_day)
+		out.append(Zeb.next_evening(firm) if firm.zeb.call.is_empty() else firm.zeb.ring_day)
 	return out
 
 
@@ -115,11 +116,27 @@ static func new_day(sim: NetworkSim) -> Array[Dictionary]:
 	elif its.state == Auction.NONE and _is_quiet(sim):
 		var found: Dictionary = next(firm, firm.day)
 		if not found.is_empty() and int(found["told"]) == firm.day:
-			its.state = Auction.TOLD
-			its.day = int(found["day"])
-			its.told_day = firm.day
-			out.append({"type": "auction_told", "day": firm.day, "needs_player": true})
+			out.append_array(tell(sim, int(found["day"])))
 	return out
+
+
+## Jocke has the catalogue in his jacket for some days before he would come with it by itself. On an evening with something else in it he takes it out
+## already then: the Saturday it is about, or -1.
+static func can_tell_now(sim: NetworkSim) -> int:
+	var firm: Firm = sim.firm
+	if not Auction.is_open() or firm.auction.state != Auction.NONE or not _is_ready(firm) or _waits_for_the_night(firm) or not _is_quiet(sim):
+		return -1
+	var saturday: int = first_saturday()
+	while saturday <= firm.day:
+		saturday += 7
+	return saturday if saturday - firm.day <= int(Auction.value("told_with")) and _is_free_saturday(firm, saturday, firm.day, _taken_days(firm)) else -1
+
+
+static func tell(sim: NetworkSim, saturday: int) -> Array[Dictionary]:
+	sim.firm.auction.state = Auction.TOLD
+	sim.firm.auction.day = saturday
+	sim.firm.auction.told_day = sim.firm.day
+	return [{"type": "auction_told", "day": sim.firm.day, "needs_player": true}]
 
 
 ## The morning of the auction. It begins at home, wherever the evening before ended.

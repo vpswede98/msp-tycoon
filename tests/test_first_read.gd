@@ -93,7 +93,7 @@ func test_nobody_knows_when_gittan_writes() -> void:
 	equal(Guide.step(h.get_state()), "wait_window", "what is waited for")
 	var home: Dictionary = firm(h)["rest"]
 	equal(home["known"], false, "the button says: until something happens")
-	check(int(home["soon"]) < 0 or str(home["soon_text"]) != "", "and no other day is given away: %s" % home)
+	equal(CalendarSheet.way_home(firm(h)), "Go home until something happens", "and nothing else")
 	for key: String in ["say", "ask", "task", "where"]:
 		check(not _step("wait_window", key).contains("{date}"), key + " names no day")
 	var marked: Array = _all_strings(Calendar.notes_of(firm(h)).values().map(func(words: PackedStringArray) -> Array: return Array(words)))

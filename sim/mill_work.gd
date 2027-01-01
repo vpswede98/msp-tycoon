@@ -71,6 +71,8 @@ static func waiting(firm: Firm) -> Array[Dictionary]:
 	for sent: Dictionary in mill.invoices:
 		if int(sent["paid_day"]) < 0:
 			out.append({"day": maxi(firm.day + 1, int(sent["due_day"])), "text": OutWork._calendar("mill_paid", {"number": sent["id"]}), "told": true})
+			if mill.state == MillJob.PAID:
+				out[-1]["then"] = -1  # he calls on the evening he has paid the first time. The second is only money
 	return out
 
 
@@ -144,11 +146,12 @@ static func money(firm: Firm) -> Array[Dictionary]:
 			sent["paid_day"] = firm.day
 			var book: Dictionary = OutWork.read_file(OutWork.CARDS_PATH)["book"]
 			firm._write(int(sent["amount"]), str(book[str(sent["kind"])]).format({"number": sent["id"]}), Firm.ONCE, str(OutWork.read_file(OutWork.PATH)["work"]["mill"]))
-			if mill.state == MillJob.PAID:
+			var is_first: bool = mill.state != MillJob.PAID
+			if not is_first:
 				mill.storm = MillJob.OVER
 			else:
 				mill.come_to(MillJob.PAID, firm.day)
-			out.append({"type": "mill_paid", "day": firm.day, "amount": sent["amount"], "invoice": sent["id"], "needs_player": true})
+			out.append({"type": "mill_paid", "day": firm.day, "amount": sent["amount"], "invoice": sent["id"], "needs_player": is_first})
 	return out
 
 

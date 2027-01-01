@@ -47,9 +47,12 @@ static func to_save(sim: NetworkSim) -> Dictionary:
 			devices[device_id]["nets"] = nets
 			devices[device_id]["extra_ip"] = Ip.to_text(device.extra_ip)
 			devices[device_id]["next_rule_id"] = device.next_rule_id
+			if not device.routes.is_empty():
+				devices[device_id]["routes"] = Routes.to_plain(device)
 		elif device.kind == "switch":
 			devices[device_id]["model"] = device.model
 			devices[device_id]["vlans"] = device.vlans.duplicate(true)
+			(devices[device_id] as Dictionary).merge(Console.to_save(sim, device))
 	var cables: Array[Dictionary] = []
 	var ids: Array = sim._cables.keys()
 	ids.sort()
@@ -70,7 +73,8 @@ static func to_save(sim: NetworkSim) -> Dictionary:
 		firm["zeb"] = sim.firm.zeb.to_save()
 	if sim.firm.standard.is_on():
 		firm["standard"] = sim.firm.standard.to_save()
-	return {
+	var names: Dictionary = {"names": sim.name_memory.to_save()} if sim.name_memory.is_on else {}
+	return names.merged({
 		"version": NetworkSim.SAVE_VERSION,
 		# 64-bit numbers do not survive JSON as numbers, so these two are text.
 		"seed": str(sim._seed), "rng_state": str(sim._rng.state),
@@ -78,7 +82,7 @@ static func to_save(sim: NetworkSim) -> Dictionary:
 		"devices": devices, "cables": cables, "next_cable_id": sim._next_cable_id,
 		"isp": {"lease_count": sim._lease_count, "customer_ip": Ip.to_text(sim._customer_ip)},
 		"firm": firm, "jobs": sim.jobs.snapshot(), "server": sim.hosting.to_save(),
-	}
+	})
 
 
 ## Take over what to_save() wrote. Returns false when it cannot be used. The host loads
@@ -95,8 +99,12 @@ static func load_save(sim: NetworkSim, data: Dictionary) -> bool:
 		return false
 	if not sim.firm.load_save(data["firm"] as Dictionary) or not sim.jobs.restore(data["jobs"] as Array):
 		return false
+	HomeDay.lay_out(sim)
+	ShopDay.lay_out(sim)
+	if data.has("names") and not sim.name_memory.load_save(data["names"]):
+		return false
 	for machine: NetworkSim.SimDevice in sim.hosting.machines():
-		if not machine.customer.is_empty() and not sim.firm.customers.has(machine.customer) and not Care.has_machine_for(sim, machine.customer):
+		if not machine.customer.is_empty() and not sim.firm.customers.has(machine.customer) and not Care.has_machine_for(sim, machine.customer) and not ShopDay.has_machine_for(sim.firm, machine.customer):
 			return false
 	if (sim.firm.upkeep.stop.get("what", []) as Array).has(NetStep.STOP) and sim.firm.net_items().any(func(item_id: String) -> bool:
 			return str(sim.firm.order_info(sim.firm.owned_order(str(sim.firm.item_info(item_id)["group"]))).get("state", "")) != "arrived"):
@@ -106,7 +114,7 @@ static func load_save(sim: NetworkSim, data: Dictionary) -> bool:
 			return false
 	if not _load_places(sim, data.get("place", null)) or Sites.is_known(sim, SchoolDay.SITE) != (data["firm"] as Dictionary).has("school"):
 		return false
-	if sim.firm.care.is_on() and not Care.fits(sim) or not Auction.fits(sim):
+	if sim.firm.care.is_on() and not Care.fits(sim) or not Auction.fits(sim) or not SpringJob.fits(sim) or not Roofs.fits(sim):
 		return false
 	var saved_devices: Dictionary = data["devices"] as Dictionary
 	for device_id: String in sim._device_order:
@@ -143,7 +151,7 @@ static func load_save(sim: NetworkSim, data: Dictionary) -> bool:
 			if not sim._models.has(model) or str((sim._models[model] as Dictionary)["kind"]) != device.kind:
 				return false
 			sim._become(device, model)
-		if device.kind == "nat_router" and not (_load_nets(sim, device, saved) and _load_door(sim, device, saved)):
+		if device.kind == "nat_router" and not (_load_nets(sim, device, saved) and _load_door(sim, device, saved) and Routes.load_plain(sim, device, saved)):
 			return false
 		if device.kind == "switch" and not _load_vlans(sim, device, saved):
 			return false
@@ -157,6 +165,8 @@ static func load_save(sim: NetworkSim, data: Dictionary) -> bool:
 			port.cable_id = -1
 			if device.kind == "switch" and not _load_port(sim, device, port, saved_ports[port_name] as Dictionary):
 				return false
+		if device.kind == "switch" and not Console.load_save(sim, device, saved):
+			return false
 		sim._mark_lan_ports(device)
 	sim._cables.clear()
 	for raw: Variant in data["cables"] as Array:
@@ -188,6 +198,7 @@ static func load_save(sim: NetworkSim, data: Dictionary) -> bool:
 		return false
 	MillWork.forget_early_offer(sim)
 	Auction.put_out(sim)
+	Roofs.turn_on(sim)
 	return true
 
 
@@ -225,6 +236,10 @@ static func _load_more(sim: NetworkSim, device: NetworkSim.SimDevice, saved: Dic
 		if not Sites.take_settings(sim, trial, saved["kept"] as Dictionary):
 			return false
 		device.kept = Sites.settings(trial)
+	if Console.is_typed(sim, device) and not (saved["kept"] as Dictionary).is_empty():
+		device.kept = Console.tidy(sim, device, saved["kept"] as Dictionary)
+		if device.kept.is_empty():
+			return false
 	device.auto = bool(saved["auto"])
 	device.wan_from = str(saved.get("wan_from", ""))
 	if device.wan_from != "" and sim.device_kind(device.wan_from) != "nat_router":
@@ -251,9 +266,11 @@ static func _fits_together(sim: NetworkSim) -> bool:
 		return false
 	if Sites.is_known(sim, MillWork.MILL):
 		MillGlass.move_old_boxes(sim)
-	if not Zeb.fits(sim) or not Standard.fits(sim):
+	if not Zeb.fits(sim) or not Standard.fits(sim) or not HomeDay.fits(sim) or not ShopDay.fits(sim) or not RaceDay.fits(sim):
 		return false
 	ZebCall.move_old_boxes(sim)
+	if not Console.fits(sim):
+		return false
 	if sim.firm.net.is_fitted() and not sim.has_net_boxes():
 		return false
 	if sim.firm.night_call.is_on():
@@ -309,22 +326,27 @@ static func _load_vlans(sim: NetworkSim, device: NetworkSim.SimDevice, saved: Di
 		var name: Variant = (raw as Dictionary).get("name", null)
 		if not name is String or sim.has_vlan(device.id, vlan) or not bool(sim.check_vlan(device.id, vlan, str(name))["ok"]):
 			return false
-		device.vlans.append({"id": vlan, "name": str(name)})
+		# One that is typed to never lets go of the name of VLAN 1. An older game did.
+		device.vlans.append({"id": vlan, "name": str(name) if vlan != 1 or not Console.is_typed(sim, device) else str(device.info.get("vlan_name", ""))})
 	return sim.has_vlan(device.id, 1)
 
 
 static func _load_port(sim: NetworkSim, device: NetworkSim.SimDevice, port: NetworkSim.SimPort, saved: Dictionary) -> bool:
-	if not saved.get("mode", null) in ["access", "trunk"] or not saved.get("allowed", null) is Array:
+	if not saved.get("mode", null) in ["access", "trunk"] or not saved.get("allowed", null) is Array or (saved["allowed"] as Array).size() >= Console.room_for(sim, device) \
+			or not saved.get("shut", false) is bool:
+		return false
+	port.shut = bool(saved.get("shut", false))
+	if port.shut and not Console.is_typed(sim, device):
 		return false
 	port.trunk = str(saved["mode"]) == "trunk"
 	port.vlan = _whole(saved.get("vlan", null))
 	port.allowed = []
 	for raw: Variant in saved["allowed"] as Array:
 		var vlan: int = _whole(raw)
-		if not sim.has_vlan(device.id, vlan) or port.allowed.has(vlan) or vlan == port.vlan:
+		if not Console.takes_vlan(sim, device, vlan) or port.allowed.has(vlan) or vlan == port.vlan:
 			return false
 		port.allowed.append(vlan)
-	return sim.has_vlan(device.id, port.vlan) and (port.trunk or port.allowed.is_empty()) and (device.managed or (port.vlan == 1 and not port.trunk))
+	return Console.takes_vlan(sim, device, port.vlan) and (port.trunk or port.allowed.is_empty()) and (device.managed or (port.vlan == 1 and not port.trunk))
 
 
 ## The router's inside networks. Each has to be one that a command could have made.
@@ -345,6 +367,8 @@ static func _load_nets(sim: NetworkSim, device: NetworkSim.SimDevice, saved: Dic
 		net.name = str(entry["name"])
 		net.port = str(entry["port"])
 		var checked: Dictionary = sim.check_interface(str(entry.get("ip", "")), str(entry.get("mask", "")))
+		if str(entry.get("ip", "")) == "" and str(entry.get("mask", "")) == "" and sim.may_have_no_address(device):
+			checked = {"ok": true, "ip": -1, "mask": -1}
 		if not bool(checked["ok"]) or net.name.length() > int(sim._net_values().get("name_max", 20)):
 			return false
 		net.ip = int(checked["ip"])

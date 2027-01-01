@@ -30,6 +30,8 @@ const LINE_LONGEST := 28
 const FACES := deg_to_rad(72.0)
 ## It is dark when the sun is this far under the edge, in degrees. In June it never gets there.
 const DARK_AT := 7.5
+## As much light as a clear winter day has, for the one Saturday somebody is here in January before the sun has gone.
+const WINTER_DAY := 0.52
 const SUN_LOW := Color("ff9250")    ## the sun on the edge, a hand's width over it, and high
 const SUN_EVENING := Color("ffcf94")
 const SUN_DAY := Color("ffe8c6")
@@ -48,6 +50,10 @@ const HOOD_EDGE := 0.6               ## how the edge of the drying hood glows wh
 const PAPER_LOW := 0.77              ## the brown paper goes from here to here
 const PAPER_HIGH := 2.36
 const ROLLED_IN := 1.9               ## seconds, from the top to the sill
+## How far out the paper for Gittan's daughter hangs: on the brown paper while that is up, held out of the way of the roll, and then on the glass.
+const SIGN_ON_BROWN := 3.516
+const SIGN_ASIDE := 3.490
+const SIGN_ON_GLASS := 3.594
 const SUN_MOVES := 2.5              ## seconds, when some time has gone
 
 ## What the walls give back where bounced light is not worked out (Low). High and Ultra do not use these.
@@ -64,6 +70,8 @@ var lights: bool = true
 var globe_mended: bool = false
 var desk_lamp: bool = false
 var desk_place: String = ""
+var second_place: String = ""       ## where the second table stands on its legs, by the same names
+var _second_top: Array = []         ## what lies on it: see CableMath
 var bicycle: bool = true
 var to_let: bool = true
 var hood: bool = false
@@ -81,6 +89,7 @@ var _amount: float = -1.0
 var _lies: Vector3 = Vector3.ZERO  # what is on the ground: see SeasonLight.ground_for()
 var _late: float = 0.0
 var _hour: float = -1.0      ## what the clock was last set to
+var _by_day: bool = false
 var _seen_hour: float = 19.0 ## what the light shows, which comes after it
 var _day_tween: Tween
 var _late_tween: Tween
@@ -190,7 +199,7 @@ func _find() -> void:
 func show_all() -> void:
 	_find()
 	if _amount < 0.0:
-		_amount = SeasonLight.amount_for(_day)
+		_amount = _light_of(_day)
 		_lies = SeasonLight.ground_for(_day)
 	_show_paper()
 	_show_mirrors()
@@ -232,6 +241,7 @@ func set_paper(on: bool, at_once: bool = true) -> void:
 ## Down from the top: what is left of it still hangs, and what has come off is a roll that gets thicker on the way.
 func _roll_paper(part: float) -> void:
 	_paper_part = part
+	_hang_the_sign_paper(part)
 	var up: Node3D = get_node("Room/WindowPaper") as Node3D
 	var high: float = lerpf(PAPER_LOW, PAPER_HIGH, part)
 	var rolling: bool = part > 0.0 and part < 1.0
@@ -273,7 +283,19 @@ func _material_in(top: Node, wanted: String) -> Material:
 	return null
 
 
+## `part` is how much of the brown paper is up. The roll is at the height of this one when half of it is.
+func _hang_the_sign_paper(part: float) -> void:
+	var sheet := get_node_or_null("Papers/SignPaper") as Node3D
+	if sheet == null:
+		return
+	if part > 0.5:
+		sheet.position.z = lerpf(SIGN_ASIDE, SIGN_ON_BROWN, smoothstep(0.75, 1.0, part))
+	else:
+		sheet.position.z = lerpf(SIGN_ON_GLASS, SIGN_ASIDE, smoothstep(0.0, 0.2, part))
+
+
 func _show_paper() -> void:
+	_hang_the_sign_paper(1.0 if paper else 0.0)
 	(get_node("Room/WindowPaper") as Node3D).visible = paper
 	(get_node("Room/PaperRests") as Node3D).visible = not paper
 
@@ -373,12 +395,22 @@ func set_desk(place: String) -> void:
 		desk_moved.emit(wanted)
 
 
+## A second table on its legs, or "" when there is none. It has the socket in the wall that a desk there would have had.
+func set_second_desk(place: String, footprint: Rect2, high: float) -> void:
+	if place == second_place:
+		return
+	second_place = place
+	_second_top = [footprint, high]
+	_show_desk()
+	_look_again()
+
+
 func _show_desk() -> void:
 	var desk: Node3D = get_node("Desk") as Node3D
 	desk.visible = desk_place != ""
 	for place: String in DESK_PLACES:
 		for kind: String in ["Plug", "Run"]:
-			(get_node("Runs/" + kind + DESK_PLACES[place]) as Node3D).visible = place == desk_place
+			(get_node("Runs/" + kind + DESK_PLACES[place]) as Node3D).visible = place in [desk_place, second_place] and place != ""
 	if desk_place != "":
 		desk.transform = place_of("Desk" + DESK_PLACES[desk_place])
 	_solid("Desk", desk_place != "")
@@ -390,6 +422,8 @@ func _show_desk() -> void:
 		var turned: bool = desk_place == "mirrors"
 		var size := Vector2(DESK_SIZE.y, DESK_SIZE.x) if turned else DESK_SIZE
 		now.append([Rect2(desk.position.x - size.x / 2.0, desk.position.z - size.y / 2.0, size.x, size.y), DESK_TOP])
+	if second_place != "":
+		now.append(_second_top)
 	set_meta("cable_surfaces", now)
 
 
@@ -628,7 +662,7 @@ func set_day(day: int, seconds: float = 0.0) -> void:
 	_find()
 	if _hour >= 0.0:
 		_late = _darkness()
-	var wanted: float = SeasonLight.amount_for(day)
+	var wanted: float = _light_of(day)
 	var lies: Vector3 = SeasonLight.ground_for(day)
 	if _day_tween != null:
 		_day_tween.kill()
@@ -641,6 +675,20 @@ func set_day(day: int, seconds: float = 0.0) -> void:
 	_day_tween.tween_property(self, "_lies", lies, seconds).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_day_tween.parallel().tween_method(_show_amount, _amount, wanted, seconds).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_day_tween.tween_callback(_look_again)
+
+
+## Whether anybody is here by day in winter. The calendar only knows its evenings.
+func set_by_day(on: bool) -> void:
+	if on == _by_day:
+		return
+	_by_day = on
+	_find()
+	_show_amount(_light_of(_day))
+	_look_again()
+
+
+func _light_of(day: int) -> float:
+	return maxf(SeasonLight.amount_for(day), WINTER_DAY) if _by_day else SeasonLight.amount_for(day)
 
 
 ## The hour of the evening. The sun goes on over the square, and the street lamp comes on some time after it has gone.

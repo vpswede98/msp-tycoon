@@ -16,7 +16,7 @@ static func has_power(sim: NetworkSim, device_id: String) -> bool:
 	if (not care.lamp.is_empty() and Care.is_plug_out(sim, device_id)) or (sim._tried_out == device_id and device_id != ""):
 		return false
 	var device: NetworkSim.SimDevice = sim._devices.get(device_id)
-	if device != null and (device.dead or (device.site == MillWork.MILL and MillGlass.side_of(device_id) != "" and not MillGlass.has_lead_in(sim, device_id))):
+	if device != null and (device.dead or not device.plugged or (device.site == MillWork.MILL and MillGlass.side_of(device_id) != "" and not MillGlass.has_lead_in(sim, device_id))):
 		return false
 	if sim._sleepers and sim.sleeps(device):
 		return false
@@ -25,11 +25,13 @@ static func has_power(sim: NetworkSim, device_id: String) -> bool:
 	return sim.firm.night_call.powers(sim.host_of(device_id) if sim.hosting.machine(device_id) != null else device_id)
 
 
-## True when the light at this port is on: a cable, and power at both ends of it. A wall socket
+## True when the light at this port is on: a cable, and power at both ends of it, and neither end is a port that is shut. A wall socket
 ## has no light, and passes on who is at the other end.
 static func _is_lit(sim: NetworkSim, port_id: String) -> bool:
 	var peer: String = str(Wires.far_end(sim, port_id)["port"]) if sim.device_kind(sim.device_of(port_id)) != "panel" else ""
-	return not peer.is_empty() and has_power(sim, sim.device_of(port_id)) and has_power(sim, sim.device_of(peer)) and CableLength.has_link(sim, port_id)
+	if peer.is_empty():
+		return AirLink.is_lit(sim, port_id)
+	return not sim.port_at(port_id).shut and not sim.port_at(peer).shut and has_power(sim, sim.device_of(port_id)) and has_power(sim, sim.device_of(peer)) and CableLength.has_link(sim, port_id)
 
 
 ## Everything that has a plug in the power strip: the devices in use, and the radiator.
@@ -134,7 +136,8 @@ static func _find_who_is_in(sim: NetworkSim) -> Dictionary:
 static func no_power_key(sim: NetworkSim, device_id: String) -> String:
 	if sim._devices.has(device_id) and (sim._devices[device_id] as NetworkSim.SimDevice).dead:
 		return "_dead"
-	if (MillGlass.side_of(device_id) != "" or Care.is_plug_out(sim, device_id)) and not has_power(sim, device_id):
+	if (MillGlass.side_of(device_id) != "" or Care.is_plug_out(sim, device_id) or (sim._devices.has(device_id) and not (sim._devices[device_id] as NetworkSim.SimDevice).plugged)) \
+			and not has_power(sim, device_id):
 		return "_lead"
 	return "_plug" if sim.firm.night_call.is_live() and not has_power(sim, device_id) else ""
 

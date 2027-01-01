@@ -60,7 +60,10 @@ func _refresh_guide() -> void:
 	elif _game._mode == GarageGame.Mode.SEATED:
 		# Said for the way there. Whoever sits here needs the rest of it, or the way out.
 		where = where.trim_prefix("Click your monitor to sit down. ")
-		if _game._talk._step_line("where_seated") != "":
+		var from_here: String = _game._places.play().seated_where(_game._guide_step) if _game._places.play() != null else ""
+		if from_here != "":
+			where = from_here
+		elif _game._talk._step_line("where_seated") != "":
 			where = _game._talk._step_line("where_seated")
 		elif kind in ["cable", "router", "router5", "switch", "server", "carry", "thing", "micke", "map", "person"]:
 			where = "Press Esc to stand up. " + where
@@ -109,10 +112,12 @@ func _refresh_guide() -> void:
 		else:
 			screen.set_attention("")
 	_game._router_sheet.set_wanted_port(str(target["port"]) if shown and kind == "router" else "")
-	_game._router5_sheet.call("set_wanted", str(target["field"]) if shown and kind == "router5" else "", int(target.get("rule", -1)), _cross_wanted())
+	# In another place it is one device of several, and the page that is open is of the one that was clicked last.
+	var on_its_page: bool = kind == "router5" or (kind == "device" and target.has("field") and str(target["device"]) == _game._router_at)
+	_game._router5_sheet.call("set_wanted", str(target["field"]) if shown and on_its_page else "", int(target.get("rule", -1)), _cross_wanted())
 	_game._switch_sheet.call("set_wanted", str(target["field"]) if shown and kind == "switch" else "")
 	_game._server_sheet.call("set_wanted", ("power" if _game._guide_step in ["power_server", "fit_off", "fit_on", "move_off", "move_on"] else "address") if shown and kind == "server" else "")
-	_game._marks.visible = shown and _game._mode == GarageGame.Mode.WALK and _game._open_sheet == null and not _game._day_busy
+	_game._marks.visible = shown and _game._mode == GarageGame.Mode.WALK and _game._open_sheet == null and not _game._day_busy and _game._places.paper_prompt().is_empty()
 	# The card, and the yellow note that hangs under it on some steps: neither a tag nor a dot may lie behind them.
 	var corner: Rect2 = _hud.card_rect()
 	var note: Control = _hud.get("_sticky") as Control
@@ -178,6 +183,9 @@ func _room_marks(target: Dictionary) -> Array[Dictionary]:
 		# Whatever the step is about, somebody with a box in their hands wants to put it down.
 		var there: Vector3 = _game._place_spots[str(GarageGame.BOXES[_game._carry_item]["device"])].global_position + Vector3(0, 0.08, 0)
 		return [{"text": ("2  " if str(target["kind"]) == "carry" and _game._guide_step != "box_here" else "") + str({"t140": "put it down here", "g240": "put it down here", "shelf": "put it up here"}.get(_game._carry_item, "unpack it here")), "at": there}]
+	var letter: Dictionary = _game._places.spring.mark(target).merged(_game._places.price.mark(target)).merged(_game._places.race.mark(target))
+	if not letter.is_empty():
+		return [letter]
 	if _game._zeb.is_quiet(target):
 		return marks
 	var call: Dictionary = _game._zeb.mark(target)

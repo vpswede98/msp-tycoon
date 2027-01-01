@@ -79,7 +79,7 @@ def k24():
     front, back = -0.100, -0.100 + deep
     steel, plate = "RackSteel", "HandleAlu"
     row_z = (foot + 0.02775, foot + 0.01325)
-    lamp_z = (foot + 0.0349, foot + 0.0417)
+    lamp_z = (foot + 0.0417, foot + 0.0349)
     x0 = -0.150 + 0.0023 + JACK_W / 2
     columns = [x0 + col * pitch + (0.008 if col >= 6 else 0.0) for col in range(12)]
     blocks = (columns[:6], columns[6:])
@@ -96,7 +96,7 @@ def k24():
         for row in range(2):
             number = col * 2 + row + 1
             kit.rj45_socket(m, b, number, x, row_z[row], front, tab_up=(row == 0), lamp_z=lamp_z[row])
-            point = 0.0009 if row == 0 else -0.0009
+            point = -0.0009 if row == 0 else 0.0009  # up for the upper port, down for the lower
             facing(b, [(x - 0.0009, front - 0.0003, lamp_z[row] + point), (x + 0.0009, front - 0.0003, lamp_z[row] + point), (x, front - 0.0003, lamp_z[row] - point)], (0, -1, 0), WHITE)
             b.text(str(number), 0.0034, (x, front - 0.0003, foot + h - 0.0056 if row == 0 else foot + 0.0040), WHITE)
     # What it cost more for: a strip of brushed aluminium along the foot of the front, bent round both corners.
@@ -240,7 +240,7 @@ def dish(name, dented):
     b.poly([p for p in behind[:-1]][::-1], "FibreGreyDark")
     # A seam round it where the lid is glued on, and the name low on the front.
     b.text("tallnet", 0.0190, (0.050 if dented else -0.128, rim_y - 0.0091, -0.118), "PhoneDark", align="LEFT", bold=True)
-    b.text("L5", 0.0150, (0.128, rim_y - 0.0079, 0.120), "PhoneDark", align="RIGHT", bold=True)
+    b.text("L5", 0.0150, (0.128, rim_y - 0.0088, 0.120), "PhoneDark", align="RIGHT", bold=True)
     # Behind: ribs in the cast plate, the box with the works, and the type label with an arrow that says what is up.
     for k in range(5):
         b.box((0.26, 0.007, 0.004), (0, back_y + 0.0035, -0.10 + 0.05 * k), "FibreGreyDark", bevel=0.0)

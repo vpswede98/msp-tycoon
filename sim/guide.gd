@@ -90,6 +90,12 @@ static func step(state: Dictionary) -> String:
 		return _night_step(state)
 	if GuideAuction.is_first(state):
 		return GuideAuction.step(state)
+	if GuideSpring.is_first(state):
+		return GuideSpring.step(state)
+	if GuideRoofs.is_first(state):
+		return GuideRoofs.step(state)
+	if GuideRace.is_first(state):
+		return GuideRace.step(state)
 	if GuideSites.is_away(state):
 		return _site_step(state)
 	if _is_free_to_read(state):
@@ -119,7 +125,15 @@ static func _site_step(state: Dictionary) -> String:
 	var other: String = _own_step(state)
 	if GuideZeb.goes_before(GuideZeb.step(state), other):
 		other = GuideZeb.step(state)
-	return GuideAuction.step(state) if GuideAuction.goes_before(state, other) else other
+	if GuideAuction.goes_before(state, other):
+		other = GuideAuction.step(state)
+	if GuideSpring.goes_before(state, other):
+		other = GuideSpring.step(state)
+	if GuideRoofs.goes_before(state, other):
+		other = GuideRoofs.step(state)
+	if GuideRace.goes_before(state, other):
+		other = GuideRace.step(state)
+	return GuideConsole.step(state) if GuideConsole.goes_before(state, other) else other
 
 
 static func _own_step(state: Dictionary) -> String:

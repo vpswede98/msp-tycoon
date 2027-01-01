@@ -15,7 +15,8 @@ static var _hands: Dictionary[String, Font] = {}
 
 
 ## Whose handwriting: "player" writes as the font does, "birgitta" small, upright and evenly
-## spaced, "malin" leaning and close together, "pen" as the player with a ballpoint that leaves more ink than the pencil.
+## spaced, "malin" leaning and close together, "pen" as the player with a ballpoint that leaves more ink than the pencil. "dragan" and
+## "marita" are those who wrote about the note.
 static func hand(whose: String = "player") -> Font:
 	if _hands.has(whose):
 		return _hands[whose]
@@ -30,6 +31,14 @@ static func hand(whose: String = "player") -> Font:
 		elif whose == "malin":
 			varied.variation_transform = Transform2D(Vector2(0.97, 0.0), Vector2(0.16, 1.0), Vector2.ZERO)
 			varied.variation_embolden = 0.5
+		elif whose == "dragan":     # learnt with other letters first, and careful with these
+			varied.variation_transform = Transform2D(Vector2(1.0, 0.0), Vector2(-0.17, 1.0), Vector2.ZERO)
+			varied.spacing_glyph = 2
+			varied.variation_embolden = 0.30
+		elif whose == "marita":     # in a hurry, and forward
+			varied.variation_transform = Transform2D(Vector2(1.05, 0.0), Vector2(0.20, 0.94), Vector2.ZERO)
+			varied.spacing_glyph = -1
+			varied.variation_embolden = 0.55
 		else:
 			varied.variation_embolden = 0.42
 		font = varied

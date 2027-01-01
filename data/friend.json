@@ -1490,11 +1490,13 @@
 		"NO_LEASE": "It asked for an address and nobody handed one out. Look at DHCP on the router.",
 		"WRONG_MACHINE": "They got in, but on somebody else's machine. Look at where the rule leads, and which address they use.",
 		"OPEN_TO_STRANGERS": "He got in. So did I, and I'm not him. Look at who that rule is for.",
+		"PORT_SHUT": "Somebody has shut a port down on the switch. It doesn't do that by itself. Press Why and see which port it is.",
+		"LOOP": "There's a cable too many somewhere, so everything goes round and round until nothing else gets through. Press Why and see which cable to pull.",
+		"VLAN_MISMATCH_gone": "One of those ports is in a VLAN that the switch doesn't have. Press Why and see which VLAN and which port.",
 		"VLAN_MISMATCH": "Same switch, different VLANs. As far as they can tell, the other one isn't in the building. Press Why and see which VLANs they're in.",
 		"SAME_ON_BOTH_SIDES": "That router has the same network inside as the one it is plugged into. Give one of them another network, then it can tell them apart.",
 		"BLOCKED_BETWEEN_NETWORKS": "The router knows the way and said no. Look at its Networks page, where it says who may reach whom."
 	},
-	"start_over": "All of it? Fine. From the top, then.",
 	"wide_open": {
 		"own": {"micke": "his page", "gittan": "her page", "zeb": "his game", "tomas": "his copy", "ingegerd": "the photos"},
 		"change": "{He} only needs {door}. Press Edit at rule {no}, let in that one and nothing else, and save.",

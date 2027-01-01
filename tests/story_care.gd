@@ -213,6 +213,12 @@ func _act(step: String, state: Dictionary) -> void:
 			if done.begins_with("REFUSED"):
 				_problem(done)
 		return
+	if GuideConsole.owns(step) and not Guide.is_idle(step):
+		for done: String in preload("res://tests/console_player.gd").act(h, step):
+			_write("  " + done)
+			if done.begins_with("REFUSED"):
+				_problem(done)
+		return
 	var goal: Dictionary = Guide.targets(state)
 	if str(goal["kind"]) == "none" and step != "save_air":
 		_problem("it points nowhere")

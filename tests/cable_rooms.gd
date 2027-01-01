@@ -10,8 +10,13 @@ const PLACE_OF: Dictionary[String, String] = {
 const SCENES: Dictionary[String, String] = {
 	"saw": MILL, "hut": MILL, "post": MILL, "hall": MILL, "yard": MILL, "barn": MILL, "clinic": "res://game/places/clinic.tscn", "cupboard": "res://game/places/clinic.tscn",
 	"treatment": "res://game/places/clinic.tscn", "office": "res://game/places/office.tscn", "garage": "res://game/garage/garage.tscn", "bedroom": "res://game/places/bedroom.tscn", "school": "res://game/places/school.tscn",
+	"roof": "res://game/places/roof.tscn", "sippbacken": "res://game/places/sippbacken.tscn", "barometerboden": "res://game/places/barometerboden.tscn",
+	"finish": "res://game/places/track.tscn",
+	"track": "res://game/places/track.tscn", "race_things": "res://game/places/race_things.tscn",
 }
 const REGIONS: Dictionary[String, AABB] = {
+	"finish": AABB(Vector3(-1.2, -1.5, -22.0), Vector3(4.6, 4.2, 15.6)),
+	"track": AABB(Vector3(-59.15, 3.2, 23.8), Vector3(6.32, 2.6, 4.35)),
 	"saw": AABB(Vector3(34.7, -0.2, -49.45), Vector3(3.0, 3.2, 2.7)), "hut": AABB(Vector3(-1.75, -0.2, -3.05), Vector3(6.8, 2.7, 3.3)),
 	"clinic": AABB(Vector3(-2.7, -0.2, -0.05), Vector3(5.4, 3.0, 4.6)), "cupboard": AABB(Vector3(0.80, -0.2, -3.75), Vector3(1.9, 3.0, 1.4)),
 	"treatment": AABB(Vector3(-2.7, -0.2, -4.0), Vector3(3.49, 3.0, 3.9)),
@@ -137,7 +142,19 @@ func states() -> Array[Array]:
 				["the night, the lead in the second outlet", _in_the_night.bind(2)]]
 		"school":
 			return [["the lesson", func() -> void: _room.call("set_time", "morning")], ["the evening", func() -> void: _room.call("set_time", "evening")], ["new boxes", _new_at_the_school]]
+		"roof":
+			return [["the dish on its bands", _on_the_roof.bind(0.0, 0.0)], ["turned all the way out", _on_the_roof.bind(60.0, -8.0)], ["and all the way in", _on_the_roof.bind(-60.0, 8.0)]]
+		"sippbacken":
+			return [["the nineteenth", func() -> void: pass], ["the twenty-eighth, before anything is moved", func() -> void: _show(["LiftRoom/Later", "DayRoom/Later"])]]
+		"barometerboden":
+			return [["as it is", func() -> void: pass], ["the computer gone", func() -> void: _room.call("set_computer", false); _room.call("set_leaf", false, true)], ["the tall clock in place", func() -> void: _room.call("set_tall_clock", "in_place")]]
 	return [["as it is", func() -> void: pass]]
+
+
+func _on_the_roof(side: float, up: float) -> void:
+	_room.call("set_holder", 3, true)
+	_room.call("set_cable", true)
+	_room.call("set_aim", side, up)
 
 
 func _at_the_post(id: String) -> void:
@@ -285,6 +302,10 @@ func ways() -> Array[Dictionary]:
 			out = _pairs(_some(["k_treat", "k_xray"], ["k_panel/r1", "k_panel/r2"]))
 		"office":
 			out = _pairs(_ports(["o_fibre", "o_router", "o_pc"]))
+		"track":
+			for port: String in _ports(["race_box"]):
+				if not port.ends_with("wan"):
+					out.append({"name": port, "kind": "the hole to the shelf", "ends": [_mouth(port), (_room.get_node("Places/HutHoleIn") as Node3D).global_transform], "in": [_case_of(port), null], "bare": 1, "radius": MillPlay.YARD_RADIUS, "plug": CableView.PLUG_SCENE})
 		"school":
 			var boxes: Array[String] = _ports(["s_switch", "s_box", "s_fibre", "s_s24v", "s_r8", "s_r5"])
 			for port: String in _devices["s_panel"].port_names:

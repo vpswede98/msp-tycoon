@@ -120,7 +120,7 @@ func page() -> NotePage:
 func reach(spot: Interactable) -> bool:
 	var at: Vector3 = spot.global_position
 	var free: Array[Vector3] = []
-	for far: float in [0.75, 1.0, 1.3, 1.6]:
+	for far: float in [0.75, 1.0, 1.3, 1.6, 1.9]:
 		for turn: int in 16:
 			var here := Vector3(at.x, 0, at.z) + Vector3.FORWARD.rotated(Vector3.UP, TAU * float(turn) / 16.0) * far
 			if _is_floor(here):
@@ -933,3 +933,24 @@ func _tries() -> void:
 		await use_spot("port", port_id)
 		check("and in again", joined(port_id, other), other)
 	await snap("cable_back")
+
+
+## Scrolled to with the wheel, as anybody does.
+func _into_view(control: Control) -> void:
+	var around: Node = control.get_parent()
+	while around != null and not around is ScrollContainer:
+		around = around.get_parent()
+	if around == null:
+		return
+	var shown: ScrollContainer = around as ScrollContainer
+	for i: int in 40:
+		if shown.get_global_rect().encloses(control.get_global_rect()):
+			return
+		for down: bool in [true, false]:
+			var wheel := InputEventMouseButton.new()
+			wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN
+			wheel.pressed = down
+			wheel.position = root.get_final_transform() * centre_of(shown)
+			wheel.global_position = wheel.position
+			Input.parse_input_event(wheel)
+		await process_frame

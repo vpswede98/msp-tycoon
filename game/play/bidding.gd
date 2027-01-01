@@ -31,13 +31,13 @@ var _rng := RandomNumberGenerator.new()
 
 func setup(play: AuctionPlay) -> void:
 	_play = play
-	hand = BidHand.new()
-	hand.name = "BidHand"
 
 
 func enter() -> void:
 	_rng.randomize()
 	_phase = Phase.OFF
+	hand = BidHand.new()
+	hand.name = "BidHand"
 	_player.camera().add_child(hand)
 
 
@@ -48,8 +48,9 @@ func knock() -> void:
 
 func leave() -> void:
 	_phase = Phase.OFF
-	if hand.get_parent() != null:
-		hand.get_parent().remove_child(hand)
+	if is_instance_valid(hand):
+		hand.queue_free()
+	hand = null
 
 
 func is_on() -> bool:

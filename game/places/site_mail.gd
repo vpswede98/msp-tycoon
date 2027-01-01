@@ -40,8 +40,30 @@ static func mails(state: Dictionary) -> Array[Dictionary]:
 	out.append_array(CareLines.mails(state))
 	out.append_array(_school_mails(state))
 	out.append_array(_zeb_mails(state))
+	out.append_array(_spring_mails(state))
+	var raced: Dictionary = RaceTalk.mail(state)
+	if not raced.is_empty() and (int(raced["day"]) < int(state["firm"]["day"]) or int(raced["at"]) <= int(state["firm"]["clock"])):
+		out.append(_mail(state, str(raced["id"]), str(raced["from"]), raced, int(raced["day"]), int(raced["at"]), {}))
 	for mail: Dictionary in out:
 		mail["unread"] = FirmMail.is_unread(state["firm"], mail)
+	return out
+
+
+## What Inger Stavling writes when nobody answers the phone.
+static func _spring_mails(state: Dictionary) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for raw: Dictionary in GuideSpring.of(state).get("mails", []):
+		if int(raw["day"]) < int(state["firm"]["day"]) or int(raw["at"]) <= int(state["firm"]["clock"]):
+			out.append(_mail(state, str(raw["id"]), str(raw["from"]), raw, int(raw["day"]), int(raw["at"]), {}))
+			if raw.has("actions"):
+				out[-1]["actions"] = raw["actions"]
+	for raw: Dictionary in GuideBill.of(state).get("mails", []):
+		if int(raw["day"]) < int(state["firm"]["day"]) or int(raw["at"]) <= int(state["firm"]["clock"]):
+			out.append(_mail(state, "bill_" + str(raw["id"]), str(raw["from"]), raw, int(raw["day"]), int(raw["at"]), {}))
+			if raw.has("reply"):
+				out[-1]["actions"] = [{"id": "reply:tell", "text": str(raw["reply"]["button"]), "words": str(raw["reply"]["text"]), "command": BillMailCommand.new().to_dict()}]
+			elif raw.has("sent"):
+				out[-1]["sent"] = {"text": str(raw["sent"]["text"]), "time": FirmMail.clock_text(int(raw["sent"]["at"]))}
 	return out
 
 

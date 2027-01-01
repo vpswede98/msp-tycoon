@@ -7,7 +7,7 @@ extends RefCounted
 const STEPS: PackedStringArray = ["auction_told", "auction_go", "auction_look", "auction_limits", "auction_ready", "auction_sell", "auction_pay", "auction_yard", "auction_carry", "auction_home", "auction_after"]
 const IDLE: PackedStringArray = ["auction_after"]
 ## What can as well be done after the catalogue has been read.
-const CAN_WAIT: PackedStringArray = ["waits_elsewhere", "errands_read", "errands_pick", "errands_left", "errand_clinic", "errand_mill", "errand_tomas", "errand_done_here", "errand_done_last",
+const CAN_WAIT: PackedStringArray = ["waits_elsewhere", "errands_read", "errands_pick", "errands_left", "errand_clinic", "errand_mill", "errand_tomas", "errand_ingegerd", "errand_done_here", "errand_done_last",
 		"papers", "paper_school", "paper_mill", "paper_tomas", "papers_left", "paper_missed", "zeb_asks"]
 
 

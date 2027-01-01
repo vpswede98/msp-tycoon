@@ -487,9 +487,9 @@ func _papers() -> void:
 	wall.transform = Transform3D(Basis(Vector3.UP, deg_to_rad(90.0)), Vector3(-2.0990, 0, 0))
 	_add(here, wall, "Wall")
 
-	# The paper for Gittan's daughter, taped to the inside of the pane. A large sheet, so that it reads from the desk.
+	# The paper for Gittan's daughter, taped to the brown paper, and to the pane when that is down: OfficeRoom moves it. A large sheet, so that it reads from the desk.
 	var sign_paper := Node3D.new()
-	sign_paper.transform = Transform3D(Basis(Vector3(-1, 0, 0), Vector3(0, 0, -1), Vector3(0, -1, 0)).rotated(Vector3(0, 0, 1), deg_to_rad(2.2)).scaled(Vector3.ONE * 1.6), Vector3(0.30, 1.42, 3.490))
+	sign_paper.transform = Transform3D(Basis(Vector3(-1, 0, 0), Vector3(0, 0, -1), Vector3(0, -1, 0)).rotated(Vector3(0, 0, 1), deg_to_rad(2.2)).scaled(Vector3.ONE * 1.6), Vector3(0.30, 1.42, 3.516))
 	_add(here, sign_paper, "SignPaper")
 	_place(sign_paper, "paper_sheet", "Sheet", Vector3.ZERO)
 	_spot(sign_paper, "WriteSign", "thing", "sign", Vector3(0, 0.02, 0), 0.26, 2.4)

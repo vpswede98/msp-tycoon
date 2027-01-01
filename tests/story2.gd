@@ -330,6 +330,12 @@ func _act(step: String) -> void:
 			if done.begins_with("REFUSED"):
 				_problem(done)
 		return
+	if GuideConsole.owns(step) and not Guide.is_idle(step):
+		for done: String in preload("res://tests/console_player.gd").act(h, step):
+			_write("  " + done)
+			if done.begins_with("REFUSED"):
+				_problem(done)
+		return
 	if step == "micke_more":
 		var forum: String = machine_id(h, "micke")
 		var machine_now: Dictionary = (device(h, "server")["machines"] as Array).filter(func(made: Dictionary) -> bool: return str(made["id"]) == forum)[0]

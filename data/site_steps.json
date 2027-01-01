@@ -71,6 +71,16 @@
 		"zeb_form": {"say": "That's Zeb. He's been at Viklunds, the shoe repair shop. I'll let him tell you how it went.", "ask": "Pick up the phone and hear what he wants. If it has stopped ringing, call him back.", "task": "Talk to Zeb on the phone", "where": "Click the phone to answer, or to call Zeb back if it has stopped ringing. If you go home first, he calls again on the next working day."},
 		"zeb_mum": {"say": "That's the phone, and the number is from Zeb's home.", "ask": "Zeb always calls from his mobile, so it isn't him. Answer it.", "task": "Answer the phone", "where": "Click the phone. If you go home without answering, they call again on the next working day."},
 		"errand_mill": {"say": "Rolf typed in the office computer's address on this one too, so now two computers have the same one.", "ask": "Sit down at the computer in the saw house and look at its address. Two computers can't have the same one. The office computer has to keep its own, because that's where the orders are.", "task": "Get the orders to the saw house", "where": "The saw house is at the far end of the yard, past the red shed. Click the computer there and compare its IP address with the one in the office. Everything else can stay as it is."},
+		"errand_ingegerd": {"say": "Per has to get to port 22 on Ingegerd's machine. On the outside he can come in on {per_port}, because no rule uses that one. It's like her leaflets: they say 8080, and her machine answers on 80.", "ask": "Make a new rule in the router: TCP {per_port}, Per's address under Source, Ingegerd's machine under Destination, and 22 in the field Port there. Another free port is just as good. I'll tell Per which one you took.{either_say}", "task": "Let Per in to Ingegerd's machine", "where": "In the garage, click the router, then From outside. The new rule needs TCP, port {per_port}, Per's address under Source, Ingegerd's machine under Destination, and 22 in the field Port there.{either_where}",
+			"open_say": "Rule {per_open} lets others in to Ingegerd's machine with SSH, and Per wants nobody but himself in there.", "open_ask": "Click the router, then From outside, and look at rule {per_open}. It should only let in Per's address, {per_home}. Change it, or remove it and make a new one for Per.", "open_task": "Let in Per and nobody else", "open_where": "In the garage, click the router, then From outside. Rule {per_open} lets in more than Per's address, {per_home}. Press Edit on it, and leave only that address under Source.",
+			"hidden_say": "Rule {per_own} is right, but the router reads its rules from the top and stops at the first one that fits. For Per that's rule {per_above}. Move his rule up until it's above that one.",
+			"hidden_ask": "Click the router, then From outside, and press the up arrow on rule {per_own} until it's above rule {per_above}.",
+			"hidden_task": "Move Per's rule up",
+			"hidden_where": "In the garage, click the router, then From outside. Press the up arrow on rule {per_own} until it's above rule {per_above}. The router reads from the top and uses the first rule that fits.",
+			"port_say": "Rule {per_own} is for Per, but the router reads its rules from the top and stops at the first one that fits. For Per that's rule {per_above}. It can stay as it is if he gets a port that no rule uses: {per_other}.",
+			"port_ask": "Click the router, then From outside, and press Edit on rule {per_own}. Type {per_other} in the field Port and 22 in the field Port there, and press Save. I'll tell Per about the port.",
+			"port_task": "Give Per another port",
+			"port_where": "In the garage, click the router, then From outside, and press Edit on rule {per_own}. It needs {per_other} under Port and 22 under Port there. Rule {per_above} stays as it is."},
 		"errand_tomas": {"say": "Port {port}. Nothing gets in there yet, so it needs a rule of its own.", "ask": "Make a new rule in the router: TCP {port}, from Tomas's address only, to his machine. Look at the rule he has already. The new one is the same except for the port.{either_say}", "task": "Let Tomas's new program in", "where": "In the garage, click the router, then From outside. The new rule needs TCP, port {port}, from Tomas's own address, to his machine.{either_where}",
 			"remove_say": "Rule {open_no} lets {open_from} in on TCP {port}, and Tomas wants nobody but himself in there. Remove rule {open_no}. {open_rest}",
 			"remove_ask": "Click the router, then From outside, and press Remove on rule {open_no}. It lets {open_from} in on TCP {port}. {open_rest}",
@@ -125,7 +135,9 @@
 		"school_back": {"say": "It's not finished at the school.", "ask": "Read what Agneta has written. It says who has no internet. Then drive there. She's seen you work, so now it can be done in the evening.", "task": "Something at the school doesn't work", "where": "The mail is on your monitor. Then click the garage door and click the school on the map. Agneta is there in the evening on school days."},
 		"answer_agneta": {"say": "Sixteen of sixteen, and she counted twice.", "ask": "Tell her how you want to be paid. Each time you go there, or by the month. By the month only works if we have somebody to send.", "task": "Answer Agneta", "where": "Click your monitor and open the mail from Agneta."},
 		"answer_school": {"say": "Sixteen of sixteen, and she counted twice.", "ask": "Read what she wants, and answer her. It's money every month, and she only writes when something stops. You can say no as well.", "task": "Answer Agneta", "where": "Click your monitor and open the mail from Agneta."},
-		"wait_salary": {"say": "So now somebody works for us. That's more than I thought when all we had was a server on a stack of summer tyres.", "ask": "Go home. On the 25th {who} gets paid, and then we'll see if we can afford it.", "task": "Wait for the first payday", "where": "Click the wall calendar and go home."},
+		"wait_salary": {"say": "So now somebody works for us. That's more than I thought when all we had was a server on a stack of summer tyres.", "ask": "Go home. On the 25th {who} gets paid, and then we'll see if we can afford it.", "task": "Wait for the first payday", "where": "Click the wall calendar and go home.",
+			"shut_say": "Now it's up to Inger Stavling. On {spring_open} we'll hear whether we get the homes.", "shut_ask": "Go home. Inger Stavling opens the envelope on {spring_open}.", "shut_task": "Wait for Inger Stavling",
+			"after_say": "The next date is the 25th. That's when {who} gets paid."},
 		"phone_eva": {
 			"say": "Your phone's ringing. It's on the bench. I'm sitting here, so it isn't me.",
 			"ask": "It's the phone on the bench. Pick it up before they give up.",
@@ -1058,7 +1070,7 @@
 			"where": "Raise your hand to bid {auction_next} kr, or let it go."
 		},
 		"auction_pay": {
-			"say": "The table by the door is where you pay.",
+			"say": "That's all of them sold. Now we pay for ours.",
 			"ask": "Pay at the table by the door. It's {auction_sum} kr with the fee.",
 			"task": "Pay for what you've bought",
 			"where": "Click the table by the door. It's {auction_sum} kr with the fee."
@@ -1081,12 +1093,572 @@
 			"task": "Drive home from Gävle",
 			"where": "Click the car. It's in the yard, through the door behind the table."
 		},
+		"spring_read": {
+			"say": "Two letters have come for us, and neither of them is a bill. They're on the desk in the office.",
+			"ask": "Read the two letters.",
+			"task": "Read the two letters in the office",
+			"where": "{spring_way}The letters are on the desk. Click them to read them."
+		},
+		"spring_call": {
+			"say": "The work can wait a few weeks. An answer can't, so call tonight.",
+			"ask": "Call {spring_call}. Ask what you want to know, and say yes or no.",
+			"task": "Answer the letters",
+			"where": "Click the phone and choose who to call. Not answered yet: {spring_call}."
+		},
+		"spring_note": {
+			"say": "{spring_day} Somebody we employ could do it, if we put a note in the window. Or you go there yourself.",
+			"ask": "Read what the two ways cost, and choose one of them.",
+			"task": "Choose who can come at ten",
+			"where": "{spring_way}The note is on the desk. Click it, and hang it in the window or say that you'll do it yourself."
+		},
+		"spring_desk": {
+			"say": "{desk_for} Gittan has emptied her storeroom for us: a table that her mother cut cloth on, and the computer from her shop.",
+			"ask": "Put Gittan's table together {desk_there}, with the computer on it.",
+			"task": "Make a second place to work",
+			"where": "{spring_way}{desk_now}"
+		},
+		"spring_desk_wire": {
+			"say": "Now it wants a cable. You know where the router is.",
+			"ask": "Run a cable from the second computer to our network.",
+			"task": "Get the second computer on the internet",
+			"where": "{spring_way}The network port is on the back of the computer. The other end goes in a free LAN port on the router, or in a switch that is connected to it."
+		},
+		"spring_desk_numbers": {
+			"say": "The cable's in, and it still gets nowhere. That computer stood in Gittan's shop until last week. Somebody typed in numbers that were right there.",
+			"ask": "Look at Network settings on the second computer. The numbers in it have to fit our network and not Gittan's.",
+			"task": "Get the second computer on the internet",
+			"where": "{spring_way}Click its screen and open Network settings. Let it get an address from the network, or type in numbers that fit here."
+		},
+		"spring_desk_nothing": {
+			"say": "It asks for an address, but it doesn't get one that works. See if the cable is in a LAN port, and if the router lends addresses.",
+			"ask": "Follow the cable from the second computer, and see if the router lends addresses.",
+			"task": "Get the second computer on the internet",
+			"where": "{spring_way}Follow its cable to the router, then click the router and look at which addresses it lends."
+		},
+		"spring_meet": {
+			"say": "{spring_there}",
+			"ask": "Talk to whoever has come. Everybody can be asked two things.",
+			"task": "Talk to whoever has read the note",
+			"where": "{spring_way}Click a letter on the desk, and ask whoever wrote it to come in. One of them can get the job, or nobody."
+		},
+		"spring_go": {
+			"say": "I'm at work, so I can't come along. The tape measure and a pad are in the car. {spring_with}",
+			"ask": "Drive to Sippbacken. It takes {spring_drive} minutes, and she's there at {spring_at}.",
+			"task": "Drive to Sippbacken",
+			"where": "Click the garage door, then Sippbacken on the map."
+		},
+		"spring_look": {
+			"say": "Before Wednesday you have to write down what it costs to put in everything they need. So look at the house first, and talk to those who live and work there.",
+			"ask": "Look around, measure and ask. Drive to our office when you know what you want to know.",
+			"task": "Look at the house before you name a price",
+			"where": "Click things to look at them, and people to talk to them. To measure, click where the cable begins and then where it ends. You leave by the front door.",
+			"hints": ["Inger Stavling only has eleven minutes, so talk to her first.", "The fibre comes in at the lift room. All the cables begin there.", "There are others than her in the house. Some of them have been there longer."]
+		},
+		"spring_pad": {
+			"say": "She wants two figures from you: one for the work, which is paid once, and one for each month after that.",
+			"ask": "Go through the pad, choose what it says on our paper, and write the two figures.",
+			"task": "Name a price for the three homes",
+			"where": "Click the pad. The price has to be in its envelope before Inger Stavling opens it on {spring_open}."
+		},
+		"spring_shut": {
+			"say": "There are two figures on the paper now. When the envelope is shut you can't change anything.",
+			"ask": "Read the paper once more, and shut the envelope when you're done.",
+			"task": "Shut the envelope",
+			"where": "Click the envelope beside the pad. Inger Stavling opens it on {spring_open}."
+		},
+		"march_form": {"say": "The school wants to know who looks after Zeb for these three weeks. It costs nobody anything but time.", "ask": "Read the form, and put a name on it.", "task": "Sign Zeb's form", "where": "{march_way}The form is on the desk. Click it."},
+		"march_send": {"say": "{march_next}", "ask": "Send {march_who} to {march_place} with the paper.", "task": "Send {march_who} to {march_place}", "where": "{march_way}{march_send}"},
+		"march_call": {"say": "That's {march_who}, at {march_place}.", "ask": "Answer, and say what line {march_n} should be.", "task": "Talk to {march_who} at {march_place}", "where": "Click the phone."},
+		"march_line": {"say": "{march_who} is waiting at {march_place} until line {march_n} says something else.", "ask": "Change line {march_n} and write the paper again. Or call {march_who} and say that it stays.", "task": "Change line {march_n} on the paper", "where": "{march_way}Click the paper with how we do it{march_hangs}, then line {march_n}."},
+		"march_answer": {"say": "Somebody's calling. Take it before you do anything else.", "ask": "Answer the phone.", "task": "Answer the phone", "where": "Click the phone."},
+		"march_mend": {"say": "{march_stopped}", "ask": "Find out what has changed, and choose how it's put right.", "task": "Get the alarm centre in at {march_off}", "where": "{march_way}Click the paper with how we do it{march_hangs}. It has each home on it, and three ways to send a change out."},
+		"march_wait": {"say": "Nothing to do before {march_until}. Then we know.", "ask": "Wait until {march_until}.", "task": "Wait for an answer", "where": "{march_way}Click the paper with how we do it{march_hangs}, then the button for waiting."},
+		"march_friday": {"say": "Zeb's first week is over, and nobody has signed for it.", "ask": "Read the form, and sign it.", "task": "Sign Zeb's first week", "where": "{march_way}The form is on the desk. Click it."},
+		"march_tidy": {"say": "The paper lets in {march_old}. The old address was switched off at noon, and you don't leave a door open for somebody who has moved.", "ask": "Take the old address off the paper, and send the paper out.", "task": "Take the old address off the paper", "where": "{march_way}Click the paper with how we do it{march_hangs}."},
+		"march_why": {"say": "Whoever reads that paper next will wonder why it was changed.", "ask": "Write one line on the paper about why.", "task": "Write why the paper was changed", "where": "{march_way}Click the paper with how we do it{march_hangs}."},
+		"spring_answer": {
+			"say": "That'll be Inger Stavling. She was going to call when she'd opened the envelopes.",
+			"ask": "Answer the phone.",
+			"task": "Answer Inger Stavling",
+			"where": "Click the phone."
+		},
+		"home_go": {
+			"say": "I'm at work today. {home_boxes} {home_with}",
+			"ask": "Drive to Sippbacken. Inger Stavling is expecting you at {home_at}.",
+			"task": "Drive to Sippbacken",
+			"where": "Click the garage door, then Sippbacken on the map."
+		},
+		"home_work": {
+			"say": "The old network works while you build the new one beside it. So put up the new things first, and move one computer at a time.",
+			"ask": "Do what it says on Inger Stavling's paper. Ask her to have a look when you think that it works.",
+			"task": "Do what it says on Inger Stavling's paper before {home_supper}",
+			"where": "The boxes are on the floor in the hall. What you don't finish by {home_supper} you can do on the next working day.",
+			"hints": ["The fibre comes in at the lift room, and the computers' cables end under the desk in the office. So something has to go through the wall between them.", "The router needs the address from the fibre firm. It's in the letter that Inger Stavling gave you.", "The numbers on the printer, the alarm box and the medicine computer are typed in. Give the router a number that fits them, and they can stay as they are."]
+		},
+		"home_leave": {
+			"say": "Then the first of the three is done.",
+			"ask": "Drive home.",
+			"task": "Drive home from Sippbacken",
+			"where": "The way home is the front door."
+		},
+		"shop_go": {
+			"say": "I'm at work today. {shop_nth} {shop_with}",
+			"ask": "{shop_way}",
+			"task": "Begin the move at Barometerboden",
+			"where": "{shop_way}"
+		},
+		"shop_machines": {
+			"say": "{shop_fault}",
+			"ask": "Each of the three needs a machine of its own at our server.",
+			"task": "Make the machines for the two shops and the shelf list",
+			"where": "{shop_how}",
+			"hints": ["The note says how big they were when he bought the old computer, and that's enough for them now.", "Both servers in the shed will do, as long as there's room."]
+		},
+		"shop_ways": {
+			"say": "{shop_fault}",
+			"ask": "People have to reach the shops from outside, and only Sixten Lagerlund may reach the shelf list.",
+			"task": "Make the way in to the shops",
+			"where": "{shop_how}",
+			"hints": ["Both shops are web shops with a padlock, so both use port 443. A port on one address can only lead to one machine.", "We have two addresses on the internet. Give one shop to each."]
+		},
+		"shop_names": {
+			"say": "{shop_fault}",
+			"ask": "The names still lead to his packing room. Change them on his page.",
+			"task": "Let the names lead to us",
+			"where": "{shop_how}",
+			"hints": ["Whoever has looked up a name keeps the old address for as long as the page says. The old computer can answer those until then."]
+		},
+		"shop_move": {
+			"say": "{shop_fault}",
+			"ask": "{shop_how}",
+			"task": "Move what is on the old computer",
+			"where": "{shop_how}",
+			"hints": ["The files can go over his line, which takes the night, or on a disk in the car.", "What's bought after the copy was made is only in the old computer. Fetch the last piece when both are shut, and nothing is in two places."]
+		},
+		"shop_notice": {
+			"say": "{shop_fault}",
+			"ask": "Stop one of the shops for him, and see how long it takes until somebody says so.",
+			"task": "Show him what happens when a shop stops",
+			"where": "{shop_how}"
+		},
+		"shop_leave": {
+			"say": "Then he has what he asked for.",
+			"ask": "Tell him that it's all for today.",
+			"task": "Say goodbye to Sixten Lagerlund",
+			"where": "{shop_how}"
+		},
+		"way_write": {
+			"say": "{way_begins}",
+			"ask": "Write down how you did Sippbacken. For each line, choose what is the same everywhere and what has to be looked up on the spot.",
+			"task": "Write down how it's done at Sippbacken",
+			"where": "{way_way}The paper is on your desk. Click it."
+		},
+		"way_send": {
+			"say": "{way_goes}",
+			"ask": "{way_send}",
+			"task": "{way_task}",
+			"where": "{way_way}Click the paper on your desk, and then the button with the name of the home."
+		},
+		"way_change": {
+			"say": "{way_read}",
+			"ask": "Change what doesn't hold at {way_places}, and write the paper out again. You can also go there and do it by hand.",
+			"task": "Change the paper",
+			"where": "{way_way}Click the paper on your desk. What was found is on the back of it, and in the list beside each drawing."
+		},
+		"way_there": {
+			"say": "You're at {way_there} now.",
+			"ask": "Do what is left at {way_there}, and drive back to our office.",
+			"task": "Set up {way_there} by hand",
+			"where": "Click the paper on your desk to go on. To end the visit, click \"Back to our office\" on it."
+		},
+		"way_hang": {
+			"say": "All three homes do what they should, and Inger Stavling gets one bill for them. Whoever goes there the next time needs that paper.",
+			"ask": "Put the paper on the wall in our office.",
+			"task": "Put the paper on the wall",
+			"where": "{way_way}Click the paper on your desk, and then \"Hang it on the wall\"."
+		},
+		"bill_decide": {"say": "{bill_say}", "ask": "{bill_his} owes for {bill_months}, {bill_sum} kr in all. Decide what to do about it.", "task": "Decide about {bill_his}'s bills", "where": "{bill_way}The paper about {bill_his} hangs on the hook. Click it, and see what each way costs."},
+		"phone_night": {"say": "It's your week with the phone.", "ask": "{phone_task}", "task": "{phone_task}", "where": "{phone_where}"},
+		"phone_rota": {"say": "{phone_monday}", "ask": "Decide who has the phone at night. The paper is on the wall in the office.", "task": "Decide who has the phone at night", "where": "{phone_way}Click the paper with the seven days on the wall, and see what each of them costs."},
+		"bill_bag": {"say": "{bill_said} He has all of his wife's post with him.", "ask": "Go through the post with {bill_his}. Decide what is paid this week, what can wait and what can be thrown away.", "task": "Go through {bill_his}'s post with him", "where": "{bill_way}Click {bill_his}, who sits at the table with the lamp."},
+		"bill_door": {"say": "{bill_his} is on his way to the office, with the money for the bills.", "ask": "Meet {bill_his} at our office.", "task": "Meet {bill_his} at the office", "where": "{bill_way}Click {bill_his}. He's standing just inside the door."},
+		"bill_on": {"say": "He's paid all of it, so he should have what he pays for.", "ask": "Switch {bill_his}'s machine on again, before two o'clock tonight.", "task": "Switch on {bill_his}'s machine", "where": "Open the Server window on {bill_pc}, choose {bill_his}'s machine and click \"Start\"."},
+		"bill_wife": {"say": "Your phone is ringing. I don't know that number.", "ask": "Answer the phone, and hear what it's about.", "task": "Answer the phone", "where": "Click the phone, and choose what to say."},
+		"spring_shop_rings": {
+			"say": "That'll be the man with the clocks. He wants to know if you're going to do it.",
+			"ask": "Pick up the phone, and hear what he says.",
+			"task": "Answer Barometerboden",
+			"where": "Click the phone to pick it up."
+		},
+		"spring_shop": {
+			"say": "He's waiting on the phone.",
+			"ask": "Tell him if you can do it, and if he has to wait.",
+			"task": "Tell Barometerboden yes or no",
+			"where": "Click the phone, and choose what to say."
+		},
 		"auction_after": {
 			"say": "{auction_brought}",
 			"ask": "There's nothing more to do today. Go home when you like.",
 			"task": "Nothing more today",
 			"where": "Nothing more needs doing today. When you want to go home, click the wall calendar."
 		},
+		"race_order": {
+			"say": "Micke borrows three small switches at work. What he hasn't got is cable for outdoors: 200 metres, on two drums.",
+			"ask": "Order the two drums of cable from Datorhallen, so they're here before {race_date}.",
+			"task": "Order cable for the race",
+			"where": "Click Datorhallen's price list on the bench, and order two drums of outdoor cable."
+		},
+		"race_lamp": {
+			"say": "Micke wants the start lamp back for the race. He's promised that we get it again.",
+			"ask": "Take the start lamp off its nail in the window.",
+			"task": "Take down the start lamp",
+			"where": "Click the start lamp in the window."
+		},
+		"race_go": {
+			"say": "It's race day. Micke wants us there by half past seven.",
+			"ask": "Get in the car, and we'll drive to the gravel pit.",
+			"task": "Drive to the race",
+			"where": "Click the garage door, then the gravel pit on the map."
+		},
+		"race_meet": {
+			"say": "Start with Micke. He knows what he wants, and he's the one who has to be happy tonight.",
+			"ask": "Ask Micke what he needs.",
+			"task": "Talk to Micke",
+			"where": "Micke stands by the caravan with his megaphone."
+		},
+		"race_hut": {
+			"say": "The internet is in the club's hut, up on the slope. It has to come down to the caravan first, the rest hangs on that.",
+			"ask": "Take a drum, plug its end into the router in the hut, and walk to the caravan with it.",
+			"task": "Lay a cable from the hut to the caravan",
+			"where": "The router is on the shelf in the hut. The cable is by the caravan, on a drum. At the caravan the other end goes in the small switch.",
+			"hints": [
+				"Take the drum by its handle. Then click a LAN port on the router in the hut, and walk. You need more than ninety metres, so walk straight. The card shows how much is left on the drum.",
+				"The cable lies where you walk. The cars drive out between the hut and the caravan, and what lies in their way gets flat. So walk over the ramp there, or click the end of the pipe with the drum in your hand. Over the ramp is a few metres shorter."
+			]
+		},
+		"race_laptop": {
+			"say": "Micke's laptop isn't plugged in.",
+			"ask": "Plug the laptop in the caravan into the small switch beside it.",
+			"task": "Plug in Micke's laptop",
+			"where": "Click the laptop's network port in the caravan, then a free port on the switch."
+		},
+		"race_finish": {
+			"say": "The timing box at the finish line has to get its times to the laptop.",
+			"ask": "Lay a cable from the caravan to the finish line.",
+			"task": "Lay a cable to the finish line",
+			"where": "From the switch in the caravan to the switch by the pole at the finish line. The ditch is in between, and so is the way the cars come out.",
+			"hints": [
+				"The pipe in the ditch goes under the way the cars come out. Click the end of it with the drum in your hand, and take the drum up on the other side.",
+				"Or walk over the ramp, and the cable lies in its groove. On the ground where the cars drive it doesn't last."
+			]
+		},
+		"race_times": {
+			"say": "The cable is there, but the timing box isn't plugged in.",
+			"ask": "Plug the timing box into the switch at the finish line.",
+			"task": "Plug in the timing box",
+			"where": "Click the network port on the timing box, then a free port on the switch beside it."
+		},
+		"race_kiosk": {
+			"say": "Lasse's card machine has no network yet.",
+			"ask": "Lay a cable from the caravan to the kiosk.",
+			"task": "Lay a cable to the kiosk",
+			"where": "From the switch in the caravan to the switch under the table in the kiosk.",
+			"hints": [
+				"If a drum is empty, take the other one. The number on it is what's left.",
+				"The cars drive out between the caravan and the kiosk. Use the pipe or the ramp."
+			]
+		},
+		"race_cards": {
+			"say": "The cable is there, but the card machine isn't plugged in.",
+			"ask": "Plug the card machine into the switch in the kiosk.",
+			"task": "Plug in the card machine",
+			"where": "Click the network port on the card machine, then a free port on the switch."
+		},
+		"race_sheet": {
+			"say": "The computer in the horse box shows the times on the big screen. It gets them from the laptop.",
+			"ask": "Plug the computer in the horse box into the switch in the caravan. An ordinary cable is long enough, you don't need a drum.",
+			"task": "Plug in the big screen",
+			"where": "Click the network port on the computer in the horse box, then a free port on the switch in the caravan."
+		},
+		"race_plug_back": {
+			"say": "The cable from {race_from} to {race_to} lies there, but one of its plugs is out.",
+			"ask": "Plug it in again at {race_spot}.",
+			"task": "Plug the cable back in",
+			"where": "Click the loose plug at {race_spot}, then a port on the switch there."
+		},
+		"race_look": {
+			"say": "This doesn't work: {race_missing}.",
+			"ask": "Sit down at Micke's laptop and see how far it gets.",
+			"task": "Find out what doesn't answer",
+			"where": "Click the laptop in the caravan, and send a ping."
+		},
+		"race_start": {
+			"say": "There. The clock, the screen, the club's page and the card machine all work.",
+			"ask": "Tell Micke that they can start.",
+			"task": "Tell Micke it works",
+			"where": "Micke stands by the caravan."
+		},
+		"race_heats": {
+			"say": "They're driving. There's nothing to do as long as it works.",
+			"ask": "Watch the heats.",
+			"task": "Watch the heats",
+			"where": "The rope is by the third corner."
+		},
+		"race_mend": {
+			"say": "The cable from {race_from} to {race_to} has been driven over. It's flat where the cars go.",
+			"ask": "Join it where it was driven over.",
+			"task": "Mend the cable",
+			"where": "Follow the cable from {race_from} to where the wheel tracks go over it, and click it there."
+		},
+		"race_storm": {
+			"say": "It worked for two heats, and then everything stopped at the same moment. None of the cables is broken.",
+			"ask": "Look at the switches, and at the cables that go between them. Something isn't as it was this morning.",
+			"task": "Find out what stopped everything",
+			"where": "There's a switch in the caravan, one at the finish line and one in the kiosk. You can also send a ping from Micke's laptop in the caravan.",
+			"hints": [
+				"Every lamp on all three switches flashes at once. So it isn't one cable that is broken, because then one lamp would be dark.",
+				"Count the cables that go from place to place. Do you remember how many you laid?",
+				"Ask the people who stand by the switches what happened just before it stopped."
+			]
+		},
+		"race_storm_known": {
+			"say": "So it goes round and round out there, from switch to switch.",
+			"ask": "Pull out one of the cables in that ring.",
+			"task": "Break the ring",
+			"where": "One plug is enough, at the caravan, the finish line or the kiosk."
+		},
+		"race_again": {
+			"say": "There. The clock runs again, and they drive heat three once more.",
+			"ask": "Watch, and see that it keeps going.",
+			"task": "Watch heat three",
+			"where": "The rope is by the third corner."
+		},
+		"race_both": {
+			"say": "Micke wants both cables to the finish line in. With the small switches it would go round again. There's one with settings in my car, and that one can keep a cable waiting until it's needed.",
+			"ask": "Put the switch from my car in the caravan. If you'd rather leave it at one cable, tell Micke to start the final.",
+			"task": "Put in the switch with settings",
+			"where": "The switch lies in the back of Jocke's car. It takes the place of the small one in the caravan."
+		},
+		"race_spare": {
+			"say": "Now the switch in the caravan can keep one of the cables waiting.",
+			"ask": "Plug the cable you pulled out back in. One lamp should turn yellow, and that cable waits.",
+			"task": "Plug the second cable back in",
+			"where": "Its plug lies in the grass at {race_spot}."
+		},
+		"race_twice": {
+			"say": "It goes round again. Both cables are in, and the switch in the caravan doesn't keep either of them waiting.",
+			"ask": "Pull out one of the two cables. One is enough for the final.",
+			"task": "Break the ring again",
+			"where": "One plug is enough, at the caravan, the finish line or the kiosk."
+		},
+		"race_final": {
+			"say": "Everything works. The final is the last thing they drive.",
+			"ask": "Tell Micke to start the final.",
+			"task": "Tell Micke to start the final",
+			"where": "Micke stands by the caravan."
+		},
+		"race_last": {
+			"say": "This is the final. Stand by the caravan door if you want to see the lamps.",
+			"ask": "Watch the final.",
+			"task": "Watch the final",
+			"where": "The caravan door is open, and the rope is by the third corner."
+		},
+		"race_stopped": {
+			"say": "That car went over the cable from {race_from} to {race_to}, and now this doesn't work: {race_missing}. But there's another cable out there.",
+			"ask": "Plug the other cable in at {race_spot}.",
+			"task": "Use the other cable",
+			"where": "Its plug lies in the grass at {race_spot}."
+		},
+		"race_roll": {
+			"say": "That was that. Now there's only the cable left. {race_left} to roll up.",
+			"ask": "Roll up the cables, one at a time.",
+			"task": "Roll up the cables",
+			"where": "Click the end of a cable, and walk along it."
+		},
+		"race_pay": {
+			"say": "That's all the cable. Lasse is in the kiosk with his tin box.",
+			"ask": "Go and see Lasse. He owes you {race_kr} kr.",
+			"task": "Get paid",
+			"where": "Lasse is in the kiosk."
+		},
+		"race_home": {
+			"say": "The cable's in the car, and Lasse has paid.",
+			"ask": "Get in the car, and we'll drive home.",
+			"task": "Drive home",
+			"where": "Click the car."
+		},
+		"race_yellow": {
+			"say": "Two cables lead to the same place, so the switch lets one of them wait. That's why its lamp is yellow.",
+			"ask": "Look at the yellow lamp on {race_switch}, over port {race_port}.",
+			"task": "Look at the yellow lamp",
+			"where": "Click port {race_port} on {race_switch}. Nothing has to be done about it."
+		},
+		"roofs_call": {
+			"say": "The phone is ringing. It's Jocke's number.",
+			"ask": "It's Jocke who is calling. Click the phone to answer.",
+			"task": "Answer the phone",
+			"where": "Click the phone. If you go home without answering, he calls again on the next working day."
+		},
+		"roofs_order": {
+			"say": "For the roof we still need {roofs_needs}. {roofs_when}",
+			"ask": "Order {roofs_needs} from Datorhallen, and have it sent to our office.",
+			"task": "Order what the roof needs",
+			"where": "Click Datorhallen's price list on the bench. Pick Storgatan 18 as the address, and order {roofs_needs}."
+		},
+		"roofs_to_office": {
+			"say": "{roofs_say}",
+			"ask": "Drive to our office on Storgatan.",
+			"task": "Drive to our office",
+			"where": "Click the garage door, then our office on the map."
+		},
+		"roofs_swap": {
+			"say": "{roofs_say}",
+			"ask": "The new R8 is in the box on the floor. Put it where the old router stands.",
+			"task": "Put in the new router",
+			"where": "Click the box with the R8. It takes the place of the old router, with the same settings and the same cables."
+		},
+		"roofs_up": {
+			"say": "{roofs_say}",
+			"ask": "Take the rope, and stay hooked to the wire up there. I'll be at the garage with the other antenna, on the phone.",
+			"task": "Go up on the roof",
+			"where": "Click the rope on the wall by the door. The way up is the stairs, the attic and the hatch."
+		},
+		"roofs_band1": {
+			"say": "The antenna hangs on a holder, and two steel bands hold that to the chimney.",
+			"ask": "Hold the holder against the chimney, and tighten the upper band round it.",
+			"task": "Tighten the upper steel band",
+			"where": "Go to the chimney and click the upper steel band."
+		},
+		"roofs_band2": {
+			"say": "That's the upper one.",
+			"ask": "Now the lower band, or the wind will turn the whole thing.",
+			"task": "Tighten the lower steel band",
+			"where": "Click the lower steel band on the chimney."
+		},
+		"roofs_hang": {
+			"say": "The holder isn't going anywhere now.",
+			"ask": "Lift the antenna and hang it on the holder.",
+			"task": "Hang up the antenna",
+			"where": "Click the antenna. It leans against the chimney."
+		},
+		"roofs_plug": {
+			"say": "The antenna gets both its network and its power through one cable, from a small box in the office.",
+			"ask": "Plug the cable into the antenna, and let the rest of it down through the hatch.",
+			"task": "Plug in the cable",
+			"where": "Click the cable beside the chimney."
+		},
+		"roofs_aim": {
+			"say": "The two antennas have to look straight at each other. I'll read you a number from here. It's minus something, but I'll skip the minus. Small is good.",
+			"ask": "Hold on to the antenna and turn it, slowly. Sideways first, then up and down. When the number won't get any smaller, tighten the two bolts.",
+			"task": "Turn the antenna until the number is small",
+			"where": "Hold the left mouse button on the antenna and move the mouse. Jocke reads the number out. When it won't get any smaller, right click to let go, and click the two bolts."
+		},
+		"roofs_loosen": {
+			"say": "It's tight, but I hear nothing at all from you with it like that.",
+			"ask": "Loosen the two bolts, and turn it some more.",
+			"task": "Loosen the two bolts",
+			"where": "Click the two bolts. Then the antenna can be turned again."
+		},
+		"roofs_down": {
+			"say": "{roofs_say}",
+			"ask": "Come down again. There should be a light on the power box in the office now.",
+			"task": "Go down to the office",
+			"where": "Click the hatch."
+		},
+		"roofs_garage_link": {
+			"say": "The antenna on the garage is up, but it isn't on the router. I found no port for it.",
+			"ask": "Give it a free port on the router here, with a network of its own on that port. The router's address on it can be {roofs_free_net}.",
+			"task": "Join the antenna to the router here",
+			"where": "Run the antenna's cable to a free LAN port on the router. Then click the router, then Networks, and add a network for that port with the numbers on the yellow note."
+		},
+		"roofs_link": {
+			"say": "The light on the power box means that the two antennas hear each other.",
+			"ask": "Run a network cable from the power box to a free port on the router.",
+			"task": "Join the power box to the router",
+			"where": "Run a cable from the power box to a free LAN port on the router."
+		},
+		"roofs_net": {
+			"say": "The antennas have a network of their own, with only the two routers on it. The router in the garage is {roofs_their_ip} there.",
+			"ask": "On the router, open Networks and add a network on {roofs_port}. Our router's address on it can be {roofs_our_ip}.",
+			"task": "Give the antennas a network",
+			"where": "Click the router, then Networks. Add a network with the numbers on the yellow note. Give it any name you like."
+		},
+		"roofs_ping": {
+			"say": "Now there's a cable of air from here to the garage. The server there is {roofs_server}.",
+			"ask": "See if the computer here gets that far. Type ping {roofs_server} in the Command prompt.",
+			"task": "Ping the server in the garage",
+			"where": "Sit down at the computer. In the Command prompt, type ping {roofs_server} and press Enter.",
+			"where_seated": "In the Command prompt, type ping {roofs_server} and press Enter."
+		},
+		"roofs_numbers": {
+			"say": "{roofs_say}",
+			"ask": "The office has to have other numbers. On the router, open Inside and change the address to {roofs_new_ip}.",
+			"task": "Give the office other numbers",
+			"where": "Click the router, then Inside. Change the address to {roofs_new_ip}, with the mask 255.255.255.0."
+		},
+		"roofs_lend": {
+			"say": "The router has its new number, but the computer here still needs one that goes with it.",
+			"ask": "On the router, open Inside. Tick Hand out addresses to machines that ask, and let it give out {roofs_first} to {roofs_last}.",
+			"task": "Let the router hand out new addresses",
+			"where": "Click the router, then Inside. Tick Hand out addresses to machines that ask. Fill in the two addresses from the yellow note, then press the Apply button under them."
+		},
+		"roofs_route_office": {
+			"say": "Our router doesn't know the way. It only knows the networks it's on itself, and {roofs_garage_net} is in the garage. Everything else it sends out on the internet, and out there nobody carries numbers like that.",
+			"ask": "On the router, open Networks, then Routes, and add a route: to {roofs_garage_net}, through {roofs_their_ip}. That's the router in the garage.",
+			"task": "Tell our router the way to the garage",
+			"where": "Click the router, then Networks. Press Routes, and add a route with the numbers on the yellow note."
+		},
+		"roofs_ping_again": {
+			"say": "Now our router knows the way.",
+			"ask": "Ping {roofs_server} again, and see how far it comes this time.",
+			"task": "Ping the server in the garage again",
+			"where": "Sit down at the computer. In the Command prompt, type ping {roofs_server} and press Enter.",
+			"where_seated": "In the Command prompt, type ping {roofs_server} and press Enter."
+		},
+		"roofs_to_garage": {
+			"say": "{roofs_say}",
+			"ask": "{roofs_ask}",
+			"task": "Drive to the garage",
+			"where": "Click the door, then the garage on the map."
+		},
+		"roofs_route_garage": {
+			"say": "The router here has never heard of {roofs_office_net}, so every answer to the office goes out on the internet and gets lost.",
+			"ask": "On the router, open Networks, then Routes, and add a route: to {roofs_office_net}, through {roofs_our_ip}. That's the router in the office.",
+			"task": "Tell the router here the way to the office",
+			"where": "Click the router, then Networks. Press Routes, and add a route with the numbers on the yellow note."
+		},
+		"roofs_trace": {
+			"say": "{roofs_say}",
+			"ask": "{roofs_ask}",
+			"task": "Find out where it stops",
+			"where": "Ping {roofs_server} from the computer in the office, and press Why to see where it stops."
+		},
+		"roofs_done": {
+			"say": "The office reaches the server in the garage, and the answers come back the same way. At two tonight, a copy of all we've written about our customers goes over there.",
+			"ask": "There's nothing more to do today. Go home when you like.",
+			"task": "Nothing more today",
+			"where": "Nothing more needs doing today. When you want to go home, click the wall calendar."
+		},
+		"roofs_slow": {
+			"say": "The copy only got {roofs_share} percent of the way before it had to stop. The antennas hear each other, but only just.",
+			"ask": "If you want it faster, go up on the roof of the office some day and turn the antenna some more. Nobody's waiting for it.",
+			"task": "Turn the antenna some more, if you like",
+			"where": "Click the rope on the wall in our office to go up. Loosen the two bolts, turn the antenna, and tighten them again."
+		},
+		"other_read": {"say": "A letter from {other_name} has come. It's on the desk in the office.", "ask": "Read the letter from {other_name}.", "task": "Read the letter in the office", "where": "{spring_way}The letter is on the desk. Click it to read it."},
+		"other_price": {"say": "{other_kind}", "ask": "Work out what it costs us on the pad, and write two figures: what they pay once, and what they pay each month. Then call {other_name}. If you don't want the job, call and say no.", "task": "Name a price for {other_name}", "where": "Click the pad on the desk. When the two figures are there, click the phone."},
+		"other_call": {"say": "Now {other_name} only has to hear it. You can take all of it, take only part of it, or say no.", "ask": "Call {other_name} and say what it costs.", "task": "Call {other_name}", "where": "Click the phone. If the price has to change, click the pad first."},
+		"race_call": {"say": "That's Micke. He wants something for the club, he's been asking me all week.", "ask": "Answer the phone.", "task": "Answer Micke", "where": "Click the phone, and say yes or no."},
+		"work_call": {"say": "It'll be a few hours of work, I think. If we haven't got time for it, say no.", "ask": "Answer the phone.", "task": "Answer {work_who}", "where": "Click the phone, and say yes or no."},
+		"own_pay": {"say": "{own_big} will pay every month now, so you can be paid as well. You've worked here since we started, and it hasn't cost anybody anything.", "ask": "Decide if you want {own_kr} kr a month, in the cash book. When everybody here has been paid for three months without my lending you any of it, and there's something left after the third, I'll stop calling this a hobby.", "task": "Decide about your own pay", "where": "{own_way}Click the cash book. The line is at the foot of the page, and you can change it on any day."},
+		"own_month": {"say": "{own_month} is added up. It says on the page if it's one of the three months.", "ask": "Read the page for {own_month} in the cash book.", "task": "Read the page for {own_month}", "where": "{own_way}Click the cash book."},
+		"last_page": {"say": "{own_month} is added up, and it says on the page if it's one of the three months. Look at that before you go to the office.", "ask": "Read the page for {own_month} in the cash book.", "task": "Read the page for {own_month}", "where": "Click the cash book."},
+		"last_door": {"three_months_say": "Three months. I can't call it a hobby any more, so now I need another word. And Gittan called. {last_who}, and she's waiting inside.", "not_three_say": "It isn't three months yet, so for now I still call it a hobby. The customers pay the same either way. And Gittan called. {last_who}, and she's waiting inside.", "nobody_big_say": "We didn't get anybody big this spring. The customers we have still pay on the 25th, so we go on. And Gittan called. {last_who}, and she's waiting inside.", "say": "Gittan called. {last_who}, and she's waiting inside.", "ask": "There's a computer for you to look at in our office. Go out through the garage door and pick our office on the map.", "task": "Drive to our office", "where": "Click the garage door, then click our office on the map."},
+		"last_here": {"say": "Ask her what's wrong with the computer. If you haven't got time today, tell her so.", "ask": "Talk to the lady with the shopping trolley.", "task": "Talk to the lady with the trolley", "where": "Click the lady with the shopping trolley.", "her_name_say": "Ask Barbro what's wrong with her computer. If you haven't got time today, tell her so.", "her_name_ask": "Talk to Barbro.", "her_name_task": "Talk to Barbro", "her_name_where": "Click Barbro."},
+		"last_cable": {"say": "That little clip is what holds the cable in place. Try her computer with one of our cables, and we'll see if it was anything else.", "ask": "One cable, from the side of her computer to any LAN port on the router.", "task": "Try her computer with another cable", "where": "Her computer is on the counter. Run a cable from it to a LAN port on the router."},
+		"last_no": {"say": "Her computer asks for an address, and doesn't get one that works.", "ask": "See if the cable is in a LAN port on the router, and if the router lends addresses. Or give her the cable, and let her try it at home.", "task": "Get her computer on the internet", "where": "Follow the cable from her computer to the router. Or click her, and give her the cable to try at home."},
+		"last_pull": {"say": "It works, so there was nothing wrong with the computer. She can have that cable.", "ask": "Pull out the cable that you tried her computer with.", "task": "Pull out the cable", "where": "Click the cable in the side of her computer, and pull it out."},
+		"last_give": {"say": "Give her the cable, and that's that.", "ask": "Talk to Barbro, and give her the cable.", "task": "Give her the cable", "where": "Click Barbro."},
 		"barbro_door": {
 			"say": "Gittan called. There's a lady with a shopping trolley at our office, and she's asking for whoever does the computers. Gittan has let her in, so she's waiting inside.",
 			"ask": "The lady with the shopping trolley is still waiting at our office. Go out through the garage door and pick our office on the map.",
@@ -1464,9 +2036,9 @@
 		},
 		"wait_mill_paid": {
 			"say": "The bill is in the post, and Rolf pays on {date}. There's nothing to do for the firm before that.",
-			"ask": "Go home. Rolf pays on {date}, and you're back here that evening.",
+			"ask": "Go home. Rolf pays on {date}, and the money goes into the cash book by itself.",
 			"task": "Wait for Rolf to pay",
-			"where": "Click the wall calendar and go home until {date}. That's one click, and the days in between go by."
+			"where": "Click the wall calendar and go home. You can go straight to {date}."
 		},
 		"mill_broken": {
 			"say": "It worked when Rolf looked at it, and now it doesn't. Think about what you changed after that.",
@@ -1764,11 +2336,21 @@
 		"fibre": {"what": "The fibre isn't plugged into both of the MC1s.", "do": "Plug the fibre into FIBER on both of the MC1s."}
 	},
 	"notes": {
+		"roofs_garage_link": "network for the\nantenna's port\nname  Antenna\nrouter's address\n{roofs_free_net}\nmask  255.255.255.0",
+		"roofs_net": "network on {roofs_port}\nname  Antenna\nrouter's address\n{roofs_our_ip}\nmask  {roofs_air_mask}",
+		"roofs_ping": "ping {roofs_server}",
+		"roofs_ping_again": "ping {roofs_server}",
+		"roofs_numbers": "our router, inside\n{roofs_new_ip}\nmask  255.255.255.0",
+		"roofs_lend": "hand out\n{roofs_first}\nto {roofs_last}",
+		"roofs_route_office": "to network\n{roofs_garage_net}\nmask  {roofs_garage_mask}\nthrough\n{roofs_their_ip}\ncounts as  1",
+		"roofs_route_garage": "to network\n{roofs_office_net}\nmask  {roofs_office_mask}\nthrough\n{roofs_our_ip}\ncounts as  1",
 		"mill_shut": "Rolf's firewall\nTCP 5150\nfrom this network",
 		"zeb_boy_him": "ping {ip}",
 		"zeb_boy_other": "ping {city_ip}",
 		"zeb_boy_neighbour": "ping {near_ip}",
 		"errand_tomas": "allow TCP {port}\nfrom {tomas_home}{either_note}\nto {tomas_ip}",
+		"errand_ingegerd": "allow TCP {per_port}\nfrom {per_home}{either_note}\nto {per_ip}\nPort there  22",
+		"errand_ingegerd_port": "rule {per_own}\nPort  {per_other}\nPort there  22",
 		"errand_mill": "saw house computer\n192.168.0. and\na number of my own,\n2 to 99, not 10",
 		"count_mill": "at the computer in\nRolf's office, type\n\nping -c 50 {m_saw_ip}",
 		"mend_typed_rec": "reception computer\n192.168.1. and\na number of my own,\n2 to 99, not 20\nmask  255.255.255.0\ngateway  192.168.1.1\nDNS  198.51.100.53",
@@ -1784,7 +2366,10 @@
 		"office_server": "allow TCP 443\nfrom {office_ip}\nat {wan}\nto {server}",
 		"office_server_try": "connect to {door}\nport {door_port}",
 		"office_server_stopped": "allow TCP 443\nfrom {office_ip}\nat {wan}\nto {server}",
-		"office_server_moved": "rule {rule_no}, from\n{office_ip}"
+		"office_server_moved": "rule {rule_no}, from\n{office_ip}",
+		"shop_machines": "{shop_sizes}",
+		"shop_ways": "two web shops,\nboth TCP 443\n\nour addresses\n{shop_ours}\n\nshelf list, TCP 443,\nonly from\n{shop_packing}",
+		"shop_names": "our addresses\n{shop_ours}"
 	},
 	"names": {
 		"rec_out": "the reception computer",

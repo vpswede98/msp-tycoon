@@ -8,6 +8,7 @@ signal why_wanted(result: Dictionary)
 signal thing_opened(id: String)            ## the router or the switch, when the player is there
 signal pulled(from: String, to: String)    ## a cable on the drawing
 signal sounded(sound: String, volume_db: float)
+signal hang_wanted                          ## the paper goes up on the wall
 signal help_wanted                          ## F1
 
 const Pen := preload("res://ui/pen.gd")
@@ -117,7 +118,23 @@ func show_how(how: Dictionary, is_taken_out: bool = false) -> void:
 
 
 func _say(key: String, values: Dictionary = {}) -> String:
-	return str(_words["sheet"][key]).format({"who": _how.get("called", "")}.merged(values))
+	var own: Dictionary = StandardDay.value("room")["alone"] if bool(_story().get("alone", false)) else {}
+	return str(own.get(key, _words["sheet"].get(key, ""))).format({"who": _how.get("called", "")}.merged(values))
+
+
+## The day it is written on, or {} when the paper is only tried.
+func _story() -> Dictionary:
+	return _how.get("story", {}) as Dictionary
+
+
+## The things of a home, as they are drawn.
+func _things(id: String) -> Dictionary:
+	return _home(id).get("plan", _words["plan"][id]["things"]) as Dictionary
+
+
+## Why somebody can't go there today, or "".
+func _late(home: Dictionary, by: String) -> String:
+	return str((_story().get("late", {}) as Dictionary).get(str(home["id"]), {}).get(by, ""))
 
 
 func _home(id: String = shown) -> Dictionary:
@@ -195,7 +212,7 @@ func _show_all() -> void:
 func _show_drawing() -> void:
 	var home: Dictionary = _home()
 	drawing.cables_too = false
-	drawing.layout.setup(_words["plan"][shown]["things"])
+	drawing.layout.setup(_things(shown))
 	drawing.show_drawing(home["drawing"], _lies != shown)
 	_lies = shown
 	drawing.pick(_asked)
@@ -206,7 +223,7 @@ func _show_drawing() -> void:
 
 func _show_strip() -> void:
 	# What is being read is not begun again because something else has changed.
-	var now: String = JSON.stringify([shown, _wrong, _is_written(), _asked, _telling, _how["at"], _how["version"], _how["over"], _home().get("tells", []), _home().get("hand", false)])
+	var now: String = JSON.stringify([shown, _wrong, _is_written(), _asked, _telling, _how["at"], _how["version"], _how["over"], _how.has("asked"), _home().get("tells", []), _home().get("hand", false)])
 	if now == _said:
 		return
 	_said = now
@@ -242,7 +259,7 @@ func _about(spot: String) -> String:
 	var to: String = _cable_to(spot)
 	if to == "":
 		return str(_home()["says"].get(spot.get_slice("/", 0), ""))
-	var its_name: String = str(_words["plan"][shown]["things"][to]["name"])
+	var its_name: String = str(_things(shown)[to]["name"])
 	return _say("cable", {"thing": its_name if its_name.begins_with("the ") else "the " + its_name})
 
 
@@ -255,22 +272,26 @@ func _cable_to(spot: String) -> String:
 	return ""
 
 
-## What Jocke says when he is asked. What he was asked over is still told under it.
+## What Jocke says when he is asked. What he was asked over is still told under it, as long as there is something left to do there.
 func jocke_says(line: String) -> void:
 	_said = ""
 	strip.whose = ""
-	strip.foot = "" if shown == PAPER_TAB else _say("there_again") if shown == str(_how["at"]) else _say("ask")
+	var is_there: bool = shown == str(_how["at"])
+	strip.foot = "" if shown == PAPER_TAB or is_there and bool(_home()["works"]) else _say("there_again") if is_there else _say("ask")
 	strip.say_as(str(CallSheet.words()["how"]["who"]), "", line)
 
 
 ## What there is to do with the paper now.
 func _about_the_paper() -> Array:
+	if _how.has("asked"):
+		return [_say("asked", _how["asked"] as Dictionary)]
 	if bool(_how["over"]):
 		return [_say("over", {"hours": _how["hours"], "by_hand": _how["by_hand"]})]
 	if _is_away():
 		return [_say("paper_away", {"place": _where()})]
 	if not _is_written():
-		return [_say("intro"), _say("how")] if int(_how["version"]) == 0 else [_say("how")]
+		var plain: String = str(_story().get("plain", ""))
+		return [_say("intro"), _say("how")] + ([] if plain == "" else [plain]) if int(_how["version"]) == 0 else [_say("how")]
 	var to: Array = _waiting()
 	if to.is_empty():
 		return [_say("had_all", {"version": _how["version"], "next": _how["next"]})]
@@ -353,15 +374,22 @@ func _note_of_the_paper() -> void:
 		_on_note.add_child(_home_row(home, str(home["id"]) == first))
 	if str(_how["hours"]) != "" and not bool(_how["over"]):
 		_on_note.add_child(make_text(_say("total", {"hours": _how["hours"], "by_hand": _how["by_hand"]}), "Small"))
-	if bool(_how["over"]) or _is_away():
+	if bool(_how["over"]) and _story().has("hangs") and not bool(_story()["hangs"]) and int(_how["version"]) > 0 and not _is_away():
+		_on_note.add_child(HSeparator.new())
+		_button("hang", str(StandardDay.value("room")["hang"]), "tick", func() -> void: hang_wanted.emit())
+	# Somebody can be waiting on the phone for a line, although every home works.
+	var is_asked: bool = _how.has("asked") and not _is_written()
+	if bool(_how["over"]) and not is_asked or _is_away():
 		return
 	_on_note.add_child(HSeparator.new())
+	if _story().has("clock") and not bool(_how["over"]):
+		_on_note.add_child(make_text(str(StandardDay.value("room")["clock"]).format({"clock": _story()["clock"]})))
 	var version: int = _how["version"]
 	if _is_written():
 		var to: Array = _waiting()
 		_say_what_it_takes(to)
 		for home: Dictionary in to:
-			_button("send:" + str(home["id"]), _say("send_to", {"place": home["name"]}), "arrow", func() -> void: went.emit(str(home["id"]), str(_how["who"])))
+			_button("send:" + str(home["id"]), _say("send_to", {"place": home["name"]}), "arrow", func() -> void: went.emit(str(home["id"]), str(_how["who"])), _late(home, str(_how["who"])))
 		return
 	_say_what_it_takes((_how["places"] as Array).slice(1).filter(func(home: Dictionary) -> bool: return not bool(home["works"])))
 	var left: int = paper.left()
@@ -489,9 +517,10 @@ func _note_of_a_home() -> void:
 		elif not _can_be_sent(home):
 			why_not = _say("had_it", {"version": version})
 		else:
+			why_not = _late(home, str(_how["who"]))
 			_say_what_it_takes([home])
 		_button("send", _say("send", {"version": maxi(version, 1)}), "arrow", func() -> void: went.emit(shown, str(_how["who"])), why_not)
-		_button("go", _say("mend" if bool(home["been"]) else "go"), "cable", func() -> void: went.emit(shown, Standard.SELF))
+		_button("go", _say("mend" if bool(home["been"]) else "go"), "cable", func() -> void: went.emit(shown, Standard.SELF), _late(home, Standard.SELF))
 	if _telling != shown and not is_there and _can_be_read_again(home):
 		_button("again", _say("again"), "note", read_again)
 
@@ -510,8 +539,8 @@ func _check_row(check: Dictionary) -> Control:
 	row.add_theme_constant_override("separation", 10)
 	var mark := CheckMark.new()
 	mark.ok = check["ok"]
-	# There was no time for that line. It is not wrong, it is not done.
-	var is_left: bool = not bool(check["ok"]) and (_home()["left"] as Array).has(str(check["id"]))
+	# There was no time for that line. It is not wrong, it is not done. Whoever stands in that home only sees that it doesn't work.
+	var is_left: bool = not bool(check["ok"]) and str(_how["at"]) != shown and (_home()["left"] as Array).has(str(check["id"]))
 	mark.is_open = is_left
 	row.add_child(mark)
 	var text: Label = make_text(str(check["text"]) + (_say("not_yet") if is_left else ""))
@@ -538,7 +567,7 @@ func _on_clicked(spot: String) -> void:
 		return
 	var is_there: bool = str(_how["at"]) == shown
 	var has_cable: bool = is_there and spot.contains("/") and _cable_to(spot) != ""
-	if is_there and not has_cable and Standard.file()["plan"][shown]["things"][id]["look"] in ["router", "switch"] and not bool((_words["plan"][shown]["things"][id] as Dictionary).get("closed", false)):
+	if is_there and not has_cable and _things(shown)[id]["look"] in ["router", "switch"] and not bool((_things(shown)[id] as Dictionary).get("closed", false)):
 		thing_opened.emit(id)
 		return
 	if _telling == shown:

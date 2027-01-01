@@ -31,7 +31,8 @@ func validate(sim: NetworkSim) -> Dictionary:
 	var managed: Dictionary = sim.check_managed(device_id)
 	if not bool(managed["ok"]):
 		return managed
-	return sim.check_vlan(device_id, id, name)
+	var fits: Dictionary = sim.check_vlan(device_id, id, name)
+	return fits if not bool(fits["ok"]) else Console.check_vlan_name(sim, device_id, id, name)
 
 
 func apply(sim: NetworkSim) -> Dictionary:

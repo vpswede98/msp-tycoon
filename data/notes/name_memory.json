@@ -1,0 +1,38 @@
+{
+	"id": "name_memory",
+	"title": "How long others remember a name",
+	"in_game": "Whoever looks up a name gets a number back, and remembers it for a while. Beside the number there is a time, called TTL, time to live. It says how long the answer may be remembered. Until then they don't ask again.\n\nSo when a name is moved to a new address, everybody who looked it up shortly before still goes to the old one. Nobody can tell them. All you can do is to wait, and to leave something running at the old address until they have asked again.\n\nA short time helps only if it's set early. Somebody who asked while it said 24 hours keeps the answer for 24 hours, even if it says 5 minutes afterwards. So first the time is made shorter, then you wait for as long as it was before, and then the name is moved.\n\nIn the game you choose between 5 minutes, 1 hour and 24 hours.",
+	"cisco": {
+		"text": "A Cisco router that has looked up names remembers them too. If the router itself still goes to the old address, you can look at what it remembers, and make it forget.",
+		"commands": [
+			{
+				"cmd": "show hosts",
+				"does": "Shows the names and addresses the router remembers."
+			},
+			{
+				"cmd": "clear host barometerboden.example",
+				"does": "Makes the router forget that name. Next time it has to ask again."
+			}
+		]
+	},
+	"linux": {
+		"text": "The tool dig asks a name server and shows the answer as it came. The number after the name is the TTL, in seconds.\n\nAsk twice, some time apart. If the number has gone down, the answer came from somebody who remembers it, and it shows how long that will last.\n\nA computer with the systemd resolver remembers names of its own. One command makes it forget.",
+		"commands": [
+			{
+				"cmd": "dig +noall +answer barometerboden.example",
+				"does": "Shows only the answer: the name, the TTL in seconds, and the address."
+			},
+			{
+				"cmd": "resolvectl flush-caches",
+				"does": "Makes this computer forget every name it remembers. Works where the systemd resolver service is running."
+			}
+		]
+	},
+	"left_out": "In the game each visitor remembers an answer for exactly as long as it says. In reality there are several who remember: the web browser, the computer, and the name server of their internet provider. A visitor who asks that name server may get an answer that somebody else asked for hours ago.\n\nIn the game only the names of these shops are remembered by others. The other names work at once when they are changed.\n\nThe person who owns the name chooses the TTL, and can usually write any number. The game has three.",
+	"read_more": [
+		{
+			"title": "RFC 1034, part 3.6: what the TTL is for, and why it is made shorter before a change",
+			"url": "https://www.rfc-editor.org/rfc/rfc1034#section-3.6"
+		}
+	]
+}

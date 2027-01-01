@@ -27,12 +27,14 @@ func opened(who: String = "nobody") -> void:
 	Care.forced = 1
 	Care.forced_c3 = 0  # see case_care_c3.gd
 	Zeb.forced = 0  # the autumn is tested by itself. He has tests of his own
+	WalkIn.forced = 0  # and so has Barbro, who joins an evening at the end of August
 
 
 ## The runner keeps what a test has set for the files after it, and they expect Zeb as data/site_work.json has him.
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_PREDELETE:
 		Zeb.forced = -1
+		WalkIn.forced = -1
 		Staff.forced = -1
 		Care.forced_c2 = -1
 		Care.forced_c3 = -1

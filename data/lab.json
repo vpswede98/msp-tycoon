@@ -1,0 +1,455 @@
+{
+	"limit": 60,
+	"sheet": {"wide": 3000, "high": 2000},
+	"words": {"longest": 400, "most": 200, "frames": 60, "name": 20},
+	"undo": 100,
+	"max_hops": 64,
+	"slow": ["k24"],
+	"shelf": [
+		{
+			"id": "computers",
+			"name": "Computers",
+			"models": [
+				{
+					"id": "pc", "name": "PC", "can": "one network port", "line": "An ordinary computer with one network port. Give it an address, or let it ask for one.", "called": "PC-",
+					"box": {"kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}}
+				},
+				{
+					"id": "laptop", "name": "Laptop", "can": "one network port", "line": "Works like the PC. On this sheet it needs a cable as well.", "called": "Laptop-",
+					"box": {"kind": "pc", "auto": true, "chooses": true, "ports": ["eth0"], "labels": {"eth0": "network port"}}
+				}
+			]
+		},
+		{
+			"id": "servers",
+			"name": "Servers",
+			"models": [
+				{
+					"id": "g140", "name": "Bergfors G140", "can": "web page, names, DHCP", "line": "A server with one network port. It can show a web page, know names, and have machines of its own on it.", "called": "Server-",
+					"box": {"kind": "server", "ports": ["eth0"], "labels": {"eth0": "network port"}}
+				},
+				{
+					"id": "g240", "name": "Bergfors G240", "can": "the same with two ports", "line": "A server with two network ports and four times the memory. Nothing passes from one port to the other.", "called": "Server-",
+					"box": {"kind": "server", "ports": ["eth0", "eth1"], "labels": {"eth0": "port 1", "eth1": "port 2"}}
+				}
+			]
+		},
+		{
+			"id": "switches",
+			"name": "Switches",
+			"models": [
+				{
+					"id": "s8", "name": "Tallnet S8", "can": "8 ports, one network", "line": "Eight ports and nothing to set. Everything plugged into it is on the same network.", "called": "S",
+					"box": {"kind": "switch", "model": "s8", "port_count": 8, "label_prefix": "port "}
+				},
+				{
+					"id": "s24", "name": "Tallnet S24", "can": "24 ports, one network", "line": "The same with twenty-four ports.", "called": "S",
+					"box": {"kind": "switch", "model": "s24", "port_count": 24, "label_prefix": "port "}
+				},
+				{
+					"id": "s8v", "name": "Tallnet S8V", "can": "8 ports, with VLANs", "line": "Eight ports, a page of its own, and VLANs.", "called": "S",
+					"box": {"kind": "switch", "model": "s8v", "port_count": 8, "label_prefix": "port "}
+				},
+				{
+					"id": "s24v", "name": "Tallnet S24V", "can": "24 ports, with VLANs", "line": "Twenty-four ports, a page of its own, and VLANs.", "called": "S",
+					"box": {"kind": "switch", "model": "s24v", "port_count": 24, "label_prefix": "port "}
+				},
+				{
+					"id": "k24", "name": "Tallnet K24", "can": "24 ports, VLANs by typing", "line": "Twenty-four ports and VLANs, and no page: it is set by typing to it. It forgets what nobody has saved.", "called": "S",
+					"box": {"kind": "switch", "model": "k24", "port_count": 24, "label_prefix": "port "}
+				},
+				{
+					"id": "m24", "name": "Tallnet M24", "can": "24 ports, routes VLANs", "line": "A switch that is a router as well. Each VLAN can have an address on it, and it passes things on from one VLAN to another. A port can also be taken out of the VLANs and have an address of its own.", "called": "S",
+					"box": {"kind": "nat_router", "model": "m24", "port_count": 24, "label_prefix": "port ", "lan_label": "ports in that VLAN", "nat": false}
+				}
+			]
+		},
+		{
+			"id": "routers",
+			"name": "Routers",
+			"models": [
+				{
+					"id": "r5", "name": "Tallnet R5", "can": "one inside network", "line": "For a home or a small office: one internet side, one network inside, and address translation between them.", "called": "R",
+					"box": {
+						"kind": "nat_router", "model": "r5", "ports": ["wan", "lan1", "lan2", "lan3", "lan4"],
+						"labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"}, "lan_label": "LAN ports",
+						"lan": {"name": "", "ip": "192.168.0.1", "mask": "255.255.255.0"}, "nat": true
+					}
+				},
+				{
+					"id": "r8", "name": "Tallnet R8", "can": "up to 16 networks, VLANs", "line": "One internet side and up to sixteen networks inside, on ports of their own or with VLAN tags on one port.", "called": "R",
+					"box": {
+						"kind": "nat_router", "model": "r8", "ports": ["wan", "lan1", "lan2", "lan3", "lan4"],
+						"labels": {"wan": "INTERNET", "lan1": "LAN 1", "lan2": "LAN 2", "lan3": "LAN 3", "lan4": "LAN 4"}, "lan_label": "LAN ports",
+						"lan": {"name": "", "ip": "192.168.0.1", "mask": "255.255.255.0"}, "nat": true
+					}
+				},
+				{
+					"id": "r40", "name": "Tallnet R40", "can": "four ports, no internet side", "line": "Four ports, each with a network of its own, or several with VLAN tags. No internet side and no address translation: it knows its own networks, the routes you give it, and what other routers tell it with OSPF.", "called": "R",
+					"box": {
+						"kind": "nat_router", "model": "r40", "ports": ["port1", "port2", "port3", "port4"],
+						"labels": {"port1": "PORT 1", "port2": "PORT 2", "port3": "PORT 3", "port4": "PORT 4"}, "lan_label": "PORT 1", "nat": false
+					}
+				}
+			]
+		},
+		{
+			"id": "outside",
+			"name": "Outside",
+			"models": [
+				{
+					"id": "internet", "name": "The internet", "can": "one public address", "line": "A line from an internet provider, with one public address of its own and one to spare. A name server and two web pages are out there.", "called": "Internet ",
+					"box": {"kind": "fibrebox", "ports": ["lan"], "labels": {"lan": "network port"}}
+				}
+			]
+		}
+	],
+	"models": {
+		"r40": {"kind": "nat_router", "nets": 32, "routes": 32, "routed": true},
+		"m24": {"kind": "nat_router", "nets": 32, "routes": 32, "routed": true, "managed": true, "vlans": 64}
+	},
+	"routes": {"r5": 16, "r8": 32, "r40": 32, "m24": 32},
+	"ospf": ["r8", "r40", "m24"],
+	"internet": {
+		"hosts": ["dns", "stadsnat", "kort", "unknown"],
+		"visitor": "unknown",
+		"first": "203.0.113.10",
+		"plan": "foretag"
+	},
+	"services": [
+		{"id": "web", "name": "Web page", "called": "web page", "ports": [{"proto": "tcp", "port": 80}, {"proto": "tcp", "port": 443}], "line": "Answers on TCP port 80 and 443."},
+		{"id": "names", "name": "Name server", "called": "names", "ports": [{"proto": "udp", "port": 53}, {"proto": "tcp", "port": 53}], "line": "Answers questions about the names you write down on it, and about no others."},
+		{"id": "ssh", "name": "SSH", "called": "SSH", "ports": [{"proto": "tcp", "port": 22}], "line": "Answers on TCP port 22."},
+		{"id": "addresses", "name": "DHCP", "called": "DHCP", "ports": [{"proto": "udp", "port": 67}], "line": "Gives addresses to computers that ask for one. Which addresses is set separately, with a range for each network."}
+	],
+	"names_most": 50,
+	"pools": {"most": 32},
+	"refused": {
+		"NO_SECOND_ADDRESS": "The router has only one address on the internet side. Type the second one in on the Internet page first.",
+		"DEVICE_NOT_HERE": "{device} is not on the sheet any more.",
+		"NOT_IN_THE_ROOM": "{device} is not on the sheet any more.",
+		"NOT_A_NAT_ROUTER": "{device} is no router, so it has no such settings.",
+		"BLUE_CABLE_NOT_THERE": "The blue cable can't go there. It goes from the switch to a computer.",
+		"BAD_MODE": "Choose how the internet side gets its address: typed in by hand, or handed to it.",
+		"OVERLAPS_INSIDE": "{range} is one of the router's inside networks. The internet side has to be on a different one.",
+		"INTERNET_ADDRESS_EMPTY": "Type an IP address for the internet side. A line from the internet has the address to use written on it.",
+		"INTERNET_ADDRESS_FORMAT": "{value} is not an IP address. It is four numbers with dots between them.",
+		"INTERNET_GATEWAY_EMPTY": "Type the gateway: the next router's address on that same network. Without it the router does not know where the internet is.",
+		"INTERNET_GATEWAY_OFF_NETWORK": "{value} is not on the internet side's network, which is {range}. The gateway has to be.",
+		"INTERNET_GATEWAY_FORMAT": "{value} is not an IP address. The gateway is four numbers with dots between them.",
+		"INTERNET_GATEWAY_OWN": "The gateway cannot be the router's own address. It is the next router's.",
+		"INTERNET_SAME_AS_SECOND": "{value} is typed in as the second address. Remove it there first, or use another number here.",
+		"EXTRA_SAME": "{value} is the router's first address already. The second one is another number.",
+		"EXTRA_NOT_FROM_ISP": "{value} cannot be an address on the internet. A line from the internet has its spare address written on it.",
+		"LAB_ONLY": "That can only be done on the sheet.",
+		"LAB_NOT_HERE": "That belongs to another part of the game.",
+		"LAB_UNKNOWN_MODEL": "There is no such thing on the shelf.",
+		"LAB_FULL": "There is room for {max} things on a sheet. Remove something first.",
+		"LAB_OFF_SHEET": "That is outside the sheet.",
+		"LAB_UNKNOWN_DEVICE": "That is not on the sheet any more.",
+		"LAB_NOTHING": "Nothing is chosen.",
+		"LAB_TEXT_LONG": "That is too long. {max} characters fit.",
+		"LAB_TEXTS_FULL": "There is room for {max} pieces of text on a sheet.",
+		"LAB_UNKNOWN_TEXT": "That text is not on the sheet any more.",
+		"LAB_UNKNOWN_FRAME": "That ring is not on the sheet any more.",
+		"LAB_FRAMES_FULL": "There is room for {max} rings on a sheet.",
+		"LAB_NAME_EMPTY": "Give it a name.",
+		"LAB_NAME_LONG": "A name can be at most {max} characters long.",
+		"LAB_NAME_TAKEN": "{name} is on the sheet already. With two of the same name nobody can tell which one a trace means.",
+		"LAB_NO_INTERNET_SIDE": "{device} has no internet side. All its ports are ordinary networks, so there is nothing to translate and nothing to let in. For that, take an R5 or an R8.",
+		"LAB_PORT_NO_ADDRESS": "Give the port an address and a mask first. What it hands out has to be from the same network.",
+		"LAB_NO_NETWORKS": "{device} has no address on any port yet. Give the port towards the next router an address first.",
+		"LAB_NOT_A_SERVER": "Only a server, or a machine on one, has programs that answer others.",
+		"LAB_UNKNOWN_SERVICE": "There is no such program here.",
+		"LAB_BAD_NAME": "{value} is no name for a computer on a network. It needs letters and at least one dot, such as shop.example.",
+		"LAB_BAD_NAME_ADDRESS": "{value} is no address that {name} can stand for.",
+		"LAB_NAMES_FULL": "There is room for {max} names.",
+		"LAB_NOT_A_ROUTER": "Only a router tells others which name server to ask.",
+		"LAB_FILE_NO_NAME": "Give the sheet a name.",
+		"LAB_FILE_GONE": "That sheet is not there any more.",
+		"LAB_FILE_STRANGE": "This is not a sheet that can be read. Nothing has been changed.",
+		"LAB_FILE_NEWER": "This sheet was made with a newer version of the game, so it can't be opened with this one.",
+		"LAB_FILE_HELD": "Another program is holding the file. Close it there and try again.",
+		"LAB_FILE_NOT_WRITTEN": "The sheet could not be written there. Is there room on the disk, and may you write in that folder?",
+		"LAB_BAD_DNS": "{value} is no address of a name server. Leave it empty for none.",
+		"LAB_NOT_A_GIVER": "Only a server, a machine on one, or a router hands out addresses.",
+		"LAB_POOL_GONE": "That range is not there any more.",
+		"LAB_POOLS_FULL": "There is room for {max} ranges.",
+		"LAB_POOL_NETWORK": "Type the network the addresses are for, such as 192.168.20.0. It is four numbers with dots between them.",
+		"LAB_POOL_MASK": "Type the mask of that network, such as 255.255.255.0.",
+		"LAB_POOL_NOT_NETWORK": "{value} is an address in the network, and not the network itself. With that mask the network is {right}.",
+		"LAB_POOL_TWICE": "There is a range for {network} already. Change that one, or choose another network.",
+		"LAB_POOL_OWN_NET": "{network} is one of the router's own networks, and it gives addresses there already. Stop that first, where that network is set up.",
+		"LAB_POOL_NAME": "Each range has a name of its own, with at most {max} letters. {value} can't be used.",
+		"LAB_SPARED": "{value} is no address that a computer can have. Write the first and the last one that is never given, such as 10.0.1.1 - 10.0.1.10.",
+		"LAB_SPARED_BACKWARDS": "{first} comes after {last}. Write the lower address first.",
+		"LAB_SPARED_FULL": "There is room for {max} of these, each with a first and a last address.",
+		"LAB_POOL_RANGE": "Type the first and the last address to hand out, such as 192.168.20.100 and 192.168.20.150.",
+		"LAB_POOL_OFF_NETWORK": "{value} is not on that network. Its addresses go from {first} to {last}.",
+		"LAB_POOL_GATEWAY": "{value} is no address on {network}. The gateway is the router's address on that network, or empty for none.",
+		"LAB_BAD_RELAY": "{value} is no address of a server. Leave it empty, and the questions stop here.",
+		"LAB_RELAY_NO_ADDRESS": "Give the network an address first. The server goes by it when it chooses what to hand out.",
+		"LAB_RELAY_GIVES": "{net} hands out addresses itself. Switch that off first, or leave this empty.",
+		"LAB_RELAY_SELF": "{value} is the router's own address. This is for the address of the server that hands them out.",
+		"LAB_RELAY_HERE": "Questions for an address on this network are passed on to {to}. Empty that field first.",
+		"LAB_NO_OWN_ADDRESS": "This can't have an address of its own. That takes a switch with settings, or one that routes.",
+		"LAB_OWN_WHERE": "Choose a VLAN from 1 to 4094.",
+		"LAB_OWN_FULL": "The switch can have {max} addresses. Take one away first.",
+		"LAB_NO_OSPF": "This can't use OSPF. It takes a router with several networks: an R8, an R40 or an M24.",
+		"LAB_OSPF_OFF": "OSPF is off on this router. Switch it on first.",
+		"LAB_OSPF_NO_ADDRESS": "Give that network an address first. OSPF tells the others of it.",
+		"LAB_OSPF_PROCESS": "The number of the process is from 1 to 65535. It only counts inside the router itself.",
+		"LAB_OSPF_ID": "{value} can't be a router ID. It is written like an address, such as 1.1.1.1. Leave it empty, and the router takes its own highest address.",
+		"LAB_OSPF_NETWORK": "Type the network that OSPF is to run on, such as 10.0.0.0. {value} is not four numbers with dots between them.",
+		"LAB_OSPF_WILD": "{value} can't stand after the network. What goes there is a mask turned round: 0.0.0.255 for 255.255.255.0.",
+		"LAB_OSPF_WILD_MASK": "{value} is an ordinary mask. Here it is written the other way round: {right}.",
+		"LAB_OSPF_AREA": "The area is a whole number from 0 to 4294967295. This sheet only knows the rules for one area, so give every network the same.",
+		"LAB_OSPF_TWICE": "{value} is in the list twice.",
+		"LAB_OSPF_FULL": "There is room for {max} networks in the list.",
+		"LAB_OSPF_COST": "The cost is a whole number from 1 to {max}. Leave it empty for the ordinary one.",
+		"LAB_OSPF_SECONDS": "Type whole seconds, from 1 to {max}. Leave it empty for the ordinary number.",
+		"LAB_BUNDLE_NOT_HERE": "Only a switch with settings can take several cables as one.",
+		"LAB_BUNDLE_PORTS": "Type the ports that are to count as one, such as 1-2 or 7, 8.",
+		"LAB_BUNDLE_GROUP": "The number of a group is from 1 to {max}. It only counts inside the switch itself.",
+		"LAB_BUNDLE_ALONE": "{port} is in no VLAN. Here only ports in a VLAN can count as one, so put it in a VLAN first.",
+		"LAB_BUNDLE_FULL": "There is room for {max} ports in one group.",
+		"LAB_BUNDLE_OWN": "{port} is in a group of ports that count as one. Take it out of the group first.",
+		"LAB_TREE_NOT_HERE": "Only a switch with settings takes part in spanning tree.",
+		"LAB_TREE_NUMBER": "The number goes in steps of 4096, from 0 to {max}.",
+		"LAB_TREE_TOP": "Another switch has 0 in this VLAN already, and nothing is lower than that. Give that one a higher number first.",
+		"LAB_ACL_NOT_HERE": "Access lists belong on a router, or on a switch that routes.",
+		"LAB_ACL_FULL": "There is room for {max} lists on one router.",
+		"LAB_ACL_NAME": "{value} can't be the name of this list. Lists that only look at the sender have a number from 1 to 99, and those that look at more have one from 100 to 199. Or give it a name: begin with a letter, use no spaces, and at most {max} letters.",
+		"LAB_ACL_LONG": "There is room for {max} lines in the list {list}.",
+		"LAB_ACL_LINE": "{value} can't be read as a line in this list. With a number from 1 to 99 it names the sender: permit 192.168.1.0 0.0.0.255. In other lists it also names what is sent and who it is for: permit tcp 192.168.1.0 0.0.0.255 any eq 80.",
+		"LAB_ACL_NUMBER": "Line {value} is already taken in the list {list}. Choose another number, or leave the number out to put it last.",
+		"LAB_ACL_RANGE": "A range that goes above {first} has to go all the way to {last}. Computers take those ports for their own side, and nobody can say beforehand which one.",
+		"LAB_ACL_NAT_NONE": "There is no list {list} on this router yet. Write the list first.",
+		"LAB_ACL_NAT_NEEDS": "The list {list} says whose addresses are changed on the way to the internet. Choose something else for that first."
+	},
+	"words_for": {
+		"codes": {
+			"PORT_SHUT": {
+				"title_apart": "{shut_port} on {at} is held back",
+				"plain_apart": "On {at}, {shut_port} is to count as one with {like}, but they don't carry the same VLANs, so nothing gets through {shut_port}: set them alike, or take it out of the group.",
+				"text_apart": "{sender} asked for {looked}. The way there goes through {shut_port} of {at}. That port is in group {group}, and all ports in a group have to be set alike. It isn't set like {like}, the lowest port in the group, so the switch holds it back.",
+				"check_apart": "Open {at} and compare what {shut_port} and {like} carry: a VLAN or a trunk, and on a trunk the same VLANs with and without a tag.",
+				"hop_apart": "The way goes through {shut_port}. Its group holds it back, since it isn't set like {like}. Not passed on."
+			},
+			"BLOCKED_BY_LIST": {
+				"title": "An access list on {device} said no",
+				"plain": "{device} threw it away because of a line in its access list {list}: {line}. To let it through, take that line out, or put one above it that permits this.",
+				"plain_end": "{device} threw it away because no line in its access list {list} fits it, and what no line fits is refused: add a line that permits it.",
+				"text": "The list {list} is set for what goes {side} at {where}. It is read from the top, and the first line that fits decides. This is what came: {packet}. The first line that fits it is {line}.",
+				"text_end": "The list {list} is set for what goes {side} at {where}. It is read from the top, and the first line that fits decides. This is what came: {packet}. None of the lines fits it, and then the answer is always no.",
+				"check": "Open the access lists on {device} and read {list} from the top with this in mind: {packet}. If it is meant to be stopped, all is as it should be.",
+				"hop": "The access list {list} stopped it here, going {side} at {where}. The line is {line}.",
+				"hop_end": "The access list {list} stopped it here, going {side} at {where}. No line in it fits."
+			},
+			"NO_LEASE": {
+				"plain": "{device} asked for an address and nobody handed one out: switch on DHCP on the router or the server of that network, or type in an address by hand.",
+				"text": "{device} asked everybody on its own network for an address. Nobody there hands out any, so it took one by itself: {own}. With that it only reaches others on the same network that have done the same.",
+				"check": "Look for a router or a server that {device} reaches by cables and switches alone, and see whether it hands out addresses on that network.",
+				"title_dark": "There is no light in the port on {device}",
+				"plain_dark": "{device} has a cable, but there is no light in the port, so it has nobody to ask for an address: look at the other end of the cable.",
+				"text_dark": "{device} gets its address from the network. The cable is in, but there is no light where it is plugged in, so no question gets out.",
+				"check_dark": "Follow the cable from {device}. What is at the other end has no power, or the port there is shut down.",
+				"hop_dark": "There is no light in the port, so it could not ask for an address.",
+				"title_full": "{other} has no address left for {device}",
+				"plain_full": "{other} hands out {range}, and all of them are taken: give it a longer range.",
+				"text_full": "{device} asked for an address and {other} heard it. It hands out {range}, and every one of them is lent or used by somebody already. {device} took one by itself, {own}, and gets no further than its own network with it.",
+				"check_full": "Open what {other} hands out for {network} and count. The range needs an address for everybody who asks.",
+				"hop_full": "Asked for an address. {other} heard it, but has none left.",
+				"plain_no_relay": "{device} asked for an address, and the question stopped at {router}: tell {router} to pass it on to {other}, which hands them out.",
+				"text_no_relay": "A computer that asks for an address calls out to everybody on its own network, and no router passes such a call on by itself. {other} hands out addresses, but it stands on another network, so it never heard {device}. {device} took an address by itself: {own}.",
+				"check_no_relay": "Open {router} and give the network that {device} is on the address of {other}, under \"Pass questions for an address on to\". In Cisco's words that is ip helper-address.",
+				"hop_no_relay": "Asked for an address. The question stopped at {router}.",
+				"plain_no_giver": "{device} asked for an address, and nothing on this sheet hands out any for {network}: add a range for it on a server or a router, or type in an address by hand.",
+				"text_no_giver": "{device} asked everybody on its own network. {router} is there and hands out none, and no range on this sheet is for {network}. {device} took an address by itself: {own}.",
+				"check_no_giver": "Choose what is to hand out addresses for {network}, and add a range there. If that stands on another network, {router} has to pass the question on to it as well.",
+				"hop_no_giver": "Asked for an address. Nothing on this sheet has a range for {network}.",
+				"plain_relay_lost": "{device} asked for an address and {router} passed the question on to {relay_to}, but it never got there: it stopped at {at}.",
+				"text_relay_lost": "{router} sends the question on to {relay_to}, like anything else it sends. It stopped at {at}: {why}",
+				"check_relay_lost": "Check that {relay_to} is the right address, and that {router} knows the way there. A ping from a computer with a typed in address on the same network shows whether there is one.",
+				"hop_relay_lost": "Asked for an address. {router} passed the question on, and it stopped at {at}.",
+				"plain_relay_nobody": "{router} passes the question on to {relay_to}. That is {other}, and it hands out no addresses: switch DHCP on there, or give {router} the right address.",
+				"text_relay_nobody": "{device} asked for an address and {router} passed the question on to {relay_to}. {other} has that address, and nothing on it answers such a question. {device} took an address by itself: {own}.",
+				"check_relay_nobody": "Compare {relay_to} on {router} with the address of the server that hands out addresses. If they are the same, see whether DHCP is ticked there.",
+				"hop_relay_nobody": "Asked for an address. {router} passed the question on to {other}, which hands out none.",
+				"plain_relay_no_range": "{other} got the question from {device}, but has no range for {network}: add one there.",
+				"text_relay_no_range": "{router} passed the question on with its own address on that network, {asks_as}. That is how {other} knows which network it is about. None of the ranges on {other} is for {network}, so it said nothing.",
+				"check_relay_no_range": "Open what {other} hands out and compare each network and mask with {network}.",
+				"hop_relay_no_range": "Asked for an address. {router} passed the question on to {other}, which has no range for {network}.",
+				"plain_relay_no_way_back": "{other} has an address for {device}, but its answer to {asks_as} never gets back to {router}: it stopped at {at}.",
+				"text_relay_no_way_back": "A server answers the router that passed the question on, at the address it has on the asker's network: {asks_as}. That answer has to find its own way. It stopped at {at}: {why}",
+				"check_relay_no_way_back": "Look at the gateway on {other}, and at whether every router on the way back knows where {network} is.",
+				"hop_relay_no_way_back": "Asked for an address. {other} answered, and the answer stopped at {at}.",
+				"plain_server_bare": "{device} asked for an address, and {other} is there to hand them out, but has no address itself: give it one.",
+				"text_server_bare": "A server chooses the range by the network it stands on itself. {other} has no address, so it stands on none, and says nothing.",
+				"check_server_bare": "Give {other} an address, typed in by hand, from the network it hands out addresses for.",
+				"hop_server_bare": "Asked for an address. {other} heard it, and has none itself.",
+				"plain_server_no_range": "{device} asked for an address and {other} heard it, but it has no range for its own network, {network}: add one there.",
+				"text_server_no_range": "{other} stands on {network}, and the question came from there. None of its ranges is for that network, so it said nothing. {device} took an address by itself: {own}.",
+				"check_server_no_range": "Open what {other} hands out and compare each network and mask with {network}.",
+				"hop_server_no_range": "Asked for an address. {other} heard it, and has no range for this network.",
+				"plain_barred": "{device} asked for an address, and an access list on {router} kept the question out: add a line to the list that lets it in.",
+				"text_barred": "{router} has the access list {list} for what goes in at {where}. A computer without an address asks from 0.0.0.0, and nothing in the list allows that. {device} took an address by itself: {own}.",
+				"check_barred": "Look at the list {list} on {router}. Before any line that refuses this question it needs permit udp any eq bootpc any eq bootps. In a list that only looks at who sends, it is permit host 0.0.0.0.",
+				"hop_barred": "Asked for an address. The access list {list} on {router} kept the question out."
+			},
+			"LOOP": {
+				"title": "What is sent goes round and round",
+				"plain": "There is a ring of cables at {names}, and nothing in it guards against that: take out one of the cables in it, for example the one in {pull} on {pull_at}.",
+				"text": "{device} asks everybody on its network who has {next}. A switch sends such a question out through all its other ports. In a ring it comes back, and is sent on again, for ever. Soon there is no room for anything else.",
+				"check": "Take out one cable in the ring. If the second way is meant as a spare, build the ring from switches that have spanning tree, and leave it on.",
+				"hop": "It is in a ring with nothing that breaks it. What is for everybody goes round for ever, and nothing else gets through."
+			},
+			"NOT_KNOWN": {
+				"title": "This sheet can't say what happens here",
+				"plain": "{names} are joined in a ring. Some of them guard against rings with spanning tree and some don't, and then it depends on the make: take out one cable in the ring, or use only switches that have spanning tree on.",
+				"text": "Spanning tree finds a ring by sending small messages out and seeing them come back. Some switches without it pass those messages on, and some throw them away. In the first case the ring is broken, and in the second it isn't.",
+				"check": "Take out the cable in {pull} on {pull_at}, and there is an answer.",
+				"hop": "It is in a ring where only some of the switches have spanning tree. What happens then differs between makes.",
+				"title_near": "This sheet can't say whether they reach each other",
+				"plain_near": "One of the two has an address that begins with 169.254 and the other has an ordinary one. Whether they hear each other depends on their operating systems: give both an address from the same network.",
+				"text_near": "They are on the same cables. The one that was given no address took one by itself, and some systems then ask straight out on the cable for anybody at all, and some don't.",
+				"check_near": "Find out why the one with the 169.254 address was given no other. With two addresses from the same network there is an answer.",
+				"hop_near": "One of them has an address that begins with 169.254. What happens then differs between systems.",
+				"title_ospf_area": "This sheet can't follow OSPF with several areas",
+				"plain_ospf_area": "It got as far as {device}. {names} use OSPF with more than one area, {value}, and this sheet only knows the rules for one: give all of them the same area.",
+				"text_ospf_area": "With several areas, some routers stand on the border between two and tell each side about the other, by rules of their own. This sheet doesn't have those rules, so it can't say what {device} knows about {dest}. On real routers it may well work.",
+				"check_ospf_area": "Open {names} and compare the area on each of their networks. With the same number everywhere there is an answer.",
+				"hop_ospf_area": "It learned the way with OSPF, and there is more than one area. This sheet can't say where it sends it.",
+				"title_ospf_id": "This sheet can't say what the routers believe",
+				"plain_ospf_id": "It got as far as {device}. {names} have the same router ID in OSPF, {value}: give each of them its own.",
+				"text_ospf_id": "Everything a router tells the others is marked with its router ID. When {names} use the same one, each of them takes back what the other has said, over and over. What {device} knows about {dest} then changes from one moment to the next.",
+				"check_ospf_id": "Open OSPF on {names} and type a router ID of its own on each. After that there is an answer.",
+				"hop_ospf_id": "It learned the way with OSPF, and {names} use the same router ID. This sheet can't say where it sends it.",
+				"title_ospf_default": "This sheet can't say who has the way out",
+				"plain_ospf_default": "It got as far as {device}. {names} tell the others that they know the way to everything else, and which of them is believed is not certain: let one of them say so, or give each a route of its own that counts as less than 110.",
+				"text_ospf_default": "One of them has no way out itself, or one that counts as more than what OSPF says. Then each waits for what the other does, and makes differ in how they settle it.",
+				"check_ospf_default": "Open {names} and see what each has as its own route to everything else.",
+				"hop_ospf_default": "It learned of a way to everything else with OSPF, and {names} don't settle who has it. This sheet can't say where it sends it."
+			},
+			"VLAN_MISMATCH": {
+				"title_own_out": "{own_vlan} does not go out through {out_port}",
+				"plain_own_out": "{at} has its address in {own_vlan}, and {other} is behind {out_port}, which is in {out_vlan}: put the port in {own_vlan}, or give {at} an address in {out_vlan}.",
+				"text_own_out": "{at} asked for {looked} in {own_vlan}, and nobody there answered. {other} has that address, and a cable leads there, but it is plugged into {out_port}, which is in {out_vlan}. A switch keeps its VLANs apart for what it sends itself as well.",
+				"check_own_out": "Open {at} and compare the VLAN of {out_port} with the VLAN that the address is in.",
+				"hop_own_out": "Asked in {own_vlan}. {other} is behind {out_port}, in {out_vlan}. Not sent there.",
+				"title_own_trunk": "{out_port} does not carry {own_vlan}",
+				"plain_own_trunk": "{at} has its address in {own_vlan}, and the trunk {out_port} does not carry that one: tick it there.",
+				"text_own_trunk": "{at} asked for {looked} in {own_vlan}. {other} has that address and is behind {out_port}. The port is a trunk, and it only lets through the VLANs that are ticked for it. {own_vlan} is not.",
+				"check_own_trunk": "Open {at} and tick {own_vlan} on {out_port}. The other end of that cable has to know the same tag.",
+				"hop_own_trunk": "Asked in {own_vlan}, and {out_port} does not carry that one. Not sent there.",
+				"title_own_gone": "{gone} does not exist on {at}",
+				"plain_own_gone": "The address of {at} is in {gone}, and there is no such VLAN on the switch: make it, or move the address to one that is there.",
+				"text_own_gone": "{at} was to ask for {looked} in {gone}. That VLAN is not in its list, so no port carries it and nothing gets out.",
+				"check_own_gone": "Open {at}, look at the list of VLANs, and add {gone}.",
+				"hop_own_gone": "Its address is in {gone}, and it has no such VLAN. Nothing gets out.",
+				"title_own": "{next} is in another VLAN on {at}",
+				"plain_own": "What {sender} sent came in on {in_port} of {at}, in {in_vlan}. {next} is the address {at} has in {own_vlan}, and it only answers there: put the port in {own_vlan}, or give {sender} an address from {in_vlan}.",
+				"text_own": "{sender} asked for {looked} on its own network. {at} has that address, but in {own_vlan}. The question came in on {in_port}, which is in {in_vlan}, and there nobody has it.",
+				"check_own": "Compare the VLAN of {in_port} on {at} with the network that {sender} has its address on.",
+				"hop_own": "It came in on {in_port}, in {in_vlan}. {next} is its address in {own_vlan}, so it did not answer.",
+				"title_own_alone": "{in_port} on {at} takes nothing with a tag",
+				"plain_own_alone": "What {sender} sent has the tag {tag}, and {in_port} on {at} is in no VLAN at all, with an address of its own: send it without a tag.",
+				"text_own_alone": "{sender} asked for {looked} with the tag {tag} on the question. {in_port} on {at} is a port on its own, as on a router. It listens for what has no tag, so it threw this away.",
+				"check_own_alone": "Take the tag away where the question came from. Or put {in_port} back in the VLANs and make it a trunk.",
+				"hop_own_alone": "It came in on {in_port} with the tag {tag}. That port has an address of its own and is in no VLAN. Dropped."
+			},
+			"NO_LINK": {
+				"title_no_vlan_port": "No port with a light carries {to_net} on {device}",
+				"plain_no_vlan_port": "{dest} is on {to_net}, and no port on {device} that has a light is in that VLAN: put the right port in it, or tick it on the trunk that leads there.",
+				"text_no_vlan_port": "The {what} was for {dest}. {device} has an address on {to_net}, but it has no port to send it out through: none that is in that VLAN has a light.",
+				"check_no_vlan_port": "Open {device} and see which ports are in {to_net}, and whether the cable that leads there is in one of them.",
+				"hop_no_vlan_port": "{dest} is on {to_net}, and no port with a light carries that."
+			},
+			"NO_NAT": {
+				"plain": "The {what} went out on the internet with the private address {inside} as its sender, and nothing there can answer a private address: {router} has to put its own public address on what it sends out.",
+				"plain_list": "The {what} went out on the internet with the private address {inside} as its sender, because the list that {router} uses for address translation leaves {inside} out: add a line that permits it.",
+				"check_list": "Look at the access lists on {router}, and at which one is chosen for address translation (NAT). Only addresses that it permits are changed on the way out."
+			},
+			"HOST_UNREACHABLE": {
+				"title_near": "Nobody passes this on to {dest}",
+				"plain_near": "An address that begins with 169.254 only works on its own network, and the other address isn't there: give both an address that somebody has planned.",
+				"text_near": "A computer that asks for an address and gets none takes one that begins with 169.254 by itself. Such an address is for its own network only. Routers throw away what is sent to it or from it.",
+				"check_near": "Find out why the one with the 169.254 address was given no other. Ping something from it, and it says so.",
+				"hop_near": "An address that begins with 169.254 stays on its own network. There is nobody with {dest} on this one.",
+				"check_far": "Check the address. Everything up to the internet did its part."
+			},
+			"NO_ROUTE": {
+				"title_no_way_out": "{device} knows no way to {dest}",
+				"plain_no_way_out": "It got as far as {device}. {dest} is on none of its networks, and it has neither a route there nor an address on its internet side: give it the one that is missing.",
+				"text_no_way_out": "{device} knows the networks it has an address on, and what it has been told. {dest} is on none of them, so it dropped the {what}.",
+				"check_no_way_out": "If {dest} is behind another router, open {device} and give it a route to that network. If it is out on the internet, look at the internet side of {device}.",
+				"hop_no_way_out": "{dest} is on none of its networks, and nobody has told it the way there. Dropped.",
+				"plain_ospf": "It got as far as {device}. {dest} is on none of its own networks, and no route and no neighbour in OSPF leads there: check the address, and the neighbours of {device}.",
+				"text_ospf": "{device} knows the networks it is on, the routes typed into it, and what other routers tell it with OSPF. {dest} is in none of that, so it dropped the {what}.",
+				"check_ospf": "Open OSPF on {device} and look at its neighbours. If one is missing, start there. If all are there, look at the router that has the network of {dest}, and see whether OSPF is ticked for it.",
+				"hop_ospf": "{dest} is on none of its networks, and no route and no neighbour in OSPF leads there. Dropped."
+			},
+			"NO_RETURN_ROUTE": {
+				"plain": "The {what} reached {device}, but the answer could not get back to {from}. {reason}",
+				"check": "Open {device} and compare its address and mask with those of {from}.",
+				"check_no_gateway": "Open {device} and type in a gateway: the address the router has on that same network.",
+				"check_gateway_gone": "Compare the gateway on {device} with the address of the router on that network.",
+				"title_no_route_back_ospf": "It got there, but the answer did not get back",
+				"plain_no_route_back_ospf": "The {what} reached {device}. But {router} knows no way back to {network}, {sent}: look at who its neighbours in OSPF are, and at whether any of them tells of that network.",
+				"text_no_route_back_ospf": "The way there works. The answer has to find its own way home, and {router} doesn't know all that {other} knows: only its own networks, the routes typed into it, and what its neighbours have told it.",
+				"check_no_route_back_ospf": "Open OSPF on {other} and see whether {network} is ticked. If it is, look for the place between {router} and {other} where two routers aren't neighbours.",
+				"check_mask": "Give {from} and {device} the same mask. If they are meant to be on two networks, they need a router between them.",
+				"check_far": "{device} did its part. Follow the answer in the trace and look at the place where it stopped.",
+				"plain_no_nat_list": "The {what} reached {device}, but the answer could not get back to {from}. The list that {router} uses for address translation (NAT) leaves {inside} out: add a line that permits it.",
+				"text_no_nat_list": "{router} passed it on with {inside} still on it as the sender, because its list for address translation doesn't permit that address. Nobody past {router} knows where {inside} is, so the answer was lost.",
+				"check_no_nat_list": "Look at the access lists on {router}, and at which one is chosen for address translation. A usual line in it is permit and the whole network inside, with 0.0.0.255 after it."
+			},
+			"NO_DNS_SERVER": {
+				"check": "Open Network settings on {device} and type the address of a name server into DNS server. The one on the internet is 198.51.100.53."
+			},
+			"DNS_NO_ANSWER": {
+				"plain": "{from} asked {dns} for the address of {name} and no answer came: ping {dns} by its number first, then look at whether that is a name server.",
+				"check": "Ping {dns} by its number. If that fails, mend that first. If it answers, see whether {dns} is a name server at all."
+			},
+			"MACHINE_OFF": {
+				"plain": "{device} is switched off, so nothing there can answer: start it.",
+				"check": "Open the server's window and start {device}."
+			}
+		},
+		"connect": {
+			"NO_IP": {
+				"plain_server": "{device} has no IP address, so there is nothing to connect to: give it one.",
+				"check_server": "Open {device} and type in an address from the network it stands on."
+			},
+			"HOST_UNREACHABLE": {
+				"check_far": "Check the address. Everything up to the internet did its part.",
+				"title_in": "The connection never got in from the internet",
+				"text_in": "{from} got as far as {device}. It has nowhere to deliver anything for {dest}, because no router on the sheet answers to that address.",
+				"check_in": "Check that the internet's socket is cabled to a router's INTERNET port, and compare the address on the router's Internet page with the one on the line."
+			},
+			"NO_RETURN_ROUTE": {
+				"plain": "It arrived at {device}, but the answer could not get back to {from}. {reason}",
+				"check": "Open {device} and compare its address and mask with those of {from}.",
+				"check_far": "{device} did its part. Follow the answer in the trace and look at the place where it stopped."
+			}
+		},
+		"return_reasons": {
+			"BLOCKED_BY_LIST": "The answer came to {device}, and a line in its access list {list} refuses it: {line}. A list has no memory, so an answer needs a line that permits it too.",
+			"BLOCKED_BY_LIST_end": "The answer came to {device}, and no line in its access list {list} permits it. A list has no memory, so an answer needs a line of its own.",
+			"NO_LINK_no_vlan_port": "{device} has no port with a light in the VLAN that {dest} is in.",
+			"LOOP": "The answer had to go through {names}, where the cables make a ring that nothing breaks.",
+			"NO_ROUTE_ospf": "{device} is on no network that contains {dest}, and no route and no neighbour in OSPF leads there.",
+			"NOT_KNOWN": "The answer had to go through {names}, which are joined in a ring, and this sheet can't say what happens there.",
+			"NOT_YOUR_ADDRESS": "{isp} has not given {dest} to this line, so it sent nothing for it there. The address on the router's internet side has to be the one the line was given."
+		},
+		"hops": {
+			"nat_is_": "NAT is off",
+			"nat_is_list": "The list for NAT leaves this address out",
+			"no_nat_out": "{nat_is}: passed the {what} on through {port} with {inside} still on it as the sender.",
+			"fibre_out": "Carried it out to {isp}.",
+			"fibre_in": "Carried it in from {isp}.",
+			"isp_deliver": "Sent the {what} down the line to {dest}.",
+			"isp_not_yours": "Has not given {dest} to this line, so it sends nothing for it there."
+		}
+	}
+}

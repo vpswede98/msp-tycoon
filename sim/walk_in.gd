@@ -2,8 +2,8 @@ class_name WalkIn
 extends RefCounted
 ## Barbro, who sees the letters on the window and comes in with her grandson's old computer. The only one who walks in by herself.
 ##
-## She comes on the last Friday in May, and on the Fridays after it for as long as nobody has helped her or said no. What she says is in
-## data/office_talk.json, and the days and the pay in data/site_work.json. Her computer is a device of the office, and only there while it stands on
+## She comes at the end of August, on an evening that has something else in it: the first is the one Agneta at the school writes. After that she comes once a week, for as
+## long as nobody has helped her or said no. What she says is in data/office_talk.json, and the days, the evenings she joins and the pay in data/site_work.json. Her computer is a device of the office, and only there while it stands on
 ## the counter.
 
 const WHO := "barbro"
@@ -14,7 +14,8 @@ const DONE := "done"
 const NO := "no"
 const STATES: PackedStringArray = [NONE, HERE, DONE, NO]
 const STEPS: PackedStringArray = ["barbro_door", "barbro_door_again", "barbro_here", "barbro_here_last", "barbro_here_again", "barbro_here_again_last",
-		"barbro_cable", "barbro_address", "barbro_no_address", "barbro_numbers", "barbro_home", "barbro_done", "barbro_waits"]
+		"barbro_cable", "barbro_address", "barbro_no_address", "barbro_numbers", "barbro_home", "barbro_done", "barbro_waits",
+		"last_page", "last_door", "last_here", "last_cable", "last_no", "last_pull", "last_give"]
 const WEEK := 7
 
 ## For a test: 1 lets her come and 0 does not, whatever the data says. -1 asks the data.
@@ -23,7 +24,7 @@ static var forced: int = -1
 var state: String = NONE
 ## The evening she stands in the office, or -1.
 var day: int = -1
-## The next day she comes, or -1.
+## The next day she comes, or -1. Before she has been here it is the first day she can come, and she waits for an evening with something else in it: see with_others().
 var next_day: int = -1
 ## The player has told her to come back another evening, so the day is known.
 var agreed: bool = false
@@ -62,11 +63,23 @@ func load_save(data: Dictionary) -> bool:
 		return false
 	for key: String in usable:
 		set(key, usable[key])
+	if state == NONE and day == -1 and not agreed and next_day == value("may_first"):
+		next_day = value("first_day")  # she had not been here yet, and does not come in May any more
 	return true
 
 
+## In a save from before 31 December 2026 she came on the last Friday in May, and on the three after it.
 static func _is_her_day(at: int) -> bool:
-	return at == -1 or (at >= value("first_day") and at <= value("last_day") and (at - value("first_day")) % WEEK == 0)
+	return at == -1 or (at >= value("first_day") and at <= value("last_day")) or _is_in_may(at)
+
+
+static func _is_in_may(at: int) -> bool:
+	return at >= value("may_first") and at <= value("may_last") and (at - value("may_first")) % WEEK == 0
+
+
+## She has not been here, and nobody knows that she will come.
+func is_new() -> bool:
+	return next_day == value("first_day")
 
 
 # ---------------------------------------------------------------------------
@@ -75,8 +88,8 @@ static func _is_her_day(at: int) -> bool:
 ## What is on its way, for Firm._waiting(). Nobody knows that she comes, unless she has been told to.
 static func waiting(firm: Firm) -> Array[Dictionary]:
 	var her: WalkIn = firm.walk_in
-	if not is_open() or her.state != NONE or her.next_day <= firm.day or not _sees_the_window(firm, her.next_day):
-		return []
+	if not is_open() or her.state != NONE or her.is_new() or her.next_day <= firm.day or not _sees_the_window(firm, her.next_day):
+		return []  # the first time she makes no evening of her own, so there is nothing on its way
 	var event: Dictionary = {"day": her.next_day, "text": OutWork._calendar(WHO)}
 	if her.agreed:
 		event["told"] = true
@@ -95,16 +108,40 @@ static func new_day(sim: NetworkSim, out: Array[Dictionary]) -> void:
 		_take_away(sim)
 		her.state = NONE
 		her.agreed = true
-	if not is_open() or her.state != NONE or her.next_day != firm.day:
+	if not is_open() or her.state != NONE or her.is_new() or her.next_day != firm.day:
 		return
 	if not _sees_the_window(firm, firm.day):
 		her.next_day = -1  # she has walked past, and there was nothing to see
 		return
-	her.next_day = firm.day + WEEK if firm.day + WEEK <= value("last_day") else -1
+	_comes(sim, out)
+
+
+## The first time she comes on an evening that has something else in it, one of those in "with". `happened` is all the day has brought, so this is asked last. Without
+## letters on the window she walks past, and comes on a later one.
+static func with_others(sim: NetworkSim, happened: Array[Dictionary]) -> void:
+	var firm: Firm = sim.firm
+	var her: WalkIn = firm.walk_in
+	if not is_open() or her.state != NONE or not her.is_new() or firm.day < her.next_day:
+		return
+	if firm.day > value("last_day"):
+		her.next_day = -1
+		return
+	var joins: Array = OutWork.value("walk_in", "with") as Array
+	if _sees_the_window(firm, firm.day) and happened.any(func(event: Dictionary) -> bool: return joins.has(str(event["type"])) and int(event.get("day", firm.day)) == firm.day):
+		_comes(sim, happened)
+
+
+static func _comes(sim: NetworkSim, out: Array[Dictionary]) -> void:
+	var firm: Firm = sim.firm
+	var her: WalkIn = firm.walk_in
+	var last: int = value("may_last" if firm.day <= value("may_last") else "last_day")
+	her.next_day = firm.day + WEEK if firm.day + WEEK <= last else -1
 	if firm.mill.state == MillJob.DOOR or SiteTalk.is_micke_due(sim.get_state()):
 		return  # somebody stands there already, and she does not like to push in
 	her.day = firm.day
-	out.append({"type": "barbro_back" if firm.clinic.heard.has(WHO + "/first") else "barbro_door", "day": firm.day, "needs_player": true})
+	var has_been: bool = firm.clinic.heard.has(WHO + "/first")
+	her.agreed = her.agreed or has_been
+	out.append({"type": "barbro_back" if has_been else "barbro_door", "day": firm.day, "needs_player": true})
 
 
 static func _take_away(sim: NetworkSim) -> void:
@@ -118,7 +155,7 @@ static func _take_away(sim: NetworkSim) -> void:
 ## She stands in the office this evening.
 static func is_there(state_now: Dictionary) -> bool:
 	var her: Dictionary = state_now["firm"].get("walk_in", {})
-	return not her.is_empty() and int(her["day"]) == int(state_now["firm"]["day"]) and str(her["state"]) in [NONE, HERE]
+	return ThirdMonth.is_there(state_now) or not her.is_empty() and int(her["day"]) == int(state_now["firm"]["day"]) and str(her["state"]) in [NONE, HERE]
 
 
 # ---------------------------------------------------------------------------
@@ -143,6 +180,8 @@ static func _is_plugged(state_now: Dictionary) -> bool:
 # What is said
 
 static func topic(state_now: Dictionary) -> String:
+	if ThirdMonth.is_there(state_now):
+		return ThirdMonth.topic(state_now)
 	var her: Dictionary = state_now["firm"]["walk_in"]
 	if str(her["state"]) == NONE:
 		if not SiteTalk.has_heard(state_now, WHO + "/first"):
@@ -155,6 +194,8 @@ static func topic(state_now: Dictionary) -> String:
 
 
 static func says(state_now: Dictionary) -> Array[String]:
+	if ThirdMonth.is_there(state_now):
+		return ThirdMonth.says(state_now)
 	var her: Dictionary = state_now["firm"]["walk_in"]
 	if str(her["state"]) == NONE:
 		if not SiteTalk.has_heard(state_now, WHO + "/first"):
@@ -166,6 +207,9 @@ static func says(state_now: Dictionary) -> Array[String]:
 
 
 static func note_talk(sim: NetworkSim, line: String) -> void:
+	if ThirdMonth.is_today(sim.firm):
+		ThirdMonth.note_talk(sim, line)
+		return
 	var her: WalkIn = sim.firm.walk_in
 	match line:
 		"yes":
@@ -190,6 +234,8 @@ static func note_talk(sim: NetworkSim, line: String) -> void:
 static func step(state_now: Dictionary, is_office: bool) -> String:
 	if not is_there(state_now):
 		return ""
+	if ThirdMonth.is_there(state_now):
+		return ThirdMonth.step(state_now, is_office)
 	var her: Dictionary = state_now["firm"]["walk_in"]
 	if str(her["state"]) == NONE:
 		var again: String = "_again" if _has_met_before(state_now) else ""
@@ -209,10 +255,12 @@ static func step(state_now: Dictionary, is_office: bool) -> String:
 
 ## On an earlier evening, and not only a moment ago.
 static func _has_met_before(state_now: Dictionary) -> bool:
-	return SiteTalk.has_heard(state_now, WHO + "/first") and (bool(state_now["firm"]["walk_in"]["agreed"]) or int(state_now["firm"]["day"]) > value("first_day"))
+	return SiteTalk.has_heard(state_now, WHO + "/first") and bool(state_now["firm"]["walk_in"]["agreed"])
 
 
 static func targets(state_now: Dictionary, step_id: String) -> Dictionary:
+	if ThirdMonth.STEPS.has(step_id):
+		return ThirdMonth.targets(state_now, step_id)
 	match step_id:
 		"barbro_door", "barbro_door_again", "barbro_waits":
 			return {"kind": "map", "place": OutWork.OFFICE}

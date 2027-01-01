@@ -1,0 +1,416 @@
+{
+	"EMPTY": {
+		"weight": 1,
+		"first": {"who": "jocke", "text": "Put out two computers, a cable between them and an address on each. Everything else is that, with more in the middle."},
+		"then": {"who": "zeb", "text": "it's just squared paper. where do i begin?"},
+		"why": {"who": "jocke", "text": "Begin with who should talk to whom. Then you know what has to stand in between."}
+	},
+	"ALL_WELL": {
+		"weight": 5,
+		"first": {"who": "jocke", "text": "I've tried one computer on each network, wherever there is cable all the way. All of it was answered."},
+		"then": {"who": "zeb", "text": "so it works. what happens if i pull out one cable? who notices first?"},
+		"why": {"who": "jocke", "text": "Pull one and look. You learn more from a network that has just stopped than from one that works."}
+	},
+	"SOME_WELL": {
+		"weight": 5,
+		"first": {"who": "jocke", "text": "I've tried {count} of the networks here against each other, and all of it was answered. There are more of them."},
+		"then": {"who": "zeb", "text": "and the ones you didn't try? do we just believe in them?"},
+		"why": {"who": "jocke", "text": "No. Press Try everybody, and look for the crosses."}
+	},
+	"ALONE": {
+		"weight": 6,
+		"first": {"who": "jocke", "text": "{device} is the only computer here that is ready to send anything. It needs another one to talk to."},
+		"then": {"who": "zeb", "text": "{device} has a cable and an address and everything. who is it going to talk to?"},
+		"why": {"who": "jocke", "text": "It takes a computer at each end to see whether what stands between them works."}
+	},
+	"NO_COMPUTER": {
+		"weight": 7,
+		"first": {"who": "jocke", "text": "There is nothing here that can send anything yet. Put out a computer."},
+		"then": {"who": "zeb", "text": "who are all these boxes for?"},
+		"why": {"who": "jocke", "text": "A switch or a router only passes on what others send. With a computer at each end you can see whether it works."}
+	},
+	"NO_CABLE": {
+		"weight": 12,
+		"first": {"who": "zeb", "text": "{device} and {other} are on the same paper, but there's no cable between them. are they supposed to know each other?"},
+		"then": {"who": "jocke", "text": "Follow the cables from {device}. None of them lead to {other}."},
+		"why": {"who": "jocke", "text": "Without cable all the way there is nothing to try between them. If they are meant to be separate, leave it like that."}
+	},
+	"ONE_WAY": {
+		"weight": 15,
+		"first": {"who": "zeb", "text": "{to} gets an answer from {from}, but {from} gets none from {to}. how can it work in one direction only?"},
+		"then": {"who": "jocke", "text": "Look at what stands between them. What {from} sends stops at {at}."},
+		"why": {"who": "jocke", "text": "The answer to a question is let back in, and a new question from that side isn't. A router does that when it translates addresses, or when it has been told to keep somebody out. Often it is what you want."}
+	},
+	"LOOSE": {
+		"weight": 30,
+		"first": {"who": "zeb", "text": "{device} isn't plugged into anything. is it supposed to just stand there?"},
+		"then": {"who": "jocke", "text": "Look at {device}. There is no cable in any of its ports."},
+		"why": {"who": "jocke", "text": "Whatever is typed into {device}, nothing gets out of it without a cable."}
+	},
+	"LOOP": {
+		"weight": 90,
+		"first": {"who": "zeb", "text": "i sent one thing in to {names} and it never stopped coming back. where does it all come from?"},
+		"then": {"who": "jocke", "text": "You have a ring: {names}. Follow the cables with your finger and you come back to where you began."},
+		"why": {"who": "jocke", "text": "A switch sends what is for everybody out through every other port. In a ring it comes back and goes out again, until nothing else gets room. Take out one cable, or use switches that have spanning tree on, all the way round."}
+	},
+	"NOT_KNOWN": {
+		"weight": 88,
+		"first": {"who": "jocke", "text": "There is a ring here: {names}. I can't tell you whether it works."},
+		"then": {"who": "jocke", "text": "Look at which of them have spanning tree on. Some do and some don't."},
+		"why": {"who": "jocke", "text": "The ones with spanning tree find a ring by seeing their own messages come back. Whether the others pass those on depends on the make. Take out a cable, or give all of them spanning tree, and there is an answer."}
+	},
+	"DUPLICATE_IP": {
+		"weight": 85,
+		"first": {"who": "zeb", "text": "i asked who has {address} and got more than one answer. {names}. which one is right?"},
+		"then": {"who": "jocke", "text": "Compare the addresses on {names}."},
+		"why": {"who": "jocke", "text": "An address may only be in one place on a network. With two of the same, what you send ends up with whichever answered last. Give one of them another."}
+	},
+	"NO_IP": {
+		"weight": 80,
+		"first": {"who": "zeb", "text": "{device} has a cable and everything, but it says nothing at all. what is it waiting for?"},
+		"then": {"who": "jocke", "text": "Open {device} and look at its address. There is none."},
+		"why": {"who": "jocke", "text": "Without an address it can't send, and nobody can send to it. Give it one from the network it stands on."}
+	},
+	"NO_LEASE": {
+		"weight": 79,
+		"first": {"who": "zeb", "text": "{device} calls out for an address and nobody gives it one. who was supposed to?"},
+		"then": {"who": "jocke", "text": "Look for a router or a server that {device} can reach by cables and switches alone, and whether it hands out addresses on that network."},
+		"why": {"who": "jocke", "text": "A computer that asks for an address calls out to everybody on its own network, and only there. Another router doesn't pass that on by itself. Switch on DHCP on that network, or type in an address by hand."}
+	},
+	"NO_LEASE_vlan": {
+		"weight": 79,
+		"first": {"who": "zeb", "text": "{device} asks for an address, and there is somebody who hands them out. why don't they hear each other?"},
+		"then": {"who": "jocke", "text": "Look at the ports on the way between {device} and the router: which VLAN each is in, and whether one is shut. The question stops before it gets there."},
+		"why": {"who": "jocke", "text": "The question only reaches its own VLAN, and it doesn't get through a port that is shut. The router needs a network in that same VLAN, or the port has to be in another."}
+	},
+	"NO_LEASE_dark": {
+		"weight": 79,
+		"first": {"who": "zeb", "text": "there is a cable in {device}, and no light where it goes in. is it asleep?"},
+		"then": {"who": "jocke", "text": "Follow the cable from {device} and look at the port at the other end."},
+		"why": {"who": "jocke", "text": "No light means that nothing at the other end is awake: it has no power, or somebody has shut the port. {device} has nobody to ask for an address until that is mended."}
+	},
+	"NO_LEASE_no_relay": {
+		"weight": 79,
+		"first": {"who": "zeb", "text": "{device} calls out for an address and gets none. {other} has a whole list of them to give away. can't it hear?"},
+		"then": {"who": "jocke", "text": "Look at {router}. The call from {device} stops there, and {other} is on the other side."},
+		"why": {"who": "jocke", "text": "A call to everybody stays on its own network. {router} has to be told to pass it on: open it and type the address of {other} on the network that {device} is on."}
+	},
+	"NO_LEASE_no_giver": {
+		"weight": 79,
+		"first": {"who": "zeb", "text": "{device} calls out for an address. i looked through everything that is given away here, and none of it is for {network}."},
+		"then": {"who": "jocke", "text": "Decide what is to hand out addresses for {network}: {router}, or a server. Then add a range for it there."},
+		"why": {"who": "jocke", "text": "Addresses are only given from a range for the network the question comes from. If a server on another network has that range, {router} also has to be told to pass the question on to it."}
+	},
+	"NO_LEASE_relay_lost": {
+		"weight": 79,
+		"first": {"who": "zeb", "text": "{router} takes the question from {device} and sends it off to {relay_to}. then nothing. where did it go?"},
+		"then": {"who": "jocke", "text": "It stops at {at}. Check the address, {relay_to}, and the way there from {router}."},
+		"why": {"who": "jocke", "text": "Once the router passes it on, the question travels like everything else and needs a way to the server. Mend that way first. The addresses come by themselves afterwards."}
+	},
+	"NO_LEASE_relay_nobody": {
+		"weight": 79,
+		"first": {"who": "zeb", "text": "{router} asks {other} for an address for {device}. {other} looks as if it has no idea what it means."},
+		"then": {"who": "jocke", "text": "Compare {relay_to} on {router} with the server that really hands out addresses, and see whether DHCP is ticked there."},
+		"why": {"who": "jocke", "text": "The router sends the question to exactly one address. If whoever has it hands out nothing, nobody else gets to hear of it."}
+	},
+	"NO_LEASE_no_range": {
+		"weight": 79,
+		"first": {"who": "zeb", "text": "{other} heard {device} ask. it looked through its list and said nothing. is that how you say no?"},
+		"then": {"who": "jocke", "text": "Open what {other} hands out. There is nothing for {network}."},
+		"why": {"who": "jocke", "text": "A server has a range for each network and gives nothing from the others: an address from the wrong one would be no use. Add a range for {network}, with the mask that network has."}
+	},
+	"NO_LEASE_no_way_back": {
+		"weight": 79,
+		"first": {"who": "zeb", "text": "{other} has an address ready for {device}. it sends it off and nobody gets it."},
+		"then": {"who": "jocke", "text": "The answer stops at {at}. Look at the gateway on {other} and the routes on the way back to {asks_as}."},
+		"why": {"who": "jocke", "text": "The server answers to {asks_as}, which is the router on {device}'s own network. It is an ordinary message to another network, so the server needs a gateway and every router on the way has to know {network}."}
+	},
+	"NO_LEASE_full": {
+		"weight": 79,
+		"first": {"who": "zeb", "text": "{device} asked {other} for an address and there were none left. were there only that few?"},
+		"then": {"who": "jocke", "text": "Open what {other} hands out: {range}. Count who is on that network."},
+		"why": {"who": "jocke", "text": "Everybody who asks needs one of their own, and those typed in by hand inside the range take up room as well. Make the range longer, and keep it clear of what is typed in."}
+	},
+	"NO_LEASE_server_bare": {
+		"weight": 79,
+		"first": {"who": "zeb", "text": "{other} is supposed to give everybody an address, and it hasn't got one itself. who gives it one?"},
+		"then": {"who": "jocke", "text": "Open {other} and give it an address by hand."},
+		"why": {"who": "jocke", "text": "The one that hands out addresses can't wait for somebody to give it one. It also goes by its own address to know which network it is standing on."}
+	},
+	"LEASE_GONE": {
+		"weight": 73,
+		"first": {"who": "zeb", "text": "{device} still says {address}. that came from {other}, and now {other} doesn't hear it any more. may it keep it?"},
+		"then": {"who": "jocke", "text": "The question from {device} doesn't get to {other} any more. Look for what became of {other}, and at the way there."},
+		"why": {"who": "jocke", "text": "An address is lent for a time, and a computer keeps it until that time is out. So the neighbours still reach each other. A new computer gets nothing, and what is for other networks needs a gateway that answers."}
+	},
+	"LEASE_OFF": {
+		"weight": 40,
+		"first": {"who": "zeb", "text": "{device} got {address} from {other}. now {other} has none to give. can it take it back?"},
+		"then": {"who": "jocke", "text": "Look at what {other} hands out. There is nothing for {device} there any more, so it goes on with what it was lent."},
+		"why": {"who": "jocke", "text": "What is lent stays lent until the time is out. The next time {device} has to ask, it gets nothing. Set the server or router to hand out addresses there again, or type one in by hand."}
+	},
+	"LEASE_CHANGED": {
+		"weight": 73,
+		"first": {"who": "zeb", "text": "{device} was given {address} and what goes with it. i asked what it would get today, and something is different. which one counts?"},
+		"then": {"who": "jocke", "text": "Open {device}, go to Network settings and press Ask again. It goes on with what it was lent before something was changed."},
+		"why": {"who": "jocke", "text": "A computer asks when it starts, when its cable has been out and when the time it was lent for is running out. In between it keeps the old address, gateway and name server, whatever you change."}
+	},
+	"TWO_GIVERS": {
+		"weight": 58,
+		"first": {"who": "zeb", "text": "{device} asked for an address and got two offers, from {names}. does it take the first one or the best one?"},
+		"then": {"who": "jocke", "text": "{names} both hand out addresses on the same network. Look at what each of them gives."},
+		"why": {"who": "jocke", "text": "A computer takes the offer that comes first, and which that is can change from day to day. Here the nearest one wins. Let only one of them hand out addresses on that network, or give them ranges that don't overlap and the same gateway."}
+	},
+	"PORT_BARE": {
+		"weight": 78,
+		"first": {"who": "jocke", "text": "There is a cable in {port} on {device}, and no address on it."},
+		"then": {"who": "jocke", "text": "Open {device} and look at {port}. It needs an address and a mask from the network at the other end of that cable."},
+		"why": {"who": "jocke", "text": "Each port on that router is a network of its own. Until it has an address, the router doesn't know there is a network there."}
+	},
+	"MASK": {
+		"weight": 75,
+		"first": {"who": "zeb", "text": "{device} says its mask is {mask}, and {other} says {other_mask}. they are on the same cables. can they both be right?"},
+		"then": {"who": "jocke", "text": "Compare the masks on {device} and {other}. They should be the same."},
+		"why": {"who": "jocke", "text": "The mask says who is a neighbour and who has to be reached through a router. When two on the same network have different masks, one of them asks in the wrong place."}
+	},
+	"OSPF_AREA": {
+		"weight": 67,
+		"first": {"who": "zeb", "text": "{device} puts the network to {other} in area {value}, and {other} says area {other_value}. now they won't have anything to do with each other."},
+		"then": {"who": "jocke", "text": "Open OSPF on {device} and {other}. The area for the network between them has to be the same number on both."},
+		"why": {"who": "jocke", "text": "Two routers are only neighbours in OSPF when they agree which area their network is in. Until they are, neither hears of what lies behind the other."}
+	},
+	"OSPF_TIMERS": {
+		"weight": 67,
+		"first": {"who": "zeb", "text": "{device} and {other} both say hello in ospf, but they don't count the seconds alike. {value} on one and {other_value} on the other. is that enough to fall out over?"},
+		"then": {"who": "jocke", "text": "Compare the seconds for hello and dead on {device} and {other}, on the network between them. Both numbers have to be the same."},
+		"why": {"who": "jocke", "text": "The first number is how often a router says hello, and the second how long it waits before it takes the other for gone. When they differ, each drops what the other says. Nothing else on the network shows it."}
+	},
+	"OSPF_MASK": {
+		"weight": 67,
+		"first": {"who": "zeb", "text": "{device} has the mask {value} on the network to {other}, and {other} has {other_value}. a ping between them works. so why don't they talk ospf?"},
+		"then": {"who": "jocke", "text": "Compare the masks on {device} and {other}, on the network between them."},
+		"why": {"who": "jocke", "text": "In every hello a router says which mask it has. With another mask than its own, the one who hears it throws it away, though everything else gets through."}
+	},
+	"OSPF_ID": {
+		"weight": 67,
+		"first": {"who": "zeb", "text": "{device} and {other} both call themselves {value} in ospf. how do they know who is talking?"},
+		"then": {"who": "jocke", "text": "Open OSPF on {device} and {other} and give each its own router ID."},
+		"why": {"who": "jocke", "text": "The router ID is the router's name in OSPF. One that hears its own name from somebody else doesn't take that one for a neighbour."}
+	},
+	"OSPF_IP": {
+		"weight": 67,
+		"first": {"who": "zeb", "text": "{device} and {other} both have {value} on the network between them. they are routers. shouldn't they know better?"},
+		"then": {"who": "jocke", "text": "Give one of {device} and {other} another address on the network between them."},
+		"why": {"who": "jocke", "text": "Two with the same address can't be told apart on a network, and routers can't either. They don't become neighbours in OSPF."}
+	},
+	"OSPF_PASSIVE": {
+		"weight": 66,
+		"first": {"who": "zeb", "text": "{device} and {other} share a network and both use ospf. one of them never says hello there. {quiet}, i think."},
+		"then": {"who": "jocke", "text": "Open OSPF on {quiet} and look at the network to the other one. It is set to say nothing there."},
+		"why": {"who": "jocke", "text": "A side that is told to be quiet, passive in Cisco's words, still tells the others about its network. But it looks for no neighbours there. That is right towards computers, and wrong towards a router."}
+	},
+	"OSPF_LEFT_OUT": {
+		"weight": 66,
+		"first": {"who": "zeb", "text": "{device} says hello to {other} in ospf and gets nothing back. {other} uses ospf too, i looked. just not here."},
+		"then": {"who": "jocke", "text": "Open OSPF on {other}. The network it shares with {device} isn't ticked."},
+		"why": {"who": "jocke", "text": "OSPF only runs on the networks it has been told to run on. {other} doesn't look for neighbours on that one, and doesn't tell anybody of it."}
+	},
+	"OSPF_AREAS": {
+		"weight": 87,
+		"first": {"who": "jocke", "text": "There is more than one OSPF area on {names}: {value}. I can't tell you whether it works."},
+		"then": {"who": "jocke", "text": "Look at the area on each network of {names}. For one area, all the numbers are the same."},
+		"why": {"who": "jocke", "text": "With several areas there are routers on the border that tell each side about the other, by rules of their own. That can be quite right, but this sheet only has the rules for one area."}
+	},
+	"OSPF_SAME_ID": {
+		"weight": 87,
+		"first": {"who": "zeb", "text": "{names} have the same name in ospf, {value}. they aren't even next to each other. who do the others believe?"},
+		"then": {"who": "jocke", "text": "Open OSPF on {names} and type a router ID of its own on each."},
+		"why": {"who": "jocke", "text": "Everything a router tells the others is marked with its router ID. When two use the same, each takes back what the other has said, and the routes come and go. I can't tell you which of them there are at any one moment."}
+	},
+	"OSPF_DEFAULT": {
+		"weight": 87,
+		"first": {"who": "jocke", "text": "{names} tell the others in OSPF that they know the way to everything else, without being sure of it themselves. I can't tell you who is believed."},
+		"then": {"who": "jocke", "text": "Look at the routes on {names}. Which of them has one of its own to everything else, and what does it count as?"},
+		"why": {"who": "jocke", "text": "Let the router that really leads out tell of it, with a route of its own that counts as less than 110. The others hear of it and need nothing more."}
+	},
+	"BUNDLE_APART": {
+		"weight": 64,
+		"first": {"who": "zeb", "text": "{port} and {like} on {device} are in the same group. {port} has a light, and still nothing comes out of it."},
+		"then": {"who": "jocke", "text": "Compare what {port} and {like} carry. They have to be in the same VLANs, in the same way."},
+		"why": {"who": "jocke", "text": "To the switch a group is one port, and one port can't be two things at once. The one that differs is held back until it is set like the rest."}
+	},
+	"BUNDLE_WAIT": {
+		"weight": 46,
+		"first": {"who": "zeb", "text": "there are ports in a group on {device} and on {other}, with cables between them. each cable still goes its own way."},
+		"then": {"who": "jocke", "text": "Look at how the groups are set. Both ends are passive."},
+		"why": {"who": "jocke", "text": "A passive end answers when it is asked and asks nobody itself. With two of those nothing is ever said. Make one end active, or both. Until then these are ordinary cables, and spanning tree shuts what is left over. Some makes shut such ports altogether."}
+	},
+	"BUNDLE_NOBODY": {
+		"weight": 45,
+		"first": {"who": "zeb", "text": "{port} on {device} is in a group. {other} is at the other end, and doesn't seem to know about it."},
+		"then": {"who": "jocke", "text": "Look at {other}. The port with that cable is in no group there."},
+		"why": {"who": "jocke", "text": "Cables count as one only when both ends say so. Put the ports in a group on {other} too. If it has no such setting, take them out of the group on {device}. Some makes shut a port that gets no answer."}
+	},
+	"BUNDLE_SPLIT": {
+		"weight": 45,
+		"first": {"who": "zeb", "text": "all of group {group} on {device} was meant to be one line, i think. but the cables go to {names}."},
+		"then": {"who": "jocke", "text": "Follow the cables from group {group} on {device}. They end in different switches."},
+		"why": {"who": "jocke", "text": "Cables count as one only when they go from one switch to one other. With several switches at the far end they are a line each, and if that makes a ring, spanning tree shuts one of them."}
+	},
+	"BUNDLE_TWO": {
+		"weight": 45,
+		"first": {"who": "zeb", "text": "group {group} on {device} has all its cables in {other}. so why isn't it one line?"},
+		"then": {"who": "jocke", "text": "Look at the groups on {other}. The cables end in more than one of them."},
+		"why": {"who": "jocke", "text": "The number of the group may be another at the other end. But what is one group here has to be one group there as well."}
+	},
+	"OWN_DARK": {
+		"weight": 74,
+		"first": {"who": "zeb", "text": "{device} has {address} written down for {vlan}. but no lamp is on in any port of that vlan, so where is it?"},
+		"then": {"who": "jocke", "text": "Open {device} and look at which ports carry {vlan}. None of them has a light."},
+		"why": {"who": "jocke", "text": "An address in a VLAN is only there while some port in that VLAN has a light. Put the port with the cable in {vlan}, or tick {vlan} on the trunk."}
+	},
+	"OWN_GONE": {
+		"weight": 74,
+		"first": {"who": "zeb", "text": "{device} has the address {address} in {vlan}. i went through the list of vlans on it, and that one isn't there."},
+		"then": {"who": "jocke", "text": "Open {device} and look at its list of VLANs. {vlan} is missing."},
+		"why": {"who": "jocke", "text": "Giving a VLAN an address doesn't make the VLAN. Until it is in the list no port can be in it, and the address isn't in use."}
+	},
+	"PORT_BARE_own": {
+		"weight": 78,
+		"first": {"who": "jocke", "text": "{port} on {device} stands by itself, with a cable in it and no address."},
+		"then": {"who": "jocke", "text": "Open the addresses of {device} and give {port} one, from the network at the other end of that cable."},
+		"why": {"who": "jocke", "text": "That port was taken out of the VLANs to be used like a port on a router. Until it has an address nothing goes in or out there."}
+	},
+	"GATEWAY_ELSEWHERE": {
+		"weight": 72,
+		"first": {"who": "zeb", "text": "{device} asks for {gateway} and nobody answers. but {other} has exactly that address, i checked it twice."},
+		"then": {"who": "jocke", "text": "Follow the cable from {device}. It doesn't end up on the network where {other} has {gateway}. Look at the port it goes to, and at the VLAN if the port has one."},
+		"why": {"who": "jocke", "text": "A computer only finds a gateway on the network it is plugged into. Either the cable goes to the wrong place, or {device} has an address and a gateway that belong to another network."}
+	},
+	"GATEWAY_NOBODY": {
+		"weight": 72,
+		"first": {"who": "zeb", "text": "{device} wants to send everything to {gateway}. i can't find anybody with that address."},
+		"then": {"who": "jocke", "text": "Look for a router on that network. Its address there and the gateway on {device} have to be the same."},
+		"why": {"who": "jocke", "text": "The gateway is the router's address on that same network, digit for digit. If nobody has it, {device} only reaches its own network."}
+	},
+	"GATEWAY_HOST": {
+		"weight": 72,
+		"first": {"who": "zeb", "text": "{device} gives everything to {other}, and {other} just throws it away. is that rude or is it normal?"},
+		"then": {"who": "jocke", "text": "Look at the gateway on {device}. {gateway} is {other}, and that is no router."},
+		"why": {"who": "jocke", "text": "An ordinary computer drops what isn't for itself. Only a router passes things on, so the gateway has to be a router's address."}
+	},
+	"NO_GATEWAY": {
+		"weight": 71,
+		"first": {"who": "zeb", "text": "{device} talks to its neighbours and to nobody else. doesn't it know there is a router right there?"},
+		"then": {"who": "jocke", "text": "Look at the gateway on {device}. It is empty, and {other} has {right} on that network."},
+		"why": {"who": "jocke", "text": "A computer doesn't go looking for a router. For everything outside its own network it uses the gateway, and without one it gives up before it has sent anything."}
+	},
+	"TWO_NETWORKS": {
+		"weight": 65,
+		"first": {"who": "zeb", "text": "{from} and {to} are on the same cables, and still {from} doesn't even try. why not?"},
+		"then": {"who": "jocke", "text": "Put the addresses and masks of {from} and {to} side by side. They are on two different networks."},
+		"why": {"who": "jocke", "text": "Being on the same cables isn't enough. {from} compares the address with its own mask, sees that it is another network, and wants a router. Put both on one network, or put a router between."}
+	},
+	"NO_ROUTE": {
+		"weight": 60,
+		"first": {"who": "zeb", "text": "{from} sends something to {to}, and {at} throws it away. it had it in its hand. why didn't it pass it on?"},
+		"then": {"who": "jocke", "text": "Look at what {at} knows. There is nothing there that leads to {target}."},
+		"why": {"who": "jocke", "text": "A router knows the networks it has an address on, and what it has been told. {at} needs a route to the network {target} is on, through the next router on the way there."}
+	},
+	"NO_WAY_OUT": {
+		"weight": 60,
+		"first": {"who": "zeb", "text": "{from} wants to get to {to}. it gets to {at} and no further. is that the end of the world?"},
+		"then": {"who": "jocke", "text": "Look at the internet side of {at}. It has no address there."},
+		"why": {"who": "jocke", "text": "Without an address on that side, {at} only knows its networks inside. Give it one, or a route if the way goes through another router inside."}
+	},
+	"NO_RETURN_ROUTE": {
+		"weight": 61,
+		"first": {"who": "zeb", "text": "{from} sends something to {to} and hears nothing. did it get there at all?"},
+		"then": {"who": "jocke", "text": "It got there. It is the answer that is lost, at {at}. Look there."},
+		"why": {"who": "jocke", "text": "An answer has to find its own way, like everything else. {to} and every router on the way back have to know where {from} is. A route in one direction says nothing about the other."}
+	},
+	"NEXT_ROUTER": {
+		"weight": 62,
+		"first": {"who": "zeb", "text": "{at} says the way to {to} goes through {next}. i called for {next} and nobody answered."},
+		"then": {"who": "jocke", "text": "Compare the route on {at} with the address the next router has on the network between them."},
+		"why": {"who": "jocke", "text": "A route points at the next router's address on the network the two of them share. Not at its far side, and not at itself."}
+	},
+	"ROUND": {
+		"weight": 62,
+		"first": {"who": "zeb", "text": "something for {to} goes from router to router until somebody throws it away. does each of them think it's another one's job?"},
+		"then": {"who": "jocke", "text": "Follow the routes for {target}, from {at} to the next router and on. They lead back to {at}."},
+		"why": {"who": "jocke", "text": "A route should bring it one step closer. When the routes lead back to where it has been, it never gets there. One of the routers has to point the other way, or have that network itself."}
+	},
+	"VLAN": {
+		"weight": 63,
+		"first": {"who": "zeb", "text": "there is cable all the way from {from} to {to}, i followed it. but it stops at {at}. what's in there?"},
+		"then": {"who": "jocke", "text": "Look at the VLANs at {at}: which one each port is in, and what the trunk carries."},
+		"why": {"who": "jocke", "text": "A switch only passes something on to ports that carry the same VLAN. For everybody else it is as if the cable weren't there. To get from one VLAN to another you need a router with a network in each."}
+	},
+	"PORT_SHUT": {
+		"weight": 63,
+		"first": {"who": "zeb", "text": "it stops at {at}. there is a cable in the port, but the port acts as if there wasn't."},
+		"then": {"who": "jocke", "text": "Look at the ports on {at}. The one it needs is shut down."},
+		"why": {"who": "jocke", "text": "Somebody can shut a port without touching the cable, and it stays shut until somebody opens it again."}
+	},
+	"NO_LINK": {
+		"weight": 62,
+		"first": {"who": "zeb", "text": "{at} knows where {to} is. then it goes to send it, and there is no cable there?"},
+		"then": {"who": "jocke", "text": "Look at the port on {at} that leads to {target}. It is empty."},
+		"why": {"who": "jocke", "text": "{at} has it all set up, but nothing gets through a port without a cable in it."}
+	},
+	"NOBODY": {
+		"weight": 59,
+		"first": {"who": "zeb", "text": "{at} asks who has {asked}, and nobody says anything. {to} says it's right here."},
+		"then": {"who": "jocke", "text": "Follow the cable from {to}. It isn't on the network where {at} looks for it."},
+		"why": {"who": "jocke", "text": "An address only works on the network it belongs to. {at} goes by the numbers and looks where they say. If {to} stands somewhere else, it needs an address from there."}
+	},
+	"NO_LEASE_barred": {
+		"weight": 79,
+		"first": {"who": "zeb", "text": "{device} asks for an address and {router} hears it. then {router} throws the question away. it has a list."},
+		"then": {"who": "jocke", "text": "Look at the access list {list} on {router}. It stands where {device} is, for what goes in."},
+		"why": {"who": "jocke", "text": "A computer without an address asks from 0.0.0.0, so a line for its own network doesn't fit. The list needs permit udp any eq bootpc any eq bootps, above whatever refuses it. A list that only looks at who sends needs permit host 0.0.0.0."}
+	},
+	"LEASE_BARRED": {
+		"weight": 40,
+		"first": {"who": "zeb", "text": "{device} got {address} from {other}. now there is a list on {other}, and {device} isn't on it when it asks."},
+		"then": {"who": "jocke", "text": "Look at the access list on {other}, at the network where {device} is. The question for an address no longer gets in."},
+		"why": {"who": "jocke", "text": "{device} keeps what it was lent until the time is out, so nothing shows today. Let the question in before somebody restarts a computer: permit udp any eq bootpc any eq bootps, or permit host 0.0.0.0 in a list that only looks at who sends."}
+	},
+	"OSPF_FILTER": {
+		"weight": 66,
+		"first": {"who": "zeb", "text": "{device} and {other} say hello in ospf, and {barred_by} throws every hello away. doesn't it want any neighbours?"},
+		"then": {"who": "jocke", "text": "Look at the access list {list} on {barred_by}. OSPF has to get in past it."},
+		"why": {"who": "jocke", "text": "OSPF is neither TCP nor UDP, so lines for those don't fit it. Add permit ospf any any, above whatever refuses it. In a list that only looks at who sends, permit the neighbour's address."}
+	},
+	"LIST": {
+		"weight": 21,
+		"first": {"who": "jocke", "text": "{from} doesn't reach {to}. {at} has an access list that refuses it."},
+		"then": {"who": "zeb", "text": "it is in list {list}. the line says {line}. somebody has thought about this."},
+		"why": {"who": "jocke", "text": "If that is what you want, leave it. If not, the first line that fits is the one that counts. A line that permits it has to stand above this one."}
+	},
+	"LIST_END": {
+		"weight": 22,
+		"first": {"who": "zeb", "text": "i read all of list {list} on {at}, twice. none of the lines fits what {from} sent. so who said no?"},
+		"then": {"who": "jocke", "text": "The end of the list did. What no line fits is refused, and that isn't written out anywhere."},
+		"why": {"who": "jocke", "text": "If {from} is to reach {to}, list {list} needs a line that permits it. If it isn't, everything is as it should be."}
+	},
+	"LIST_BACK": {
+		"weight": 23,
+		"first": {"who": "zeb", "text": "{to} got the question from {from} and answered. then {at} threw the answer away."},
+		"then": {"who": "jocke", "text": "Look at the access list {list} on {at}, and read it with the answer in mind: {packet}."},
+		"why": {"who": "jocke", "text": "A list doesn't remember who asked. The answer goes the other way, with sender and receiver changed round, and it needs a line that fits it too. For TCP that line can end with established."}
+	},
+	"APART": {
+		"weight": 20,
+		"first": {"who": "jocke", "text": "{from} and {to} don't reach each other, because {at} has been told to keep them apart."},
+		"then": {"who": "zeb", "text": "{at} is saying no on purpose? to {from}?"},
+		"why": {"who": "jocke", "text": "If that is what you want, leave it. If not, open {at} and look at which networks may reach which."}
+	},
+	"OTHER": {
+		"weight": 55,
+		"first": {"who": "jocke", "text": "{from} doesn't reach {to}. It stops at {at}."},
+		"then": {"who": "jocke", "text": "{check}"},
+		"why": {"who": "jocke", "text": "{text}"}
+	}
+}

@@ -241,10 +241,18 @@
 				"id": "b_pc", "name": "Barbro's computer", "kind": "pc", "visitor": true, "auto": false, "chooses": true, "present": false,
 				"ip": "10.0.0.34", "mask": "255.255.255.0", "gateway": "10.0.0.1", "dns": "10.0.0.1", "ports": ["eth0"], "labels": {"eth0": "network port"}
 			},
-			{"id": "o_k24", "name": "Tallnet K24", "kind": "switch", "model": "k24", "visitor": true, "unseen": true, "present": false, "port_count": 24, "label_prefix": "port "}
+			{
+				"id": "o_pc2", "name": "Second office PC", "kind": "pc", "visitor": true, "unseen": true, "auto": false, "chooses": true, "present": false,
+				"ip": "172.16.4.12", "mask": "255.255.255.0", "gateway": "172.16.4.1", "dns": "172.16.4.1", "ports": ["eth0"], "labels": {"eth0": "network port"}
+			},
+			{"id": "o_k24", "name": "Tallnet K24", "kind": "switch", "model": "k24", "visitor": true, "unseen": true, "present": false, "port_count": 24, "label_prefix": "port "},
+			{"id": "o_dish", "name": "Antenna at our office", "kind": "bridge", "visitor": true, "unseen": true, "present": false, "ports": ["lan", "air"], "labels": {"lan": "network port", "air": "air side"}, "wireless": "air", "hears": "g_dish"}
 		],
 		"takes": {
 			"k24": {"device": "o_k24"},
+			"r8": {"device": "o_r8", "instead_of": "o_router", "for": "routes"},
+			"antennas": {"device": "o_dish", "for": "roofs", "cable": true},
+			"antenna_boxes": {"device": "o_dish", "for": "roofs", "cable": true},
 			"r5_attic": {"device": "o_router"},
 			"r5": {"device": "o_router"},
 			"r5g": {"device": "o_router"}
@@ -344,8 +352,18 @@
 		"guest": "",
 		"own": []
 	},
+	"home": {
+		"name": "Sippbacken",
+		"devices": [],
+		"cables": []
+	},
 	"auction": {
 		"name": "the auction in Gävle",
+		"devices": [],
+		"cables": []
+	},
+	"roof": {
+		"name": "the roof",
 		"devices": [],
 		"cables": []
 	}

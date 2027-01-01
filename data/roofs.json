@@ -1,0 +1,39 @@
+{
+	"first": {"year": 2009, "month": 1, "day": 7},
+	"time_to_order": 2,
+	"begins": ["14:00", "15:15", "16:45", "19:00", "20:00", "21:00", "20:45", "19:30", "18:00", "16:15", "14:15", "13:30"],
+	"snow_months": [12, 1, 2],
+	"moon": {"year": 2009, "month": 1, "day": 10},
+	"minutes": {"up": 25, "band1": 34, "band2": 40, "dish": 50, "cable": 55, "clamped": 85, "down": 100},
+	"parts": {
+		"dishes": {"lot": "22", "item": "antennas"},
+		"boxes": {"lot": "23", "item": "antenna_boxes"},
+		"r8": {"item": "r8"}
+	},
+	"mount": ["band1", "band2", "dish"],
+	"most": {"side": 60, "up": 8},
+	"hangs": {"side": -37, "up": -3},
+	"signal": {
+		"none": 96,
+		"good": 70,
+		"works": 82,
+		"off_at_width": 12,
+		"tops": [
+			{"side": 0, "up": 0, "best": 58, "side_wide": 8, "up_wide": 5},
+			{"side": -23, "up": 1, "best": 76, "side_wide": 5, "up_wide": 4},
+			{"side": 19, "up": -2, "best": 74, "side_wide": 5, "up_wide": 4}
+		],
+		"tower": {"from": -19.5, "to": -16.5, "worse": 7}
+	},
+	"air": {"nets": [9, 19, 29, 39, 49], "garage": 1, "office": 2, "mask": "255.255.255.0"},
+	"office_nets": [2, 3, 4, 5, 6, 7, 8],
+	"copy": {
+		"at": "02:00",
+		"until": "06:00",
+		"port": 445,
+		"gb": 2.4,
+		"minutes": [[58, 22], [62, 26], [66, 33], [70, 48], [74, 130], [78, 280], [82, 610]],
+		"keeps": 7
+	},
+	"spare": {"distance": 10}
+}

@@ -15,7 +15,7 @@ func as_it_is(on: bool) -> void:
 	Zeb.forced = -1
 	ZebDays.forced = -1
 	Auction.forced = 1 if on else 0
-	Auction.forced_console = 1
+	Console.forced = 1
 
 
 func from(path: String, on: bool) -> GameHost:

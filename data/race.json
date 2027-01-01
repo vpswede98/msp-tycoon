@@ -1,0 +1,96 @@
+{
+	"first": {
+		"year": 2009,
+		"month": 4,
+		"day": 18
+	},
+	"days_ahead": 3,
+	"weeks_ahead": 60,
+	"item": "race_drums",
+	"unused": "drum",
+	"drums": [
+		100,
+		100
+	],
+	"one_drum": [
+		200
+	],
+	"pay": 1900,
+	"cable_costs": 890,
+	"clock": {
+		"opens": "07:05",
+		"there": "07:30",
+		"laid": 8,
+		"heats": "10:00",
+		"heat": 18,
+		"storm": "11:10",
+		"break": "12:00",
+		"final": "14:00",
+		"evening": "17:40",
+		"rolled": 9,
+		"home": "19:30"
+	},
+	"spots": {
+		"hut": {
+			"at": [
+				-54.2,
+				26.0
+			],
+			"side": "west"
+		},
+		"caravan": {
+			"at": [
+				26.0,
+				6.0
+			],
+			"side": "east"
+		},
+		"sheet": {
+			"at": [
+				44.0,
+				14.0
+			],
+			"side": "east"
+		},
+		"finish": {
+			"at": [
+				1.9,
+				-7.4
+			],
+			"side": "west"
+		},
+		"kiosk": {
+			"at": [
+				-18.0,
+				4.0
+			],
+			"side": "west"
+		}
+	},
+	"beside": [
+		[
+			"caravan",
+			"sheet"
+		]
+	],
+	"slack": 4,
+	"loose": {
+		"metres": 25,
+		"past": "plank",
+		"between": [
+			[
+				"finish",
+				"kiosk"
+			],
+			[
+				"kiosk",
+				"caravan"
+			],
+			[
+				"finish",
+				"caravan"
+			]
+		]
+	},
+	"internet": "198.51.100.53"
+}
