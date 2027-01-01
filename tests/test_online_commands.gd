@@ -85,7 +85,8 @@ func test_refused_commands_change_nothing_and_are_not_logged() -> void:
 const END_IN_ANOTHER: Dictionary = {"WATCH_NOBODY_ASKS": "{why}", "WATCH_SERVER_SHUT_IN": "{check}"}
 
 
-## {why} is one of the WATCH_ sentences below, and {check} is the "plain" of a ping that did not get there.
+## {why} is one of the WATCH_ sentences below, and {check} is the "plain" of a ping that did not get there. In a result code {why} is the "plain"
+## of the loop, which is looked at here as well.
 func test_what_is_put_in_last_ends_the_sentence() -> void:
 	var texts: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/command_errors.json")) as Dictionary
 	for key: String in END_IN_ANOTHER:
@@ -100,7 +101,7 @@ func test_what_is_put_in_last_ends_the_sentence() -> void:
 				continue
 			seen += 1
 			var text: String = str(codes[code][key])
-			check(text.ends_with(".") or text.ends_with(". {reason}"), "%s of %s is a whole sentence: %s" % [key, code, text])
+			check(text.ends_with(".") or text.ends_with(". {reason}") or text.ends_with(". {why}"), "%s of %s is a whole sentence: %s" % [key, code, text])
 	check(seen > 30, "they were looked at: %d" % seen)
 
 

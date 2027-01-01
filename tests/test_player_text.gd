@@ -98,6 +98,8 @@ func _walk_text(value: Variant, where: String) -> void:
 		var text: String = value as String
 		if text.begins_with("https://"):
 			return
+		if text == "debug" and where.get_file() == "cli_lab.json":
+			return  # a command of a real switch, that the player may type
 		var word: String = _internal_word(text)
 		check(word == "", "%s shows '%s' in \"%s\"" % [where, word, text.left(90)])
 

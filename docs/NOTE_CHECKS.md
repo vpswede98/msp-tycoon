@@ -1096,7 +1096,14 @@ Left out: that 255 means never, `ip route ... track` with its name, and what `sh
 | `rsync -a`, `--partial`, the `/` at the end of the source | Page | Confirmed: "archive mode", "keep partially transferred files", and "copy the contents of this directory" | same |
 | `du -s`, `-h` | Page | Confirmed: "summarize", "human-readable" | man7.org, du(1) |
 
-Left out: a part about Cisco in `car_or_line`. There is nothing on a router that belongs to it.
+The part about Cisco in `car_or_line`, 2027-01-01:
+
+| Command or claim | How | Result | Page |
+| --- | --- | --- | --- |
+| `show interfaces`: BW is in kilobits per second | Page | Confirmed: "Bandwidth of the interface in kilobits per second." | cisco.com, IOS Interface and Hardware Component Command Reference, ir-s4.html |
+| txload and rxload are parts of 255, and 255/255 is full | Page | Confirmed: "as a fraction of 255 (255/255 is completely saturated), calculated as an exponential average over 5 minutes". Read in the tables for Fast Ethernet and Gigabit Ethernet ports | same |
+| The 5 minute rates are in bits per second | Page | Confirmed: "Average number of bits and packets transmitted per second in the last 5 minutes." It is a weighted average, to be used as an approximation | same |
+| `bandwidth` does not change the speed of the line | Page | Confirmed: "you cannot adjust the actual bandwidth of an interface using this command" | same book, ir-a1.html |
 
 ## The sheet in network mode, 2026-12-30
 
