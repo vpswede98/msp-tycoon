@@ -285,7 +285,7 @@ static func money(firm: Firm) -> Array[Dictionary]:
 	HomeDay.of(firm)["billed"] = firm.day
 	var once: int = int(firm.spring.envelope["once"])
 	if once > 0:
-		firm._write(once, str(HomeDay.words("book")), Firm.ONCE)
+		firm._write(once, str(HomeDay.words("book")), Firm.ONCE, str((Staff.file()["book"] as Dictionary)["work"]))
 		out.append({"type": "home_paid", "day": firm.day, "amount": once})
 	return out
 

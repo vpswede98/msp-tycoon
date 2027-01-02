@@ -25,6 +25,13 @@ const INSIDE: Dictionary[String, Rect2] = {"caravan": Rect2(-2.2, -1.1, 4.4, 2.2
 const FEET: Dictionary[String, Array] = {
 	"caravan": [Vector2(0.55, 1.62), Vector2(0.07, 0.03)], "kiosk": [Vector2(-1.42, -1.75), Vector2(-0.09, 0.02)], "sheet": [Vector2(1.35, -1.02), Vector2(0.03, -0.07)], "finish": [Vector2(0.66, 0.62), Vector2(0.04, 0.08)],
 }
+## The way a cable goes on the tables, in the metres of each: behind the laptop, along the back edge of Lasse's table, and round the end of the timing box.
+const BEHIND_THE_LAPTOP: Array[Vector3] = [Vector3(0.70, 1.189, -0.29), Vector3(0.90, 1.184, -0.27), Vector3(0.97, 1.184, -0.05), Vector3(0.92, 1.186, 0.15), Vector3(0.80, 1.165, 0.52)]
+const TO_THE_BOARD: Array[Vector3] = [Vector3(0.38, 1.25, 0.74), Vector3(-0.10, 1.43, 0.80), Vector3(-0.36, 1.43, 0.72)]
+const BEHIND_THE_CAKE: Array[Vector3] = [Vector3(-0.24, 0.922, 0.35), Vector3(-0.33, 0.900, 0.252), Vector3(-0.80, 0.866, 0.248), Vector3(-1.22, 0.874, 0.252)]
+const UP_TO_THE_SWITCH: Array[Vector3] = [Vector3(-1.14, 0.922, 0.33)]
+const ROUND_THE_TIMES: Array[Vector3] = [Vector3(0.0, 0.818, -0.185), Vector3(0.075, 0.816, -0.10), Vector3(0.085, 0.816, 0.10), Vector3(0.20, 0.816, 0.20)]
+const KIOSK_SWITCH := -0.8        ## what is further in than this, in x, is not the switch
 const HUT_FOOT := Vector2(-52.2, 27.2)
 const LANES := 4
 
@@ -67,22 +74,72 @@ func down(port: Transform3D, spot: String, lane: int) -> PackedVector3Array:
 			way.append(on_ground(Vector2(-52.72, 27.42)) + Vector3(0, 0.02, 0))
 		"caravan":
 			var n: int = lane % LANES + 1
-			way.append_array([mark("caravan", "CableRail_%d" % n), mark("caravan", "CableIn_%di" % n), mark("caravan", "CableIn_%d" % n)])
+			var sill: Vector3 = mark("caravan", "CableIn_%di" % n)
+			var inwards: Vector3 = (sill - mark("caravan", "CableIn_%d" % n)).normalized()
+			var box: Vector3 = models["caravan"].global_transform.affine_inverse() * port.origin
+			if box.x > 0.3:
+				# From the laptop: behind its screen, over the end of the table and to the window.
+				way.append_array(_seen_from("caravan", BEHIND_THE_LAPTOP))
+			else:
+				# A little way from the wall, or the bend at the window takes it out through the sheets beside it.
+				var rail: Vector3 = mark("caravan", "CableRail_%d" % n) + inwards * 0.028
+				way.append_array([rail, rail.lerp(sill, 0.4) + inwards * 0.005, rail.lerp(sill, 0.8) + inwards * 0.025])
+			way.append_array([sill + inwards * 0.012, mark("caravan", "CableIn_%d" % n)])
 			for high: Vector3 in [Vector3(0.545 + 0.055 * lane, 1.10, 1.062), Vector3(0.545 + 0.055 * lane, 0.45, 1.075), Vector3(0.55 + 0.06 * lane, 0.03, 1.20)]:
 				way.append(models["caravan"].global_transform * high)
 		"kiosk":
 			var up: Vector3 = mark("kiosk", "CableUp_2") + Vector3(0, 0.012 * lane, 0)
 			var low: Vector3 = mark("kiosk", "CableUp_1")
+			if (models["kiosk"].global_transform.affine_inverse() * port.origin).x > KIOSK_SWITCH:
+				way.append_array(_seen_from("kiosk", BEHIND_THE_CAKE))
 			way.append_array([up + Vector3(0, 0.055, 0), up, low + Vector3(0, 0.10, 0), low.lerp(mark("kiosk", "CableIn"), 0.4), mark("kiosk", "CableIn")])
 		"sheet":
 			way.append(mark("sheet", "CableIn"))
 			for low: Vector3 in [Vector3(0.905, 0.40, -0.98), Vector3(0.93, 0.08, -1.00)]:
 				way.append(models["sheet"].global_transform * low)
 		"finish":
+			if out.dot(models["finish"].global_basis.z) < 0.0:
+				# The timing box has its port at the back. The cable goes round the end of it.
+				way.append_array(_seen_from("finish", ROUND_THE_TIMES))
 			for low: Vector3 in [Vector3(0.40 + 0.02 * lane, 0.815, 0.245), Vector3(0.42 + 0.02 * lane, 0.70, 0.285), Vector3(0.44 + 0.02 * lane, 0.05, 0.30)]:
 				way.append(models["finish"].global_transform * low)
 	way.append(on_ground(foot(spot, lane)))
-	return CableRun.smooth_path(way, 0.05)
+	var path: PackedVector3Array = CableRun.smooth_path(way, 0.05)
+	if spot != "hut":      # its floor is lower than the grass outside
+		for i: int in path.size():
+			path[i].y = maxf(path[i].y, on_ground(Vector2(path[i].x, path[i].z)).y)
+	return path
+
+
+func _seen_from(thing: String, points: Array[Vector3]) -> PackedVector3Array:
+	return models[thing].global_transform * PackedVector3Array(points)
+
+
+## From one port to another at the same place: over the table and not out on the grass.
+func within(a: Transform3D, b: Transform3D, spot: String) -> PackedVector3Array:
+	var halves: Array[PackedVector3Array] = []
+	for port: Transform3D in [a, b]:
+		var out: Vector3 = port.basis.z.normalized()
+		var half := PackedVector3Array([port.origin + out * 0.030, port.origin + out * 0.055])
+		var own: Vector3 = models[spot].global_transform.affine_inverse() * port.origin if models.has(spot) else Vector3.ZERO
+		if spot == "caravan" and own.x > 0.3:
+			half.append_array(_seen_from(spot, BEHIND_THE_LAPTOP + TO_THE_BOARD))
+		elif spot == "kiosk" and own.x > KIOSK_SWITCH:
+			half.append_array(_seen_from(spot, BEHIND_THE_CAKE.slice(0, 3) + UP_TO_THE_SWITCH))
+		elif spot == "finish" and out.dot(models[spot].global_basis.z) < 0.0:
+			half.append_array(_seen_from(spot, ROUND_THE_TIMES))
+		halves.append(half)
+	halves[1].reverse()
+	return CableRun.smooth_path(halves[0] + halves[1], 0.03)
+
+
+## The caravan, the kiosk or the horse box that this is in, or "".
+func within_what(at: Vector3) -> String:
+	for thing: String in INSIDE:
+		var own: Vector3 = models[thing].global_transform.affine_inverse() * at
+		if INSIDE[thing].has_point(Vector2(own.x, own.z)):
+			return thing
+	return ""
 
 
 ## True where the way of a cable is through a wall, and not along the floor and out by the door.

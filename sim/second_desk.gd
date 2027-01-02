@@ -18,8 +18,9 @@ const YOU := "you"
 const STEPS: PackedStringArray = ["spring_desk", "spring_desk_wire", "spring_desk_numbers", "spring_desk_nothing"]
 
 
+## Array() of a constant is one and the same array every time. Without a copy of it the next game of the evening began with the parts that were put in place in this one.
 static func blank() -> Dictionary:
-	return {"left": Array(PARTS), "by": ""}
+	return {"left": Array(PARTS).duplicate(), "by": ""}
 
 
 static func is_on(firm: Firm) -> bool:
@@ -43,7 +44,7 @@ static func why_not(left: Array, part: String) -> String:
 	if SIDES.has(part):
 		before = [TOP]
 	elif part == BAR:
-		before = Array(SIDES)
+		before = Array(SIDES).duplicate()
 	elif part == TURN:
 		before = [BAR]
 	elif THINGS.has(part):

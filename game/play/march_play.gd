@@ -127,7 +127,7 @@ func _place(which: String, on: Node3D, size: Vector2) -> Node3D:
 
 
 func _show_form() -> void:
-	var there: bool = bool(its()["has_zeb"]) and _is_now()
+	var there: bool = bool(its()["has_zeb"]) and (_is_now() or bool(its()["last_day"]))
 	if there and _form == null:
 		_form = _place(FORM, _desk(), SpringDesk.A4)
 		_form.transform = _on_desk(FORM)
@@ -153,7 +153,8 @@ func _on_form() -> Dictionary:
 	var who: String = str(its()["form"])
 	out["name"] = who if who in ["", March.PLAYER] else str(Staff.info(who)["called"])
 	out["rows"] = its()["friday"]
-	out["is_signed"] = int(its()["signed"]) == 1
+	out["last_weeks"] = its()["last_weeks"]
+	out["weeks_signed"] = 3 if int(its()["signed"]) == March.ALL_SIGNED else int(its()["signed"])
 	return out
 
 
@@ -329,7 +330,7 @@ func _is_out() -> bool:
 
 
 func _show_zeb() -> void:
-	var here: bool = bool(its()["has_zeb"]) and _is_now() and not _is_out()
+	var here: bool = bool(its()["has_zeb"]) and (_is_now() or bool(its()["last_day"])) and not _is_out()
 	if not here and _zeb != null and _view != null and not _game._places.talks.is_on():
 		_zeb.queue_free()
 		_zeb = null
@@ -368,7 +369,7 @@ func _line_of_zeb() -> String:
 	if not (its()["along"] as Array).is_empty():
 		return "form" if bool(its()["to_sign"]) else "send"
 	if bool(its()["to_sign"]):
-		return "form" if str(its()["stage"]) == March.PRACTICE else "week"
+		return "last" if bool(its()["last_day"]) else "form" if str(its()["stage"]) == March.PRACTICE else "week"
 	if not (its()["off_since"] as Dictionary).is_empty() and (its()["can_go"] as Dictionary).has(Zeb.WHO) and not bool(its()["late"]):
 		return "mend"
 	return ""
@@ -422,6 +423,9 @@ func mark(target: Dictionary) -> Dictionary:
 		FORM:
 			if _form != null and _form.visible:
 				return {"text": str(_words["mark_form"]), "at": _form.global_position + Vector3(0, 0.07, 0), "around": _game._steps._around(_form), "kind": "thing", "targets": [FORM]}
+		LETTER:
+			if _places.has(LETTER) and _places[LETTER].visible:
+				return {"text": str(_words["mark_letter"]), "at": _places[LETTER].global_position + Vector3(0, 0.07, 0), "around": _game._steps._around(_places[LETTER]), "kind": "thing", "targets": [LETTER]}
 		ZEB:
 			if _zeb_spot != null:
 				return {"text": str(_words["mark_zeb"]), "at": _zeb.global_position + Vector3(0, 1.42, 0), "kind": "thing", "targets": [ZEB]}
@@ -445,7 +449,7 @@ func _open_form() -> void:
 func _slips() -> Array:
 	var words: Dictionary = March.words("form")
 	if str(its()["stage"]) != March.PRACTICE:
-		return [{"who": March.PLAYER, "text": words["sign"], "means": ""}]
+		return [{"who": March.PLAYER, "text": words["sign" if not bool(its()["last_day"]) else "sign_last" if int(its()["signed"]) > 0 else "sign_all"], "means": ""}]
 	return (its()["can_sign"] as Array).map(func(who: String) -> Dictionary:
 		var is_me: bool = who == March.PLAYER
 		var with: Dictionary = {"who": _called()[who], "hours": int(March.value("hours_less")["form"])}

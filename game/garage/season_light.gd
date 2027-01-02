@@ -54,6 +54,12 @@ const LEAVES_GONE := 300.0   # the end of October
 
 ## How much light there is at ten on a winter morning: a grey sky, and no dusk left at its edge.
 const MORNING := 0.62
+## It is full day when the sun stands between these, in degrees over the edge, and dark when it is this far under it.
+const DAY_AT := Vector2(2.0, 10.0)
+const DARK_AT := Vector2(0.5, 7.5)
+## The window looks west. Before the sun has come round this far it doesn't shine in, in radians from south toward west.
+const SHINES_IN := Vector2(0.35, 0.75)
+const SUN_MOVES := 2.5  ## seconds, when some time has gone
 ## Where the town lies, in degrees, and the days between which the clocks are an hour ahead in 2008.
 const PLACE_NORTH := 60.6
 const PLACE_EAST := 17.0
@@ -129,6 +135,9 @@ var _candles: Array[Node3D] = []
 var _day: int = 0
 var _morning: bool = false  ## a day that begins at ten, and not when the others have gone home
 var _amount: float = 0.0
+var _hour: float = -1.0       ## what the clock was last set to, and what the light shows, which comes after it
+var _seen_hour: float = -1.0
+var _hour_tween: Tween
 var _tween: Tween
 var _night: float = 0.0
 var _up_late: bool = false  ## night outside, but somebody is awake in here and at the house
@@ -435,6 +444,15 @@ static func sun_at(day: int, hour: float) -> Vector2:
 	return Vector2(atan2(sin(turn), cos(turn) * sin(north) - tan(tilt) * cos(north)), rad_to_deg(height))
 
 
+## How much of a day there is outside at this hour, and how much of it has gone again after sunset. Both 0 to 1.
+static func daylight_at(day: int, hour: float) -> float:
+	return smoothstep(DAY_AT.x, DAY_AT.y, sun_at(day, hour).y)
+
+
+static func darkness_at(day: int, hour: float) -> float:
+	return smoothstep(DARK_AT.x, DARK_AT.y, -sun_at(day, hour).y)
+
+
 func set_day(day: int, seconds: float = 0.0) -> void:
 	_day = day
 	var wanted: float = _light_of(day)
@@ -458,6 +476,36 @@ func set_morning(on: bool) -> void:
 	if _tween != null:
 		_tween.kill()
 	_show(_light_of(_day))
+
+
+## The clock on the wall. Some work has been done, and the light has gone on meanwhile. Another evening is there at once.
+func set_clock(minutes: int) -> void:
+	var hour: float = minutes / 60.0
+	var was: float = _hour
+	if is_equal_approx(was, hour):
+		return
+	_hour = hour
+	if _hour_tween != null:
+		_hour_tween.kill()
+	if was < 0.0 or hour < was or hour - was > 3.0 or _still or not is_inside_tree():
+		_show_hour(hour)
+		_look_again()
+		return
+	_hour_tween = create_tween()
+	_hour_tween.tween_method(_show_hour, _seen_hour, hour, SUN_MOVES).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_hour_tween.tween_callback(_look_again)
+
+
+func _show_hour(hour: float) -> void:
+	_seen_hour = hour
+	_show(_amount)
+
+
+## What `amount` of the year's light is at this hour: day while the sun is up, and after it the blue dusk of a January afternoon.
+func _by_the_clock(amount: float) -> float:
+	if _seen_hour < 0.0 or _morning:
+		return amount
+	return maxf(amount, MORNING * daylight_at(_day, _seen_hour)) * (1.0 - darkness_at(_day, _seen_hour))
 
 
 func _light_of(day: int) -> float:
@@ -748,6 +796,9 @@ func _show(amount: float) -> void:
 		return
 	if _sky == null:
 		return
+	# What grows and melts goes by the calendar. The light goes by the clock as well.
+	var in_year: float = minf(amount, amount_for(_day))
+	amount = _by_the_clock(amount)
 	# The horizon warms first, as it does when the sun is close under the edge.
 	var glow: float = clampf(1.0 - absf(amount - 0.3) / 0.3, 0.0, 1.0)
 	var horizon: Color = DARK_HORIZON.lerp(BRIGHT_HORIZON, amount).lerp(DUSK_HORIZON, glow * 0.45)
@@ -768,15 +819,17 @@ func _show(amount: float) -> void:
 		# Nobody sees green in the dark.
 		_ground.albedo_color = _ground.albedo_color.lerp(NIGHT_GRASS, _night * _lies.z)
 	if _sill_snow != null:
-		_sill_snow.visible = _lies.y < 0.5 if is_late(_day) else amount < 0.4
+		_sill_snow.visible = _lies.y < 0.5 if is_late(_day) else in_year < 0.4
 	# It should have come down on the thirteenth, and does when January is over.
 	for candle: Node3D in _candles:
 		candle.visible = _day <= LAST_CANDLE_DAY
 	if _glass != null:
-		_glass.set_shader_parameter("amount", _frost(_day, amount))
+		_glass.set_shader_parameter("amount", _frost(_day, in_year))
 	if _sun != null:
 		_sun.light_color = DARK_SUN.lerp(BRIGHT_SUN, clampf(amount * 1.6, 0.0, 1.0))
 		_sun.light_energy = lerpf(0.32, 2.2, amount * amount)
+		if _seen_hour >= 0.0:
+			_sun.light_energy *= smoothstep(SHINES_IN.x, SHINES_IN.y, sun_at(_day, _seen_hour).x)
 		# It climbs from just over the roofs in the west, and this far north it never gets high.
 		var height: float = lerpf(2.7, 5.0, amount)
 		_sun.look_at_from_position(Vector3(-8.0, 1.4 + height, lerpf(0.5, -3.4, amount)), Vector3(-1.8, 1.4, -1.4), Vector3.UP)
@@ -807,14 +860,14 @@ func _show(amount: float) -> void:
 		_sun.light_energy *= 1.0 - _night
 		_sun.visible = _night < 0.999 and not _morning
 	_environment.ambient_light_energy = _ambient
-	_show_outside(amount)
+	_show_outside(amount, in_year)
 	_show_lamps()
 
 
-func _show_outside(amount: float) -> void:
+func _show_outside(amount: float, in_year: float) -> void:
 	# The heaps by the drive last longest. They sink into the lawn, and by the middle of May they
 	# are gone.
-	var sunk: float = smoothstep(0.62, 0.90, amount) if has_heaps(_day) else 1.0
+	var sunk: float = smoothstep(0.62, 0.90, in_year) if has_heaps(_day) else 1.0
 	if _heaps != null:
 		_heaps.position.y = -0.70 * sunk
 		_heaps.visible = sunk < 0.99

@@ -278,7 +278,7 @@ static func snapshot(firm: Firm) -> Dictionary:
 	var its: Dictionary = Bill.of(firm)
 	var texts: Dictionary = Bill.words()["bag"]
 	var out: Dictionary = {"next": next(firm), "front": "", "left": order(firm).filter(func(id: String) -> bool: return not _is_out(its, id)).size(), "in_hand": in_hand(firm), "letters": {},
-			"week": week(firm), "slip": str(texts["slip"]).format({"sum": SchoolWork.kr(week(firm))}), "cash": cash(firm), "lines": lines(firm), "say": {}, "his_next": is_his(firm, next(firm)),
+			"week": week(firm), "slip": str(texts["slip"]).format({"sum": SchoolWork.kr(week(firm))}), "cash": cash(firm), "so_far": so_far(firm), "lines": lines(firm), "say": {}, "his_next": is_his(firm, next(firm)),
 			"can_invoice": bool(its["pad"]) and int(its["invoice"]) == 0 and not bool(its["hat"]), "pad_lines": texts["pad"]["lines"] if bool(its["pad"]) else []}
 	if str(out["next"]) != "":
 		out["front"] = front(firm, str(out["next"]))
@@ -289,6 +289,17 @@ static func snapshot(firm: Firm) -> Dictionary:
 	for line: String in out["lines"]:
 		out["say"][line] = Bill.fill(firm, str((texts["owes"][line] if OWES.has(line) else texts[line])["say"]))
 	return out
+
+
+## What is in this week's pile, beside what there is for it. What the hospital pays is not there yet, and that is said with its day.
+static func so_far(firm: Firm) -> String:
+	var texts: Dictionary = Bill.words()["bag"]["room"]
+	var with: Dictionary = {"week": SchoolWork.kr(week(firm)), "cash": SchoolWork.kr(cash(firm))}
+	if not helps(firm):
+		return str(texts["so_far"]).format(with)
+	with.merge({"now": SchoolWork.kr(cash(firm) - invoice_sum()), "more": SchoolWork.kr(invoice_sum()), "more_on": GameDate.short_text(paid_on(firm))})
+	var out: String = str(texts["so_far_more"]).format(with)
+	return out if week(firm) <= cash(firm) - invoice_sum() else out + " " + str(texts["so_far_then"])
 
 
 static func front(firm: Firm, id: String) -> String:

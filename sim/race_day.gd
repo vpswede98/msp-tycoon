@@ -227,7 +227,7 @@ static func waiting(firm: Firm) -> Array[Dictionary]:
 			var out: Array[Dictionary] = []
 			var last: int = _last_evening(firm)
 			if cable_source(firm) == "" and last > firm.day:
-				out.append({"day": last, "text": str(texts["order"]), "told": true})
+				out.append({"day": last, "text": str(texts["order"]), "mark": str(texts["mark_order"]), "told": true})
 			if firm.day < its.day:
 				out.append({"day": its.day, "text": str(texts["race"]), "told": true})
 			return out
@@ -438,6 +438,12 @@ static func _ring_ports(sim: NetworkSim) -> Array:
 			if not out.has(port):
 				out.append(port)
 	return out
+
+
+## "the clock has stopped and the big screen shows nothing new", for whoever saw a car go over a cable.
+static func gone_text(now: Dictionary) -> String:
+	var texts: Dictionary = words()["gone"]
+	return GuideAuction._together(Array(WORKS).filter(func(one: String) -> bool: return not bool(now.get(one, true))).map(func(one: String) -> String: return str(texts[one])))
 
 
 ## "the clock at the finish line and the card machine", for whoever wants to begin and cannot.

@@ -92,6 +92,14 @@ static func look_round(room: Node) -> void:
 	laid_out += 1
 
 
+## Back to the garage, and into another game: what belongs to the place somebody was in last is gone. It is kept here and not in the scene, so it outlives the game.
+static func in_garage(garage: Node) -> void:
+	surfaces.assign(garage.get_meta("cable_surfaces", []) as Array)
+	holes.clear()
+	gates.clear()
+	forget_things()
+
+
 ## Nothing stands anywhere: for a place without any of this.
 static func forget_things() -> void:
 	set_cases([])

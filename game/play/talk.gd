@@ -230,7 +230,8 @@ func _say_step() -> void:
 		# It is he who calls, so there is nobody in the garage to say it.
 		_game._step_said = ""
 		_game._explained = ""
-		_hud.say(_step_line("say"), 7.0)
+		if _step_line("say") != "":
+			_hud.say(_step_line("say"), 7.0)
 		return
 	var line: String = _step_line("say")
 	if _game._places.play() != null and _game._step_said != "" and _hud.spoken_text() == _game._step_said:
@@ -382,7 +383,7 @@ func _note_care_remark() -> void:
 
 ## The mail that has come and waits to be read, in chapter 2, or {}.
 func _waiting_mail() -> Dictionary:
-	return FirmMail.waiting(_game._mail._inbox()) if GuideSites.owns(_game._guide_step) and GuideSites.has_mail_here(_state) else {}
+	return FirmMail.waiting(_game._mail._inbox(), int(_state["firm"]["day"])) if GuideSites.owns(_game._guide_step) and GuideSites.has_mail_here(_state) else {}
 
 
 ## The first name of whoever wrote it.
@@ -398,7 +399,7 @@ func _step_line(key: String) -> String:
 		key = "unread"
 	var line: String = _lines().step(_game._guide_step, key)
 	if line.contains("{mail_from}"):
-		line = line.format({"mail_from": sender_of(FirmMail.waiting(_game._mail._inbox()))})
+		line = line.format({"mail_from": sender_of(FirmMail.waiting(_game._mail._inbox(), int(_state["firm"]["day"])))})
 	if not GuideSites.owns(_game._guide_step) and bool((_state["devices"].get(OutWork.OFFICE_ROUTER, {}) as Dictionary).get("present", false)):
 		line = line.replace(" the new router", " the router")  # the newest one stands in the office now
 	return line

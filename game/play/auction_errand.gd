@@ -50,6 +50,7 @@ func on_state() -> void:
 		return
 	if str(_state["place"]["at"]) != Auction.SITE:  # it stays light in here until the picture is another one
 		_game._season.call("set_morning", _is_that_morning() or RoofThings.is_light(_firm()) or _game._places.race.is_morning())
+		_game._season.call("set_clock", int(_firm()["clock"]))
 	var there: bool = _lies_there()
 	if there and _paper == null:
 		_lay_out()

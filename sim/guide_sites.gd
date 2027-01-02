@@ -457,7 +457,19 @@ static func has_calendar(state: Dictionary) -> bool:
 static func is_at_the_bench(state: Dictionary) -> bool:
 	var there: Dictionary = seen_from_garage(state)
 	var next: String = Guide.step(there)
-	return not Guide.is_idle(next) and not next in ["box_here"] and not AT_ANY_DESK.has(next) and str(Guide.targets(there).get("kind", "")) != "map"
+	return not Guide.is_idle(next) and not next in ["box_here"] and not AT_ANY_DESK.has(next) and str(Guide.targets(there).get("kind", "")) != "map" and not _can_be_done_at_office(state, next)
+
+
+## The same step is there for whoever stands in the office, and nothing of it is anywhere else. Somebody who calls about the homes is answered on the phone that is
+## in the player's hand, and what follows is done with the papers on our desk.
+static func _can_be_done_at_office(state: Dictionary, step_id: String) -> bool:
+	var office: Dictionary = state["firm"]["office"]
+	if str(office["state"]) in ["none", "offered"] or str(office["desk"]) == "":
+		return false
+	var here: Dictionary = state.duplicate()
+	here["place"] = (state["place"] as Dictionary).duplicate()
+	here["place"]["at"] = OutWork.OFFICE
+	return Guide.step(here) == step_id and str(Guide.targets(here).get("kind", "")) != "map"
 
 
 ## What the card would ask for in the garage, for somebody who is somewhere else with nothing to do there. "" when

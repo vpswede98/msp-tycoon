@@ -31,6 +31,7 @@ var _signature: String = ""
 var _marks: Array[Node3D] = []
 var _clock: float = 0.0
 var _hand: FontVariation
+const IN_FRONT := 5.0  ## metres: no tag is drawn further off. It is as large from anywhere, and fog lies over what is far away
 const APART := 8.0  ## pixels between two tags
 ## The part of the screen the task card covers.
 var keep_off: Rect2 = Rect2()
@@ -250,6 +251,19 @@ func _place() -> void:
 	_say_the_way_once()
 	_keep_apart()
 	_place_dots()
+	_out_of_the_fog()
+
+
+## The same place in the picture, and near.
+func _out_of_the_fog() -> void:
+	var camera: Camera3D = get_viewport().get_camera_3d()
+	if camera == null:
+		return
+	for holder: Node3D in _marks:
+		var tag: Node3D = _shown(holder)
+		var away: float = -(camera.global_transform.affine_inverse() * tag.global_position).z
+		if away > IN_FRONT:
+			tag.global_position = camera.global_position + (tag.global_position - camera.global_position) * (IN_FRONT / away)
 
 
 ## Two sockets on the same computer in the next room are one way to go: only the first of the tags says so.

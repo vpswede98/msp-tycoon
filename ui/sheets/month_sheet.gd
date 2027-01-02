@@ -13,9 +13,9 @@ const Book := preload("res://ui/sheets/cashbook_sheet.gd")
 
 const ROW_HEIGHT := 34.0
 const ROWS_SHOWN := 16
-## The sheet's own margins and the scroll bar, and the smallest a long line is written.
+const PAGE_WIDTH := 980.0
+## The sheet's own margins and the scroll bar.
 const MARGINS := 84.0
-const LEAST_LETTERS := 16
 ## Number, what, in, out. The second one takes what is left.
 const COLUMNS: PackedFloat32Array = [56.0, 0.0, 112.0, 112.0]
 
@@ -38,7 +38,7 @@ var _go_on: Button
 
 func _init() -> void:
 	super()
-	sheet_size = Vector2(860, 400)
+	sheet_size = Vector2(PAGE_WIDTH, 400)
 	_title.theme_type_variation = "Hand"
 
 	var page := VBoxContainer.new()
@@ -186,7 +186,7 @@ func _fill_ledger(month: Dictionary) -> void:
 			_ledger.add_child(_row(PackedStringArray(["", _word(part[0]), "", ""]), "Small"))
 		for line: Dictionary in part[1]:
 			number += 1
-			_ledger.add_child(_money_row(str(number), line))
+			_add_money(str(number), line)
 	var sum_in: int = int(month.get("in", 0))
 	var sum_out: int = int(month.get("out", 0))
 	var sum: Control = _row(PackedStringArray(["", _word("sum"), Paper.number(sum_in), Paper.number(sum_out)]), "HandSmall", true)
@@ -202,7 +202,7 @@ func _fill_ledger(month: Dictionary) -> void:
 			_ledger.add_child(_row(PackedStringArray(["", _word("once_both" if part[0] == "once" and jobs > 0 else part[0]), "", ""]), "Small"))
 			for line: Dictionary in part[1]:
 				number += 1
-				_ledger.add_child(_money_row(str(number), line))
+				_add_money(str(number), line)
 	# What was bought or paid once is not in the sum, and that is said beside it.
 	var rest: int = all_out - sum_out
 	var said: String = ("once_line_both" if rest > 0 else "once_line_in") if jobs > 0 else "once_line" if rest > 0 else ""
@@ -216,11 +216,16 @@ func _fill_ledger(month: Dictionary) -> void:
 	_scroll.scroll_vertical = 0
 
 
-func _money_row(number: String, line: Dictionary) -> Control:
+## A line that is too long goes on under itself, as in the book, and the sum stands where the writing ends.
+func _add_money(number: String, line: Dictionary) -> void:
 	var amount: int = int(line.get("amount", 0))
 	# What was free this month is written down all the same, with a nought.
 	var out: String = Paper.number(-amount) if amount < 0 or (amount == 0 and str(line.get("kind", "out")) != "in") else ""
-	return _row(PackedStringArray([number, str(line.get("text", "")), Paper.number(amount) if amount > 0 else "", out]), "HandSmall")
+	var wide: float = minf(sheet_size.x, size.x - 40.0) if size.x > 0.0 else sheet_size.x
+	var rows: PackedStringArray = Book.rows_of(str(line.get("text", "")), wide - MARGINS - COLUMNS[0] - COLUMNS[2] - COLUMNS[3] - 18.0 * 4.0)
+	for index: int in rows.size():
+		var is_last: bool = index == rows.size() - 1
+		_ledger.add_child(_row(PackedStringArray([number if index == 0 else "", rows[index], Paper.number(amount) if amount > 0 and is_last else "", out if is_last else ""]), "HandSmall"))
 
 
 func _row(cells: PackedStringArray, variation: String, summed: bool = false) -> Control:
@@ -233,15 +238,7 @@ func _row(cells: PackedStringArray, variation: String, summed: bool = false) -> 
 		cell.theme_type_variation = variation
 		if variation == "HandSmall":
 			cell.add_theme_color_override("font_color", Paper.PENCIL if index == 0 else Paper.MARKER_BLACK)
-			if index == 1:
-				# A long line is written smaller, as one does, and not cut off.
-				var letters: int = Paper.SIZE_HAND_SMALL
-				var room: float = sheet_size.x - MARGINS - COLUMNS[0] - COLUMNS[2] - COLUMNS[3] - 18.0 * 4.0
-				while letters > LEAST_LETTERS and Paper.hand_font().get_string_size(cell.text, HORIZONTAL_ALIGNMENT_LEFT, -1, letters).x > room:
-					letters -= 1
-				cell.add_theme_font_size_override("font_size", letters)
 		cell.clip_text = true
-		cell.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		cell.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 		cell.size_flags_vertical = Control.SIZE_FILL
 		cell.mouse_filter = Control.MOUSE_FILTER_IGNORE

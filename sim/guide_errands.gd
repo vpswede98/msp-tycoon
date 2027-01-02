@@ -325,7 +325,10 @@ static func _open(state: Dictionary) -> Array:
 
 
 static func _called(one: Dictionary) -> Dictionary:
-	return Errands.info(str(one["id"]))["called"]
+	var called: Dictionary = (Errands.info(str(one["id"]))["called"] as Dictionary).duplicate()
+	if not called.has("short"):
+		called["short"] = called["name"]
+	return called
 
 
 ## What the papers say about waiting: "say" while there is time today, "stay" when the day is full. Then the one somebody else does before

@@ -10,7 +10,8 @@ const ROAD := "race_road"
 const CRUSHED := "race_crushed"
 const LOOSE := "race_loose"
 const OURS := Color("26272a")
-const BENGANS := Color("1a1b1d")
+## The one that Zeb laid over to the kiosk is his own, and can be told from the black ones.
+const ZEBS := Color("a9aca6")
 const PATCH := Color("5b7f9e")
 const GAP := 0.10                ## metres that are missing where it was driven over
 ## The first ramp is Rolf's, and it is there from the morning.
@@ -26,6 +27,10 @@ var _p: PlacePlay
 var _nodes: Dictionary[int, Node3D] = {}
 var _was: Dictionary[int, String] = {}
 var _ramps: Array[Node3D] = []
+
+
+static func colour_of(one: Dictionary) -> Color:
+	return PATCH if str(one["by"]) == "patch" else OURS if str(one["by"]) == RaceRoads.YOU else ZEBS
 
 
 static func coat(colour: Color, mud: float, thick: float = RaceWays.RADIUS) -> ShaderMaterial:
@@ -201,16 +206,20 @@ func _draw(one: Dictionary, held: String) -> void:
 	# The end that somebody has begun to roll up from is on the drum.
 	var cut: Array = begun.get(id, [])
 	var on_drum: String = "" if cut.is_empty() else "a" if bool(cut[0]) else "b"
-	if str(one["a"]) != "" and on_drum != "a":
+	if str(one["a"]) != "" and on_drum != "a" and not (is_within_one(one) and cut.is_empty()):
 		line.append_array(ways.down(_mouth(str(one["a"])), str(one["from"]), its_lanes[0]))
-	line.append_array(ways.laid(points) if cut.is_empty() else ways.laid(ways.rest_of(points, cut[0], cut[1]), float(cut[1]) if on_drum == "a" else 0.0))
-	if str(one["b"]) != "" and on_drum != "b":
+	var is_within: bool = is_within_one(one) and cut.is_empty()
+	if is_within:
+		line = ways.within(_mouth(str(one["a"])), _mouth(str(one["b"])), str(one["from"]))
+	else:
+		line.append_array(ways.laid(points) if cut.is_empty() else ways.laid(ways.rest_of(points, cut[0], cut[1]), float(cut[1]) if on_drum == "a" else 0.0))
+	if str(one["b"]) != "" and on_drum != "b" and not is_within:
 		var other: PackedVector3Array = ways.down(_mouth(str(one["b"])), str(one["to"]), its_lanes[1])
 		other.reverse()
 		line.append_array(other)
 	lines[id] = line
 	var thick: float = CableView.RADIUS if is_patch else RaceWays.RADIUS
-	var skin: ShaderMaterial = coat(PATCH if is_patch else OURS if str(one["by"]) == RaceRoads.YOU else BENGANS, 0.05 if is_patch else 0.45 if str(one["by"]) == RaceRoads.YOU else 0.12, thick)
+	var skin: ShaderMaterial = coat(colour_of(one), 0.05 if is_patch else 0.45 if str(one["by"]) == RaceRoads.YOU else 0.12, thick)
 	if bool(one["broken"]):
 		_draw_broken(node, one, points, line, skin, thick)
 	else:
@@ -234,10 +243,38 @@ func _draw(one: Dictionary, held: String) -> void:
 	spot.priority = 3
 	node.add_child(spot)
 	var along := PackedVector3Array()
-	for i: int in range(0, line.size(), 3):
-		along.append(line[i])
-	along.append(line[-1])
+	# What goes up to a port is a part of the box it goes to. Only what lies on the field is pointed at as a cable.
+	var lies: PackedVector3Array = line.slice(4, maxi(6, line.size() - 4)) if is_within else ways.laid(points)
+	for i: int in range(0, lies.size(), 3):
+		along.append(lies[i])
+	along.append(lies[-1])
 	spot.along = along
+
+
+## Both plugs sit in things at the same place. Then it never goes out on the grass.
+static func is_within_one(one: Dictionary) -> bool:
+	return str(one["from"]) == str(one["to"]) and str(one["a"]) != "" and str(one["b"]) != "" and not bool(one["broken"])
+
+
+## Where one of its ends is seen: on the grass, or on the table it lies on.
+func seen_at(id: int, at: Vector2) -> Vector3:
+	if is_within_one(road(id)) and lines.has(id):
+		@warning_ignore("integer_division")
+		return lines[id][lines[id].size() / 2]
+	return ways.on_ground(at)
+
+
+## The first bit of it, from the plug at that end on.
+func from_plug(id: int, end: String) -> PackedVector3Array:
+	var line: PackedVector3Array = lines.get(id, PackedVector3Array())
+	var out := PackedVector3Array()
+	var gone: float = 0.0
+	for i: int in line.size():
+		out.append(line[i if end == "a" else line.size() - 1 - i])
+		gone += out[-1].distance_to(out[-2]) if out.size() > 1 else 0.0
+		if gone > Interactable.CABLE_LONG:
+			break
+	return out
 
 
 func _tube(node: Node3D, line: PackedVector3Array, skin: Material, thick: float) -> MeshInstance3D:

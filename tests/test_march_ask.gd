@@ -33,6 +33,11 @@ func test_every_question_is_true() -> void:
 			kinds["%s/%s" % [asked["kind"], line]] = true
 			var label: String = "%s at %s" % [JSON.stringify(paper), site]
 			if str(asked["kind"]) == MarchPaper.WHY:
+				# At Lindvreten the switch has no settings. Line 3 is about a switch, and the visitors' cable goes in the router.
+				var in_router: bool = sim.device_of(sim.peer_of(Standard.thing(sim, site, "air") + "/lan1")) == Standard.thing(sim, site, "box")
+				var plain: bool = not in_router and not sim.dev(Standard.thing(sim, site, "switch")).managed
+				if line == "visitors" and str(asked["says"]) != ("why_moved" if in_router else "why_plain" if plain else "why"):
+					check(false, "%s: whether the cable is where the line says" % label)
 				for other: String in Standard.LINES:
 					if not MarchPaper.holds(sim, site, other, str(paper[other])):
 						check(false, "%s: %s does not hold, and he asks about something else" % [label, other])
@@ -55,6 +60,13 @@ func test_every_question_is_true() -> void:
 			var there: String = str((asked["values"] as Dictionary).get("there", ""))
 			if there.contains("192.168.") and not _numbers_there(sim, site).has(there):
 				check(false, "%s: nothing there has %s" % [label, there])
+	var right: Dictionary = {"outside": "look", "inside": "look", "visitors": "look", "apart": "same", "alarm": "look", "lift": "look"}
+	equal(str(MarchPaper.question(sim, THREE, right)["says"]), "why_plain", "the old switch at Lindvreten, before anybody has been there")
+	does(h, UseStandardCommand.new(THREE, Standard.SELF))
+	pull(h, "hc_air/lan1")
+	does(h, ConnectCableCommand.new("hc_air/lan1", "hc_box/lan2"))
+	var moved: Dictionary = MarchPaper.question(sim, THREE, right)
+	equal([moved["says"], moved["values"].get("port", "")], ["why_moved", "LAN 2"], "and when the cable is in the router")
 	check(kinds.size() >= 8, "there are many questions: %s" % [kinds.keys()])
 
 

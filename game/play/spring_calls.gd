@@ -181,7 +181,8 @@ func _call(who: String) -> void:
 	if who == Customers.TOMAS:
 		_sounds.play("drill", -19.0)     # he puts it down to answer
 	var voice: String = VOICES.get(who, who) if who != MarchTalk.OURS else str(its()["march"]["finder"])
-	_game._places.talks.begin_lines("call_" + voice, null, _name(who), voice, opening, func() -> Array[Dictionary]: return _choices(who), true)
+	_game._places.talks.begin_lines("call_" + voice, null, _name(who), voice, opening, func() -> Array[Dictionary]: return _choices(who), true,
+			str(TalkSheet.Loose.page_words("talk")["put_away"]) if voice == "" else "")     # he only writes
 	_game._save()
 
 
@@ -213,6 +214,8 @@ func _choices(who: String) -> Array[Dictionary]:
 func _on_talk_ended(_was: String) -> void:
 	if _who == "":
 		return
+	# The race can take a Saturday that was agreed for something else. Jocke hears that.
+	var jocke: String = str(_game._places.talks.answer.get("jocke", "")) if _who == Customers.MICKE else ""
 	_who = ""
 	_game._on_phone = false      # ErrandPlay lets it be heard that it is put down
 	_game._line_ready_at = maxf(_game._line_ready_at, _now() + 0.8)
@@ -222,3 +225,4 @@ func _on_talk_ended(_was: String) -> void:
 	elif _game._places.play() is OfficePlay:
 		(_game._places.play() as OfficePlay).lamp._show_phone()
 	_game._steps._refresh_guide()
+	_game._talk._say_first(jocke)

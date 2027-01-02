@@ -306,7 +306,7 @@ func _ready() -> void:
 	_trace_paper = get_node("Firm/TracePaper") as Node3D
 	_clipboard = get_node("Firm/Clipboard") as Node3D
 	_trace_paper.visible = false
-	CableMath.surfaces.assign(get_meta("cable_surfaces", []) as Array)
+	CableMath.in_garage(self)
 
 	for node: Node in get_tree().get_nodes_in_group("device"):
 		var device := node as DeviceView
@@ -884,6 +884,8 @@ func _look_target(further: float = 0.0) -> Interactable:
 	# A free socket behind a plug or its cable cannot be seen, and is not what is meant. The one the step is about is always meant.
 	if plugged != null and best != null and best.kind == "port" and not _wanted_ports.has(best.target) and int(_port_info(best.target).get("cable_id", -1)) == -1:
 		best = plugged
+	if _places.play() != null and _places.play().means_a_socket(best, origin, direction):
+		return _places.play().free_socket(origin, direction, further)
 	if best != null and PEOPLE.has(best.kind):
 		var asked_for: Interactable = _asked_for_beside(origin, direction, further)
 		if asked_for != null:
@@ -940,7 +942,9 @@ func _is_beside_its_socket(port: Interactable) -> bool:
 ## The first bit of the cable that sits in this socket, from the plug on.
 func _cable_out_of(port_id: String) -> PackedVector3Array:
 	var view: CableView = _cables.get(int(_port_info(port_id).get("cable_id", -1)))
-	return view.from_plug(0 if view.port_a == port_id else 1, Interactable.CABLE_LONG) if view != null else PackedVector3Array()
+	if view == null:
+		return _places.play().cable_out_of(port_id) if _places.play() != null else PackedVector3Array()
+	return view.from_plug(0 if view.port_a == port_id else 1, Interactable.CABLE_LONG)
 
 
 ## The free socket nearest to where the player looks, or null when none is near enough.
@@ -1523,7 +1527,8 @@ func _use(target: Interactable) -> void:
 		_places.play().use(target)
 		return
 	if target.kind == "port":
-		_hands._click_port(target.target)
+		if not _places.race.use(target):       # one of them is only looked at, when Jocke has asked for it
+			_hands._click_port(target.target)
 		return
 	if _gives_it_to(target):
 		_hands._give_cable_away()

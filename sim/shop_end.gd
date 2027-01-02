@@ -301,6 +301,6 @@ static func money(firm: Firm) -> Array[Dictionary]:
 		return out
 	ShopDay.of(firm)["billed"] = firm.day
 	var once: int = int(SpringJob.value("shop")["once"])
-	firm._write(once, str(ShopDay.words("book")), Firm.ONCE)
+	firm._write(once, str(ShopDay.words("book")), Firm.ONCE, str((Staff.file()["book"] as Dictionary)["work"]))
 	out.append({"type": "shop_paid", "day": firm.day, "amount": once})
 	return out

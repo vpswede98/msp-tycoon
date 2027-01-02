@@ -21,6 +21,10 @@ func its() -> Dictionary:
 	return _firm().get("race", {}) as Dictionary
 
 
+static func metres(count: int) -> String:
+	return "1 metre" if count == 1 else "%d metres" % count
+
+
 static func say(key: String, values: Dictionary = {}) -> String:
 	var found: Variant = RaceDay.words()["play"]
 	for part: String in key.split("."):

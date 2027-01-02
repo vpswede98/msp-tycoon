@@ -107,6 +107,8 @@ func _answer(picture: String = "") -> void:
 	await _call_up(who, at_desk(0.3, 0, 0.80))
 	await wait(0.6)
 	print("        %s: %s" % [who, await hear_out()])
+	if who == "lindvreten":
+		check("a text message is put away, not hung up", talk()._leave.text == "Put the phone away", talk()._leave.text)
 	if picture != "":
 		await snap(picture)
 	if talk().is_open:
@@ -255,6 +257,30 @@ func _part_noon() -> void:
 	await snap("wall")
 	await _saved_here()
 	_where_we_are("after a load")
+
+
+## Friday 20 March: Zeb's last day of the three weeks, with the weeks that nobody has signed.
+func _part_last() -> void:
+	var h: GameHost = _second(_after_february("malin"))
+	_case.call("roll", h, "all", h.get_state()["firm"]["spring"]["march"]["sites"])
+	h._sim.firm.spring.phone = {}
+	while h._sim.firm.day < GameDate.day_of(2009, 3, 20):
+		h.submit(EndDayCommand.new(h._sim.firm.day + 1))
+	_case.call("at_our_desk", h)
+	await _begin(h)
+	_where_we_are("the last Friday")
+	await look(at_desk(0.2, 0, 1.2), at_desk(-1.16, 0.95, 0.47))
+	await wait(0.5)
+	await snap("zeb")
+	await _click_thing("thing", "march_form", at_desk(0.5, 0, 0.8), "Read Zeb")
+	await wait(0.6)
+	await snap("form")
+	await mouse(centre_of(march().form_sheet.buttons["player"] as Control))
+	await wait(0.6)
+	await snap("form_signed")
+	await wait(1.4)
+	check("all the weeks are signed", int(its()["signed"]) == March.ALL_SIGNED, str(its()["signed"]))
+	_where_we_are("they are signed")
 
 
 func _part_early() -> void:

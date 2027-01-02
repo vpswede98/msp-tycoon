@@ -22,7 +22,7 @@ func _init(its_words: Dictionary, services: Array) -> void:
 	_words = its_words
 	name = "Serve"
 	visible = false
-	custom_minimum_size.x = 420.0
+	custom_minimum_size.x = 480.0
 	_line = Slip.words("", "Small")
 	body.add_child(_line)
 	_list = VBoxContainer.new()

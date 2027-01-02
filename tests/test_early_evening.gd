@@ -51,7 +51,7 @@ func test_where_the_evening_begins() -> void:
 			does(h, GoCommand.new("office"))
 		var reply: Dictionary = does(h, EndDayCommand.new())
 		if place_of(h) == "garage":
-			check(_card(h, reply).slice(1, 3).any(func(line: String) -> bool: return line.contains("in the garage tonight")), "near the top: " + str(_card(h, reply)))
+			check(_card(h, reply).slice(1, 3).any(func(line: String) -> bool: return line.contains("You start in the garage today")), "near the top: " + str(_card(h, reply)))
 			OutWork.forced = -1
 			return
 	check(false, "the month's page calls to the garage")

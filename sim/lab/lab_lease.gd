@@ -41,6 +41,7 @@ static func held(sim: LabSim, device: NetworkSim.SimDevice) -> Dictionary:
 static func go_on(sim: LabSim, device: NetworkSim.SimDevice, port: NetworkSim.SimPort, its: Dictionary, found: Dictionary) -> void:
 	var offered: Array = [port.ip, port.mask, device.gateway, device.dns]
 	var giver: NetworkSim.SimDevice = sim.dev(its["by"]) if sim.has_device(its["by"]) else null
+	its["now"] = offered[3] if port.ip >= 0 else its["dns"]  # the name server it would be told of
 	if offered == [its["ip"], its["mask"], its["gateway"], its["dns"]]:
 		sim._kept.erase(device.id)
 		its["by"] = (found["router"] as NetworkSim.SimDevice).id

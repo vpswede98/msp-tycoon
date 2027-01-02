@@ -28,7 +28,7 @@ func play_days(from: GameHost) -> void:
 		var step: String = _settle()
 		if int(firm(h)["day"]) >= last or _is_at_the_end() or (only_to_the_end and Guide.is_idle(step) and bool(firm(h)["rest"]["over"])):
 			break
-		if Guide.is_idle(step) or step in ["box_here", "month_page"]:
+		if _is_free(step) or step in ["box_here", "month_page"]:
 			if GuideSites.is_away(h.get_state()):
 				_go("garage")
 			else:
@@ -56,7 +56,7 @@ func _go_home() -> bool:
 	# An evening is empty when nothing is asked of the player and nobody has written.
 	var written: bool = types(reply).any(func(type: String) -> bool: return DayCard.MAILS.has(type) or type.begins_with("asked_") or type in ["zeb_mail", "zeb_lost"])
 	homes.append({"day": int(before["firm"]["day"]), "step": Guide.step(before), "button": int(rest["day"]), "known": bool(rest["known"]), "to": int(now["firm"]["day"]),
-			"comes": types(reply), "now": step, "empty": Guide.is_idle(step) and not written, "over": bool(rest.get("over", false)), "why": str(rest.get("why", "")),
+			"comes": types(reply), "now": step, "empty": _is_free(step) and not written, "over": bool(rest.get("over", false)), "why": str(rest.get("why", "")),
 			"ending": tells_the_ending(now)})
 	reply["days"] = int(now["firm"]["day"]) - int(before["firm"]["day"])
 	_begin(reply)

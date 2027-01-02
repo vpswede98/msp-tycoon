@@ -17,20 +17,6 @@ func said(h: GameHost, part: String) -> bool:
 	return (day(h)["says"] as Array).any(func(one: Dictionary) -> bool: return str(one["text"]).contains(part))
 
 
-## The morning until everything can be copied: whoever is with us makes the machines while the player copies to the disk.
-func copied(h: GameHost) -> void:
-	does(h, ShopDriveCommand.new("table"))
-	works(h, "machines", "ours", "server")
-	works(h, "out")
-	until_free(h)
-	works(h, "ways", "ours")
-	until_free(h)
-	works(h, "fetch", "ours")
-	until_free(h)
-	works(h, "in", "ours")
-	until_free(h)
-
-
 func test_the_day_comes() -> void:
 	var h: GameHost = shop()
 	equal(firm(h)["date"]["text"], "Wednesday 28 January", "five working days after the envelopes")
@@ -447,3 +433,31 @@ func test_the_guide_always_has_something_to_say() -> void:
 					break
 				seen[left.pop_front()["id"]] = true
 			check(seen.size() >= 4, "more than one fault was seen: %s" % str(seen.keys()))
+
+
+## What is left there is said the same evening, with the day we are expected again. Then the card names both ways to do it.
+func test_what_is_left_is_said_the_same_evening() -> void:
+	var isp: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/isp.json")) as Dictionary
+	for touched: bool in [false, true]:
+		var h: GameHost = shop()
+		if touched:
+			copied(h)
+			keeps(h, 60)
+			works(h, "wait", "you", "quarter")
+			works(h, "open", "ours")
+			name_all(h)
+		else:
+			does(h, ShopDriveCommand.new("table"))
+		works(h, "five")
+		equal(day(h)["stage"], "waiting", "there is more to do")
+		var said: String = SiteLines.step(h.get_state(), isp, "quiet_garage", "say")
+		check(said.contains("Sixten Lagerlund expects you tomorrow at ten") and not said.contains("{"), said)
+		equal(said.contains("orders"), touched, said)
+		same(reloaded(h).get_state(), h.get_state(), "saved that evening")
+		var reply: Dictionary = does(h, EndDayCommand.new())
+		check(GuideSpring.meanwhile(h.get_state()) == "", "and not the day after")
+		var card: String = "\n".join(DayCard.lines(h.get_state(), reply, JSON.parse_string(FileAccess.get_file_as_string("res://data/days.json")) as Dictionary, JSON.parse_string(FileAccess.get_file_as_string("res://data/letters.json")) as Dictionary))
+		check(card.contains("expecting you at ten") and card.contains("You can also call him"), card)
+		var where: String = SiteLines.step(h.get_state(), isp, Guide.step(h.get_state()), "where")
+		if touched:
+			check(where.contains("phone") and where.contains("drive"), where)

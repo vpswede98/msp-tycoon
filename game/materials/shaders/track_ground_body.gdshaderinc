@@ -128,6 +128,10 @@ void fragment() {
 			// The blocks of a tyre, where one has gone last and nobody after
 			float lane = across + 0.35 * sin(along * 0.11);
 			float in_lane = 1.0 - smoothstep(0.085, 0.115, abs(abs(lane) - 0.72));
+#ifdef PIPE
+			// Nobody has driven down in the ditch. Only the crossing over the pipe has their tracks.
+			in_lane *= smoothstep(0.38, 0.55, wpos.y - min(pipe_a.y, pipe_b.y));
+#endif
 			float blocks = smoothstep(-0.15, 0.25, sin(along * 46.0 + abs(fract(lane * 9.0) - 0.5) * 7.0));
 			float left = in_lane * smoothstep(0.45, 0.62, wide_noise(vec2(along * 0.16, 5.0)));
 			bumpy += blocks * left * 0.012 * close;

@@ -428,10 +428,7 @@ func _back_to_garage() -> void:
 	_hushed.clear()
 	_game._player.camera().environment = _sight
 	_game._player.camera().far = reach(GARAGE)
-	CableMath.surfaces.assign(_game.get_meta("cable_surfaces", []) as Array)
-	CableMath.holes.clear()
-	CableMath.gates.clear()
-	CableMath.forget_things()
+	CableMath.in_garage(_game)
 	_game._season.call("set_still", false)
 	_game._ambience.set_paused(false)
 	_game._player.place_at(_stood)

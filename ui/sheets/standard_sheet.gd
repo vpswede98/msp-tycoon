@@ -111,6 +111,12 @@ func show_how(how: Dictionary, is_taken_out: bool = false) -> void:
 			_asked = ""
 			_wrong = ""
 		shown = str(how["at"])
+	elif is_taken_out and (_telling == "" or _can_be_hung()):
+		# On the desk the paper itself lies on top. What is done next is done there.
+		shown = PAPER_TAB
+		_asked = ""
+		_wrong = ""
+		_telling = ""
 	if paper.locked != _is_away():
 		paper.locked = _is_away()
 		paper.queue_redraw()
@@ -374,7 +380,7 @@ func _note_of_the_paper() -> void:
 		_on_note.add_child(_home_row(home, str(home["id"]) == first))
 	if str(_how["hours"]) != "" and not bool(_how["over"]):
 		_on_note.add_child(make_text(_say("total", {"hours": _how["hours"], "by_hand": _how["by_hand"]}), "Small"))
-	if bool(_how["over"]) and _story().has("hangs") and not bool(_story()["hangs"]) and int(_how["version"]) > 0 and not _is_away():
+	if _can_be_hung():
 		_on_note.add_child(HSeparator.new())
 		_button("hang", str(StandardDay.value("room")["hang"]), "tick", func() -> void: hang_wanted.emit())
 	# Somebody can be waiting on the phone for a line, although every home works.
@@ -395,6 +401,11 @@ func _note_of_the_paper() -> void:
 	var left: int = paper.left()
 	var why_not: String = "" if left == 0 else (_say("left_one") if left == 1 else _say("left", {"count": left}))
 	_button("write", _say("write") if version == 0 else _say("write_again", {"version": _how["next"]}), "note", func() -> void: written.emit(paper.choices()), why_not)
+
+
+## Every home has what it should, and the paper isn't on the wall yet.
+func _can_be_hung() -> bool:
+	return bool(_how["over"]) and _story().has("hangs") and not bool(_story()["hangs"]) and int(_how["version"]) > 0 and not _is_away()
 
 
 ## How long somebody would be at these homes with the paper as it stands now, in half hours that can be counted. One answer for them all, as

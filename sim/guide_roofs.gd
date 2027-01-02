@@ -128,10 +128,14 @@ static func _numbers_and_routes(its: Dictionary) -> String:
 
 
 ## Before what can wait, and not before somebody who is in trouble or on the phone. When it is done it is only what is said while nothing else is waiting.
+## A telephone that rings in the garage is answered before anybody drives to the office for two letters.
 static func goes_before(state: Dictionary, other: String) -> bool:
 	match step(state):
 		"":
 			return false
+		"roofs_call":
+			if other in ["spring_read", "spring_call", "spring_note"]:
+				return true
 		"roofs_done", "roofs_slow":
 			return other in ["quiet_garage", "quiet_office"]
 		"roofs_to_office":
@@ -191,6 +195,8 @@ static func values(state: Dictionary, step_id: String) -> Dictionary:
 			var is_known: bool = str(copy["plain"]) != "" and not bool(copy["ok"])
 			out["roofs_say"] = str(copy["plain"]) if is_known else _said("trace")
 			out["roofs_ask"] = str(copy["check"]) if is_known and str(copy["check"]) != "" else _said("trace_ask").format(out)
+		"roofs_done":
+			out["roofs_see"] = _said("see_office" if str(state["place"]["at"]) == OutWork.OFFICE else "see_garage")
 		"roofs_slow":
 			out["roofs_share"] = int((its["nights"] as Array)[-1]["share"])
 	return out

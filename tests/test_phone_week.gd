@@ -140,7 +140,7 @@ func test_whoever_read_the_letter_knows() -> void:
 	tells(h, ["knew", "write_no", "bye"])
 	equal([phone(h)["told"], phone(h)["again_at"]], [["when", "what", "write"], -1], "all of it")
 	act(h, "wait")
-	equal(time(h), "04:26", "and nobody calls again")
+	equal(time(h), "05:00", "and nobody calls again, so they sleep until the morning")
 
 
 ## A time that isn't the man's gives another call at that time.
@@ -155,7 +155,7 @@ func test_a_wrong_time() -> void:
 	tells(h, ["dont_know"])
 	equal(phone(h)["writes"], "yes", "then she writes")
 	act(h, "wait")
-	equal(time(h), "04:26", "and lets the phone be")
+	equal(time(h), "05:00", "and lets the phone be")
 	to_monday(h)
 	equal(PhoneRota.how_it_went(phone(h)), "all_homes", "eleven pages")
 
@@ -341,6 +341,29 @@ func test_the_shop_is_asked_for_by_its_name() -> void:
 	check(ShopDay.is_over(h._sim.firm), "the two shops had moved before the letter came")
 	equal(PhoneWeek.who_notices(h._sim), {"hit": true, "why": "line"}, "with the street dark nobody finds it")
 	check(PhoneWeek._is_shop_found(h._sim), "and otherwise it is there")
+
+
+# ---------------------------------------------------------------------------
+# The day before the night
+
+## A blind player went home on 9 March and was in bed with the phone on the next card: a letter from Tomas that could not be read, a form nobody could sign, and the
+## night announced twice. With either of those the Friday is there, and with neither the night begins at once and is told of once.
+func test_the_friday_is_there_when_it_has_something_in_it() -> void:
+	var words: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/days.json")) as Dictionary
+	var letters: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/letters.json")) as Dictionary
+	var h: GameHost = week()
+	var reply: Dictionary = {}
+	for _i: int in 10:
+		if h._sim.firm.day >= int(phone(h)["night_day"]):
+			break
+		reply = does(h, EndDayCommand.new())
+	var has_letter: bool = (reply["events"] as Array).any(func(one: Dictionary) -> bool: return str(one["type"]) in EndDayCommand.TO_READ)
+	equal(PhoneNight.is_on(h._sim.firm), not has_letter and not March.is_to_sign(h._sim.firm), "the evening first, if it has anything in it: %s" % [(reply["events"] as Array).map(func(one: Dictionary) -> String: return str(one["type"]))])
+	# As the two are when nothing is in the way.
+	for with_night: bool in [true, false]:
+		var events: Array = [{"type": "phone_week", "day": h._sim.firm.day}] + ([{"type": "phone_night", "day": h._sim.firm.day}] if with_night else [])
+		var card: String = "\n".join(DayCard.lines(h.get_state(), {"ok": true, "days": 2, "events": events}, words, letters))
+		equal(card.contains("We've promised"), not with_night, "the night says it in the next line: " + card)
 
 
 # ---------------------------------------------------------------------------

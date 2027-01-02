@@ -20,6 +20,7 @@ const BAG_AT := Transform3D(Basis(Vector3(0, 1, 0), 0.30), Vector3(-0.855, TOP, 
 const COLUMNS: Dictionary = {"week": -0.755, "wait": -0.512, "away": -0.290}
 const COLUMN_AT := -0.005               ## the middle of the uppermost envelope
 const LABEL_AT := -0.093
+const WALLS_AT := Vector3(-2.15, 1.75, 0.15)  ## where what the wall and the window throw back at him comes from, on the side we stand
 const LAMP := 0.5                       ## of its light, while there is white paper right under it
 const STEP := 0.034                     ## metres from one to the next: as much as the name of the sender needs
 const LONGEST := 0.262
@@ -313,6 +314,7 @@ func _lay_the_table() -> void:
 		seat.add_child((load("res://assets/models/hood_chair.glb") as PackedScene).instantiate())
 		_tomas = _view(true)
 		seat.add_child(_tomas)
+		_light_him()
 		_play.add_person(TOMAS, _tomas, _name())
 		_play.make_solid(TOMAS, 0.40)
 		_bag = (load("res://assets/models/tomas_bag.glb") as PackedScene).instantiate() as Node3D
@@ -323,6 +325,26 @@ func _lay_the_table() -> void:
 		for pile: String in BillBag.PILES:
 			_lay_label(pile)
 	CableMath.look_round(_table)
+
+
+## The lamp is in front of him and the ceiling light far behind, so from where we stand he was a black shape. This is what the wall beside him
+## throws back: weak, without shadow or shine, and seen by nothing in the room but him.
+func _light_him() -> void:
+	for mesh: Node in _tomas.find_children("*", "MeshInstance3D", true, false):
+		(mesh as MeshInstance3D).layers |= VisitorView.OWN_LAYER
+	var light := OmniLight3D.new()
+	light.name = "WallBounce"
+	light.light_color = Color("e6d3b4")
+	light.light_energy = 0.9
+	light.light_specular = 0.0
+	light.light_volumetric_fog_energy = 0.0
+	light.light_indirect_energy = 0.0
+	light.light_cull_mask = VisitorView.OWN_LAYER
+	light.shadow_enabled = false
+	light.omni_range = 3.2
+	light.omni_attenuation = 0.8
+	light.position = WALLS_AT
+	_table.add_child(light)
 
 
 func _lay_label(pile: String) -> void:
@@ -1064,7 +1086,7 @@ func step_where(step: String) -> String:
 	var now: Dictionary = _bag_now()
 	if not (now["in_hand"] as Array).is_empty():
 		return _say("card_unlaid")
-	var so_far: String = _say("so_far", {"week": SchoolWork.kr(int(now["week"])), "cash": SchoolWork.kr(int(now["cash"]))})
+	var so_far: String = str(now["so_far"])
 	return _say("card_take", {"left": now["left"], "so_far": so_far}) if str(now["next"]) != "" else _say("card_done", {"so_far": so_far})
 
 

@@ -109,7 +109,7 @@ func test_a_note_that_nobody_decides_about() -> void:
 	go(h, "garage")
 	var types: Array = (does(h, EndDayCommand.new())["events"] as Array).map(func(one: Dictionary) -> String: return str(one["type"]))
 	check(types.has("spring_note_again") and not types.has("spring_letters_again"), "it is the note that is waited for: %s" % str(types))
-	until(h, "before", 4)
+	until(h, "morning", 4)  # the evening it is given up brings nothing, so nobody is brought in for it
 	equal([its(h)["note"], its(h)["hired"], its(h)["letters"]["homes"]["answer"]], ["none", "nobody", "wait"], "and the home is still looked at")
 
 
@@ -119,9 +119,8 @@ func test_one_letter_that_nobody_answers() -> void:
 	does(h, ReadLetterCommand.new("shop"))
 	calls_up(h, "shop")
 	calls_up(h, "shop", "wait")
-	until(h, "before")
-	equal([its(h)["letters"]["homes"]["answer"], its(h)["note"], its(h)["hired"]], ["no", "none", "nobody"], "the homes are told nothing, and nobody is looked for")
 	until(h, "shop")
+	equal([its(h)["letters"]["homes"]["answer"], its(h)["note"], its(h)["hired"]], ["no", "none", "nobody"], "the homes are told nothing, and nobody is looked for")
 	check(calls_up(h, "shop").contains("Lagerlund"), "he wants to know")
 	calls_up(h, "shop", "first")
 	equal([its(h)["stage"], its(h)["first"]], ["over", "shop"], "he gets us first")
@@ -195,9 +194,8 @@ func test_nobody_at_all() -> void:
 func test_chairs_nobody_comes_to() -> void:
 	var h: GameHost = on("chairs")
 	go(h, "garage")
-	until(h, "before", 4)
+	until(h, "morning", 4)  # the evening they give up brings nothing, so nobody is brought in for it
 	equal([its(h)["hired"], firm(h)["staff"]["looking"]], ["nobody", false], "they have given up, and the note is down")
-	until(h, "morning")
 
 
 func test_the_note_is_taken_down() -> void:

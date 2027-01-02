@@ -23,6 +23,7 @@ const HIS := "his"
 const KEEP := "keep"
 const OWN := "own"
 const NOBODY := "none"         ## nobody picked up
+const ALL_SIGNED := 2          ## in "signed": 1 is the first week, 2 all three
 const ANSWERS: PackedStringArray = ["", "his", "keep", "own", "none"]
 
 
@@ -132,8 +133,24 @@ static func waiting(firm: Firm) -> Array[Dictionary]:
 		return [{"day": firm.day + 1, "text": str(texts["beeps"]), "told": true}]
 	if int(its["change_day"]) <= firm.day:
 		return []
-	var knows: bool = its["letter_read"]
-	return [{"day": maxi(tomorrow, int(its["change_day"])), "text": str(texts["change" if knows else "first"]), ("told" if knows else "unforeseen"): true}]
+	var knows: bool = is_told(firm)
+	return [{"day": maxi(tomorrow, int(its["change_day"])), "text": str(texts["change" if knows else "first"]), "mark": str(texts["mark"]) if knows else "", ("told" if knows else "unforeseen"): true}]
+
+
+## The day of the new address is known: the letter has been read, or the first Monday's own things are done, and then Jocke speaks of it and the card names it.
+static func is_told(firm: Firm) -> bool:
+	var its: Dictionary = of(firm)
+	if not has_letter(firm) or str(its["stage"]) != PRACTICE:
+		return has_letter(firm)
+	return bool(its["letter_read"]) or not is_to_sign(firm) and not can_send(firm) and not is_asked(firm)
+
+
+## The homes that don't let in the new address yet, while there is still time. Those are named on the card with the date: see GuideMarch.BEFORE.
+static func not_ready(sim: NetworkSim) -> Array:
+	var its: Dictionary = of(sim.firm)
+	if not has_letter(sim.firm) or not str(its["stage"]) in [PRACTICE, BETWEEN] or sim.firm.day >= int(its["change_day"]):
+		return []
+	return (its["sites"] as Array).filter(func(site: String) -> bool: return not MarchPaper.is_ready(sim, site))
 
 
 static func taken(firm: Firm) -> Array[int]:
@@ -151,6 +168,7 @@ static func new_day(sim: NetworkSim, out: Array[Dictionary]) -> void:
 	if not is_on(firm):
 		_maybe_begin(sim, out)
 		return
+	_last_day(firm, out)
 	var its: Dictionary = of(firm)
 	if str(its["stage"]) == OVER:
 		return
@@ -300,11 +318,18 @@ static func can_sign(firm: Firm) -> Array:
 	return [PLAYER] + ([firm.staff.hired] if firm.staff.works_here() else [])
 
 
-## The first Monday it is whose name it is, and on the second it is only signed.
+## The Friday the three weeks are over.
+static func is_last_day(firm: Firm) -> bool:
+	return has_zeb(firm) and firm.day == Zeb.day_named(str((value("practice") as Array)[1]))
+
+
+## The first Monday it is whose name it is, and on the second it is only signed. On the last Friday what is left is signed.
 static func is_to_sign(firm: Firm) -> bool:
 	if not has_zeb(firm):
 		return false
 	var its: Dictionary = of(firm)
+	if is_last_day(firm):
+		return int(its["signed"]) < ALL_SIGNED
 	return str(its["stage"]) == PRACTICE and str(its["form"]) == "" or str(its["stage"]) == CHANGE and int(its["signed"]) == 0
 
 
@@ -321,7 +346,7 @@ static func sign(sim: NetworkSim, who: String) -> Dictionary:
 	if str(its["stage"]) == PRACTICE:
 		its["form"] = who
 	else:
-		its["signed"] = 1
+		its["signed"] = ALL_SIGNED if is_last_day(sim.firm) else 1
 	return {}
 
 
@@ -480,6 +505,23 @@ static func hours_less(firm: Firm) -> int:
 
 ## What the game shows of it. "form" with "can_sign" and what each choice means, "send" who can go along, "homes" how it is in each, "ways" what each way of
 ## sending the change out takes, and "changes" what stands beside the paper on the wall.
+## What Jocke says at the office when the first Monday is done and there is no paper to go with: where Zeb goes.
+static func meanwhile(sim: NetworkSim) -> String:
+	var its: Dictionary = of(sim.firm)
+	if sim.firm.day != int(its["day"]) or str(its["stage"]) != PRACTICE:
+		return ""
+	var texts: Dictionary = words("meanwhile")
+	if int(its["change_day"]) >= 0 or str(its["finder"]) != Zeb.WHO:
+		return ""
+	return str(texts["zeb_shop" if sim.firm.spring.first == "shop" else "zeb_here"])
+
+
+## The last of the three weeks is told on the day, and brings nobody in.
+static func _last_day(firm: Firm, out: Array[Dictionary]) -> void:
+	if str(of(firm)["finder"]) == Zeb.WHO and firm.day == Zeb.day_named(str((value("practice") as Array)[1])):
+		out.append({"type": "march_last_shop" if firm.spring.first == "shop" and int(of(firm)["change_day"]) < 0 else "march_last", "day": firm.day})
+
+
 static func snapshot(sim: NetworkSim) -> Dictionary:
 	var firm: Firm = sim.firm
 	var its: Dictionary = of(firm)
@@ -495,11 +537,15 @@ static func snapshot(sim: NetworkSim) -> Dictionary:
 	out["rings"] = MarchTalk.rings(firm)
 	out["letter"] = letter(firm) if has_letter(firm) and bool(its["letter_read"]) else {}
 	out["has_letter"] = has_letter(firm)
+	out["not_ready"] = not_ready(sim).map(func(site: String) -> String: return Sites.called(sim, site))
 	out["change_date"] = SpringJob._date(int(its["change_day"]))
 	out["paper"] = on_paper(firm)
 	out["needs_why"] = not without_why(firm).is_empty()
 	out["changes"] = MarchTalk.changes(firm)
+	out["meanwhile"] = meanwhile(sim)
+	out["last_day"] = is_last_day(firm)
 	out["friday"] = MarchTalk.friday(sim)
+	out["last_weeks"] = MarchTalk.last_weeks(firm)
 	out.merge(MarchRoll.snapshot(sim))
 	return out
 
@@ -509,7 +555,7 @@ static func is_sound(raw: Variant, spring_stage: String) -> bool:
 	if not Care._same_shape(raw, blank()) or spring_stage != SpringJob.OVER:
 		return false
 	var its: Dictionary = raw
-	if not STAGES.has(str(its["stage"])) or int(its["day"]) < _first_day() or int(its["change_day"]) != -1 and int(its["change_day"]) <= int(its["day"]) or int(its["nights"]) < 0 or not int(its["signed"]) in [0, 1] or int(its["beeps"]) < 0:
+	if not STAGES.has(str(its["stage"])) or int(its["day"]) < _first_day() or int(its["change_day"]) != -1 and int(its["change_day"]) <= int(its["day"]) or int(its["nights"]) < 0 or not int(its["signed"]) in [0, 1, ALL_SIGNED] or int(its["beeps"]) < 0:
 		return false
 	if not str(its["form"]) in ["", PLAYER] and not Staff.PEOPLE.has(str(its["form"])) or not str(its["finder"]) in ["", Zeb.WHO] and not Staff.PEOPLE.has(str(its["finder"])):
 		return false

@@ -47,7 +47,7 @@ func test_the_first_monday() -> void:
 	check(Standard.works(h._sim, THREE), "the third place works")
 	equal(clock(h), "14:40", "and he is on his way back")
 
-	check(not str(Guide.step(h.get_state())).begins_with("march"), "there is nothing more he has to do")
+	equal(Guide.step(h.get_state()), "march_before", "there is nothing more he has to do, and what the letter asks for is left")
 	equal(march(h)["letter"], {}, "it has not been read")
 
 
@@ -215,3 +215,163 @@ func test_one_choice_home_at_every_point() -> void:
 	var beeped: bool = h._sim.firm._book.any(func(line: Dictionary) -> bool: return str(line["text"]).begins_with("The alarm centre's own fitter"))
 	check(beeped, "whoever does nothing at all pays for it in the end")
 	equal(March.stage(h._sim.firm), "over", "and it is over")
+
+
+func _said_when_quiet(h: GameHost) -> String:
+	var isp: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/isp.json")) as Dictionary
+	return SiteLines.step(h.get_state(), isp, "quiet_garage" if str(h.get_state()["place"]["at"]) == "garage" else "quiet_office", "say")
+
+
+func _card(h: GameHost, events: Array) -> String:
+	var words: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/days.json")) as Dictionary
+	var letters: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/letters.json")) as Dictionary
+	return "\n".join(DayCard.lines(h.get_state(), {"ok": true, "days": 2, "events": events}, words, letters))
+
+
+func _on_the_card(h: GameHost, key: String) -> String:
+	var isp: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/isp.json")) as Dictionary
+	return SiteLines.step(h.get_state(), isp, Guide.step(h.get_state()), key)
+
+
+## All that Zeb needs on the first Monday.
+func _monday_done(h: GameHost) -> void:
+	does(h, SignFormCommand.new("player"))
+	does(h, SendPaperCommand.new(""))
+	for line: String in ["", "me", "his"]:
+		phones(h, line)
+	check(not bool(march(h)["asked"]), "he has his answer")
+	at_our_desk(h)
+
+
+## Somebody heard of the letter, read "Nothing is waiting" on the card, went home and had three alarms. The card names it with the day, wherever one is, until every
+## home lets the new address in.
+func test_the_card_names_the_new_address() -> void:
+	var h: GameHost = begun()
+	_monday_done(h)
+	for place: String in ["office", "garage"]:
+		if place == "garage":
+			go(h, place)
+		equal(Guide.step(h.get_state()), "march_before", "in the %s" % place)
+		for key: String in ["say", "ask", "task"]:
+			check(_on_the_card(h, key).contains("Monday 9 March") and _on_the_card(h, key).contains("alarm centre"), _on_the_card(h, key))
+	at_our_desk(h)
+	equal(Guide.targets(h.get_state()).get("thing", ""), "march", "first the letter")
+	check(_on_the_card(h, "where").contains("letter") and not _on_the_card(h, "where").contains(NEW), _on_the_card(h, "where"))
+	check((h.get_state()["firm"]["rest"] as Dictionary)["text"] == "Monday 9 March" and bool(h.get_state()["firm"]["rest"]["known"]), "and the calendar says where going home leads: %s" % [h.get_state()["firm"]["rest"]])
+	does(h, ReadLetterCommand.new("march"))
+	equal(Guide.targets(h.get_state()).get("thing", ""), "how", "then the paper")
+	check(_on_the_card(h, "where").contains(NEW) and _on_the_card(h, "where").contains("Sippbacken"), _on_the_card(h, "where"))
+	roll(h, "hand", [ONE], [OLD, NEW])
+	equal(Guide.step(h.get_state()), "march_before", "one of them is done")
+	check(not _on_the_card(h, "where").contains("Sippbacken"), _on_the_card(h, "where"))
+	roll(h, "all", march(h)["sites"], [OLD, NEW])
+	check(not str(Guide.step(h.get_state())).begins_with("march"), "all of them: %s" % Guide.step(h.get_state()))
+
+
+## The same for whoever comes back a few days later, and for nobody on the day itself.
+func test_it_is_named_until_the_day() -> void:
+	var h: GameHost = begun()
+	_monday_done(h)
+	does(h, EndDayCommand.new(h._sim.firm.day + 2))
+	at_our_desk(h)
+	equal(Guide.step(h.get_state()), "march_before", str(firm(h)["date"]["text"]))
+	until_march(h, "change")
+	check(str(Guide.step(h.get_state())) != "march_before", "now it is too late for that")
+
+
+## Somebody lets the alarm centre in by a rule of their own. What stands in the router is what counts.
+func test_any_rule_that_lets_it_in_will_do() -> void:
+	var h: GameHost = begun()
+	for site: String in march(h)["homes"].map(func(home: Dictionary) -> String: return str(home["id"])):
+		check(not MarchPaper.is_ready(h._sim, site), site)
+		var gate: NetworkSim.SimDevice = h._sim.dev(Standard.thing(h._sim, site, "box"))
+		for rule: Dictionary in Standard.rules_for(h._sim, site, "alarm"):
+			rule["from"] = FirewallRule.ANY
+		check(MarchPaper.is_ready(h._sim, site), "%s, from anybody: %s" % [site, gate.rules])
+
+
+## On the first Monday as well: with only the new address in the routers it beeps at once, and the card says so.
+func test_too_early_is_on_the_card_the_same_day() -> void:
+	var h: GameHost = begun()
+	_monday_done(h)
+	roll(h, "all", march(h)["sites"], [NEW])
+	check(not off(h).is_empty(), "they come from the old one for a week more")
+	while str(march(h)["rings"]) != "":
+		phones(h)
+	equal(Guide.step(h.get_state()), "march_mend", "that is what there is to do")
+
+
+func test_zeb_has_three_weeks() -> void:
+	for first: int in [2, 0]:
+		var h: GameHost = begun("malin", first)
+		var has_letter: bool = int(state_of(h)["change_day"]) >= 0
+		var card: String = _card(h, [{"type": "march_practice", "day": h._sim.firm.day}])
+		equal(card.contains("The post has come"), has_letter, card)
+		if not has_letter:
+			at_our_desk(h)
+			check(_said_when_quiet(h).contains("Zeb"), "he is given something to do: " + _said_when_quiet(h))
+		var ends: Array = []
+		for _day: int in 30:
+			ends.append_array(h._sim.end_day(h._sim.firm.day + 1).filter(func(event: Dictionary) -> bool: return str(event["type"]).begins_with("march_last")))
+		equal(ends.size(), 1, "his last day is told once")
+		equal(str(GameDate.of(int(ends[0]["day"]))["text"]), "Friday 20 March", "on the day")
+		check(_card(h, ends).contains("Zeb") and not _card(h, ends).contains("{"), _card(h, ends))
+
+
+## At noon on the day it changes three homes call, and all there is to do about it is at our office. Whoever went home from there begins there, and nobody is told of a
+## bench or of tonight.
+func test_the_day_it_changes_begins_where_the_work_is() -> void:
+	var h: GameHost = begun()
+	_monday_done(h)
+	var reply: Dictionary = {}
+	for _i: int in 6:
+		reply = does(h, EndDayCommand.new())
+		if March.stage(h._sim.firm) == "change":
+			break
+	equal(str(h.get_state()["place"]["at"]), "office", "where he went home from")
+	var words: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/days.json")) as Dictionary
+	var letters: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/letters.json")) as Dictionary
+	var card: String = "\n".join(DayCard.lines(h.get_state(), reply, words, letters))
+	check(card.contains("one minute past twelve") and not card.contains("tonight") and not card.contains("bench"), card)
+	check(phones(h).contains("Sippbacken"), "and the phone is answered there")
+
+
+## Something that is only in the garage, at noon and in the evening.
+func test_the_card_says_today_by_day() -> void:
+	var h: GameHost = begun()
+	for hour: int in [12, 18]:
+		h._sim.firm.clock = hour * 60
+		var card: String = _card(h, [{"type": "at_the_bench", "day": h._sim.firm.day}])
+		equal([card.contains("today"), card.contains("tonight")], [hour == 12, hour == 18], card)
+
+
+## The last Friday of Zeb's three weeks is a day of its own: what is left on the form is signed.
+func test_the_last_weeks_are_signed() -> void:
+	for signs: bool in [true, false]:
+		var h: GameHost = begun()
+		_monday_done(h)
+		roll(h, "all", march(h)["sites"], [OLD, NEW])
+		until_march(h, "change")
+		if signs:
+			does(h, SignFormCommand.new("player"))
+		h._sim.firm.spring.phone = {}
+		while h._sim.firm.day < GameDate.day_of(2009, 3, 20):
+			does(h, EndDayCommand.new(h._sim.firm.day + 1))
+		at_our_desk(h)
+		equal(Guide.step(h.get_state()), "march_last", "Friday 20 March")
+		equal((march(h)["last_weeks"] as Array).size(), 2, "with what he has done")
+		var again: GameHost = host()
+		check(again.load_save(JSON.parse_string(JSON.stringify(h.to_save())) as Dictionary), "a save from that day loads")
+		does(h, SignFormCommand.new("player"))
+		equal(state_of(h)["signed"], March.ALL_SIGNED, "all of them, also when nobody signed the first")
+		refused(h.submit(SignFormCommand.new("player")), "MARCH_NO_FORM", "once")
+		check(Guide.step(h.get_state()) != "march_last", "and that was it")
+		check(again.load_save(JSON.parse_string(JSON.stringify(h.to_save())) as Dictionary), "and one from after it")
+
+
+## Whoever was not here that day is not told that it is today.
+func test_a_day_that_has_been_is_not_today() -> void:
+	var h: GameHost = begun()
+	for key: String in ["march_last", "march_last_shop"]:
+		var card: String = _card(h, [{"type": key, "day": h._sim.firm.day - 1}])
+		check(card.contains("Zeb") and not card.contains("Today"), card)

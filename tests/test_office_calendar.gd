@@ -62,7 +62,7 @@ func test_called_to_the_bench() -> void:
 	equal([place_of(h), Guide.step(h.get_state())], ["garage", "read_contract"], "the letter is there")
 	equal(str((reply["events"] as Array)[-1]["type"]), "at_the_bench", "and he is told")
 	var card: String = "\n".join(DayCard.lines(h.get_state(), reply, {}, {}))
-	check(card.contains("You start in the garage tonight."), card)
+	check(card.contains("You start in the garage today,"), card)
 	does(h, GoCommand.new("office"))
 	reply = end_day(h)
 	equal(place_of(h), "office", "he left it lying, and chose the office")

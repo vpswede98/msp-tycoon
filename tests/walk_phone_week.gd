@@ -105,9 +105,7 @@ func _aim_there(kind: String, wanted: String) -> bool:
 		for i: int in 3:
 			var frame: Transform3D = Transform3D.IDENTITY if night().place() == PhoneNight.STREET else PhoneNightRoom.ROOM_AT
 			var to: Vector3 = frame.affine_inverse() * night().to_local(spot.global_position) - (night().get("_eyes") as Vector3)
-			night().set("_turn", Vector2(atan2(-to.x, -to.z), atan2(to.y, Vector2(to.x, to.z).length())))
-			night().call("_turn_head", Vector2.ZERO)          # no further than the mouse can turn it
-			await process_frame
+			await _by_mouse(Vector2(atan2(-to.x, -to.z), atan2(to.y, Vector2(to.x, to.z).length())))
 		await wait(0.15)
 		var on: Interactable = night().call("_under_the_dot") as Interactable
 		if on != null and on.kind == kind and prompt().begins_with(wanted):
@@ -115,6 +113,18 @@ func _aim_there(kind: String, wanted: String) -> bool:
 			return true
 	check("%s can be clicked from here" % kind, false, "[%s] at %s, card %s" % [prompt(), night().place(), _card()])
 	return false
+
+
+## The head is turned by the mouse itself, as the player does it, so a room that does not listen to the mouse is found out.
+func _by_mouse(wanted: Vector2) -> void:
+	var lens: float = tan(deg_to_rad((night().get("_camera") as Camera3D).fov * 0.5)) / tan(deg_to_rad(PhoneNightRoom.FOV * 0.5))
+	var by: Vector2 = night().get("_turn") as Vector2 - wanted
+	by.x = wrapf(by.x, -PI, PI)
+	var motion := InputEventMouseMotion.new()
+	motion.relative = by / (0.0022 * night().sensitivity * lens)
+	Input.parse_input_event(motion)
+	await process_frame
+	await process_frame
 
 
 func _click_there(kind: String, wanted: String) -> void:

@@ -7,6 +7,7 @@ extends RefCounted
 const ROUTER := "router5"
 ## When the player comes to the garage, in minutes after midnight: 16:10.
 const COMES_IN := 970
+const OLD := 30  ## days after which nobody goes on about a mail that was never read
 
 
 ## Whether a letter about this customer's trouble is among the mails. Somebody who waits for something else writes about that.
@@ -205,8 +206,8 @@ static func inbox(state: Dictionary, papers: Dictionary, letters: Dictionary, tr
 
 
 ## The newest mail that waits to be read, or {}. When something from a later day has been read,
-## whoever left it did so on purpose, and nobody goes on about it.
-static func waiting(all: Array) -> Dictionary:
+## whoever left it did so on purpose, and nobody goes on about it. The same with a mail that is more than a month old `today`.
+static func waiting(all: Array, today: int = -1) -> Dictionary:
 	var out: Dictionary = {}
 	var read_day: int = -1
 	for raw: Variant in all:
@@ -215,7 +216,7 @@ static func waiting(all: Array) -> Dictionary:
 			read_day = maxi(read_day, int(mail["day"]))
 	for raw: Variant in all:
 		var mail: Dictionary = raw as Dictionary
-		if bool(mail.get("unread", false)) and int(mail["day"]) >= read_day:
+		if bool(mail.get("unread", false)) and int(mail["day"]) >= read_day and (today < 0 or int(mail["day"]) >= today - OLD):
 			out = mail
 	return out
 

@@ -6,7 +6,7 @@ var who: String = "kent_ove"
 var to_agneta: String = "care"  # what she gets for an answer when nobody works for us: "care" or "no"
 var lines_on_paper: Array = ["page", "what", "try_all", "copier"]
 var way_on_paper: Array = ["time", "480"]
-var first: Array = ["clinic", "tomas", "mill"]
+var first: Array = ["clinic", "tomas", "mill", "ingegerd"]
 
 var _asked_school: bool = false
 
@@ -41,9 +41,9 @@ func _is_surprise(reply: Dictionary) -> bool:
 
 
 ## What is answered to Agneta is something said to her.
-func _try_button(mail_id: String, action: String) -> void:
+func _try_button(mail_id: String, action: String, its_own: Dictionary = {}) -> void:
 	if not mail_id.begins_with("agneta_"):
-		super(mail_id, action)
+		super(mail_id, action, its_own)
 		return
 	var copy := GameHost.new(1)
 	copy.load_save(h.to_save())
@@ -116,6 +116,9 @@ func _act(step: String) -> void:
 		"errand_mill":
 			does(h, SetPcAddressCommand.new("m_saw", "192.168.0.20", "255.255.255.0", "192.168.0.1", "198.51.100.53"))
 			_line("does", "types 192.168.0.20 into the saw house computer")
+		"errand_ingegerd":
+			_do(AddRuleCommand.new("router5", {"action": "allow", "proto": "tcp", "port": PerDoor.free_port(h.get_state()), "outside": 1, "from": str(PerDoor.door()["home"]),
+					"to_ip": str(Guide.machine_of(h.get_state(), Customers.INGEGERD)["ip"]), "to_port": int(PerDoor.door()["inside"])}))
 		"errand_tomas":
 			var rule: Dictionary = {}
 			for one: Dictionary in device(h, "router5")["rules"]:
@@ -193,6 +196,8 @@ func _pick() -> void:
 			return _ring(id, "number")
 		if id == "mill" and left >= 2:
 			return _go("mill")
+		if id == PerDoor.ID and left >= int(sheet["phone_size"]):
+			return _ring(id, "how")
 
 
 func _meet() -> void:

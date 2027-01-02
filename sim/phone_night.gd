@@ -233,7 +233,7 @@ static func act(sim: NetworkSim, what: String) -> Dictionary:
 		HANG_UP:
 			_hang_up(sim)
 		WAIT:
-			_on_to_next(sim)
+			_on_to_next(sim, str(its["at"]) == BED and card(sim) in ["answered", "awake"])   # whoever owes nobody anything sleeps until the morning
 		RISE:
 			its["at"] = UP
 			_pass(sim, _takes("rise"))
@@ -577,8 +577,9 @@ static func snapshot(sim: NetworkSim) -> Dictionary:
 	var id: String = str(talk.get("call", ""))
 	var caller: String = str(its["rings"]) if str(its["rings"]) != "" else id if id != MAN else ""
 	var card_words: Array = all["card"][card(sim)]
+	var where: String = str(card_words[1]) + (" " + str(all["card_up"]) if str(its["at"]) == UP and card(sim) in ["answered", "awake", "over"] else "")
 	var out: Dictionary = {"clock": GameDate.time_text(sim.firm.clock), "minutes": sim.firm.clock, "dark": is_dark(sim), "over": is_over(sim), "digging": sim.firm.clock >= at("down"), "card": card(sim), "task": PhoneWeek.fill(sim.firm, str(card_words[0])),
-			"where": PhoneWeek.fill(sim.firm, str(card_words[1])), "intro": PhoneWeek.fill(sim.firm, str(all["intro"])), "caller": str(all["names"][_who(its, caller)]["phone"]) if caller != "" else "",
+			"where": PhoneWeek.fill(sim.firm, where), "intro": PhoneWeek.fill(sim.firm, str(all["intro"])), "caller": str(all["names"][_who(its, caller)]["phone"]) if caller != "" else "",
 			"can_back": can_call_back(sim) and talk.is_empty() and str(its["rings"]) == "", "back": PhoneWeek.fill(sim.firm, str(all["line"]["back"])), "says": _spoken(sim), "with": str(all["names"][_who(its, id)]["called"]) if id != "" else "", "choices": []}
 	if not talk.is_empty():
 		var texts: Dictionary = _texts(its, id)

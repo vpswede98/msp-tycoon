@@ -171,7 +171,7 @@ func test_the_hospitals_two_letters() -> void:
 	bag(h, "keep", "hers")
 	check((shown(h)["bag"]["lines"] as Array).has("valves"), "it can be said later as well")
 	var said: String = bag(h, "say", "valves")
-	check(said.contains("Eleven"), "then the one in his pocket comes out again: " + said)
+	check(said.contains("at eleven"), "then the one in his pocket comes out again: " + said)
 	check(str(shown(h)["bag"]["letters"]["hers"]["lines"]).contains("Friday 3 April, at eleven"), "and says when she comes home")
 	equal(bill(h)["his"], [], "he keeps nothing")
 
@@ -189,12 +189,14 @@ func test_his_first_invoice() -> void:
 	var said: String = str(does(h, BillInvoiceCommand.new("office", "Valves in the culvert", 43, 420, 10))["says"][0]["text"])
 	check(said.contains("18 060") and said.contains("March"), "he says when it is here: " + said)
 	equal(int(shown(h)["bag"]["cash"]), 21300 + 18060, "and it changes what can be paid")
+	var so_far: String = str(shown(h)["bag"]["so_far"])
+	check(so_far.contains("21 300 kr") and so_far.contains("18 060 kr") and so_far.contains("9 March") and not so_far.contains("39 360"), "what isn't there yet is not counted as his, and has its day: " + so_far)
 	bag(h, "say", "hat")
 	equal(bill(h)["waited"], [], "all of it")
 	bag(h, "owe", "pipes")
 	until_day(h, GameDate.day_of(2009, 3, 12))
 	var text: String = str(mails(h)[-1]["lines"])
-	check(text.contains("The hospital has paid for January.") and text.contains("There was a copy this morning."), "and he writes so: " + text)
+	check(text.contains("The hospital has paid for January.") and text.contains("copy of the books was there"), "and he writes so: " + text)
 
 
 func test_what_became_of_the_piles() -> void:

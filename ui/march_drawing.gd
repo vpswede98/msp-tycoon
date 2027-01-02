@@ -158,8 +158,12 @@ func _draw_form() -> void:
 	var at: float = week + 14.0
 	for line: String in words.get("rows", []) as Array:
 		at = _by_hand(line, 23, at, 164, 6.0, Pen.INK_BLUE, "pen", 5.6, -0.3)
-	if bool(words.get("is_signed", false)):
-		_sign(str(words.get("name", "")), Vector2(124, week + 33.0), 9.0)
+	for i: int in (words.get("last_weeks", []) as Array).size():
+		at = week + 46.0 * float(i + 1) + 14.0
+		for line: String in words["last_weeks"][i] as Array:
+			at = _by_hand(line, 23, at, 164, 6.0, Pen.INK_BLUE, "pen", 5.6, -0.3)
+	for i: int in int(words.get("weeks_signed", 0)):
+		_sign(str(words.get("name", "")), Vector2(132 + 1.5 * float(i % 2), week + 33.0 + 46.0 * float(i)), 9.0)
 
 
 ## The player's own name is nobody else's to know, so it is a signature: a capital, and a line that gives up half way.

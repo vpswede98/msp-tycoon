@@ -1,6 +1,6 @@
 class_name RaceHeats
 extends Node3D
-## The cars. They come out of where they stand, over the crossing and through the gap in the rope, line up, drive two rounds and go back. Three heats, and the
+## The cars. They come out of where they stand, over the crossing and through the gap in the rope, line up, drive one round and go back. Three heats, and the
 ## final, where one of them leaves the track.
 ##
 ## What happens is the host's: this one asks for the next thing (NextHeatCommand) when what is seen has come that far, and does what the answer says. As soon as
@@ -10,19 +10,22 @@ signal happened(events: Array)
 signal stood_ready(heat: int)        ## they are on the line, and wait for the word
 signal went(heat: int)
 signal passed(car: int)
+signal halfway(heat: int)            ## in one of the first two, when there is something to call out
 
-## By number, 1 to 8: the winner first, then as they come in. See RaceCar.CARS for whose they are.
-const DRIVE: Array[Array] = [[5, 3, 6, 7], [4, 8, 3, 6], [2, 7, 8, 5], [5, 4, 2, 8]]
+## By number, 1 to 8: the winner first, then as they come in. See RaceCar.CARS for whose they are. Bengan is not in the third: he tidies by the kiosk then.
+const DRIVE: Array[Array] = [[5, 3, 6, 7], [4, 2, 3, 6], [7, 8, 3, 5], [5, 4, 2, 7]]
 const BEHIND: Array[Array] = [[0.0, 0.9, 1.7, 3.1], [0.0, 0.7, 2.6, 3.0], [0.0, 0.5, 1.2, 2.9], [0.0, 1.5, 2.3, 3.4]]
 const LANES: Array[float] = [0.4, -2.2, 2.4, -0.9]
 const BENGAN := 2
-const ROUNDS := 2
-const OUT_EVERY := 2.1            ## seconds between two that come out
+const ROUNDS: Array[int] = [1, 1, 1, 2]     ## the final is twice as long
+const OUT_EVERY := 1.5            ## seconds between two that come out
 const STARTS_BEFORE := 1.6        ## seconds before it comes out that somebody turns the key
-const SLOW := 7.4                 ## metres a second between the cars that stand and the track
+const SLOW := 8.8                 ## metres a second between the cars that stand and the track
 const HARD := 3.6
 const GETS_GOING := 1.7
-const WORD_AFTER := 2.6           ## seconds on the line
+const LOOKS_ROUND := 1.5          ## seconds from when it works again until they drive round to the line
+const TO_THE_LINE := 7.0          ## seconds that takes at least
+const WORD_AFTER := 2.2           ## seconds on the line
 const STORM_AT := 17.5
 const LEAVES_AT := 297.0          ## metres into the round where one of them goes straight on in the final
 const LEAVES_FOR := 4.6
@@ -47,7 +50,10 @@ var _on_track: Dictionary[int, float] = {}   ## metres past the line
 var _slip: Dictionary[int, float] = {}
 var _asked: bool = false
 var _early: bool = false
+var _called: bool = false
 var _off: float = -1.0            ## seconds since the one in the final left the track, or -1
+var _waited: float = 0.0          ## how long it has worked again
+var _is_out: bool = false        ## he has stopped out there on the grass
 
 
 func setup(play: PlacePlay, room: Node3D, mix: Node3D) -> void:
@@ -78,6 +84,7 @@ func _stand_as_it_is() -> void:
 	_ways.clear()
 	_on_track.clear()
 	_off = -1.0
+	_is_out = false
 	is_now = Is.IDLE
 	for number: int in cars:
 		_park(number)
@@ -146,14 +153,23 @@ func where_he_stopped() -> Vector2:
 	return Vector2(end.x, end.z)
 
 
+## Somebody sits in it: from when they come out until it stands where it stood. Whoever goes off in the final stays by his car.
+func is_in_it(car: int) -> bool:
+	if str(_its()["state"]) == RaceDay.FINAL and car == BENGAN and has_left_the_track():
+		return true
+	return is_now != Is.IDLE and heat > 0 and (DRIVE[heat - 1] as Array).has(car)
+
+
 func has_left_the_track() -> bool:
-	return str(_its()["state"]) == RaceDay.FINAL and int(_its()["beat"]) == 1 or str(_its()["state"]) == RaceDay.EVENING
+	return _is_out or str(_its()["state"]) == RaceDay.FINAL and int(_its()["beat"]) == 1 or str(_its()["state"]) == RaceDay.EVENING
 
 
 # ---------------------------------------------------------------------------
 # As it goes
 
 func process(delta: float) -> void:
+	if _is_out and str(_its()["state"]) == RaceDay.FINAL and int(_its()["beat"]) == 0 and bool(_its()["all"]):
+		_ask()
 	var its: Dictionary = _its()
 	var goes: bool = str(its["state"]) in [RaceDay.HEATS, RaceDay.MENDED, RaceDay.FINAL]
 	match is_now:
@@ -177,7 +193,10 @@ func process(delta: float) -> void:
 				_speed[number] = move_toward(_speed.get(number, 0.0), 0.0, 6.5 * delta)
 				_on_track[number] += _speed[number] * delta
 				_at_track(number, delta)
-			if bool(its["all"]) and goes:
+			# They wait for Jocke too. Whoever has just mended it hears what it was before the next one is called out.
+			_waited = _waited + delta if bool(its["all"]) and goes else 0.0
+			if _waited > LOOKS_ROUND and not bool(_p.call("is_explaining", TO_THE_LINE)):
+				_waited = 0.0
 				is_now = Is.ROUND
 		Is.ROUND:
 			_drive_round(delta)
@@ -238,7 +257,7 @@ func _come(delta: float) -> void:
 		var long: float = way.get_baked_length()
 		var ahead: Vector3 = _heading(way, _gone[car])
 		var turns: float = ahead.angle_to(_heading(way, minf(_gone[car] + 3.5, long)))
-		var most: float = minf(SLOW * (1.5 if is_now == Is.BACK and _gone[car] < 12.0 else 1.0) / (1.0 + 0.95 * turns), sqrt(2.0 * HARD * maxf(long - _gone[car], 0.0)) + 0.15)
+		var most: float = minf(SLOW * (1.35 if is_now == Is.BACK else 1.0) / (1.0 + 0.95 * turns), sqrt(2.0 * HARD * maxf(long - _gone[car], 0.0)) + 0.15)
 		if _is_in_front(car, order.slice(0, i)):
 			most = 0.0
 		_speed[car] = move_toward(_speed[car], most, (HARD if most > _speed[car] else 9.0) * delta)
@@ -298,6 +317,7 @@ func _go() -> void:
 	time = 0.0
 	ended = 0.0
 	_early = false
+	_called = false
 	_asked = false
 	_on_track.clear()
 	var starts: Dictionary[int, float] = {}
@@ -317,10 +337,10 @@ func _winner_time() -> float:
 	return float(text.get_slice(":", 0)) * 60.0 + float(text.get_slice(":", 1))
 
 
-## How far one of them has come at a time: away from the line, two rounds at its own speed, now a little better and now a little worse, and over the line when
+## How far one of them has come at a time: away from the line, and round at its own speed, now a little better and now a little worse, and over the line when
 ## it should be.
 func _metres(i: int, start: float, at: float) -> float:
-	var whole: float = float(_room.call("round_length")) * ROUNDS
+	var whole: float = float(_room.call("round_length")) * ROUNDS[heat - 1]
 	var takes: float = _winner_time() + float(BEHIND[heat - 1][i])
 	var fast: float = (whole - start) / (takes - GETS_GOING * (1.0 - exp(-takes / GETS_GOING)))
 	return start + fast * (at - GETS_GOING * (1.0 - exp(-at / GETS_GOING))) + sin(PI * clampf(at / takes, 0.0, 1.0) * (2.0 + i)) * 3.4 * float([1, -1][i % 2])
@@ -346,7 +366,10 @@ func _race(delta: float, its: Dictionary) -> void:
 			_on_track.erase(car)
 			_off = 0.0
 			continue
-		var end: float = float(_room.call("round_length")) * ROUNDS
+		var end: float = float(_room.call("round_length")) * ROUNDS[heat - 1]
+		if i == 0 and heat < 3 and not _called and _on_track[car] > end * 0.5:
+			_called = true
+			halfway.emit(heat)
 		if was < end and _on_track[car] >= end:
 			passed.emit(car)
 			if i == 0:
@@ -453,6 +476,7 @@ func _leave_the_track(delta: float) -> void:
 	if t < 1.0:
 		return
 	_off = -1.0
+	_is_out = true      # when something has been unplugged meanwhile this counts from when it works again, and he does not start once more
 	cars[BENGAN].set("mud", 1.0)
 	_awake(BENGAN, false)
 	_ask()

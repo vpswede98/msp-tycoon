@@ -227,6 +227,40 @@ func _book(h: GameHost, day: int) -> void:
 	h._rest = {}
 
 
+## The roof has a Saturday of its own, and the race can only be on its own. So the roof waits a week, and Jocke says so once, when the player has said yes.
+func test_the_roof_makes_way_for_the_race() -> void:
+	for line: String in ["race_yes", "race_no"]:
+		var h: GameHost = _micke_rings()
+		var day: int = GameDate.day_of(2009, 4, 18)
+		_roof_agreed(h)
+		while sim(h).firm.roofs.day < day and sim(h).firm.day < day - 3:
+			sim(h).firm.day += 1
+			RoofDays.settle(sim(h))
+		equal([sim(h).firm.roofs.day, RaceDay.saturday(sim(h).firm)], [day, day], "both want the 18th")
+		does(h, SpringCallCommand.new("micke", ""))
+		var said: Dictionary = does(h, SpringCallCommand.new("micke", line))
+		if line == "race_yes":
+			check(sim(h).firm.roofs.day > day, "the roof waits")
+			equal(str(said.get("jocke", "")), "We were going up on the roof that Saturday. We'll do that on %s instead." % GameDate.of(sim(h).firm.roofs.day)["text"], "Jocke says which day it is now")
+		else:
+			equal([sim(h).firm.roofs.day, str(said.get("jocke", ""))], [day, ""], "nothing has moved, and nothing is said")
+		same(reloaded(h).get_state(), h.get_state(), line + ": it is in the save")
+	Roofs.forced = 1
+	var none: GameHost = _micke_rings()
+	does(none, SpringCallCommand.new("micke", ""))
+	equal(str(does(none, SpringCallCommand.new("micke", "race_yes")).get("jocke", "")), "", "nobody hears of a roof that nobody has agreed on")
+
+
+func _roof_agreed(h: GameHost) -> void:
+	Roofs.forced = 1
+	var firm_there: Firm = sim(h).firm
+	firm_there.roofs.state = Roofs.ORDERED
+	for part: String in Roofs.PARTS:
+		firm_there.bring(str(Roofs.value("parts")[part]["item"]), OutWork.OFFICE)
+	RoofDays.settle(sim(h))
+	h._rest = {}
+
+
 func test_micke_gives_up() -> void:
 	RaceDay.forced = 1
 	Rings.forced = 1

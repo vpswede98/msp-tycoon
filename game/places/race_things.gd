@@ -18,10 +18,11 @@ const SOLIDS: Dictionary[String, Array] = {
 		[Vector3(0.08, 2.34, 2.08), Vector3(-2.13, 1.17, 0), 0.0], [Vector3(0.08, 2.34, 2.08), Vector3(2.13, 1.17, 0), 0.0],
 		[Vector3(0.83, 1.10, 0.52), Vector3(-0.76, 0.90, -0.74), 0.0],       # the kitchen
 		[Vector3(2.50, 1.60, 1.96), Vector3(0.88, 1.20, 0), 0.0],            # the benches, the table and the board over them
-		[Vector3(1.20, 1.00, 0.50), Vector3(2.76, 0.50, 0), 0.0]],           # the drawbar
+		[Vector3(1.20, 1.00, 0.50), Vector3(2.76, 0.50, 0), 0.0],            # the drawbar
+		[Vector3(0.14, 2.34, 2.08), Vector3(-1.19, 1.17, 0), 0.0]],          # the wall with the curtain: there is no floor behind it
 	"race_kiosk": [
 		[Vector3(0.06, 2.0, 2.10), Vector3(-1.50, 1.0, 0), 0.0], [Vector3(0.06, 2.0, 2.10), Vector3(1.50, 1.0, 0), 0.0], [Vector3(1.98, 2.0, 0.06), Vector3(-0.53, 1.0, -1.0), 0.0],
-		[Vector3(3.06, 2.0, 0.80), Vector3(0, 1.0, 0.66), 0.0],              # the table, and the cloth in front of it
+		[Vector3(2.92, 2.0, 0.80), Vector3(0, 1.0, 0.66), 0.0],              # the table, and the cloth in front of it. Inside the side walls, so that these are met first
 		[Vector3(0.40, 0.9, 0.30), Vector3(-1.00, 0.45, -0.44), 14.0], [Vector3(0.36, 0.9, 0.86), Vector3(1.27, 0.45, -0.06), 0.0],
 		[Vector3(0.95, 1.9, 0.04), Vector3(1.86, 0.95, 1.31), -40.7], [Vector3(0.95, 1.9, 0.04), Vector3(-1.86, 0.95, 1.31), 40.7],       # its ropes
 		[Vector3(0.95, 1.9, 0.04), Vector3(1.86, 0.95, -1.31), 40.7], [Vector3(0.95, 1.9, 0.04), Vector3(-1.86, 0.95, -1.31), -40.7]],
@@ -46,7 +47,7 @@ const FLOORS: Dictionary[String, Array] = {
 }
 ## What opens: round which axis, and how far in degrees.
 const OPENS: Dictionary[String, Array] = {
-	"Door": [Vector3.UP, -168.0], "DoorSide": [Vector3.UP, 166.0], "Window": [Vector3.LEFT, 14.0], "Hatch": [Vector3.RIGHT, 82.0], "Lid": [Vector3.BACK, 74.0], "TinLid": [Vector3.RIGHT, -104.0],
+	"Door": [Vector3.UP, -168.0], "DoorSide": [Vector3.UP, 166.0], "Window": [Vector3.LEFT, 14.0], "Hatch": [Vector3.RIGHT, -82.0, 82.0], "Lid": [Vector3.BACK, 74.0], "TinLid": [Vector3.RIGHT, 104.0],
 }
 ## The hole a shut door leaves in what is solid: [size, middle].
 const DOORWAYS: Dictionary[String, Array] = {"Door": [Vector3(0.60, 2.1, 0.08), Vector3(-0.86, 1.05, 1.02)], "DoorSide": [Vector3(0.08, 2.0, 0.64), Vector3(0.84, 1.0, -0.71)]}
@@ -95,10 +96,11 @@ static func floor_over(things: Array, feet: Vector3, ground: float) -> float:
 	return ground
 
 
-## 0 shut, 1 as far as it goes. With `solid`, a shut door stops a body and an open one lets it through.
+## 0 shut, 1 as far as it goes. A third number is how far it is from shut in the model, for what is drawn open. With `solid`, a shut door stops a body and an open one lets it through.
 static func set_open(thing: Node3D, part: String, share: float, solid: CollisionObject3D = null) -> void:
 	var leaf := thing.find_child(part, true, false) as Node3D
-	leaf.basis = Basis(OPENS[part][0], deg_to_rad(float(OPENS[part][1]) * share))
+	var turn: Array = OPENS[part]
+	leaf.basis = Basis(turn[0], deg_to_rad(float(turn[1]) * share + (float(turn[2]) if turn.size() > 2 else 0.0)))
 	if solid != null:
 		var shut := solid.get_node_or_null("%s_%s" % [thing.name, part]) as CollisionShape3D
 		if shut != null:

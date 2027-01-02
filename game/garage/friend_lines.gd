@@ -153,7 +153,12 @@ func after_days(reply: Dictionary, zeb_owes: bool) -> String:
 	var closed: bool = events.any(func(event: Dictionary) -> bool: return str(event["type"]) == "month_closed")
 	if closed and not Guide.step(_state) in ["month_page", "month_red"]:
 		var month: Dictionary = Guide.month_page_values(_state)
-		if int(month["in"]) < int(month["out"]) and (month["unpaid"] as Array).is_empty():
+		var first: Array = events.filter(func(event: Dictionary) -> bool: return str(event["type"]) == "salary" and bool(event["first"]))
+		if not first.is_empty():
+			var left: int = int(month["in"]) - int(month["out"])
+			var how: String = "short" if left < 0 else "little" if left < int(first[0]["amount"]) else "well"
+			out.append(str(remarks["first_pay_" + how]).format(month.merged({"who": CareLines.called(str(first[0]["who"]))})))
+		elif int(month["in"]) < int(month["out"]) and (month["unpaid"] as Array).is_empty():
 			out.append(str(remarks["month_short"]).format(month))
 	return " ".join(out)
 

@@ -10,7 +10,8 @@ const AT_THE_CLINIC: PackedStringArray = ["rec_seen_first", "cut_first", "xray_t
 ## Steps that ask the player to find out what is in the way.
 const ASKS_AT_MILL: PackedStringArray = ["mill_no_internet", "mill_join_lost", "mill_broken", "storm_left"]
 ## These say "tonight", which is wrong from MORNING until AFTERNOON is over at 17:00, in minutes after midnight.
-const BY_THE_HOUR: PackedStringArray = ["quiet_garage", "quiet_office"]
+const BY_THE_HOUR: PackedStringArray = ["quiet_garage", "quiet_office", "wait_month", "wait_window", "stage_end"]
+const QUIET: PackedStringArray = ["quiet_garage", "quiet_office"]
 const MORNING := 300
 const AFTERNOON := 1020
 ## The city network has mended the line by then: "back before six this evening" in data/zeb_calls.json.
@@ -31,6 +32,8 @@ static func step(state: Dictionary, isp: Dictionary, step_id: String, key: Strin
 	var found: Variant = words.get(key, "")
 	if found is Array:
 		found = found[turn(state) % (found as Array).size()]
+	if is_said and step_id in QUIET and not bool((state["firm"].get("rest", {}) as Dictionary).get("over", false)) and GuideSpring.meanwhile(state) != "":
+		found = GuideSpring.meanwhile(state)
 	if step_id in BY_THE_HOUR and is_daytime(state["firm"]):
 		found = str(found).replace("tonight", "today")
 	# He tells that Tomas has rung before anything else, whoever comes next.

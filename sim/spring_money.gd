@@ -83,14 +83,13 @@ static func money(firm: Firm) -> Array[Dictionary]:
 	if OwnPay.can_choose(firm):
 		OwnPay._begin(firm)
 	out.append_array(HomeEnd.money(firm))
-	_buy(firm)
+	_buy(firm, out)
 	if _is_bill_day(firm):
 		var at: int = began(firm)
 		if at >= 0 and at < firm.day:
 			_month_of(firm, at, out)
 		OtherOne.month(firm, out)
-		ThirdMonth.money(firm)
-	OtherOne.once(firm)
+	OtherOne.once(firm, out)
 	return out
 
 
@@ -112,24 +111,29 @@ static func drive(firm: Firm, trips: int, month: Dictionary) -> void:
 
 
 ## The boxes for the first home come with the car that day, and those for the other two when somebody goes there, or some days later. The disks for the shop are bought once.
-static func _buy(firm: Firm) -> void:
+static func _buy(firm: Firm, out: Array[Dictionary]) -> void:
 	var its: Dictionary = firm.spring.pay
 	var at: int = began(firm)
 	if at < 0:
 		return
 	var bought: int = int(its.get("bought", 0))
-	var each: int = int(SpringPrice.value("boxes_home"))
 	if firm.spring.first == SpringJob.HOMES:
 		if bought == 0:
-			firm._pay(each, str(words("book")["boxes_one"]), Firm.ONCE)
+			buy_boxes(firm, 1, "boxes_one", out)
 			bought = 1
 		if bought == 1 and (StandardDay.is_on(firm) or firm.day >= GameDate.add_working_days(at, int(value("boxes")["after"]))):
-			firm._pay(each * 2, str(words("book")["boxes_two"]), Firm.ONCE)
+			buy_boxes(firm, 2, "boxes_two", out)
 			bought = 2
 	elif bought == 0:
 		firm._pay(int(value("disks")), str(words("book")["disks"]), Firm.ONCE)
 		bought = 2
 	its["bought"] = bought
+
+
+## It is more than anything else that is bought without the player buying it, so the card between the evenings tells it.
+static func buy_boxes(firm: Firm, homes: int, which: String, out: Array[Dictionary]) -> void:
+	var kr: int = int(SpringPrice.value("boxes_home")) * homes
+	out.append({"type": which, "day": firm.day, "amount": kr, "lent": firm._pay(kr, str(words("book")[which]), Firm.ONCE)})
 
 
 ## What the big ones and the own pay come to on the 25th, for whoever counts the days before it.

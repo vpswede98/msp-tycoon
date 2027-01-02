@@ -232,6 +232,18 @@ func test_the_sun_follows_the_clock() -> void:
 	room.free()
 
 
+## A winter morning is day, also when it is no Saturday.
+func test_a_winter_morning_is_light() -> void:
+	var room: OfficeRoom = _room()
+	room.set_day(368)
+	var seen: Array[float] = []
+	for hour: Array in [[10, 15], [16, 30]]:
+		room.set_clock(hour[0], hour[1])
+		seen.append((room._outside[0].get_shader_parameter("sky_light") as Vector3).y)
+	check(seen[0] > seen[1] * 2.5, "30 January: %s" % [seen])
+	room.free()
+
+
 ## The street is seen through the pane at the same hours: day, evening sun, dusk with the lamp lit, and night.
 func test_the_street_follows_the_clock() -> void:
 	var room: OfficeRoom = _room()

@@ -8,13 +8,13 @@
 	"tomas_rang": "Tomas has called. He's tried the new program, and it works.",
 	"per_rang": "Per has called. He got in, and the first photographs are on her page already.",
 	"papers_left": {
-		"one_left": "One paper is left on the hooks, from {name}, and there's time for {him} today.",
-		"one_call": "One paper is left on the hooks, from {name}. There's time to call {him} today, but not to drive there.",
+		"one_left": "One paper hangs on the hooks, from {name}, and there's time for {him} today.",
+		"one_call": "One paper hangs on the hooks, from {name}. There's time to call {him} today, but not to drive there.",
 		"many_left": "{names} are still waiting.",
 		"and": " and ",
-		"one_says": "{name}'s paper says what happens if {he} has to wait.",
+		"one_says": "{short}'s paper says what happens if {he} has to wait.",
 		"many_say": "Their papers say what happens if they have to wait.",
-		"one_stays": "{name}'s paper will still be on its hook tomorrow. It says what happens if {he} has to wait.",
+		"one_stays": "{short}'s paper will still be on its hook tomorrow. It says what happens if {he} has to wait.",
 		"many_stay": "The other papers will still be on the hooks tomorrow. They say what happens if they have to wait.",
 		"time_0": "There's no time for them today.",
 		"again": "You can call {who} again today, but there's no time for anything else.",
@@ -78,7 +78,7 @@
 					"sooner": {"after": "screen", "say": "I'll be there sooner if I know what's wrong.", "answer": "If I knew what's wrong, I wouldn't have rung."}
 				}
 			},
-			"if_it_waits": "The lad runs across the yard with paper. If nobody has come before {day}, Rolf's son-in-law does it, and we are not paid.",
+			"if_it_waits": "The lad runs across the yard with paper. If nobody has come before {day}, Rolf's son-in-law does it, and we don't get the {pay} kr.",
 			"lost_after": 3,
 			"calendar": {"last": "the last evening to go to Rolf's saw house", "lost": "Rolf's son-in-law goes to the saw house"},
 			"pay": 450,
@@ -109,10 +109,10 @@
 		},
 		"ingegerd": {
 			"who": "Per, for Ingegerd Byström",
-			"called": {"name": "Per", "he": "he", "him": "him"},
+			"called": {"name": "Ingegerd's nephew Per", "short": "Per", "he": "he", "him": "him"},
 			"place": "garage",
 			"text": "Ingegerd called at three. Somebody has given the heritage society forty old photographs, and she wants them on her page before the annual meeting on {meeting}. Her nephew Per is going to put them there from his home. But he can only see the page, like everybody else. He needs a way in to her machine. Call Per.",
-			"if_it_waits": "The annual meeting gets to see the page without the new photographs. On {day} it's too late to let Per in, and we are not paid.",
+			"if_it_waits": "The annual meeting gets to see the page without the new photographs. On {day} it's too late to let Per in, and we don't get the {pay} kr.",
 			"lost_after": 2,
 			"calendar": {"last": "the last evening to let Per in", "lost": "the heritage society's annual meeting is over"},
 			"phone": {

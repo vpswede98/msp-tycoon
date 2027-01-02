@@ -127,7 +127,7 @@ static func changes(firm: Firm) -> Array:
 static func friday(sim: NetworkSim) -> Array:
 	var firm: Firm = sim.firm
 	var its: Dictionary = March.of(firm)
-	if not March.has_zeb(firm) or str(its["stage"]) != March.CHANGE:
+	if not March.has_zeb(firm) or str(its["stage"]) != March.CHANGE and not March.is_last_day(firm):
 		return []
 	var texts: Dictionary = March.words("friday")
 	var out: Array = []
@@ -138,3 +138,12 @@ static func friday(sim: NetworkSim) -> Array:
 		elif str(its["zeb"]["answer"]) == March.NOBODY:
 			out.append(str(texts["nobody"]))
 	return out + (texts["rest"] as Array)
+
+
+## The same for the two weeks after it, on the last Friday: [the second week, the third].
+static func last_weeks(firm: Firm) -> Array:
+	if not March.is_last_day(firm):
+		return []
+	var texts: Dictionary = March.words("friday")
+	var at_shop: bool = firm.spring.first == "shop" and int(March.of(firm)["change_day"]) < 0
+	return [texts["second_shop" if at_shop else "second"], texts["third"]]

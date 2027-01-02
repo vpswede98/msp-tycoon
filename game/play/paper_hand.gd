@@ -4,6 +4,7 @@ extends Node3D
 ## hands hold it by its lower corners. It decides nothing; whoever takes a paper says how large it is and where it goes back to.
 
 const SHARE := 0.84                 ## of the height of the view, for the paper that is read
+const ENVELOPE_AWAY := 0.34         ## metres at least, for what is only looked at: closer, the hands fill the picture and the sleeves go past the eyes
 const LIFTED := 0.050               ## and that far over the middle of the view, so that the words at the foot of the screen have room
 const PINCH := "res://assets/models/own_hand_plug.glb"
 const UP_SECONDS := 0.46
@@ -124,7 +125,7 @@ func let_go() -> void:
 ## Where a paper of this size is held, seen from the eyes: it fills its share of the height of the view on every screen.
 func _held_at() -> Transform3D:
 	var half: float = tan(deg_to_rad(_eye.fov) * 0.5)
-	var away: float = maxf(_size.y / (_share * 2.0 * half), 0.16)
+	var away: float = maxf(_size.y / (_share * 2.0 * half), ENVELOPE_AWAY if _share < 0.6 else 0.16)
 	var high: float = 2.0 * half * away
 	var there := Transform3D(Basis(Vector3.RIGHT, LEAN), Vector3(_aside * high, _lifted * high, -away))
 	if nearer <= 0.0:

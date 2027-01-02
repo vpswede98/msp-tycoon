@@ -30,7 +30,7 @@ const LINE_LONGEST := 28
 const FACES := deg_to_rad(72.0)
 ## It is dark when the sun is this far under the edge, in degrees. In June it never gets there.
 const DARK_AT := 7.5
-## As much light as a clear winter day has, for the one Saturday somebody is here in January before the sun has gone.
+## As much light as a clear winter day has, before the sun has gone.
 const WINTER_DAY := 0.52
 const SUN_LOW := Color("ff9250")    ## the sun on the edge, a hand's width over it, and high
 const SUN_EVENING := Color("ffcf94")
@@ -749,7 +749,8 @@ func _show_late(late: float) -> void:
 func _show_light() -> void:
 	if not _found or _amount < 0.0:
 		return
-	var amount: float = _amount
+	# In winter it is day for a few hours, also when the calendar only knows its evenings.
+	var amount: float = _amount if _hour < 0.0 else maxf(_amount, WINTER_DAY * SeasonLight.daylight_at(_day, _seen_hour))
 	var day: float = 1.0 - _late
 	var glow: float = clampf(1.0 - absf(amount - 0.3) / 0.3, 0.0, 1.0)
 	var horizon: Color = SeasonLight.DARK_HORIZON.lerp(SeasonLight.BRIGHT_HORIZON, amount).lerp(SeasonLight.DUSK_HORIZON, glow * 0.45)

@@ -9,6 +9,7 @@ extends "res://tests/screen_test.gd"
 ## "windows"   somebody else has saved the playthrough while it was played: closing, a new name, and staying where one is
 ## "trouble"   chosen while the card fades, a save the list has not come to, damaged and refused ones, and one from when it was last opened
 ## "round"     garage, start screen, another playthrough, ten times. Nothing of one is left in the other
+## "away"      left from the clinic, the sawmill, the school and the office: the garage of the next game is as it is when it is the only one
 
 const START := "res://game/start/start_screen.tscn"
 const CableWay := preload("res://game/cables/cable_way.gd")
@@ -45,6 +46,8 @@ func _run(part: String) -> void:
 			await _trouble()
 		"round":
 			await _round()
+		"away":
+			await _away()
 	print("START passed=%d failed=%d" % [passed, failed])
 	if current_scene != null:
 		current_scene.queue_free()
@@ -610,6 +613,72 @@ func _round() -> void:
 	check("and no more memory", memory[-1] - memory[3] < 12.0, str(memory))
 
 
+func _away() -> void:
+	var home_again := GameHost.new(1)
+	check("the save loads, and the player drives to the garage", home_again.load_save(SaveFile.migrate(save_of("v10_november"))) and bool(home_again.submit(GoCommand.new("garage"))["ok"]))
+	_write(JSON.stringify(home_again.to_save()), Playthroughs.old_save)
+	var ids: Dictionary[String, String] = {}
+	for place: String in ["clinic", "mill", "school", "office"]:
+		var there := GameHost.new(1)
+		check("the save for the %s loads" % place, there.load_save(SaveFile.migrate(save_of("v10_november"))))
+		var reply: Dictionary = there.submit(GoCommand.new(place))
+		if bool(reply["ok"]):
+			ids[place] = Playthroughs.put_down(there.to_save(), "In the " + place)
+		else:
+			print("     nobody is let in at the %s that evening: %s" % [place, reply["code"]])
+	check("there are places to leave from", ids.size() >= 2, str(ids.keys()))
+	await _open_start()
+	start().play(Playthroughs.FIRST)
+	check("the garage, before anything else", await _in_the_game())
+	await wait(1.0)
+	var first: Dictionary = _what_is_seen()
+	var ways: Dictionary = _how_cables_hang()
+	check("it is the garage, with cables", str(first["place"]) == "garage" and not ways.is_empty(), "%s, %d" % [first["place"], ways.size()])
+	game()._to_the_start_screen()
+	await _at_the_start()
+	for place: String in ids:
+		start().play(ids[place])
+		check("%s: in" % place, await _in_the_game())
+		await until(func() -> bool: return (game().get("_places") as Places).at == place and (game().get("_places") as Places).play() != null, 30.0)
+		await wait(1.0)
+		print("     %s: %d holes, %d gates, %d surfaces" % [place, CableMath.holes.size(), CableMath.gates.size(), CableMath.surfaces.size()])
+		game()._to_the_start_screen()
+		check("%s: back at the start screen" % place, await _at_the_start())
+		start().play(Playthroughs.FIRST)
+		check("%s: and into the garage" % place, await _in_the_game())
+		await wait(1.0)
+		var seen: Dictionary = _what_is_seen()
+		for again: int in 12:
+			if seen == first:
+				break
+			await wait(0.25)
+			seen = _what_is_seen()
+		var differs := PackedStringArray()
+		for key: String in seen:
+			if seen[key] != first[key]:
+				differs.append("%s: %s, and %s without it" % [key, seen[key], first[key]])
+		check("after the %s the garage is as it was" % place, differs.is_empty(), "\n   ".join(differs))
+		var now: Dictionary = _how_cables_hang()
+		var moved: Array = ways.keys().filter(func(id: Variant) -> bool: return not now.has(id) or now[id] != ways[id])
+		check("after the %s its cables hang as they did" % place, moved.is_empty(), str(moved))
+		game()._to_the_start_screen()
+		await _at_the_start()
+
+
+## The way of each cable as it is worked out now, whatever was drawn before: {id: points}.
+func _how_cables_hang() -> Dictionary:
+	var out: Dictionary = {}
+	var cables: Dictionary = game().get("_cables") as Dictionary
+	for id: Variant in cables:
+		var mesh: Node3D = cables[id] as Node3D
+		var boxes: Array = []
+		for part: Node in mesh.find_children("*", "MeshInstance3D", true, false):
+			if (part as MeshInstance3D).mesh != null:
+				boxes.append(str((part as MeshInstance3D).mesh.get_aabb().size.snappedf(0.01)))
+		out[id] = str(boxes)
+	return out
+
+
 ## Everything a playthrough is made of that nobody frees by hand, by where it stands. What is held in a circle is never let go.
 func _find_parts(of: Object, path: String, out: Dictionary[String, WeakRef], seen: Dictionary) -> void:
 	if of == null or seen.has(of.get_instance_id()) or path.count("/") > 5:
@@ -636,8 +705,9 @@ func _what_is_seen() -> Dictionary:
 	return {
 		"day": int(firm()["day"]), "money": int(firm()["money"]), "place": (game().get("_places") as Places).at, "step": str(game().get("_guide_step")),
 		"cables": cables.size(), "state": JSON.stringify(host().get_state()).md5_text(), "things in sight": shown,
-		"first snow": SeasonLight.first_snow, "surfaces": CableMath.surfaces.size(), "holes": CableMath.holes.size(), "drops": CableMath.drops.size(),
+		"first snow": SeasonLight.first_snow, "surfaces": CableMath.surfaces.size(), "holes": CableMath.holes.size(), "gates": CableMath.gates.size(), "cases": CableMath.cases.size(), "fronts": CableMath.fronts.size(), "walls for a fibre": CableMath.fibre_walls.size(), "drops": CableMath.drops.size(),
 		"floors": CableWay.floors.size(), "ways": CableWay.things.size(), "dark in the arms": snappedf(InArms.dark, 0.01), "lamp shadows": LampShadows.level,
+		"lamps on the devices": snappedf(DeviceView._lit_green.emission_energy_multiplier, 0.01) if DeviceView._lit_green != null else -1.0,
 		"paused": paused, "time": Engine.time_scale, "mute": AudioServer.is_bus_mute(0),
 	}
 

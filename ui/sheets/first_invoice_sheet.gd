@@ -37,9 +37,9 @@ func _init() -> void:
 	var wide: float = FORM_AT.size.x - INNER * 2.0
 	_offers = Bill.value("invoice")["offers"]
 	_to = OptionButton.new()
-	_to.add_item("")
 	for offer: String in _offers:
 		_to.add_item(str(_words["offers"][offer]))
+	_to.select(-1)     # nobody is chosen for the player
 	_place("to", _to, 104, wide)
 	_what = LineEdit.new()
 	_what.max_length = 60
@@ -136,10 +136,10 @@ func _on_write() -> void:
 	for box: Button in _days:
 		if box.button_pressed:
 			days = int(box.get_meta("days"))
-	if days == 0 and _to.selected > 0 and _what.text != "" and _hours.text != "" and _each.text != "":
+	if days == 0 and _to.selected >= 0 and _what.text != "" and _hours.text != "" and _each.text != "":
 		_problem.text = str(_words["no_days"])
 		return
-	written.emit(str(_offers[_to.selected - 1]) if _to.selected > 0 else "", _what.text, int(_hours.text), int(_each.text), days)
+	written.emit(str(_offers[_to.selected]) if _to.selected >= 0 else "", _what.text, int(_hours.text), int(_each.text), days)
 
 
 func show_result(reply: Dictionary) -> void:

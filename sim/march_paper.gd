@@ -102,6 +102,13 @@ static func lets_in(sim: NetworkSim, site: String) -> Array:
 	return S.rules_for(sim, site, ALARM).map(func(rule: Dictionary) -> String: return str(rule["from"]))
 
 
+## Whether the alarm centre would get in there from its new number, whoever wrote the rule and however. What stands in the router decides it, the first rule that fits.
+static func is_ready(sim: NetworkSim, site: String) -> bool:
+	var gate: NetworkSim.SimDevice = sim.dev(S.thing(sim, site, "box"))
+	var rule: Dictionary = FirewallRule.deciding(gate.rules, new_number(), 1, "tcp", port())
+	return not rule.is_empty() and str(rule["action"]) == FirewallRule.ALLOW and Ip.parse(str(rule["to_ip"])) == S.address(sim, S.thing(sim, site, ALARM))
+
+
 # ---------------------------------------------------------------------------
 # Whether a line holds
 
@@ -184,6 +191,14 @@ static func _asked(sim: NetworkSim, site: String, line: String, kind: String) ->
 	var with: Dictionary = S.values(sim)
 	var values: Dictionary = {"n": S.LINES.find(line) + 1, "tag": with["tag"], "place": Sites.called(sim, site)}
 	var says: String = "why_apart" if kind == WHY and line == "apart" else kind
+	var sits: String = sim.peer_of(S.thing(sim, site, "air") + "/lan1")
+	if kind == WHY and line == "visitors" and str(with["port"]) == "":
+		# The line is about a switch. An old one has no settings, and then the cable goes in the router, or is there already.
+		if sits != "" and sim.device_of(sits) == S.thing(sim, site, "box"):
+			says = "why_moved"
+			values["port"] = "LAN " + sim.port_name_of(sits).trim_prefix("lan")
+		elif not sim.dev(S.thing(sim, site, "switch")).managed:
+			says = "why_plain"
 	if kind == WRONG:
 		says = line
 		match line:

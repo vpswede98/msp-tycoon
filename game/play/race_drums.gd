@@ -6,16 +6,17 @@ extends Node3D
 ## What lies on the field is the host's (RaceRoads). A cable that has only its one end in is nobody's yet, and is here.
 
 const MODEL := "res://assets/models/race_drum.glb"
-const FIST := "res://assets/models/own_hand_bag.glb"
+const FIST := "res://assets/models/own_hand_drum.glb"
 const DRUM := "race_drum"
-const HOLD := Vector3(0.25, -0.80, -0.52)
+const HOLD := Vector3(0.33, -0.82, -0.52)
+const ASIDE := Vector3(0.50, -0.90, -0.50)     ## in front of a box with ports
 const TURNED := -1.15
 const TIPPED := 0.34
 ## By the drawbar of the caravan, as they were lifted out of the car.
 const BY_THE_CARAVAN: Array[Vector3] = [Vector3(22.55, 0, 5.35), Vector3(22.15, 0, 4.72)]
 const LOOKS: Array[float] = [28.0, 71.0]
 const HANDLE_HIGH := 0.39
-const ROLLS_NEAR := 1.0          ## metres: the end of the cable comes along as long as it is this close
+const ROLLS_NEAR := 2.6          ## metres: the end of the cable comes along as long as it is this close. The mouths of the pipe are down in the ditch, and he walks past on the bank
 const ROLL_SPEED := 4.2
 const STARTS_NEAR := 4.0
 
@@ -35,6 +36,7 @@ var _slides: float = 0.0
 var _rest: MeshInstance3D
 var _drawn_from: float = -1.0
 var _told_metres: int = -1
+var _aside: float = 0.0
 
 
 func setup(play: PlacePlay, cables: RaceCables) -> void:
@@ -165,6 +167,11 @@ func put_down(at: Vector3 = Vector3.INF, is_quiet: bool = false) -> void:
 	_p._game._steps._refresh_guide()
 
 
+## The drum in the hand has its cable out behind it, or winds one up.
+func is_trailing() -> bool:
+	return carried != -1 and (trails[carried] != null or not rolling.is_empty())
+
+
 func _in_front() -> Vector3:
 	var player: Player = _p._player
 	var from: Vector3 = player.global_position + Vector3(0, 0.3, 0)
@@ -182,9 +189,10 @@ func process(delta: float) -> void:
 	if carried == -1:
 		return
 	var camera: Camera3D = _p._player.camera()
+	_aside = move_toward(_aside, 1.0 if rolling.is_empty() and bool(_p.call("is_at_a_box")) else 0.0, delta * 3.5)
 	var level := Basis(Vector3.UP, camera.global_basis.get_euler().y)
 	var sway: float = sin(Time.get_ticks_msec() * 0.0042) * 0.016 * clampf(_p._player.velocity.length(), 0.0, 1.5)
-	var hand := Transform3D(level * Basis(Vector3.UP, TURNED) * Basis(Vector3.BACK, TIPPED + sway), camera.global_position + level * HOLD)
+	var hand := Transform3D(level * Basis(Vector3.UP, TURNED) * Basis(Vector3.BACK, TIPPED + sway), camera.global_position + level * HOLD.lerp(ASIDE, smoothstep(0.0, 1.0, _aside)))
 	var drum: Node3D = drums[carried]
 	drum.global_transform = drum.global_transform.interpolate_with(hand, clampf(delta * 13.0, 0.0, 1.0))
 	_fist.global_transform = Transform3D(level, drum.global_transform * Vector3(0, HANDLE_HIGH, 0))
@@ -253,7 +261,7 @@ func plug_in(port: String) -> void:
 		return
 	_forget_trail(carried)
 	_p._sounds.play_at("plug_in", mouth.origin)
-	_p._hud.say(_p.call("say", "laid_open" if past == RaceRoads.OPEN and is_across else "laid", {"metres": metres, "left": int(reply["left"])}), 6.0 if past == RaceRoads.OPEN else 4.0)
+	_p._hud.say(_p.call("say", "laid_open" if past == RaceRoads.OPEN and is_across else "laid", {"metres": RaceErrand.metres(metres), "left": RaceErrand.metres(int(reply["left"]))}), 6.0 if past == RaceRoads.OPEN else 4.0)
 	_show_left(carried)
 
 
@@ -403,7 +411,7 @@ func _draw_rest(gone: float) -> void:
 		var t: float = k / 5.0
 		line.insert(0, Vector3(lerpf(ground.x, hand.x, t), lerpf(ground.y, hand.y, t * t), lerpf(ground.z, hand.z, t)))
 	_rest.mesh = CableRun.build_tube(line, RaceWays.RADIUS, 5)
-	_rest.material_override = RaceCables.coat(RaceCables.OURS, 0.5)
+	_rest.material_override = RaceCables.coat(RaceCables.colour_of(_cables.road(int(rolling["road"]))), 0.5)
 
 
 func _end_of_it() -> void:
@@ -417,7 +425,7 @@ func _end_of_it() -> void:
 		_cables.refresh()
 		return
 	_p._sounds.play_at("plug_out", drums[carried].global_position, -4.0)
-	_p._hud.say(_p.call("say", "rolled", {"metres": int(reply["metres"])}), 3.0)
+	_p._hud.say(_p.call("say", "rolled", {"metres": RaceErrand.metres(int(reply["metres"]))}), 3.0)
 	_show_left(carried)
 	rolled.emit(id)
 

@@ -207,6 +207,26 @@ static func make() -> Theme:
 	theme.set_font("font", "LineEdit", mono_font())
 	theme.set_font_size("font_size", "LineEdit", SIZE_MONO)
 
+	# A field with a list: written in like a form, and the list is a slip of the same paper with the line under the mouse in shade.
+	theme.set_stylebox("normal", "OptionButton", flat(PAPER_LIGHT, MARKER_BLACK, Vector4i(1, 1, 1, 2), 8.0, 5.0))
+	theme.set_stylebox("hover", "OptionButton", flat(PAPER, MARKER_BLACK, Vector4i(1, 1, 1, 2), 8.0, 5.0))
+	theme.set_stylebox("pressed", "OptionButton", flat(PAPER_SHADE, MARKER_BLACK, Vector4i(1, 1, 1, 2), 8.0, 5.0))
+	theme.set_stylebox("disabled", "OptionButton", flat(PAPER_SHADE, PENCIL, Vector4i(1, 1, 1, 2), 8.0, 5.0))
+	theme.set_stylebox("focus", "OptionButton", flat(PAPER, MARKER_BLACK, Vector4i(2, 2, 2, 3), 0.0, 0.0, false))
+	theme.set_icon("arrow", "OptionButton", _down_texture(MARKER_BLACK))
+	theme.set_constant("arrow_margin", "OptionButton", 12)
+	theme.set_stylebox("panel", "PopupMenu", flat(PAPER_LIGHT, MARKER_BLACK, Vector4i(1, 1, 2, 3), 6.0, 6.0))
+	theme.set_stylebox("hover", "PopupMenu", flat(PAPER_DARK, PAPER_DARK, Vector4i(0, 0, 0, 0)))
+	theme.set_color("font_color", "PopupMenu", MARKER_BLACK)
+	theme.set_color("font_hover_color", "PopupMenu", MARKER_BLACK)
+	theme.set_color("font_disabled_color", "PopupMenu", PENCIL)
+	theme.set_icon("radio_unchecked", "PopupMenu", _ring_texture(false, MARKER_BLACK))
+	theme.set_icon("radio_checked", "PopupMenu", _ring_texture(true, MARKER_BLACK))
+	theme.set_constant("v_separation", "PopupMenu", 10)
+	theme.set_constant("h_separation", "PopupMenu", 10)
+	theme.set_constant("item_start_padding", "PopupMenu", 6)
+	theme.set_constant("item_end_padding", "PopupMenu", 6)
+
 	# Sliders: a ruled line and a paper tab to drag.
 	theme.set_stylebox("slider", "HSlider", flat(MARKER_BLACK, MARKER_BLACK, Vector4i(0, 0, 0, 0), 0.0, 1.5))
 	theme.set_stylebox("grabber_area", "HSlider", flat(MARKER_BLACK, MARKER_BLACK, Vector4i(0, 0, 0, 0), 0.0, 1.5))
@@ -295,6 +315,17 @@ static func _grabber_texture(fill: Color) -> ImageTexture:
 	image.fill(MARKER_BLACK)
 	image.fill_rect(Rect2i(1, 1, 11, 23), fill)
 	image.fill_rect(Rect2i(6, 6, 1, 13), MARKER_BLACK)
+	return ImageTexture.create_from_image(image)
+
+
+## The tip that says there is a list under it.
+static func _down_texture(ink: Color) -> ImageTexture:
+	var image: Image = Image.create(18, 12, false, Image.FORMAT_RGBA8)
+	image.fill(Color(ink, 0.0))
+	for i: int in 9:
+		for thick: int in 3:
+			for x: int in [i, 17 - i]:
+				image.set_pixel(x, i + thick, ink)
 	return ImageTexture.create_from_image(image)
 
 

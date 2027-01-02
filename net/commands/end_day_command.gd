@@ -57,6 +57,10 @@ func to_dict() -> Dictionary:
 	return {"type": type_name(), "to_day": to_day}
 
 
+## Somebody has written and the answer is on our computer. The night with the phone leaves the evening before it alone then, so that it can be read.
+const TO_READ: PackedStringArray = ["bill_after", "bill_left", "bill_no_copy", "bill_copy_back", "bill_heard"]
+
+
 func read(data: Dictionary) -> void:
 	to_day = int(data.get("to_day", -1))
 
@@ -74,7 +78,7 @@ func read(data: Dictionary) -> void:
 static func rest(sim: NetworkSim, state: Dictionary) -> Dictionary:
 	if NightGuest.is_on(sim.firm):
 		return {"day": sim.firm.day + 1, "text": str(GameDate.of(sim.firm.day + 1)["text"]), "idle": true, "known": true, "waits": false, "why": "", "passes": false, "over": false,
-				"hooks": [], "left": ""}
+				"hooks": [], "left": ""}.merged(_marked(sim.firm))
 	var has_paper: bool = GuidePhone.hangs(state) and Guide.step(state) == GuidePhone.PAPER
 	state = GuidePhone.without(state)
 	# Whoever ends the day in the office is told what one in the garage would be: the days are the same.
@@ -112,7 +116,16 @@ static func rest(sim: NetworkSim, state: Dictionary) -> Dictionary:
 	return {"day": needed["day"], "text": str(GameDate.of(int(needed["day"]))["text"]), "idle": idle and not has_paper, "known": needed["known"],
 			"waits": has_paper or not idle and step != "box_here" and not sim.firm.night_call.is_on(),
 			"why": needed.get("why", ""), "passes": bool(needed["known"]) and sim.firm.passes_something(int(needed["day"])), "over": over,
-			"hooks": hooks, "left": left}
+			"hooks": hooks, "left": left}.merged(_marked(sim.firm))
+
+
+## {"marks": [{"day", "mark"}]}: what somebody has said the date of, in the few words one writes in a calendar. {} when nobody has.
+static func _marked(firm: Firm) -> Dictionary:
+	var out: Array[Dictionary] = []
+	for event: Dictionary in firm._waiting():
+		if str(event.get("mark", "")) != "" and int(event["day"]) > firm.day:
+			out.append({"day": int(event["day"]), "mark": str(event["mark"])})
+	return {} if out.is_empty() else {"marks": out}
 
 
 ## The first evening before `until` on which something that is there now can be done: {"day", "left"}, with -1 when there is none. Nobody opens
@@ -333,7 +346,7 @@ func apply(sim: NetworkSim) -> Dictionary:
 	if by_calendar and sim.firm.day > from and NightGuest.is_due(sim) and _is_free(sim.get_state()):
 		NightGuest.begin(sim)
 		events.append({"type": "night_phone", "day": sim.firm.day})
-	elif by_calendar and sim.firm.day > from and PhoneNight.is_due(sim) and _is_free(sim.get_state()):
+	elif by_calendar and sim.firm.day > from and PhoneNight.is_due(sim) and _is_free(sim.get_state()) and not events.any(func(one: Dictionary) -> bool: return TO_READ.has(str(one["type"]))):
 		PhoneNight.begin(sim)
 		events.append({"type": "phone_night", "day": sim.firm.day})
 	elif in_office and not AuctionDays.is_the_morning(sim.firm) and not SpringDays.is_the_morning(sim.firm) and not ThirdMonth.is_today(sim.firm) and not RoofDays.is_the_day(sim.firm) and not ShopDay.is_today(sim.firm) and not RaceDay.is_the_morning(sim.firm):  # those days say themselves where they begin

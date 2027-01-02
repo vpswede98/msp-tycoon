@@ -622,7 +622,7 @@
 	"SHOP_PC_OFF": "The old computer is off. It has to be on for that.",
 	"SHOP_DISK_FULL": "The disk is full already, with what was copied before.",
 	"SHOP_DISK_THERE": "The disk is still at Barometerboden. Somebody has to drive over with it.",
-	"SHOP_NO_MACHINES": "There has to be a machine at ours for each of the three, and they have to be on: the clock shop, the barometer shop and the shelf list.",
+	"SHOP_NO_MACHINES": "There has to be a machine at ours for each of the three, and they have to be on: the clock shop, the barometer shop and the stock list.",
 	"SHOP_NO_WAY_OUT": "The machine for the clock shop fetches the files from the old computer, and it doesn't get out on the internet. Look at its address, its gateway and its VLAN.",
 	"SHOP_NO_FILES": "There's nothing to open yet. The files have to come over from the old computer first.",
 	"SHOP_ONLY_COPY": "The shops are nowhere else than on that computer yet. Copy everything to ours first.",

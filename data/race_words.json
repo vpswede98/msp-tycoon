@@ -2,7 +2,9 @@
 	"calendar": {
 		"order": "the cable for Micke's race has to be ordered",
 		"race": "Micke's race, at the gravel pit",
-		"monday": "the Monday after the race"
+		"monday": "the Monday after the race",
+		"mark_order": "order the cable",
+		"note": "Micke's race"
 	},
 	"book": "Vrångbo MK, race day",
 	"book_less": "Vrångbo MK, race day, less {cost} kr for the cable",
@@ -16,6 +18,13 @@
 		"page": "the club's page",
 		"cards": "the card machine in the kiosk"
 	},
+	"gone": {
+		"times": "the clock has stopped",
+		"sheet": "the big screen shows nothing new",
+		"page": "the club's page gets no more times",
+		"cards": "Lasse's card machine has no contact"
+	},
+	"left": ["no cables", "one cable", "two cables", "three cables", "four cables", "five cables", "six cables"],
 	"spots": {
 		"hut": "the club's hut",
 		"caravan": "the caravan",
@@ -23,21 +32,33 @@
 		"finish": "the finish line",
 		"kiosk": "the kiosk"
 	},
+	"things": {
+		"t_line": "the phone line",
+		"t_router": "the router in the hut",
+		"t_van": "the switch in the caravan",
+		"t_big": "the switch in the caravan",
+		"t_fin": "the switch at the finish line",
+		"t_kio": "the switch in the kiosk",
+		"t_laptop": "Micke's laptop",
+		"t_screen": "the computer in the horse box",
+		"t_times": "the timing box",
+		"t_cards": "the card machine"
+	},
 	"heats": [
 		{
 			"name": "heat one",
 			"winner": "Sonja Ek",
-			"time": "0:46.2"
+			"time": "0:24.6"
 		},
 		{
 			"name": "heat two",
 			"winner": "Tompa Grahn",
-			"time": "0:45.1"
+			"time": "0:23.9"
 		},
 		{
 			"name": "heat three",
-			"winner": "Bengan",
-			"time": "0:47.8"
+			"winner": "Lillen",
+			"time": "0:25.3"
 		},
 		{
 			"name": "the final",
@@ -51,7 +72,8 @@
 			"says": {
 				"morning": [
 					"you came. good. bengan has walked round the track twice already.",
-					"this is what i need. my laptop is in the caravan, and it has to hear the timing box at the finish line. the computer in the horse box has to hear my laptop. that's the big screen.",
+					"this is what i need. my laptop is in the caravan, and it has to hear the timing box at the finish line. that's where the times come from.",
+					"then the big screen, so everybody can see the times. there's a computer for it in the horse box, and that one has to hear my laptop too.",
 					"the internet is in the hut up on the slope. my laptop needs it for the club's page, and lasse needs it for his card machine.",
 					"there are three small switches from work, one in the caravan, one at the finish line and one in the kiosk. the cable is by the caravan."
 				],
@@ -73,11 +95,11 @@
 					"i haven't touched anything. i've been standing here with the megaphone the whole time."
 				],
 				"mended": [
-					"we do heat three once more. bengan says he wasn't ready anyway."
+					"we do heat three once more. lillen says he wasn't ready anyway."
 				],
 				"break": [
 					"one thing. in the final they drive as if there was no monday. last year one of them came out through the rope by the third corner.",
-					"there are two cables to the finish line now. can't we have both? if one gets run over?"
+					"with all the cables in, there are two ways to the finish line. can't we have both? if one gets run over?"
 				],
 				"break_plain": [
 					"everybody has had a sausage. do we drive the final?"
@@ -137,7 +159,7 @@
 					"Your cable's flat out there, if that means anything to you."
 				],
 				"storm": [
-					"The card machine says no contact. It worked when Bengan was in here for a coffee, and then he bent down to something under the table and it stopped."
+					"The card machine says no contact. It worked when Bengan was in here for a coffee, and then he did something with the cables on my table and it stopped."
 				],
 				"mended": [
 					"It takes cards again. I've got the last six on paper."
@@ -178,9 +200,10 @@
 				],
 				"storm": [
 					"it all went in the same second. it wasn't one thing and then the next. and the lamps on this switch flash all at once, every one of them.",
-					"what was left on the drum i laid over to the kiosk, in case we have to move the box. one end is in the switch here. the other end was just lying in the grass."
+					"i had a grey cable with me, and i laid it from here to the kiosk, in case we have to move the box. one end is in the switch here. the other end was just lying in the grass."
 				],
 				"mended": [
+					"i laid that grey cable in case we had to move the box. with both its ends in, there was a way all round. a small switch just passes on what it gets, and after one lap it gets it again.",
 					"this wasn't on the list. i've written it down as fifteen."
 				],
 				"break": [
@@ -204,7 +227,7 @@
 			"name": "Jocke",
 			"says": {
 				"morning": [
-					"The generator's going. I've put it behind the horse box so we don't have to hear it.",
+					"The generator's going. The caravan and the big screen get their power from it, through the two orange leads.",
 					"Take a drum by its handle and walk. The cable lies where you've walked, and the drum shows how much is left."
 				],
 				"heats": [
@@ -292,7 +315,8 @@
 		"mark_lamp": "The start lamp",
 		"mark_yellow": "The yellow lamp",
 		"drum": "Take the drum by its handle",
-		"drum_left": "{metres} metres left on it.",
+		"drum_left": "{metres} left on it.",
+		"drum_swap": "Take this drum instead",
 		"put_drum": "Right click puts the drum down.",
 		"plug_drum": "Plug in the end of the cable: {port}",
 		"plug_drum_last": "Plug in the other end: {port}",
@@ -302,16 +326,20 @@
 		"drum_back": "The end is out, and the cable is back on the drum.",
 		"drum_has_end": "One end of this drum's cable is in a port. Plug the other end in first, or pull it out.",
 		"in_use": "That port is in use. Pull its plug first, or pick a free port.",
-		"laid": "{metres} metres laid. {left} metres left on the drum.",
-		"laid_open": "{metres} metres laid, and {left} left on the drum. Where the cars drive out it lies on the bare ground.",
+		"laid": "{metres} laid. {left} left on the drum.",
+		"laid_open": "{metres} laid, and {left} left on the drum. Where the cars drive out it lies on the bare ground.",
 		"pipe_put": "Let the drum through the pipe",
 		"pipe_short": "There isn't enough left on this drum to reach through the pipe.",
 		"pipe_done": "The drum has rolled out at the other end of the pipe. Go round and take it there.",
 		"pipe_first": "Plug the end of the cable into a port first.",
-		"road": "The cable from {from} to {to}, {metres} metres",
+		"road": "The cable from {from} to {to}, {metres}",
+		"not_yours": "You didn't lay this one. It's grey, and yours are black.",
+		"goes": "This cable goes to {to}.",
+		"goes_grey": "This grey cable goes to {to}. You didn't lay it.",
 		"roll_up": "Roll up the cable from {from} to {to}",
 		"roll_at_end": "Begin at one of its ends.",
-		"rolled": "{metres} metres rolled up.",
+		"port_evening": "Nothing has to be unplugged. Click the end of a cable on the ground, and walk along it.",
+		"rolled": "{metres} rolled up.",
 		"past": {
 			"": "",
 			"pipe": "It goes through the pipe under the cars' way out.",
@@ -329,7 +357,7 @@
 		"hold_plug_how": "Click a free port with it. Right click lays it down.",
 		"plug_down": "The plug lies in the grass, beside what it was in.",
 		"no_further": "The cable isn't longer than that. The plug lies in the grass again.",
-		"patch_end": "An ordinary cable is 25 metres, and that was all of it. Take a drum for a longer way.",
+		"patch_end": "An ordinary cable is 30 metres, and that was all of it. Take a drum for a longer way.",
 		"line_port": "This is the line the internet comes in on. It's in the right port.",
 		"big": "Take the switch out of the car",
 		"big_how": "It goes in the caravan, where the small switch stands. Right click puts it back in the car.",
@@ -340,9 +368,12 @@
 		"door_open": "Open the door",
 		"door_shut": "Shut the door",
 		"card_drum": "Click a port with the drum in your hand, and the end of the cable goes in there.",
-		"card_laying": "{metres} metres left on the drum. The cable lies where you walk. Click a port where it ends.",
-		"card_laying_to": "{metres} metres left on the drum, and {far} in a straight line to {to}. The cable lies where you walk.",
-		"card_rolling": "Walk along the cable. There are {metres} metres of it left on the ground.",
+		"card_other_drum": "There's only {metres} left on this drum, and it's {far} to {to}. Take the other drum.",
+		"card_hands": "You need your hands free for this. Right click puts the drum down.",
+		"card_put_down": "One end of the cable is plugged in. Pick up the drum again and walk on with it.",
+		"card_laying": "{metres} left on the drum. The cable lies where you walk. Click a port where it ends.",
+		"card_laying_to": "{metres} left on the drum, and {far} in a straight line to {to}. The cable lies where you walk.",
+		"card_rolling": "Walk along the cable. {metres} of it still on the ground.",
 		"card_evening": "The last car with a trailer drove off at half past five.",
 		"card_final": {
 			"task": "Watch the final",
@@ -353,6 +384,8 @@
 			"line": "{heat}. on the line.",
 			"heat": "{heat} is over. {winner} wins. {time}.",
 			"crushed": "stop. somebody drove over a cable, and something doesn't work any more.",
+			"half_1": "sonja ek is first after the second corner, and anki is right behind her.",
+			"half_2": "tompa grahn and bengan are side by side. nobody gives way.",
 			"lamp_turned": "it drove right over the cable, and the clock never stopped. the other one took over. so the yellow lamp in the caravan must be green now.",
 			"lamp_dark": "it drove right over the cable that was waiting. everything goes by the other one, so the clock never stopped.",
 			"storm": "stop, stop. the clock's gone, and so is the screen. stay where you are, everybody.",
@@ -368,7 +401,10 @@
 			"boot": "The switch in the car",
 			"big": "It goes here",
 			"car": "The car",
-			"roll": "An end of a cable"
+			"roll": "An end of a cable",
+			"corner": "The third corner",
+			"in_caravan": "In the caravan",
+			"in_sheet": "In the horse box"
 		},
 		"looks": {
 			"race_coffee_list": [

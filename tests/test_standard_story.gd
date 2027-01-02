@@ -2,6 +2,8 @@ extends "res://tests/case_february.gd"
 ## The paper on 10 February: it is written from the player's own way of doing the first home, whatever that was, whoever works for us goes with it and tells about it in
 ## their own way, and the day has as many hours as it has.
 
+const StandardSheet := preload("res://ui/sheets/standard_sheet.gd")
+
 
 func test_every_way_can_be_told() -> void:
 	check(WAYS.size() >= 12, "at least twelve ways")
@@ -178,7 +180,16 @@ func test_the_paper_goes_on_the_wall() -> void:
 	refused(h.submit(HangStandardCommand.new()), "NO_PAPER", "not before it holds", "")
 	writes(h, best())
 	sends(h, TWO)
+	# The last that was looked at is a home. Whoever clicks the paper on the desk then has the paper itself on top, with the button the card names.
+	var sheet := StandardSheet.new()
+	sheet.show_how(how(h), true)
+	sheet.expect(THREE)
 	sends(h, THREE)
+	sheet.show_how(how(h))
+	equal(sheet.shown, THREE, "what was done there is read")
+	sheet.show_how(how(h), true)
+	equal([sheet.shown, sheet.buttons.has("hang")], [StandardSheet.PAPER_TAB, true], "and then it is the paper")
+	sheet.free()
 	equal(Guide.step(h.get_state()), "way_hang", "the last thing of the day")
 	does(h, HangStandardCommand.new())
 	refused(h.submit(HangStandardCommand.new()), "NO_PAPER", "once", "")

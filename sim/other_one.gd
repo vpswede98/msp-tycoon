@@ -86,11 +86,25 @@ static func waiting(firm: Firm) -> Array[Dictionary]:
 			out.append({"day": at, "text": str(texts["letter"]), "unforeseen": true})
 	elif is_open(firm):
 		out.append({"day": tomorrow, "text": str(texts["again"]).format({"who": words("names")[of(firm)["who"]]}), "told": true})
+		if is_last_try(firm) and not _micke_calls_from(tomorrow):
+			out[-1]["then"] = -1
 	elif str(of(firm)["race"]) == RINGS:
 		out.append({"day": tomorrow, "text": str(texts["race"]), "unforeseen": true})
+		if is_last_try(firm):
+			out[-1]["then"] = -1
 	elif is_taken(firm) and int(of(firm)["done"]) >= firm.day + 1:
 		out.append({"day": int(of(firm)["done"]), "text": str(texts["done"]).format({"who": words("names")[of(firm)["who"]]}), "told": true, "then": -1})
 	return out
+
+
+## The next time would be one too many: whoever waits for an answer gives up that day. It brings nothing, so it is no evening of its own.
+static func is_last_try(firm: Firm) -> bool:
+	return int(of(firm)["tries"]) + 1 >= int(value("evenings"))
+
+
+## Micke asks about the race as soon as the letter has its answer, unless it is too late in April for it.
+static func _micke_calls_from(day: int) -> bool:
+	return RaceDay.is_open() and day <= GameDate.day_of(2009, 4, int(value("race_last")))
 
 
 static func taken(firm: Firm) -> Array[int]:
@@ -118,7 +132,7 @@ static func new_day(sim: NetworkSim, out: Array[Dictionary]) -> void:
 	var its: Dictionary = of(firm)
 	if not GameDate.is_working_day(firm.day) or PhoneWeek.holds(firm, firm.day):
 		return  # whoever tries again waits until the weekend with the phone is over
-	var is_late: bool = int(its["tries"]) + 1 >= int(value("evenings"))
+	var is_late: bool = is_last_try(firm)
 	if is_open(firm):
 		its["tries"] = int(its["tries"]) + 1
 		if is_late:
@@ -199,7 +213,10 @@ static func write(sim: NetworkSim, line: String, number: int) -> Dictionary:
 	var its: Dictionary = of(sim.firm)
 	if SpringPrice.FIGURES.has(line):
 		its[line] = number
-	elif number == EMPTY:
+		return {}
+	if line == "month" and int(its["monthly"]) in [EMPTY, int((its["lines"] as Dictionary).get(line, EMPTY))]:
+		its["monthly"] = number            # nobody writes the same number twice: it stands on the last page too, where it can be changed
+	if number == EMPTY:
 		(its["lines"] as Dictionary).erase(line)
 	else:
 		its["lines"][line] = number
@@ -268,7 +285,8 @@ static func _numbers(firm: Firm) -> Dictionary:
 	var trip: int = int(SpringPrice.value("km_round"))
 	var hours: Dictionary = value("job_hours")
 	var kr: Callable = SchoolWork.kr
-	return {"firm": firm.customers.firm_name, "hour": int(Staff.value("hour_sold")), "home_kr": kr.call(box), "three_kr": kr.call(box * 3), "km": trip, "km_kr": int(SpringPrice.value("km_kr")), "trip_kr": trip * int(SpringPrice.value("km_kr")),
+	var goes: String = str(words("goes")["hired" if firm.staff.works_here() else "alone"]).format({"who": Staff.info(firm.staff.hired)["called"] if firm.staff.works_here() else ""})
+	return {"goes": goes, "firm": firm.customers.firm_name, "hour": int(Staff.value("hour_sold")), "home_kr": kr.call(box), "three_kr": kr.call(box * 3), "km": trip, "km_kr": int(SpringPrice.value("km_kr")), "trip_kr": trip * int(SpringPrice.value("km_kr")),
 			"disks_kr": kr.call(int(SpringMoney.value("disks"))), "paper_hours": int(hours["paper"]), "each_hours": int(hours["each_home"]), "homes_hours": int(hours["each_home"]) * 3, "move_hours": int(hours["move"]),
 			"month_hours": int((SpringMoney.value("hours") as Dictionary)[who]["then"]) if who != "" else 0,
 			"who": str(Staff.info(firm.staff.hired)["called"]) if firm.staff.hired != "" else "", "pay": kr.call(firm.staff.pay_each_month()), "shop_today": kr.call(int(SpringJob.value(SHOP)["today"])),
@@ -315,7 +333,8 @@ static func has(firm: Firm, who: String) -> bool:
 
 ## The player's own words for a line.
 static func says(firm: Firm, who: String, line: String) -> String:
-	return str(words("race" if who == Customers.MICKE else "calls")[line.trim_prefix("race_") if who == Customers.MICKE else who][_kind(line, who)]).format(_race_numbers(firm) if who == Customers.MICKE else _numbers(firm))
+	var numbers: Dictionary = _race_numbers(firm) if who == Customers.MICKE else _numbers(firm)
+	return str(words("race" if who == Customers.MICKE else "calls")[line.trim_prefix("race_") if who == Customers.MICKE else who][_kind(line, who)]).format(numbers)
 
 
 static func _kind(line: String, who: String) -> String:
@@ -360,7 +379,7 @@ static func _decide(sim: NetworkSim, answer: String) -> void:
 	if is_taken(firm):
 		its["done"] = GameDate.add_working_days(firm.day, int((value("done_after") as Dictionary)[_job(its)]))
 		OwnPay._begin(firm)
-	if RaceDay.is_open() and firm.day <= GameDate.day_of(2009, 4, int(value("race_last"))):
+	if _micke_calls_from(firm.day):
 		its["race"] = RINGS
 
 
@@ -372,8 +391,9 @@ static func _hear_micke(sim: NetworkSim, line: String) -> Dictionary:
 		(its["said"] as Array).append(RINGS)
 		return {"text": str(words("race")["asks"]).format(numbers), "topic": "race"}
 	var is_yes: bool = line == "race_yes"
+	var roof_day: int = RoofDays.day_without_race(sim)
 	_race_said(sim, is_yes)
-	return {"text": str(words("race")["yes" if is_yes else "no"]["answer"]).format(numbers), "topic": line}
+	return {"text": str(words("race")["yes" if is_yes else "no"]["answer"]).format(numbers), "topic": line, "jocke": RoofDays.moved(sim, roof_day) if is_yes else ""}
 
 
 ## What he was told is kept here, whatever the day of the race makes of it. Otherwise he would call for ever.
@@ -399,7 +419,7 @@ static func hours_taken(firm: Firm) -> int:
 
 
 ## The boxes or the disks, on the day the work is done.
-static func once(firm: Firm) -> void:
+static func once(firm: Firm, out: Array[Dictionary]) -> void:
 	var its: Dictionary = of(firm)
 	if done_day(firm) < 0 or firm.day < done_day(firm) or bool(its["bought"]):
 		return
@@ -408,7 +428,7 @@ static func once(firm: Firm) -> void:
 	if str(its["who"]) == SHOP:
 		firm._pay(int(SpringMoney.value("disks")), str(texts["disks"]), Firm.ONCE)
 	else:
-		firm._pay(int(SpringPrice.value("boxes_home")) * (1 if str(its["answer"]) == FIRST else 3), str(texts["boxes_one" if str(its["answer"]) == FIRST else "boxes_all"]), Firm.ONCE)
+		SpringMoney.buy_boxes(firm, 1 if str(its["answer"]) == FIRST else 3, "boxes_one" if str(its["answer"]) == FIRST else "boxes_all", out)
 
 
 ## On the 25th: the first time also what is paid once.
@@ -421,7 +441,8 @@ static func month(firm: Firm, out: Array[Dictionary]) -> void:
 	if int(its["billed"]) < 0:
 		its["billed"] = firm.day
 		if int(its["once"]) > 0:
-			firm._write(int(its["once"]), str(texts["once_" + _job(its)]), Firm.ONCE)
+			firm._write(int(its["once"]), str(texts["once_" + _job(its)]), Firm.ONCE, str((Staff.file()["book"] as Dictionary)["work"]))
+			out.append({"type": "other_once", "day": firm.day, "amount": int(its["once"]), "said": words("once")[_job(its)]})
 	if int(its["monthly"]) > 0:
 		firm._write(int(its["monthly"]), str(texts[_job(its)]).format(name), Firm.IN)
 		out.append({"type": "other_paid", "day": firm.day, "amount": int(its["monthly"])})
@@ -444,7 +465,46 @@ static func snapshot(firm: Firm) -> Dictionary:
 		out["pad"] = pad(firm)
 		out["letter"] = letter(firm)
 	out["name"] = words("names")[out["who"]]
+	out["meanwhile"] = meanwhile(firm)
 	return out
+
+
+## What there is to tell of the work before it is done: on the evening of the yes who begins and when, and then how it goes. Each line is for one day, so that
+## nobody hears the same twice, and "" is for the days between them.
+static func meanwhile(firm: Firm) -> String:
+	if not is_taken(firm) or firm.day >= done_day(firm) or not GameDate.is_working_day(firm.day):
+		return ""
+	var its: Dictionary = of(firm)
+	var job: String = _job(its)
+	var by: String = str(its["with"])
+	var begins: int = begin_day(firm)
+	var texts: Dictionary = words("meanwhile")
+	var line: String = ""
+	if firm.day < begins:
+		if GameDate.add_working_days(firm.day, int(value("begins"))) == begins:
+			line = str(texts["before" if by != "" else "before_alone"][job])
+	else:
+		var nth: int = 0
+		while GameDate.add_working_days(begins, nth) < firm.day:
+			nth += 1
+		if by == "":
+			line = str(texts["alone"][str(its["who"])]) if nth % 2 == 0 else ""
+		elif nth == 0:
+			line = str(texts["begins"][job])
+		else:
+			var call: String = str((texts["calls"][job] as Dictionary).get(str(nth), ""))
+			line = "%s %s" % [texts["said"][call][by], texts["until"][job]] if call != "" else ""
+	return line.format({"who": str(Staff.info(by)["called"]) if by != "" else "", "begins": SpringJob._date(begins), "done": SpringJob._date(done_day(firm))})
+
+
+## The day somebody begins there, as it was said on the telephone.
+static func begin_day(firm: Firm) -> int:
+	var days: int = int((value("done_after") as Dictionary)[_job(of(firm))]) - int(value("begins"))
+	var at: int = done_day(firm)
+	while days > 0:
+		at = GameDate.working_day_before(at)
+		days -= 1
+	return at
 
 
 static func is_sound(its: Variant) -> bool:

@@ -63,14 +63,14 @@
 	],
 	"quiet": "Only when I ask",
 	"quiet_line": "Without the tick, Jocke and Zeb tell you, once, when something stops working.",
-	"serve_title": "What {name} answers to",
+	"serve_title": "Web page and names on {name}",
 	"serve_line": "A server only answers for the programs that run on it. Ping needs none of them.",
 	"names_line": "One name on each line, and the address it stands for.",
 	"names_example": "shop.example 10.0.0.20",
 	"names_wrong": "\"{row}\" can't be understood. It should be a name, a space and an address.",
 	"names_twice": "{name} is there twice.",
-	"name_server_title": "The name server {name} tells of",
-	"name_server_line": "Those who get their address from this router are told to ask this one about names. Empty means the one the internet provider has.",
+	"name_server_title": "The name server {name} hands out",
+	"name_server_line": "Type the address of a name server. Computers that get their address from this router get this one with it. Left empty, they get the internet provider's, if the router is on the internet.",
 	"gives_title": "The addresses {name} gives",
 	"gives_on": "Give addresses to those who ask (DHCP)",
 	"gives_line": "The server chooses the range for the network the question comes from. It knows which one by its own address, or by the address of the router that passed the question on.",
@@ -109,9 +109,15 @@
 	"pair_no_address": "{name} has no address, so there is nothing to send to. Take the hand, click it and give it one.",
 	"port_vlan": "VLAN {id}",
 	"port_trunk": "trunk with VLAN {ids}",
+	"server_runs": "Running on it: {what}.",
+	"server_runs_nothing": "It answers a ping, and nothing more yet. Press Web page and names to start something on it.",
+	"server_words": {
+		"promised": "virtual machines {amount}"
+	},
 	"router_words": {
 		"cable_shared": "several networks, each with a VLAN tag",
-		"route_help": "Through is the address of the next router. Counts as is what others call administrative distance: with several ways to the same network the lowest number is used and the others wait. A route written by hand usually has 1. Everything else is 0.0.0.0, with the mask 0.0.0.0."
+		"route_distance": "Distance",
+		"route_help": "Through is the address of the next router. Distance, also called administrative distance, decides between several ways to the same network: the lowest one is used and the others wait. A route written by hand usually has 1. Everything else is 0.0.0.0, with the mask 0.0.0.0."
 	},
 	"bundles": {
 		"title": "Rings and double cables on {name}",
@@ -250,15 +256,15 @@
 		"away": "Take the address away",
 		"routes_line": "The switch knows the way to every network above. To everything else it needs a route.",
 		"new_route": "A route",
-		"route": "To {to} through {via}. Counts as {distance}.",
+		"route": "To {to} through {via}. Distance {distance}.",
 		"everything": "everything else",
-		"route_waits": "Waits: another way to the same place counts as less.",
+		"route_waits": "Waits: another way to the same place has a lower distance.",
 		"route_down": "Not in use: there is no light on the way to the next router.",
 		"route_lost": "Not in use: the next router is on none of its networks.",
 		"bad_port": "Type the number of a port, from 1 to {last}.",
 		"there_already": "That one has an address already. Press the pen beside it to change it.",
 		"how": "How this works",
-		"fields": {"where": "VLAN", "port_number": "Port", "ip": "Address", "mask": "Mask", "gateway": "Gateway, for answers to other networks", "first": "First address to give (empty for none)", "last": "Last address to give", "to": "To", "via": "Through", "distance": "Counts as"}
+		"fields": {"where": "VLAN", "port_number": "Port", "ip": "Address", "mask": "Mask", "gateway": "Gateway, for answers to other networks", "first": "First address to give (empty for none)", "last": "Last address to give", "to": "To", "via": "Through", "distance": "Distance"}
 	},
 	"keys_title": "Keys",
 	"keys": [

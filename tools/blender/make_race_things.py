@@ -510,9 +510,9 @@ def race_kiosk():
             for k in range(3):
                 b.box((0.010, 0.003, 0.001), (-0.125 + 0.056 * i + 0.011 * k, -0.07 + 0.062 * j + 0.012 * ((k * 2 + i) % 3), 0.0386), "Coconut", rot=(0, 0, 50 * k + 20 * i), bevel=0.0)
     b.xform = old
-    tx, ty = -0.90, -0.50
+    tx, ty = -0.80, -0.80       # at the front, so that it does not hide the switch in the corner from whoever comes in
     b.box((0.26, 0.19, 0.085), (tx, ty, top + 0.0425), "TinGreen", rot=(0, 0, -6), bevel=0.006)
-    tin = moving(m, "TinLid", (tx - 0.02, ty + 0.097, top + 0.086))
+    tin = moving(m, "TinLid", (tx - 0.02, ty - 0.097, top + 0.086))       # it opens away from him
     tin.box((0.264, 0.194, 0.020), (tx, ty, top + 0.096), "TinGreen", rot=(0, 0, -6), bevel=0.005)
     tin.box((0.09, 0.012, 0.012), (tx, ty, top + 0.113), "Steel", rot=(0, 0, -6), bevel=0.0)
     tin.box((0.11, 0.05, 0.0012), (tx - 0.05, ty - 0.055, top + 0.1068), "MaskTape" if "MaskTape" in race_kit.COLOURS else "TapeMask", rot=(0, 0, -8), bevel=0.0)
@@ -832,20 +832,20 @@ def race_time_box():
     W, D, T = 1.06, 0.50, 0.80
     for sx in (-1, 1):
         for sy in (-1, 1):
-            high = T - 0.02 if sy < 0 else 1.62
+            high = T - 0.02 if sy < 0 else 2.06
             b.box((0.045, 0.070, high), (sx * (W / 2 - 0.05), sy * (D / 2 - 0.05), high / 2), "SpruceGrey" if sx + sy else "Spruce", rot=(0, 0.6 * sx, 0), bevel=0.003)
         b.box((0.022, D - 0.03, 0.095), (sx * (W / 2 - 0.018), 0, T - 0.075), "Spruce", bevel=0.002)
         b.box((0.022, D - 0.03, 0.095), (sx * (W / 2 - 0.018), 0, 0.22), "SpruceGrey", rot=(2 * sx, 0, 0), bevel=0.002)
-        bar(b, (sx * (W / 2 - 0.05), D / 2 - 0.05, 1.18), (sx * (W / 2 - 0.05), -D / 2 + 0.04, 1.46), 0.016, "SpruceGrey", 4)
+        bar(b, (sx * (W / 2 - 0.05), D / 2 - 0.05, 1.52), (sx * (W / 2 - 0.05), -D / 2 - 0.06, 2.00), 0.016, "SpruceGrey", 4)
     for k in range(4):
         b.box((W + 0.03 * math.sin(k * 5), 0.118, 0.022), (0.006 * math.cos(k * 3), -D / 2 + 0.065 + 0.124 * k, T - 0.011), ("Spruce", "SpruceNew", "Spruce", "SpruceGrey")[k], rot=(0, 0, 0.3 * math.sin(k * 4)), bevel=0.002)
     b.box((W - 0.12, 0.022, 0.095), (0, D / 2 - 0.02, 0.62), "SpruceGrey", rot=(0, 1.2, 0), bevel=0.002)
-    # corrugated plastic over it, with a stone so that it stays
+    # corrugated plastic over it, high enough to stand under, with a stone so that it stays
     n = 28
-    rows = [[(lerp(-W / 2 - 0.10, W / 2 + 0.10, i / n), y, z + 0.010 * math.cos(math.pi * i)) for i in range(n + 1)] for y, z in ((D / 2 + 0.12, 1.665), (-D / 2 - 0.16, 1.475))]
+    rows = [[(lerp(-W / 2 - 0.10, W / 2 + 0.10, i / n), y, z + 0.010 * math.cos(math.pi * i)) for i in range(n + 1)] for y, z in ((D / 2 + 0.12, 2.110), (-D / 2 - 0.16, 2.010))]
     grid(b, rows, "GuardGrey" if "GuardGrey" in race_kit.COLOURS else "PlasticWhite", (0, 0, 1))
     grid(b, [[(x, y, z - 0.003) for x, y, z in row] for row in rows], "Plastic", (0, 0, -1))
-    b.lathe([(0, 0), (0.07, 0.0), (0.095, 0.035), (0.075, 0.075), (0, 0.09)], "PrimerGrey", loc=(-0.31, 0.16, 1.640), rot=(12, 0, 0), segs=7, scale=(1, 0.75, 1))
+    b.lathe([(0, 0), (0.07, 0.0), (0.095, 0.035), (0.075, 0.075), (0, 0.09)], "PrimerGrey", loc=(-0.31, 0.16, 2.106), rot=(7, 0, 0), segs=7, scale=(1, 0.75, 1))
     # ---- the box: Målvakt TM-2, from the days when a ski club had one
     x, y = -0.235, 0.02
     old = b.xform

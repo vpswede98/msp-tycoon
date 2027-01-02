@@ -84,7 +84,7 @@ static func first_day(firm: Firm, from: int) -> int:
 static func waiting(firm: Firm) -> Array[Dictionary]:
 	var at: int = SpringDays.paper_day(firm, firm.day + 1)
 	if at >= 0:
-		return [{"day": at, "text": str(value("calendar")["first"]), "told": true}]
+		return [{"day": at, "text": str(value("calendar")["first"]), "mark": str(value("calendar")["mark"]), "told": true}]
 	if is_on(firm) and not is_over(firm):
 		var out: Array[Dictionary] = [{"day": GameDate.working_day_from(firm.day + 1), "text": str(value("calendar")["again"]), "told": true}]
 		if int(of(firm)["times"]) >= int(value("most")):

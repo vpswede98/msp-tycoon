@@ -136,6 +136,19 @@ func _init() -> void:
 	_build_question()
 
 
+## Other words than those of the story, for the keys that are in `over`.
+func set_words(over: Dictionary) -> void:
+	_words = _words.merged(over, true)
+
+
+## A button beside the power button that leads on to something else about this server.
+func add_way(text: String, icon: String) -> Button:
+	var button: Button = make_button(text, icon)
+	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_power.get_parent().add_child(button)
+	return button
+
+
 ## Open the sheet with the server as the host knows it, or bring an open one up to date.
 ## `device` is the server from the host's "devices".
 func show_server(device: Dictionary) -> void:
@@ -165,6 +178,8 @@ func show_server(device: Dictionary) -> void:
 		_machines.text = _word("machines_none")
 	else:
 		_machines.text = Paper.fill(_word("machines_one" if machines == 1 else "machines"), {"count": machines, "on": _running()})
+	if device.has("runs"):
+		_machines.text = str(device["runs"]) + (" " + _machines.text if machines > 0 else "")
 	_show_power()
 	refit()
 	open_sheet()

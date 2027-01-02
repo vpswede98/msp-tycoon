@@ -23,6 +23,7 @@ var _choices: Array[Dictionary] = []
 var _trace: Dictionary = {}      ## the way what they tried went, for Why
 var _over: bool = false          ## the call has been ended by what was said
 var _goodbye: bool = false       ## there is a goodbye to say, or the other one hangs up, so leaving before that is cutting somebody off
+var _leave: String = ""          ## what the button that ends it says on the phone, when it is not hanging up
 var _own: Callable               ## gives the lines there are now, when they are not PlaceTalk's: see begin_lines()
 var _phone: bool = false         ## on a telephone, whoever it is
 var answer: Dictionary = {}      ## what the host said to the line that was chosen last
@@ -77,12 +78,13 @@ func begin_far(person_id: String, called: String, where: Vector3 = Vector3.INF) 
 ## "after" gives more lines to say after it, and "then" is done instead of a command. "ends" is what is answered to a goodbye: then it is
 ## over, and nothing is asked of the host. On the phone `with_goodbye` says that somebody is cut off by whoever leaves before the end.
 ## `person` is null on the phone.
-func begin_lines(person_id: String, person: Node3D, person_name: String, voice: String, opening: Array, choices: Callable, with_goodbye: bool = false) -> bool:
+func begin_lines(person_id: String, person: Node3D, person_name: String, voice: String, opening: Array, choices: Callable, with_goodbye: bool = false, leave: String = "") -> bool:
 	if is_on():
 		return false
 	_start(person_id, person, person_name, voice)
 	_own = choices
 	_goodbye = with_goodbye
+	_leave = leave
 	_phone = person == null
 	_show(opening, "")
 	return true
@@ -103,6 +105,7 @@ func _start(person_id: String, person: Node3D, person_name: String, voice: Strin
 	_over = false
 	_own = Callable()
 	_goodbye = false
+	_leave = ""
 	_phone = person_id == PlaceTalk.PHONE
 	if person != null:
 		if person.has_method("look_at_player"):
@@ -121,7 +124,7 @@ func _show(lines: Array, you: String) -> void:
 			_person.call("goes_with", lines)
 		_person.call("say_started")
 	sheet.show_talk({"who": _name, "lines": lines, "choices": _choices, "you": you, "phone": _phone, "early": _goodbye and not _choices.is_empty(), "why": not _trace.is_empty(),
-			"leave": "" if _phone or _game._places.play() == null else _game._places.play().leave_word(who)})
+			"leave": _leave if _phone or _game._places.play() == null else _game._places.play().leave_word(who)})
 
 
 func _on_line(id: String) -> void:

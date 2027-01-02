@@ -6,6 +6,7 @@ extends RefCounted
 const MAILS: Array[String] = ["asked", "want", "net_asked", "trouble", "minded", "asked_eva", "asked_gittan", "asked_birgitta", "asked_rolf", "asked_micke", "meter", "clinic_off", "mill_off", "mill_off_internet"]
 
 const NEW_MAIL: Dictionary[String, String] = {"asked_eva": "Eva", "asked_gittan": "Gittan", "asked_birgitta": "Birgitta", "asked_rolf": "Rolf", "asked_micke": "Micke", "asked_agneta": "Agneta", "agneta_wrote": "Agneta", "agneta_thanks": "Agneta", "zeb_mail": "Zeb", "asked_lars_ake": "Lars-Åke"}
+const BOXES: Array[String] = ["boxes_one", "boxes_two"]  ## for the homes. When both were paid while nobody was here it is one line
 const IN_THE_SUM: Array[String] = ["paid", "bill", "extra_bill", "line_bill", "line_extra_bill", "electricity", "rent", "errand_paid", "school_paid", "hours_paid", "zeb_paid"]  ## of a month
 
 
@@ -30,6 +31,7 @@ static func lines(state: Dictionary, reply: Dictionary, words: Dictionary, lette
 		if str(one["type"]) == "clinic_paid" and str(one["kind"]) != "month" and int(one.get("day", today)) == today:
 			clinic_paid += int(one["amount"])
 			clinic_bills += 1
+	var boxes: int = (reply.get("events", []) as Array).reduce(func(kr: int, one: Dictionary) -> int: return kr + (int(one["amount"]) if str(one["type"]) in BOXES else 0), 0)
 	for raw: Variant in reply.get("events", []) as Array:
 		var event: Dictionary = raw as Dictionary
 		lent += int(event.get("lent", 0))
@@ -64,6 +66,10 @@ static func lines(state: Dictionary, reply: Dictionary, words: Dictionary, lette
 			continue
 		if key == "at_the_bench":
 			continue  # it is said first, below
+		if key == "phone_week" and (reply["events"] as Array).any(func(one: Dictionary) -> bool: return str(one["type"]) == "phone_night"):
+			continue  # the night says so itself, in the next line
+		if key in ["march_last", "march_last_shop"] and int(event.get("day", today)) != today:
+			key += "_ago"  # nobody was here that day
 		var of_care: String = CareWork.card(event)
 		if of_care != "":
 			if several and int(event.get("day", today)) != today and not (Care.words()["mails"] as Dictionary).has(key):
@@ -78,6 +84,8 @@ static func lines(state: Dictionary, reply: Dictionary, words: Dictionary, lette
 			key = {"barbro_door": "barbro_there", "barbro_back": "barbro_back_there"}[key]
 		if key in ["errand_warned", "errand_lost"] and (OutWork.read_file(OutWork.CARDS_PATH)["days"] as Dictionary).has("%s_%s" % [key, event["errand"]]):
 			key = "%s_%s" % [key, event["errand"]]
+		if key == "march_practice" and int(((state["firm"]["spring"] as Dictionary)["march"] as Dictionary)["change_day"]) < 0:
+			key = "march_practice_no_post"
 		if key == "rolf_phone" and bool(event["again"]):
 			key = "rolf_phone_again"
 		if is_late(event):
@@ -85,6 +93,12 @@ static func lines(state: Dictionary, reply: Dictionary, words: Dictionary, lette
 		elif key == "stop_done" and (event.get("what", []) as Array).has("network"):
 			key = "stop_net"
 		var sum: int = int(event.get("amount", 0))
+		var is_for_all: bool = key in BOXES and boxes > sum
+		if is_for_all:
+			if key != BOXES[0]:
+				continue      # it was told with those for the first home
+			key = "boxes_all"
+			sum = boxes
 		if key == "clinic_paid" and clinic_bills > 1 and str(event["kind"]) != "month" and int(event.get("day", today)) == today:
 			key = "clinic_paid_many"
 			sum = clinic_paid
@@ -122,7 +136,7 @@ static func lines(state: Dictionary, reply: Dictionary, words: Dictionary, lette
 			if jobs > 0:
 				line += " " + str(words["month_once"]).format({"amount": PaperTheme.kr(jobs)})
 		# A mail has its own date, and it is often from the evening before.
-		if line != "" and several and event.has("day") and int(event["day"]) != int(state["firm"]["day"]) and not key in MAILS:
+		if line != "" and several and not is_for_all and event.has("day") and int(event["day"]) != int(state["firm"]["day"]) and not key in MAILS:
 			line = GameDate.short_text(int(event["day"])) + ".  " + line
 		if line != "" and not out.has(line):
 			out.append(line)
@@ -136,7 +150,7 @@ static func lines(state: Dictionary, reply: Dictionary, words: Dictionary, lette
 	if until != "":
 		first.append(str(cards["early" if who == "" else "early_mail" if mails.size() == 1 else "early_mails"]).format({"date": until, "who": who}))
 	if (reply.get("events", []) as Array).any(func(one: Dictionary) -> bool: return str(one["type"]) == "at_the_bench"):
-		first.append(str(cards["at_the_bench"]))
+		first.append(str(cards["at_the_bench_today" if SiteLines.is_daytime(state["firm"]) else "at_the_bench"]))
 	for at: int in first.size():
 		out.insert(1 + at, first[at])
 	if lent > 0:

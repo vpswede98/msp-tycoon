@@ -138,6 +138,27 @@ func test_a_morning_in_the_garage() -> void:
 	light.free()
 
 
+## Half past six on 10 March is dark, a quarter past ten on 30 January is day, and the evenings that begin at ten past four are as they were.
+func test_the_garage_follows_the_clock() -> void:
+	_after(NIGHTS[0])
+	var light := SeasonLight.new()
+	var march: int = GameDate.day_of(2009, 3, 10)
+	light.set_day(march)
+	light.set_clock(16 * 60 + 10)
+	var afternoon: float = light._by_the_clock(light._amount)
+	light.set_clock(18 * 60 + 30)
+	check(afternoon > 0.3 and light._by_the_clock(light._amount) < 0.08, "the sun has gone: %.2f, %.2f" % [afternoon, light._by_the_clock(light._amount)])
+	var january: int = GameDate.day_of(2009, 1, 30)
+	light.set_day(january)
+	light.set_clock(10 * 60 + 15)
+	check(light._by_the_clock(light._amount) > 0.35, "day at a quarter past ten: %.2f" % light._by_the_clock(light._amount))
+	for day: int in [0, 20, 110, 150, 200, GameDate.day_of(2008, 12, 10), january]:
+		light.set_day(day)
+		light.set_clock(16 * 60 + 10)
+		check(absf(light._by_the_clock(light._amount) - SeasonLight.amount_for(day)) < 0.05, "ten past four on day %d: %.2f, and %.2f" % [day, light._by_the_clock(light._amount), SeasonLight.amount_for(day)])
+	light.free()
+
+
 func test_the_story_brings_it() -> void:
 	var h: GameHost = at("night")
 	called_out(h)

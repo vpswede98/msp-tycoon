@@ -11,7 +11,11 @@ extends "res://tests/walk_auction.gd"
 ## kiosk     the third one, and what a drum says when it is empty
 ## plugs     the laptop, the timing box, the card machine and the computer in the horse box, and Micke is told
 ## heat      the first heat, from where they stand until they are back there
+## waiting   the heats from beginning to the stop, by the rope where the card sends one, and how long that takes
 ## storm     the third heat, everything that stops, and the plug that has to be found
+## pull      every plug in the kiosk's switch with empty hands: from in front of the table, from above and from a step away. Then the grey one comes out
+## tables    cables with both ends at one place, which lie on the table there, the ditch without tracks, and the tag of what is in the caravan
+## drums     a drum with too little left on it, the other one instead, and a talk with the drum in the hand
 ## open      a cable on the bare ground: it is driven over when they come out, and joined
 ## big       the break: the switch from the car, the second road, and one lamp that waits
 ## final     the final, the car that leaves the track, the other road, and the evening
@@ -100,10 +104,17 @@ func _free_by(spot: Interactable) -> Array[Vector3]:
 			var here: Vector3 = Vector3(there.x, 0, there.z) + Vector3.FORWARD.rotated(Vector3.UP, TAU * float(turn) / 16.0) * far
 			here.y = track().floor_under(here)
 			var eyes: Vector3 = here + Vector3(0, 1.62, 0)
-			if _is_floor(here) and eyes.distance_to(there) < spot.reach and not _is_in_the_way(here, there, near):
+			if _is_floor(here) and eyes.distance_to(there) < spot.reach and not _is_hidden(spot, here, near):
 				free.append(here)
 	free.sort_custom(func(a: Vector3, b: Vector3) -> bool: return a.distance_to(player.global_position) < b.distance_to(player.global_position))
 	return free
+
+
+## The game's own rule: one reaches over a table and not through a wall. A person is looked at, so there nothing stands between.
+func _is_hidden(spot: Interactable, here: Vector3, near: float) -> bool:
+	if spot.kind == "person":
+		return _is_in_the_way(here, _middle_of(spot), near)
+	return track().is_behind_a_wall(spot, here + Vector3(0, 1.62, 0))
 
 
 func turn_to(point: Vector3) -> void:
@@ -215,7 +226,7 @@ func _part_told() -> void:
 		await _yellow_lamp()
 	else:
 		check("the yellow lamp is told", (firm()["seen"] as Dictionary).has(GuideRace.YELLOW), step())
-	await drive("office", Vector3(0.9, 0, 0.2))
+	await drive("office", Vector3(0.0, 0, 2.2))
 	await wait(1.5)
 	_notes()
 	if bool(race()["has_lamp"]):
@@ -336,7 +347,7 @@ func _part_hut() -> void:
 	check("it lies on the other side", track().drums.carried == -1)
 	await wait(0.6)
 	await snap("through")
-	print("        ", _card())
+	check("the card says to pick it up again", _card().contains("Pick up the drum again"), _card())
 	await go([Vector3(4.6, 0, -2.2), Vector3(9.2, 0, -2.2), BY_PIPE_EAST])
 	await turn_to(_drum_at(0))
 	await wait(0.3)
@@ -364,17 +375,26 @@ func _part_hut() -> void:
 
 
 func _part_finish() -> void:
-	await _starts(_with_the_first(), "race_finish")
+	var h: GameHost = _with_the_first()
+	h.submit(ConnectCableCommand.new("t_times/eth0", "t_fin/2"))
+	await _starts(h, "race_finish")
 	await _take_drum(1, BY_DRUMS)
 	await go(Array(TO_DOOR) + into_the_van())
+	await _means_a_free_port("t_van", [by("caravan", -0.74, 0.25), by("caravan", -0.62, 0.62), by("caravan", -0.80, 0.50)], "van_from_above")
+	await _stops_at_the_curtain()
 	await click_from_here("port", "t_van/2", "Plug in the end of the cable", "from_the_caravan")
-	await go(out_of_the_van() + Array(OVER_THE_RAMP))
+	_no_cable_through_a_wall()
+	await go(out_of_the_van())
+	await turn_to(by("caravan", 0.3, 1.0) + Vector3(0, 1.1, 0))
+	await snap("out_through_the_window")
+	await go(OVER_THE_RAMP)
 	await turn_to(Vector3(7.0, 0.0, 1.4))
 	await wait(0.4)
 	await snap("over_the_ramp")
 	await go([Vector3(0.5, 0, -0.4), Vector3(-2.6, 0, -2.4), Vector3(-2.6, 0, -4.8)])
 	await snap("on_the_plank")
 	await go([Vector3(-2.6, 0, -7.0), by("finish", -0.3, 1.0)])
+	await _means_a_free_port("t_fin", [by("finish", 0.0, 0.75), by("finish", 0.75, 0.55), by("finish", -0.9, 0.4), by("finish", 0.3, -0.8)], "fin_from_above")
 	await click_from_here("port", "t_fin/1", "Plug in the other end", "finish_switch")
 	check("it is laid", (race()["roads"] as Array).size() == 2, str(race()["roads"]))
 	print("        ", (race()["roads"] as Array)[-1])
@@ -385,6 +405,66 @@ func _part_finish() -> void:
 	await _view("the_way_out", Vector3(4.2, 0, 4.6), Vector3(8.0, 0.0, -1.0))
 
 
+## A cable in the hand, and the dot on the box or on the plug that sits in it: a free port is meant, from wherever somebody stands by it.
+func _means_a_free_port(box: String, places_by: Array, picture: String) -> void:
+	var view: DeviceView = game.get("_devices")[box]
+	for i: int in places_by.size():
+		var here: Vector3 = places_by[i]
+		for what: String in ["the box", "its plug"]:
+			await look(here, view.global_position + Vector3(0, 0.03, 0) if what == "the box" else _used_port(view).global_position)
+			var meant := game.call("_look_target") as Interactable
+			check("%s from place %d: a free port for %s" % [box, i + 1, what], meant != null and meant.kind == "port" and meant.target.begins_with(box) and int(game.call("_port_info", meant.target).get("cable_id", -1)) == -1 and prompt().begins_with("Plug in"), _sees())
+			if track().ways.models["finish"].global_position.distance_to(player.global_position) < 3.0:
+				var eye: Vector3 = track().ways.models["finish"].global_transform.affine_inverse() * player.camera().global_position
+				check("the eyes are under the roof", eye.y < 1.95, str(eye))
+		await snap("%s_%d" % [picture, i + 1])
+
+
+## From every port in the caravan and at the finish line, in every lane: out by the window and not through the sheets beside it, and round the timing box and
+## not through it.
+func _no_cable_through_a_wall() -> void:
+	var ways: RaceWays = track().ways
+	var through: Array[String] = []
+	var van: Transform3D = ways.models["caravan"].global_transform.affine_inverse()
+	var wall: float = (van * ways.mark("caravan", "CableIn_1i")).z + 0.014
+	for box: String in ["t_van", "t_laptop"]:
+		for port: String in game.get("_devices")[box].port_names:
+			for lane: int in RaceWays.LANES:
+				for point: Vector3 in ways.down(game.call("_mouth", box + "/" + port), "caravan", lane):
+					var at: Vector3 = van * point
+					if at.z > wall - 0.004 and at.z < wall + 0.05 and (at.x < 0.5 or at.x > 1.42):
+						through.append("%s/%s lane %d %s" % [box, port, lane, at])
+						break
+	check("no cable goes through the caravan's wall beside the window", through.is_empty(), str(through))
+	through.clear()
+	for lane: int in RaceWays.LANES:
+		for point: Vector3 in ways.down(game.call("_mouth", "t_times/eth0"), "finish", lane):
+			var at: Vector3 = ways.models["finish"].global_transform.affine_inverse() * point
+			if RacePlay.TIMES_BOX.grow(-0.015).has_point(at):
+				through.append("lane %d %s" % [lane, at])
+				break
+	check("no cable goes through the timing box", through.is_empty(), str(through))
+
+
+func _used_port(view: DeviceView) -> Interactable:
+	for port: String in view.port_names:
+		if int(game.call("_port_info", view.device_id + "/" + port).get("cable_id", -1)) != -1:
+			return view.get_node("Port_" + port) as Interactable
+	return view.get_node("Port_" + view.port_names[0]) as Interactable
+
+
+## The wall behind the door of the caravan has no floor on its other side.
+func _stops_at_the_curtain() -> void:
+	await turn_to(by("caravan", -1.9, -0.1) + Vector3(0, 1.6, 0))
+	key(KEY_W, true)
+	await wait(1.2)
+	key(KEY_W, false)
+	var at_x: float = (track().out.models["caravan"].global_transform.affine_inverse() * player.global_position).x
+	check("nobody walks through the curtain in the caravan", at_x > -1.12, str(at_x))
+	await snap("at_the_curtain")
+	await go([by("caravan", -0.74, 0.25)])
+
+
 func _part_kiosk() -> void:
 	var h: GameHost = _with_the_first()
 	_case.call("lay", h, "t_van/2", "t_fin/1", "pipe", 1)
@@ -393,7 +473,7 @@ func _part_kiosk() -> void:
 	await _take_drum(1, BY_DRUMS)
 	await go(Array(TO_DOOR) + into_the_van())
 	await click_from_here("port", "t_van/3", "Plug in the end of the cable")
-	await go(out_of_the_van() + Array(OVER_THE_RAMP) + [Vector3(0.6, 0, 0.2), Vector3(-13.0, 0, 0.2), Vector3(-21.4, 0, 2.2)])
+	await go(out_of_the_van() + Array(OVER_THE_RAMP) + [Vector3(0.6, 0, 0.2), Vector3(-20.6, 0, 0.5), Vector3(-21.6, 0, 2.6), Vector3(-21.4, 0, 5.8)])
 	print("        left on the drum: %.1f" % track().drums.left(1))
 	await go([by("kiosk", 1.0, -1.8), by("kiosk", 0.95, -0.7)])
 	await click_from_here("port", "t_kio/1", "Plug in the other end", "kiosk_switch")
@@ -423,11 +503,15 @@ func _short(from: String, to: String, picture: String = "") -> void:
 
 func _part_plugs() -> void:
 	await _starts(at("laid"), "race_laptop")
+	await _tag("In the caravan")
+	await look(by("caravan", -0.74, 0.25), by("caravan", 0.66, 0.0) + Vector3(0, 1.2, 0))
+	await wait(0.3)
 	await _tag("Its network port")
 	await _short("t_laptop/eth0", "t_van/4", "laptop")
 	await now_at("race_times")
 	await _short("t_times/eth0", "t_fin/2", "timing_box")
 	await now_at("race_cards")
+	player.global_position = by("kiosk", 0.95, -0.7)      # from inside, and not through the flap
 	await _short("t_cards/eth0", "t_kio/2", "card_machine")
 	await now_at("race_sheet")
 	_notes()
@@ -498,6 +582,20 @@ func _part_heat() -> void:
 	await snap("back_again")
 
 
+func _part_waiting() -> void:
+	await _starts(at("heats"), "race_heats")
+	var began: int = Time.get_ticks_msec()
+	await _view("where_is_it", by("caravan", -0.86, 3.0), RacePlay.CORNER)
+	check("the corner is pointed out", mark_texts().has("The third corner"), str(mark_texts()))
+	await go([Vector3(21.0, 0, 0.0), Vector3(17.2, 0, -5.8)])
+	await look(Vector3(17.2, 0, -5.8), Vector3(20.0, 0.8, -15.0))
+	await snap("by_the_rope")
+	await _is_said("sonja ek is first", 70.0)
+	await snap("halfway")
+	check("everything stops", await until(func() -> bool: return str(race()["state"]) == RaceDay.STORM, 240.0), str(race()["state"]))
+	print("        from the first key to the stop: %.0f s" % ((Time.get_ticks_msec() - began) / 1000.0))
+
+
 func _part_storm() -> void:
 	var h: GameHost = at("heats")
 	for _beat: int in 3:
@@ -536,8 +634,115 @@ func _part_storm() -> void:
 	await snap("plug_in_the_grass")
 	_notes()
 	await now_at("race_again")
+	check("Jocke tells what it was", await until(func() -> bool: return _spoken().begins_with("There, the clock"), 12.0), _spoken())
+	var told: float = float(game.get("_line_ends_at"))
+	check("and nobody talks in the middle of it", not await until(func() -> bool: return not _spoken().begins_with("There, the clock"), told - float(game.call("_now")) - 1.0), _spoken())
+	await snap("told_why")
 	check("they line up again", await _is_heat(RaceHeats.Is.READY, 70.0))
 	await snap("once_more")
+
+
+func _part_pull() -> void:
+	await _starts(at("storm"), "race_storm")
+	await wait(1.0)
+	var box: Vector3 = _box(RaceDay.KIOSK) + Vector3(0, 0.02, 0)
+	var loose: Dictionary = track().cables.road(int(race()["loose"]))
+	var places_by: Dictionary[String, Vector3] = {"in_front": by("kiosk", -0.85, 1.32), "in_front_right": by("kiosk", -0.45, 1.35), "above": by("kiosk", -1.0, 0.02), "a_step_away": by("kiosk", -0.9, 2.1), "a_step_inside": by("kiosk", -0.95, -0.75)}
+	for place: String in places_by:
+		await look(places_by[place], box)
+		await wait(0.3)
+		await snap(place)
+		print("        %s, %.2f m: %s | %s" % [place, player.camera().global_position.distance_to(box), prompt(), _second_line()])
+		check("%s: the box is a plug to pull, or a step is asked for: %s" % [place, prompt()], prompt().begins_with("Pull the plug") or prompt() == "Step closer", _sees())
+		for port: String in ["t_kio/1", "t_kio/2", str(loose["b"])]:
+			var spot: Interactable = spot_of("port", port)
+			await turn_to(spot.global_position + spot.global_basis.z * 0.02)
+			check("%s: %s is meant: %s" % [place, port, prompt()], prompt() == "Step closer" or prompt().begins_with("Pull the plug") and game.call("_look_target") == spot, _sees())
+	# Nothing that lies behind the tent is named through its cloth.
+	for low: float in [0.1, 0.35, 0.6, 0.8]:
+		for across: float in [-1.3, -0.7, 0.0]:
+			await look(by("kiosk", -0.5, 1.5), by("kiosk", across, 0.0) + Vector3(0, low, 0))
+			check("no cable is seen through the cloth at %.1f, %.1f" % [across, low], not prompt().begins_with("The cable") and not prompt().begins_with("Pick up"), prompt())
+	# And nothing is pulled out through the cloth beside the opening.
+	for from: float in [-1.7, -2.1]:
+		await look(by("kiosk", from, 1.5), box)
+		check("not through the cloth from %.1f" % from, prompt() == "", _sees())
+	await _view("grey", Vector3(-12.0, 0, 1.5), Vector3(-15.0, 0.0, 2.0))
+	# From a step away one click goes up to it, and the next one pulls it.
+	var spot: Interactable = spot_of("port", str(loose["b"]))
+	await look(places_by["a_step_away"], spot.global_position)
+	for _try: int in 3:
+		if str(race()["state"]) != RaceDay.STORM:
+			break
+		await turn_to(spot.global_position)
+		print("        %s | %s" % [prompt(), _second_line()])
+		if prompt().begins_with("Pull the plug"):
+			check("it says that it is not one of his own", _second_line().contains("grey") and _second_line().contains("finish line"), _second_line())
+		await click_world()
+		await wait(1.6)
+	check("with empty hands from the front it comes out", str(race()["state"]) == RaceDay.MENDED, str(race()["state"]))
+	await snap("out")
+
+
+func _part_tables() -> void:
+	var h: GameHost = _with_the_first()
+	h.submit(DisconnectCableCommand.new(int(h.get_state()["devices"]["t_laptop"]["ports"]["eth0"]["cable_id"])))
+	_case.call("lay", h, "t_van/3", "t_kio/1", "ramp", 1)
+	_case.call("does", h, LayCableCommand.new("t_laptop/eth0", "t_van/4", "", 2, 0))
+	_case.call("does", h, LayCableCommand.new("t_cards/eth0", "t_kio/2", "", 2, 0))
+	_case.call("does", h, LayCableCommand.new("t_times/eth0", "t_fin/2", "", 2, 0))
+	await _starts(h, "race_finish")
+	await _view("laptop", by("caravan", -0.74, 0.25), by("caravan", 0.66, 0.1) + Vector3(0, 1.15, 0))
+	await _view("laptop_back", by("caravan", -0.74, 0.75), by("caravan", 0.8, 0.0) + Vector3(0, 1.2, 0))
+	await _view("cake", by("kiosk", -0.35, 1.45), by("kiosk", -0.6, 0.5) + Vector3(0, 0.9, 0))
+	await _view("cake_inside", by("kiosk", -0.9, -0.5), by("kiosk", -0.6, 0.4) + Vector3(0, 0.9, 0))
+	check("it is on the table", not track().ways.within_what(track().cables.seen_at(int((race()["roads"] as Array)[-2]["id"]), Vector2.ZERO)) == "")
+	await _view("times_back", by("finish", 0.1, -0.95), by("finish", 0.0, 0.0) + Vector3(0, 0.85, 0))
+	await _view("from_outside", by("caravan", -0.3, 4.2), by("caravan", -0.3, 1.0) + Vector3(0, 1.6, 0))
+	await _view("ditch", Vector3(12.6, 0, -3.0), Vector3(13.0, -0.8, -4.6))
+	await _view("ditch_west", BY_PIPE_WEST, Vector3(1.2, -0.8, -4.8))
+
+
+func _second_line() -> String:
+	return str((game.get("_hud").get("_tag") as Node).find_children("*", "Label", true, false).map(func(label: Label) -> String: return label.text if label.visible else ""))
+
+
+func _part_drums() -> void:
+	var h: GameHost = _with_the_first()
+	await _starts(h, "race_finish")
+	var left: float = track().drums.left(0)
+	print("        left: %.1f and %.1f" % [left, track().drums.left(1)])
+	await _take_drum(0, Vector3(21.5, 0, 4.4))
+	await wait(0.6)
+	_notes()
+	check("the card says that it isn't enough", _card().contains("Take the other drum"), _card())
+	await snap("not_enough")
+	await look(Vector3(21.3, 0, 3.8), _drum_at(1))
+	check("the other one can be taken: " + prompt(), prompt().begins_with("Take this drum instead"), _sees())
+	await snap("instead")
+	await click_world()
+	await wait(0.8)
+	check("and is", track().drums.carried == 1, str(track().drums.carried))
+	_notes()
+	check("the card goes on", not _card().contains("other drum"), _card())
+	for who: String in ["micke", "rolf"]:
+		if await reach(play().get("_talk_spots")[who] as Interactable):
+			await click_world()
+			check("%s talks to somebody with a drum" % who, await until(func() -> bool: return talk().is_open, 3.0), _sees())
+			await end_talk()
+			await wait(0.4)
+	check("it is still in the hand", track().drums.carried == 1, str(track().drums.carried))
+	await look(by("caravan", -0.74, 0.25), _box(RaceDay.VAN))
+	await wait(0.9)
+	await snap("drum_by_the_switch")
+	await right_click()
+	check("and can be put down", track().drums.carried == -1, str(track().drums.carried))
+	await stop_game()
+	await _starts(at("works"), "race_start")
+	await _take_drum(1, Vector3(21.5, 0, 4.4))
+	await wait(0.5)
+	_notes()
+	check("the card still says where Micke is", _card().contains("Micke stands"), _card())
 
 
 func _box(id: String) -> Vector3:
@@ -614,6 +819,8 @@ func _plug_the_loose_one(picture: String) -> void:
 	check("the plug is in the hand", game.get("_held") != null)
 	match str(plug["spot"]):
 		"kiosk":
+			if player.global_position.x > by("kiosk", 0.0, 0.0).x:
+				await go([Vector3(-15.8, 0, 7.4), Vector3(-18.4, 0, 7.3)])       # round the peg of its rope
 			await go([by("kiosk", 1.0, -2.2), by("kiosk", 0.95, -0.7)])
 		"caravan":
 			await go(into_the_van())
@@ -649,11 +856,40 @@ func _part_final() -> void:
 	await look(Vector3(-4.6, 0, -1.6), Vector3(1.0, 0.8, -14.0))
 	check("somebody wins", await until(func() -> bool: return str(race()["state"]) == RaceDay.EVENING, 150.0), str(race()["state"]))
 	await _is_said("that was the final", 8.0)
+	check("the evening comes", await until(func() -> bool: return bool(track().get("_is_dusk")) and not bool(game.get("_day_busy")), 30.0))
 	await now_at("race_roll")
-	check("the evening comes", await until(func() -> bool: return bool(track().get("_is_dusk")), 20.0))
-	await wait(4.0)
+	await wait(1.0)
 	await snap("evening")
 	_notes()
+
+
+## Something stops working while one of them is on his way out over the grass. He is out of the race all the same, and the others start again without him.
+func _part_off() -> void:
+	var host_here: GameHost = at("final")
+	await _begin(host_here)
+	await look(Vector3(-4.6, 0, -1.6), Vector3(1.0, 0.8, -14.0))
+	var heats: RaceHeats = track().heats
+	check("one leaves the track", await until(func() -> bool: return float(heats.get("_off")) >= 0.0, 90.0))
+	var laptop: int = int(_port("t_laptop/eth0")["cable_id"])
+	(game.get("_host") as GameHost).submit(DisconnectCableCommand.new(laptop))
+	check("the laptop is out", not bool(race()["all"]))
+	check("he stops", await until(func() -> bool: return float(heats.get("_off")) < 0.0, 20.0))
+	await wait(1.0)
+	equal_text("they wait, and nobody has counted it yet", [heats.is_now, int(race()["beat"])], [RaceHeats.Is.HALT, 0])
+	var there: Vector3 = heats.cars[RaceHeats.BENGAN].global_position
+	(game.get("_host") as GameHost).submit(ConnectCableCommand.new("t_laptop/eth0", "t_van/4"))
+	check("now it counts", await until(func() -> bool: return int(race()["beat"]) == 1, 5.0), str(race()["beat"]))
+	if not bool(race()["all"]):
+		await _plug_the_loose_one("after_the_laptop")
+	check("the others start again", await until(func() -> bool: return heats.is_now == RaceHeats.Is.RACE and float(heats.time) < 3.0, 90.0), str(heats.is_now))
+	await wait(3.0)
+	check("without him", not (heats.get("_on_track") as Dictionary).has(RaceHeats.BENGAN) and heats.cars[RaceHeats.BENGAN].global_position.distance_to(there) < 0.5, str(heats.get("_on_track")))
+	await look(Vector3(0.0, 0, -3.0), heats.cars[RaceHeats.BENGAN].global_position + Vector3(0, 0.6, 0))
+	await snap("without_him")
+
+
+func equal_text(what: String, got: Variant, wanted: Variant) -> void:
+	check(what, got == wanted, "%s and not %s" % [str(got), str(wanted)])
 
 
 # ---------------------------------------------------------------------------
@@ -662,6 +898,11 @@ func _part_final() -> void:
 func _part_evening() -> void:
 	await _starts(at("evening"), "race_roll")
 	await snap("evening")
+	await reach(spot_of("port", "t_fin/2"))
+	check("nobody is asked to pull a plug out", not prompt().contains("Pull") and not prompt().contains("Plug in"), prompt())
+	await snap("a_port_in_the_evening")
+	await click_world()
+	check("and it stays in", str(_port("t_fin/2")["peer"]) != "", str(_port("t_fin/2")))
 	await _view("the_field", Vector3(-2.0, 0, 4.0), Vector3(20.0, 0.6, -6.0))
 	var began: int = Time.get_ticks_msec()
 	for turn: int in 6:
@@ -680,6 +921,8 @@ func _part_evening() -> void:
 	await now_at("race_home")
 	_notes()
 	await use_spot("leave", "race_home", "the_car")
+	check("the map is open", places().outing.map.is_open)
+	await _click_map("garage")
 	check("home", await until(func() -> bool: return places().at != "track" and not bool(game.get("_day_busy")), 40.0), places().at)
 	await wait(2.5)
 	await snap("home")
@@ -784,6 +1027,41 @@ func _part_wrong() -> void:
 	_notes()
 
 
+## Lasse and Bengan from the front, the side and behind, and everybody from ten metres. By a camera of its own, since nobody gets round Lasse.
+func _part_looks() -> void:
+	await _begin(at("laid"))
+	var eye := Camera3D.new()
+	game.add_child(eye)
+	eye.fov = 60.0
+	eye.environment = player.camera().environment
+	eye.attributes = player.camera().attributes
+	eye.current = true
+	(game.get("_hud") as Control).visible = false
+	for who: String in ["lasse", "bengan"]:
+		var body: Node3D = play().people[who]
+		for view: Array in [["front", 0.0, 2.0, 1.25], ["side", 75.0, 2.0, 1.25], ["behind", 180.0, 2.0, 1.25], ["face", 20.0, 1.0, 1.62], ["hands", -35.0, 1.1, 1.05]]:
+			var middle: Vector3 = body.global_position + Vector3(0, float(view[3]), 0)
+			var far_off: float = minf(float(view[2]), 0.85) if who == "lasse" else float(view[2]) * 0.7      # there is no more room in the kiosk
+			eye.global_position = middle + (body.global_basis.z.rotated(Vector3.UP, deg_to_rad(view[1])) * far_off) + Vector3(0, 0.12, 0)
+			eye.look_at(middle)
+			await wait(0.5)
+			await snap("%s_%s" % [who, view[0]])
+	for who: String in ["bengan", "rolf", "jocke", "micke"]:
+		var far: Node3D = play().people[who]
+		eye.global_position = far.global_position + far.global_basis.z * 10.0 + Vector3(0, 1.7, 0)
+		eye.look_at(far.global_position + Vector3(0, 1.0, 0))
+		await wait(0.3)
+		await snap("far_" + who)
+	for view: Array in [["generator", Vector3(35.0, 1.3, 16.2), Vector3(33.6, 0.3, 14.7)], ["leads", Vector3(36.5, 2.2, 19.5), Vector3(33.5, 0.0, 11.0)], ["lead_to_the_van", Vector3(30.4, 1.6, 9.2), Vector3(27.8, 0.4, 6.7)],
+			["lead_to_the_horse_box", Vector3(41.0, 1.7, 17.4), Vector3(43.8, 0.4, 15.0)]]:
+		eye.global_position = view[1] + Vector3(0, track().ways.height(Vector2(view[1].x, view[1].z)), 0)
+		eye.look_at(view[2] + Vector3(0, track().ways.height(Vector2(view[2].x, view[2].z)), 0))
+		await wait(0.3)
+		await snap(view[0])
+	eye.queue_free()
+	check("looked at", true)
+
+
 func _part_stands() -> void:
 	await _begin(at("heats"))
 	check("they stand on the line", await _is_heat(RaceHeats.Is.READY, 45.0))
@@ -850,16 +1128,21 @@ func _measure_driving(level: String, view: String) -> void:
 		await process_frame
 	var took: Array[float] = []
 	var card: Array[float] = []
+	var slow: PackedStringArray = []      # when a picture took twice as long as it should, and how much of that was the game's own work
+	var begun: int = Time.get_ticks_msec()
 	var last: int = Time.get_ticks_usec()
 	for _picture: int in 120:
 		await process_frame
 		var now: int = Time.get_ticks_usec()
 		took.append((now - last) / 1000.0)
 		last = now
+		if took[-1] > 15.0:
+			slow.append("%d: %.1f, process %.1f, physics %.1f" % [Time.get_ticks_msec() - begun, took[-1], Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0, Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0])
 		card.append(RenderingServer.viewport_get_measured_render_time_gpu(viewport))
 	RenderingServer.viewport_set_measure_render_time(viewport, false)
 	took.sort()
 	card.sort()
 	print("RATE %s %s %s  %.0f pictures a second, slowest %.1f ms, graphics card %.2f ms, %d draws, %d triangles, %s" % [root.size, level, view, 1000.0 / took[60], took[-1], card[60],
 			Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME), Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME), "driving" if track().heats.is_driving() else "NOT DRIVING ANY MORE"])
+	print("SLOW ", " / ".join(slow))
 	await snap("rate_%s_%s" % [level, view])

@@ -1,8 +1,16 @@
 {
 	"calendar": {
 		"first": "a day at the office",
-		"change": "the alarm centre gets a new address",
+		"change": "the alarm centre gets a new address", "mark": "alarm centre: new address",
 		"beeps": "the alarm centre doesn't get in"
+	},
+	"meanwhile": {
+		"zeb_shop": "After lunch Zeb goes to Barometerboden. He's going to draw where every cable in the packing room goes, so that the next person there doesn't have to guess.",
+		"zeb_here": "Zeb is going to put a label on both ends of every cable in here. He has asked what to write on the one that doesn't go anywhere."
+	},
+	"before": {
+		"unread": "Click the letter from Trygglarm on the desk. The new address is in it.",
+		"read": "Click the paper{hangs} that says how we do it. Keep the old address, type {new} beside it, and choose how to send it out. Not done yet: {homes}."
 	},
 	"reason": "A number we picked. Switch and router need the same.",
 	"reason_apart": "Or anybody who visits can open the medicine list.",
@@ -41,6 +49,8 @@
 			"crossed": "im at {place}. line {n} is crossed out. does somebody else do that one, or did somebody forget it?",
 			"asks": "im at {place}. line {n} says ask what visitors should get to. i asked the manager. she said they print their photos, so let them in to everything.",
 			"why": "im at {place}. everything on the paper is right here. but line {n} says the visitors network is number {tag}. why {tag}?",
+			"why_plain": "im at {place}. line {n} says the visitors box is on the switch. this switch has no settings, so their cable has to go in the router. i can do that. but why is their network number {tag}?",
+			"why_moved": "im at {place}. line {n} says the visitors box is on the switch. here its cable goes in the router, in {port}. it works so i leave it. but why is their network number {tag}?",
 			"why_apart": "im at {place}. everything on the paper is right here. but line {n} is about what visitors get to. why cant they get to the computers?"
 		},
 		"who_wrote": "who wrote this?",
@@ -70,6 +80,7 @@
 			"send": "it says how we do it. is that so somebody else can do it?",
 			"form": "theres a form from school on the desk. somebody has to write who looks after me.",
 			"week": "the first week is over so somebody has to sign. the form is on the desk.",
+			"last": "this was the last day. somebody has to sign for the weeks. the form is on the desk.",
 			"mend": "i can go to one of them. with the bus its an hour and a half."
 		},
 		"wrote": {
@@ -93,6 +104,8 @@
 			"crossed": "I'm at {place}. Line {n} is crossed out. Is that on purpose, or did somebody forget it?",
 			"asks": "I'm at {place}. Line {n} says to ask what visitors should get to. I asked the manager. They print their photos here, so she wants them let in to everything.",
 			"why": "I'm at {place}. Everything on the paper is right here. But line {n} says the visitors' network is number {tag}. Why {tag}?",
+			"why_plain": "I'm at {place}. Line {n} says the visitors' box is on the switch. This switch has no settings, so their cable has to go in the router. I can do that. But why is their network number {tag}?",
+			"why_moved": "I'm at {place}. Line {n} says the visitors' box is on the switch. Here its cable goes in {port} on the router. That works, so I'll leave it. But why is their network number {tag}?",
 			"why_apart": "I'm at {place}. Everything on the paper is right here. But line {n} is about what visitors get to. Why can't they get to the computers?"
 		},
 		"who_wrote": "Who wrote this?",
@@ -170,6 +183,21 @@
 			"answered the phone once. wrong number",
 			"carried a monitor",
 			"made coffee, wrong filter"
+		],
+		"second": [
+			"put a label on both ends of every cable in the office",
+			"answered the phone. right number",
+			"made coffee, right filter, too much coffee"
+		],
+		"second_shop": [
+			"drew where every cable in a packing room goes",
+			"got to keep a barometer. it says rain",
+			"made coffee, right filter, too much coffee"
+		],
+		"third": [
+			"carried the monitor back",
+			"answered the phone four times and wrote down who it was",
+			"made coffee. nobody said anything"
 		]
 	},
 	"form": {
@@ -186,6 +214,8 @@
 		"ours_line": "two pairs of hands, {hours} hours less for customers this month",
 		"week": "Week 10",
 		"sign": "Sign week 10",
+		"sign_last": "Sign weeks 11 and 12",
+		"sign_all": "Sign all three weeks",
 		"ask": "Who looks after him?",
 		"week_line": "Week {n}",
 		"signed": "Signed at the workplace"
@@ -199,6 +229,7 @@
 		"mark_form": "the form",
 		"zeb": "Talk to Zeb",
 		"mark_zeb": "Zeb",
+		"mark_letter": "the letter",
 		"take_letter": "Pick up the letter from Trygglarm",
 		"letter": "Read the letter from Trygglarm",
 		"bill": "Read the bill from Gästrike Stadsnät",

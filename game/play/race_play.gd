@@ -10,17 +10,35 @@ extends PlacePlay
 static var scene: String = "res://game/places/track.tscn"
 
 const HUT_DOOR := "hut"
-const YARD_PACE := 1.85
-const DRUM_PACE := 1.55
+const YARD_PACE := 2.15          ## 3.8 m a second: it is eighty metres to the hut, and nothing happens on the way
+const DRUM_PACE := 1.55          ## with a cable that trails behind
 ## An ordinary cable is laid on the ground from here on, and is this long.
 const TRAILS_FROM := 3.2
-const PATCH_LONG := 25.0
+const PATCH_LONG := 30.0         ## from the horse box to the caravan with room to spare: Jocke says that it is enough
 const PLUG_REACH := 5.5           ## metres that a plug can be carried from where its cable lies
 const JOINS_IN := 2.6             ## seconds to put a joint on a cable
 const CARD_AFTER := 7.0           ## seconds from the winner to the evening
 const BIG_HOLD := Vector3(0.0, -0.30, -0.58)
 const IN_THE_BOOT := Vector3(0.12, 0.66, -1.75)
 const LIFTS_IN := 150.0           ## seconds for the fog to go
+## What lies over a free port without being what somebody with a cable in the hand means.
+const OVER_A_SOCKET: Array[String] = ["port", "pc", "router", "router5", "switch", "race_road"]
+const ONE_PORT := "eth0"
+const TOO_FAR := 4.0              ## metres from which a box is still pointed at, and not only looked towards
+## The green box alone, in the metres of the bench it stands on.
+const TIMES_BOX := AABB(Vector3(-0.44, 0.79, -0.18), Vector3(0.41, 0.17, 0.33))
+## What lies on the ground, and is not seen through the kiosk, the caravan, the horse box or the bench at the finish line.
+const ON_THE_GROUND: Array[String] = [RaceCables.ROAD, RaceCables.CRUSHED, RaceCables.LOOSE]
+## The ropes of the kiosk are as thin as ropes.
+const HIDES: Dictionary[String, int] = {"kiosk": 6, "caravan": 9, "sheet": 7, "finish": 1}
+## The opening in the front cloth of the kiosk, and how far forward that hangs: in its own metres.
+const OPENING := Rect2(-1.2, 1.10, 2.4, 0.9)
+const FRONT := 1.05
+const AT_A_BOX := 1.9             ## metres from a box where the drum is held further to the side
+## Over the door of each, clear of its roof and of what is painted on it: in the metres of the thing.
+const WAY_IN: Dictionary[String, Vector3] = {"caravan": Vector3(-0.86, 2.52, 1.05), "sheet": Vector3(0.90, 2.45, -0.71)}
+const WATCHES: PackedStringArray = ["race_heats", "race_again", "race_last"]
+const CORNER := Vector3(16.1, 1.25, -8.6)
 const PIPE_END: Dictionary[String, String] = {"race_pipe_east": "east", "race_pipe_west": "west"}
 ## What each cable step is from and to.
 const LAYS: Dictionary[String, Array] = {"race_hut": ["hut", "caravan"], "race_finish": ["caravan", "finish"], "race_kiosk": ["caravan", "kiosk"]}
@@ -35,6 +53,10 @@ var heats: RaceHeats
 var folk: RacePeople
 var board: RaceBoard
 var track_mix: TrackMix
+var _boxes: Dictionary[String, AABB] = {}        ## each box with ports, in its own metres
+var _meant: String = ""            ## the one of them that the dot is on
+var _means_plug: bool = false      ## with empty hands it is a plug in it that is meant, and not a free port
+var _was_within: String = ""       ## the caravan or the horse box, while he is in it
 var _held_road: Dictionary = {}      ## the plug in the hand: {"road", "end"}
 var _trail: RaceTrail                ## an ordinary cable that is being taken from one place to another
 var _big: Node3D                     ## the switch with settings, before it stands in the caravan
@@ -113,6 +135,7 @@ func _on_enter() -> void:
 	heats.stood_ready.connect(_on_ready)
 	heats.went.connect(_on_went)
 	heats.passed.connect(_on_passed)
+	heats.halfway.connect(func(number: int) -> void: say_aloud("micke", say("calls.half_%d" % number)))
 	folk = RacePeople.new(self)
 	folk.enter()
 	board = RaceBoard.new()
@@ -204,11 +227,16 @@ func _on_process(delta: float) -> void:
 	drums.process(delta)
 	if not _game._day_busy:
 		heats.process(delta)
+	folk.process(delta, _game._places.talks.who)
 	_mind_the_cable()
 	_hold_the_big_one(delta)
 	_show_the_time()
 	var is_in: bool = ways.is_inside(_player.global_position)
-	_player.pace = 1.0 if is_in else DRUM_PACE if has_hands_full() else YARD_PACE
+	var within: String = ways.within_what(_player.global_position)
+	if within != _was_within:
+		_was_within = within
+		_game._steps._refresh_guide()
+	_player.pace = 1.0 if is_in else DRUM_PACE if _has_big or _joins or drums.is_trailing() else YARD_PACE
 	if _final_at > 0.0 and _now() - _final_at > CARD_AFTER and not _game._day_busy and _game._open_sheet == null:
 		_final_at = -1.0
 		_let_it_be_evening()
@@ -226,7 +254,7 @@ func _let_it_be_evening() -> void:
 		_show_light(true)
 		cables.refresh()
 		_player.place_at((room.call("spot", "PlayerEvening") as Node3D).global_transform))
-	_game._steps._refresh_guide()
+	_game._talk._friend_check()      # the step was held back until now: see in_the_middle_of()
 
 
 func step_sound() -> String:
@@ -272,6 +300,11 @@ func _on_ready(number: int) -> void:
 	_in = []
 	_show_lamp(StartLampView.NO)
 	say_aloud("micke", say("calls.line", {"heat": _heat_name(number)}))
+
+
+## Jocke has something to say that is not read to its end in so many seconds.
+func is_explaining(seconds: float) -> bool:
+	return _game._pending_line != "" or _game._line_ends_at - _now() > seconds
 
 
 func _heat_name(number: int) -> String:
@@ -375,9 +408,32 @@ func draws(cable: Dictionary) -> bool:
 	return cables != null and (cables.is_long(cable) or not RaceCables.road_of_cable(_state, int(cable["id"])).is_empty())
 
 
+## What it goes between: what each plug sits in, and the place where one lies loose.
 func _names_of(road: Dictionary) -> Dictionary:
-	var spots: Dictionary = RaceDay.words()["spots"]
-	return {"from": spots[road["from"]], "to": spots[road["to"]], "metres": int(road["metres"])}
+	return {"from": _end_name(road, "a"), "to": _end_name(road, "b"), "metres": RaceErrand.metres(int(road["metres"]))}
+
+
+func _end_name(road: Dictionary, end: String) -> String:
+	if str(road[end]) != "":
+		return _thing_name(str(road[end]))
+	return str((RaceDay.words()["spots"] as Dictionary)[road["from" if end == "a" else "to"]])
+
+
+static func _thing_name(port: String) -> String:
+	return str((RaceDay.words()["things"] as Dictionary)[port.get_slice("/", 0)])
+
+
+## Where the cable of this plug goes, for whoever stands by it. It says so too when it is not one of the player's own.
+func _goes_to(port: String) -> String:
+	var there: Dictionary = cables.plug_in(port)
+	if there.is_empty():
+		var id: int = int(_game._port_info(port).get("cable_id", -1))
+		for one: Dictionary in _state["cables"]:
+			if int(one["id"]) == id:
+				return say("goes", {"to": _thing_name(str(one["b"] if str(one["a"]) == port else one["a"]))})
+		return ""
+	var road: Dictionary = there["road"]
+	return say("goes" if str(road["by"]) == RaceRoads.YOU else "goes_grey", {"to": _end_name(road, "b" if str(there["end"]) == "a" else "a")})
 
 
 func click_port(port: String) -> bool:
@@ -385,6 +441,9 @@ func click_port(port: String) -> bool:
 	var is_used: bool = int(_game._port_info(port).get("cable_id", -1)) != -1 or not there.is_empty()
 	if port.get_slice("/", 0) == RaceDay.LINE or port == RaceDay.ROUTER + "/wan":
 		_hud.say(say("line_port"), 4.0)
+		return true
+	if stage() == RaceDay.EVENING:
+		_hud.say(say("port_evening"), 4.0)
 		return true
 	if not _held_road.is_empty():
 		if is_used:
@@ -442,7 +501,7 @@ func _pull_road(id: int, end: String, port: String) -> void:
 
 func _take_plug(id: int, end: String) -> void:
 	_held_road = {"road": id, "end": end}
-	_hold_new(RaceCables.OURS if str(cables.road(id)["by"]) == RaceRoads.YOU else RaceCables.BENGANS, RaceWays.RADIUS, _up_from(_foot_of(id, end)))
+	_hold_new(RaceCables.colour_of(cables.road(id)), RaceWays.RADIUS, _up_from(_foot_of(id, end)))
 	cables.refresh(_held_road)
 	_game._steps._refresh_guide()
 
@@ -586,7 +645,8 @@ func _show_the_big_one() -> void:
 	var kind: String = str(its().get("big", ""))
 	if kind != "" and not _devices.has(RaceDay.BIG):
 		add_device(out.put_in_the_big_one(kind))
-	if kind != "" and _devices.has(RaceDay.BIG):
+	# On the way home it is out of the network before the room is gone.
+	if kind != "" and _devices.has(RaceDay.BIG) and (_state["devices"] as Dictionary).has(RaceDay.BIG):
 		_devices[RaceDay.BIG].visible = bool(its()["big_in"])
 		for port: String in _devices[RaceDay.BIG].port_names:
 			_devices[RaceDay.BIG].show_port(port, _state["devices"][RaceDay.BIG]["ports"][port])
@@ -646,6 +706,173 @@ func is_holding() -> bool:
 	return has_hands_full()
 
 
+## The end of a cable that goes into a port: the drum's, a plug that was pulled out, or an ordinary cable's.
+func _has_an_end() -> bool:
+	if stage() == RaceDay.EVENING or _has_big or _joins:
+		return false
+	return drums.carried != -1 and drums.rolling.is_empty() or not _held_road.is_empty() or _game._held != null
+
+
+## Empty hands, while there is still something to plug in or pull out.
+func _has_empty_hands() -> bool:
+	return stage() != RaceDay.EVENING and _game._held == null and _held_road.is_empty() and not has_hands_full()
+
+
+## With a cable in the hand a box means its free port. With empty hands it means the plug in it that is nearest to the dot, from every side: it is as easy
+## to pull one out as it was to put it in.
+func means_a_socket(seen: Interactable, origin: Vector3, direction: Vector3) -> bool:
+	_means_plug = false
+	if drums == null or seen != null and not seen.kind in OVER_A_SOCKET:
+		return false
+	if _has_empty_hands() and (seen == null or seen.kind == RaceCables.ROAD):
+		_means_plug = true
+		_meant = _box_under(seen, origin, direction)
+		_means_plug = _meant != ""
+		return _means_plug
+	# With empty hands the laptop is sat down at, except while the next thing to do is to plug it in: its port is behind the screen.
+	if not _has_an_end() and not (seen != null and seen.kind == "pc" and _game._held == null and not has_hands_full() and _game._wanted_ports.has(seen.target + "/" + ONE_PORT)):
+		return false
+	if seen != null and seen.kind == "port" and (_is_free(seen.target) or _is_own_end(seen.target)):
+		return false
+	_meant = _box_under(seen, origin, direction)
+	return _meant != ""
+
+
+## The port on the box under the dot that is nearest to the dot: a free one, or for empty hands one with a plug in it.
+func free_socket(origin: Vector3, direction: Vector3, further: float) -> Interactable:
+	var there: Array[Interactable] = []
+	for port: String in _devices[_meant].port_names:
+		var socket := _devices[_meant].get_node_or_null("Port_" + port) as Interactable
+		if socket == null or not socket.enabled or not _can_be_meant(_meant + "/" + port):
+			continue
+		if socket.global_position.distance_to(origin) <= socket.reach + further and not is_behind_a_wall(socket, origin):
+			there.append(socket)
+	var at: PackedVector3Array = there.map(func(socket: Interactable) -> Vector3: return socket.global_position + socket.global_basis.z * (Interactable.PLUG_LONG * 0.5 if _means_plug else 0.0))
+	return there[nearest_to_the_dot(at, origin, direction)] if not there.is_empty() else null
+
+
+## Which of these places is nearest to the middle of the view. -1 when there are none.
+static func nearest_to_the_dot(places: PackedVector3Array, origin: Vector3, direction: Vector3) -> int:
+	var best: int = -1
+	for i: int in places.size():
+		if best == -1 or direction.angle_to(places[i] - origin) < direction.angle_to(places[best] - origin):
+			best = i
+	return best
+
+
+func _can_be_meant(port: String) -> bool:
+	return _is_plug(port) if _means_plug else _is_free(port)
+
+
+## A plug sits in it that can be pulled out.
+func _is_plug(port: String) -> bool:
+	if port.get_slice("/", 0) == RaceDay.LINE or port == RaceDay.ROUTER + "/wan":
+		return false
+	return int(_game._port_info(port).get("cable_id", -1)) != -1 or not cables.plug_in(port).is_empty()
+
+
+## The first bit of a cable that lies over the field, from its plug on. It is a part of the plug for whoever points at it.
+func cable_out_of(port: String) -> PackedVector3Array:
+	if cables == null:
+		return PackedVector3Array()
+	var there: Dictionary = cables.plug_in(port)
+	return cables.from_plug(int(there["road"]["id"]), str(there["end"])) if not there.is_empty() else PackedVector3Array()
+
+
+## What lies on the grass behind the kiosk is not seen through the cloth and the table.
+func is_behind_a_wall(item: Interactable, eye: Vector3) -> bool:
+	if super(item, eye):
+		return true
+	if out == null:
+		return false
+	if item.kind == "port":
+		return _is_behind_the_cloth(item.global_position, eye)
+	if not item.kind in ON_THE_GROUND:
+		return false
+	var there: Vector3 = item.global_position if item.along.is_empty() else item.point_for(eye, -_player.camera().global_basis.z)
+	var ray := PhysicsRayQueryParameters3D.create(eye, there.move_toward(eye, 0.05))
+	ray.exclude = [_player.get_rid()]
+	for i: int in 4:
+		var hit: Dictionary = _player.get_world_3d().direct_space_state.intersect_ray(ray)
+		if hit.is_empty():
+			return false
+		var body := hit["collider"] as CollisionObject3D
+		var part := body.shape_owner_get_owner(body.shape_find_owner(int(hit["shape"]))) as Node
+		for thing: String in HIDES:
+			var its_name: String = str(out.models[thing].name) + "_"
+			if part != null and str(part.name).begins_with(its_name) and str(part.name).trim_prefix(its_name).to_int() in range(1, HIDES[thing] + 1):
+				return true
+		ray.from = (hit["position"] as Vector3).move_toward(ray.to, 0.02)
+		ray.hit_from_inside = false
+	return false
+
+
+## The table and the front cloth are one piece for whoever walks into it. A hand reaches in over the table, and not through the cloth beside the opening.
+func _is_behind_the_cloth(there: Vector3, eye: Vector3) -> bool:
+	var into: Transform3D = out.models["kiosk"].global_transform.affine_inverse()
+	return is_through_the_cloth(into * there, into * eye)
+
+
+static func is_through_the_cloth(there: Vector3, eye: Vector3) -> bool:
+	if (there.z < FRONT) == (eye.z < FRONT):
+		return false
+	var at: Vector3 = eye.lerp(there, (eye.z - FRONT) / (eye.z - there.z))
+	return absf(at.x) < 1.5 and at.y < 2.0 and not OPENING.has_point(Vector2(at.x, at.y))
+
+
+## A box with ports is right in front of him: then the drum is not held before it.
+func is_at_a_box() -> bool:
+	var eye: Transform3D = _player.camera().global_transform
+	return _devices.values().any(func(view: DeviceView) -> bool:
+		var to: Vector3 = view.global_position - eye.origin
+		return view.is_visible_in_tree() and to.length() < AT_A_BOX and (-eye.basis.z).angle_to(to) < 0.75)
+
+
+func _is_free(port: String) -> bool:
+	if port.get_slice("/", 0) == RaceDay.LINE or port == RaceDay.ROUTER + "/wan" or port == _game._held_fixed_port:
+		return false
+	return int(_game._port_info(port).get("cable_id", -1)) == -1 and cables.plug_in(port).is_empty() and not _is_own_end(port)
+
+
+## The other end of what is in the hand sits there.
+func _is_own_end(port: String) -> bool:
+	return port == _game._held_fixed_port or drums.trails.any(func(one: RaceTrail) -> bool: return one != null and one.port == port)
+
+
+func _own_box(view: DeviceView) -> AABB:
+	var box := AABB()
+	for node: Node in view.find_children("*", "MeshInstance3D", true, false):
+		var mesh := node as MeshInstance3D
+		if mesh.mesh != null and not mesh.top_level:
+			var own: AABB = view.global_transform.affine_inverse() * mesh.global_transform * mesh.get_aabb()
+			box = box.merge(own) if box.has_volume() else own
+	return box
+
+
+## Which box with such a port the dot is on, or "".
+func _box_under(seen: Interactable, origin: Vector3, direction: Vector3) -> String:
+	if seen != null and seen.kind == "pc" and _is_free(seen.target + "/" + ONE_PORT):
+		return seen.target
+	var best: String = ""
+	var least: float = TOO_FAR
+	if _means_plug and seen != null:
+		# A cable on the ground in front of the box is what is meant, and not the box behind it.
+		least = minf(least, origin.distance_to(seen.point_for(origin, direction)))
+	for id: String in _devices:
+		var view: DeviceView = _devices[id]
+		if not view.is_visible_in_tree() or not Array(view.port_names).any(func(port: String) -> bool: return _can_be_meant(id + "/" + port)):
+			continue
+		if not _boxes.has(id):
+			_boxes[id] = TIMES_BOX if id == RaceDay.TIMES else _own_box(view).grow(0.02)
+		var to_own: Transform3D = view.global_transform.affine_inverse()
+		# The plugs stick out of it, and a hand that pulls one is not as careful as one that looks for a hole.
+		var hit: Variant = (_boxes[id] as AABB).grow(0.05 if _means_plug else 0.0).intersects_ray(to_own * origin, to_own.basis * direction)
+		if hit != null and origin.distance_to(view.global_transform * (hit as Vector3)) < least:
+			least = origin.distance_to(view.global_transform * (hit as Vector3))
+			best = id
+	return best
+
+
 func _put_back() -> bool:
 	if drums != null and drums.carried != -1:
 		drums.put_down()
@@ -674,7 +901,12 @@ func _words_for(target: Interactable) -> Array:
 		"port":
 			return _port_words(target.target)
 		RaceDrums.DRUM:
-			return [say("drum"), true] if has_hands_full() or _game._held != null else [say("drum"), true, say("drum_left", {"metres": floori(drums.left(int(target.target)))})]
+			if has_drum:
+				return [say("drum_swap"), true, say("drum_left", {"metres": RaceErrand.metres(floori(drums.left(int(target.target))))})]
+			return [say("drum"), true] if has_hands_full() or _game._held != null else [say("drum"), true, say("drum_left", {"metres": RaceErrand.metres(floori(drums.left(int(target.target))))})]
+		"person":
+			# One can talk with something in one's hands.
+			return [_game._places.outing.talk_prompt(target.target, _names.get(target.target, "")), true, ""] if (has_drum or _has_big) and not _joins else []
 		RaceCables.ROAD:
 			return _road_words(int(target.target))
 		RaceCables.CRUSHED:
@@ -703,6 +935,8 @@ func _port_words(port: String) -> Array:
 	var is_used: bool = int(_game._port_info(port).get("cable_id", -1)) != -1 or not there.is_empty()
 	if port.get_slice("/", 0) == RaceDay.LINE or port == RaceDay.ROUTER + "/wan":
 		return [label, false, say("line_port")]
+	if stage() == RaceDay.EVENING:
+		return [label, false, say("port_evening")]
 	if drums.carried != -1:
 		var trail: RaceTrail = drums.trails[drums.carried]
 		if trail != null and trail.port == port:
@@ -715,7 +949,9 @@ func _port_words(port: String) -> Array:
 	if not _held_road.is_empty():
 		return [label, false, say("in_use")] if is_used else [say("plug_drum_last", {"port": label}), true, ""]
 	if not there.is_empty() and _game._held == null:
-		return ["Pull the plug: " + label, true, say("of_cable", _names_of(there["road"]))]
+		return ["Pull the plug: " + label, true, _goes_to(port)]
+	if is_used and _has_empty_hands() and _goes_to(port) != "":
+		return ["Pull the plug: " + label, true, _goes_to(port)]
 	return []
 
 
@@ -724,7 +960,7 @@ func _road_words(id: int) -> Array:
 	var names: Dictionary = _names_of(road)
 	if _can_roll(road):
 		return [say("roll_up", names), true, ""]
-	return [say("road", names), false, say("roll_at_end") if stage() == RaceDay.EVENING else say("past." + str(road["past"]))]
+	return [say("road", names), false, say("roll_at_end") if stage() == RaceDay.EVENING else say("not_yours") if str(road["by"]) != RaceRoads.YOU else say("past." + str(road["past"]))]
 
 
 ## In the evening everything is rolled up. Before that only what lies there with a plug out, so that nobody rolls up what they need.
@@ -753,11 +989,16 @@ func _use(target: Interactable) -> bool:
 				_hud.nudge_prompt()
 		"door":
 			var opens: bool = not bool(room.call("is_door_open", HUT_DOOR))
-			room.call("set_door", HUT_DOOR, opens)
-			_sounds.play_at("shed_door_open" if opens else "shed_door_shut", target.global_position, -4.0)
+			room.call("set_door", HUT_DOOR, opens)      # TrackMix hears it
 		"race_big_goes":
 			if _has_big:
 				_place_big()
+		"person" when not _joins:
+			talk_to(target.target)
+		RaceDrums.DRUM when drums.carried != -1:
+			# The one in the hand is put down here, with its cable if that is out.
+			drums.put_down()
+			drums.take(int(target.target))
 		"look" when PIPE_END.has(target.target) and drums.carried != -1:
 			if not drums.through_pipe(PIPE_END[target.target]):
 				_hud.nudge_prompt()
@@ -820,10 +1061,46 @@ func card_line() -> String:
 	if drums == null:
 		return ""
 	if not drums.rolling.is_empty():
-		return say("card_rolling", {"metres": maxi(1, ceili(float(drums.rolling["long"]) - float(drums.rolling["gone"])))})
+		return say("card_rolling", {"metres": RaceErrand.metres(maxi(1, ceili(float(drums.rolling["long"]) - float(drums.rolling["gone"]))))})
 	if drums.carried != -1 and stage() != RaceDay.EVENING:
-		return _laying_line() if drums.trails[drums.carried] != null else say("card_drum")
+		if drums.trails[drums.carried] != null:
+			return _laying_line()
+		if LAYS.has(Guide.step(_state)):
+			var leg: Array = _too_short()
+			return say("card_drum") if leg.is_empty() else say("card_other_drum", {"metres": RaceErrand.metres(floori(drums.left(drums.carried))), "far": RaceErrand.metres(leg[0]), "to": leg[1]})
+		# Nothing is laid now. Whoever has something else to plug in needs the hand for it.
+		return say("card_hands") if PLUGS.has(Guide.step(_state)) else ""
+	if stage() != RaceDay.EVENING and LAYS.has(Guide.step(_state)) and drums.trails.any(func(one: RaceTrail) -> bool: return one != null):
+		return say("card_put_down")      # it stands somewhere with its cable out, or has rolled through the pipe
 	return say("big_how") if _has_big else ""
+
+
+## The cable that is to be laid now does not reach on the drum in the hand, and the other one has more: [how far it is, where to]. Or [].
+func _too_short() -> Array:
+	var leg: Array = LAYS.get(Guide.step(_state), [])
+	if leg.is_empty() or drums.carried == -1:
+		return []
+	var far: float = RaceRoads.straight(leg[0], leg[1])
+	return [ceili(far), (RaceDay.words()["spots"] as Dictionary)[leg[1]]] if better_drum(_all_left(), drums.carried, far) != -1 else []
+
+
+func _all_left() -> Array:
+	return range(drums.drums.size()).map(func(i: int) -> float: return drums.left(i))
+
+
+func _fullest() -> int:
+	return better_drum(_all_left(), -1, INF)
+
+
+## The drum to take when the one in the hand does not reach so far and another one has more on it. -1 when there is no better one.
+static func better_drum(left: Array, carried: int, far: float) -> int:
+	if carried != -1 and float(left[carried]) >= far:
+		return -1
+	var best: int = carried
+	for i: int in left.size():
+		if best == -1 or float(left[i]) > float(left[best]):
+			best = i
+	return best if best != carried else -1
 
 
 ## What is left on the drum, and how far it is to where the cable goes: whoever looks at it knows in time that the way is too long.
@@ -832,10 +1109,10 @@ func _laying_line() -> String:
 	var from: String = drums.trails[drums.carried].spot
 	var leg: Array = LAYS.get(Guide.step(_state), [])
 	if not leg.has(from):
-		return say("card_laying", {"metres": left})
+		return say("card_laying", {"metres": RaceErrand.metres(left)})
 	var to: String = leg[1] if from == leg[0] else leg[0]
 	var here := Vector2(_player.global_position.x, _player.global_position.z)
-	return say("card_laying_to", {"metres": left, "far": ceili(ways.foot(to, 0).distance_to(here)), "to": (RaceDay.words()["spots"] as Dictionary)[to]})
+	return say("card_laying_to", {"metres": RaceErrand.metres(left), "far": RaceErrand.metres(ceili(ways.foot(to, 0).distance_to(here))), "to": (RaceDay.words()["spots"] as Dictionary)[to]})
 
 
 ## Until it is evening nobody is told to roll anything up.
@@ -881,10 +1158,23 @@ func _tag_plug(road: Dictionary) -> Dictionary:
 func marks_for(target: Dictionary) -> Array[Dictionary]:
 	if cables == null or stage() == RaceDay.EVENING and not _is_dusk:
 		return []
+	if WATCHES.has(Guide.step(_state)):
+		var there := Vector3(CORNER.x, floor_under(CORNER) + CORNER.y, CORNER.z)
+		return [{"text": say("marks.corner"), "far": say("marks.corner"), "at": there}] as Array[Dictionary]
 	if str(target["kind"]) != "thing":
 		return super(target)
-	var tag: Dictionary = _tag_for(str(target["thing"]))
+	var tag: Dictionary = _from_outside(_tag_for(str(target["thing"])))
 	return [tag] as Array[Dictionary] if not tag.is_empty() else super(target)
+
+
+## What is in the caravan or the horse box is not pointed at through its wall: from outside the tag hangs over the door, and says where it is.
+func _from_outside(tag: Dictionary) -> Dictionary:
+	if tag.is_empty():
+		return tag
+	var within: String = ways.within_what(tag["at"])
+	if not WAY_IN.has(within) or ways.within_what(_player.global_position) == within:
+		return tag
+	return {"text": say("marks.in_" + within), "at": (out.models[within] as Node3D).global_transform * WAY_IN[within]}
 
 
 func _tag_for(step: String) -> Dictionary:
@@ -896,7 +1186,10 @@ func _tag_for(step: String) -> Dictionary:
 	if PLUGS.has(step):
 		var id: String = PLUGS[step][0]
 		if _game._held == null:
-			return _tag("socket", _devices[id].flag_position(), "port", [id + "/eth0"], _devices[id])
+			# Right over the port itself. The bench of the timing box has a roof, and a tag clear of all that stood a metre from what it names.
+			if id == RaceDay.TIMES:
+				return _tag("socket", _game._mouth(id + "/" + ONE_PORT).origin + Vector3(0, 0.05, 0), "port", [id + "/" + ONE_PORT])
+			return _tag("socket", _devices[id].flag_position(), "port", [id + "/" + ONE_PORT], _devices[id])
 		return _tag_box(PLUGS[step][1])
 	match step:
 		"race_plug_back", "race_spare", "race_stopped":
@@ -925,13 +1218,15 @@ func _tag_lay(from: String, to: String) -> Dictionary:
 		if drums.trails[i] != null:
 			trailing = i
 	if drums.carried == -1:
-		var best: int = trailing
-		for i: int in drums.drums.size():
-			if trailing == -1 and (best == -1 or drums.left(i) > drums.left(best)):
-				best = i
-		return _tag("drum", drums.drums[best].global_position + Vector3(0, 0.60, 0), RaceDrums.DRUM, [str(best)], drums.drums[best]) if best != -1 else {}
+		return _tag_drum(trailing if trailing != -1 else _fullest())
+	if drums.trails[drums.carried] == null and not _too_short().is_empty():
+		return _tag_drum(_fullest())
 	var trail: RaceTrail = drums.trails[drums.carried]
 	return _tag_box(from if trail == null or trail.spot == to else to)
+
+
+func _tag_drum(i: int) -> Dictionary:
+	return _tag("drum", drums.drums[i].global_position + Vector3(0, 0.60, 0), RaceDrums.DRUM, [str(i)], drums.drums[i]) if i != -1 else {}
 
 
 ## The nearest end of a cable that lies there.
@@ -945,5 +1240,5 @@ func _tag_end() -> Dictionary:
 			var away: float = at.distance_to(Vector2(_player.global_position.x, _player.global_position.z))
 			if away < least:
 				least = away
-				best = _tag("roll", ways.on_ground(at) + Vector3(0, 0.35, 0), RaceCables.ROAD, [str(int(road["id"]))])
+				best = _tag("roll", cables.seen_at(int(road["id"]), at) + Vector3(0, 0.35, 0), RaceCables.ROAD, [str(int(road["id"]))])
 	return best

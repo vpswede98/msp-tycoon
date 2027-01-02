@@ -5,6 +5,7 @@ extends SceneTree
 ## More, all optional:
 ##   days=130,258,277,285,299,320   places=garage,clinic,office,mill,school   size=1920x1080   preset=High
 ##   night=277   the day the night at the clinic was done, -1 for not yet
+##   clock=18:30  what time it is, in the garage and in the office
 ##   full        every picture by itself in full size as well
 ##   tag=_low    last in the names of the files
 
@@ -100,12 +101,16 @@ func _put_up(place: String, view: SubViewport) -> Callable:
 	if season != null:
 		room.add_child(season)
 		season.setup(room)
+		if _args.has("clock"):
+			var at: PackedStringArray = _args["clock"].split(":")
+			season.set_clock(int(at[0]) * 60 + int(at[1]))
 		return season.set_day
 	if place == "office":
 		var office := room as OfficeRoom
 		office.set_paper(false)
 		office.set_lights(true)
-		office.set_clock(16, 30)
+		var at: PackedStringArray = _args.get("clock", "16:30").split(":")
+		office.set_clock(int(at[0]), int(at[1]))
 	if place == "school":
 		(room as SchoolRoom).set_time("evening")
 		(room as SchoolRoom).set_clock(16, 30)

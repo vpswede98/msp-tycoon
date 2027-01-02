@@ -14,7 +14,7 @@
 		"reminder": {"name": "Write a reminder", "cost": "Free. It takes until {remind_day}.", "again": "It was sent on {reminded}. He gets one, and not two."},
 		"call": {"name": "Call him", "cost": "A quarter of an hour."},
 		"slices": {"name": "Let him pay a part each month", "cost": "He owes {sum} kr. With {part} kr a month he would be done in {months} months.", "first": "Call him first. He hasn't heard about it yet.", "again": "He said no to that."},
-		"off": {"name": "Switch off his machine", "cost": "There is no copy tonight. He'll see it in the morning. It's done in the Server window, like always.", "again": "It's off. There is no copy tonight."},
+		"off": {"name": "Switch off his machine", "cost": "While it's off his files aren't copied at night. He'll see that in the morning. You switch it off in the Server window.", "again": "It's off, and while it is, his files aren't copied at night."},
 		"let_go": {"name": "Let it go", "cost": "{sum} kr that we don't get. It's crossed out in the cash book, and this paper goes in the bin.", "sure": "Yes, cross out {sum}"}
 	},
 	"reminder": {
@@ -95,7 +95,7 @@
 			"tax": "She sends that one in. I didn't know there was a day for it.",
 			"pipes": "I get everything from them. I was there this morning.",
 			"office": "January. That was the culvert. I haven't sent them anything.",
-			"hers": "Eleven. I'll have to borrow a car. She can't climb up in the van.",
+			"hers": "She's coming home on 3 April, at eleven. I'll have to borrow a car. She can't climb up in the van.",
 			"van": "I drive that every day.",
 			"wedding": "He's the one who set up the copy for me. He asked me on the phone, and I said I'd ask Solveig. That's my wife."
 		},
@@ -132,7 +132,8 @@
 			"marks": {"bag": "the next one", "pile": "lay it here", "tomas": "talk to him", "paper": "read this", "letter": "this one has no pile"},
 			"card_take": "{left} left in the bag. Click the bag to take out the next envelope. {so_far}", "card_open": "Click to open the envelope.", "card_read": "Read it. Click when you're done.",
 			"card_lay": "Click the pile it should lie in. Right click puts it down.", "card_done": "The bag is empty. You can still move letters from one pile to another. Click {his} when you're done. {so_far}",
-			"so_far": "This week: {week} kr, of the {cash} kr he has.", "card_unlaid": "One letter has no pile yet. Click it to pick it up.",
+			"so_far": "This week: {week} kr, of the {cash} kr he has.",
+			"so_far_more": "This week: {week} kr. He has {now} kr, and {more} kr comes from the hospital on {more_on}.", "so_far_then": "What there isn't enough for now he pays then.", "card_unlaid": "One letter has no pile yet. Click it to pick it up.",
 			"paper": "Read the paper about {his}'s bills", "crossed": "{sum} kr is crossed out in the cash book. The paper is in the bin.",
 			"off_how": "Choose {his}'s machine in the Server window and click \"Stop\".", "leaves": "Let him go"
 		},
@@ -163,17 +164,17 @@
 		"tyres": "The tyres have gone to the debt collectors. They want more than the tyre place did.",
 		"wedding": "My nephew called. They had counted me in and didn't know if they could.",
 		"hers": "One of the hospital's letters was about {wife}. I opened it on the Sunday. She has to be met on 3 April, at eleven.",
-		"office": "The other one wanted a bill for January. I wrote it that night, and they got it the day before they stopped taking bills for the month. It's paid in April.",
+		"office": "The other one wanted a bill for January. I wrote it that night, and they got it the day before they closed their books, so it's paid already.",
 		"office_closed": "The hospital has my bill for January. They had closed their books, so it's paid in April.",
 		"office_open": "The hospital got a bill from me for January. It took me three evenings. It's paid in April.",
 		"invoice": "The hospital has paid for January.",
 		"invoice_late": "The hospital has the bill for January. It isn't paid yet, but it's been sent.",
 		"nothing": "What there was to pay in the bag is paid.",
-		"copy": "There was a copy this morning.",
-		"no_copy": "There was no copy this morning."
+		"copy": "I looked this morning, and last night's copy of the books was there.",
+		"no_copy": "I looked this morning, and there was no copy of the books from last night."
 	},
 	"book": {"unpaid": "{his_name}, {month}: not paid", "paid": "{his_name}, {month}", "let_go": "{his_name}, {months_text}: crossed out, {sum} kr", "evening": "{his_name}, an evening with his post, 2 hours"},
-	"calendar": {"evening": "the bills that aren't paid", "reminder": "what the reminder brings", "bag": "{his} comes to the office with his post, at {bag_at}", "after": "what became of the post", "solveig": "somebody who has found our bills"},
+	"calendar": {"evening": "the bills that aren't paid", "reminder": "what the reminder brings", "bag": "{his} comes to the office with his post, at {bag_at}", "after": "what became of the post", "mark_bag": "Tomas comes", "solveig": "somebody who has found our bills"},
 	"card": {
 		"way_office": "Go to our office. ",
 		"said": "{his} said half past six, and he's never late.",

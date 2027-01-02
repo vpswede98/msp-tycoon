@@ -8,10 +8,10 @@ func _file(name: String) -> Dictionary:
 	return JSON.parse_string(FileAccess.get_file_as_string("res://tests/saves/%s.json" % name)) as Dictionary
 
 
-## The switch is the data's here, and that is off.
-func test_it_is_off() -> void:
+## The switch is the data's here. The whole spring has been open since 2 January 2027.
+func test_it_is_on() -> void:
 	SpringJob.forced = -1
-	check(not SpringJob.is_open(), "January is not open yet")
+	check(SpringJob.is_open(), "January is open")
 
 
 ## The version is the only thing the step to 11 changes.

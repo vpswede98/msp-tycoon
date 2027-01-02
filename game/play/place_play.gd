@@ -692,8 +692,9 @@ func marks_for(target: Dictionary) -> Array[Dictionary]:
 
 func _spots(kind: String) -> Array[Interactable]:
 	var out: Array[Interactable] = []
-	for node: Node in room.find_children("*", "", true, false):
-		if node is Interactable and (node as Interactable).kind == kind:
+	# They are all in one group. To look through everything in the room instead takes 2 ms at the track, and this is asked all the time.
+	for node: Node in room.get_tree().get_nodes_in_group("interactable") if room.is_inside_tree() else room.find_children("*", "", true, false):
+		if node is Interactable and (node as Interactable).kind == kind and room.is_ancestor_of(node):
 			out.append(node as Interactable)
 	return out
 
@@ -808,6 +809,21 @@ func in_the_middle_of() -> Dictionary:
 ## Something of the place's own is in the hands, so nothing else can be taken.
 func has_hands_full() -> bool:
 	return false
+
+
+## The end of a cable is in the hand and the dot is on a box, where nothing but a free socket can be meant: not the plug that sits there, and not the
+## cable that hangs in front of it. `seen` is what would have been meant with empty hands. Then free_socket() is what a click does, null when it is too far off.
+func means_a_socket(_seen: Interactable, _origin: Vector3, _direction: Vector3) -> bool:
+	return false
+
+
+## The first bit of a cable that the place draws itself, from the plug in this port on.
+func cable_out_of(_port: String) -> PackedVector3Array:
+	return PackedVector3Array()
+
+
+func free_socket(_origin: Vector3, _direction: Vector3, _further: float) -> Interactable:
+	return null
 
 
 ## A socket was clicked. True when the place has done what it means: a cable that reaches further than the room.
