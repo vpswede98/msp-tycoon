@@ -192,35 +192,60 @@ func test_a_router_without_a_name_server_to_ask() -> void:
 	texts_filled(r, "a router that asks a PC")
 
 
-func test_routers_that_ask_each_other() -> void:
+func test_a_router_that_is_to_ask_itself() -> void:
 	var h: GameHost = host()
 	_router_asks(h, "192.168.1.1")
 	var own: Dictionary = ping(h, "pc1", "stadsnat.example")
 	equal([own["code"], own["cause"], own["fail_device"]], ["DNS_NO_ANSWER", "NAME_SERVERS_IN_A_CIRCLE", "router5"], "a router that is to ask itself")
+	equal([(own["forward"] as Array).back()["key"], (own["forward"] as Array).back()["ok"]], ["name_servers_in_a_circle", false], "the trace stops there")
 	texts_filled(own, "a router that asks itself")
 
-	# Two routers at the clinic, one behind the other.
-	h = host()
+
+## Two routers at the clinic, one behind the other. K-REC is inside the inner one, and K-TREAT between the two.
+func _one_behind_the_other() -> GameHost:
+	var h: GameHost = host()
 	h._sim.put_in_place("clinic")
 	h._sim.place = "clinic"
 	unplug(h, "k_air/lan1")
 	unplug(h, "k_air/wan")
+	unplug(h, "k_rec/eth0")
 	does(h, ConnectCableCommand.new("k_desk/5", "k_air/wan"))
+	does(h, ConnectCableCommand.new("k_rec/eth0", "k_air/lan1"))
 	does(h, SetInternetCommand.new("k_air", "fixed", "192.168.1.200", "255.255.255.0", "192.168.1.1"))
 	h._sim.dev("k_air").dns = Ip.parse("192.168.1.1")
-	check(bool(pc_dns(h, "k_treat", "192.168.1.60", "192.168.1.1", "192.168.1.200")["ok"]), "the PC asks the inner one")
-	var r: Dictionary = ping(h, "k_treat", "stadsnat.example")
-	equal(r["code"], "OK", "which asks the outer one, which asks the name server")
-	r = h._sim.lookup("k_treat", "stadsnat.example")
-	equal(hop_keys(r["forward"]).count("router_asks"), 2, "each is a step")
+	check(bool(pc_dns(h, "k_rec", "192.168.0.60", "192.168.0.1", "192.168.0.1")["ok"]), "the PC inside asks the inner one")
+	return h
 
+
+func test_a_router_asks_the_router_outside_it() -> void:
+	var h: GameHost = _one_behind_the_other()
+	var r: Dictionary = h._sim.lookup("k_rec", "stadsnat.example")
+	equal(r["code"], "OK", "the inner one asks the outer one, which asks the name server")
+	equal(hop_keys(r["forward"]).count("router_asks"), 2, "each is a step")
+	check(bool(pc_dns(h, "k_rec", "192.168.0.60", "192.168.0.1", "192.168.1.200")["ok"]), "the inner one's other address")
+	equal(ping(h, "k_rec", "stadsnat.example")["code"], "OK", "from the inside that works as well")
+
+
+## A router answers questions about names for those inside it, and for nobody on its INTERNET port.
+func test_a_router_answers_no_names_from_outside() -> void:
+	var h: GameHost = _one_behind_the_other()
+	check(bool(pc_dns(h, "k_treat", "192.168.1.60", "192.168.1.1", "192.168.1.200")["ok"]), "a PC outside the inner one asks it")
+	var r: Dictionary = ping(h, "k_treat", "stadsnat.example")
+	equal([r["code"], r["cause"], r["fail_device"]], ["DNS_NO_ANSWER", "NAMES_ONLY_INSIDE", "k_air"], "it is not for those outside")
+	equal(hop_keys(r["forward"]).count("router_asks"), 0, "so it asks nobody")
+	equal([(r["forward"] as Array).back()["key"], (r["forward"] as Array).back()["ok"]], ["names_only_inside", false], "the trace stops there")
+	equal([r["back"], r["cables_back"]], [[], []], "and nobody answers")
+	check(str(r["text"]).contains("INTERNET"), "the text says which side it came from: " + str(r["text"]))
+	texts_filled(r, "a question from outside")
+	equal(ping(h, "k_treat", "192.168.1.200")["code"], "OK", "a ping to the same address is still answered")
+
+	# The same when it is the outer router that asks the inner one.
 	h._sim.dev("k_router").dns = Ip.parse("192.168.1.200")
-	r = ping(h, "k_treat", "stadsnat.example")
-	equal([r["code"], r["cause"], r["fail_device"]], ["DNS_NO_ANSWER", "NAME_SERVERS_IN_A_CIRCLE", "k_air"], "now the question comes round")
+	r = ping(h, "k_rec", "stadsnat.example")
+	equal([r["code"], r["cause"], r["fail_device"]], ["DNS_NO_ANSWER", "NAMES_ONLY_INSIDE", "k_air"], "the question comes back from outside")
 	equal(hop_keys(r["forward"]).count("router_asks"), 2, "each has asked once")
-	equal([(r["forward"] as Array).back()["key"], (r["forward"] as Array).back()["ok"]], ["name_servers_in_a_circle", false], "the trace stops where it came back")
 	equal(r["back"], [], "and nobody answers")
-	texts_filled(r, "a circle")
+	texts_filled(r, "a router that asks the one inside it")
 
 
 func test_dns_field_is_checked() -> void:

@@ -2092,13 +2092,18 @@ func _ask_at(result: Dictionary, values: Dictionary, asker: String, address: int
 		return out
 	var server: SimDevice = _dev(str(sent["answerer"]))
 	var upstream: int = name_server_of(server) if server.kind == "nat_router" else -1
-	var in_a_circle: bool = upstream >= 0 and (asked.has(server.id) or Walk._owns(self, server, upstream))
-	if upstream >= 0 and not in_a_circle:
-		return _pass_question_on(result, values, server, upstream, asked)
-	var cause: String = "NAME_SERVERS_IN_A_CIRCLE" if in_a_circle else "NOT_A_NAME_SERVER"
-	var asked_router: String = "_router" if server.kind == "nat_router" and server.site != GARAGE and not in_a_circle else ""
 	var forward: Array = result["forward"] as Array
 	var arrival: Dictionary = forward[forward.size() - 1] as Dictionary
+	var cause: String = "NOT_A_NAME_SERVER"
+	if upstream >= 0:
+		if str(arrival["in"]) == WAN:
+			# It answers those inside it. A router that did so for anybody outside would be an open name server.
+			cause = "NAMES_ONLY_INSIDE"
+		elif asked.has(server.id) or Walk._owns(self, server, upstream):
+			cause = "NAME_SERVERS_IN_A_CIRCLE"
+		else:
+			return _pass_question_on(result, values, server, upstream, asked)
+	var asked_router: String = "_router" if server.kind == "nat_router" and server.site != GARAGE and cause == "NOT_A_NAME_SERVER" else ""
 	if not is_name_server(server):
 		values["device"] = server.name
 		question["device"] = server.name
