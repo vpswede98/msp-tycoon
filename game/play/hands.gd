@@ -285,6 +285,14 @@ func _click_port(port_id: String) -> void:
 	_game._steps._refresh_guide()
 
 
+## Somebody takes it out of the player's hand.
+func _give_cable_away() -> void:
+	_game._held.queue_free()
+	_game._held = null
+	_game._held_fixed_port = ""
+	_game._steps._refresh_guide()
+
+
 func _put_cable_away() -> void:
 	if _game._held == null:
 		return

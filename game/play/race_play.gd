@@ -884,7 +884,7 @@ func marks_for(target: Dictionary) -> Array[Dictionary]:
 	if str(target["kind"]) != "thing":
 		return super(target)
 	var tag: Dictionary = _tag_for(str(target["thing"]))
-	return [tag] if not tag.is_empty() else super(target)
+	return [tag] as Array[Dictionary] if not tag.is_empty() else super(target)
 
 
 func _tag_for(step: String) -> Dictionary:

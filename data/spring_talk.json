@@ -20,7 +20,7 @@
 		},
 		"nurse": {
 			"name": "Yvonne",
-			"first": ["I'm Yvonne. I work nights. I finished an hour ago, and I'm getting warm before I cycle home."],
+			"first": ["I'm Yvonne. I work nights. I finished at seven, and then there was coffee. I'm getting warm before I cycle home."],
 			"again": ["I've got a little coffee left. Ask if there's anything."],
 			"after": ["Good night, then. I'm off to bed as soon as I've finished my coffee."],
 			"say": [

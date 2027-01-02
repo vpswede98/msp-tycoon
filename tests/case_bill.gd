@@ -85,7 +85,8 @@ func sorts(h: GameHost, piles: Dictionary = PLAIN, his: String = "keep") -> void
 				bag(h, "keep", id)
 				continue
 			bag(h, "say", "valves")
-		bag(h, "open", id)
+		if not bool(h.submit(BillBagCommand.new("open", id))["ok"]):
+			return      # the one before it lies there without a pile
 		if piles.has(id):
 			bag(h, "lay", id, piles[id])
 		elif str(shown(h)["bag"]["next"]) == id:

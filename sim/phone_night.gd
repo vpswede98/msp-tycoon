@@ -559,6 +559,8 @@ static func card(sim: NetworkSim) -> String:
 	var its: Dictionary = _its(sim)
 	if str(its["rings"]) != "":
 		return "rings_street" if str(its["at"]) == STREET else "rings"
+	if not (its["talk"] as Dictionary).is_empty():
+		return "talks"
 	if has_had(its, THIRD) and sim.firm.clock < at("over") and str(its["writes"]) != "yes" and (its["told"] as Array).is_empty():
 		return "missed" if _has_not_explained(its) else "promised" if int(its["promised_at"]) > sim.firm.clock else "owed"
 	if sim.firm.clock >= at("over"):

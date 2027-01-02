@@ -152,6 +152,8 @@ func _friend_check() -> void:
 	if _night.is_starting():
 		return  # not before the engine has said how it went
 	if _game._places.play() != null and not _game._places.play().in_the_middle_of().is_empty():
+		# The last thing in a day changes the step, and nothing else may change after the drive home.
+		_game._check_again_at = _now() + 0.5
 		return
 	if _game._counting:
 		return  # what the count leads to is said when the last line of it stands on the screen

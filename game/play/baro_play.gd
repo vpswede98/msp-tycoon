@@ -96,6 +96,10 @@ func _on_enter() -> void:
 	_add_spot("laptop", ShopDay.LAPTOP, _laptop.global_position + Vector3(0, 0.12, 0), 0.18, 1.9)
 	_add_spot("leave", "car", CAR, 0.45, 2.6)
 	_add_spot(DOWN, "tower", PUT_DOWN.origin + Vector3(0, 0.25, 0), 0.34, 2.4)
+	# The router sits just above the floor with a stool before it, and nobody gets close enough to it standing up.
+	for spot: Interactable in _spots("port"):
+		if spot.target.get_slice("/", 0) == ShopDay.BOX:
+			spot.reach = 2.0
 	for spot: Interactable in _spots("look"):
 		if not LOOKS.has(spot.target) and not spot.target in ["b_sheet", "b_pc_button"]:
 			spot.enabled = false

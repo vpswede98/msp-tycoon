@@ -36,7 +36,7 @@ static func step(state: Dictionary, isp: Dictionary, step_id: String, key: Strin
 	# He tells that Tomas has rung before anything else, whoever comes next.
 	if is_said and step_id != "errand_done_tomas" and GuideErrands.STEPS.has(step_id) and str(state["place"]["at"]) == NetworkSim.GARAGE and Errands.is_tomas_just_done(state):
 		found = str(Errands.file()["tomas_rang"]) + " " + str(found)
-	if is_said and (GuideErrands.STEPS.has(step_id) or GuideBill.owns(step_id)) and str(state["place"]["at"]) == NetworkSim.GARAGE and Errands.is_per_just_done(state):
+	if is_said and (GuideErrands.STEPS.has(step_id) or step_id == "bill_decide") and str(state["place"]["at"]) == NetworkSim.GARAGE and Errands.is_per_just_done(state):
 		found = str(Errands.file()["per_rang"]) + " " + str(found)
 	return _by_the_door_here(state, fill(str(found), values(state, isp, step_id)))
 

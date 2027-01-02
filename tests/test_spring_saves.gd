@@ -154,3 +154,11 @@ func test_a_call_is_never_the_whole_day() -> void:
 	check(str(its(h)["envelope"]["result"]).begins_with("won"), "and it is ours")
 	var again: GameHost = host()
 	check(again.load_save(JSON.parse_string(JSON.stringify(h.to_save())) as Dictionary), "and loaded")
+
+
+## Each line of the pad by itself. "month" is a word elsewhere in a save, and a number here.
+func test_every_line_of_the_pad_is_kept() -> void:
+	var h: GameHost = on("pad")
+	for line: String in Array(SpringPrice.LINES) + Array(SpringPrice.FIGURES):
+		does(h, WritePadCommand.new(line, 40))
+		_is_the_same(h, "with the line " + line)

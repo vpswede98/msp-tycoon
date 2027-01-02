@@ -77,7 +77,7 @@ func _refresh_guide() -> void:
 		if GuideSites.is_idle(_game._guide_step):
 			target = {"kind": "pc", "device": "pc1" if _game._places.is_garage() else OutWork.OFFICE_PC, "window": "mail", "field": ""}
 			kind = "pc"
-	if _game._held != null and not _night.is_on():
+	if _game._held != null and not _night.is_on() and _game._guide_step != "last_give":
 		# Whatever comes first in his order, the card is about the cable in the player's hand.
 		where = _game._talk._lines().in_hand(_game._held_fixed_port) if _game._places.is_garage() else _game._places.held_line(_game._held_fixed_port, _game._held_was_in)
 		var goes: Dictionary = Guide.held_target(_state, _game._held_fixed_port)

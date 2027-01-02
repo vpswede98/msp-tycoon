@@ -29,6 +29,8 @@ const WORDS: PackedStringArray = ["name", "text", "month", "beside", "want"]
 const ADDRESSES: PackedStringArray = ["ip", "wan_ip", "wan_mask", "mask", "gateway", "dns", "wan_gateway", "extra_ip", "customer_ip", "name_ip", "via"]
 ## What stands in these are words for a text, or what somebody has told: anything can be called anything there.
 const LOOSE: PackedStringArray = ["values", "told", "knows", "looked"]
+## What the player has written on a pad for a price: whole numbers, also where the line is called "month".
+const PAD := "lines"
 ## All of these and "id". Most of the ten thousand names in a save are none of them.
 static var _checked: Dictionary = _all_checked()
 
@@ -534,6 +536,8 @@ static func is_sound(value: Variant) -> bool:
 		return value != null
 	for key: Variant in value as Dictionary:
 		var one: Variant = value[key]
+		if key is String and key == PAD and one is Dictionary and (one as Dictionary).values().all(_is_whole):
+			continue
 		if not _checked.has(key):
 			if one == null or ((one is Dictionary or one is Array) and not is_sound(one)):
 				return false
@@ -556,6 +560,10 @@ static func is_sound(value: Variant) -> bool:
 		elif one == null or (one is Dictionary and (one as Dictionary).values().has(null)):
 			return false
 	return true
+
+
+static func _is_whole(one: Variant) -> bool:
+	return (one is int or one is float) and absf(float(one)) < 1e15 and float(one) == floorf(float(one))
 
 
 static func _all_checked() -> Dictionary:

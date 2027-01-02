@@ -247,6 +247,17 @@ func test_without_the_race_he_does_not_call() -> void:
 	equal([_other(h)["race"], (its(h)["calls"] as Dictionary).has("micke")], ["", false], "nobody calls")
 
 
+## Each line of the pad by itself. "month" is a word elsewhere in a save, and a number here.
+func test_every_line_of_the_pad_is_kept() -> void:
+	for first: String in ["homes", "shop"]:
+		var h: GameHost = came(first)
+		letter(h)
+		reads(h)
+		for line: String in OtherOne._lines(str(_other(h)["who"])) + Array(SpringPrice.FIGURES):
+			does(h, WritePadCommand.new(line, 40))
+			same(reloaded(h).get_state(), h.get_state(), "%s, %s" % [_other(h)["who"], line])
+
+
 func test_saved_at_every_point() -> void:
 	var h: GameHost = came("shop")
 	letter(h)

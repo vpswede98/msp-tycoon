@@ -16,8 +16,8 @@
 			"how": "A letter by hand, on the back of an order form",
 			"lines": [
 				"To {firm}.",
-				"I sell clocks and barometers by post. For some years people have ordered them on two web pages, and both of them live in a computer under my packing table. On the 19th of December it stopped. I noticed it on the 22nd, because it had been so quiet.",
-				"I want somebody to look after the pages and my stock list, and to notice the same day if they stop. That somebody also has to be able to come here at ten on a weekday, when we pack.",
+				"I sell clocks and barometers by post. For some years people have ordered them on two web pages, and both of them live in a computer under my packing table. On the 19th of December it stopped. I noticed it on the 22nd, because it had been so quiet. A firm in Stockholm is paid to keep an eye on it, and I had to call them.",
+				"I want somebody to look after the pages and the list of what is on my shelves, and to notice the same day if they stop. That somebody also has to be able to come here at ten on a weekday, when we pack.",
 				"If it is done in a month from now, that is soon enough. People who buy barometers are seldom in a hurry.",
 				"Yours sincerely, Sixten Lagerlund"
 			]
@@ -75,7 +75,7 @@
 			"how": "A mail, sent at 01:12",
 			"letter": [
 				"hi, malin here. i saw the note from the bus and got off. i fix all my friends' computers and i've built three of my own",
-				"i did a course in networks at upper secondary school and i learn fast. i'll come by and say hello"
+				"i did a course in networks at upper secondary school and i learn fast. i'm at gittan's in the evenings if you want to talk"
 			],
 			"questions": {
 				"old": {"say": "Say that a customer is a care home. How are you with people who are ninety?", "answer": "my gran's 91 and she has a newer phone than me. we set it up together, it took a whole sunday"},

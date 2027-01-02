@@ -33,6 +33,11 @@ func _run() -> void:
 	quit(1 if failed > 0 else 0)
 
 
+## A telephone that rings is answered, and then there is nobody to choose.
+func _call_up(who: String, from: Vector3, picture: String = "") -> void:
+	await super("" if (game.get("_places") as Places).spring.rings() else who, from, picture)
+
+
 func _other() -> Dictionary:
 	return spring()["other"]
 
@@ -199,7 +204,7 @@ func _part_end() -> void:
 	await wait(1.0)
 	check("then to her", step() == "last_door", step())
 	await _jocke("last_door")
-	check("he keeps his word", said().contains("something else to call it"), said())
+	check("he keeps his word", said().contains("I need another word"), said())
 	await home_to("office")
 	await wait(1.2)
 	await _jocke("last_here")

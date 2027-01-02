@@ -69,6 +69,12 @@
 		"tomorrow": "{time} tomorrow",
 		"later": "{time}, {date}"
 	},
+	"strikes": "Wait until the clocks have finished striking.",
+	"dark": "It's switched off.",
+	"end": {
+		"task": "Listen to the clocks",
+		"where": "It's five o'clock. When they've finished, he says goodbye."
+	},
 	"prompts": {
 		"screen": "Use his computer",
 		"laptop": "Use his portable computer",

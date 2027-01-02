@@ -1114,6 +1114,10 @@ func stop_game() -> void:
 	for i: int in 4:
 		await process_frame
 	game = null
+	# Whatever was saved has to be taken up again the next time.
+	if FileAccess.file_exists(SAVE):
+		var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(SAVE))
+		check("what was saved can be loaded", saved is Dictionary and GameHost.new(1).load_save(saved as Dictionary))
 
 
 func clean_up() -> void:

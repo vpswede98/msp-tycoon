@@ -19,6 +19,7 @@ const MATE_AFTER := Vector3(1.05, -0.09, 16.75)
 const STREET_LAMP := Vector3(8.7, 5.75, 21.8)
 const FIBRE_BOX := Vector3(1.36, 0.10, 3.62)     ## the green light under the garage door, where the box hangs inside
 const DOOR := Vector3(0.0, 0.0, 3.0)
+const DOOR_PAINT := Color("5d6b62")    ## a grey green that has stood in the sun since the seventies
 
 const SODIUM := Color("ff9d4a")
 const ORANGE := Color("ff7a14")
@@ -45,6 +46,7 @@ var angle: float = 0.0             ## where the lamp on the roof points now, rad
 var mended: bool = false
 var digging: bool = false
 var cup: Node3D
+var _round_cup: Node3D             ## the hand that holds it, and the coffee, while the player has it
 var _home_of_cup: Transform3D
 var _own: Dictionary[String, ShaderMaterial] = {}
 var _season: Array = []
@@ -86,6 +88,7 @@ func _ready() -> void:
 	door.position = DOOR
 	door.rotation.y = PI
 	_fronts.append(door)
+	_build_front()
 	_build_hole()
 	_build_digger()
 	_build_men()
@@ -160,8 +163,38 @@ func heard_from_inside(on: bool) -> void:
 	_water.volume_db = -80.0 if on else WATER_DB
 
 
+## The player's own hand round the cup, and what is in it.
+func hold_cup(on: bool) -> void:
+	if _round_cup != null:
+		_round_cup.queue_free()
+		_round_cup = null
+	if not on:
+		return
+	_round_cup = Node3D.new()
+	cup.add_child(_round_cup)
+	var hand: Node3D = (load("res://assets/models/own_hand_right.glb") as PackedScene).instantiate() as Node3D
+	_round_cup.add_child(hand)
+	hand.transform = Transform3D(Basis(Vector3.UP, -0.1), Vector3(0.039, 0.030, 0.020))
+	for mesh: Node in hand.find_children("*", "MeshInstance3D", true, false):
+		(mesh as MeshInstance3D).layers = OUTSIDE
+	var coffee := MeshInstance3D.new()
+	var round_one := CylinderMesh.new()
+	round_one.top_radius = 0.0345
+	round_one.bottom_radius = 0.0345
+	round_one.height = 0.002
+	coffee.mesh = round_one
+	var black := StandardMaterial3D.new()
+	black.albedo_color = Color("1c0f08")
+	black.roughness = 0.12
+	coffee.material_override = black
+	coffee.layers = OUTSIDE
+	coffee.position = Vector3(0, 0.052, 0)
+	_round_cup.add_child(coffee)
+
+
 ## The cup goes home to the lid of the box.
 func put_cup_back() -> void:
+	hold_cup(false)
 	cup.reparent(_hole, false)
 	cup.transform = _home_of_cup
 
@@ -191,6 +224,53 @@ func _model(file: String) -> Node3D:
 	for mesh: Node in out.find_children("*", "MeshInstance3D", true, false):
 		(mesh as MeshInstance3D).layers = OUTSIDE
 	return out
+
+
+## The blocks beside the garage door, and the door as it is seen when it is shut. Up there the room has the blocks, and nobody sees the outside of the door.
+func _build_front() -> void:
+	var blocks: Material = load("res://game/materials/WallBlock.tres") as Material
+	for wall: Array in [[Vector3(0.8, 2.4, 0.2), Vector3(-1.6, 1.2, 3.1)], [Vector3(0.8, 2.4, 0.2), Vector3(1.6, 1.2, 3.1)], [Vector3(2.4, 0.4, 0.2), Vector3(0, 2.2, 3.1)], [Vector3(0.2, 2.4, 6.2), Vector3(-1.9, 1.2, -0.1)]]:
+		_front_box(wall[0], wall[1], blocks)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 14
+	var x: float = -1.2
+	while x < 1.2 - 0.01:
+		var wide: float = minf(rng.randf_range(0.112, 0.131), 1.2 - x)
+		var paint := StandardMaterial3D.new()
+		paint.albedo_color = DOOR_PAINT.darkened(rng.randf_range(0.0, 0.16))
+		paint.roughness = 0.86
+		_front_box(Vector3(wide - 0.006, 1.965, 0.02), Vector3(x + wide / 2.0, 1.003, 3.072 + rng.randf_range(0.0, 0.003)), paint)
+		x += wide
+	var dark := StandardMaterial3D.new()
+	dark.albedo_color = Color("15110e")
+	_front_box(Vector3(2.4, 1.98, 0.008), Vector3(0, 1.0, 3.056), dark)      # what is seen between the boards
+	var loft := MeshInstance3D.new()
+	var gable := PrismMesh.new()
+	gable.size = Vector3(4.0, 1.14, 0.03)
+	loft.mesh = gable
+	loft.material_override = dark
+	loft.layers = OUTSIDE
+	loft.position = Vector3(0, 2.93, 3.17)
+	add_child(loft)
+	_fronts.append(loft)
+	var zinc := StandardMaterial3D.new()
+	zinc.albedo_color = Color("8b8d88")
+	zinc.metallic = 0.7
+	zinc.roughness = 0.5
+	_front_box(Vector3(0.10, 0.17, 0.006), Vector3(0, 0.98, 3.087), zinc)
+	_front_box(Vector3(0.024, 0.13, 0.03), Vector3(0.004, 0.97, 3.104), zinc)
+
+
+func _front_box(size: Vector3, at: Vector3, material: Material) -> void:
+	var part := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = size
+	part.mesh = box
+	part.material_override = material
+	part.layers = OUTSIDE
+	part.position = at
+	add_child(part)
+	_fronts.append(part)
 
 
 ## The street has the same time of year as the one up there, in materials of its own: here it gets light in the morning.

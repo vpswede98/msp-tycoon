@@ -124,7 +124,7 @@ static func waiting(firm: Firm) -> Array[Dictionary]:
 	var tomorrow: int = GameDate.working_day_from(firm.day + 1)
 	if not is_on(firm):
 		var at: int = next(firm, firm.day + 1)
-		return [{"day": at, "text": str(texts["first"]), "unforeseen": true}] if at >= 0 else []
+		return [{"day": at, "text": str(texts["first"]), "unforeseen": true}] as Array[Dictionary] if at >= 0 else [] as Array[Dictionary]
 	var its: Dictionary = of(firm)
 	if str(its["stage"]) == OVER:
 		return []

@@ -8,7 +8,7 @@
 	"reason_apart": "Or anybody who visits can open the medicine list.",
 	"next": {
 		"new": "{place} is next with the paper. Let somebody else do as it says, and we'll see if it can be read by anybody but us.",
-		"been": "{place} had the paper in February. Let {who} go through it there once more, line by line, and we'll see if it can be read by anybody but us."
+		"been": "{place} was done from the paper in February. Let {who} go through it there once more, line by line, and we'll see if it can be read by anybody but us."
 	},
 	"stopped": {
 		"many": "{homes} don't get a fault each at the same minute. Look at what the router has written in one of them, and at how far the alarm centre gets.",

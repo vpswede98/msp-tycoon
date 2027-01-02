@@ -54,7 +54,7 @@ static func straight(one: String, other: String) -> float:
 ## The ways past what lies between two places. The cars come out between the caravan and all the rest, so a cable over there goes through the pipe, under
 ## the ramp, round behind them or in the open. On one side of them any way is a way, also straight over the ditch.
 static func pasts(one: String, other: String) -> Array[String]:
-	return [PIPE, RAMP, ROUND, OPEN] if _side(one) != _side(other) else ["", PLANK, PIPE, RAMP, OPEN]
+	return [PIPE, RAMP, ROUND, OPEN] as Array[String] if _side(one) != _side(other) else ["", PLANK, PIPE, RAMP, OPEN] as Array[String]
 
 
 # ---------------------------------------------------------------------------

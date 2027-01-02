@@ -252,8 +252,8 @@ static func says(state: Dictionary) -> Array[String]:
 	if str(its["stage"]) == HERE:
 		return ["last_yes", "last_later"]
 	if not bool(its["worked"]):
-		return ["last_try"] if WalkIn._is_plugged(state) else []
-	return [] if WalkIn._is_plugged(state) else ["last_nothing", "last_twenty"]
+		return ["last_try"] as Array[String] if WalkIn._is_plugged(state) else [] as Array[String]
+	return [] as Array[String] if WalkIn._is_plugged(state) else ["last_nothing", "last_twenty"] as Array[String]
 
 
 static func note_talk(sim: NetworkSim, line: String) -> void:

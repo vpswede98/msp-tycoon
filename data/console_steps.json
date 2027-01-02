@@ -16,7 +16,7 @@
 		},
 		"steps": {
 			"console_go": {
-				"say": "The second-hand switch is on the counter at our office. It has no page to open, so you have to type to it. Try it when you have time.",
+				"say": "Four ports on a router don't last long with two desks. That's what the second-hand switch is for. It's on the counter at our office. It has no page to open, so you have to type to it. Try it when you have time.",
 				"ask": "The switch is on the counter at our office. Go there whenever you like. Nobody needs it yet.",
 				"task": "Try the second-hand switch at our office",
 				"where": "Click the garage door, then click our office on the map. It can also wait: when you want to go on to another day, click the wall calendar.",
@@ -41,7 +41,7 @@
 			},
 			"console_open": {
 				"say": "Sit down at the computer and open Terminal. The window is black, and it says DYGNET. Type a question mark. It will tell you what it knows.",
-				"ask": "Type enable and press Enter. That's how you get in to the settings. If it asks for a password, call me again.",
+				"ask": "Type enable and press Enter. That's how you get in to the settings. If it asks for a password, call me.",
 				"asked_ask": "It wants the old firm's password, and we never got it. There's a small button on the front of the switch. Hold it in for three seconds, and the switch forgets the password and everything else they had in it.",
 				"task": "Get in to the switch",
 				"where": "Sit down at the computer on the desk, and click Terminal at the bottom of its screen. Type enable and press Enter.",

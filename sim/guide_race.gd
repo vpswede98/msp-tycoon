@@ -55,9 +55,10 @@ static func step(state: Dictionary) -> String:
 	return "race_yellow" if at == NetworkSim.GARAGE and is_yellow_new(state) else ""
 
 
-## A port in the garage waits with its amber lamp, and he has not told what that is.
+## A port in the garage waits with its amber lamp, and he has not told what that is. He does when there is a race day to come: before that it would be an
+## answer to something nobody has asked.
 static func is_yellow_new(state: Dictionary) -> bool:
-	return not (state["firm"]["seen"] as Dictionary).has(YELLOW) and yellow_port(state) != ""
+	return str(of(state).get("state", RaceDay.NONE)) in [RaceDay.TOLD, RaceDay.OVER] and not (state["firm"]["seen"] as Dictionary).has(YELLOW) and yellow_port(state) != ""
 
 
 static func yellow_port(state: Dictionary) -> String:

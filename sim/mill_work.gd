@@ -160,7 +160,7 @@ static func money(firm: Firm) -> Array[Dictionary]:
 static func due(firm: Firm) -> Array[Dictionary]:
 	if not firm.mill.invoices.is_empty():
 		return MillStorm.due(firm)
-	return [sum_of(firm, MILL, true)] if firm.mill.has_come_to(MillJob.MENDED) else []
+	return [sum_of(firm, MILL, true)] as Array[Dictionary] if firm.mill.has_come_to(MillJob.MENDED) else [] as Array[Dictionary]
 
 
 ## The hours, when he pays for them, and the parts that are up and that he has no bill for. What the storm found there is not on its bill.

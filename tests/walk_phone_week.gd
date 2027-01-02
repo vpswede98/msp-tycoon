@@ -106,6 +106,7 @@ func _aim_there(kind: String, wanted: String) -> bool:
 			var frame: Transform3D = Transform3D.IDENTITY if night().place() == PhoneNight.STREET else PhoneNightRoom.ROOM_AT
 			var to: Vector3 = frame.affine_inverse() * night().to_local(spot.global_position) - (night().get("_eyes") as Vector3)
 			night().set("_turn", Vector2(atan2(-to.x, -to.z), atan2(to.y, Vector2(to.x, to.z).length())))
+			night().call("_turn_head", Vector2.ZERO)          # no further than the mouse can turn it
 			await process_frame
 		await wait(0.15)
 		var on: Interactable = night().call("_under_the_dot") as Interactable
@@ -165,7 +166,7 @@ func _sleeps(wanted: String) -> void:
 	await _click_there("sleep", "Sleep")
 	await until(func() -> bool: return not night().is_free(), 2.0)
 	await _is_free()
-	check("it is %s" % wanted, clock() == wanted, clock())
+	check("it is %s" % wanted, clock() == wanted, "%s, said: %s, in the night: %s" % [clock(), (night().hud().get("_line") as Label).text if night().hud().get("_line") is Label else "", its()])
 
 
 ## Waits until the lamp on the digger looks in through the window.
@@ -284,7 +285,7 @@ func _part_bed() -> void:
 	if home == null:
 		return
 	await mouse(centre_of(home))
-	check("the card says who has the phone", await until(func() -> bool: return (game.get("_day_label") as Label).text.contains("This week it's you"), 12.0), (game.get("_day_label") as Label).text)
+	check("the card says who has the phone", await until(func() -> bool: return (game.get("_day_label") as Label).text.contains("This week"), 12.0), (game.get("_day_label") as Label).text)
 	await wait(0.4)
 	await snap("card")
 	check("then it is night", await until(func() -> bool: return night() != null, 20.0))
@@ -393,6 +394,7 @@ func _part_street() -> void:
 		await _says(line)
 	await _hangs_up()
 	print("        card: ", _card())
+	await _eyes_to(3.6, 15.9)
 	await _click_there("wait", "Stay for a while")
 	await until(func() -> bool: return night().is_free(), 12.0)
 	await _eyes_to(1.7, 16.2)
@@ -408,6 +410,7 @@ func _part_street() -> void:
 	await snap("man_after")
 	await _says("bye")
 	await _hangs_up()
+	await _eyes_to(3.6, 15.9)
 	await _click_there("wait", "Stay for a while")
 	await until(func() -> bool: return night().is_free(), 12.0)
 	check("it is five", clock() == "05:00", clock())

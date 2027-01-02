@@ -32,7 +32,7 @@
 				"text": "What do we need for it?",
 				"reply": "We need {needs}. Datorhallen has that for {kr}.",
 				"have": "We have {have} already.",
-				"router": "The router in the office only has room for one network, and the antennas want one of their own."
+				"router": "An R8 is a bigger router. The one in the office only has room for one network, and the antennas want one of their own."
 			},
 			"safe": {
 				"text": "Is it safe to walk about up there?",
@@ -44,7 +44,7 @@
 			"yes": {
 				"text": "Yes. I'll be there.",
 				"reply": "Good. Wear something warm.",
-				"order": "We still need {needs}. Order it for the office tonight, and it's here in time.",
+				"order": "All that's missing is {needs}.",
 				"order_later": "We still need {needs}. If you order it for the office tonight, it's here in time for {date}, so we take that Saturday."
 			},
 			"no": {

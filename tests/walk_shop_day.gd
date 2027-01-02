@@ -232,6 +232,8 @@ func _part_copy() -> void:
 	if sheet != null and sheet.is_visible_in_tree():
 		await use_spot("look", "b_sheet", "sheet")
 		await _heard_all("order")
+	# It is a quarter to twelve, and his clocks strike. The telephone waits for them.
+	check("the clocks fall silent", await until(func() -> bool: return not prompt().contains("Wait until") and not bool(baro().room.call("is_striking")), 40.0))
 	await use_spot("call", "shop", "phone_there")
 	await wait(1.0)
 	await hear_out()

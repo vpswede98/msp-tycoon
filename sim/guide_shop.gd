@@ -78,6 +78,8 @@ static func _sizes() -> String:
 
 
 static func targets(state: Dictionary, step_id: String) -> Dictionary:
+	if not is_today(state):
+		return {"kind": "none"}  # the day has just ended, and the card still has its last step
 	var its: Dictionary = of(state)
 	var fault: String = _first(its)
 	if str(its["end"]) == ShopDay.TABLE:

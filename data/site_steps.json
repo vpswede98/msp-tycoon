@@ -907,12 +907,23 @@
 			"over_later_ask": "Stay and try things for as long as you like. The firm carries on.",
 			"over_later_task": "Nobody is waiting for us",
 			"over_later_where": "Stay and try things for as long as you like. The firm carries on.",
-			"over_ask": "That was the last of the work, and this is as far as the story goes for now. The firm carries on, so stay and try things for as long as you like.",
+			"over_ask": "That was the last of it. Nobody has booked us for anything, so stay and try things for as long as you like.",
 			"over_task": "This is as far as the story goes for now",
 			"over_where": "Stay and try things for as long as you like. The firm carries on.",
 			"zeb_home_say": "Zeb is on his way home, and nobody else needs us tonight.",
 			"line_say": "The city network is mending the line to the driving school, and that's nothing we can help with. Nothing else is waiting tonight.",
-			"since_say": "There's nothing more to do tonight, and nobody's waiting for us.",
+			"since_say": [
+				"There's nothing more to do tonight.",
+				"That was the last of it for tonight.",
+				"We're done for tonight. That doesn't happen every time.",
+				"Nobody else has called, so that's it for tonight.",
+				"Nothing else is waiting tonight. Go home while you can."
+			],
+			"since_ask": [
+				"If you want something to do, look in the notes, or change something and see what happens. Otherwise go home.",
+				"Go home when you're ready. The calendar is on the wall.",
+				"Go home, or read the notes about what you did last. They say how it's done on real equipment."
+			],
 			"say": [
 				"There's nothing more to do tonight. Everything works at the clinic, and the servers are running.",
 				"That's it for tonight. Go home, or stay and try things.",
@@ -929,17 +940,17 @@
 			"over_later_ask": "Stay and try things for as long as you like. The firm carries on.",
 			"over_later_task": "Nobody is waiting for us",
 			"over_later_where": "Stay and try things for as long as you like. The firm carries on.",
-			"over_ask": "That was the last of the work, and this is as far as the story goes for now. The firm carries on, so stay and try things for as long as you like.",
+			"over_ask": "That was the last of it. Nobody has booked us for anything, so stay and try things for as long as you like.",
 			"over_task": "This is as far as the story goes for now",
 			"over_where": "Stay and try things for as long as you like. The firm carries on.",
 			"zeb_home_say": "Zeb is on his way home, and nobody else needs us tonight.",
 			"line_say": "The city network is mending the line to the driving school, and that's nothing we can help with. Nothing else is waiting tonight.",
 			"say": [
-				"Nothing's waiting for you tonight. The servers are running, and I'm in your chair.",
-				"That's everything for tonight. Stay a while and get used to the place, if you like.",
+				"Nothing more is waiting for you tonight. The servers are running, and the phone's quiet.",
+				"That's everything for tonight.",
 				"There's nothing more to do tonight. Try things at the desk if you like, or drive back."
 			],
-			"ask": "If you want to go on to another day, use the calendar on your wall. There's one there and one here.",
+			"ask": "You can go home from the office too. There's a calendar on the wall there.",
 			"task": "Nothing is waiting",
 			"where": "Stay as long as you like. When you want to go home, click the wall calendar.",
 			"here_say": "That's the computer online. Nothing else is waiting tonight, so stay as long as you like. I'm going back to the garage when you leave.",
@@ -1156,9 +1167,9 @@
 		},
 		"spring_pad": {
 			"say": "She wants two figures from you: one for the work, which is paid once, and one for each month after that.",
-			"ask": "Go through the pad, choose what it says on our paper, and write the two figures.",
+			"ask": "The pad is on your desk at our office. Look through what you wrote down, choose what we promise, and write the two figures.",
 			"task": "Name a price for the three homes",
-			"where": "Click the pad. The price has to be in its envelope before Inger Stavling opens it on {spring_open}."
+			"where": "Click the pad on the desk at our office. The price has to be in its envelope before Inger Stavling opens it on {spring_open}."
 		},
 		"spring_shut": {
 			"say": "There are two figures on the paper now. When the envelope is shut you can't change anything.",
@@ -1168,14 +1179,14 @@
 		},
 		"march_form": {"say": "The school wants to know who looks after Zeb for these three weeks. It costs nobody anything but time.", "ask": "Read the form, and put a name on it.", "task": "Sign Zeb's form", "where": "{march_way}The form is on the desk. Click it."},
 		"march_send": {"say": "{march_next}", "ask": "Send {march_who} to {march_place} with the paper.", "task": "Send {march_who} to {march_place}", "where": "{march_way}{march_send}"},
-		"march_call": {"say": "That's {march_who}, at {march_place}.", "ask": "Answer, and say what line {march_n} should be.", "task": "Talk to {march_who} at {march_place}", "where": "Click the phone."},
-		"march_line": {"say": "{march_who} is waiting at {march_place} until line {march_n} says something else.", "ask": "Change line {march_n} and write the paper again. Or call {march_who} and say that it stays.", "task": "Change line {march_n} on the paper", "where": "{march_way}Click the paper with how we do it{march_hangs}, then line {march_n}."},
+		"march_call": {"say": "That's {march_who}, at {march_place}.", "ask": "Answer, and hear how it's going with the paper.", "task": "Talk to {march_who} at {march_place}", "where": "Click the phone."},
+		"march_line": {"say": "{march_who} is waiting at {march_place} until line {march_n} says something else.", "ask": "Change line {march_n} and write the paper again. Or call {march_who} and say that it stays.", "task": "Change line {march_n} on the paper", "where": "{march_way}Click the paper{march_hangs} that says how we do it, then line {march_n}."},
 		"march_answer": {"say": "Somebody's calling. Take it before you do anything else.", "ask": "Answer the phone.", "task": "Answer the phone", "where": "Click the phone."},
-		"march_mend": {"say": "{march_stopped}", "ask": "Find out what has changed, and choose how it's put right.", "task": "Get the alarm centre in at {march_off}", "where": "{march_way}Click the paper with how we do it{march_hangs}. It has each home on it, and three ways to send a change out."},
-		"march_wait": {"say": "Nothing to do before {march_until}. Then we know.", "ask": "Wait until {march_until}.", "task": "Wait for an answer", "where": "{march_way}Click the paper with how we do it{march_hangs}, then the button for waiting."},
+		"march_mend": {"say": "{march_stopped}", "ask": "Find out what has changed, and choose how it's put right.", "task": "Get the alarm centre in at {march_off}", "where": "{march_way}Click the paper{march_hangs} that says how we do it. It has each home on it, and three ways to send a change out."},
+		"march_wait": {"say": "Nothing to do before {march_until}. Then we know.", "ask": "Wait until {march_until}.", "task": "Wait for an answer", "where": "{march_way}Click the paper{march_hangs} that says how we do it, then the button for waiting."},
 		"march_friday": {"say": "Zeb's first week is over, and nobody has signed for it.", "ask": "Read the form, and sign it.", "task": "Sign Zeb's first week", "where": "{march_way}The form is on the desk. Click it."},
-		"march_tidy": {"say": "The paper lets in {march_old}. The old address was switched off at noon, and you don't leave a door open for somebody who has moved.", "ask": "Take the old address off the paper, and send the paper out.", "task": "Take the old address off the paper", "where": "{march_way}Click the paper with how we do it{march_hangs}."},
-		"march_why": {"say": "Whoever reads that paper next will wonder why it was changed.", "ask": "Write one line on the paper about why.", "task": "Write why the paper was changed", "where": "{march_way}Click the paper with how we do it{march_hangs}."},
+		"march_tidy": {"say": "The paper lets in {march_old}. The old address was switched off at noon, and you don't leave a door open for somebody who has moved.", "ask": "Take the old address off the paper, and send the paper out.", "task": "Take the old address off the paper", "where": "{march_way}Click the paper{march_hangs} that says how we do it."},
+		"march_why": {"say": "Whoever reads that paper next will wonder why it was changed.", "ask": "Write one line on the paper about why.", "task": "Write why the paper was changed", "where": "{march_way}Click the paper{march_hangs} that says how we do it."},
 		"spring_answer": {
 			"say": "That'll be Inger Stavling. She was going to call when she'd opened the envelopes.",
 			"ask": "Answer the phone.",
@@ -1210,7 +1221,7 @@
 		"shop_machines": {
 			"say": "{shop_fault}",
 			"ask": "Each of the three needs a machine of its own at our server.",
-			"task": "Make the machines for the two shops and the shelf list",
+			"task": "Make the machines for the two web pages and the stock list",
 			"where": "{shop_how}",
 			"hints": ["The note says how big they were when he bought the old computer, and that's enough for them now.", "Both servers in the shed will do, as long as there's room."]
 		},
@@ -1494,13 +1505,13 @@
 			"where": "Click port {race_port} on {race_switch}. Nothing has to be done about it."
 		},
 		"roofs_call": {
-			"say": "The phone is ringing. It's Jocke's number.",
+			"say": "",
 			"ask": "It's Jocke who is calling. Click the phone to answer.",
 			"task": "Answer the phone",
 			"where": "Click the phone. If you go home without answering, he calls again on the next working day."
 		},
 		"roofs_order": {
-			"say": "For the roof we still need {roofs_needs}. {roofs_when}",
+			"say": "{roofs_when}",
 			"ask": "Order {roofs_needs} from Datorhallen, and have it sent to our office.",
 			"task": "Order what the roof needs",
 			"where": "Click Datorhallen's price list on the bench. Pick Storgatan 18 as the address, and order {roofs_needs}."
@@ -1530,7 +1541,7 @@
 			"where": "Go to the chimney and click the upper steel band."
 		},
 		"roofs_band2": {
-			"say": "That's the upper one.",
+			"say": "",
 			"ask": "Now the lower band, or the wind will turn the whole thing.",
 			"task": "Tighten the lower steel band",
 			"where": "Click the lower steel band on the chimney."
@@ -1649,7 +1660,7 @@
 		"other_price": {"say": "{other_kind}", "ask": "Work out what it costs us on the pad, and write two figures: what they pay once, and what they pay each month. Then call {other_name}. If you don't want the job, call and say no.", "task": "Name a price for {other_name}", "where": "Click the pad on the desk. When the two figures are there, click the phone."},
 		"other_call": {"say": "Now {other_name} only has to hear it. You can take all of it, take only part of it, or say no.", "ask": "Call {other_name} and say what it costs.", "task": "Call {other_name}", "where": "Click the phone. If the price has to change, click the pad first."},
 		"race_call": {"say": "That's Micke. He wants something for the club, he's been asking me all week.", "ask": "Answer the phone.", "task": "Answer Micke", "where": "Click the phone, and say yes or no."},
-		"work_call": {"say": "It'll be a few hours of work, I think. If we haven't got time for it, say no.", "ask": "Answer the phone.", "task": "Answer {work_who}", "where": "Click the phone, and say yes or no."},
+		"work_call": {"say": "That's {work_who}. At this time of day it's usually about work.", "ask": "Answer the phone.", "task": "Answer {work_who}", "where": "Click the phone, and say yes or no."},
 		"own_pay": {"say": "{own_big} will pay every month now, so you can be paid as well. You've worked here since we started, and it hasn't cost anybody anything.", "ask": "Decide if you want {own_kr} kr a month, in the cash book. When everybody here has been paid for three months without my lending you any of it, and there's something left after the third, I'll stop calling this a hobby.", "task": "Decide about your own pay", "where": "{own_way}Click the cash book. The line is at the foot of the page, and you can change it on any day."},
 		"own_month": {"say": "{own_month} is added up. It says on the page if it's one of the three months.", "ask": "Read the page for {own_month} in the cash book.", "task": "Read the page for {own_month}", "where": "{own_way}Click the cash book."},
 		"last_page": {"say": "{own_month} is added up, and it says on the page if it's one of the three months. Look at that before you go to the office.", "ask": "Read the page for {own_month} in the cash book.", "task": "Read the page for {own_month}", "where": "Click the cash book."},
@@ -2342,8 +2353,8 @@
 		"roofs_ping_again": "ping {roofs_server}",
 		"roofs_numbers": "our router, inside\n{roofs_new_ip}\nmask  255.255.255.0",
 		"roofs_lend": "hand out\n{roofs_first}\nto {roofs_last}",
-		"roofs_route_office": "to network\n{roofs_garage_net}\nmask  {roofs_garage_mask}\nthrough\n{roofs_their_ip}\ncounts as  1",
-		"roofs_route_garage": "to network\n{roofs_office_net}\nmask  {roofs_office_mask}\nthrough\n{roofs_our_ip}\ncounts as  1",
+		"roofs_route_office": "to network\n{roofs_garage_net}\nmask  {roofs_garage_mask}\nthrough\n{roofs_their_ip}",
+		"roofs_route_garage": "to network\n{roofs_office_net}\nmask  {roofs_office_mask}\nthrough\n{roofs_our_ip}",
 		"mill_shut": "Rolf's firewall\nTCP 5150\nfrom this network",
 		"zeb_boy_him": "ping {ip}",
 		"zeb_boy_other": "ping {city_ip}",

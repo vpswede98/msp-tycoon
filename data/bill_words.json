@@ -97,7 +97,7 @@
 			"office": "January. That was the culvert. I haven't sent them anything.",
 			"hers": "Eleven. I'll have to borrow a car. She can't climb up in the van.",
 			"van": "I drive that every day.",
-			"wedding": "He's the one who set up the copy for me. He asked me on the phone, and I said I'd ask Solveig."
+			"wedding": "He's the one who set up the copy for me. He asked me on the phone, and I said I'd ask Solveig. That's my wife."
 		},
 		"his": "That one I'll open at home.",
 		"his_too": "That one too.",
@@ -158,12 +158,12 @@
 	"after": {
 		"tax": "The tax office wrote again, with a fee.",
 		"van": "The insurance company has written. From 14 March the van isn't insured, and it costs for each day.",
-		"pipes": "I pay cash for pipes at the counter, and it's dearer. It's like that until they have their money.",
+		"pipes": "I pay cash for pipes at the counter, and it's dearer. It's like that until the wholesaler has its money.",
 		"rent": "The landlord called about the rent. He wasn't angry.",
 		"tyres": "The tyres have gone to the debt collectors. They want more than the tyre place did.",
 		"wedding": "My nephew called. They had counted me in and didn't know if they could.",
 		"hers": "One of the hospital's letters was about {wife}. I opened it on the Sunday. She has to be met on 3 April, at eleven.",
-		"office": "The other one wanted a bill for January. I wrote it that night, and they got it the day before they closed. It's paid in April.",
+		"office": "The other one wanted a bill for January. I wrote it that night, and they got it the day before they stopped taking bills for the month. It's paid in April.",
 		"office_closed": "The hospital has my bill for January. They had closed their books, so it's paid in April.",
 		"office_open": "The hospital got a bill from me for January. It took me three evenings. It's paid in April.",
 		"invoice": "The hospital has paid for January.",
@@ -178,7 +178,7 @@
 		"way_office": "Go to our office. ",
 		"said": "{his} said half past six, and he's never late.",
 		"said_tonight": "{his} is coming tonight, and he's never late.",
-		"decide_first": "I was going to ask if I could borrow the long ladder. But I looked at the page for February. {his} hasn't paid. He always pays a bill the day he gets it.",
+		"decide_first": "I've looked at the page for February. {his} hasn't paid, and he always pays a bill the day he gets it.",
 		"decide_reminder": "Nothing has come from {his}, and he should have got the reminder by now.",
 		"decide_copy": "{his} got no copy last night, and he wonders why. Nobody has told him.",
 		"decide_missed": "{his} stood outside with his post and nobody was there. He went home again.",

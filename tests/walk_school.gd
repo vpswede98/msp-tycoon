@@ -139,6 +139,9 @@ func reach(spot: Interactable) -> bool:
 		if game.call("_look_target") == spot and not prompt().is_empty():
 			return true
 	check("%s %s can be reached" % [spot.kind, spot.target], false, "%d places to stand: %s" % [free.size(), ", ".join(got.slice(0, 5))])
+	if not free.is_empty():
+		await look(free[0], at)
+		await snap("not_reached_" + spot.target.replace("/", "_"))
 	return false
 
 

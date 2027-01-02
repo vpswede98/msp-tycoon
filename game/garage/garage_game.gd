@@ -1214,7 +1214,7 @@ func _prompt_for(target: Interactable) -> Array:
 	var free_hands: String = ""
 	if _carry != null:
 		free_hands = "Put the %s down first. Right click puts it back by the door." % ("server" if _carry_item in ["t140", "g240"] else "box")
-	elif _held != null:
+	elif _held != null and not _gives_it_to(target):
 		free_hands = "Put the cable away first. Right click."
 		if target.kind in ["router", "router5", "switch"]:
 			free_hands = AT_A_SOCKET
@@ -1495,6 +1495,11 @@ func _is_by_something_known() -> bool:
 	return false
 
 
+## The cable in the hand is Barbro's to have, and she is clicked with it still there.
+func _gives_it_to(target: Interactable) -> bool:
+	return _held != null and _guide_step == "last_give" and target.kind == "person" and target.target == WalkIn.WHO
+
+
 func _use(target: Interactable) -> void:
 	if _carry != null:
 		if target.kind == "place" and target.target == Hosting.SECOND:
@@ -1520,7 +1525,9 @@ func _use(target: Interactable) -> void:
 	if target.kind == "port":
 		_hands._click_port(target.target)
 		return
-	if _held != null:
+	if _gives_it_to(target):
+		_hands._give_cable_away()
+	elif _held != null:
 		_hud.nudge_prompt()
 		return
 	if _night.is_on():

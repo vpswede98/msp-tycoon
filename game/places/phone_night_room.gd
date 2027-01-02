@@ -656,6 +656,7 @@ func _take_cup() -> void:
 	_cup_for = CUP_FOR
 	street.cup.reparent(_camera, false)
 	street.cup.transform = Transform3D(Basis(Vector3.UP, 0.5) * Basis(Vector3.RIGHT, 0.10), Vector3(0.150, -0.185, -0.330))
+	street.hold_cup(true)
 
 
 func _put_cup_down() -> void:
@@ -757,6 +758,9 @@ func _under_the_dot() -> Interactable:
 		if score >= 0.0 and score < least and _is_there(spot.kind):
 			least = score
 			best = spot
+	# Nobody who lies on a pillow can look at it. Up at the ceiling, or anywhere else where there is nothing, one shuts one's eyes.
+	if best == null and _at == PhoneNight.BED and str(_its["rings"]) == "":
+		return _spots[_at][1]
 	return best
 
 

@@ -21,6 +21,8 @@ func _run() -> void:
 		Engine.time_scale = 2.0
 	await wait(0.3)
 	await stop_game()
+	if mode in ["call", "gavle"]:
+		SpringJob.forced = 0  # the two letters come first in that January, and this is about the roof
 	_case = (load(ROOF_CASE) as GDScript).new()
 	await call("_roof_" + mode)
 	print("WALK_ROOFS %s, passed=%d failed=%d" % [mode, passed, failed])

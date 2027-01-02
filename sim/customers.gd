@@ -397,7 +397,7 @@ func move_visit(today: int) -> Array[Dictionary]:
 		visit_day = today
 	elif visit == "here":
 		type = "visit_again"
-	return [] if type.is_empty() else [{"type": type, "day": today, "customer": MICKE}]
+	return [] as Array[Dictionary] if type.is_empty() else [{"type": type, "day": today, "customer": MICKE}] as Array[Dictionary]
 
 
 ## Money that comes in on this day: [{"event", "amount", "text"}]. An invoice on its due

@@ -200,10 +200,10 @@ static func says(state_now: Dictionary) -> Array[String]:
 	if str(her["state"]) == NONE:
 		if not SiteTalk.has_heard(state_now, WHO + "/first"):
 			return []
-		return ["yes", "later", "no"] if int(her["next_day"]) >= 0 else ["yes", "no"]
+		return ["yes", "later", "no"] as Array[String] if int(her["next_day"]) >= 0 else ["yes", "no"] as Array[String]
 	if not bool(her["works"]):
 		return []
-	return ["done"] if bool(her["by_itself"]) else ["change", "leave"]
+	return ["done"] as Array[String] if bool(her["by_itself"]) else ["change", "leave"] as Array[String]
 
 
 static func note_talk(sim: NetworkSim, line: String) -> void:

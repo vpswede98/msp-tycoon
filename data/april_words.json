@@ -173,7 +173,7 @@
 				"no": "Then I know that. Thank you for calling, at least."
 			},
 			"shop": {
-				"hello": "Barometerboden, Lagerlund. Then the letter got there. What does it cost?",
+				"hello": "Barometerboden, Lagerlund. You've read it, then. What does it cost?",
 				"ask": "Nobody had ordered anything. It was the first quiet Tuesday for years. The second time I was already worried on the Monday.",
 				"price": "{year} kronor for the first year. Yes, that will do. You can begin on {begins}, and I'll call Stockholm and tell them. I wonder how long it takes before they notice.",
 				"first": "Then the clocks come to you, and the barometers stay under the table. {first_once} kronor, and then {first_monthly} a month. You can begin on {begins}.",
@@ -215,7 +215,7 @@
 		"race": {
 			"asks": "tja, it's micke. the club has its race on {race_day}.{moved} last year lasse took the times with his phone, and two people won. can you fix it so everybody sees the time on a big screen when a car crosses the line? the club has 1 900 kronor. i asked.",
 			"moved": "it was going to be {race_first}, but jocke says you've got other work around then, so we moved it.",
-			"yes": {"say": "Yes. We'll do it, on {race_date}.", "answer": "seriously? great. i'll tell lasse to count the money again. and i'll ring you about what we've got and what we haven't."},
+			"yes": {"say": "Yes. We'll do it, on {race_date}.", "answer": "seriously? great. i'll tell lasse to count the money again. jocke knows what we've got and what we haven't, so ask him."},
 			"no": {"say": "No, we can't do it that Saturday.", "answer": "ok. then lasse does it again. he's got a new phone, at least."}
 		}
 	},

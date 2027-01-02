@@ -1656,7 +1656,7 @@ func _marks_for_black(left: Array) -> Array[Dictionary]:
 		if str(one["spot"]) == spot:
 			var port: Array = [one["port"]]
 			return [{"text": _say("mark_black"), "mouths": _game._steps._mouths(port), "around": _game._steps._around_port(port), "kind": "port", "targets": port}]
-	return _way(str(left[0]["spot"])) if not left.is_empty() else []
+	return _way(str(left[0]["spot"])) if not left.is_empty() else [] as Array[Dictionary]
 
 
 ## The two halves have to meet: the plugs by the post first, and then whichever end hangs loose in a house.

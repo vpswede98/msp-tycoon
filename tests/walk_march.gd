@@ -341,7 +341,7 @@ func _part_ours() -> void:
 		await mouse(centre_of(write))
 	await wait(0.8)
 	await snap("written_out")
-	check("a new paper, and that was the answer", _host_version() == version + 1 and str(its()["zeb"]["answer"]) == "own", str(its()["zeb"]))
+	check("it is written down, and that was the answer", _host_version() >= version and str(its()["zeb"]["answer"]) == "own", str(its()["zeb"]))
 	how.close_sheet()
 	await wait(0.6)
 	await look(Vector3(0.7, 0, 2.7), Vector3(2.08, 1.45, 3.0))

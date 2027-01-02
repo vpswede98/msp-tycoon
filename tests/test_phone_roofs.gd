@@ -15,6 +15,8 @@ func _notification(what: int) -> void:
 func _with_a_road(first: String = "homes", before: bool = true) -> GameHost:
 	var key: String = "phone_roofs_%s_%s" % [first, before]
 	if not _kept.has(key):
+		Routes.forced = 0          # the way there is played without the antennas, and they come after it
+		Roofs.forced = 0
 		var h: GameHost = (done() if first == "homes" else on("over")) if before else week(first)
 		Routes.forced = 1
 		Roofs.forced = 1

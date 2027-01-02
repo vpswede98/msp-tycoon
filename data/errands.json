@@ -8,8 +8,8 @@
 	"tomas_rang": "Tomas has called. He's tried the new program, and it works.",
 	"per_rang": "Per has called. He got in, and the first photographs are on her page already.",
 	"papers_left": {
-		"one_left": "{name} is the only one still waiting, and there's time for {him} today.",
-		"one_call": "{name} is the only one still waiting. There's time to call {him} today, but not to drive there.",
+		"one_left": "One paper is left on the hooks, from {name}, and there's time for {him} today.",
+		"one_call": "One paper is left on the hooks, from {name}. There's time to call {him} today, but not to drive there.",
 		"many_left": "{names} are still waiting.",
 		"and": " and ",
 		"one_says": "{name}'s paper says what happens if {he} has to wait.",
