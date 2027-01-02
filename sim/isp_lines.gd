@@ -47,6 +47,7 @@ static func add_more(sim: NetworkSim, part: String) -> void:
 	var names: Dictionary = data["names_from_" + part]
 	for host_name: String in names:
 		sim._names[host_name.to_lower()] = Ip.parse(str(names[host_name]))
+	March.follow(sim)
 
 
 static func _add_host(sim: NetworkSim, info: Dictionary) -> void:
@@ -89,7 +90,7 @@ static func box_of(sim: NetworkSim, site: String) -> String:
 
 ## True when there is a fibre box and something comes out of it.
 static func is_open(sim: NetworkSim, site: String) -> bool:
-	if not sim.is_present(box_of(sim, site)) or ZebAway.is_down(sim, site):
+	if not sim.is_present(box_of(sim, site)) or ZebAway.is_down(sim, site) or (site == NetworkSim.GARAGE and sim._tried_out == PhoneWeek.STREET):
 		return false
 	return site == NetworkSim.GARAGE or str((sim.firm.lines.get(site, {}) as Dictionary).get("state", "")) == "active"
 
@@ -258,6 +259,8 @@ static func _address_of_name(sim: NetworkSim, host_name: String) -> int:
 	for customer: String in sim.firm.customers.ids():
 		if host_name == str(sim.firm.customers.info("host_name", customer)):
 			return int(sim.firm.customers.of(customer)["name_ip"])
+	if sim.name_memory.has(host_name):
+		return sim.name_memory.address(host_name)
 	return int(sim._names.get(host_name, -1))
 
 

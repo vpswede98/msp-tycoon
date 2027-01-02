@@ -10,7 +10,9 @@ const PAGE_OF: Dictionary = {
 	"set_dhcp": "device_id", "free_lease": "device_id", "set_extra_address": "device_id", "add_rule": "device_id", "remove_rule": "device_id",
 	"change_rule": "device_id", "move_rule": "device_id", "set_vlan": "device_id", "remove_vlan": "device_id",
 	"set_port_vlan": "device_id", "set_router_net": "device_id", "remove_router_net": "device_id", "set_reach": "device_id",
-	"save_settings": "device_id",
+	"save_settings": "device_id", "set_ports_vlan": "device_id", "set_name": "device_id", "set_spanning_tree": "device_id", "open_console": "device_id", "close_console": "device_id", "set_secret": "device_id",
+	"set_ports_shut": "device_id", "restart_device": "device_id",
+	"set_route": "device_id", "remove_route": "device_id",
 }
 ## What is written on PC-1. The Server window finds out by itself that nothing answers.
 const ON_PC1: PackedStringArray = ["ask_micke", "ask_customer", "answer_customer", "point_name", "create_machine", "set_machine",
@@ -29,14 +31,26 @@ const LATER: PackedStringArray = ["answer_staff", "hear_customer", "send_zeb", "
 		"write_slips", "set_guard", "undo_update", "plan_updates", "pc_power", "night_drive", "wipe_pc", "put_back", "put_candle",
 		"pick_notes", "answer_mum", "boy_answer", "boy_ask", "boy_city", "boy_tell", "boy_send", "boy_form", "set_watch", "hang_lamp", "call_clinic",
 		"answer_auction", "go_to_auction", "look_at_lot", "set_limit", "start_selling", "bid", "pass_lot", "pay_auction", "carry_lot", "buy_from_jacket", "leave_auction",
-		"make_standard", "change_standard", "use_standard"]
+		"make_standard", "change_standard", "use_standard", "hang_standard", "bill_way", "bill_call", "bill_bag", "bill_invoice", "bill_mail", "bill_door",
+		"phone_night", "phone_say", "phone_rota",
+		"sign_form", "send_paper", "judge_line", "roll_out", "write_why",
+		"set_own_pay", "read_letter", "spring_call", "skip_note", "build_table", "visit_home", "leave_home", "look_at_home", "measure_home", "write_pad", "write_offer", "shut_envelope", "home_work", "home_ask", "home_moment", "shop_work", "shop_drive", "shop_look", "shop_name",
+		"answer_roofs", "ask_roofs", "go_up", "go_down", "mount_dish", "aim_dish", "clamp_dish", "drop_cable",
+		"take_lamp", "go_to_race", "race_talk", "lay_cable", "plug_road", "mend_road", "roll_up", "start_race", "next_heat", "race_switch", "race_pay", "leave_race",
+		"empty_device", "power_plug", "plug_console"]
 ## What works in the dark.
 const WORKS: PackedStringArray = ["connect_cable", "disconnect_cable", "note_seen", "close_chapter", "reset", "end_day",
 		"night_look", "night_door", "roll_generator", "generator_lead", "start_generator", "stop_generator", "plug", "wall_plug", "night_call_micke", "night_ring", "night_answer", "night_ring_out", "night_spared"]
 
 
+## What is done in bed and in the street, in the night with the phone: see PhoneNight.
+const WITH_THE_PHONE: PackedStringArray = ["phone_night", "phone_say", "end_day", "note_seen", "reset"]
+
+
 ## Accept what can be done now, or say why not.
 static func check(sim: NetworkSim, command: NetCommand) -> Dictionary:
+	if PhoneNight.is_on(sim.firm) and not WITH_THE_PHONE.has(command.type_name()):
+		return NetCommand.refuse("NIGHT", sim.error_text("PHONE_IN_BED"))
 	if not sim.firm.night_call.is_on():
 		return NetCommand.accept()
 	var type: String = command.type_name()

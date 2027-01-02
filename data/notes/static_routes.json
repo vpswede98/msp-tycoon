@@ -1,0 +1,70 @@
+{
+	"id": "static_routes",
+	"title": "Telling a router the way",
+	"in_game": "A router knows the networks it is on itself. It learns of them from its own addresses, and nobody has to say anything. It has never heard of any other network.\n\nEverything it has not heard of goes out on the internet line. That is right for most things. It is wrong for a network in another building of ours, because its addresses are private, and nobody on the internet knows where they are.\n\nSo it has to be told. A route says three things: which network it is about, with its mask, and which router to hand it to. That router has to be on a network this one is on too. It is called the next router, or the next hop. What happens after that is the next router's business.\n\nThe router at the other end has to be told as well. It gets the question and hands it over, and then the answer has to go home. If it does not know the way back, it does what every router does with things it does not know: it sends the answer out on the internet. From where you sit it looks as if nobody answers, though the question got there.\n\nA route can also be for everything else. Then it is written 0.0.0.0, with the mask 0.0.0.0. If there are several ways that fit, the one for the smallest network is used. If two are for the same network, the one that counts as the least is used, and the other waits. A spare way out of the building is made like that: it counts as 10, and the line counts as 1.\n\nA way is gone when the port it leads through has no light, or when the router has lost its address there. A router does not notice when something breaks further away.",
+	"cisco": {
+		"text": "A route by hand is called a static route. In the list of routes it has an S in front of it, and the router's own networks have a C.\n\nThe number a route counts as is called the administrative distance. A network of its own is 0 and a static route is 1, as in the game. A number after the address of the next router makes the route wait for a better one. Such a route is called a floating static route.\n\nOne thing is different. In the game the internet line always counts as 1. On a Cisco router it counts as 1 when you have typed the way out yourself, but as 254 when the router got its address from the provider. A spare route that counts as 10 would then be used first, and the line would be the one that waits.",
+		"commands": [
+			{
+				"cmd": "ip route 192.168.1.0 255.255.255.0 192.168.9.1",
+				"does": "What is for 192.168.1.0 to 192.168.1.255 goes to the router with the address 192.168.9.1."
+			},
+			{
+				"cmd": "ip route 0.0.0.0 0.0.0.0 192.168.9.1 10",
+				"does": "A spare way for everything else. It counts as 10, so it waits while there is one that counts as less."
+			},
+			{
+				"cmd": "no ip route 192.168.1.0 255.255.255.0",
+				"does": "Takes the route to that network away again."
+			},
+			{
+				"cmd": "end",
+				"does": "Leaves the settings mode. The show commands are given outside it."
+			},
+			{
+				"cmd": "show ip route",
+				"does": "Lists the ways that are in use, and which one everything else takes. One that waits is not in the list."
+			}
+		]
+	},
+	"linux": {
+		"text": "A Linux machine can be told of other networks in the same way. The size of the network is written after a slash: /24 is the same as the mask 255.255.255.0.\n\nWhat a route counts as is called its metric. The lowest one is used, as in the game.\n\nWhat you type like this is gone when the machine starts again. To keep it, it has to be written in the network settings, and those look different in different kinds of Linux.",
+		"commands": [
+			{
+				"cmd": "ip route add 192.168.1.0/24 via 192.168.9.1",
+				"does": "What is for that network goes to the router with the address 192.168.9.1."
+			},
+			{
+				"cmd": "ip route add default via 192.168.9.1 metric 10",
+				"does": "A way for everything else. It counts as 10."
+			},
+			{
+				"cmd": "ip route show",
+				"does": "Lists the ways it knows."
+			},
+			{
+				"cmd": "ip route get 192.168.1.10",
+				"does": "Shows which way it would use for one certain address."
+			},
+			{
+				"cmd": "ip route del 192.168.1.0/24 via 192.168.9.1",
+				"does": "Takes the route away."
+			}
+		]
+	},
+	"left_out": "Two ways to the same network can't count as the same in the game. A real router uses both and shares what it sends between them.\n\nIn the game an address from the provider is gone as soon as the line is dead, and then the spare way is used. A real router keeps the address until the time it was lent for has run out, so it can take much longer. Whoever needs it to be quick lets the router try somebody far away, again and again, and drop the way when nobody answers.\n\nWith many routers nobody writes all of this by hand. They tell each other what they know, and find new ways by themselves when something breaks.",
+	"read_more": [
+		{
+			"title": "Cisco Press: how a router chooses its way",
+			"url": "https://www.ciscopress.com/articles/article.asp?p=2756479&seqNum=5"
+		},
+		{
+			"title": "Cisco Press: the list of routes, and routes by hand",
+			"url": "https://www.ciscopress.com/articles/article.asp?p=2756479&seqNum=6"
+		},
+		{
+			"title": "The manual page for ip route on Linux",
+			"url": "https://man7.org/linux/man-pages/man8/ip-route.8.html"
+		}
+	]
+}

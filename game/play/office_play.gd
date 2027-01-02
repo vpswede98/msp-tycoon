@@ -45,7 +45,15 @@ var _fix: FixPlay                ## the October update on the computer here, and
 const StandardPlay := preload("res://game/play/standard_play.gd")
 var how: StandardPlay             ## the paper with how we do it, on the desk
 var lamp: LampPlay                ## the start lamp in the window, and the telephone on the desk
+var second: SecondDeskPlay         ## the second place to work, on its way from the wall to where it stands
+var spring: SpringDesk            ## the two letters of January, and the note for the window
+var bill: BillPlay                      ## the two bills nobody has paid
+var march: MarchPlay              ## two Mondays in March: the form, the post, Zeb, and the number that is sent out
+var on_call: PhoneDesk             ## the letter about the street, and the paper with who has the phone at night
 var _gavle: AuctionThings         ## what was bought at the auction
+var console: ConsolePlay          ## the switch from there on the counter, its cable and what is typed to it
+var _roof: RoofThings             ## the way up on the roof, and what comes down from it
+var _copies: OfficeCopies         ## the program on our computer that sends a copy to the garage every night
 
 
 func office() -> Dictionary:
@@ -68,8 +76,19 @@ func _on_build() -> void:
 	_fix = FixPlay.new(_game, self)
 	lamp = LampPlay.new(_game, self)
 	lamp.build()
+	spring = SpringDesk.new(_game, self)
+	spring.build()
+	second = SecondDeskPlay.new(_game, self)
+	bill = BillPlay.new(_game, self)
+	bill.build()
+	march = MarchPlay.new(_game, self)
+	march.build()
+	on_call = PhoneDesk.new(_game, self)
+	on_call.build()
 	_gavle = AuctionThings.new(_game, self)
 	how = StandardPlay.new(_game, self)
+	console = ConsolePlay.new(_game, self)
+	_roof = RoofThings.new(_game, self)
 	_sign_sheet = SignSheet.new()
 	_sign_sheet.sign_requested.connect(_on_sign)
 	_game._places.add_sheet(_sign_sheet)
@@ -104,8 +123,15 @@ func _on_enter() -> void:
 	_who_is_here()
 	_fix.enter()
 	lamp.enter()
+	spring.enter()
+	second.enter()
+	bill.enter()
+	march.enter()
+	on_call.enter()
 	_gavle.enter()
 	how.enter()
+	console.enter()
+	_roof.enter()
 	mix.play("glass_door_shut")
 
 
@@ -131,8 +157,16 @@ func _computer_answers() -> void:
 func _on_leave() -> void:
 	_fix.leave()
 	lamp.leave()
+	spring.leave()
+	second.leave()
+	bill.leave()
+	march.leave()
+	on_call.leave()
 	_gavle.leave()
 	how.leave()
+	console.leave()
+	_roof.leave()
+	_copies = null
 	if _show != null:
 		# What is done is kept by the host, and Jocke waits here with the rest.
 		_show.stop()
@@ -157,8 +191,15 @@ func _on_change(before: Dictionary) -> void:
 	_show_room()
 	_fix.change(before)
 	lamp.change(before)
+	spring.change()
+	second.change()
+	march.change()
+	on_call.change()
 	_gavle.change()
 	how.change()
+	console.change(before)
+	bill.change()
+	_roof.change()
 	if _show == null and not _building and room != null and not (office()["desk_left"] as Array).is_empty() and jocke() != null:
 		_go_on_building()
 	_coming_in = false
@@ -206,6 +247,7 @@ func _show_room() -> void:
 	# The router stands on the counter when it has been put there, and its lead with it.
 	var router: bool = bool((_state["devices"][ROUTER] as Dictionary)["present"])
 	(it.get_node("Firm/Router") as Node3D).visible = router
+	it.set_router(str((_state["devices"][ROUTER] as Dictionary).get("model", "")))
 	var hers: bool = bool((_state["devices"][WalkIn.PC] as Dictionary)["present"])
 	(it.get_node("Firm/BarbroPc") as Node3D).visible = hers
 	(it.get_node("Firm/BarbroLid") as Node3D).visible = hers
@@ -214,7 +256,7 @@ func _show_room() -> void:
 		(it.get_node("Firm/" + lead) as Node3D).visible = router
 	var waiting: Dictionary = _brought()
 	for box: String in ["OldRouter", "ShopBox"]:
-		(it.get_node("Brought/" + box) as Node3D).visible = not waiting.is_empty() and (box == "ShopBox") == SHOP_BOX.has(str(waiting["item"]))
+		(it.get_node("Brought/" + box) as Node3D).visible = not waiting.is_empty() and str(waiting["item"]) != RoofThings.R8 and (box == "ShopBox") == SHOP_BOX.has(str(waiting["item"]))
 	if not waiting.is_empty() and SHOP_BOX.has(str(waiting["item"])):
 		(it.get_node("Brought/ShopBox/PickUp") as Interactable).target = str(waiting["item"])
 	(it.get_node("Brought/PutRouter") as Interactable).enabled = _held != null
@@ -319,14 +361,16 @@ func _brought() -> Dictionary:
 func _who_is_here() -> void:
 	var here: Array[String] = SiteTalk.present(_state)
 	for who: String in people.keys():
+		if spring.chairs.owns(who):
+			continue         # they come and go with the chair they sit on
 		# Whoever is in the middle of saying something finishes it first.
-		if not here.has(who) and _game._places.talks.who != who and not _leaving.has(who):
+		if not here.has(who) and not bill.owns(who) and _game._places.talks.who != who and not _leaving.has(who):
 			if _coming_in or _game._day_busy:
 				_gone(who)  # nobody sees it
 			else:
 				_goes(who)
 	for who: String in here:
-		if not people.has(who):
+		if not people.has(who) and not spring.chairs.owns(who):
 			_come(who)
 	# He is put beside the desk once. After that he turns by himself, to whoever he talks to.
 	if people.has("jocke") and str(office()["desk"]) != _jocke_by and _show == null and not _building:
@@ -414,12 +458,12 @@ func _goes(who: String) -> void:
 
 ## Jocke stands where he sees the screen and is in nobody's way: beside the chair, whichever place was chosen.
 func _beside_desk() -> Transform3D:
-	return _room().place_of({"window": "StandJockeDesk", "mirrors": "StandJockeMirrors", "sink": "StandJockeSink"}.get(str(office()["desk"]), "StandJocke"))
+	return _room().place_of({"window": "StandJockeDesk" if _room().second_place == "" else "StandJocke", "mirrors": "StandJockeMirrors", "sink": "StandJockeSink"}.get(str(office()["desk"]), "StandJocke"))
 
 
 ## He has asked where to sit. He finds it himself, and goes on from there.
 func _on_talk_ended(who: String) -> void:
-	if is_here() and not SiteTalk.present(_state).has(who) and people.has(who):
+	if is_here() and not SiteTalk.present(_state).has(who) and people.has(who) and not spring.chairs.owns(who):
 		if not _leaving.has(who):
 			_goes(who)
 		return
@@ -434,18 +478,29 @@ func _on_talk_ended(who: String) -> void:
 # What can be clicked
 
 func _prompt(target: Interactable, free_hands: String) -> Array:
-	var own: Array = lamp.prompt(target, free_hands) + how.prompt(target, free_hands)
+	if second.is_held():
+		return second.prompt(target, free_hands)
+	var about_bills: Array = bill.prompt(target, free_hands)
+	if not about_bills.is_empty():
+		return about_bills
+	if how.is_held():
+		return how.prompt(target, free_hands)
+	var own: Array = spring.prompt(target, free_hands) if spring.is_held() else second.prompt(target, free_hands) + lamp.prompt(target, free_hands) + how.prompt(target, free_hands) + march.prompt(target, free_hands) + on_call.prompt(target, free_hands) + spring.prompt(target, free_hands)
+	if own.is_empty():
+		own = console.prompt(target, free_hands)
 	if not own.is_empty():
 		return own
 	if _held != null:
 		if target.kind == "put":
-			return [_say("put"), true, ""]
+			return [RoofThings.say("put") if _is_r8(_held) else _say("put"), true, ""]
 		return [_say("hands"), false, ""] if target.kind != "port" else []
 	if _show != null and _show.is_carrying() and target.kind != "piece":
 		return [_show.blocked(), false, ""]
 	if _show != null and target.kind in ["person", "port", "router5"]:
 		return [_say("desk_first"), false, ""]
 	match target.kind:
+		RoofThings.KIND:
+			return _roof.prompt(target, free_hands)
 		"piece":
 			return _show.prompt(target.target, free_hands) if _show != null else []
 		"hood":
@@ -475,7 +530,9 @@ func _prompt(target: Interactable, free_hands: String) -> Array:
 
 
 func _use(target: Interactable) -> bool:
-	if lamp.use(target) or how.use(target):
+	if not second.is_held() and bill.use(target) or how.is_held() and how.use(target):
+		return true
+	if second.use(target) or spring.is_held() and spring.use(target) or lamp.use(target) or how.use(target) or march.use(target) or on_call.use(target) or spring.use(target) or console.use(target):
 		return true
 	if _held != null:
 		if target.kind == "put":
@@ -487,6 +544,8 @@ func _use(target: Interactable) -> bool:
 		_hud.nudge_prompt()
 		return true
 	match target.kind:
+		RoofThings.KIND:
+			_roof.use(target)
 		"piece":
 			if _show != null:
 				_show.use(target.target)
@@ -723,7 +782,15 @@ func _pick_up(target: Interactable) -> void:
 	InArms.take(_held)
 	target.enabled = false
 	_player.carrying = true
-	(room.get_node("Brought/PutRouter") as Interactable).enabled = true
+	var spot := room.get_node("Brought/PutRouter") as Interactable
+	spot.enabled = true
+	# With the new one in the arms the old one means its place, its sockets too.
+	spot.goes_first = 1 if _is_r8(_held) else 0
+	var over: Array[Node3D] = []
+	if _is_r8(_held):
+		over.append(_devices[ROUTER])
+		_look_up_at(_devices[ROUTER].global_position + Vector3(0, 0.05, 0))
+	spot.answer_for(over)
 	_sounds.play_at("cable_drop", _held.global_position, -8.0)
 	_game._steps._refresh_guide()
 
@@ -739,18 +806,34 @@ func _put_down() -> void:
 
 func _place_router() -> void:
 	var spot: Interactable = _held.get_node("PickUp") as Interactable
-	var reply: Dictionary = unpack(spot)
+	var is_new: bool = _is_r8(_held)
+	var reply: Dictionary = unpack(spot, is_new)
 	if bool(reply["ok"]) and _held != null:
 		_put_down()
+	if bool(reply["ok"]) and is_new:
+		_hud.say(str(_game._places.outing.words["swapped"]).format({"thing": "R8"}), 6.0)
 	_game._steps._refresh_guide()
 
 
+## The one that goes in where another router stands, with all its settings and cables.
+static func _is_r8(box: Node3D) -> bool:
+	return (box.get_node("PickUp") as Interactable).target == RoofThings.R8
+
+
 func has_hands_full() -> bool:
-	return lamp.is_held()
+	return second.is_held() or lamp.is_held() or spring.is_held() or bill.is_held() or how.is_held() or console.has_hands_full()
+
+
+func click() -> bool:
+	return spring.click() or bill.click()
+
+
+func paper_prompt() -> Array:
+	return spring.paper_prompt() + bill.paper_prompt()
 
 
 func _put_back() -> bool:
-	if lamp.put_back():
+	if second.put_back() or lamp.put_back() or spring.put_back() or bill.put_back() or how.put_back() or console.put_back():
 		return true
 	if _show != null:
 		return _show.put_back()
@@ -766,7 +849,7 @@ func _put_back() -> bool:
 # The computer, and Jocke on the phone
 
 func _features_of(id: String) -> Dictionary:
-	if id == WalkIn.PC:
+	if id in [WalkIn.PC, SecondDesk.PC]:
 		return {"dns": true, "auto": true}  # somebody else's: nothing of ours is on it
 	var firm: Dictionary = _firm()
 	# The mail and the server are somewhere else, so they come when the computer gets out, and stay after that.
@@ -782,12 +865,24 @@ func show_on_screen(id: String, at_start: bool) -> void:
 	screen.show_server(_state["devices"][GarageGame.SERVER])
 	_game._work._show_on_screen(screen)
 	screen.set_customers(_game._pc._customer_names())
+	if id == PC:
+		console.show_on_screen(screen)
+	if id == PC and str(_roof.its().get("state", "")) == Roofs.OVER:
+		if _copies == null:
+			_copies = OfficeCopies.attach(screen)
+		_copies.show_state(_roof.its(), str(_state["devices"][GarageGame.SERVER]["name"]))
 
 
 func _on_process(delta: float) -> void:
 	_fix.on_process(delta)
 	lamp.on_process(delta)
+	spring.on_process(delta)
+	second.on_process(delta)
+	bill.on_process(delta)
+	how.on_process(delta)
+	march.on_process(delta)
 	_gavle.process(delta)
+	console.on_process(delta)
 	if _held != null:
 		var camera: Camera3D = _player.camera()
 		var level := Basis(Vector3.UP, camera.global_basis.get_euler().y)
@@ -847,17 +942,45 @@ func _on_sign(text: String) -> void:
 
 ## With the router in the hands the card is about where to put it down.
 func card_line() -> String:
-	return _say("carried") if _held != null else lamp.card_line()
+	if console.is_held():
+		return console.card_line()
+	return (RoofThings.say("carried") if _is_r8(_held) else _say("carried")) if _held != null else lamp.card_line() + spring.card_line() + second.card_line()
+
+
+func step_where(step: String) -> String:
+	return bill.step_where(step) + how.step_where(step) + spring.chairs.step_where(step)
+
+
+func leave_word(who: String) -> String:
+	var word: String = bill.leave_word(who)
+	return word if word != "" else spring.chairs.leave_word(who)
+
+
+func seated_where(step: String) -> String:
+	return console.seated_where(step)
+
+
+func own_keys() -> Array:
+	return console.own_keys()
 
 
 # ---------------------------------------------------------------------------
 # The yellow tags
 
 func marks_for(target: Dictionary) -> Array[Dictionary]:
+	var bills: Array[Dictionary] = bill.marks(target)
+	if not bills.is_empty() or bill.is_held():
+		return bills
 	if _show != null:
 		return _show.marks()
 	if lamp.is_held():
 		return [lamp.hook_mark()]
+	if console.is_held():
+		return [console.computer_mark()]
+	if spring.is_held():
+		return spring.held_marks()
+	if second.is_held():
+		return second.held_marks()
 	if _held != null:
 		var spot: Node3D = room.get_node("Brought/PutRouter") as Node3D
 		return [{"text": _say("mark_put"), "at": spot.global_position + Vector3(0, 0.06, 0), "kind": "put", "targets": [ROUTER]}]
@@ -876,9 +999,9 @@ func _mark(target: Dictionary) -> Dictionary:
 	var list: Dictionary = _fix.mark(target)
 	if not list.is_empty():
 		return list
-	var own: Dictionary = lamp.mark(target)
-	if not own.is_empty():
-		return own
+	for own: Dictionary in [lamp.mark(target), second.mark(target), march.mark(target), on_call.mark(target), spring.mark(target), bill.mark(target), how.mark(target), console.mark(target), _roof.mark(target)] as Array[Dictionary]:
+		if not own.is_empty():
+			return own
 	match str(target["kind"]):
 		"thing":
 			match str(target["thing"]):

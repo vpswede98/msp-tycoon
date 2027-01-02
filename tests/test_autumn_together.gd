@@ -101,6 +101,9 @@ class Both extends "res://tests/story_care.gd":
 		return out
 
 	func _act(step: String, state: Dictionary) -> void:
+		if step.begins_with("barbro_") and str(state["place"]["at"]) == OutWork.OFFICE:
+			_help_barbro(step, state)
+			return
 		if not step.begins_with("zeb_") or step == "zeb_wait":
 			super(step, state)
 			return
@@ -130,6 +133,22 @@ class Both extends "res://tests/story_care.gd":
 				does(h, HangUpZebCommand.new("done"))
 			"zeb_left":
 				_to("garage")
+			_:
+				_problem("nobody knows how to do %s" % step)
+
+	## She stands in the office at the end of August: see WalkIn.
+	func _help_barbro(step: String, state: Dictionary) -> void:
+		match step:
+			"barbro_here", "barbro_here_last", "barbro_here_again", "barbro_here_again_last":
+				does(h, TalkCommand.new("barbro"))
+				does(h, TalkCommand.new("barbro", "yes"))
+			"barbro_cable":
+				does(h, ConnectCableCommand.new("b_pc/eth0", str((Guide.free_ports(state, OutWork.OFFICE_ROUTER, NetworkSim.WAN) as Array)[0])))
+			"barbro_address", "barbro_no_address", "barbro_numbers":
+				does(h, SetPcAutoCommand.new("b_pc"))
+			"barbro_done", "barbro_home":
+				does(h, TalkCommand.new("barbro"))
+				does(h, TalkCommand.new("barbro", "done"))
 			_:
 				_problem("nobody knows how to do %s" % step)
 
@@ -242,7 +261,7 @@ class Both extends "res://tests/story_care.gd":
 		equal([int(month["in"]), int(month["out"])], [sums[Firm.IN], sums[Firm.OUT]], "%s adds up" % month["month"])
 		bills.append("%s: in %d, out %d, money %d; of Zeb: %s" % [month["month"], month["in"], month["out"], h._sim.firm.money, zebs])
 		if _before_bill.is_empty():
-			return
+			return   # the second month in one go home: what was owed has been paid in the first
 		var summer: int = Zeb.summer().size()
 		var halves: int = 0  # by himself
 		var done: Array = _before_bill["done"]
@@ -270,6 +289,7 @@ class Both extends "res://tests/story_care.gd":
 			elif text.contains("pays for the"):
 				found_boxes += amount
 		equal([found_in, paid, found_boxes], [comes_in, pay, boxes], "%s: what Zeb brought, what he cost, and the boxes" % month["month"])
+		_before_bill = {}
 		for one: Dictionary in owed:
 			for part: Dictionary in one["parts"]:
 				var name: String = str(Zeb.item(h._sim.firm, str(part["item"]))["name"])
@@ -370,12 +390,16 @@ func _end_of_september() -> GameHost:
 	return out
 
 
+var _most_days: int = 31
+
+
 func _play(name: String, from: GameHost, lets_zeb_ring: bool = false, away_until: int = -1, stop: String = "2008-10-25", mum_hears: String = "two_days") -> Firm:
 	var both := Both.new()
 	both.zeb = self
 	both.lets_zeb_ring = lets_zeb_ring
 	both.away_until = away_until
 	both.mum_hears = mum_hears
+	both.most_days = _most_days
 	both.begin(from)
 	var began: String = Both.date(from._sim.firm.day)
 	var clock: int = Time.get_ticks_msec()
@@ -420,9 +444,13 @@ func test_the_game_of_25_september() -> void:
 	_switch_off()
 
 
+## The clinic's part after the papers is closed here: since the days were put together it comes before Zeb is done. test_full_days.gd plays all of it from July.
 func test_from_july_with_everything_on() -> void:
 	_switch_on()
+	Care.forced_c2 = 0
+	_most_days = 40   # the evenings of October and November are the clinic's after the papers, and those are closed
 	_play("from July, Zeb's summer and the clinic at once", _loaded("res://tests/saves/v7_nobody.json"))
+	_most_days = 31
 	_switch_off()
 
 

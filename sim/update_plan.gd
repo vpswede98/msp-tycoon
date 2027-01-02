@@ -182,7 +182,7 @@ static func _is_school_on(sim: NetworkSim, day: int, at: String) -> bool:
 	if GameDate.minutes_of(at) < GameDate.minutes_of("06:00"):
 		return CareTalk.leaves_on(sim.firm.care, day - 1)
 	if GameDate.minutes_of(at) < sim.firm.evening():
-		return SchoolDay.is_school_day(day) and SchoolWork.in_term(day) == day and not ZebDays.is_whole_day(day)
+		return SchoolDay.is_school_day(day) and SchoolWork.in_term(day) == day and not ZebDays.is_holiday(day)
 	return CareTalk.leaves_on(sim.firm.care, day)
 
 

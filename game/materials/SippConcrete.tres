@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://game/materials/shaders/sippbacken_wall.gdshader" id="1"]
+
+[resource]
+resource_name = "SippConcrete"
+shader = ExtResource("1")
+shader_parameter/paint = Color(0.8392, 0.8157, 0.7412, 1)
+shader_parameter/mark = Color(0.3412, 0.3137, 0.2471, 1)
+shader_parameter/wear = 0.5
+shader_parameter/concrete = 1.0

@@ -72,7 +72,8 @@ func test_the_school_pays_and_nobody_loses_a_day() -> void:
 	home_until(h, func() -> bool: return int(firm(h)["day"]) == int(s(h)["go_day"]))
 	equal([int(firm(h)["money"]), int(firm(h)["clock"])], [before, 580], "the morning costs nothing")
 	for file: String in ["school_talk", "site_steps", "site_cards", "errands", "staff", "place_prompts", "command_errors", "office_talk"]:
-		var text: String = FileAccess.get_file_as_string("res://data/%s.json" % file).to_lower()
+		# Jocke has another job, and takes a day off from it in February. The player has none.
+		var text: String = FileAccess.get_file_as_string("res://data/%s.json" % file).to_lower().replace("jocke took a day off", "")
 		for word: String in ["day off", "without pay", "you're at work then", "not at work", "tell them at work"]:
 			check(not text.contains(word), "%s: %s" % [file, word])
 

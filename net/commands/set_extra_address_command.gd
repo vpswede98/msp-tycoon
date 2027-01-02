@@ -29,7 +29,7 @@ func validate(sim: NetworkSim) -> Dictionary:
 		return refuse("UNKNOWN_DEVICE", sim.error_text("NOT_A_NAT_ROUTER", {"device": sim.device_name(device_id)}))
 	if ip.is_empty():
 		return accept()
-	var extra: Dictionary = sim.firm.extra_at(sim.site_of(device_id))
+	var extra: Dictionary = sim.extra_for(device_id)
 	match str(extra["state"]):
 		"none":
 			return refuse("NOT_ORDERED", sim.error_text("EXTRA_NOT_ORDERED"), "ip")

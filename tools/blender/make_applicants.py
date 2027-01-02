@@ -13,6 +13,10 @@ marita.glb    Small and quick, a quilted waistcoat over a blouse with the sleeve
               What does not fit: a lorry's ignition key on a red tag hangs from her pocket. The lorry is sold. Nobody asked for the key.
 
 All stand with the origin on the floor between the shoes, face -Y, their left is +X. Built as make_school_people.py builds Agneta.
+
+malin_sitting.glb, kent_ove_sitting.glb, dragan_sitting.glb, marita_sitting.glb
+              The same four on a chair 0.45 high, with the origin on the floor under the middle of the seat. The telephone and the folder are not in
+              their hands: they lie on the table, and are in make_applicant_things.py. Kent-Ove's bag stands on the floor by his right foot.
 """
 import os
 import sys
@@ -115,14 +119,47 @@ def head(m, neck, held, skin, red, lips, brow, scale=(1.0, 1.0), jaw=None, eye=0
     return part, skull, face
 
 
-def malin():
-    m = Person("Malin")
-    s = 0.985
-    leg = legs(m, s, (("L", 1.0, 0.074, 0.010, 4.0), ("R", -1.0, -0.128, -0.036, -30.0)), 0.80, "MalinJeans", "MalinJeansWorn", "MalinShoe", "MalinSole", 0.93)
-    # laces, one of each
-    for name, x, y, yaw, mat in (("L", 0.074, 0.010, 4.0, "MalinPrint"), ("R", -0.128, -0.036, -30.0, "MalinLace")):
+def down(m, by, floor=0.4490):
+    """What was built standing is let down to where it sits. A hem that would go through the seat lies on it."""
+    for part in m.parts:
+        for v in part.bm.verts:
+            v.co.z = max(floor, v.co.z - by)
+        if hasattr(part, "pivot"):
+            part.pivot = (part.pivot[0], part.pivot[1], part.pivot[2] - by)
+
+
+def seat(m, size, sides, cloth, worn, shoe_mat, sole_mat, foot=1.0):
+    """Hips on a seat 0.45 high, pressed a centimetre into it, thighs, shins and shoes. `sides` is [name, side, knee, (foot x, y), yaw]."""
+    part = m.piece("Seat", (0, 0, 0))
+    hips = wide((0.090, 0.132, (0.162, -0.090), (0.196, 0.006), (0.160, 0.110), 0.080, 0.142), size, size)
+    loft(part, [body_ring(z, hips) for z in (0.4485, 0.545, 0.600)], lambda band, side: worn if band == 0 and side in (3, 4, 5, 6) else cloth, (None, cloth))
+    for name, sx, knee, (fx, fy), yaw in sides:
+        hip, knee, ankle = Vector((sx * 0.092 * size, -0.010, 0.4400 + 0.096 * size)), Vector(knee), Vector((fx, fy + 0.014, 0.100))
+        prism(part, hip, knee, (0.100 * size, 0.092 * size), (0.076 * size, 0.074 * size), cloth, extend=(0.0, 0.028), blunt=(0.026, 0.70), caps=(None, worn))
+        prism(part, knee + Vector((0, 0.010, -0.008)), ankle, (0.070 * size, 0.070 * size), (0.066 * size, 0.074 * size), cloth, phase=0.5, caps=(None, DARK))
+        shoe(part, fx, fy, yaw, [(y * foot, z) for y, z in SOLE], [(y * foot, z) for y, z in UPPER], 0.044 * foot, shoe_mat, sole_mat, 0.0)
+    return part
+
+
+def malin_laces(part, shoes):
+    """One of each."""
+    for x, y, yaw, mat in shoes:
         for k in range(3):
-            slab(leg, Matrix.Translation((x, y, 0)) @ kit._matrix((0, 0, 0), (0, 0, yaw)) @ kit._matrix((0, -0.030 - 0.026 * k, 0.095 - 0.013 * k), (62, 0, 0)), [(-0.004, 0.021, 0.004, 0, 0), (0.004, 0.021, 0.004, 0, 0)], mat, (mat, mat))
+            slab(part, Matrix.Translation((x, y, 0)) @ kit._matrix((0, 0, 0), (0, 0, yaw)) @ kit._matrix((0, -0.030 - 0.026 * k, 0.095 - 0.013 * k), (62, 0, 0)), [(-0.004, 0.021, 0.004, 0, 0), (0.004, 0.021, 0.004, 0, 0)], mat, (mat, mat))
+
+
+def malin_arms(m):
+    arm(m, "L", (0.138, 0.006, 1.312), (0.218, 0.052, 1.066), (0.112, -0.128, 0.944), (-0.70, -0.60, -0.20), (0.30, -0.70, 0.60), (0, 0, 1), (26, 30), "MalinHood", "MalinHoodDark", "MalinSkin", "MalinSkinRed", 0.86, 0.88)
+    f = arm(m, "R", (-0.138, 0.006, 1.318), (-0.222, -0.010, 1.074), (-0.106, -0.214, 1.082), (0.34, -0.80, 0.52), (-0.66, -0.40, -0.50), (0.2, -0.1, 1), (44, 52), "MalinHood", "MalinHoodDark", "MalinSkin", "MalinSkinRed", 0.86, 0.88)
+    slab(m.parts[-1] if m.parts[-1].name == "HandR" else [p for p in m.parts if p.name == "HandR"][0], f @ kit._matrix((0.004, -0.028, 0.076), (0, 0, 4)), [(-0.046, 0.022, 0.007, 0, 0), (0.050, 0.022, 0.007, 0, 0)], "MalinPhone", ("MalinPhone", "MalinPhone"))
+
+
+def malin(sits=False):
+    m = Person("MalinSitting" if sits else "Malin")
+    s = 0.985
+    if not sits:
+        malin_laces(legs(m, s, (("L", 1.0, 0.074, 0.010, 4.0), ("R", -1.0, -0.128, -0.036, -30.0)), 0.80, "MalinJeans", "MalinJeansWorn", "MalinShoe", "MalinSole", 0.93),
+                    ((0.074, 0.010, 4.0, "MalinPrint"), (-0.128, -0.036, -30.0, "MalinLace")))
     torso = m.piece("Torso", (0.0, 0.006, 0.915))
     rows = [
         (0.800, (0.090, 0.138, (0.164, -0.100), (0.196, 0.002), (0.164, 0.110), 0.080, 0.142), 0.000, 0.03),
@@ -153,9 +190,8 @@ def malin():
         prism(torso, (sx * 0.050, -0.092, 1.408), (sx * 0.074, -0.106, 1.398), (0.036, 0.032), (0.034, 0.030), "MalinPhones", n=6, caps=("MalinPhones", "MalinPhones"))
         prism(torso, (sx * 0.074, -0.080, 1.420), (sx * 0.050, 0.044, 1.436), (0.0055, 0.0055), (0.0055, 0.0055), "MalinPhones", n=4)
     prism(torso, (0.050, 0.044, 1.436), (-0.050, 0.044, 1.436), (0.0055, 0.0055), (0.0055, 0.0055), "MalinPhones", n=4, extend=(0.004, 0.004))
-    arm(m, "L", (0.138, 0.006, 1.312), (0.218, 0.052, 1.066), (0.112, -0.128, 0.944), (-0.70, -0.60, -0.20), (0.30, -0.70, 0.60), (0, 0, 1), (26, 30), "MalinHood", "MalinHoodDark", "MalinSkin", "MalinSkinRed", 0.86, 0.88)
-    f = arm(m, "R", (-0.138, 0.006, 1.318), (-0.222, -0.010, 1.074), (-0.106, -0.214, 1.082), (0.34, -0.80, 0.52), (-0.66, -0.40, -0.50), (0.2, -0.1, 1), (44, 52), "MalinHood", "MalinHoodDark", "MalinSkin", "MalinSkinRed", 0.86, 0.88)
-    slab(m.parts[-1] if m.parts[-1].name == "HandR" else [p for p in m.parts if p.name == "HandR"][0], f @ kit._matrix((0.004, -0.028, 0.076), (0, 0, 4)), [(-0.046, 0.022, 0.007, 0, 0), (0.050, 0.022, 0.007, 0, 0)], "MalinPhone", ("MalinPhone", "MalinPhone"))
+    if not sits:
+        malin_arms(m)
     h, skull, face = head(m, neck, (4.0, 5.0, -8.0), "MalinSkin", "MalinSkinRed", "MalinLips", "MalinHair", (0.93, 0.96), 0.90, 0.0095, (0.0300, -0.0560, 2))
     face.nose((0.001, 0.002, 0.012), (0.001, 0.022, -0.024), (0.012, 0.0, -0.031), (-0.012, 0.0, -0.031), "MalinSkin", "MalinSkinRed")
     # short on one side and long on the other: she cut it herself, and stopped
@@ -169,13 +205,34 @@ def malin():
         ((-0.078, -0.058, -0.120), (-0.088, 0.004, -0.134), (-0.070, 0.068, -0.140), (-0.058, 0.058, -0.140), (-0.074, 0.002, -0.134), (-0.064, -0.056, -0.120)))][::-1],
          lambda band, side: "MalinHairGreen" if band == 0 else "MalinHair", ("MalinHairGreen", None))
     h.xform = Matrix.Identity(4)
-    m.finish(at(skull, (0.0, -0.084, 0.008)), (0, -0.16, 1.18), 1.665, "malin.glb")
+    if not sits:
+        m.finish(at(skull, (0.0, -0.084, 0.008)), (0, -0.16, 1.18), 1.665, "malin.glb")
+        return
+    # On the front of the chair, one foot under it, hands between her knees: she can be up and gone in a second.
+    by = 0.365
+    down(m, by)
+    malin_laces(seat(m, 0.80, (("L", 1.0, (0.118, -0.392, 0.498), (0.142, -0.430), 9.0), ("R", -1.0, (-0.088, -0.398, 0.480), (-0.070, -0.196), -12.0)), "MalinJeans", "MalinJeansWorn", "MalinShoe", "MalinSole", 0.93),
+                ((0.142, -0.430, 9.0, "MalinPrint"), (-0.070, -0.196, -12.0, "MalinLace")))
+    arm(m, "L", (0.138, 0.006, 0.947), (0.204, 0.000, 0.694), (0.074, -0.182, 0.622), (-0.42, -0.86, -0.16), (0.24, -0.20, 1.0), (-0.6, 0.4, 0.2), (18, 30), "MalinHood", "MalinHoodDark", "MalinSkin", "MalinSkinRed", 0.86, 0.88)
+    arm(m, "R", (-0.138, 0.006, 0.953), (-0.212, -0.012, 0.702), (-0.060, -0.182, 0.650), (0.50, -0.82, -0.14), (-0.22, -0.18, 1.0), (0.6, 0.4, 0.2), (22, 34), "MalinHood", "MalinHoodDark", "MalinSkin", "MalinSkinRed", 0.86, 0.88)
+    m.finish(at(skull, (0.0, -0.084, 0.008)) - Vector((0, 0, by)), (0, -0.16, 1.18 - by), 1.665 - by, "malin_sitting.glb")
 
 
-def kent_ove():
-    m = Person("KentOve")
+def kent_bag(bag, c):
+    """A tool bag, `c` over the floor by as much as it is lifted."""
+    for y in (-0.090, 0.066):
+        prism(bag, c + Vector((0, y * 0.55, 0.756)), c + Vector((0, y, 0.560)), (0.0075, 0.0060), (0.0085, 0.0060), "KentBag", n=4)
+    prism(bag, c + Vector((0, -0.054, 0.757)), c + Vector((0, 0.040, 0.757)), (0.010, 0.010), (0.010, 0.010), "KentBag", n=5, side=(1, 0, 0), extend=(0.004, 0.004), caps=("KentBag", "KentBag"))
+    loft(bag, [[c + Vector((x * w, y * d - 0.010, z)) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for z, w, d in ((0.330, 0.072, 0.180), (0.352, 0.080, 0.192), (0.500, 0.074, 0.186), (0.566, 0.030, 0.176))], "KentBag", ("KentBag", "KentBag"))
+    slab(bag, Matrix.Translation(c + Vector((-0.076, -0.010, 0.500))) @ kit._matrix((0, 0, 0), (0, 14, 0)), [(-0.022, 0.004, 0.022, 0, 0), (0.022, 0.004, 0.022, 0, 0)], "KentSteel", ("KentSteel", "KentSteel"))
+    prism(bag, c + Vector((0.010, -0.110, 0.540)), c + Vector((0.016, -0.140, 0.622)), (0.011, 0.011), (0.013, 0.013), "KentYellow", n=6, caps=(None, "KentYellow"))
+
+
+def kent_ove(sits=False):
+    m = Person("KentOveSitting" if sits else "KentOve")
     s = 1.04
-    legs(m, s, (("L", 1.0, 0.124, 0.004, 12.0), ("R", -1.0, -0.126, -0.006, -10.0)), 1.12, "KentTrousers", "KentTrousers", "KentShoe", "KentSole", 1.08)
+    if not sits:
+        legs(m, s, (("L", 1.0, 0.124, 0.004, 12.0), ("R", -1.0, -0.126, -0.006, -10.0)), 1.12, "KentTrousers", "KentTrousers", "KentShoe", "KentSole", 1.08)
     torso = m.piece("Torso", (0.0, 0.006, 0.965))
     rows = [
         (0.850, (0.108, 0.178, (0.196, -0.128), (0.226, 0.002), (0.188, 0.126), 0.092, 0.158), 0.000, 0.0),
@@ -205,17 +262,11 @@ def kent_ove():
     wool = [ring(outline(0.052, 0.088, (0.082, -0.062), (0.098, 0.004), (0.086, 0.076), 0.050, 0.094), 1.462 + z, grow=g, shift=(0, -0.010), tilt=0.12) for z, g in ((0.0, 0.92), (0.018, 1.06), (0.042, 1.04), (0.056, 0.88))]
     loft(torso, wool, "KentMuffler", ("KentMuffler", "KentMuffler"))
     slab(torso, kit._matrix((0.046, -0.142, 1.372), (-12, 0, 5)), [(-0.118, 0.034, 0.009, 0.008, 0.0), (0.0, 0.031, 0.011, 0, 0), (0.095, 0.026, 0.013, -0.006, 0.016)], "KentMuffler", ("KentMuffler", "KentMuffler"))
-    arm(m, "L", (0.188, 0.010, 1.412), (0.290, 0.044, 1.142), (0.258, -0.066, 0.908), (-0.10, -0.22, -1.0), (1.0, -0.2, -0.1), (0, -1, 0), (22, 30), "KentJacket", "KentJacketDark", "KentSkin", "KentSkinRed", 1.16, 1.14)
-    arm(m, "R", (-0.188, 0.010, 1.408), (-0.276, 0.040, 1.130), (-0.276, -0.012, 0.866), (0.02, -0.06, -1.0), (-1.0, -0.1, 0.0), (0, -1, 0), (62, 80), "KentJacket", "KentJacketDark", "KentSkin", "KentSkinRed", 1.16, 1.14)
-    # the bag hangs in his right hand, and goes with it
-    bag = [p for p in m.parts if p.name == "HandR"][0]
-    c = Vector((-0.282, -0.012, 0.0))
-    for y in (-0.090, 0.066):
-        prism(bag, c + Vector((0, y * 0.55, 0.756)), c + Vector((0, y, 0.560)), (0.0075, 0.0060), (0.0085, 0.0060), "KentBag", n=4)
-    prism(bag, c + Vector((0, -0.054, 0.757)), c + Vector((0, 0.040, 0.757)), (0.010, 0.010), (0.010, 0.010), "KentBag", n=5, side=(1, 0, 0), extend=(0.004, 0.004), caps=("KentBag", "KentBag"))
-    loft(bag, [[c + Vector((x * w, y * d - 0.010, z)) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for z, w, d in ((0.330, 0.072, 0.180), (0.352, 0.080, 0.192), (0.500, 0.074, 0.186), (0.566, 0.030, 0.176))], "KentBag", ("KentBag", "KentBag"))
-    slab(bag, Matrix.Translation(c + Vector((-0.076, -0.010, 0.500))) @ kit._matrix((0, 0, 0), (0, 14, 0)), [(-0.022, 0.004, 0.022, 0, 0), (0.022, 0.004, 0.022, 0, 0)], "KentSteel", ("KentSteel", "KentSteel"))
-    prism(bag, c + Vector((0.010, -0.110, 0.540)), c + Vector((0.016, -0.140, 0.622)), (0.011, 0.011), (0.013, 0.013), "KentYellow", n=6, caps=(None, "KentYellow"))
+    if not sits:
+        arm(m, "L", (0.188, 0.010, 1.412), (0.290, 0.044, 1.142), (0.258, -0.066, 0.908), (-0.10, -0.22, -1.0), (1.0, -0.2, -0.1), (0, -1, 0), (22, 30), "KentJacket", "KentJacketDark", "KentSkin", "KentSkinRed", 1.16, 1.14)
+        arm(m, "R", (-0.188, 0.010, 1.408), (-0.276, 0.040, 1.130), (-0.276, -0.012, 0.866), (0.02, -0.06, -1.0), (-1.0, -0.1, 0.0), (0, -1, 0), (62, 80), "KentJacket", "KentJacketDark", "KentSkin", "KentSkinRed", 1.16, 1.14)
+        # the bag hangs in his right hand, and goes with it
+        kent_bag([p for p in m.parts if p.name == "HandR"][0], Vector((-0.282, -0.012, 0.0)))
     h, skull, face = head(m, neck, (3.0, -2.0, 4.0), "KentSkin", "KentSkinRed", "KentLips", "KentHair", (1.08, 1.04), 1.10, 0.0070, (0.0400, -0.0640, 0))
     face.nose((0.001, 0.003, 0.014), (0.001, 0.034, -0.026), (0.021, 0.0, -0.036), (-0.020, 0.0, -0.036), "KentSkin", "KentSkinRed")
     # moustache, clipped straight
@@ -235,13 +286,24 @@ def kent_ove():
         chip(h, kit._matrix((sx * 0.033, -0.107, 0.086), (-14, 0, 0)), 0.038, 0.018, 0.0052, "KentJacketDark")
         prism(h, (sx * 0.056, -0.102, 0.090), (sx * 0.094, 0.010, 0.082), (0.0028, 0.0028), (0.0028, 0.0028), "KentSteel", n=3)
     h.xform = Matrix.Identity(4)
-    m.finish(at(skull, (0.0, -0.090, 0.008)), (0, -0.22, 1.24), 1.790, "kent_ove.glb")
+    if not sits:
+        m.finish(at(skull, (0.0, -0.090, 0.008)), (0, -0.22, 1.24), 1.790, "kent_ove.glb")
+        return
+    # All the way back in the chair, both feet on the floor and a hand on each knee, as in a waiting room.
+    by = 0.400
+    down(m, by)
+    low = seat(m, 1.12, (("L", 1.0, (0.186, -0.408, 0.520), (0.204, -0.418), 13.0), ("R", -1.0, (-0.172, -0.404, 0.520), (-0.184, -0.396), -10.0)), "KentTrousers", "KentTrousers", "KentShoe", "KentSole", 1.08)
+    kent_bag(low, Vector((-0.412, -0.150, -0.330)))
+    arm(m, "L", (0.188, 0.010, 1.012), (0.282, -0.050, 0.746), (0.192, -0.276, 0.662), (-0.14, -0.96, -0.26), (0.12, -0.26, 0.96), (-1, 0, 0), (20, 34), "KentJacket", "KentJacketDark", "KentSkin", "KentSkinRed", 1.16, 1.14)
+    arm(m, "R", (-0.188, 0.010, 1.008), (-0.276, -0.036, 0.738), (-0.176, -0.262, 0.664), (0.20, -0.94, -0.28), (-0.12, -0.28, 0.95), (1, 0, 0), (26, 38), "KentJacket", "KentJacketDark", "KentSkin", "KentSkinRed", 1.16, 1.14)
+    m.finish(at(skull, (0.0, -0.090, 0.008)) - Vector((0, 0, by)), (0, -0.22, 1.24 - by), 1.790 - by, "kent_ove_sitting.glb")
 
 
-def dragan():
-    m = Person("Dragan")
+def dragan(sits=False):
+    m = Person("DraganSitting" if sits else "Dragan")
     s = 1.05
-    legs(m, s, (("L", 1.0, 0.098, -0.030, 13.0), ("R", -1.0, -0.106, 0.010, -7.0)), 0.96, "DraganTrousers", "DraganTrousers", "DraganShoe", "DraganShoe", 1.04)
+    if not sits:
+        legs(m, s, (("L", 1.0, 0.098, -0.030, 13.0), ("R", -1.0, -0.106, 0.010, -7.0)), 0.96, "DraganTrousers", "DraganTrousers", "DraganShoe", "DraganShoe", 1.04)
     torso = m.piece("Torso", (0.0, 0.006, 0.975))
     rows = [
         (0.915, (0.086, 0.136, (0.158, -0.098), (0.188, 0.002), (0.160, 0.110), 0.078, 0.140), 0.000, 0.0),
@@ -266,11 +328,12 @@ def dragan():
     chip(torso, kit._matrix((-0.162, -0.100, 1.004), (-4, 0, -36)), 0.092, 0.070, 0.008, "DraganLeatherDark")
     neck = Vector((0.0, -0.034, 1.556))
     prism(torso, (0, -0.010, 1.466), neck + Vector((0, -0.004, 0.030)), (0.055, 0.054), (0.051, 0.053), "DraganSkin")
-    f = arm(m, "L", (0.176, 0.010, 1.424), (0.256, -0.002, 1.150), (0.090, -0.206, 1.140), (-0.98, -0.20, 0.10), (0.16, -1.0, 0.10), (0, 0, 1), (14, 20), "DraganLeather", "DraganLeatherDark", "DraganSkin", "DraganSkinRed", 1.04, 1.06)
-    folder = [p for p in m.parts if p.name == "HandL"][0]
-    slab(folder, kit._matrix((0.004, -0.182, 1.170), (0, -5, 2)), [(-0.156, 0.112, 0.006, 0, 0), (0.156, 0.112, 0.006, 0, 0)], "DraganFolder", ("DraganFolder", "DraganFolder"))
-    slab(folder, kit._matrix((-0.004, -0.180, 1.188), (0, -3, 2)), [(-0.150, 0.104, 0.003, 0, 0), (0.150, 0.104, 0.003, 0, 0)], "DraganPaper", ("DraganPaper", "DraganPaper"))
-    arm(m, "R", (-0.176, 0.010, 1.420), (-0.250, 0.052, 1.156), (-0.226, -0.044, 0.918), (0.06, -0.24, -1.0), (-1.0, -0.2, 0.0), (0, -1, 0), (24, 34), "DraganLeather", "DraganLeatherDark", "DraganSkin", "DraganSkinRed", 1.04, 1.06)
+    if not sits:
+        arm(m, "L", (0.176, 0.010, 1.424), (0.256, -0.002, 1.150), (0.090, -0.206, 1.140), (-0.98, -0.20, 0.10), (0.16, -1.0, 0.10), (0, 0, 1), (14, 20), "DraganLeather", "DraganLeatherDark", "DraganSkin", "DraganSkinRed", 1.04, 1.06)
+        folder = [p for p in m.parts if p.name == "HandL"][0]
+        slab(folder, kit._matrix((0.004, -0.182, 1.170), (0, -5, 2)), [(-0.156, 0.112, 0.006, 0, 0), (0.156, 0.112, 0.006, 0, 0)], "DraganFolder", ("DraganFolder", "DraganFolder"))
+        slab(folder, kit._matrix((-0.004, -0.180, 1.188), (0, -3, 2)), [(-0.150, 0.104, 0.003, 0, 0), (0.150, 0.104, 0.003, 0, 0)], "DraganPaper", ("DraganPaper", "DraganPaper"))
+        arm(m, "R", (-0.176, 0.010, 1.420), (-0.250, 0.052, 1.156), (-0.226, -0.044, 0.918), (0.06, -0.24, -1.0), (-1.0, -0.2, 0.0), (0, -1, 0), (24, 34), "DraganLeather", "DraganLeatherDark", "DraganSkin", "DraganSkinRed", 1.04, 1.06)
     h, skull, face = head(m, neck, (0.0, 2.0, 3.0), "DraganSkin", "DraganSkinRed", "DraganLips", "DraganHair", (1.0, 1.02), 1.06, 0.0080, (0.0360, -0.0600, 1))
     face.nose((0.001, 0.005, 0.018), (0.001, 0.036, -0.022), (0.016, 0.0, -0.034), (-0.016, 0.0, -0.034), "DraganSkin", "DraganSkinRed")
     # he shaved this morning, and it is evening
@@ -283,13 +346,23 @@ def dragan():
     cap_of_hair(h, cut, (0.072, 0.074, 0.058, 0.004, -0.040, -0.062, -0.062, -0.038, 0.008, 0.060),
                 [ring(cut, 0.090, grow=1.03, shift=(0, 0.004), tilt=0.02), ring(cut, 0.122, grow=0.74, shift=(0.006, 0.008), tilt=0.04)],
                 lambda band, side: "DraganHairGrey" if band == 0 and side in (3, 7) else "DraganHair", "DraganHair")
-    m.finish(at(skull, (0.0, -0.088, 0.008)), (0, -0.20, 1.26), 1.785, "dragan.glb")
+    if not sits:
+        m.finish(at(skull, (0.0, -0.088, 0.008)), (0, -0.20, 1.26), 1.785, "dragan.glb")
+        return
+    # Straight in the back and not leaning on it: he has sat in front of offices before.
+    by = 0.398
+    down(m, by)
+    seat(m, 0.96, (("L", 1.0, (0.122, -0.412, 0.520), (0.126, -0.400), 7.0), ("R", -1.0, (-0.126, -0.408, 0.520), (-0.134, -0.420), -9.0)), "DraganTrousers", "DraganTrousers", "DraganShoe", "DraganShoe", 1.04)
+    arm(m, "L", (0.176, 0.010, 1.026), (0.258, 0.004, 0.752), (0.118, -0.204, 0.660), (-0.34, -0.92, -0.18), (0.20, -0.20, 0.96), (-0.8, 0.3, 0.2), (18, 28), "DraganLeather", "DraganLeatherDark", "DraganSkin", "DraganSkinRed", 1.04, 1.06)
+    arm(m, "R", (-0.176, 0.010, 1.022), (-0.254, 0.006, 0.748), (-0.134, -0.212, 0.656), (0.28, -0.94, -0.20), (-0.18, -0.20, 0.96), (0.8, 0.3, 0.2), (20, 30), "DraganLeather", "DraganLeatherDark", "DraganSkin", "DraganSkinRed", 1.04, 1.06)
+    m.finish(at(skull, (0.0, -0.088, 0.008)) - Vector((0, 0, by)), (0, -0.20, 1.26 - by), 1.785 - by, "dragan_sitting.glb")
 
 
-def marita():
-    m = Person("Marita")
+def marita(sits=False):
+    m = Person("MaritaSitting" if sits else "Marita")
     s = 0.965
-    legs(m, s, (("L", 1.0, 0.088, -0.034, 8.0), ("R", -1.0, -0.104, 0.022, -20.0)), 0.97, "MaritaTrousers", "MaritaTrousers", "MaritaShoe", "MaritaSole", 0.92)
+    if not sits:
+        legs(m, s, (("L", 1.0, 0.088, -0.034, 8.0), ("R", -1.0, -0.104, 0.022, -20.0)), 0.97, "MaritaTrousers", "MaritaTrousers", "MaritaShoe", "MaritaSole", 0.92)
     torso = m.piece("Torso", (0.0, 0.006, 0.895))
     rows = [
         (0.806, (0.096, 0.146, (0.166, -0.110), (0.192, 0.002), (0.162, 0.118), 0.086, 0.152), 0.000, 0.02),
@@ -321,9 +394,10 @@ def marita():
     slab(torso, Matrix.Translation(hang + Vector((-0.012, -0.006, -0.042))) @ kit._matrix((0, 0, 0), (-4, -16, 10)), [(-0.036, 0.005, 0.002, 0, 0), (0.010, 0.005, 0.002, 0, 0), (0.014, 0.011, 0.003, 0, 0), (0.030, 0.011, 0.003, 0, 0)], "MaritaSteel", ("MaritaSteel", "MaritaSteel"))
     neck = Vector((0.0, -0.038, 1.410))
     prism(torso, (0, -0.012, 1.326), neck + Vector((0, -0.004, 0.030)), (0.048, 0.047), (0.045, 0.046), "MaritaSkin")
-    arm(m, "L", (0.146, 0.008, 1.284), (0.232, 0.030, 1.050), (0.206, -0.076, 0.838), (-0.06, -0.26, -1.0), (1.0, -0.2, -0.1), (0, -1, 0), (22, 32), "MaritaBlouse", "MaritaBlouseDark", "MaritaSkin", "MaritaSkinRed", 0.92, 0.92)
-    # the other one is on her hip: she has a yard to run
-    arm(m, "R", (-0.146, 0.008, 1.286), (-0.322, 0.066, 1.098), (-0.216, -0.040, 0.944), (0.50, -0.66, -0.52), (-0.80, -0.50, 0.10), (0.1, 0.4, 0.9), (20, 28), "MaritaBlouse", "MaritaBlouseDark", "MaritaSkin", "MaritaSkinRed", 0.92, 0.92)
+    if not sits:
+        arm(m, "L", (0.146, 0.008, 1.284), (0.232, 0.030, 1.050), (0.206, -0.076, 0.838), (-0.06, -0.26, -1.0), (1.0, -0.2, -0.1), (0, -1, 0), (22, 32), "MaritaBlouse", "MaritaBlouseDark", "MaritaSkin", "MaritaSkinRed", 0.92, 0.92)
+        # the other one is on her hip: she has a yard to run
+        arm(m, "R", (-0.146, 0.008, 1.286), (-0.322, 0.066, 1.098), (-0.216, -0.040, 0.944), (0.50, -0.66, -0.52), (-0.80, -0.50, 0.10), (0.1, 0.4, 0.9), (20, 28), "MaritaBlouse", "MaritaBlouseDark", "MaritaSkin", "MaritaSkinRed", 0.92, 0.92)
     h, skull, face = head(m, neck, (-2.0, -3.0, -6.0), "MaritaSkin", "MaritaSkinRed", "MaritaLips", "MaritaHair", (0.97, 0.98), 0.98, 0.0078, (0.0350, -0.0580, -2))
     face.nose((0.001, 0.003, 0.016), (0.001, 0.027, -0.022), (0.014, 0.0, -0.031), (-0.014, 0.0, -0.031), "MaritaSkin", "MaritaSkinRed")
     for sx in (1, -1):
@@ -337,13 +411,23 @@ def marita():
     h.xform = skull
     prism(h, (0.082, -0.062, 0.012), (0.093, 0.050, 0.020), (0.0042, 0.0042), (0.0042, 0.0042), "MaritaPen", n=6, caps=("MaritaSteel", "MaritaPen"))
     h.xform = Matrix.Identity(4)
-    m.finish(at(skull, (0.0, -0.084, 0.008)), (0, -0.18, 1.14), 1.630, "marita.glb")
+    if not sits:
+        m.finish(at(skull, (0.0, -0.084, 0.008)), (0, -0.18, 1.14), 1.630, "marita.glb")
+        return
+    # Her feet crossed, and her hands folded in her lap for as long as she can keep them there.
+    by = 0.338
+    down(m, by)
+    seat(m, 0.97, (("L", 1.0, (0.098, -0.392, 0.504), (0.040, -0.392), -14.0), ("R", -1.0, (-0.104, -0.388, 0.504), (-0.060, -0.330), 10.0)), "MaritaTrousers", "MaritaTrousers", "MaritaShoe", "MaritaSole", 0.92)
+    arm(m, "L", (0.146, 0.008, 0.946), (0.224, -0.012, 0.709), (0.082, -0.190, 0.654), (-0.66, -0.74, -0.06), (0.16, -0.24, 0.96), (-0.6, 0.5, 0.3), (22, 32), "MaritaBlouse", "MaritaBlouseDark", "MaritaSkin", "MaritaSkinRed", 0.92, 0.92)
+    arm(m, "R", (-0.146, 0.008, 0.948), (-0.228, -0.004, 0.712), (-0.076, -0.184, 0.678), (0.70, -0.70, -0.08), (-0.14, -0.22, 0.97), (0.6, 0.5, 0.3), (24, 34), "MaritaBlouse", "MaritaBlouseDark", "MaritaSkin", "MaritaSkinRed", 0.92, 0.92)
+    m.finish(at(skull, (0.0, -0.084, 0.008)) - Vector((0, 0, by)), (0, -0.18, 1.14 - by), 1.630 - by, "marita_sitting.glb")
 
 
 make_people_2.PEOPLE = COLOURS
 make_people_2.write_materials()
-malin()
-kent_ove()
-dragan()
-marita()
+for on_a_chair in (False, True):
+    malin(on_a_chair)
+    kent_ove(on_a_chair)
+    dragan(on_a_chair)
+    marita(on_a_chair)
 print("APPLICANTS_OK")

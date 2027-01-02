@@ -99,6 +99,7 @@ var _jobs_done: Array = [false, false, false]
 var _flags: Array[Node3D] = []
 var _reached: int = 0
 var _marks: Node3D
+var _paper_is_up: bool = false       ## a paper is held up before the eyes
 var _sheets: Array[Sheet] = []
 var _job_words: Dictionary = {}
 var _online_done: Array = [false, false, false, false]
@@ -177,6 +178,8 @@ var _is_waiting: bool = false      ## for the saved game, which another program 
 var _save_told_at: float = 0.0     ## he is not told again before this
 var _save_told: int = 0            ## how often he has been told
 var _save_trouble: String = ""     ## what he was told, until it works
+var _saved_as: String = ""         ## the game as it was when it was read, begun or last saved. What is the same has nothing to save
+var _is_gone: bool = false         ## the player has decided to leave, whatever could not be saved
 var _has_save: bool = false      ## there was one when the game started
 var _day_busy: bool = false
 var _lifting: bool = false       ## the server is on its way up, or the shelf is held to the wall
@@ -258,8 +261,10 @@ var _pc: PcSeat
 var _mail: MailRound
 var _work: ServerWork
 var _room: GarageRoom
+var _roof_garage: RoofGarage
 var _evenings: Evenings
 var _in_the_night: NightPlay
+var _phone_night: PhoneNightPlay
 var _traces: TraceRoom
 var _places: Places
 var _errands: ErrandPlay
@@ -275,6 +280,10 @@ func _ready() -> void:
 	var load_trouble: String = _load_saved()
 	if SaveFileScript.is_unread(save_path):
 		load_trouble = await _wait_for_the_save()
+	if load_trouble != "" and not _has_save:
+		_send_back.call_deferred()
+		return
+	_saved_as = JSON.stringify(_host.to_save())
 	_talk = Talk.new(self)
 	_steps = StepView.new(self)
 	_list = ClipboardView.new(self)
@@ -284,8 +293,10 @@ func _ready() -> void:
 	_mail = MailRound.new(self)
 	_work = ServerWork.new(self)
 	_room = GarageRoom.new(self)
+	_roof_garage = RoofGarage.new(self)
 	_evenings = Evenings.new(self)
 	_in_the_night = NightPlay.new(self)
+	_phone_night = PhoneNightPlay.new(self)
 	_traces = TraceRoom.new(self)
 	_rng.randomize()
 	_hand_font = PaperTheme.spaced_hand(true, 9)
@@ -422,6 +433,8 @@ func _ready() -> void:
 		if GameSettings.is_new:
 			_try_first_level()
 	_places.open_there()
+	# From here on the window asks before it closes: see _notification().
+	get_tree().auto_accept_quit = false
 
 
 static func _read_data(path: String) -> Dictionary:
@@ -435,23 +448,38 @@ static func _read_data(path: String) -> Dictionary:
 ## Take up the saved game, if there is one. Returns a sentence for the player when the
 ## save could not be used, otherwise "".
 func _load_saved() -> String:
-	var saved: Dictionary = SaveFileScript.read(save_path, func(one: Dictionary) -> bool: return _host.load_save(one))
+	var saved: Dictionary = SaveFileScript.read(save_path, func(one: Dictionary) -> bool: return _host.load_save(one), true)
+	var trouble: String = str(SaveFileScript.last_error)
 	_has_save = not saved.is_empty()
-	return str(SaveFileScript.last_error)
+	Playthroughs.taken_up(save_path, saved)
+	return trouble
+
+
+## There is a save, and nothing in it can be played. No new game is begun in its place, and no file is moved: the start screen says what it is.
+func _send_back() -> void:
+	_stand_still()
+	Playthroughs.refuse(save_path)
+	SceneChange.go(self, SceneChange.START)
+
+
+## Nothing in the room moves or listens. Returns what has to be woken again.
+func _stand_still() -> Array[Node]:
+	_is_waiting = true
+	set_process(false)
+	set_process_input(false)
+	set_process_unhandled_input(false)
+	var out: Array[Node] = get_children().filter(func(node: Node) -> bool: return node.name != "Ui" and node.process_mode == Node.PROCESS_MODE_INHERIT)
+	for node: Node in out:
+		node.process_mode = Node.PROCESS_MODE_DISABLED
+	return out
 
 
 ## Another program holds the saved game. A sheet lies over everything until it can be read, and no game is begun behind it: all that is in
 ## the room stands still, and without a game nothing can be saved. Returns what _load_saved() says in the end.
 func _wait_for_the_save() -> String:
-	_is_waiting = true
 	GameSettings.load_settings()
 	GameSettings.apply_audio_and_window()
-	set_process(false)
-	set_process_input(false)
-	set_process_unhandled_input(false)
-	var stands_still: Array[Node] = get_children().filter(func(node: Node) -> bool: return node.name != "Ui" and node.process_mode == Node.PROCESS_MODE_INHERIT)
-	for node: Node in stands_still:
-		node.process_mode = Node.PROCESS_MODE_DISABLED
+	var stands_still: Array[Node] = _stand_still()
 	var dark := ColorRect.new()
 	dark.color = Evenings.DARK
 	dark.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -483,14 +511,19 @@ func _wait_for_the_save() -> String:
 
 ## Write the game to disk. `told` shows a line, for when the player asked for it.
 func _save(told: bool = false) -> void:
-	var ok: bool = SaveFileScript.write(_host.to_save(), save_path)
+	var save: Dictionary = _host.to_save()
+	var ok: bool = SaveFileScript.write(save, save_path)
+	if ok:
+		Playthroughs.saved(save_path, save)
+		_saved_as = JSON.stringify(save)
 	var clock: Dictionary = Time.get_time_dict_from_system()
 	# In the small hours the calendar is on the next page, though the day at work is not over.
-	var at_night: bool = str((_state["firm"].get("night", {}) as Dictionary).get("state", "")) == "on"
+	var at_night: bool = str((_state["firm"].get("night", {}) as Dictionary).get("state", "")) == "on" or GuidePhone.is_night(_state) and int(_state["firm"]["clock"]) >= 24 * 60
 	var text: String = "Last saved at %02d:%02d. In the game it's %s." % [int(clock["hour"]), int(clock["minute"]), str(GameDate.of(int(_state["firm"]["day"]) + int(at_night))["text"])]
 	if not ok:
 		text = str(SaveFileScript.last_error)
 	_pause.set_saved_text(text)
+	_pause.set_others(text if SaveFileScript.is_others(save_path) else "")
 	# While it goes on failing he is told now and then, and once when it works again.
 	if ok:
 		if told or _save_trouble != "":
@@ -502,7 +535,7 @@ func _save(told: bool = false) -> void:
 			_save_told = 0
 	elif told or _now() >= _save_told_at:
 		if not _pause.is_open:  # there it stands under the button
-			_hud.keep(text)
+			_hud.keep(text + (" Press Esc and choose what to do with yours." if SaveFileScript.is_others(save_path) else ""))
 		_save_trouble = text
 		_save_told_at = _now() + SAVE_TOLD[mini(_save_told, SAVE_TOLD.size() - 1)]
 		_save_told += 1
@@ -601,6 +634,7 @@ func _on_state(state: Dictionary) -> void:
 	var devices: Dictionary = state["devices"]
 	var firm: Dictionary = state["firm"]
 	_room._show_what_is_there(before.is_empty())
+	_roof_garage.show()
 	for device_id: String in devices:
 		var view: DeviceView = _devices.get(device_id)
 		if view == null:
@@ -610,7 +644,7 @@ func _on_state(state: Dictionary) -> void:
 			if not view.has_port(port_name):
 				continue
 			var link: bool = ports[port_name]["link"]
-			view.set_link(port_name, bool(ports[port_name].get("lit", link)))
+			view.show_port(port_name, ports[port_name])
 			if link and not _port_state(before, device_id, port_name).get("link", false):
 				_sounds.play_at("switch_relay", view.mouth(port_name).origin, -6.0)
 		if _monitors.has(device_id) and str(devices[device_id].get("site", Places.GARAGE)) == Places.GARAGE:
@@ -634,6 +668,7 @@ func _on_state(state: Dictionary) -> void:
 	_night.show_state(firm["night"], _day_busy)
 	_places.on_state(before)
 	_errands.on_state()
+	_phone_night.on_state()
 	_zeb.on_state()
 	# His reaction waits until the host has finished the command that caused this.
 	_last_change_at = _now()
@@ -648,10 +683,10 @@ func _router_features() -> Dictionary:
 	var box: Dictionary = _state["devices"][_router_at]
 	if str(box.get("site", Places.GARAGE)) != Places.GARAGE:
 		return {"dhcp": true, "outside": true, "second": str((((firm["lines"] as Dictionary).get(str(box["site"]), {}) as Dictionary).get("extra", {}) as Dictionary).get("state", "")) == "active",
-				"nets": str(box.get("model", "")) == "r8", "lending": str(box["site"]) == SchoolDay.SITE,
+				"nets": str(box.get("model", "")) == "r8", "routes": Routes.room_for(str(box.get("model", ""))), "lending": str(box["site"]) == SchoolDay.SITE,
 				"log": false, "called": _places.errands.called(_router_at)}
 	return {"dhcp": bool(firm["first"][0]), "outside": str(firm["visit"]["state"]) == "gone",
-			"second": str(firm["fibre"]["extra"]["state"]) == "active", "nets": str(box.get("model", "")) == "r8", "log": _places.errands.has_log()}
+			"second": str(firm["fibre"]["extra"]["state"]) == "active", "nets": str(box.get("model", "")) == "r8", "routes": Routes.room_for(str(box.get("model", ""))), "log": _places.errands.has_log()}
 
 
 ## Say what moved in the cash book since the last look.
@@ -695,6 +730,8 @@ func _firm() -> Dictionary:
 
 func _port_label(port_id: String) -> String:
 	var parts: PackedStringArray = port_id.split("/")
+	if parts[0] in [Roofs.OURS, Roofs.THEIRS]:
+		return RoofThings.say("power_box")  # the antenna is on the roof, and this is what one has in front of one
 	if _places.play() != null and _places.play().owns(parts[0]):
 		return _places.play().port_label(port_id)
 	var device_name: String = DeviceNames.in_text(str(_state["devices"][parts[0]]["name"]))
@@ -715,6 +752,10 @@ func _port_label(port_id: String) -> String:
 # Looking and clicking
 
 func _process(delta: float) -> void:
+	if _save_again_at > 0.0 and _now() >= _save_again_at and _save_trouble == "" and not _is_unsaved():
+		# Something was done, and all is as it was. A window that only stands there never writes.
+		_save_again_at = -1.0
+		_unsaved_since = -1.0
 	if _save_again_at > 0.0 and _now() >= _save_again_at and _can_save_now():
 		# One try at each name. Waiting for the other program here would stop the picture for seconds.
 		SaveFileScript.patience = SaveFileScript.QUICK
@@ -723,9 +764,12 @@ func _process(delta: float) -> void:
 	_hud.kept_waits = _on_phone or _first_look.is_open or (_day_card.visible and _day_card.modulate.a > 0.3)
 	_talk._friend_process()
 	_places.process(delta)
-	_player.holding = _held != null or _puck_held
+	_player.holding = _held != null or _puck_held or _places.is_holding()
 	_hands._hold(delta)
 	if _mode != Mode.WALK or _open_sheet != null or _day_busy:
+		return
+	if _places.play() != null and _places.play().is_at_a_sight():
+		_hud.set_dot(false)
 		return
 	# Whatever hid it on the way here, such as a map that was put away behind the black card: who walks has a dot.
 	_hud.set_dot(true)
@@ -735,6 +779,15 @@ func _process(delta: float) -> void:
 		_hud.set_prompt("", false, "")
 		return
 	_in_the_night._tell_what_stops()
+	var paper: Array = _places.paper_prompt()
+	if _paper_is_up == paper.is_empty():
+		_paper_is_up = not paper.is_empty()
+		_steps._refresh_guide()          # no yellow tag hangs in front of what is read
+	if not paper.is_empty():
+		_hud.set_dot(false)
+		_hud.low_prompt()
+		_hud.set_prompt(paper[0], paper[1], paper[2])
+		return
 	var target: Interactable = _look_target()
 	var tag: Dictionary = _look_at_tag(target)
 	if not tag.is_empty():
@@ -1161,7 +1214,7 @@ func _prompt_for(target: Interactable) -> Array:
 	var free_hands: String = ""
 	if _carry != null:
 		free_hands = "Put the %s down first. Right click puts it back by the door." % ("server" if _carry_item in ["t140", "g240"] else "box")
-	elif _held != null:
+	elif _held != null and not _gives_it_to(target):
 		free_hands = "Put the cable away first. Right click."
 		if target.kind in ["router", "router5", "switch"]:
 			free_hands = AT_A_SOCKET
@@ -1177,6 +1230,9 @@ func _prompt_for(target: Interactable) -> Array:
 		var dark: String = _in_the_night._dark_device(target)
 		if dark != "":
 			return [_night.dark_text(str(_state["devices"][dark]["name"])), free_hands == "", free_hands]
+	var letter: Array = _places.spring.prompt_for(target, free_hands) + _places.price.prompt_for(target, free_hands) + _places.race.prompt_for(target, free_hands)
+	if not letter.is_empty():
+		return letter
 	var call: Array = _zeb.prompt_for(target, free_hands)
 	if not call.is_empty():
 		return call
@@ -1250,7 +1306,9 @@ func _prompt_for(target: Interactable) -> Array:
 
 
 func _input(event: InputEvent) -> void:
-	if _day_busy and not ((_bed != null or _errands.is_calling) and _open_sheet != null):
+	if _phone_night != null and _phone_night.is_on():
+		return  # in bed and in the street everything is taken there, and the pause menu takes its own
+	if _day_busy and _open_sheet != _pause and not ((_bed != null or _errands.is_calling) and _open_sheet != null):
 		# Between two evenings nothing is in reach, but in bed the pause menu is, and so is a telephone that rings at ten.
 		if event is InputEventKey or event is InputEventMouseButton:
 			if event.is_pressed() and not event.is_echo():
@@ -1299,7 +1357,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_hands._put_box_back()
 		elif _puck_held:
 			_hands._put_puck_back()
-		elif _places.play() != null and _places.play().put_back():
+		elif _places.put_back():
 			return
 		else:
 			_pause.set_has_drawing(_places.play() != null and _places.play().has_drawing())
@@ -1309,9 +1367,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	if key != null and key.pressed and not key.echo and _places.play() != null and _places.play().key(key.keycode):
 		get_viewport().set_input_as_handled()
 		return
+	var motion := event as InputEventMouseMotion
+	if motion != null and _places.play() != null and Pointer.is_held():
+		_places.play().moved(motion.relative)
 	var button := event as InputEventMouseButton
 	if button == null:
 		return
+	if button.button_index == MOUSE_BUTTON_LEFT and not button.pressed and _places.play() != null:
+		_places.play().button_up()
 	if button.button_index == MOUSE_BUTTON_RIGHT and not button.pressed:
 		# Held down it is for looking closer, and then nothing is put away.
 		var is_tap: bool = _now() - _right_down_at < Player.TAP
@@ -1320,8 +1383,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			_hands._put_cable_away()
 		elif is_tap and _puck_held:
 			_hands._put_puck_back()
-		elif is_tap and _places.play() != null:
-			_places.play().put_back()
+		elif is_tap:
+			_places.put_back()
 		return
 	if not button.pressed:
 		return
@@ -1335,7 +1398,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif button.button_index == MOUSE_BUTTON_LEFT:
 		if _player.is_stepping():
 			return  # he is on his way there already
-		if _places.play() != null and _places.play().click():
+		if _places.click():
 			return
 		var target: Interactable = _look_target()
 		var tag: Dictionary = _look_at_tag(target)
@@ -1432,6 +1495,11 @@ func _is_by_something_known() -> bool:
 	return false
 
 
+## The cable in the hand is Barbro's to have, and she is clicked with it still there.
+func _gives_it_to(target: Interactable) -> bool:
+	return _held != null and _guide_step == "last_give" and target.kind == "person" and target.target == WalkIn.WHO
+
+
 func _use(target: Interactable) -> void:
 	if _carry != null:
 		if target.kind == "place" and target.target == Hosting.SECOND:
@@ -1457,7 +1525,9 @@ func _use(target: Interactable) -> void:
 	if target.kind == "port":
 		_hands._click_port(target.target)
 		return
-	if _held != null:
+	if _gives_it_to(target):
+		_hands._give_cable_away()
+	elif _held != null:
 		_hud.nudge_prompt()
 		return
 	if _night.is_on():
@@ -1469,7 +1539,7 @@ func _use(target: Interactable) -> void:
 			_host.submit(NightLookCommand.new(dark))
 			_hud.say(_night.dark_text(str(_state["devices"][dark]["name"])) + ".", 4.0)
 			return
-	if _zeb.use(target) or _errands.use(target):
+	if _places.spring.use(target) or _places.price.use(target) or _places.race.use(target) or _zeb.use(target) or _errands.use(target):
 		return
 	if _places.play().use(target) if _places.play() != null else _places.outing.use(target):
 		return
@@ -1532,20 +1602,90 @@ func _old_router_can_go() -> bool:
 
 
 func _quit() -> void:
-	_before_quit()
-	get_tree().quit()
+	_leave(get_tree().quit)
+
+
+func _to_the_start_screen() -> void:
+	_leave(func() -> void: SceneChange.go(self, SceneChange.START))
+
+
+## Save, and then go. When it cannot be saved the player is asked first.
+func _leave(go: Callable) -> void:
+	if _before_quit():
+		go.call()
+	else:
+		_pause.ask_to_leave(str(SaveFileScript.last_error), func() -> void:
+			_is_gone = true
+			go.call())
 
 
 ## What was done since the last step is kept too, also when the window is closed. While the owner's note is
-## up nothing has begun, and a new game must still begin with it.
-func _before_quit() -> void:
-	if _host != null and not _intro_up and not _is_waiting:
+## up nothing has begun, and a new game must still begin with it. False when there was something to save and it did not work. When nothing has been
+## done nothing is written: a window that was forgotten must not put back how it was yesterday.
+func _before_quit() -> bool:
+	if _host == null or _intro_up or _is_waiting or _is_gone or not _is_unsaved():
+		return true
+	_save()
+	return _save_again_at < 0.0
+
+
+func _is_unsaved() -> bool:
+	return JSON.stringify(_host.to_save()) != _saved_as
+
+
+## The game as it is now, as a playthrough of its own. The player goes on in the one they are in. When somebody else has saved that one, the
+## copy is the only place this game has, and the player goes on in the copy.
+func _save_copy(copy_name: String) -> void:
+	var is_mine: bool = SaveFileScript.is_others(save_path)
+	var id: String = Playthroughs.put_down(_host.to_save(), copy_name)
+	if is_mine and id != "":
+		save_path = Playthroughs.path_of(id)
+		_pause.own_save = save_path
+		_has_save = true
 		_save()
+		_pause.show_copy(true, "Yours is saved as \"%s\", and you go on in that one. The other one is as it was." % Playthroughs.clean_name(copy_name))
+		_pause.go_on_leaving()
+		return
+	_pause.show_copy(id != "", str(Playthroughs.last_error) if id == "" else "The copy is saved as \"%s\". You find it under My playthroughs on the start screen." % Playthroughs.clean_name(copy_name))
 
 
+## The player wants this game to stay under its name. The other one becomes a playthrough of its own first, so that neither is lost.
+func _save_over_the_other() -> void:
+	var other: Dictionary = {}
+	if FileAccess.file_exists(save_path):
+		other = Playthroughs.keep_others(save_path)
+		if other.is_empty():
+			_pause.set_others(str(Playthroughs.last_error))
+			return
+		SaveFileScript.accept(save_path, str(other["sum"]))
+	_save()
+	if _save_again_at > 0.0:
+		return
+	if not other.is_empty():
+		_pause.set_saved_text("Yours is saved here. The other one is under My playthroughs on the start screen, as \"%s\"." % other["name"])
+	_pause.go_on_leaving()
+
+
+## The window is closed from outside. What cannot be saved is asked about first, wherever the player is.
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		_before_quit()
+	if what == NOTIFICATION_EXIT_TREE:
+		get_tree().auto_accept_quit = true
+	if what != NOTIFICATION_WM_CLOSE_REQUEST:
+		return
+	var is_saved: bool = _before_quit()
+	if get_tree().auto_accept_quit:
+		return
+	if is_saved:
+		get_tree().quit()
+		return
+	if _bed != null:
+		_bed.hold(true)
+	if _phone_night.is_on():
+		_phone_night.room.hold(true)
+	_ui.move_child(_pause, -1)
+	Pointer.let_go()
+	_desk._show_sheet(_pause)
+	_leave(get_tree().quit)
 
 
 func _now() -> float:

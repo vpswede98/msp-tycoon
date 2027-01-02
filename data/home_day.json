@@ -1,0 +1,73 @@
+{
+	"leaves": "09:45",
+	"starts": "10:00",
+	"supper": "17:00",
+	"step": 30,
+	"missed_most": 2,
+	"house": {
+		"list": ["12:00", "16:00"],
+		"talked": "11:00",
+		"floor": ["12:00", "14:00"],
+		"floor_weekdays": [0, 2, 4],
+		"coffee": "15:00",
+		"cart_after": 60,
+		"son_weekdays": [1, 3],
+		"son": "14:00"
+	},
+	"works": {
+		"box": {
+			"shelf": {"two": 2, "alone": 2, "room": "lift", "you": "CeilingLift"},
+			"office": {"two": 2, "alone": 2, "room": "office", "you": "CeilingOffice"}
+		},
+		"through": {
+			"pipe": {"two": 1, "alone": 2, "pull": true, "metres": 5.8, "hooks": "Office", "you": "CeilingOffice", "other": "CeilingLift"},
+			"pipe_lift": {"two": 1, "alone": 2, "pull": true, "metres": 5.8, "hooks": "Office", "you": "CeilingLift", "other": "CeilingOffice"},
+			"floor": {"two": 1, "alone": 2, "pull": true, "metres": 10.3, "hooks": "", "you": "FloorLift", "other": "FloorOffice", "first_day": true},
+			"drill": {"two": 6, "alone": 6, "pull": true, "metres": 5.8, "hooks": "Office", "you": "CeilingOffice", "other": "CeilingLift", "first_day": true}
+		},
+		"air": {
+			"radio": {"two": 2, "alone": 4, "pull": true, "metres": 10.2, "hooks": "DayRoom", "you": "RadioTop", "other": "CeilingLift", "room": "lift"},
+			"radio_socket": {"two": 2, "alone": 2, "you": "RadioTop", "room": "day"},
+			"ceiling": {"two": 2, "alone": 4, "pull": true, "ladder": true, "metres": 9.5, "hooks": "Corridor", "you": "CorridorCeiling", "other": "CeilingLift", "room": "lift"},
+			"high": {"two": 2, "alone": 4, "pull": true, "ladder": true, "metres": 9.5, "hooks": "Corridor", "you": "AirWallHigh", "other": "CeilingLift", "room": "lift"},
+			"low": {"two": 1, "alone": 2, "pull": true, "metres": 9.5, "hooks": "Corridor", "you": "AirWallLow", "other": "CeilingLift", "room": "lift", "first_day": true}
+		},
+		"switch": {
+			"beside": {"two": 2, "alone": 2, "room": "office", "sockets": true, "you": "OutletPanel"},
+			"over": {"two": 2, "alone": 2, "room": "office", "sockets": true, "you": "OutletPanel"},
+			"shelf": {"two": 2, "alone": 2, "room": "lift", "you": "CeilingLift"}
+		},
+		"alarm": {
+			"line": {"two": 2, "alone": 2, "metres": 2.1, "hooks": "Alarm", "you": "AlarmBox"}
+		},
+		"lift": {
+			"line": {"two": 1, "alone": 1, "metres": 2.1, "hooks": "Alarm", "you": "LiftSocket"}
+		},
+		"fetch": {
+			"cable": {"two": 2, "alone": 2}
+		},
+		"coffee": {
+			"sit": {"two": 1, "alone": 1}
+		},
+		"wait": {
+			"sit": {"two": 1, "alone": 1}
+		}
+	},
+	"own": ["air", "fetch", "plugs", "numbers", "phone"],
+	"late": {"concrete": 1, "sockets": 2, "alarm": 2, "cut": 2, "air": 2, "visitors": 2, "floor": 2},
+	"rooms": {
+		"ha_fibre": "lift", "ha_alarm": "lift", "ha_lift": "lift", "ha_office": "office", "ha_print": "office", "ha_old": "office", "ha_medicine": "day", "ha_day": "day",
+		"c1": "office", "c2": "office", "c3": "office", "c4": "office", "c5": "office", "c6": "office", "c7": "office", "c8": "office",
+		"r1": "office", "r2": "office", "r3": "day", "r4": "day", "r5": "day", "r6": "kitchen", "r7": "hall", "r8": "corridor"
+	},
+	"runs": ["ha_run1", "ha_run2"],
+	"looks_at": {
+		"ha_fibre": "ha_fibre/lan", "ha_lift": "ha_lift/eth0", "alarm_box": "ha_alarm/eth0", "outlet_1": "ha_panel/r1", "outlet_2": "ha_panel/r2", "outlet_3": "ha_panel/r3", "outlet_4": "ha_panel/r4",
+		"outlet_5": "ha_panel/r5", "outlet_6": "ha_panel/r6", "outlet_7": "ha_panel/r7", "outlet_8": "ha_panel/r8"
+	},
+	"rest": [
+		["ha_fibre/lan", "ha_box/wan"], ["ha_box/lan1", "ha_switch/1"], ["ha_switch/2", "ha_run1/lift"], ["ha_run1/office", "ha_old/8"], ["ha_switch/3", "ha_alarm/eth0"], ["ha_switch/4", "ha_lift/eth0"],
+		["ha_switch/6", "ha_air/lan1"], ["ha_air/air", "ha_phone/wlan"], ["ha_old/1", "ha_panel/c1"], ["ha_old/2", "ha_panel/c3"], ["ha_old/3", "ha_panel/c5"], ["ha_old/4", "ha_print/eth0"],
+		["ha_panel/r1", "ha_office/eth0"], ["ha_panel/r3", "ha_medicine/eth0"], ["ha_panel/r5", "ha_day/eth0"]
+	]
+}

@@ -78,7 +78,7 @@ func test_nothing_of_it_before_it_is_open() -> void:
 func test_the_first_home_works_and_is_what_the_paper_says() -> void:
 	var h: GameHost = begun()
 	equal(faults(h, ONE), [], "everything works at the first one")
-	equal(Standard.values(h._sim), {"wan": "203.0.113.131", "net": "192.168.10", "first": 100, "last": 200, "tag": 30, "hole": 6, "alarm": 50, "lift": 77}, "the numbers are read off the home as it stands")
+	equal(Standard.values(h._sim), {"wan": "203.0.113.131", "net": "192.168.10", "first": 100, "last": 200, "tag": 30, "hole": 6, "port": "", "guests": "192.168.30", "alarm": 50, "lift": 77}, "the numbers are read off the home as it stands")
 	check(not Standard.works(h._sim, TWO) and not Standard.works(h._sim, THREE), "nothing is done at the others")
 	equal((how(h)["lines"] as Array).size(), 6, "six lines")
 	for line: Dictionary in how(h)["lines"]:
@@ -143,6 +143,100 @@ func paper_number(number: int) -> Dictionary:
 		@warning_ignore("integer_division")
 		left = left / 3
 	return lines
+
+
+## What there was no time for is not done yet, and nobody went wrong there. Whoever stands in that home sees that it doesn't work, and can ask why.
+func test_what_there_was_no_time_for_can_be_asked_about_there() -> void:
+	var h: GameHost = begun()
+	write(h, all_of("look"))
+	send(h, THREE)
+	send(h, TWO)
+	equal(faults(h, THREE), ["alarm"], "there was no time for the alarm centre")
+	var sheet := StandardSheet.new()
+	sheet.show_how(how(h))
+	sheet.turn_to(THREE)
+	equal([asks_why(sheet), not_yet(sheet)], [[], 1], "in our office it is still to be done, and nothing is wrong")
+	does(h, UseStandardCommand.new(THREE, Standard.SELF))
+	sheet.show_how(how(h))
+	equal([asks_why(sheet), not_yet(sheet)], [["alarm"], 0], "there it has a cross and a Why?")
+	sheet.jocke_says("Click Why? by the first cross.")
+	check(sheet.strip.foot_text() != "", "and how to go about it stands under what Jocke says")
+	sheet.turn_to(TWO)
+	equal([asks_why(sheet), not_yet(sheet)], [["apart"], 1], "at the other home the alarm centre is still to be done")
+	sheet.turn_to("paper")
+	var on_paper: String = " ".join(PackedStringArray(sheet.find_children("*", "Label", true, false).map(func(one: Node) -> String: return (one as Label).text)))
+	check(on_paper.contains("Lines 5 and 6 are still to do."), "and so it stands on the paper")
+	sheet.turn_to(THREE)
+	does(h, AddRuleCommand.new("hc_box", {"action": "allow", "from": "192.0.2.171", "outside": 1, "proto": "tcp", "port": 5200, "to_ip": "192.168.10.50"}))
+	sheet.show_how(how(h))
+	equal([asks_why(sheet), not_yet(sheet), bool(home(h, THREE)["works"])], [[], 0, true], "then everything has a tick")
+	sheet.jocke_says("Everything on the list has a tick.")
+	equal(sheet.strip.foot_text(), "", "and nothing more is to be clicked on the drawing")
+	does(h, UseStandardCommand.new(THREE, Standard.BACK))
+	sheet.show_how(how(h))
+	sheet.turn_to(TWO)
+	equal([asks_why(sheet), not_yet(sheet)], [["apart"], 1], "and in our office the other home is as it was")
+	sheet.free()
+
+
+## The checks with a Why? on the note.
+func asks_why(sheet: StandardSheet) -> Array:
+	return sheet.buttons.keys().filter(func(key: String) -> bool: return key.begins_with("why:")).map(func(key: String) -> String: return key.trim_prefix("why:"))
+
+
+## How many of them have a dash instead of a cross or a tick.
+func not_yet(sheet: StandardSheet) -> int:
+	return sheet._on_note.find_children("*", "", true, false).filter(func(one: Node) -> bool: return one is StandardSheet.CheckMark and (one as StandardSheet.CheckMark).is_open).size()
+
+
+## However somebody has left a home: whoever goes there can set it right on the router's and the switch's own pages, until everything has a tick.
+func test_everything_can_be_ticked_by_hand() -> void:
+	var h: GameHost = begun()
+	for site: String in [TWO, THREE]:
+		var kept: Dictionary = StandardRun._keep(h._sim, site)
+		var seen: Dictionary = {}
+		for number: int in range(-1, 729):
+			afresh(h, site, kept, paper_number(maxi(number, 0)))
+			for visit: int in 2 if number >= 0 else 1:
+				if number >= 0:
+					if Standard.works(h._sim, site):
+						break
+					StandardRun.visit(h._sim, site)
+				var left_as: String = Standard.how_set(h._sim, site)
+				if seen.has(left_as) or Standard.works(h._sim, site):
+					continue
+				seen[left_as] = true
+				var before: Dictionary = StandardRun._keep(h._sim, site)
+				var its: Dictionary = (h._sim.firm.standard.places[site] as Dictionary).duplicate(true)
+				mend(h, site)
+				if not faults(h, site).is_empty():
+					check(false, "%s cannot be mended after %s: %s" % [site, paper_number(maxi(number, 0)), faults(h, site)])
+				StandardRun._put_back(h._sim, site, before)
+				h._sim._site_found = {}
+				h._sim.firm.standard.places[site] = its
+		check(seen.size() > 40, "%s was left in %d ways, and each of them could be set right" % [site, seen.size()])
+
+
+## As anybody would who begins from the top: what is there is taken away, and then the router is set, the visitors' cable is moved to it and
+## the alarm centre is let in.
+func mend(h: GameHost, site: String) -> void:
+	var box: String = Standard.thing(h._sim, site, "box")
+	var air: String = Standard.thing(h._sim, site, "air") + "/lan1"
+	does(h, UseStandardCommand.new(site, Standard.SELF))
+	for rule: Dictionary in h._sim.dev(box).rules.duplicate():
+		does(h, RemoveRuleCommand.new(box, int(rule["id"])))
+	for net: RouterNet in h._sim.dev(box).nets.slice(1):
+		does(h, RemoveRouterNetCommand.new(box, net.id))
+	does(h, SetInternetCommand.new(box, "fixed", Standard.values(h._sim)["wan"].get_basename() + (".132" if site == TWO else ".133"), "255.255.255.0", "203.0.113.1"))
+	does(h, SetRouterLanCommand.new(box, "192.168.10.1", "255.255.255.0"))
+	does(h, SetDhcpCommand.new(box, true, "192.168.10.110", "192.168.10.200"))
+	if h._sim.peer_of(box + "/lan2") == "":
+		does(h, DisconnectCableCommand.new(cable_in(h, air)))
+		does(h, cable_command(air, box + "/lan2"))
+	does(h, SetRouterNetCommand.new(box, 0, {"name": "Visitors", "ip": "192.168.30.1", "mask": "255.255.255.0", "port": "lan2", "tag": 0, "dhcp": {"on": true, "first": "192.168.30.100", "last": "192.168.30.200"}}))
+	does(h, SetReachCommand.new(box, h._sim.dev(box).nets[-1].id, 1, false))
+	does(h, AddRuleCommand.new(box, {"action": "allow", "from": "192.0.2.171", "outside": 1, "proto": "tcp", "port": 5200, "to_ip": "192.168.10.60" if site == TWO else "192.168.10.50"}))
+	does(h, UseStandardCommand.new(site, Standard.BACK))
 
 
 ## A home as nobody has been in it, with the last paper being this one.
@@ -496,7 +590,7 @@ func test_who_gets_in_is_told_as_it_is() -> void:
 		equal(faults(h, TWO), ["nobody"], "only that is wrong")
 		var check_of: Dictionary = Standard.checks(h._sim, TWO).filter(func(its: Dictionary) -> bool: return str(its["id"]) == "nobody")[0]
 		equal(Standard.saw(h._sim, TWO, check_of, false), {"id": one[1], "values": {"thing": "medicine computer"}}, "from " + str(one[0]))
-		equal(first_read(check_of["result"]), str(one[2]) + " got in to the medicine computer, and shouldn't.", "and the trace begins with it")
+		equal(first_read(check_of["result"]), str(one[2]) + " gets in to the medicine computer, and shouldn't.", "and the trace begins with it")
 
 
 ## What stands first on the trace, and that the way is still under it.
@@ -519,12 +613,12 @@ func test_a_way_that_should_be_shut_is_no_good_news() -> void:
 		results[str(one["id"])] = one["result"]
 	equal([str(results["apart"]["code"]), str(results["nobody"]["code"])], ["OK", "OK"], "both ways worked")
 	var got: String = first_read(results["apart"])
-	check(got.begins_with("A visitor's phone got in to the ") and got.ends_with(", and shouldn't."), "who got in where: " + got)
-	equal(first_read(results["nobody"]), "The lift firm got in to the medicine computer, and shouldn't.", "and the other one")
+	check(got.begins_with("A visitor's phone gets in to the ") and got.ends_with(", and shouldn't."), "who got in where: " + got)
+	equal(first_read(results["nobody"]), "The lift firm gets in to the medicine computer, and shouldn't.", "and the other one")
 	# Nothing is shut at a home nobody has been to. The numbers differ, so this try stops, and what is open is said all the same.
 	h = begun()
 	does(h, UseStandardCommand.new(THREE, Standard.SELF))
-	for step: Array in [[null, "is on the same cables as the medicine computer"], [SetRouterLanCommand.new("hc_box", "192.168.10.254", "255.255.255.0"), "got in to the medicine computer, and shouldn't."]]:
+	for step: Array in [[null, "is on the same cables as the medicine computer"], [SetRouterLanCommand.new("hc_box", "192.168.10.254", "255.255.255.0"), "gets in to the medicine computer, and shouldn't."]]:
 		if step[0] != null:
 			does(h, step[0])
 			does(h, SetDhcpCommand.new("hc_box", true, "192.168.10.110", "192.168.10.200"))
@@ -534,7 +628,7 @@ func test_a_way_that_should_be_shut_is_no_good_news() -> void:
 	does(h, cable_command("hc_air/lan1", "hc_box/lan2"))
 	does(h, SetRouterNetCommand.new("hc_box", 0, {"name": "Visitors", "ip": "192.168.30.1", "mask": "255.255.255.0", "port": "lan2", "tag": 0, "dhcp": {"on": true, "first": "192.168.30.100", "last": "192.168.30.200"}}))
 	var half: Dictionary = (home(h, THREE)["checks"] as Array).filter(func(its: Dictionary) -> bool: return str(its["id"]) == "apart")[0]
-	equal([str(half["result"]["code"]) != "OK", first_read(half["result"])], [true, "What a visitor's phone sends gets in to the medicine computer, and shouldn't. Only the answer is lost."], "the answers go to .1, and nobody is there")
+	equal([str(half["result"]["code"]) != "OK", first_read(half["result"])], [true, "What a visitor's phone sends reaches the medicine computer, and shouldn't. Only the answer is lost."], "the answers go to .1, and nobody is there")
 	# What works and should work is still told as it was.
 	h = begun()
 	write(h, BEST)
@@ -564,7 +658,7 @@ func test_the_papers_are_along_at_a_home() -> void:
 	sheet.pulled.connect(func(from: String, _to: String) -> void: pulls.append(from))
 	sheet.thing_opened.connect(func(id: String) -> void: pulls.append(id))
 	sheet.drawing.pulled.emit("hb_switch/6", "hb_box/lan2")
-	check(sheet.strip.shown_text().contains("the home you are at"), "why no cable moves there: " + sheet.strip.shown_text())
+	check(sheet.strip.shown_text().contains("while you are there"), "why no cable moves there: " + sheet.strip.shown_text())
 	sheet.drawing.clicked.emit("hb_box")
 	equal(pulls, [], "and neither does a click open anything")
 	check(sheet.strip.shown_text().contains("Tallnet R8"), "but it is told what it is")
@@ -572,7 +666,7 @@ func test_the_papers_are_along_at_a_home() -> void:
 	equal(sheet.shown, THREE, "whoever takes the papers out again begins where they are")
 	# A cable in a port says where it goes, and how it is moved stands there the whole time.
 	sheet.drawing.clicked.emit("hc_switch/6")
-	check(sheet.strip.shown_text().contains("the visitors' box") and sheet.strip.shown_text().contains("Drag"), sheet.strip.shown_text())
+	check(sheet.strip.shown_text().contains("the visitors' box") and sheet.strip.foot_text().contains("Drag from one port"), sheet.strip.shown_text())
 	for spot: String in ["hc_air/lan1", "hc_alarm", "hc_switch"]:
 		sheet.drawing.clicked.emit(spot)
 		check(sheet.strip.foot_text().contains("Drag from one port"), "it still says how a cable is moved, over " + spot)

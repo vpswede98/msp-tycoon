@@ -2,14 +2,14 @@
 	"models": {
 		"s24": {"kind": "switch", "managed": false, "vlans": 1},
 		"s24v": {"kind": "switch", "managed": true, "vlans": 24},
-		"k24": {"kind": "switch", "managed": true, "vlans": 24},
+		"k24": {"kind": "switch", "managed": true, "vlans": 24, "saves": "command"},
 		"s8": {"kind": "switch", "managed": false, "vlans": 1},
 		"s8v": {"kind": "switch", "managed": true, "vlans": 8},
 		"r3": {"kind": "nat_router", "nets": 1},
 		"mc1": {"kind": "switch", "managed": false, "vlans": 1},
-		"r5": {"kind": "nat_router", "nets": 1},
+		"r5": {"kind": "nat_router", "nets": 1, "routes": 4},
 		"w4": {"kind": "nat_router", "nets": 1, "saves": "button"},
-		"r8": {"kind": "nat_router", "nets": 16}
+		"r8": {"kind": "nat_router", "nets": 16, "routes": 16}
 	},
 	"devices": [
 		{"id": "pc1", "name": "PC-1", "kind": "pc", "office": true, "ports": ["eth0"], "labels": {"eth0": "network port"}},
@@ -28,6 +28,7 @@
 		{"id": "switch8", "name": "Tallnet S8", "kind": "switch", "model": "s8", "present": false, "port_count": 8, "label_prefix": "port "},
 		{"id": "server", "name": "Bergfors G140", "kind": "server", "present": false, "ports": ["eth0"], "labels": {"eth0": "network port"}},
 		{"id": "server2", "name": "Bergfors G240", "kind": "server", "visitor": true, "present": false, "ports": ["eth0", "eth1"], "labels": {"eth0": "port 1", "eth1": "port 2"}},
+		{"id": "g_dish", "name": "Antenna at the garage", "kind": "bridge", "visitor": true, "present": false, "ports": ["lan", "air"], "labels": {"lan": "network port", "air": "air side"}, "wireless": "air", "hears": "o_dish"},
 		{"id": "laptop", "name": "Micke's laptop", "kind": "pc", "present": false, "auto": true, "ports": ["eth0"], "labels": {"eth0": "network port"}}
 	]
 }

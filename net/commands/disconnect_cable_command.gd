@@ -42,6 +42,9 @@ func apply(sim: NetworkSim) -> Dictionary:
 	if port != "" and MillYard.is_over(sim, cable_id):
 		MillYard.pull(sim, cable_id, port)
 		return {}
+	if port != "" and not RaceRoads.with_cable(sim, cable_id).is_empty():
+		RaceRoads.pull(sim, RaceRoads.with_cable(sim, cable_id), port)
+		return {}
 	if cable_id == MillGlass.cable(sim):
 		if port != "":
 			MillGlass.pull(sim, port)

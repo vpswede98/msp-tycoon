@@ -18,6 +18,12 @@ static func begin(sim: NetworkSim, trial: bool = false) -> void:
 	IspLines.add_more(sim, S.PART)
 	var first: String = S.order()[0]
 	var start: Dictionary = S.file()["start"]
+	if HomeDay.is_on(sim.firm):
+		# The player has done it already, and it stays the way it is. Outside of the story there is nothing that says why the paper would have other numbers.
+		if standard.story.is_empty() and StandardWay.why_not(sim) != "":
+			HomeRun.set_up(sim, true)
+		sim._site_found = {}
+		return
 	_as_somebody(sim, first, func() -> void:
 		for line: String in S.LINES:
 			_do(sim, first, line, S.SAME, start))
@@ -54,6 +60,8 @@ static func visit(sim: NetworkSim, site: String) -> void:
 				tally["gone"] += 1
 			told.append_array(found["tells"]))
 	var tells: Array = [S._tell("begin", {"place": Sites.called(sim, site), "version": standard.version(), "hours": S.hours_text(int(tally["halves"]))})]
+	if StandardDay.is_on(sim.firm):
+		tells[0]["values"]["by"] = _by(sim)
 	if paper.values().all(func(how: String) -> bool: return how == S.LEAVE) and int(tally["gone"]) == 0:
 		tells.append(S._tell("nothing"))
 	elif went_in.size() == S.LINES.size():
@@ -95,11 +103,32 @@ static func come_home(sim: NetworkSim) -> void:
 	standard.came_to = ""
 
 
+## What is left in a home is done by hand, by somebody who has time: every cable back where it was, and then the lines that hold everywhere. `by` tells about it.
+static func by_hand(sim: NetworkSim, site: String, by: String) -> void:
+	var its: Dictionary = sim.firm.standard.places[site]
+	for info: Dictionary in sim.site_info(site)["devices"]:
+		HomeWork.unplug(sim, str(info["id"]), true)
+		sim._factory(sim.dev(str(info["id"])))
+	for ends: Array in sim.site_info(site)["cables"]:
+		sim._join(str(ends[0]), str(ends[1]))
+	sim._settle()
+	var paper: Dictionary = S.file()["by_hand"]
+	_as_somebody(sim, site, func() -> void:
+		for line: String in S.LINES:
+			_do(sim, site, line, str(paper[line]), StandardWay.plain()))
+	sim._settle()
+	its.merge({"halves": int(its["halves"]) + int(S.file()["hours"]["by_hand"]), "hand": true, "tells": [S._tell("by_hand", {"by": by})]}, true)
+
+
+static func _by(sim: NetworkSim) -> String:
+	return StandardDay.YOU if StandardDay.goes(sim.firm) == NetworkSim.PLAYER else StandardDay.goes(sim.firm)
+
+
 # ---------------------------------------------------------------------------
 
 ## While `work` runs, whoever goes with the paper is in that home. Afterwards everybody is where they were.
 static func _as_somebody(sim: NetworkSim, site: String, work: Callable) -> void:
-	var who: String = S.who()
+	var who: String = StandardDay.goes(sim.firm)
 	var was: String = str(sim.people.get(who, ""))
 	sim.add_person(who, site)
 	work.call()
@@ -129,7 +158,7 @@ static func _do(sim: NetworkSim, site: String, line: String, how: String, with: 
 
 
 static func _act(sim: NetworkSim, command: NetCommand) -> Dictionary:
-	return SlipRunner.act(sim, S.who(), command)
+	return SlipRunner.act(sim, StandardDay.goes(sim.firm), command)
 
 
 ## One command after the other, until one is refused.
@@ -175,6 +204,7 @@ static func _visitors(sim: NetworkSim, site: String, how: String, with: Dictiona
 	var switch: String = S.thing(sim, site, "switch")
 	var air: String = S.thing(sim, site, "air") + "/lan1"
 	var tag: int = int(with["tag"])
+	var port: String = str(with.get("port", ""))
 	var name: String = str(S.file()["network"]["visitors_name"])
 	for net: RouterNet in sim.dev(box).nets.duplicate():
 		if net.id != RouterNet.FIRST and net.name == name:
@@ -186,7 +216,7 @@ static func _visitors(sim: NetworkSim, site: String, how: String, with: Dictiona
 				var back: String = _free_hole(sim, switch)
 				if back != "":
 					_all(sim, [DisconnectCableCommand.new(sim.port_at(air).cable_id), ConnectCableCommand.new(air, switch + "/" + back)])
-	if sim.has_vlan(switch, tag):
+	if tag > 0 and sim.has_vlan(switch, tag):
 		out["took_away"] = true
 		_act(sim, RemoveVlanCommand.new(switch, tag))
 		for port_name: String in sim.dev(switch).port_order:
@@ -194,9 +224,11 @@ static func _visitors(sim: NetworkSim, site: String, how: String, with: Dictiona
 				_act(sim, SetPortVlanCommand.new(switch, port_name, "access", 1))
 	if how == S.LEAVE:
 		return NetCommand.accept()
-	var inside: String = str(S.file()["network"]["visitors"]).format({"number": tag})
+	var inside: String = str(with["guests"]) + "." if with.has("guests") else str(S.file()["network"]["visitors"]).format({"number": tag})
 	var wanted: Dictionary = {"name": name, "ip": inside + "1", "mask": str(S.file()["network"]["mask"]), "port": "lan1", "tag": tag,
 			"dhcp": {"on": true, "first": inside + "100", "last": inside + "200"}}
+	if port != "":
+		return _in_the_port(sim, box, air, wanted, port, out) if how == S.SAME else _on_the_router(sim, box, air, wanted, out, true)
 	var hole: String = str(int(with["hole"]))
 	if how == S.LOOK:
 		var where: String = sim.peer_of(air)
@@ -210,7 +242,7 @@ static func _visitors(sim: NetworkSim, site: String, how: String, with: Dictiona
 
 
 ## A switch that holds one network can't help. The router can give one of its own holes to somebody.
-static func _on_the_router(sim: NetworkSim, box: String, air: String, wanted: Dictionary, out: Dictionary) -> Dictionary:
+static func _on_the_router(sim: NetworkSim, box: String, air: String, wanted: Dictionary, out: Dictionary, as_written: bool = false) -> Dictionary:
 	var commands: Array = []
 	var where: String = sim.peer_of(air)
 	if sim.device_of(where) != box:
@@ -225,7 +257,22 @@ static func _on_the_router(sim: NetworkSim, box: String, air: String, wanted: Di
 		wanted["port"] = sim.port_name_of(where)
 	wanted["tag"] = 0
 	if sim.device_of(where) != box:
-		(out["tells"] as Array).append(S._tell("look_visitors_moved" if where != "" else "look_visitors_router", {"port": sim.port_label(sim.dev(box), str(wanted["port"]))}))
+		(out["tells"] as Array).append(S._tell("look_visitors_router" if where == "" else "look_visitors_port" if as_written else "look_visitors_moved", {"port": sim.port_label(sim.dev(box), str(wanted["port"]))}))
+	commands.append(SetRouterNetCommand.new(box, 0, wanted))
+	return _all(sim, commands)
+
+
+## The visitors are in a port of the router at the first home, and in the same one here.
+static func _in_the_port(sim: NetworkSim, box: String, air: String, wanted: Dictionary, port: String, _out: Dictionary) -> Dictionary:
+	var where: String = sim.peer_of(air)
+	var commands: Array = []
+	if where != box + "/" + port:
+		if sim.peer_of(box + "/" + port) != "":
+			return {"ok": false, "code": "PORT_IN_USE", "text": sim.error_text("PORT_IN_USE", {"port": sim.port_label(sim.dev(box), port)})}
+		if where != "":
+			commands.append(DisconnectCableCommand.new(sim.port_at(air).cable_id))
+		commands.append(ConnectCableCommand.new(air, box + "/" + port))
+	wanted.merge({"port": port, "tag": 0}, true)
 	commands.append(SetRouterNetCommand.new(box, 0, wanted))
 	return _all(sim, commands)
 
@@ -259,7 +306,7 @@ static func _let_in(sim: NetworkSim, site: String, how: String, with: Dictionary
 	for rule: Dictionary in S.rules_for(sim, site, what):
 		out["took_away"] = true
 		_act(sim, RemoveRuleCommand.new(box, int(rule["id"])))
-	if how == S.LEAVE:
+	if how == S.LEAVE or how == S.SAME and int(with[what]) == 0:
 		return NetCommand.accept()
 	var to: String = "%s.%d" % [with["net"], int(with[what])]
 	if how == S.LOOK:
@@ -270,7 +317,7 @@ static func _let_in(sim: NetworkSim, site: String, how: String, with: Dictionary
 		if to != Ip.to_text(there):
 			to = Ip.to_text(there)
 			(out["tells"] as Array).append(S._tell("look_alarm", {"value": to}))
-	var reply: Dictionary = _act(sim, AddRuleCommand.new(box, {"action": FirewallRule.ALLOW, "from": Ip.to_text(S.outsider(sim, what)), "outside": 1, "proto": "tcp", "port": int(S.file()["ports"][what]), "to_ip": to}))
+	var reply: Dictionary = _all(sim, S.on_paper(sim, what).map(func(from: String) -> NetCommand: return AddRuleCommand.new(box, {"action": FirewallRule.ALLOW, "from": from, "outside": 1, "proto": "tcp", "port": int(S.file()["ports"][what]), "to_ip": to})))
 	if str(reply.get("code", "")) == "OFF_NETWORK":
 		reply["value"] = to
 	return reply

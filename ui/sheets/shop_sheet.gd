@@ -39,6 +39,9 @@ var _where: HBoxContainer    # which place it is driven to, while there is more 
 var _site: String = GARAGE
 var wanted_site: String = GARAGE   ## where what Jocke has just asked for goes, ticked when the list is opened
 var _list: VBoxContainer
+var _window: ScrollContainer ## round the list, which rolls only when the screen is too low for all of it
+var _copy: Photocopy
+var _rolled: int = 0         # how far down it was, when the list is written again
 var _tight: bool = false
 var _own: HBoxContainer      # under the list, in pen: what we have ourselves
 var _small_print: Label
@@ -68,11 +71,16 @@ func _init() -> void:
 	_where.add_theme_constant_override("separation", 18)
 	content.add_child(_where)
 
-	var copy := Photocopy.new()
-	content.add_child(copy)
+	_window = ScrollContainer.new()
+	_window.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_window.follow_focus = true
+	content.add_child(_window)
+	_copy = Photocopy.new()
+	_copy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_window.add_child(_copy)
 	_list = VBoxContainer.new()
 	_list.add_theme_constant_override("separation", 4)
-	copy.add_child(_list)
+	_copy.add_child(_list)
 
 	_own = HBoxContainer.new()
 	_own.add_theme_constant_override("separation", 14)
@@ -96,7 +104,7 @@ func show_list(shop: Dictionary, firm: Dictionary) -> void:
 	_firm = firm.duplicate(true)
 	_words = shop.get("words", {}) as Dictionary
 	set_title(_word("title", {}))
-	_set_line(_heading, _word("heading_autumn" if _care_stage() != "" else "heading", {}))
+	_set_line(_heading, _word("heading_winter" if _is_after_new_year() else "heading_autumn" if _care_stage() != "" else "heading", {}))
 	_set_line(_phone, _word("phone", {}))
 	_set_line(_small_print, _word("small_print", {}))
 	_set_line(_account, _word("account" if int(firm.get("loan", 0)) > 0 else "account_free", {"money": Paper.kr(int(firm.get("money", 0))), "loan": Paper.kr(int(firm.get("loan", 0)))}))
@@ -104,6 +112,7 @@ func show_list(shop: Dictionary, firm: Dictionary) -> void:
 	if not is_open:
 		# What Jocke has just asked for goes first. Without that, the list opens on the job that is going on.
 		_site = OutWork.CLINIC if wanted_site == GARAGE and _is_for_clinic() else wanted_site
+	_rolled = _window.scroll_vertical if is_open else 0
 	_fill_where()
 	var had_focus: String = ""
 	var focused: Control = get_viewport().gui_get_focus_owner() if is_inside_tree() else null
@@ -176,9 +185,15 @@ func _on_where(site: String) -> void:
 	_site = site
 	_say("", false)
 	show_list(_shop, _firm)
+	_rolled = 0
 	for box: Node in _where.get_children():
 		if str(box.get_meta("site", "")) == site:
 			(box as Control).grab_focus()
+
+
+## They print a new one after New Year, with what a roof can need on it.
+func _is_after_new_year() -> bool:
+	return not (_firm.get("roofs", {}) as Dictionary).is_empty() and int((_firm["date"] as Dictionary)["year"]) > 2008
 
 
 func _care_stage() -> String:
@@ -194,7 +209,7 @@ func _is_for_clinic() -> bool:
 func _has_use(item: Dictionary) -> bool:
 	if _site == GARAGE:
 		return str(item.get("from", "")) != Care.PART
-	return ((OutWork.read_file(Firm.SITES_PATH)[_site] as Dictionary).get("takes", {}) as Dictionary).has(str(item["id"]))
+	return not Sites.use_of(OutWork.read_file(Firm.SITES_PATH)[_site] as Dictionary, str(item["id"])).is_empty()
 
 
 ## Written under the list by hand: the old router from the garage lies in the attic, and can go along to the clinic. It is told from the
@@ -259,6 +274,16 @@ func _settle() -> void:
 		if not is_open:
 			return
 		_layout()
+		_window.scroll_vertical = _rolled
+
+
+## The list takes what the rest of the paper leaves of the screen.
+func _layout() -> void:
+	if _window != null and size.y > 0.0:
+		_window.custom_minimum_size.y = 0.0
+		var rest: float = _margin.get_combined_minimum_size().y
+		_window.custom_minimum_size.y = minf(_copy.get_combined_minimum_size().y, maxf(size.y - 50.0 - rest, 120.0))
+	super()
 
 
 func _add_item(item: Dictionary, is_last: bool, had_focus: String) -> void:
@@ -409,7 +434,7 @@ func _other_of_kind(item: Dictionary) -> Dictionary:
 func _place_of(item_id: String) -> String:
 	if _site != OutWork.CLINIC:
 		return ""
-	return str(((OutWork.read_file(Firm.SITES_PATH)[_site]["takes"] as Dictionary).get(item_id, {}) as Dictionary).get("device", ""))
+	return str(Sites.use_of(OutWork.read_file(Firm.SITES_PATH)[_site] as Dictionary, item_id).get("device", ""))
 
 
 ## True for the small routers once the one with several networks stands in their place.

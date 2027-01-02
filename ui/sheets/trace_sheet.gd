@@ -13,7 +13,7 @@ const CONNECT_NOTE := "port_forward"
 const CONNECT_NOTES: Dictionary = {
 	"BLOCKED_BY_FIREWALL": "firewall", "MACHINE_OFF": "vps", "MACHINE_TOO_SMALL": "vps",
 	"NAME_POINTS_ELSEWHERE": "dns_wrong", "NO_LEASE": "dhcp",
-	"VLAN_MISMATCH": "vlan", "BLOCKED_BETWEEN_NETWORKS": "between_networks", "BLOCKED_BY_THE_COMPUTER": "pc_firewall"}
+	"VLAN_MISMATCH": "vlan", "PORT_SHUT": "command_line", "LOOP": "spanning_tree", "BLOCKED_BETWEEN_NETWORKS": "between_networks", "BLOCKED_BY_THE_COMPUTER": "pc_firewall", "BLOCKED_BY_LIST": "sheet_lists"}
 ## The list of hops is at least this tall. It grows with the path as long as the screen has room.
 const HOPS_SHORT := 200.0
 

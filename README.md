@@ -32,8 +32,11 @@ seldom one right answer: any way that works counts, whatever the story suggests.
 ## How far it has come
 
 - **Chapter 1** is finished: from the first ping to a firm with customers, a server of its own and two networks kept apart.
-- **Chapter 2 (Stages a–c)** is built and playable: customers around town, an office, your first part-time employee, night incidents, monitoring and a two-port server.
-- **Next up — Chapter 2d & Chapter 3+:** read the full roadmap in [docs/GAME_PROGRESSION.md](docs/GAME_PROGRESSION.md), with contributor specs for [Chapter 2d](docs/CHAPTER_2D_PLAN.md) (Standards, daytime hire, two salaries) and [Chapter 3 Multiplayer](docs/CHAPTER_3_PLAN.md) (always-on zones, sealed bidding, B2B services, ISO 27001).
+- **Chapter 2** goes from June 2008 to April 2009: customers around town, an office, and the first people you employ. Three homes for old people and a book
+  shop on the web both want you. What you have done by hand at the first one you write down, so that somebody else can do it at the next.
+- **Network mode** is a sheet of paper beside the story. Put out computers, switches and routers, draw the cables, and see if the network you are
+  studying or planning would work. Jocke and Zeb look at it if you ask them.
+- **Chapter 3** comes next, and with it other players: [docs/CHAPTER_3_PLAN.md](docs/CHAPTER_3_PLAN.md). The whole road is in [docs/GAME_PROGRESSION.md](docs/GAME_PROGRESSION.md).
 - Today it is for one player, and in English. There are no translations yet.
 
 ## How real the network is
@@ -42,12 +45,14 @@ It is not Packet Tracer. The game works out each connection hop by hop instead o
 failed, which real equipment seldom does.
 
 **In the game:** switches, VLANs and trunks, addresses and subnet masks, gateways, NAT, port forwarding, DHCP with leases, DNS, firewall rules
-in order, firewalls on the PCs, two routers in a row. Every connection is checked both ways, so an answer that cannot find its way home fails too.
+in order, firewalls on the PCs, two routers in a row, static routes, and a command line on switches and routers. A cable in a loop takes the network
+down, and spanning tree keeps it up. Every connection is checked both ways, so an answer that cannot find its way home fails too.
 
-**Not in the game yet:** a command line on routers and switches, static routes and spanning tree. A cable in a loop does nothing. There is no
-IPv6, and there are no routing protocols.
+**Only in network mode:** OSPF and access lists.
 
-Where the game is simpler than reality, a note says so and shows how the same thing is done on Cisco equipment and on Linux. There are 49 of
+**Not in the game:** IPv6, and routing protocols other than OSPF.
+
+Where the game is simpler than reality, a note says so and shows how the same thing is done on Cisco equipment and on Linux. There are 64 of
 them. The story is from 2008, but the commands in the notes are for today. Where they were checked is written down in
 [docs/NOTE_CHECKS.md](docs/NOTE_CHECKS.md).
 
@@ -82,7 +87,7 @@ The tests:
 & $godot --headless --path . --script res://tests/run_tests.gd
 ```
 
-The first line runs one file, the second runs a single test method, and the last runs all 232 files (slow — see [CONTRIBUTING.md](CONTRIBUTING.md) for sharding). They have saves of their own and leave yours alone.
+The first line runs one file, the second runs a single test method, and the last runs all of them, about 300 files (slow — see [CONTRIBUTING.md](CONTRIBUTING.md) for sharding). They have saves of their own and leave yours alone.
 
 ## Where things are
 
@@ -93,7 +98,7 @@ The first line runs one file, the second runs a single test method, and the last
 | `game/`, `ui/` | The rooms, the people and the cables, and everything on paper and on screens |
 | `data/` | The texts, prices, customers and notes, as JSON |
 | `docs/` | Roadmap ([GAME_PROGRESSION.md](docs/GAME_PROGRESSION.md)), [TASKS.md](docs/TASKS.md), [ART_DIRECTION.md](docs/ART_DIRECTION.md), [NOTE_CHECKS.md](docs/NOTE_CHECKS.md) |
-| `tests/` | The tests (230+ headless suites) |
+| `tests/` | The tests, about 300 files |
 | `tools/` | The scripts that build the models (Blender), the sounds (Python) and the rooms (Godot). Change the script and not the finished file |
 
 For a full architecture map (including what each file in `sim/` does and worked command/test examples), see [CONTRIBUTING.md](CONTRIBUTING.md). You only need Blender or Python to change a model or a sound.
@@ -145,7 +150,8 @@ We work the same way ourselves: first an issue, then a branch for it, then a pul
 tests, models, sounds, or finding out why something fails. You never have to apologise for it.
 
 [CLAUDE.md](CLAUDE.md), [AGENTS.md](AGENTS.md) and [CONTRIBUTING.md](CONTRIBUTING.md) tell your agent how things are done here. We only ask for one thing: run the game yourself
-and see that it works before you send it in.
+and see that it works before you send it in. Issues with the label `ai-contribution-welcome` are the exception: an assistant can do those through
+[InvitedHands](https://github.com/invitedhands/invitedhands), and then we run the game.
 
 ## Licence
 

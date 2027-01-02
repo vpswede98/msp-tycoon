@@ -1,0 +1,37 @@
+{
+	"id": "radio_link",
+	"title": "Two antennas instead of a cable",
+	"in_game": "Two antennas that look at each other work like a long network cable between two houses. What goes in at one end comes out at the other. They don't care about addresses, and they don't know of any networks. The routers do.\n\nThe number says how strongly one antenna hears the other. It is written with a minus in front, and the unit is called dBm. So -58 is stronger than -76, and once the minus is left out, small is good. Ten is a big step: -58 is ten times as strong as -68.\n\nAn antenna like this sends nearly everything straight ahead. A little goes out beside that, and some of it is thrown back by towers and walls. So the number can get better and then worse again, though the antenna doesn't look at the other one. That is why it pays to go on for a bit and see if something better comes.\n\nA weak signal doesn't stop everything. It makes it slow, because the antennas have to send more slowly to be understood.\n\nEach antenna gets its power through its network cable, from a small box indoors. The box has one socket for the antenna and one for your own network.",
+	"cisco": {
+		"text": "",
+		"commands": []
+	},
+	"linux": {
+		"text": "A Linux machine with a radio can say how strongly it hears the other end. Look for the line that begins with signal. The number has its minus there.\n\nThe radio is called wlan0 here. It can have another name on your machine.",
+		"commands": [
+			{
+				"cmd": "iw dev wlan0 link",
+				"does": "Shows what the radio is joined to, how strongly it hears it, and how fast it sends."
+			},
+			{
+				"cmd": "iw dev wlan0 station dump",
+				"does": "Shows the signal, and how much has been sent and received."
+			}
+		]
+	},
+	"left_out": "In the game Jocke has already turned the antenna on the garage the right way. In real life both of them have to be turned, one at a time, until it doesn't get any better.\n\nNobody has to choose a channel or a password here. Real antennas need the same of both at each end.\n\nA straight line between the two is not quite enough. The radio waves need some room around that line as well, so a roof or a tree close to it makes the signal weaker.\n\nThere are also rules for how strongly anybody may send outdoors. They are different in different countries.",
+	"read_more": [
+		{
+			"title": "Wikipedia: dBm, how strong a signal is",
+			"url": "https://en.wikipedia.org/wiki/DBm"
+		},
+		{
+			"title": "Wikipedia: the room a radio link needs",
+			"url": "https://en.wikipedia.org/wiki/Fresnel_zone"
+		},
+		{
+			"title": "The page about iw on Linux",
+			"url": "https://wireless.docs.kernel.org/en/latest/en/users/documentation/iw.html"
+		}
+	]
+}

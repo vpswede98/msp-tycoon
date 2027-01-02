@@ -1,0 +1,182 @@
+{
+	"calendar": {
+		"told": "Jocke may call",
+		"asked": "Jocke calls again",
+		"buying": "the last evening to order for the roof",
+		"going": "the antennas go up on the roof of our office"
+	},
+	"net_name": "Antenna",
+	"things": {
+		"dishes": "the two antennas",
+		"boxes": "their two power boxes",
+		"boxes_alone": "the two power boxes for the antennas",
+		"r8": "an R8 for the office"
+	},
+	"call": {
+		"who": "Jocke, on the telephone",
+		"not_answered": "Jocke hung up. Click the phone to call him back.",
+		"opening": [
+			"It's Jocke. I'm on the roof of our office. Gittan had a wet patch in her ceiling, and I promised to look at it.",
+			"It was a seam in the tin, and it's shut now. But I can see the light from your garage up here. There's nothing in between but air."
+		],
+		"opening_again": [
+			"It's Jocke. I called before, but you didn't pick up. I'm back on the roof of our office, to see if my mending holds. Gittan had a wet patch in her ceiling.",
+			"It was a seam in the tin, and it's shut now. But I can see the light from your garage up here. There's nothing in between but air."
+		],
+		"with_lots": "The two antennas from Gävle are made for that. One on this roof and one on the garage, and it's as if we'd pulled a network cable over the town.",
+		"without": "There are antennas for that. One on this roof and one on the garage, and it's as if we'd pulled a network cable over the town.",
+		"why": "All we've written about our customers is on the computer in the office, behind one window to the street. With a cable like that, a copy could go to the server in the garage every night. And it would never go out on the internet.",
+		"question": "It takes a Saturday, while there's light. Can you be at the office on {date}, at {time}?",
+		"choices": {
+			"needs": {
+				"text": "What do we need for it?",
+				"reply": "We need {needs}. Datorhallen has that for {kr}.",
+				"have": "We have {have} already.",
+				"router": "An R8 is a bigger router. The one in the office only has room for one network, and the antennas want one of their own."
+			},
+			"safe": {
+				"text": "Is it safe to walk about up there?",
+				"reply": [
+					"There's a bridge along the ridge, a chimney to hold on to and a rope. You'll have the rope.",
+					"I've been up here for an hour, and I'm the careful one."
+				]
+			},
+			"yes": {
+				"text": "Yes. I'll be there.",
+				"reply": "Good. Wear something warm.",
+				"order": "All that's missing is {needs}.",
+				"order_later": "We still need {needs}. If you order it for the office tonight, it's here in time for {date}, so we take that Saturday."
+			},
+			"no": {
+				"text": "No. I'm not going up on a roof.",
+				"reply": "Then we leave it. I'm climbing down now, it's getting cold."
+			}
+		}
+	},
+	"say": {
+		"when": "If you order tonight, we go up on {roofs_date}, at {roofs_time}.",
+		"roofs_swap": "The old router only has room for one network, and the antennas need one of their own. So the new R8 goes in first. It takes over all the settings from the old one.",
+		"roofs_swap_again": "The old router only has room for one network, and the antennas need one of their own. The new R8 takes over all the settings from it.",
+		"roofs_up_jocke": "I put the new R8 in here this morning. You did the same thing once at the clinic, so there was no need to do it again. The attic is unlocked, and the hatch in the roof is open. The steel bands, the antenna and the cable are up there already.",
+		"roofs_up": "The attic is unlocked, and the hatch in the roof is open. The steel bands, the antenna and the cable are up there already.",
+		"roofs_up_again": "The antenna on our roof isn't ready yet. Everything is where you left it.",
+		"roofs_to_office": "It's Saturday, and we're going up on the roof of our office.",
+		"roofs_to_office_again": "There's more to do about the antennas, and it's at our office.",
+		"down_good": "{roofs_signal}. It doesn't get much better than that.",
+		"down_slow": "{roofs_signal}. That works, but it'll be slow. If you want to, loosen the bolts and turn it some more.",
+		"numbers_server": "The server in the garage is {roofs_server}, and the office has numbers from {roofs_office_net} too. So the computer here thinks the server is in this room, and never asks the router.",
+		"numbers_back": "It came all the way to the server. But the answer has to go to {roofs_office_net}, and the garage has a network with the same numbers. So the answer never leaves the garage.",
+		"garage_back": "It came all the way to the server this time. The answer got as far as the router in the garage. That one has never heard of {roofs_office_net}, so it sent the answer out on the internet.",
+		"garage_back_ask": "The router in the garage needs a route too, the other way. That's done in the garage, so drive there.",
+		"garage_link": "The antenna on the garage is up, but I found no free port on the router for it.",
+		"garage_link_ask": "Drive to the garage and make room for it on the router.",
+		"trace": "The two houses are joined, but the computer in the office still doesn't get an answer from the server.",
+		"trace_ask": "Ping {roofs_server} from the computer in the office, and press Why to see where it stops."
+	},
+	"asked": {
+		"more": {
+			"text": "What else can it do?",
+			"reply": [
+				"It could be a spare road. If the line to the office ever goes down, the office can use ours in the garage instead.",
+				"For that, the router in the office needs one more route: to 0.0.0.0, which means everything else, with the mask 0.0.0.0, through the router in the garage. Let it count as 10. The office's own line counts as 1, so the spare one is only used when the router sees that its own line is gone.",
+				"It's nothing we need this winter. But it's one route, and it costs nothing."
+			],
+			"shut": "It can work the other way round too: if the garage's own line goes down, it can use the office's. But our server is on the same network as the customers' machines, and the router in the garage doesn't let that network start anything towards the office. That has to be opened first."
+		},
+		"blown": {
+			"text": "What happens when it blows?",
+			"reply": [
+				"Two steel bands and two bolts hold it. That chimney has stood through more winters than the two of us, so I'm not worried about that end.",
+				"If it does turn a bit, the number gets worse and the copy gets slower. Then one of us goes up and turns it back."
+			]
+		}
+	},
+	"aim": {
+		"nothing": "I don't hear you yet.",
+		"lost": "Gone. I don't hear you any more.",
+		"first": "There you are. {now}.",
+		"number": "{now}.",
+		"same": "Still {now}.",
+		"back": "{now}. That's worse, go back.",
+		"still_nothing": "Still nothing.",
+		"lowest": "{now}. That's the lowest so far.",
+		"was": "{now}. It was {best} a while ago.",
+		"was_before": "Nothing now. It was {best} a while ago.",
+		"no_cable": "I can't hear anything before the cable is in.",
+		"where": "I don't hear you at all. Turn it more to the right. From where you stand, I'm a bit to the right of the church tower.",
+		"where_past": "I don't hear you at all. Turn it more to the left. From where you stand, I'm a bit to the right of the church tower.",
+		"echo_left": "{now}. I think I only hear you by way of the church. I'm on the other side of the tower, so go on to the right.",
+		"echo_right": "{now}. I think I only hear you by way of some other house. I'm nearer the church tower, so go back to the left."
+	},
+	"copies": {
+		"title": "Copies",
+		"close": "Close",
+		"what": "What we've written about our customers, {gb} GB",
+		"where": "Every night at {at}, to {server} in the garage, {ip}",
+		"columns": ["The night to", "It took", "Copied"],
+		"minutes": "{n} minutes",
+		"hours": "{h} h {m} min",
+		"done": "all of it",
+		"part": "{share} percent of it",
+		"none": "nothing",
+		"first": "The first copy is made tonight at {at}.",
+		"part_foot": "It stops at {until}, before anybody comes to work. The next night it begins again.",
+		"broken": "It wouldn't get there now. {why}"
+	},
+	"play": {
+		"up": "Take the rope and go up on the roof",
+		"down": "Go down to the office",
+		"hands_full": "Hang up the antenna first, or put it back with a right click.",
+		"band1": "Tighten the upper steel band",
+		"band2": "Tighten the lower steel band",
+		"lift": "Pick up the antenna",
+		"hang": "Hang the antenna on the holder",
+		"hang_back": "Right click puts it back.",
+		"cable": "Plug in the cable, and let the rest down through the hatch",
+		"turn": "Turn the antenna",
+		"turn_how": "Hold the left button and move the mouse.",
+		"tight": "The two bolts are tight. Loosen them first.",
+		"bolts_on": "Tighten the two bolts",
+		"bolts_off": "Loosen the two bolts",
+		"office": {
+			"roof_dishes": "Look at the antennas",
+			"roof_dishes_say": "Two antennas from Datorhallen. One is for the roof here, and one for the garage.",
+			"roof_boxes": "Look at the power boxes",
+			"roof_boxes_say": "Two power boxes from Datorhallen, one for each antenna. They send the power up through the network cable.",
+			"power_box": "the antenna's power box",
+			"box_after": "About 40 chargers from Gävle. The two power boxes for the antennas aren't among them any more. One is on the counter, and the other one is in the garage.",
+			"put": "Put the R8 here instead of the old router",
+			"carried": "Click the old router on the counter. The R8 takes its place, with its settings and its cables. Right click puts it back on the floor."
+		},
+		"marks": {
+			"band1": "The upper band",
+			"band2": "The lower band",
+			"lift": "The antenna",
+			"hang": "Hang it here",
+			"roof_cable": "The cable",
+			"dish": "Turn it",
+			"bolts": "The two bolts",
+			"hatch": "Down to the office",
+			"roof_rope": "Up on the roof"
+		},
+		"card": {
+			"on_the_way_up": "Up the stairs, through the attic and out at the hatch.",
+			"on_the_way_down": "In at the hatch, and down the stairs.",
+			"carried": "Click the holder on the chimney to hang the antenna on it.",
+			"first_down": "Go down to the office first. Click the hatch.",
+			"turning": "Turn the antenna until the number is small",
+			"turning_where": "Hold the left button and move the mouse, slowly. When the number won't get any smaller, right click to let go, and click the two bolts.",
+			"turning_say": "Turn it slowly, and listen for the number. Small is good. Sideways first, then up and down."
+		},
+		"keys": [
+			[
+				"Left button held",
+				"Turn the antenna"
+			],
+			[
+				"Right click",
+				"Let go of the antenna, or put it back"
+			]
+		]
+	}
+}

@@ -28,8 +28,8 @@ func test_from_the_mail_to_the_choice() -> void:
 	does(h, HangNoteCommand.new())
 	var came: Array = []
 	for turn: int in 3:
-		go(h, "garage")
-		rest(h)
+		# Zeb asks for work once more on one of these evenings, and is told "not now".
+		home_until(h, func() -> bool: return (staff(h)["letters"] as Dictionary).size() > came.size())
 		equal(now(h), "meet", "somebody has written")
 		var who: String = str((staff(h)["letters"] as Dictionary).keys()[-1])
 		came.append(who)

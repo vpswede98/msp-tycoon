@@ -552,21 +552,49 @@ static func new_day(sim: NetworkSim) -> Array[Dictionary]:
 		# He was done with all there was when this game was saved.
 		zeb.ring_day = zeb.next_ring(sim.firm.day, sim.firm)
 	ZebDays.make_room(sim.firm)
-	if zeb.stage != WORKS or zeb.ring_day < 0 or sim.firm.day < zeb.ring_day or str(zeb.call.get("state", "")) == WANTS:
-		return out
+	if not is_due(sim) or ZebAlone._is_monday(sim.firm):
+		return out  # on the Monday after the night they come when the clinic has been seen to
 	if is_held_back(sim):
 		zeb.ring_day = GameDate.add_working_days(sim.firm.day, 1)
 		return out
+	return ring(sim)
+
+
+## True on the day he calls, or a customer does. Somebody new comes together with the clinic when it has an evening soon: see FullDays.
+## With `joins` the day has something in it already, and then there is nothing to wait for but the night at the clinic.
+static func is_due(sim: NetworkSim, joins: bool = false) -> bool:
+	var firm: Firm = sim.firm
+	var zeb: Zeb = firm.zeb
+	# One that has waited for the clinic's night has no day yet.
+	var at: int = int(zeb.done[-1]["day"]) + int(value("autumn_between")) if zeb._waits_for_autumn() and zeb.next_id() == ZebSame.ID else zeb.ring_day
+	if not is_open() or zeb.stage != WORKS or at < 0 or firm.day < at or str(zeb.call.get("state", "")) == WANTS:
+		return false
+	if not zeb.call.is_empty():
+		return true
+	if zeb.next_id() == "":
+		return false
+	var from: int = ZebSame.fitting_day(firm, firm.day) if zeb.next_id() == ZebSame.ID else at
+	if joins and Care.next_stage(firm) != Care.NIGHT:
+		return from >= 0 and from <= firm.day
+	return from >= 0 and from <= firm.day and FullDays.zeb_day(firm, from, true) <= firm.day
+
+
+## The day the next one comes as far as anybody can know, never before tomorrow, or -1.
+static func next_evening(firm: Firm) -> int:
+	var zeb: Zeb = firm.zeb
+	if not is_open() or zeb.stage != WORKS or not zeb.call.is_empty() or zeb.next_id() == "":
+		return -1
+	var from: int = maxi(zeb.ring_day, GameDate.add_working_days(firm.day, 1)) if zeb.ring_day >= 0 else zeb.next_ring(firm.day, firm)
+	return FullDays.zeb_day(firm, ZebSame.fitting_day(firm, from) if zeb.next_id() == ZebSame.ID and from >= 0 else from)
+
+
+## It is the day. Returns what happens.
+static func ring(sim: NetworkSim) -> Array[Dictionary]:
+	var zeb: Zeb = sim.firm.zeb
+	var out: Array[Dictionary] = []
 	zeb.ring_day = sim.firm.day
 	if zeb.call.is_empty():
-		var next: String = zeb.next_id()
-		if next == "":
-			return out
-		if next == ZebSame.ID and ZebSame.fitting_day(sim.firm, sim.firm.day) != sim.firm.day:
-			# The day was set for one that is not open any more, and this one has a date of its own.
-			zeb.ring_day = zeb.next_ring(sim.firm.day, sim.firm)
-			return out
-		ZebCall.begin(sim, next)
+		ZebCall.begin(sim, zeb.next_id())
 		if calls_first(str(zeb.call["id"])):
 			out.append({"type": "zeb_rings", "day": sim.firm.day, "call": zeb.call["id"], "needs_player": true})
 			return out
@@ -616,12 +644,12 @@ static func waiting(firm: Firm) -> Array[Dictionary]:
 		out.append({"day": settled if settled >= 0 else GameDate.add_working_days(maxi(firm.day, int(zeb.done[-1]["day"]) + int(value("quiet_at_most"))), 1), "text": words["customer"]})
 	elif is_open() and zeb._waits_for_autumn():
 		# -1 is one that waits for something else, and that is in the calendar itself.
-		var its_day: int = zeb.next_ring(firm.day, firm)
+		var its_day: int = next_evening(firm)
 		if its_day > firm.day:
 			out.append({"day": its_day, "text": words["customer" if zeb.next_id() == ZebSame.ID else "rings"]})
-	elif is_open() and zeb.stage == WORKS and zeb.call.is_empty() and zeb.ring_day > firm.day and zeb.next_id() != "":
+	elif is_open() and zeb.stage == WORKS and zeb.call.is_empty() and zeb.ring_day >= 0 and zeb.next_id() != "":
 		# Nobody has called yet, so nobody knows of it.
-		var its_day: int = ZebSame.fitting_day(firm, zeb.ring_day) if zeb.next_id() == ZebSame.ID else zeb.ring_day
+		var its_day: int = next_evening(firm)
 		if its_day >= 0:
 			out.append({"day": its_day, "text": words["rings" if calls_first(zeb.next_id()) else "customer"]})
 	elif is_open() and zeb.stage == WORKS and not zeb.call.is_empty() and zeb.ring_day > firm.day:
@@ -713,7 +741,7 @@ static func fits(sim: NetworkSim) -> bool:
 	var been: Array = zeb.done.map(func(one: Dictionary) -> String: return str(one["id"]))
 	if not zeb.call.is_empty():
 		been.append(str(zeb.call["id"]))
-	var there: Array = sim.known.filter(func(site: String) -> bool: return Sites.is_by_phone(sim, site) and not Standard.is_place(site))
+	var there: Array = sim.known.filter(func(site: String) -> bool: return Sites.is_by_phone(sim, site) and not Standard.is_place(site) and site != ShopDay.SITE)
 	if there.size() != been.size() or not been.all(func(site: String) -> bool: return there.has(site)):
 		return false
 	if not Array(there).all(func(site: String) -> bool: return sim.firm.lines.has(site)):

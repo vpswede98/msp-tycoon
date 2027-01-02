@@ -1,0 +1,35 @@
+{
+	"id": "ospf",
+	"title": "Routers that tell each other the way",
+	"in_game": "A route is typed in by somebody, and stays as it is whatever happens to the network. With OSPF the routers do that part themselves. Each tells the others which networks it stands on. All of them draw the same map from it, and each finds its own shortest ways there.\n\nIt begins with a hello. A router says hello on every network that OSPF runs on, and listens for others.\n\nTwo become neighbours when they agree on four things: the area, the mask, how often they say hello, and how long they wait before they take the other for gone. Each also needs a router ID that nobody else has. An area is a part of the network with a map of its own, and on this sheet there is only one. If one of these is wrong, the cable and the addresses can be right, a ping between the two gets through, and they still don't hear of each other's networks.\n\nThe shortest way is the one with the lowest cost. Each router adds up what it costs to send out on every cable on the way, and here that is 1 for a cable unless you say otherwise. The cost belongs to the side that sends. If you change it at one end only, the answer can come back another way.\n\nWhen a cable goes, the routers tell each other, and what went that way takes the next best one. When the cable is back, so is the old way.\n\nA network with only computers on it should be told of, but there is no router to say hello to there. Such a side is set to be quiet, or passive as Cisco calls it.\n\nA route that you type in counts as 1, and what OSPF has learned counts as 110. When both lead to the same network, the typed one is used, even when it is the longer way. Give it a number above 110, and it is a spare that waits until OSPF has nothing better.\n\nThe router that leads to the internet can tell the others that everything else goes through it. Then only that one needs a route typed in.",
+	"cisco": {
+		"text": "The number after router ospf only counts inside the router itself. The neighbours can have another. The area is what has to be the same.\n\nThe mask after a network is written the other way round: 0.0.0.3 goes with 255.255.255.252.",
+		"commands": [
+			{"cmd": "router ospf 1", "does": "Switches OSPF on and goes to its settings."},
+			{"cmd": "router-id 1.1.1.1", "does": "The name of this router among the others."},
+			{"cmd": "network 10.0.12.0 0.0.0.3 area 0", "does": "Runs OSPF on every interface with an address in 10.0.12.0 to 10.0.12.3, in area 0."},
+			{"cmd": "passive-interface gigabitethernet 0/1", "does": "Says no hello there, and still tells of the network."},
+			{"cmd": "default-information originate", "does": "Tells the others that everything else goes through here, while this router has a way there itself."},
+			{"cmd": "ip ospf cost 10", "does": "For an interface you have chosen: what it costs to send out there."},
+			{"cmd": "ip ospf hello-interval 5", "does": "For an interface you have chosen: seconds between each hello. The waiting time becomes four times that, unless it has been set itself."},
+			{"cmd": "show ip ospf neighbor", "does": "Lists the neighbours. FULL is a neighbour that has the same map. Between two that are neither DR nor BDR, 2WAY is as it should be."},
+			{"cmd": "show ip route", "does": "Lists all the ways. Those that begin with O were learned with OSPF."}
+		]
+	},
+	"linux": {
+		"text": "Linux does it with a program beside the kernel. This is FRRouting, whose commands look like Cisco's and are typed after vtysh. The mask is an ordinary length here.",
+		"commands": [
+			{"cmd": "router ospf", "does": "Switches OSPF on and goes to its settings."},
+			{"cmd": "ospf router-id 1.1.1.1", "does": "The name of this router among the others."},
+			{"cmd": "network 10.0.12.0/30 area 0", "does": "Runs OSPF on the interfaces with an address in that network, in area 0."},
+			{"cmd": "ip ospf passive", "does": "For an interface you have chosen: says no hello there, and still tells of the network."},
+			{"cmd": "show ip ospf neighbor", "does": "Lists the neighbours."},
+			{"cmd": "show ip ospf route", "does": "Lists what was learned."}
+		]
+	},
+	"left_out": "Only one area. With several, routers on the border tell each side about the other, by rules that are not here. If you use two, the sheet says that it doesn't know.\n\nTime. Neighbours find each other at once here, and a cable that goes is noticed at once. When a neighbour goes silent behind a switch, a real router waits out the dead time first: 40 seconds, unless somebody has changed it.\n\nWho is DR. On a network with several routers, one of them keeps the map for all, and one is ready to take over. Here they are the two with the highest router IDs, as when all begin at the same moment. In real life the one that was there first stays DR.\n\nTwo ways that cost the same. Real routers share what they send between them. Here all of it takes the first in the list. Both are there when you look.\n\nHow fast a cable is. Real routers work out the cost from the speed. Here every cable costs 1.\n\nPasswords between neighbours, and routes that come from other places than OSPF. The internet side of an R8 never takes part.",
+	"read_more": [
+		{"title": "Cisco Press: OSPF in one area, step by step", "url": "https://www.ciscopress.com/articles/article.asp?p=3197438&seqNum=3"},
+		{"title": "FRRouting: OSPF on Linux", "url": "https://docs.frrouting.org/en/latest/ospfd.html"}
+	]
+}

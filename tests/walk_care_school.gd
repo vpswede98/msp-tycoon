@@ -208,24 +208,3 @@ func _press_password() -> void:
 	await wait(0.6)
 	await snap("password_changed")
 	check("it has one of its own", str(device("s_box")["password"]) != "", str(device("s_box")["password"]))
-
-
-## Scrolled to with the wheel, as anybody does.
-func _into_view(control: Control) -> void:
-	var around: Node = control.get_parent()
-	while around != null and not around is ScrollContainer:
-		around = around.get_parent()
-	if around == null:
-		return
-	var shown: ScrollContainer = around as ScrollContainer
-	for i: int in 40:
-		if shown.get_global_rect().encloses(control.get_global_rect()):
-			return
-		for down: bool in [true, false]:
-			var wheel := InputEventMouseButton.new()
-			wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN
-			wheel.pressed = down
-			wheel.position = root.get_final_transform() * centre_of(shown)
-			wheel.global_position = wheel.position
-			Input.parse_input_event(wheel)
-		await process_frame

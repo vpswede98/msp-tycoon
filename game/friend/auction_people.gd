@@ -63,6 +63,8 @@ const LIFT_SECONDS := 0.55
 	set(value):
 		with_truck = value
 		_show_truck()
+## Somebody else who moves as `person` does, out of a model with the same parts: its name in assets/models. Empty is `person` as they are.
+@export var looks_like: String = ""
 
 var _point: Vector3 = NOWHERE
 var _aside: float = 0.0           # seconds left of looking at something of their own although there is a point
@@ -104,7 +106,7 @@ func _ready() -> void:
 	_rng.seed = 20081129 + int(person) * 1613
 	_clock = _rng.randf_range(0.0, 200.0)          # nobody breathes with somebody else, nor as fast
 	_breath_rate = _rng.randf_range(0.80, 1.25)
-	var model: Node3D = (load("res://assets/models/%s.glb" % FILES[person]) as PackedScene).instantiate() as Node3D
+	var model: Node3D = (load("res://assets/models/%s.glb" % (looks_like if looks_like != "" else FILES[person])) as PackedScene).instantiate() as Node3D
 	add_child(model)
 	for node: Node in model.find_child("Torso", true, false).get_parent().get_children():
 		if node is Node3D:

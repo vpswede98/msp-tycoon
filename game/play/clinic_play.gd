@@ -17,7 +17,6 @@ const COMPUTERS: Dictionary = {
 const TREATMENT_REACH := 2.5                  ## to the screen in the treatment room, past the chair
 const EVA_ROUND := 0.20    ## metres round her that nobody else can stand in
 const NARROW := "StandEvaPictures"   ## between the stool and the worktop, on the only way to the X-ray computer
-const LOOK_UP := 0.7        ## seconds from the floor to the shelf
 ## The boxes on the floor: what is ordered -> the node of its box.
 const BOXES: Dictionary[String, String] = {"r8": "BoxRouter", "s24v": "BoxSwitch", "r5_attic": "OldRouter", "r5w": "BoxRouterR5"}
 const R8_HIGH := 0.049
@@ -531,22 +530,6 @@ func _takes(item: String) -> Dictionary:
 
 
 ## Two places: the old one itself, and on top of it.
-## Whoever stands up with a box looks where it goes. Moving the mouse takes over at once.
-func _look_up_at(there: Vector3) -> void:
-	var to: Vector3 = there - _player.camera().global_position
-	var from := Vector2(float(_player.get("_yaw")), float(_player.get("_pitch")))
-	var wanted := Vector2(from.x + wrapf(atan2(-to.x, -to.z) - from.x, -PI, PI), atan2(to.y, Vector2(to.x, to.z).length()))
-	var last: Array[Vector2] = [from]
-	var turn: Tween = _game.create_tween()
-	turn.tween_method(func(at: Vector2) -> void:
-		if not last[0].is_equal_approx(Vector2(float(_player.get("_yaw")), float(_player.get("_pitch")))):
-			turn.kill()
-			return
-		_player.set("_yaw", at.x)
-		_player.set("_pitch", at.y)
-		last[0] = at, from, wanted, LOOK_UP).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-
-
 func _make_spots(old: String) -> void:
 	for pair: Array in [["instead", Vector3(0.0, 0.02, 0.05), 0.085], ["beside", Vector3(0.0, 0.17, 0.05), 0.085]]:
 		var spot := Interactable.new()

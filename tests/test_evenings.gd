@@ -29,11 +29,11 @@ func test_idle_steps_are_steps() -> void:
 func test_home_until_somebody_writes() -> void:
 	var h: GameHost = _guided("micke")
 	var day: int = int(firm(h)["day"])
-	equal(firm(h)["rest"], {"day": day + 5, "text": GameDate.of(day + 5)["text"], "idle": true, "known": false, "waits": false, "why": "", "passes": false, "over": false, "hooks": [], "soon": -1, "soon_text": ""}, "nobody has said that somebody writes then")
+	equal(firm(h)["rest"], {"day": day + 5, "text": GameDate.of(day + 5)["text"], "idle": true, "known": false, "waits": false, "why": "", "passes": false, "over": false, "hooks": [], "left": ""}, "nobody has said that somebody writes then")
 	equal(does(h, EndDayCommand.new(day + 2))["days"], 2, "no further than asked")
 	var reply: Dictionary = rest(h)
 	equal([reply["day"], reply["days"], _step(h)], [day + 5, 3, "gittan_read"], "until she has written")
-	equal(firm(h)["rest"], {"day": day + 6, "text": GameDate.of(day + 6)["text"], "idle": false, "known": true, "waits": true, "why": "", "passes": false, "over": false, "hooks": [], "soon": -1, "soon_text": ""}, "with something to do it is tomorrow")
+	equal(firm(h)["rest"], {"day": day + 6, "text": GameDate.of(day + 6)["text"], "idle": false, "known": true, "waits": true, "why": "", "passes": false, "over": false, "hooks": [], "left": ""}, "with something to do it is tomorrow")
 	equal(rest(h)["days"], 1, "and then one evening is one evening")
 
 

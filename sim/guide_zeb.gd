@@ -10,7 +10,7 @@ const IDLE: PackedStringArray = ["zeb_wait", "zeb_lost"]
 ## The paper with what a customer has written down, as a thing in the room.
 const NOTE := "zeb_note"
 ## The papers on the hooks can wait until he has got his answer.
-const PAPERS: PackedStringArray = ["errands_read", "errands_pick", "errands_left", "errand_tomas"]
+const PAPERS: PackedStringArray = ["errands_read", "errands_pick", "errands_left", "errand_tomas", "errand_ingegerd"]
 
 
 static func of(state: Dictionary) -> Dictionary:

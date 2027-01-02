@@ -14,8 +14,13 @@
 	"open_zeb_e": true,
 	"open_walk_in": true,
 	"open_auction": true,
-	"open_console": false,
-	"open_standard": false,
+	"open_console": true,
+	"open_standard": true,
+	"open_d": true,
+	"open_routes": true,
+	"open_roofs": true,
+	"open_loops": true,
+	"open_race": true,
 	"clinic": {
 		"rings_after_night": 2,
 		"night_is_old_after": 14,
@@ -44,7 +49,7 @@
 		"hood": {"watts": 800, "kwh": 1.2}
 	},
 	"school": {"km": 14},
-	"walk_in": {"first_day": 123, "last_day": 144, "pay": 150},
+	"walk_in": {"first_day": 212, "last_day": 233, "may_first": 123, "may_last": 144, "with": ["asked_agneta", "agneta_thanks", "customer_calls", "customer_note", "customer_two", "asked_lars_ake", "zeb_rings"], "pay": 150},
 	"mill": {
 		"after_micke": 1,
 		"without_micke": 3,

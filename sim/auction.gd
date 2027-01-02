@@ -43,8 +43,6 @@ const RUBBED_OUT := -1
 
 ## For a test: 1 lets it come and 0 does not, whatever the data says. -1 asks the data.
 static var forced: int = -1
-## The same for the switch that only talks, which is in nobody's way until there is something to type on.
-static var forced_console: int = -1
 
 var state: String = NONE
 ## The Saturday it is, and the evening the catalogue came.
@@ -76,9 +74,9 @@ static func is_open() -> bool:
 	return forced == 1 if forced != -1 else bool(OutWork.read_file(OutWork.PATH).get("open_auction", false))
 
 
-## Whether the switch from the auction can be used: "open_console" in data/site_work.json. Until then it is nowhere to be seen.
+## Whether the switch from the auction can be used. Until then it is nowhere to be seen.
 static func is_console_open() -> bool:
-	return forced_console == 1 if forced_console != -1 else bool(OutWork.read_file(OutWork.PATH).get("open_console", false))
+	return Console.is_open()
 
 
 static func value(key: String) -> Variant:
@@ -164,6 +162,7 @@ static func is_for_sale(firm: Firm) -> bool:
 static func put_out(sim: NetworkSim) -> void:
 	if is_console_open() and sim.firm.auction.owns_lots.has(SWITCH_LOT) and sim.has_device(K24) and not sim.is_present(K24):
 		sim.dev(K24).present = true
+		Console.as_it_came(sim, sim.dev(K24))
 		sim._settle()
 
 

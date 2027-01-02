@@ -46,6 +46,9 @@ signal watch_requested(spec: Dictionary)
 ## This computer's own firewall: see GuardWindow. They are the same as the window's, for whoever was here before it was.
 signal guard_requested(on: bool, open: Array)
 signal guard_undo_requested
+## Terminal, on a computer with the blue cable in it: see TerminalWindow. What is typed asks for `commands`, and TerminalWindow.show_replies() answers.
+signal terminal_commands_wanted(commands: Array)
+signal terminal_used
 
 const Filter := preload("res://ui/address_filter.gd")
 const ServerWindow := preload("res://ui/pc_screen/server_window.gd")
@@ -96,6 +99,8 @@ const COUNT_STEP_MIN := 0.05
 const PING_STEP := 0.9 ## seconds between reply lines, matched by the packets in the room
 
 var host_name: String = "pc-1"
+## What the button that leaves the screen says. Nobody sits at a computer on the sheet of network mode.
+var leave_text: String = "Stand up"
 
 var _ui_font: SystemFont
 var _ui_bold: SystemFont
@@ -103,6 +108,15 @@ var _mono_font: SystemFont
 var _fields: Dictionary[String, LineEdit] = {}
 var _marks: Dictionary[String, Label] = {}
 var _status: Label
+## What is said when it was given no address and has taken one of its own, with {ip}. "" when it was given one.
+var by_itself: String = ""
+## What there is to say of an address it was lent and would not be given now, with a place for {ip}. "" for every other. Only on a sheet.
+var lent: String = "":
+	set(value):
+		var is_other: bool = value != lent
+		lent = value
+		if is_other and _status != null and _is_auto() and _from_network.on and _current.has("seen"):
+			_say_auto()
 var _output: RichTextLabel
 var _input: LineEdit
 var _prompt_label: Label
@@ -159,6 +173,7 @@ var _task_bar: Panel
 var _tasks: Dictionary[String, Button] = {}
 var _slots: Dictionary = {}           ## key -> {"width", "button": null until there is one}. Those whose button is hidden take no room
 var _guard: GuardWindow               ## this computer's own firewall, once it has one
+var _terminal: TerminalWindow         ## while a blue cable is in this computer
 var _customers: Array = []
 var _before_server: String = "console"
 var _history: PackedStringArray = PackedStringArray()
@@ -283,6 +298,45 @@ func set_guard(device: Dictionary, near: String) -> void:
 func show_guard_result(reply: Dictionary) -> void:
 	if _guard != null:
 		_guard.show_result(reply)
+
+
+## What is at the other end of the blue cable, if there is one in this computer. The program is here for as long as it is. A window that is open when the
+## cable goes says so, and goes when it is closed.
+func set_terminal(state: Dictionary, pc_id: String) -> void:
+	if _terminal == null:
+		if TerminalWindow.box_at(state, pc_id) == "":
+			return
+		_terminal = TerminalWindow.attach(self)
+		_terminal.commands_wanted.connect(func(commands: Array) -> void: terminal_commands_wanted.emit(commands))
+		_terminal.note_requested.connect(_on_note)
+		_terminal.used.connect(_on_terminal_used)
+	_terminal.set_state(state, pc_id)
+	_on_terminal_used()
+
+
+## The window, or null while this computer has no such program.
+func terminal() -> TerminalWindow:
+	return _terminal
+
+
+func _on_terminal_used() -> void:
+	if _terminal != null and not _terminal.visible and not _terminal.has_cable():
+		_terminal.detach()
+		_terminal = null
+	_paint_tasks()
+	terminal_used.emit()
+
+
+## Whether Terminal is the window that lies over the others, and so the only one in use.
+func _terminal_is_used() -> bool:
+	return _terminal != null and _terminal.visible and is_in_front(_terminal)
+
+
+func _paint_tasks() -> void:
+	for key: String in _tasks:
+		_paint_task(key, false)
+	if _terminal != null:
+		_terminal.paint_task()
 
 
 ## The window, or null while this computer has no firewall.
@@ -439,6 +493,8 @@ func restart() -> void:
 	close_page()
 	if _guard != null:
 		_guard.close()
+	if _terminal != null:
+		_terminal.forget()
 	if _windows.is_empty():
 		return
 	_lines.clear()
@@ -656,6 +712,13 @@ func set_attention(window: String, field: String = "") -> void:
 
 ## Put the cursor where the current step happens: the wanted field, or the command line.
 func focus_wanted() -> void:
+	if _terminal != null and _terminal.visible:
+		if not _new_mail_waits and _wanted_window != "mail":
+			# It lies over the others, and whoever sits down again goes on where they were.
+			_terminal.open()
+			_away = false
+			return
+		_terminal.close()
 	if _new_mail_waits:
 		# It came while a paper lay in front of the screen, which has just been put away.
 		_new_mail_waits = false
@@ -784,7 +847,8 @@ func _build() -> void:
 	add_child(bar)
 	_task_bar = bar
 	bar.child_entered_tree.connect(func(_button_there: Node) -> void: fit_tasks.call_deferred())
-	var stand: Button = _button("Stand up", Rect2(6, 5, 150, 36))
+	var stand: Button = _button(leave_text, Rect2(6, 5, 150, 36))
+	stand.name = "Leave"
 	stand.pressed.connect(_on_stand)
 	bar.add_child(stand)
 	bar.add_child(_label(host_name, _ui_font, 20, INK, Vector2(176, 10)))
@@ -1233,7 +1297,11 @@ func _lock_fields() -> void:
 func _say_auto() -> void:
 	var has: bool = str(_current["ip"]) != ""
 	_status.text = str(Loose.page_words("pc")["got" if has else "none"]).format({"ip": _current["ip"]})
-	_status.add_theme_color_override("font_color", GOOD if has else BAD)
+	if has and by_itself != "":
+		_status.text = by_itself.format({"ip": _current["ip"]})
+	elif has and lent != "":
+		_status.text = lent.format({"ip": _current["ip"]})
+	_status.add_theme_color_override("font_color", GOOD if has and by_itself == "" and lent == "" else BAD)
 
 
 func _on_apply() -> void:
@@ -1350,7 +1418,7 @@ func _on_command(text: String) -> void:
 
 func _print_settings() -> void:
 	_print_line("")
-	_print_line(" Address . . . . : " + _or_not_set(_current["ip"]))
+	_print_line((" Address . . . . : " if by_itself == "" else " Own address . . : ") + _or_not_set(_current["ip"]))
 	_print_line(" Subnet mask . . : " + _or_not_set(_current["mask"]))
 	_print_line(" Gateway . . . . : " + _or_not_set(_current["gateway"]))
 	if _features["dns"]:
@@ -2056,11 +2124,12 @@ func _on_task(key: String) -> void:
 	_use_window(key)
 	if _windows.has(key):
 		_windows[key].move_to_front()
+	_paint_tasks()
 
 
 func _paint_task(key: String, calling: bool) -> void:
 	var task: Button = _tasks[key]
-	var used: bool = key == _active
+	var used: bool = key == _active and not _terminal_is_used()
 	var box: StyleBoxFlat = _sunken(TITLE_CALL if calling else FRAME_LIGHT, FRAME_DARK) if used or calling else _raised(FRAME)
 	box.content_margin_left = 12.0
 	var lit: StyleBoxFlat = box.duplicate() as StyleBoxFlat

@@ -341,7 +341,7 @@
 		},
 		"waits": {
 			"fix_go": "Jocke has something to show you in the garage.",
-			"fix_go_been": "There's still an update to do at the clinic. They are open until eight.",
+			"fix_go_been": "The update at the clinic isn't done yet. They are open until eight.",
 			"fix_copy": "The copy at the clinic doesn't get through.",
 			"rest_list": "The list of updates hangs in our office.",
 			"rest_missed": "Some computers on the list in our office still don't have the update.",

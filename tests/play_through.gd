@@ -400,7 +400,6 @@ func _run() -> void:
 	await _play_after_online()
 	await _play_menu()
 	await _play_save_and_load()
-	await _play_start_over()
 	await _play_broken_save()
 	await _play_loan()
 
@@ -1115,6 +1114,10 @@ func stop_game() -> void:
 	for i: int in 4:
 		await process_frame
 	game = null
+	# Whatever was saved has to be taken up again the next time.
+	if FileAccess.file_exists(SAVE):
+		var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(SAVE))
+		check("what was saved can be loaded", saved is Dictionary and GameHost.new(1).load_save(saved as Dictionary))
 
 
 func clean_up() -> void:
@@ -1947,105 +1950,43 @@ func _play_save_and_load() -> void:
 	await esc_closes("_router5_sheet")
 
 
-func _play_start_over() -> void:
-	print("== start over")
-	var hud: Hud = game.get("_hud") as Hud
-	var devices: Dictionary = game.get("_devices") as Dictionary
-	var clipboard: Node3D = game.get_node("Firm/Clipboard") as Node3D
-	await tap(KEY_ESCAPE)
-	await wait(0.5)
-	await press(sheet("_pause"), "Start over")
-	await wait(0.3)
-	await snap("start_over_question")
-	check("Start over asks first, and says the save goes too", not (state()["cables"] as Array).is_empty() and has_label(sheet("_pause"), "saved game is thrown away"))
-	await tap(KEY_ESCAPE)
-	await wait(0.3)
-	check("Esc backs out of the question, menu stays", sheet("_pause").is_open and not (state()["cables"] as Array).is_empty())
-	await press(sheet("_pause"), "Start over")
-	await wait(0.3)
-	await press(sheet("_pause"), "Keep it")
-	await wait(0.3)
-	check("Keep it changes nothing", sheet("_pause").is_open and not (state()["cables"] as Array).is_empty() and FileAccess.file_exists(SAVE))
-	await press(sheet("_pause"), "Start over")
-	await wait(0.3)
-	var confirm: Button = find_button(sheet("_pause"), "Start over")
-	if confirm == null:
-		check("found the confirm button", false)
-		return
-	await mouse(centre_of(confirm))
-	await wait(0.8)
-	check("Start over clears cables", (state()["cables"] as Array).is_empty() and game.get_node("Cables").get_child_count() == 0)
-	check("Start over clears addresses", port("pc1", "eth0")["ip"] == "" and port("router", "eth0")["ip"] == "" and str(device("pc1").get("dns", "")) == "")
-	check("Start over unticks the jobs", not (game.get("_jobs_done") as Array)[0] and firm()["online"] == [false, false, false, false])
-	check("Start over closes the menu", not sheet("_pause").is_open)
-	check("Start over erases the save", not FileAccess.file_exists(SAVE))
-	check("it is the first evening with the first money", int(firm()["day"]) == 0 and int(firm()["money"]) == 8000 and int(firm()["loan"]) == 0
-			and (firm()["orders"] as Array).is_empty() and str(firm()["fibre"]["state"]) == "none")
-	await wait(1.0)
-	for name_in_room: String in ["FibreBox", "IspLetter", "Router5", "Switch8", "ShopBoxRouter", "ShopBoxSwitch"]:
-		check("Start over takes away " + name_in_room, not (game.find_child(name_in_room, true, false) as Node3D).visible)
-	var home: Transform3D = game.get("_router_home") as Transform3D
-	check("the old router is back on the bench shelf", (devices["router"] as Node3D).global_position.distance_to(home.origin) < 0.01
-			and not bool(device("router").get("stored", false)), str((devices["router"] as Node3D).global_position))
-	var screen: PcScreen = ((game.get("_monitors") as Dictionary)["pc1"] as MonitorScreen).screen
-	var windows: Dictionary = screen.get("_windows") as Dictionary
-	var fields: Dictionary = screen.get("_fields") as Dictionary
-	check("the PC has lost its Mail window and DNS field", (not windows.has("mail") or not (windows["mail"] as Control).visible)
-			and (not fields.has("dns") or not (fields["dns"] as LineEdit).visible))
-	check("Jocke remarks on it", said().contains("From the top"), said())
-	check("Jocke's PC has its address again", port("pc2", "eth0")["ip"] == "192.168.1.20")
-	check("the first step is back, with its marks", hud.step_text().contains("PC-1") and mark_texts().has("1  start here"), str(mark_texts()))
-	check("the clipboard is on its first page with no ticks", (game.get("_clipboard_heading") as Label3D).text == "Att göra / To do"
-			and (game.get("_job_ticks") as Array)[0].text == "")
-	GameSettings.guidance = false
-	game.call("_refresh_guide")
-	await process_frame
-	check("with guidance off the room has no marks", mark_texts().is_empty())
-	GameSettings.guidance = true
-	game.call("_refresh_guide")
-	await look(clipboard.global_position + Vector3(0.25, 0, 0.75), clipboard.global_position)
-	await snap("after_start_over")
-	player.global_position = Vector3(0.45, 0, 1.6)
-	player.set("_yaw", 0.12)
-	player.set("_pitch", -0.12)
-	await wait(0.3)
-	await snap("after_start_over_from_the_door")
-	await look_at_port("router/eth0")
-	var seen_now: Interactable = game.call("_look_target") as Interactable
-	check("the old router's ports work again", prompt().begins_with("Plug in a new cable"), "[%s] target=%s from %s router at %s" % [prompt(),
-			seen_now.kind + " " + seen_now.target if seen_now != null else "none", str(player.global_position), str((devices["router"] as Node3D).global_position)])
-	await look_at_port("pc1/eth0")
-	await cable("pc1/eth0", "switch/1")
-	await wait(0.8)
-	check("after the first step the game saves again", FileAccess.file_exists(SAVE))
-
-
 func _play_broken_save() -> void:
 	print("== a save that cannot be read")
 	await stop_game()
 	var file: FileAccess = FileAccess.open(SAVE, FileAccess.WRITE)
 	file.store_string("{\"version\": 1, \"devices\": {\"pc1\": ")
 	file.close()
-	await start_game()
-	check("a broken save gives a sentence", line_text().contains("could not be read") and line_text().contains("save_broken.json"), "[%s]" % line_text())
-	check("and a fresh start", int(firm()["day"]) == 0 and (state()["cables"] as Array).is_empty() and int(firm()["money"]) == 8000)
-	check("the broken file is set aside, beside the save", FileAccess.file_exists(SAVE_DIR.path_join("save_broken.json")) and not FileAccess.file_exists(SAVE))
-	await snap("broken_save")
-	await expect_said("Jocke starts from the first cable", "one cable from your PC")
+	await _sent_back("a broken save", "damaged")
 	# A save that reads as JSON but is not a game.
-	await stop_game()
 	file = FileAccess.open(SAVE, FileAccess.WRITE)
 	file.store_string("{\"version\": 1, \"devices\": 4}")
 	file.close()
-	await start_game()
-	check("a save that is not a game gives a sentence and a fresh start", line_text() != "" and int(firm()["day"]) == 0, "[%s]" % line_text())
-	print("        sentence: ", line_text())
-	await stop_game()
+	await _sent_back("a save that is not a game", "damaged")
 	file = FileAccess.open(SAVE, FileAccess.WRITE)
 	file.store_string("{\"version\": 99}")
 	file.close()
+	await _sent_back("a save from a newer game", "newer version")
+	SaveFile.erase(SAVE)
 	await start_game()
-	check("a save from a newer game says so", line_text().contains("newer version"), "[%s]" % line_text())
+
+
+## No new game is begun in the place of a save that cannot be played: the start screen says what it is, and the file stays.
+func _sent_back(what: String, why: String) -> void:
+	Playthroughs.keep_in(SAVE_DIR)
+	var was: String = FileAccess.get_md5(SAVE)
+	game = (load("res://game/garage/garage.tscn") as PackedScene).instantiate() as GarageGame
+	root.add_child(game)
+	var until_time: int = Time.get_ticks_msec() + 30000
+	while Time.get_ticks_msec() < until_time and (not current_scene is StartScreen or SceneChange.is_on(self)):
+		await process_frame
+	check(what + " leads to the start screen", current_scene is StartScreen)
+	check("which says why", root.find_children("*", "Label", true, false).any(func(label: Node) -> bool: return (label as Label).is_visible_in_tree() and (label as Label).text.contains(why)))
+	check("and the file is as it was", FileAccess.get_md5(SAVE) == was and not FileAccess.file_exists(SAVE_DIR.path_join("save_broken.json")))
+	if current_scene != null:
+		current_scene.queue_free()
+	for i: int in 4:
+		await process_frame
+	game = null
 
 
 ## A second play that begins with almost no money in the account.

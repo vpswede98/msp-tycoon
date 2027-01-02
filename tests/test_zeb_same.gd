@@ -320,7 +320,8 @@ func test_the_day_it_comes() -> void:
 	firm.care.stage = Care.MONDAY
 	firm.care.done[Care.MONDAY] = Zeb.day_named("2008-11-24")
 	firm.day = Zeb.day_named("2008-11-24")
-	equal(ZebSame.fitting_day(firm, firm.day + 1), Zeb.day_named("2008-11-26"), "the Wednesday after that Monday")
+	equal([ZebSame.fitting_day(firm, firm.day), ZebSame.fitting_day(firm, firm.day + 1)], [Zeb.day_named("2008-11-24"), Zeb.day_named("2008-11-25")],
+			"that Monday itself, when the clinic has been seen to, or the day after it")
 	close_it()
 
 
@@ -332,7 +333,13 @@ func test_the_day_of_one_that_was_shut() -> void:
 	firm.day = Zeb.day_named("2008-11-05")
 	firm.zeb.ring_day = firm.day
 	Zeb.new_day(h._sim)
-	equal([firm.zeb.call, firm.zeb.ring_day], [{}, Zeb.day_named("2008-11-18")], "he does not begin two weeks early")
+	# The old day stands in the save. Every time it is asked about, the one that comes next says its own.
+	equal([firm.zeb.call, Zeb.is_due(h._sim), Zeb.next_evening(firm)], [{}, false, Zeb.day_named("2008-11-18")], "he does not begin two weeks early")
+	check(Zeb.waiting(firm).any(func(event: Dictionary) -> bool: return int(event["day"]) == Zeb.day_named("2008-11-18")), "and the calendar has the right day")
+	firm.day = Zeb.day_named("2008-11-17")
+	equal(Zeb.is_due(h._sim), false, "nor the day before")
+	firm.day = Zeb.day_named("2008-11-18")
+	equal(Zeb.is_due(h._sim), true, "but on that day")
 	close_it()
 
 

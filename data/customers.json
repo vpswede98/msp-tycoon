@@ -1,6 +1,6 @@
 {
 	"order": ["gittan", "zeb", "tomas", "ingegerd"],
-	"others": {"clinic": "the clinic"},
+	"others": {"clinic": "the clinic", "shop_clocks": "the clock shop", "shop_barometers": "the barometer shop", "shop_list": "the shelf list"},
 	"unknown_visitor": "net:unknown",
 	"note_days": 4,
 	"move_minutes": 30,
@@ -58,7 +58,7 @@
 			"called": "Tomas", "own": "his own",
 			"size_why": "His files come to 31 GB, and they keep growing.",
 			"home": "net:tomas",
-			"host_name": "hedlundsror.example",
+			"host_name": "tolvansror.example",
 			"memory": 128,
 			"disk": 40,
 			"doors": [{"proto": "tcp", "port": 22, "inside": 22}],

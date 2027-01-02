@@ -306,7 +306,8 @@ func _edge_of_the_roof() -> void:
 	var car: Node3D = (play().room as Node3D).find_child("Car", true, false) as Node3D
 	var box := AABB()
 	for node: Node in car.find_children("*", "MeshInstance3D", true, false):
-		var own: AABB = car.global_transform.affine_inverse() * ((node as MeshInstance3D).global_transform * (node as MeshInstance3D).get_aabb())
+		# The two turns are put together first: by way of the world the box round a car that stands askew is three times as wide as the car.
+		var own: AABB = (car.global_transform.affine_inverse() * (node as MeshInstance3D).global_transform) * (node as MeshInstance3D).get_aabb()
 		box = own if box.size == Vector3.ZERO else box.merge(own)
 	var blind: PackedStringArray = []
 	var asked: int = 0
@@ -319,7 +320,9 @@ func _edge_of_the_roof() -> void:
 			asked += 1
 			var there: Interactable = game.call("_look_target") as Interactable
 			if there == null or there.kind != "leave":
-				blind.append("%s from %s: %s" % [edge, stand, there.kind if there != null else "nothing"])
+				var eye: Transform3D = player.camera().global_transform
+				var past: Vector3 = Geometry3D.get_closest_point_to_segment(edge, eye.origin, eye.origin - eye.basis.z * 5.0)
+				blind.append("%s from %s: %s. The eye is at %s and looks %.3f m past it" % [edge, stand, there.kind if there != null else "nothing", eye.origin, past.distance_to(edge)])
 	check("the edge of the car's roof is the car", blind.is_empty(), "%d of %d are not: %s" % [blind.size(), asked, blind])
 
 

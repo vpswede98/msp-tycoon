@@ -13,6 +13,9 @@ const AT_DEVICE: Dictionary = {
 	"set_port_vlan": "device_id", "set_router_net": "device_id", "remove_router_net": "device_id", "set_reach": "device_id",
 	"store_device": "device_id", "set_password": "device_id", "set_reach_ports": "device_id", "install_update": "device_id", "restart_pc": "device_id",
 	"set_guard": "device_id", "undo_update": "device_id", "pc_power": "device_id", "wipe_pc": "device_id", "put_back": "device_id",
+	"set_ports_vlan": "device_id", "set_name": "device_id", "set_spanning_tree": "device_id", "open_console": "device_id", "restart_device": "device_id", "empty_device": "device_id",
+	"power_plug": "device_id", "plug_console": "device_id", "close_console": "device_id", "set_secret": "device_id", "set_ports_shut": "device_id",
+	"set_route": "device_id", "remove_route": "device_id",
 }
 ## What is done with a cable: both ends of it have to be here.
 const WITH_CABLE: PackedStringArray = ["connect_cable", "disconnect_cable"]
@@ -24,8 +27,10 @@ const AT_DESK: PackedStringArray = ["ask_micke", "ask_customer", "answer_custome
 		"send_offer", "reply_mail", "invoice_clinic", "read_page", "invoice_mill", "ring_errand", "write_paper", "buy_for_staff", "set_hours", "give_notice",
 		"settle_zeb", "hear_customer", "send_zeb", "answer_zeb", "ask_zeb", "suggest_zeb", "hang_up_zeb", "pick_notes", "answer_mum",
 		"boy_answer", "boy_ask", "boy_city", "boy_tell", "boy_send", "boy_form",
-		"invoice_care", "send_errand", "write_slips", "plan_updates", "answer_auction",
-		"make_standard", "change_standard", "use_standard"]
+		"invoice_care", "send_errand", "write_slips", "plan_updates", "answer_auction", "answer_roofs", "ask_roofs",
+		"make_standard", "change_standard", "use_standard", "hang_standard",
+		"bill_way", "bill_call", "bill_bag", "bill_invoice", "bill_mail", "bill_door",
+		"sign_form", "send_paper", "judge_line", "roll_out", "write_why"]
 ## What is done in the Server window, at PC-1 when nothing else is said, and the field that says which PC it is.
 const AT_SCREEN: Dictionary = {"create_machine": "from_device", "set_machine": "from_device", "set_machine_power": "from_device", "delete_machine": "from_device", "set_watch": "from_device"}
 ## The server, what is on it, the old router, the generator and the phone on the bench.
@@ -37,7 +42,11 @@ const IN_GARAGE: PackedStringArray = ["do_stop", "reach_from_machine", "level_se
 const ANYWHERE: PackedStringArray = ["go", "end_day", "note_seen", "close_chapter", "reset", "set_card_machine", "look", "talk", "ask_pause", "ask_guest", "show_work",
 		"rent", "set_desk", "build_desk", "take_paper", "set_sign", "set_light", "plug_hood", "dictate_rule", "cut_cable", "yard_plug", "wall_box", "box_lead", "fibre_end", "lay_fibre", "line_turn", "say", "hang_note", "meet", "hire", "answer_staff", "pin_sheet",
 		"ask_stellan", "care_say", "mark_log", "set_copy", "stop_copy", "copy_now", "try_copy_back", "set_picture_address", "put_label", "night_drive", "put_candle", "hang_lamp", "call_clinic",
-		"go_to_auction", "look_at_lot", "set_limit", "start_selling", "bid", "pass_lot", "pay_auction", "carry_lot", "buy_from_jacket", "leave_auction"]
+		"go_to_auction", "look_at_lot", "set_limit", "start_selling", "bid", "pass_lot", "pay_auction", "carry_lot", "buy_from_jacket", "leave_auction",
+		"phone_night", "phone_say", "phone_rota",
+		"set_own_pay", "read_letter", "spring_call", "skip_note", "build_table", "visit_home", "leave_home", "look_at_home", "measure_home", "write_pad", "write_offer", "shut_envelope", "home_work", "home_ask", "home_moment", "shop_work", "shop_drive", "shop_look", "shop_name",
+		"go_up", "go_down", "mount_dish", "aim_dish", "clamp_dish", "drop_cable",
+		"take_lamp", "go_to_race", "race_talk", "lay_cable", "plug_road", "mend_road", "roll_up", "start_race", "next_heat", "race_switch", "race_pay", "leave_race"]
 ## What only the player does: the evening and the story are theirs, and so are the night and the firm itself.
 const PLAYER_ONLY: PackedStringArray = ["end_day", "reset", "note_seen", "close_chapter", "read_page", "set_firm_name", "rent", "set_desk", "build_desk", "take_paper", "set_sign", "plug_hood",
 		"talk", "answer_phone", "send_offer", "reply_mail", "show_work", "ask_pause", "ask_guest", "look", "line_turn", "dictate_rule", "pin_sheet",
@@ -49,7 +58,13 @@ const PLAYER_ONLY: PackedStringArray = ["end_day", "reset", "note_seen", "close_
 		"ask_stellan", "care_say", "mark_log", "set_copy", "stop_copy", "put_label", "invoice_care", "send_errand",
 		"write_slips", "plan_updates", "pc_power", "night_drive", "wipe_pc", "put_back", "put_candle", "call_clinic",
 		"answer_auction", "go_to_auction", "look_at_lot", "set_limit", "start_selling", "bid", "pass_lot", "pay_auction", "carry_lot", "buy_from_jacket", "leave_auction",
-		"make_standard", "change_standard", "use_standard"]
+		"phone_night", "phone_say", "phone_rota",
+		"set_own_pay", "read_letter", "spring_call", "skip_note", "build_table", "visit_home", "leave_home", "look_at_home", "measure_home", "write_pad", "write_offer", "shut_envelope", "home_work", "home_ask", "home_moment", "shop_work", "shop_drive", "shop_look", "shop_name",
+		"answer_roofs", "ask_roofs", "go_up", "go_down", "mount_dish", "aim_dish", "clamp_dish", "drop_cable",
+		"make_standard", "change_standard", "use_standard", "hang_standard",
+		"take_lamp", "go_to_race", "race_talk", "lay_cable", "plug_road", "mend_road", "roll_up", "start_race", "next_heat", "race_switch", "race_pay", "leave_race",
+		"bill_way", "bill_call", "bill_bag", "bill_invoice", "bill_mail", "bill_door",
+		"sign_form", "send_paper", "judge_line", "roll_out", "write_why"]
 
 
 static func check(sim: NetworkSim, command: NetCommand) -> Dictionary:
@@ -66,7 +81,9 @@ static func check(sim: NetworkSim, command: NetCommand) -> Dictionary:
 		return _check_device(sim, str(data.get(AT_SCREEN[type], NetworkSim.SENDER)))
 	if type == "connect_cable":
 		var first: Dictionary = _check_device(sim, sim.device_of(str(data["port_a"])))
-		return first if not bool(first["ok"]) else _check_device(sim, sim.device_of(str(data["port_b"])))
+		if bool(first["ok"]):
+			first = _check_device(sim, sim.device_of(str(data["port_b"])))
+		return first if not bool(first["ok"]) else HomeWork.check_cable(sim, str(data["port_a"]), str(data["port_b"]))
 	if type == "disconnect_cable":
 		return _check_device(sim, sim.device_of(sim.cable_end(int(data["cable_id"]))))
 	if WITH_ORDER.has(type):

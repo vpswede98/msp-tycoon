@@ -1,0 +1,103 @@
+{
+	"console": {
+		"suggested": "Office",
+		"lost": "If you've forgotten the password you gave it, hold in the button on the front of the switch for three seconds. Then it forgets the password, and everything else it has been told.",
+		"lost_card": "If you've forgotten the password you gave it, the button on the front empties the switch.",
+		"window": {
+			"title": "Terminal",
+			"close": "Close",
+			"note": "Reality note",
+			"joined": "The blue cable is in. What you type here goes to the switch.",
+			"quiet": "The blue cable is in, but the switch has no power, so it doesn't answer.",
+			"secret": "The password isn't shown while you type it. Press Enter after it.",
+			"secret_old": "It still wants the old firm's password, {password}. It isn't shown while you type it.",
+			"secret_own": "It wants the password you gave it. If it's forgotten, the button on the front empties the switch.",
+			"nothing": "Nothing is connected. The blue cable from the switch goes in the back of this computer."
+		},
+		"steps": {
+			"console_go": {
+				"say": "Four ports on a router don't last long with two desks. That's what the second-hand switch is for. It's on the counter at our office. It has no page to open, so you have to type to it. Try it when you have time.",
+				"ask": "The switch is on the counter at our office. Go there whenever you like. Nobody needs it yet.",
+				"task": "Try the second-hand switch at our office",
+				"where": "Click the garage door, then click our office on the map. It can also wait: when you want to go on to another day, click the wall calendar.",
+				"today_say": "{auction_brought} The switch is on the counter at our office. It has no page to open, so you have to type to it. Try it when you have time."
+			},
+			"console_plug": {
+				"say": "The second-hand switch is on the counter. Put its plug in the wall socket. It will be loud. The fans in these are made for a room where nobody sits.",
+				"ask": "Put the plug of the switch in the wall socket. All its lamps come on, and then they go out one by one. It does that every time it starts.",
+				"task": "Plug in the switch",
+				"where": "The switch is on the counter. Click its plug to put it in the wall socket.",
+				"today_say": "{auction_brought} The switch is on the counter. Put its plug in the wall socket. It will be loud. The fans in these are made for a room where nobody sits.",
+				"again_say": "Put the plug in the wall socket again. The switch can't do anything until then.",
+				"again_ask": "It's off as long as the plug is out. Put it back in the wall socket.",
+				"again_task": "Put the plug of the switch in again",
+				"again_where": "Click the plug of the switch to put it back in the wall socket."
+			},
+			"console_cable": {
+				"say": "It has no address, so there's nothing to open in a browser. A flat blue cable came with it. One end is in the socket marked CONSOLE. The other end goes in the computer on the desk.",
+				"ask": "Put the loose end of the flat blue cable in the computer on the desk. All it carries is what you type and what the switch answers, so it needs no address.",
+				"task": "Run the blue cable to the computer on the desk",
+				"where": "Click the loose end of the blue cable, then click the computer on the desk."
+			},
+			"console_open": {
+				"say": "Sit down at the computer and open Terminal. The window is black, and it says DYGNET. Type a question mark. It will tell you what it knows.",
+				"ask": "Type enable and press Enter. That's how you get in to the settings. If it asks for a password, call me.",
+				"asked_ask": "It wants the old firm's password, and we never got it. There's a small button on the front of the switch. Hold it in for three seconds, and the switch forgets the password and everything else they had in it.",
+				"task": "Get in to the switch",
+				"where": "Sit down at the computer on the desk, and click Terminal at the bottom of its screen. Type enable and press Enter.",
+				"seated_where": "Click Terminal at the bottom of this screen. Type enable and press Enter.",
+				"open_where": "Type enable and press Enter. A question mark shows what you can type.",
+				"note": "enable",
+				"asked_where": "It asks for a password that nobody has given us. Hold in the button on the front of the switch for three seconds. Then it forgets the password, and everything else in it.",
+				"asked_seated_where": "It asks for a password that nobody has given us. Stand up, and hold in the button on the front of the switch for three seconds. Then it forgets the password, and everything else in it.",
+				"asked_open_where": "It asks for a password that nobody has given us. Stand up, and hold in the button on the front of the switch for three seconds. Then it forgets the password, and everything else in it.",
+				"asked_note": "",
+				"known_ask": "Type enable and press Enter. Then type the password you got from P-O, {password}, with a capital S, and press Enter. It isn't shown while you type it.",
+				"known_where": "Sit down at the computer on the desk, and click Terminal at the bottom of its screen. Type enable and press Enter, and then the password on the note.",
+				"known_seated_where": "Click Terminal at the bottom of this screen. Type enable and press Enter, and then the password on the note.",
+				"known_open_where": "Type enable and press Enter, and then the password on the note. The password isn't shown while you type it. A question mark shows what you can type.",
+				"known_note": "enable\n{password}"
+			},
+			"console_name": {
+				"say": "Every line begins with DYGNET. That's the old firm, and it's our switch now. Give it a name of our own, and make sure it still says that when the plug has been out.",
+				"ask": "Type the lines on the note, one at a time, with Enter after each. The name can be another one, up to 20 characters: the letters a to z, digits and hyphens, with a letter first and no spaces.{lost}",
+				"hints": [
+					"Type the lines on the note, one at a time, with Enter after each. The name can be another one, up to 20 characters: the letters a to z, digits and hyphens, with a letter first and no spaces.{lost}",
+					"If you want to know what they had in it, type show vlan brief before you change anything."
+				],
+				"task": "Give the switch a name of our own",
+				"where": "Sit down at the computer on the desk, and click Terminal at the bottom of its screen. Type the lines on the note. You can choose another name.{lost_card}",
+				"seated_where": "Click Terminal at the bottom of this screen. Type the lines on the note. You can choose another name.{lost_card}",
+				"open_where": "Type the lines on the note, one at a time, with Enter after each. You can choose another name.{lost_card}",
+				"in_open_where": "You're in, so the first two lines on the note are done. Type the rest, one at a time, with Enter after each. You can choose another name.",
+				"note": "{enter}\nconfigure terminal\nhostname {suggested}\nend\ncopy running-config startup-config",
+				"blank_say": "It has forgotten the old firm. Now it says {now}, and so does every other one of these. Give it a name of our own, and make sure it still says that when the plug has been out.",
+				"blank_ask": "Type the lines on the note, one at a time, with Enter after each. The name can be another one, up to 20 characters: the letters a to z, digits and hyphens, with a letter first and no spaces.{lost}",
+				"forgot_say": "It says {now} again. Give it the name once more.",
+				"forgot_task": "The switch says {now} again. Give it our name once more",
+				"forgot_ask": "Nobody saved the name. The switch remembers what it's told until the plug is pulled, and then it goes back to what was saved last. Type the lines on the note again, and the last of them saves it.{lost}"
+			},
+			"console_save": {
+				"say": "It says {called} now. When you're sure it will remember that, pull the plug out, put it in again, and see what it says.",
+				"ask": "The name isn't saved yet. The switch remembers what it's told until the plug is pulled, and then it goes back to what was saved last. If the line you type on says (config), type end first. Then type copy running-config startup-config, and try the plug after that.{lost}",
+				"task": "See if it still says {called} when the plug has been out",
+				"where": "Click the plug of the switch to pull it out of the wall socket, and click it again to put it back.",
+				"open_where": "Type the lines on the note that are left. Then press Esc to stand up, pull the plug of the switch out of the wall socket, and put it in again.{lost_card}",
+				"note": "{enter}\nconfigure terminal\nhostname {called}\nend\ncopy running-config startup-config"
+			},
+			"console_restart": {
+				"say": "The name is saved. Now pull the plug out, put it in again, and see what it says.",
+				"ask": "Click its plug to pull it out, and click it again to put it back. What is saved stays.",
+				"task": "See if it still says {called} when the plug has been out",
+				"where": "Click the plug of the switch to pull it out of the wall socket, and click it again to put it back."
+			},
+			"console_done": {
+				"say": "The plug has been out, and the switch is still called {called}. Then it's ours. When you want to change something in it, sit down at the computer and type.",
+				"ask": "There's nothing more it needs. When you want to go on to another day, use the calendar on the wall.{lost}",
+				"task": "The switch is called {called}",
+				"where": "Nothing more needs doing with it. When you want to go home, click the wall calendar.{lost_card}",
+				"note": "{old_way_in}"
+			}
+		}
+	}
+}

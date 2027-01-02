@@ -1,0 +1,254 @@
+{
+	"own_pay": {
+		"line": "Pay myself, {pay} a month",
+		"from": "It goes out for the first time on {date}, when the customers have paid.",
+		"on": "It goes out on the 25th, when the customers have paid.",
+		"off": "You work for nothing for now.",
+		"yes": "Yes",
+		"no": "Not yet"
+	},
+	"book": {
+		"mine": "My own pay, {month}",
+		"homes": "Inger Stavling, the three homes in {month}",
+		"homes_first": "Inger Stavling, Sippbacken in {month}",
+		"shop": "Barometerboden, the web shop in {month}",
+		"shop_first": "Barometerboden, the page with the clocks in {month}",
+		"once_homes": "Inger Stavling, putting in the network in the three homes",
+		"once_homes_first": "Inger Stavling, putting in the network at Sippbacken",
+		"once_shop": "Barometerboden, moving the web shop to our server",
+		"once_shop_first": "Barometerboden, moving the page with the clocks to our server",
+		"boxes_one": "Datorhallen, router, switch and wireless box for Sippbacken",
+		"boxes_two": "Datorhallen, boxes for Kråkvilan and Lindvreten",
+		"boxes_all": "Datorhallen, router, switch and wireless box for each of the three homes",
+		"disks": "Datorhallen, two disks for the web shop",
+		"driving": "Petrol, {trips} trips to the homes in {month}"
+	},
+	"counts": {
+		"both": "Both of you were paid, and nothing was borrowed.",
+		"alone": "You were paid, and nothing was borrowed. Nobody else here is paid by the month.",
+		"first": "That's one month out of three.",
+		"second": "That's two months out of three.",
+		"third": "That was the third month.",
+		"at_last": "And this time there was something left. That was the last of the three months.",
+		"short": "But more went out than came in, and in the last of the three months there has to be something left.",
+		"lent": "This one doesn't count. Jocke had to lend you {lent}.",
+		"not_paid": "This one doesn't count. You weren't paid."
+	},
+	"card": {
+		"way_to_garage": "Drive to the garage first. ",
+		"big_homes": "Inger Stavling",
+		"big_shop": "Barometerboden",
+		"kind_shop": "care homes, and this is a web shop",
+		"no_kind": "We've never written down how we do something like this, so count on more hours than you'd think.",
+		"kind": "What we have on paper is about {kind}. So count on more hours than you'd think.",
+		"barbro": "Barbro is at our office with her computer",
+		"lady": "A lady with a shopping trolley has come to our office with a computer"
+	},
+	"other": {
+		"names": {"homes": "Inger Stavling", "shop": "Sixten Lagerlund"},
+		"calendar": {
+			"letter": "a letter",
+			"again": "{who} is waiting for an answer",
+			"race": "Micke wants to know about the race",
+			"done": "the work for {who}"
+		},
+		"letters": {
+			"homes": {
+				"begins": ["Dear {firm},"],
+				"how_it_was": {
+					"lost": [
+						"When you gave me your price I chose Rågbacka Data. The one who used to come here from them has moved to Umeå, and now they answer by mail. Last week the alarm at Kråkvilan was silent from Thursday to Friday. I got an answer on Monday, with a number on it.",
+						"I still have your paper. I would like to know what it costs now."
+					],
+					"no": [
+						"You and I did not get any further the last time, so I chose Rågbacka Data. The one who used to come here from them has moved to Umeå, and now they answer by mail. Last week the alarm at Kråkvilan was silent from Thursday to Friday. I got an answer on Monday, with a number on it.",
+						"So I am asking you once more."
+					]
+				},
+				"ends": [
+					"They cost me {homes_today} kronor a month for all three. I can pay more than that to somebody who comes. If you can only take one of them, take Sippbacken, since that is where I sit.",
+					"Please call me and tell me what it costs: once for putting it in, and then each month.",
+					"Inger Stavling"
+				]
+			},
+			"shop": {
+				"begins": ["To {firm}."],
+				"how_it_was": {
+					"waited": ["You asked me to wait, and I have waited. The two pages and the stock list are still in the computer under my packing table. It has stopped twice since I wrote, and both times it was me who noticed."],
+					"no": ["You said no the last time, so I asked two others. One of them never answered, and the other one wanted me to stop selling by post. The two pages and the stock list are still in the computer under my packing table. It has stopped twice since then."]
+				},
+				"ends": [
+					"I pay {shop_today} kronor a month to Stockholm for this, so you know what I'm used to. Call me and say what it costs with you: once for moving it, and then each month.",
+					"If you only have time for one of the pages, take the one with the clocks. The barometers can wait. They usually do.",
+					"Yours sincerely, Sixten Lagerlund"
+				]
+			}
+		},
+		"pad": {
+			"call": "Put the pad down",
+		"prompt": "Work out the price on the pad",
+			"homes": {
+				"letter_head": "What it costs to put in the network at Sippbacken, Kråkvilan and Lindvreten, and to look after it",
+				"figures_head": "What you say on the telephone. She counts a whole year.",
+				"added": "Hours, boxes and driving together: {sum} kr",
+				"hours": {
+					"known": [
+						{"text": "We charge {hour} kr for an hour."},
+						{"text": "Three homes take {each_hours} hours each. That's {homes_hours} hours."},
+						{"text": "We have no paper on how it's done in a home, and nobody goes there without one. It takes {paper_hours} hours to write."}
+					],
+					"guess": [
+						{"text": "Somebody else has been in there since the fibre came. Nobody knows what they've changed."}
+					]
+				},
+				"boxes": {
+					"known": [{"text": "A router, a switch and a box for the wireless cost {home_kr} kr together. For three homes that's {three_kr} kr."}],
+					"guess": [{"text": "That's if Rågbacka Data takes its own boxes home."}]
+				},
+				"driving": {
+					"known": [{"text": "Driving to all three and back once is {km} km. Jocke counts {km_kr} kr for a kilometre, so that's {trip_kr} kr."}],
+					"guess": [{"text": "The first month it's about six trips, and four a month after that."}]
+				},
+				"month": {
+					"known": [
+						{"when": "hired", "text": "{who} costs {pay} kr a month, with taxes and fees."},
+						{"when": "alone", "text": "You're the one who goes there when something stops."},
+						{"text": "They pay Rågbacka Data {homes_today} kr a month."}
+					],
+					"guess": [{"text": "It takes about {month_hours} hours a month, and those hours can't be sold to anybody else."}]
+				}
+			},
+			"shop": {
+				"letter_head": "What it costs to move the two web pages and the stock list to our server, and to look after them",
+				"figures_head": "What you say on the telephone. He counts a whole year.",
+				"added": "Hours and disks together: {sum} kr",
+				"hours": {
+					"known": [
+						{"text": "We charge {hour} kr for an hour."},
+						{"text": "Moving two pages and a stock list takes {move_hours} hours, with him on the telephone."},
+						{"when": "second", "text": "Our paper is about care homes. A web shop needs one of its own, and that takes {paper_hours} hours to write."},
+						{"when": "only", "text": "We have no paper on how a web shop is moved. It takes {paper_hours} hours to write one."}
+					],
+					"guess": [
+						{"text": "People order clocks in the middle of the day. If the pages can't stop then, it takes longer."}
+					]
+				},
+				"boxes": {
+					"name": "Disks",
+					"known": [{"text": "Two disks for our server cost {disks_kr} kr."}],
+					"guess": [{"text": "Two, because one of them will break one day."}]
+				},
+				"month": {
+					"known": [
+						{"when": "hired", "text": "{who} costs {pay} kr a month, with taxes and fees."},
+						{"when": "alone", "text": "You're the one who looks after it."},
+						{"text": "He pays {shop_today} kr a month to the firm in Stockholm."}
+					],
+					"guess": [{"text": "It takes about {month_hours} hours a month, and those hours can't be sold to anybody else."}]
+				}
+			}
+		},
+		"calls": {
+			"homes": {
+				"ask": "What do they do at Rågbacka Data when you write to them?",
+				"price": "It's {once} kronor for putting it in, and then {monthly} a month.",
+				"first": "We can only take Sippbacken. That's {first_once} kronor for putting it in, and then {first_monthly} a month.",
+				"no": "No. We can't take on three homes."
+			},
+			"shop": {
+				"ask": "How did you notice that it had stopped?",
+				"price": "It's {once} kronor for moving it, and then {monthly} a month.",
+				"first": "We can only take the page with the clocks. That's {first_once} kronor for moving it, and then {first_monthly} a month.",
+				"no": "No. We can't do it."
+			}
+		},
+		"answers": {
+			"homes": {
+				"hello": "Inger Stavling. So you've read it. I've got four minutes before the night staff come.",
+				"ask": "They send me a number. I've got fourteen of them now. I keep them in a binder.",
+				"price": "That's {year} kronor for the first year, and I can pay that. You can begin on {begins}. I'll tell Rågbacka Data myself. I might even send them a number.",
+				"first": "Then Sippbacken it is, for {first_once} kronor and {first_monthly} a month. You can begin on {begins}. The other two stay where they are for now.",
+				"dear": "That's {year} kronor for the first year, and the most I can pay is {most}. Count once more, and call me again tonight.",
+				"first_dear": "That's {first_year} kronor for the first year, for one home. The most I can pay for one is {first_most}. Count once more, and call me again tonight.",
+				"no": "Then I know that. Thank you for calling, at least."
+			},
+			"shop": {
+				"hello": "Barometerboden, Lagerlund. You've read it, then. What does it cost?",
+				"ask": "Nobody had ordered anything. It was the first quiet Tuesday for years. The second time I was already worried on the Monday.",
+				"price": "{year} kronor for the first year. Yes, that will do. You can begin on {begins}, and I'll call Stockholm and tell them. I wonder how long it takes before they notice.",
+				"first": "Then the clocks come to you, and the barometers stay under the table. {first_once} kronor, and then {first_monthly} a month. You can begin on {begins}.",
+				"dear": "{year} kronor for the first year. I can't pay more than {most}, or I'd have to sell a clock that I like. Count once more, and call me again this evening.",
+				"first_dear": "{first_year} kronor for the first year, for the clocks alone. I can't pay more than {first_most} for that. Count once more, and call me again this evening.",
+				"no": "Then it stays under the table. Thank you for calling, at least. Not everybody does."
+			}
+		},
+		"done": {
+			"homes": {
+				"malin": "Malin has put in the network in all three homes. \"i did what it says on the drawing. at lindvreten there's a radiator where the switch should be, so i put it beside that and changed the drawing\"",
+				"kent_ove": "Kent-Ove has put in the network in all three homes. \"The cables at Lindvreten were mine from 1991. They were better than I remembered.\"",
+				"dragan": "Dragan has put in the network in all three homes. \"The one who worked last night told me which computer nobody dares to touch. I started with that one.\"",
+				"marita": "Marita has put in the network in all three homes. \"I wrote down who answers the telephone in each house. It's never the one on the list.\"",
+				"": "You've put in the network in all three homes, and written down how you did it."
+			},
+			"homes_first": {
+				"malin": "Malin has put in the network at Sippbacken. \"it's done. i got cake. they thought i was somebody's granddaughter\"",
+				"kent_ove": "Kent-Ove has put in the network at Sippbacken. \"It went as it says on the drawing. I tried the computer that's furthest away, and then I packed up.\"",
+				"dragan": "Dragan has put in the network at Sippbacken. \"Everything on the drawing is done. They asked if I come again on Thursday. I said only if something breaks.\"",
+				"marita": "Marita has put in the network at Sippbacken. \"It's done, and Inger Stavling said thank you. The others there were surprised.\"",
+				"": "You've put in the network at Sippbacken, and written down how you did it."
+			},
+			"shop": {
+				"malin": "Malin has moved Barometerboden's two pages and the stock list to our server. \"it works. he has 41 clocks in there and they all say something else\"",
+				"kent_ove": "Kent-Ove has moved Barometerboden's two pages and the stock list to our server. \"I typed what it said on the paper, and he read it back to me. It took longer, but nobody guessed.\"",
+				"dragan": "Dragan has moved Barometerboden's two pages and the stock list to our server. \"I moved the list last and counted it two times. He has one clock less than he thought.\"",
+				"marita": "Marita has moved Barometerboden's two pages and the stock list to our server. \"He packed parcels the whole time. I told him that he uses too much tape.\"",
+				"": "You've moved Barometerboden's two pages and the stock list to our server, and written down how you did it."
+			},
+			"shop_first": {
+				"malin": "Malin has moved Barometerboden's page with the clocks to our server. \"the barometers are still under the table. he says they're used to it\"",
+				"kent_ove": "Kent-Ove has moved Barometerboden's page with the clocks to our server. \"I dusted the computer that's still there. It needed it.\"",
+				"dragan": "Dragan has moved Barometerboden's page with the clocks to our server. \"One page is easy. But the stock list is still on his computer, so we should not forget that one.\"",
+				"marita": "Marita has moved Barometerboden's page with the clocks to our server. \"It's done. He wanted to show me every one of them. I said that I had a bus to catch.\"",
+				"": "You've moved Barometerboden's page with the clocks to our server, and written down how you did it."
+			}
+		},
+		"race": {
+			"asks": "tja, it's micke. the club has its race on {race_day}.{moved} last year lasse took the times with his phone, and two people won. can you fix it so everybody sees the time on a big screen when a car crosses the line? the club has 1 900 kronor. i asked.",
+			"moved": "it was going to be {race_first}, but jocke says you've got other work around then, so we moved it.",
+			"yes": {"say": "Yes. We'll do it, on {race_date}.", "answer": "seriously? great. i'll tell lasse to count the money again. jocke knows what we've got and what we haven't, so ask him."},
+			"no": {"say": "No, we can't do it that Saturday.", "answer": "ok. then lasse does it again. he's got a new phone, at least."}
+		}
+	},
+	"third": {
+		"calendar": {
+			"month": "the month is added up",
+			"call": "somebody calls",
+			"barbro": "Barbro comes back with her computer",
+			"lady": "the lady with the shopping trolley comes back"
+		},
+		"book": "Barbro Lind, one cable",
+		"calls": {
+			"birgitta": {
+				"name": "Birgitta at the clinic",
+				"asks": "It's Birgitta at the clinic. We've got four old computers in the store room, and Eva wants everything about the patients gone from them before anybody carries them out. Can somebody of yours come one morning and do that? You'd get {kr} kronor for it.",
+				"yes": {"say": "Yes. Somebody will come one morning, within a week.", "answer": "Good. I'll put them by the door. Then they're in my way, so I won't forget."},
+				"no": {"say": "No, we haven't got time for that this month.", "answer": "Then they stay in the store room. It's locked, anyway."},
+				"book": "Kvarnbackens Tandvård, four computers emptied"
+			},
+			"gittan": {
+				"name": "Gittan",
+				"asks": "It is Gittan. The flower shop on the corner has bought a card machine, and nobody there gets it to work. They have asked me, and I said that I know somebody. It is two hours, they think, and they pay {kr} kronor.",
+				"yes": {"say": "Yes. Somebody will be there within a few days.", "answer": "Good. Then they can stop asking me."},
+				"no": {"say": "No, we haven't got time for that this month.", "answer": "Then they have to go on counting coins. I will tell them."},
+				"book": "The flower shop on Storgatan, the card machine"
+			},
+			"micke": {
+				"name": "Micke",
+				"asks": "tja, it's micke. the club got six computers from somebody's job. they're all different, and lasse wants the same things on all of them. can you do it? he has {kr} kronor for it, in a tin.",
+				"yes": {"say": "Yes. Bring them to the office.", "answer": "great. they're in my car already. two of them are in bengan's lap."},
+				"no": {"say": "No, we haven't got time for that this month.", "answer": "ok. then they stay different."},
+				"book": "Micke's club, six computers made the same"
+			}
+		}
+	}
+}

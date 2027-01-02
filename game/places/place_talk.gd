@@ -14,6 +14,8 @@ static func lines(state: Dictionary, who: String, topic: String, extra: Dictiona
 		return out
 	if str((state.get("place", {}) as Dictionary).get("at", "")) == Auction.SITE:
 		return _at_the_auction(state, who, topic)
+	if SpringTalk.owns(state, who):
+		return SpringTalk.lines(state, who, topic)
 	var found: Variant = SiteTalk.at(_path(who, topic))
 	if topic.begins_with("pause/yes/"):
 		found = (SiteTalk.at("birgitta/pause/yes") as Array)[int(topic.get_slice("/", 2))]
@@ -154,6 +156,10 @@ static func choices(state: Dictionary, who: String) -> Array[Dictionary]:
 	if str(state["place"]["at"]) == Auction.SITE:
 		for id: String in SiteTalk.says(state, who):
 			out.append(_choice(id, AuctionTalk.fill(str((SiteTalk.at("%s/%s/say/%s" % [Auction.SITE, who, id]) as Dictionary)["you"]), state), TalkCommand.new(who, id)))
+		return out
+	if SpringTalk.owns(state, who):
+		for id: String in SiteTalk.says(state, who):
+			out.append(_choice(id, SpringTalk.you(state, who, id), TalkCommand.new(who, id)))
 		return out
 	out.append_array(CareLines.choices(state, who))
 	for id: String in SiteTalk.says(state, who):

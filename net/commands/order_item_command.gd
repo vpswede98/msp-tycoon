@@ -40,6 +40,8 @@ func validate(sim: NetworkSim) -> Dictionary:
 	if not sim.firm.is_wanted(item):
 		var why: Dictionary = {"part": "NOT_WANTED_PART", "shelf": "NOT_WANTED_SHELF", "net": "NOT_WANTED_NET"}
 		return refuse("NOT_WANTED", sim.error_text(str(why.get(str(item.get("kind", "")), "UNKNOWN_ITEM")), {"item": str(item["name"])}), "item")
+	if Roofs.is_for_the_roof(item_id):
+		return Roofs.check_order(sim, item_id, site)
 	if site != NetworkSim.GARAGE:
 		return _check_site(sim, item)
 	if item.has("only"):
@@ -65,12 +67,14 @@ func _check_site(sim: NetworkSim, item: Dictionary) -> Dictionary:
 		return refuse("NOT_OURS", sim.error_text("ORDER_NOT_THERE"), "site")
 	var values: Dictionary = {"name": str(item["name"]), "place": Sites.called(sim, site)}
 	var takes: Dictionary = Sites.takes(sim, site, item_id)
-	if takes.is_empty():
+	if takes.is_empty() or (takes.has("for") and not sim.is_present(str(takes["instead_of"]))):
 		return refuse("NO_USE", sim.error_text("ORDER_NO_USE_OFFICE" if site == OutWork.OFFICE else "ORDER_NO_USE", values), "item")
+	if site == OutWork.OFFICE and item.has("model") and sim.is_present(str(takes["device"])) and sim.dev(str(takes["device"])).model != str(item["model"]):
+		return refuse("ALREADY_OWNED", sim.error_text("ORDER_ONE_THERE", values), "item")
 	for order: Dictionary in sim.firm.snapshot()["orders"]:
 		if str(order["state"]) == "broken" or MillStorm.is_dead(sim, order):
 			continue
-		if str(order.get("site", "")) == site and str(order["state"]) != "returned" and str(Sites.takes(sim, site, str(order["item"]))["device"]) == str(takes["device"]):
+		if str(order.get("site", "")) == site and str(order["state"]) != "returned" and str(Sites.takes(sim, site, str(order["item"])).get("device", "")) == str(takes["device"]):
 			return refuse("ALREADY_OWNED", sim.error_text("ORDER_ONE_THERE", values), "item")
 	return accept()
 

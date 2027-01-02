@@ -1,0 +1,42 @@
+{
+	"id": "old_pulls_new",
+	"title": "A new cable where the old one went",
+	"in_game": "A cable that already goes through a wall has found the way for you. Fasten the new cable to the end of the old one. Then one person pulls the old cable out at one end, and another feeds the new one in at the other.\n\nIt takes two people. The one who feeds sees when the cable catches, and the one who pulls does not. That is why they talk to each other all the time.\n\nWhat was joined to the old cable is off from the moment it is loosened until the new one is plugged in at both ends. So before you pull, find out what hangs on it, and tell whoever uses it.\n\nWhile you are at it, pull two. The second cable costs a few minutes today. In five years it would cost a whole visit.",
+	"cisco": {
+		"text": "A lit lamp does not tell you that the cable is whole. Some Cisco switches can test it from inside the switch. They send a pulse down the wires and listen for what comes back. In this example the new cable is in port 1.\n\nThe last line shows whether anything has arrived broken since the cable was put into use.",
+		"commands": [
+			{
+				"cmd": "test cable-diagnostics tdr interface GigabitEthernet0/1",
+				"does": "tests the cable in port 1. It only works on ports for copper cable"
+			},
+			{
+				"cmd": "show cable-diagnostics tdr interface GigabitEthernet0/1",
+				"does": "shows what the test found"
+			},
+			{
+				"cmd": "show interfaces counters errors",
+				"does": "counts what has arrived broken, port by port"
+			}
+		]
+	},
+	"linux": {
+		"text": "With a Linux laptop at one end you can ask the network card. Not every card can test a cable, and then it says so.",
+		"commands": [
+			{
+				"cmd": "ethtool --cable-test eth0",
+				"does": "tests the cable that is plugged in. If there is a fault, it may also tell about how far away it is"
+			},
+			{
+				"cmd": "ethtool eth0",
+				"does": "shows the settings of the network card"
+			}
+		]
+	},
+	"left_out": "In the game the old cable always comes when you pull, and the new one always comes with it. In real life the old one may be stapled inside the wall, or the pipe may be full. Tie a string to the new cable as well, and leave it in the pipe for the next one who comes.\n\nPull gently. A network cable must not be pulled with more force than about 11 kilos, and not around sharp corners. If it is stretched or bent too hard it can look whole and still lose what is sent through it.\n\nA hole through a wall that is there to stop a fire has to be sealed again afterwards. In a house where people sleep that is not a small matter.",
+	"read_more": [
+		{
+			"title": "The Fiber Optic Association: how a network cable is put up",
+			"url": "https://www.thefoa.org/tech/ref/premises/install.html"
+		}
+	]
+}

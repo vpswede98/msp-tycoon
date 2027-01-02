@@ -151,7 +151,7 @@ func _show_cables() -> void:
 		var id: int = cable["id"]
 		alive[id] = true
 		if not _game._cables.has(id):
-			var view: CableView = _new_cable_view()
+			var view: CableView = _new_cable_view(_game._places.cable_home_of(str(cable["a"]).get_slice("/", 0)))
 			view.cable_id = id
 			view.port_a = cable["a"]
 			view.port_b = cable["b"]
@@ -205,11 +205,11 @@ func _show_own_hand(camera: Camera3D, delta: float) -> void:
 	_own_hand.follow(Transform3D(camera.global_basis, _game._held.plug_middle(_game._held_end)), _hand_on, camera)
 
 
-func _new_cable_view() -> CableView:
+func _new_cable_view(home: Node = null) -> CableView:
 	var view := CableView.new()
 	view.colour = CABLE_COLOURS[_game._next_colour % CABLE_COLOURS.size()]
 	_game._next_colour += 1
-	_game._places.cable_home().add_child(view)
+	(home if home != null else _game._places.cable_home()).add_child(view)
 	return view
 
 
@@ -282,6 +282,14 @@ func _click_port(port_id: String) -> void:
 	if ahead and not _game._told.has("ahead"):
 		_game._told["ahead"] = true
 		_game._talk._friend_remark(str(_friend_data["remarks"]["ahead"]))
+	_game._steps._refresh_guide()
+
+
+## Somebody takes it out of the player's hand.
+func _give_cable_away() -> void:
+	_game._held.queue_free()
+	_game._held = null
+	_game._held_fixed_port = ""
 	_game._steps._refresh_guide()
 
 

@@ -20,6 +20,10 @@ const PLACES: Dictionary = {
 	"mill": {"cross": Vector2(806, 330), "text": Vector2(842, 326), "wide": 200.0, "pen": "blue"},
 	"school": {"cross": Vector2(74, 330), "text": Vector2(112, 326), "wide": 190.0, "pen": "blue"},
 	"auction": {"cross": Vector2(446, 98), "text": Vector2(482, 100), "wide": 440.0, "pen": "blue"},
+	"barometerboden": {"cross": Vector2(330, 576), "text": Vector2(366, 572), "wide": 330.0, "pen": "blue"},
+	"home": {"cross": Vector2(716, 462), "text": Vector2(752, 458), "wide": 290.0, "pen": "blue"},
+	"sippbacken": {"cross": Vector2(716, 462), "text": Vector2(752, 458), "wide": 290.0, "pen": "blue"},   # the same house on the day it is wired: see HomeDay
+	"track": {"cross": Vector2(98, 112), "text": Vector2(136, 110), "wide": 230.0, "pen": "blue"},
 }
 ## The roads: from the garage up to the main street and on to Kvarnbacken, and the main street, only as far as anybody needed it.
 const ROADS: Array[Array] = [
@@ -31,6 +35,12 @@ const MILL_ROAD: Array = [[Vector2(578, 254), Vector2(650, 292), Vector2(724, 30
 const SCHOOL_ROAD: Array = [[Vector2(203, 428), Vector2(150, 416), Vector2(100, 392), Vector2(80, 352)], 5.0, 43]
 ## Out of town along the railway, and off the paper: Gävle is not on it, only the way there.
 const AUCTION_ROAD: Array = [[Vector2(420, 172), Vector2(412, 146), Vector2(424, 122), Vector2(446, 98)], 5.0, 47]
+## A yard behind a side street, on the other side of the main street from ours.
+const SHOP_ROAD: Array = [[Vector2(532, 530), Vector2(474, 524), Vector2(398, 526), Vector2(350, 556)], 4.0, 59]
+## Off the end of the main street and along the lake.
+const HOME_ROAD: Array = [[Vector2(536, 524), Vector2(590, 532), Vector2(652, 512), Vector2(694, 476)], 5.0, 53]
+## Over the railway, and into the woods.
+const TRACK_ROAD: Array = [[Vector2(404, 350), Vector2(372, 296), Vector2(322, 236), Vector2(236, 196), Vector2(150, 172), Vector2(100, 132)], 4.0, 59]
 const RAILWAY: Array[Vector2] = [Vector2(26, 262), Vector2(196, 262), Vector2(318, 206), Vector2(378, 122), Vector2(396, 64)]
 ## Houses along the main street, as many as it took to see which side the shop is on.
 const HOUSES: Array[Rect2] = [Rect2(400, 214, 18, 15), Rect2(490, 196, 20, 17), Rect2(577, 440, 19, 16), Rect2(580, 478, 16, 13), Rect2(478, 356, 18, 15)]
@@ -106,6 +116,14 @@ func show_map(state: Dictionary, wanted: String = "") -> void:
 		else:
 			if place in ["clinic", "auction"]:
 				lines.append(_word("open" if place == "clinic" else "auction_when"))
+			elif place == "barometerboden":
+				lines.append(_word("barometerboden_when"))
+			elif place == "home":
+				lines.append(_word("home_when"))
+			elif place == "track":
+				lines.append(_word("track_when"))
+			elif place == "sippbacken":
+				lines.append(_word("sippbacken_when"))
 			if ((firm.get("errands", {}) as Dictionary).get("no_time", []) as Array).has(place):
 				lines.append(_word("no_time"))
 		_write_under(place, lines)
@@ -183,6 +201,12 @@ func _draw_envelope() -> void:
 		_road(PackedVector2Array(SCHOOL_ROAD[0] as Array), float(SCHOOL_ROAD[1]), Pen.INK_BLUE, int(SCHOOL_ROAD[2]))
 	if _known.has("auction"):
 		_road(PackedVector2Array(AUCTION_ROAD[0] as Array), float(AUCTION_ROAD[1]), Pen.INK_BLUE, int(AUCTION_ROAD[2]))
+	if _known.has("track"):
+		_road(PackedVector2Array(TRACK_ROAD[0] as Array), float(TRACK_ROAD[1]), Pen.INK_BLUE, int(TRACK_ROAD[2]))
+	if _known.has("barometerboden"):
+		_road(PackedVector2Array(SHOP_ROAD[0] as Array), float(SHOP_ROAD[1]), Pen.INK_BLUE, int(SHOP_ROAD[2]))
+	if _known.has("home") or _known.has("sippbacken"):
+		_road(PackedVector2Array(HOME_ROAD[0] as Array), float(HOME_ROAD[1]), Pen.INK_BLUE, int(HOME_ROAD[2]))
 	for place: String in PLACES:
 		if _known.has(place):
 			_draw_place(place)

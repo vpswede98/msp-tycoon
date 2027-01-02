@@ -1,0 +1,18 @@
+{
+	"letter": {"year": 2009, "month": 3, "day": 6},
+	"night_after": 14,
+	"number": "070-174 06 31",
+	"his_note": "070-174 06 13",
+	"starts": "22:50",
+	"down": "01:14",
+	"up": "04:26",
+	"over": "05:00",
+	"nearly": "04:16",
+	"first": "01:20",
+	"third": "03:45",
+	"back_by": "04:00",
+	"minutes": {"rune_again": 4, "third_again": 10, "soon": 10, "call": 2, "rise": 1, "street": 3, "home": 3, "man": 1, "line": 1, "coffee": 4, "ring": 1},
+	"copy": {"gate": "ha_box", "from": "server", "to": "ha_medicine", "port": 8090, "list_port": 8080},
+	"out_there": {"address": "198.51.100.10", "port": 80},
+	"rota": {"staff_week": 1400, "off": 300, "jocke_day": {"year": 2009, "month": 4, "day": 16}}
+}

@@ -1,0 +1,37 @@
+{
+	"id": "beside_the_old",
+	"title": "Building the new beside the old",
+	"in_game": "There are two ways to change a switch. You can pull out every cable, take the old one down and put the new one in its place. Then everything is off until the last cable is in.\n\nOr you hang the new one beside the old one, and join them with one short cable. Now they work as one switch with more ports. Then you move the machines over, one at a time. Each of them is off only while its own cable is in your hand, and the others notice nothing.\n\nWhen the old one is empty, you move the cable that goes to the router. That is the one short moment when everybody is off, and you can choose when it comes.\n\nThe second way needs a free port in the old switch, a power socket and room on the wall. Look for all three before the day comes.",
+	"cisco": {
+		"text": "A switch remembers which machines it hears on which port. That is how you see how far you have come: what is still at the old switch is heard on the port that leads there. In this example that is port 24 on the new one.",
+		"commands": [
+			{
+				"cmd": "show mac address-table interface GigabitEthernet0/24",
+				"does": "lists the machines that are heard through the cable to the old switch"
+			},
+			{
+				"cmd": "show interfaces status",
+				"does": "shows which ports have something in them that is on"
+			},
+			{
+				"cmd": "show interfaces GigabitEthernet0/24 description",
+				"does": "shows what somebody wrote about port 24"
+			}
+		]
+	},
+	"linux": {
+		"text": "Let a laptop ask for one of the machines the whole time while you move it. Then you see when it goes away and when it is back. In this example the machine has the address 192.168.1.20.",
+		"commands": [
+			{
+				"cmd": "ping 192.168.1.20",
+				"does": "asks once a second. Ctrl and C stops it, and then it says how many answers were lost"
+			},
+			{
+				"cmd": "ip neigh show",
+				"does": "lists the machines that the laptop has talked to a short while ago"
+			}
+		]
+	},
+	"left_out": "In the game a machine is back as soon as its cable is in. In real life many switches listen for half a minute before they let anything through, and a machine that stood in the middle of something may have to be told to try again.\n\nJoin the two with one cable only. With two cables between them you have made a ring. In a simple switch the same messages can then go round and round until nothing else gets through.\n\nWrite a number on every cable before you move the first one.\n\nA box for the wireless needs electricity too, and the game leaves that out. In real life it has an adapter of its own, or it gets its power through the network cable from a switch that can send it. That is called power over Ethernet.",
+	"read_more": []
+}

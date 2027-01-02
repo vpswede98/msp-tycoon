@@ -21,6 +21,7 @@ const DATA_PATH := "res://data/sites.json"
 const LOOK_AFTER := 1.2          ## seconds at a screen before what stands on it has been read
 const PERSON_REACH := 2.6
 const LARGEST := 1.4           ## a thing larger than this is furniture that something lies on, metres
+const LOOK_UP := 0.7            ## seconds from a box on the floor to the place it goes
 
 var place: String = ""
 var room: Node3D                 ## the scene while the player is there, otherwise null
@@ -108,6 +109,13 @@ func leave() -> void:
 	_game._hands._show_cables()
 
 
+## A device that has come into the room after the room was made. From now on it is one of the place's own.
+func add_device(view: DeviceView) -> void:
+	_devices[view.device_id] = view
+	if not _own_devices.has(view.device_id):
+		_own_devices.append(view.device_id)
+
+
 func _take_screen(monitor: MonitorScreen) -> void:
 	var id: String = monitor.device_id
 	_game._monitors[id] = monitor
@@ -143,7 +151,7 @@ func _show_state(before: Dictionary) -> void:
 		view.visible = bool(device.get("present", true))
 		for port: String in device["ports"]:
 			if view.has_port(port):
-				view.set_link(port, bool(device["ports"][port].get("lit", device["ports"][port]["link"])))
+				view.show_port(port, device["ports"][port])
 	for id: String in _own_screens:
 		if (_state["devices"] as Dictionary).has(id):
 			show_on_screen(id, before.is_empty())
@@ -708,6 +716,27 @@ func click() -> bool:
 	return false
 
 
+## The mouse has been moved this far, in pixels, by somebody who walks about here. The view has its own way of following it.
+func moved(_way: Vector2) -> void:
+	return
+
+
+## The left button has been let go of.
+func button_up() -> void:
+	return
+
+
+## What stands at the foot of the view while a paper is held up before the eyes: as Hud.set_prompt() takes it, or [] when there is none. Nothing else is
+## looked at meanwhile.
+func paper_prompt() -> Array:
+	return []
+
+
+## Something is in the hands that the right button is for, as it is for a cable: then it does not look closer.
+func is_holding() -> bool:
+	return false
+
+
 ## Whether the place says for itself what these new lines in the cash book mean, so that they are not read out one by one.
 func tells_money(_rows: Array) -> bool:
 	return false
@@ -736,6 +765,11 @@ func card_line() -> String:
 ## Where this step is done as the room is now, when the step's own line does not fit it, or "". Unlike card_line() it is a part of that line, so
 ## whoever sits is told to stand up first.
 func step_where(_step: String) -> String:
+	return ""
+
+
+## The same for whoever sits at a computer here, when it is something that is done from the chair, or "". Nobody is told to stand up first then.
+func seated_where(_step: String) -> String:
 	return ""
 
 
@@ -817,6 +851,27 @@ func _on_change(_before: Dictionary) -> void:
 
 func _on_process(_delta: float) -> void:
 	return
+
+
+## Whoever stands up with a box looks where it goes. Moving the mouse takes over at once.
+func _look_up_at(there: Vector3) -> void:
+	var to: Vector3 = there - _player.camera().global_position
+	var from := Vector2(float(_player.get("_yaw")), float(_player.get("_pitch")))
+	var wanted := Vector2(from.x + wrapf(atan2(-to.x, -to.z) - from.x, -PI, PI), atan2(to.y, Vector2(to.x, to.z).length()))
+	var last: Array[Vector2] = [from]
+	var turn: Tween = _game.create_tween()
+	turn.tween_method(func(at: Vector2) -> void:
+		if not last[0].is_equal_approx(Vector2(float(_player.get("_yaw")), float(_player.get("_pitch")))):
+			turn.kill()
+			return
+		_player.set("_yaw", at.x)
+		_player.set("_pitch", at.y)
+		last[0] = at, from, wanted, LOOK_UP).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+## The eyes are at something that is looked through, and nothing may lie in the middle of the picture.
+func is_at_a_sight() -> bool:
+	return false
 
 
 ## Something so large and so near that it is meant although the middle of the view is not on it.

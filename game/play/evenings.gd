@@ -195,6 +195,8 @@ func _end_day(to_day: int) -> void:
 		_game._talk._friend_say(_game._talk._step_line("say"), 0.5)
 	else:
 		reply = _host.submit(EndDayCommand.new(to_day))
+		if GuidePhone.is_night(_state):
+			reply = await _game._phone_night.play(reply)
 	var called := PackedStringArray()
 	if _game._errands.rings():
 		called = await _game._errands.take_calls()
@@ -308,49 +310,3 @@ func _wake_in_bed() -> bool:
 func _clear_trace() -> void:
 	_game._last_ping = {}
 	_game._trace_paper.visible = false
-
-
-func _start_over() -> void:
-	if _game._held != null:
-		_game._held.queue_free()
-		_game._held = null
-		_game._held_fixed_port = ""
-	_game._hands._put_box_back(false)
-	if _game._puck_held:
-		_game._hands._put_puck_back(false)
-	if not _game._places.is_garage():
-		_game._pc._stand_up()
-		await _game._places.show_place(Places.GARAGE)
-	for flag: Node3D in _game._flags:
-		if is_instance_valid(flag):
-			flag.queue_free()
-	_game._flags.clear()
-	_clear_trace()
-	_game._jobs_done = [false, false, false]
-	_game._online_done = [false, false, false, false]
-	_game._first_done = [false, false, false, false]
-	_game._micke_at = 0
-	_game._last_try = {}
-	_game._tries = {}
-	_game._tried = {}
-	_game._fails = {}
-	_game._try_traces = {}
-	_game._guide_step = "cable_pc1"
-	_game._told.clear()
-	_game._remark = ""
-	_game._next_line = ""
-	_game._reached = 0
-	_game._book_lines = -1
-	_night.leave()
-	_hud.set_note(GarageGame.KEYS_NOTE)
-	GarageGame.SaveFileScript.erase(GarageGame.save_path)
-	_host.submit(ResetCommand.new())
-	_game._room._show_what_is_there(true)
-	_game._season.call("set_day", 0, 1.5)
-	_show_late_hour()
-	_game._ambience.set_day(0)
-	_game._talk._friend_say(str(_friend_data["start_over"]), 0.6, true)
-	_game._desk._close_sheet()
-	_hud.say("Everything is unplugged, every address is cleared, and it is the first evening again.", 5.0)
-	# The new game takes the old one's place at once. When it cannot, that is what the player has to know.
-	_game._save()

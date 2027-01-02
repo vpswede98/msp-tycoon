@@ -13,8 +13,9 @@ const NAMES := {"proto": "udp", "port": 53}
 
 ## `ports` is [{"proto": "tcp" or "udp", "port"}]. [] takes it away, so that `reach` alone says what gets through.
 static func check(sim: NetworkSim, device_id: String, from_id: int, to_id: int, ports: Array) -> Dictionary:
-	if not sim.firm.care.is_on():
-		return Care.not_yet(sim)
+	var why: Dictionary = sim.why_no_port_lists()
+	if not why.is_empty():
+		return why
 	if sim.device_kind(device_id) != "nat_router" or not sim.is_present(device_id):
 		return NetCommand.refuse("UNKNOWN_DEVICE", sim.error_text("NOT_A_NAT_ROUTER", {"device": sim.device_name(device_id)}))
 	var router: NetworkSim.SimDevice = sim.dev(device_id)
@@ -58,7 +59,7 @@ static func load_nets(sim: NetworkSim, device: NetworkSim.SimDevice, saved: Arra
 		if not (saved[place] as Dictionary).has("only"):
 			continue
 		var lists: Variant = saved[place]["only"]
-		if not sim.firm.care.is_on() or not lists is Dictionary or (lists as Dictionary).is_empty():
+		if not sim.why_no_port_lists().is_empty() or not lists is Dictionary or (lists as Dictionary).is_empty():
 			return false
 		for key: Variant in lists as Dictionary:
 			var to_id: int = FirewallRule.whole(key)

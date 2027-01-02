@@ -350,7 +350,7 @@ func _invoice_copies() -> void:
 	await _press(_button(sheet, "Post it"))
 	await _press(_button(sheet, "Post it"))
 	_check(asked == ["ingegerd"], "a double click posts one, and says whose (got %s)" % [asked])
-	for name_part: String in ["Hedlunds", "Zeb", "Gittans", "Micke"]:
+	for name_part: String in ["Tolvans", "Zeb", "Gittans", "Micke"]:
 		await _press(_button(sheet, "Older"))
 		await _settle()
 		_check(_label_with(sheet, name_part) != null and _label_with(sheet, "KOPIA") != null and not _button(sheet, "Post it").visible, "older: %s's copy" % name_part)
@@ -969,17 +969,17 @@ func _calendar_rest() -> void:
 	sheet.end_day_requested.connect(func(day: int) -> void: asked.append(day))
 	var firm: Dictionary = _full_firm(71)
 	firm["next"] = {"day": 80, "text": "Ingegerd pays"}
-	firm["rest"] = {"day": 80, "text": "Thu 17 April", "soon": 72, "soon_text": "Wed 9 April"}
+	firm["rest"] = {"day": 80, "text": "Thu 17 April"}
 	sheet.show_days(firm)
 	await _settle()
-	_inside(sheet, "the calendar with two ways home")
+	_inside(sheet, "the calendar with one way home")
 	await _shot("calendar_rest")
-	await _press(_button(sheet, "Only until tomorrow"))
 	await _press(_button(sheet, "Go home until Thu 17 April"))
-	_check(asked == [72], "one click, one way home (got %s)" % [asked])
+	await _press(_button(sheet, "Go home until Thu 17 April"))
+	_check(asked == [-1], "one click, one way home (got %s)" % [asked])
 	await _gap()
 	await _key(KEY_ENTER)
-	_check(asked == [72, -1], "Enter is the main one, and that is minus one (got %s)" % [asked])
+	_check(asked == [-1, -1], "Enter is for it as well (got %s)" % [asked])
 	await _key(KEY_ESCAPE)
 	await _settle()
 	_check(not sheet.visible and asked.size() == 2, "Esc stays another while")

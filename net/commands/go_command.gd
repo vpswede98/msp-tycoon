@@ -1,6 +1,6 @@
 class_name GoCommand
 extends NetCommand
-## Drive to another place the player knows: a customer, the garage or the firm's own premises. The auction has a command of its own.
+## Drive to another place the player knows: a customer, the garage or the firm's own premises. The auction, the home and the roof have commands of their own.
 
 var place: String = ""
 
@@ -24,7 +24,15 @@ func read(data: Dictionary) -> void:
 func validate(sim: NetworkSim) -> Dictionary:
 	if sim.firm.auction.is_there() and sim.who == NetworkSim.PLAYER:
 		return refuse("AUCTION_NOT_HOME", sim.error_text("AUCTION_NOT_HOME"))
-	if not Sites.is_known(sim, place) or Sites.is_by_phone(sim, place) or place == Auction.SITE:
+	if (sim.firm.spring.is_there() or HomeDay.is_there(sim.firm)) and sim.who == NetworkSim.PLAYER:
+		return refuse("SPRING_STILL_THERE", sim.error_text("SPRING_STILL_THERE"))
+	if sim.place == ShopDay.SITE and sim.who == NetworkSim.PLAYER:
+		return refuse("SHOP_STILL_THERE", sim.error_text("SHOP_STILL_THERE"))
+	if sim.place == Roofs.SITE and sim.who == NetworkSim.PLAYER:
+		return refuse("ROOFS_NOT_DOWN", sim.error_text("ROOFS_NOT_DOWN"))
+	if sim.place == RaceDay.SITE and sim.who == NetworkSim.PLAYER:
+		return refuse("RACE_NOT_HOME", sim.error_text("RACE_NOT_HOME"))
+	if not Sites.is_known(sim, place) or Sites.is_by_phone(sim, place) or place in [Auction.SITE, SpringJob.SITE, HomeDay.place(), Roofs.SITE, ShopDay.SITE, RaceDay.SITE]:
 		return refuse("UNKNOWN_PLACE", sim.error_text("UNKNOWN_PLACE"), "place")
 	var values: Dictionary = {"place": Sites.called(sim, place)}
 	if place == sim.place:

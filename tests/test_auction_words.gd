@@ -63,6 +63,11 @@ func test_every_line_at_every_stage() -> void:
 			steps.append(_steps_of(on_the_way, stage))
 			continue
 		var h: GameHost = at(stage)
+		if stage == "over":
+			# With the second-hand switch on the counter he speaks of that instead: tests/test_console_days.gd.
+			equal(Guide.step(h.get_state()), "console_plug", "the switch comes first")
+			h = yard_without_switch()
+			to_over(h)
 		steps.append(_steps_of(h, stage))
 		if stage != "told" and stage != "over":
 			_talk_to_all(h, stage)
@@ -158,7 +163,8 @@ func test_what_she_calls_out() -> void:
 		equal(AuctionTalk.spoken(int(pair[0])), pair[1], str(pair[0]))
 	for lot: String in Auction.lot_ids():
 		_clean(AuctionTalk.calls(lot), "calls " + lot)
-		check(AuctionTalk.calls(lot).ends_with(AuctionTalk.spoken(int(Auction.lot_info(lot)["start"])) + "."), lot + " begins at the price in the data")
+		var start: String = AuctionTalk.spoken(int(Auction.lot_info(lot)["start"]))
+		check(AuctionTalk.calls(lot).ends_with(" " + start + "?"), "%s asks for the price in the data, %s: %s" % [lot, start, AuctionTalk.calls(lot)])
 	for who: String in ["you", "jacket", "harbour"]:
 		for at_index: int in 4:
 			_clean(AuctionTalk.calls_bid(who, 450, at_index), "bid " + who)

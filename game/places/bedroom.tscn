@@ -78,147 +78,147 @@ size = Vector3(2.94, 0.1, 3.74)
 material = ExtResource("24_xeqrq")
 size = Vector2(9, 4.5)
 
-[node name="Bedroom" type="Node3D" unique_id=1553207653]
+[node name="Bedroom" type="Node3D" unique_id=1549486424]
 script = ExtResource("1_eykvg")
 environment = SubResource("Environment_6uwe3")
 
-[node name="Room" type="Node3D" parent="." unique_id=843501333]
+[node name="Room" type="Node3D" parent="." unique_id=2014091449]
 
-[node name="WallHead" type="MeshInstance3D" parent="Room" unique_id=1394405238]
+[node name="WallHead" type="MeshInstance3D" parent="Room" unique_id=1796450154]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -1.81)
 instance_shader_parameters/middle = Vector3(0, 1.2, -1.81)
 mesh = SubResource("BoxMesh_c88kl")
 
-[node name="WallFoot" type="MeshInstance3D" parent="Room" unique_id=1220199272]
+[node name="WallFoot" type="MeshInstance3D" parent="Room" unique_id=1518725135]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 1.81)
 instance_shader_parameters/middle = Vector3(0, 1.2, 1.81)
 mesh = SubResource("BoxMesh_lgboq")
 
-[node name="WallBed" type="MeshInstance3D" parent="Room" unique_id=890058752]
+[node name="WallBed" type="MeshInstance3D" parent="Room" unique_id=17286774]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4100001, 1.2, 0)
 instance_shader_parameters/middle = Vector3(-1.4100001, 1.2, 0)
 mesh = SubResource("BoxMesh_1bfjm")
 
-[node name="WallUnder" type="MeshInstance3D" parent="Room" unique_id=66154430]
+[node name="WallUnder" type="MeshInstance3D" parent="Room" unique_id=1471096173]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4100001, 0.475, 0)
 instance_shader_parameters/middle = Vector3(1.4100001, 0.475, 0)
 mesh = SubResource("BoxMesh_nx7pn")
 
-[node name="WallOver" type="MeshInstance3D" parent="Room" unique_id=1121372387]
+[node name="WallOver" type="MeshInstance3D" parent="Room" unique_id=1728575237]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4100001, 2.225, 0)
 instance_shader_parameters/middle = Vector3(1.4100001, 2.225, 0)
 mesh = SubResource("BoxMesh_l1xaq")
 
-[node name="WallLeft" type="MeshInstance3D" parent="Room" unique_id=1512160919]
+[node name="WallLeft" type="MeshInstance3D" parent="Room" unique_id=287850732]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4100001, 1.5, -1.175)
 instance_shader_parameters/middle = Vector3(1.4100001, 1.5, -1.175)
 mesh = SubResource("BoxMesh_vygjk")
 
-[node name="WallRight" type="MeshInstance3D" parent="Room" unique_id=896711636]
+[node name="WallRight" type="MeshInstance3D" parent="Room" unique_id=471135614]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4100001, 1.5, 1.075)
 instance_shader_parameters/middle = Vector3(1.4100001, 1.5, 1.075)
 mesh = SubResource("BoxMesh_jrt0y")
 
-[node name="Ceiling" type="MeshInstance3D" parent="Room" unique_id=994451884]
+[node name="Ceiling" type="MeshInstance3D" parent="Room" unique_id=387491722]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.45, 0)
 mesh = SubResource("BoxMesh_dt7ku")
 
-[node name="Floor" type="MeshInstance3D" parent="Room" unique_id=1365615162]
+[node name="Floor" type="MeshInstance3D" parent="Room" unique_id=767069673]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 mesh = SubResource("BoxMesh_5xalh")
 
-[node name="Things" type="Node3D" parent="." unique_id=886356286]
+[node name="Things" type="Node3D" parent="." unique_id=1920726694]
 
-[node name="Window" parent="Things" unique_id=1166491894 instance=ExtResource("5_ivlre")]
+[node name="Window" parent="Things" unique_id=362875910 instance=ExtResource("5_ivlre")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.95, -0.1)
 
-[node name="Trim" parent="Things" unique_id=1517641915 instance=ExtResource("6_ca6a1")]
+[node name="Trim" parent="Things" unique_id=1695020900 instance=ExtResource("6_ca6a1")]
 
-[node name="Bed" parent="Things" unique_id=853680077 instance=ExtResource("7_atc1e")]
+[node name="Bed" parent="Things" unique_id=1617445394 instance=ExtResource("7_atc1e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.825, 0, -0.73)
 
-[node name="Pillow" parent="Things" unique_id=164360098 instance=ExtResource("8_xq8ph")]
+[node name="Pillow" parent="Things" unique_id=677807875 instance=ExtResource("8_xq8ph")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.5, -1.42)
 
-[node name="DuvetOver" parent="Things" unique_id=1157926392 instance=ExtResource("9_o7lrh")]
+[node name="DuvetOver" parent="Things" unique_id=1887143763 instance=ExtResource("9_o7lrh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.825, 0.5, -0.73)
 
-[node name="DuvetAside" parent="Things" unique_id=246788057 instance=ExtResource("10_vn3l7")]
+[node name="DuvetAside" parent="Things" unique_id=1401970010 instance=ExtResource("10_vn3l7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.825, 0.5, -0.73)
 
-[node name="Table" parent="Things" unique_id=1478547724 instance=ExtResource("11_0vijb")]
+[node name="Table" parent="Things" unique_id=2043528435 instance=ExtResource("11_0vijb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 0, -1.55)
 
-[node name="Lamp" parent="Things" unique_id=63520571 instance=ExtResource("12_ajpo7")]
+[node name="Lamp" parent="Things" unique_id=1917901047 instance=ExtResource("12_ajpo7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015000002, 0.52, -1.655)
 
-[node name="UseLamp" type="Node3D" parent="Things" unique_id=725617221]
+[node name="UseLamp" type="Node3D" parent="Things" unique_id=1498983525]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015000002, 0.69, -1.655)
 script = ExtResource("13_fe4ym")
 kind = "lamp"
 reach = 1.4
 
-[node name="ClockRadio" parent="Things" unique_id=1259967101 instance=ExtResource("14_hb3e0")]
+[node name="ClockRadio" parent="Things" unique_id=533153870 instance=ExtResource("14_hb3e0")]
 transform = Transform3D(0.9135454, 0, 0.40673664, 0, 1, 0, -0.40673664, 0, 0.9135454, -0.14, 0.52, -1.665)
 
-[node name="Glass" parent="Things" unique_id=774137779 instance=ExtResource("15_u8xh7")]
+[node name="Glass" parent="Things" unique_id=23396194 instance=ExtResource("15_u8xh7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.117, 0.5595, -1.445)
 
-[node name="BedroomGlass" parent="Things/Glass" index="0" unique_id=1115907834]
+[node name="BedroomGlass" parent="Things/Glass" index="0" unique_id=964919492]
 cast_shadow = 0
 
-[node name="Water" parent="Things/Glass/BedroomGlass" index="0" unique_id=2144230877]
+[node name="Water" parent="Things/Glass/BedroomGlass" index="0" unique_id=1774659337]
 cast_shadow = 0
 
-[node name="Book" parent="Things" unique_id=1175604953 instance=ExtResource("16_2bbnb")]
+[node name="Book" parent="Things" unique_id=1163616556 instance=ExtResource("16_2bbnb")]
 transform = Transform3D(0.99254614, 0, 0.12186935, 0, 1, 0, -0.12186935, 0, 0.99254614, 0.095, 0.52, -1.49)
 
-[node name="Radiator" parent="Things" unique_id=959708333 instance=ExtResource("17_wr8c2")]
+[node name="Radiator" parent="Things" unique_id=1517582994 instance=ExtResource("17_wr8c2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 0.16, -0.1)
 
-[node name="OnTheFloor" parent="Things" unique_id=300149121 instance=ExtResource("18_knnrd")]
+[node name="OnTheFloor" parent="Things" unique_id=511598430 instance=ExtResource("18_knnrd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0, -0.4)
 
-[node name="Chair" parent="Things" unique_id=1905066764 instance=ExtResource("19_hfgel")]
+[node name="Chair" parent="Things" unique_id=251601369 instance=ExtResource("19_hfgel")]
 transform = Transform3D(-0.3746066, 0, -0.92718387, 0, 1, 0, 0.92718387, 0, -0.3746066, 0.98, 0, 0.92)
 
-[node name="Fleece" parent="Things" unique_id=1318531048 instance=ExtResource("20_1pb5k")]
+[node name="Fleece" parent="Things" unique_id=945886701 instance=ExtResource("20_1pb5k")]
 transform = Transform3D(-0.3746066, 0, -0.92718387, 0, 1, 0, 0.92718387, 0, -0.3746066, 0.98, 0, 0.92)
 
-[node name="Wardrobe" parent="Things" unique_id=92771466 instance=ExtResource("21_i81ey")]
+[node name="Wardrobe" parent="Things" unique_id=908231613 instance=ExtResource("21_i81ey")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0, 1.45)
 
-[node name="Phone" type="Node3D" parent="." unique_id=1808383210]
+[node name="Phone" type="Node3D" parent="." unique_id=697887847]
 transform = Transform3D(0.29237178, 0, 0.9563047, 0, 1, 0, -0.9563047, 0, 0.29237178, -0.095, 0.5212, -1.445)
 script = ExtResource("22_07aas")
 
-[node name="Model" parent="Phone" unique_id=668721250 instance=ExtResource("23_bin5h")]
+[node name="Model" parent="Phone" unique_id=1644422398 instance=ExtResource("23_bin5h")]
 
-[node name="MobileBody" parent="Phone/Model" index="0" unique_id=876216367]
+[node name="MobileBody" parent="Phone/Model" index="0" unique_id=1720110906]
 layers = 2
 
-[node name="KeyPrint" parent="Phone/Model/MobileBody" index="1" unique_id=1190111105]
+[node name="KeyPrint" parent="Phone/Model/MobileBody" index="1" unique_id=769212163]
 layers = 2
 
-[node name="KeyWorn" parent="Phone/Model/MobileBody" index="2" unique_id=407983875]
+[node name="KeyWorn" parent="Phone/Model/MobileBody" index="2" unique_id=386373184]
 layers = 2
 
-[node name="Paint" parent="Phone/Model/MobileBody" index="4" unique_id=930917995]
+[node name="Paint" parent="Phone/Model/MobileBody" index="4" unique_id=48342517]
 layers = 2
 
-[node name="Scratches" parent="Phone/Model/MobileBody" index="5" unique_id=366557015]
+[node name="Scratches" parent="Phone/Model/MobileBody" index="5" unique_id=73243341]
 layers = 2
 
-[node name="Screen" parent="Phone/Model/MobileBody" index="6" unique_id=1742416776]
+[node name="Screen" parent="Phone/Model/MobileBody" index="6" unique_id=1764568765]
 layers = 2
 
-[node name="UsePhone" type="Node3D" parent="Phone" unique_id=1486915228]
+[node name="UsePhone" type="Node3D" parent="Phone" unique_id=1499620345]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
 script = ExtResource("13_fe4ym")
 kind = "phone"
 radius = 0.15
 
-[node name="PhoneLight" type="OmniLight3D" parent="." unique_id=1839875007]
+[node name="PhoneLight" type="OmniLight3D" parent="." unique_id=1045544820]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.095, 0.5812, -1.445)
 light_color = Color(0.6627451, 0.79607844, 0.8784314, 1)
 light_size = 0.012
@@ -231,7 +231,7 @@ shadow_caster_mask = 1048573
 omni_range = 6.0
 omni_attenuation = 1.7
 
-[node name="NightLight" type="SpotLight3D" parent="." unique_id=720995532]
+[node name="NightLight" type="SpotLight3D" parent="." unique_id=458356908]
 transform = Transform3D(0.27716064, -0.6656978, 0.6928408, 0, 0.72109056, 0.6928408, -0.9608236, -0.19202821, 0.19985792, 3.3, 3, 0.5)
 light_color = Color(0.43529412, 0.56078434, 0.76862746, 1)
 light_energy = 0.55
@@ -241,12 +241,12 @@ spot_range = 7.0
 spot_attenuation = 0.4
 spot_angle = 40.0
 
-[node name="NightSky" type="MeshInstance3D" parent="." unique_id=2008221049]
+[node name="NightSky" type="MeshInstance3D" parent="." unique_id=1142490958]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.2, 2.1, -0.1)
 cast_shadow = 0
 mesh = SubResource("QuadMesh_fwqmw")
 
-[node name="Eyes" type="Camera3D" parent="." unique_id=1138589467]
+[node name="Eyes" type="Camera3D" parent="." unique_id=748632884]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66, 0.735, -1.34)
 fov = 68.0
 near = 0.03

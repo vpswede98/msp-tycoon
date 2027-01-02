@@ -84,6 +84,8 @@ static func _who_hears(sim: NetworkSim) -> Dictionary:
 
 static func _nets_near(sim: NetworkSim, device: NetworkSim.SimDevice, port_name: String) -> Array:
 	var out: Array = []
+	if not Rings.at(sim, device, port_name).is_empty():
+		return out  # something goes round and round there, and nobody hears the question
 	for entry: Dictionary in Wires.segment(sim, device, port_name):
 		if int(entry["net"]) > 0 and str(entry["device"]) != device.id and Wires.hears_back(sim, device, port_name, null, entry):
 			var net: RouterNet = sim.net_of(sim.dev(str(entry["device"])), int(entry["net"]))

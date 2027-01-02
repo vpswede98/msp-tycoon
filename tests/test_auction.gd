@@ -338,11 +338,11 @@ func test_spoiled_saves_are_refused() -> void:
 
 ## The switch from lot 21 is nowhere until there is something to type to it on. Then it stands in the office, or the shop has it second-hand.
 func test_the_switch_afterwards() -> void:
-	Auction.forced_console = 0
+	Console.forced = 0
 	var before: GameHost = at("over")
 	check(not (before.get_state()["devices"] as Dictionary).has(Auction.K24), "not to be seen yet")
 	check(not (before._sim.firm.price_list() as Array).has("k24"), "nor for sale")
-	Auction.forced_console = 1
+	Console.forced = 1
 	var since: GameHost = host()
 	check(since.load_save(before.to_save()), "a game from before there was one loads")
 	check((since._sim.firm.price_list() as Array).has("k24"), "and the shop has it for whoever never could bid for it")
@@ -394,7 +394,7 @@ func test_the_senders() -> void:
 
 ## While there is nothing to type to the switch on it is not for sale: it went at nine, and stands on the first page of the catalogue as sold.
 func test_without_a_command_line_the_switch_went_at_nine() -> void:
-	Auction.forced_console = 0
+	Console.forced = 0
 	var h: GameHost = at("told")
 	equal(Auction.lot_ids(), ["22", "23", "24", "25"] as Array[String], "what is left")
 	var page: Dictionary = Auction.catalogue_page("Saturday 29 November")
@@ -405,7 +405,7 @@ func test_without_a_command_line_the_switch_went_at_nine() -> void:
 	refused(h.submit(SetLimitCommand.new("21", 500)), "AUCTION_NO_LOT", "and it has no price", "lot")
 	does(h, StartSellingCommand.new())
 	equal(auction(h)["lot"], "22", "she begins with the antennas")
-	Auction.forced_console = 1
+	Console.forced = 1
 	h = reloaded(h)
 	equal(auction(h)["lot"], "22", "a game that was left there goes on when there is one")
 	page = Auction.catalogue_page("Saturday 29 November")

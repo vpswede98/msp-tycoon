@@ -21,6 +21,8 @@ static func at(path: String) -> Variant:
 	var found: Variant = OutWork.read_file(CLINIC_PATH if parts[0] in ["phone_eva", "birgitta", "eva", "zeb"] else MillTalk.PATH if parts[0] in [MillWork.ROLF, "phone_rolf"] else OFFICE_PATH)
 	if parts[0] == Auction.SITE:
 		return AuctionTalk.at(parts.slice(1))
+	if parts[0] in [SpringJob.SITE, SpringTalk.CHAIRS]:
+		return SpringTalk.at(parts)
 	for part: String in parts:
 		if found is Array:
 			found = (found as Array).filter(func(line: Variant) -> bool: return line is Dictionary and str((line as Dictionary).get("id", "")) == part)
@@ -103,6 +105,8 @@ const WOKEN := "micke/say/wake"
 ## The people in the place the player is in.
 static func present(state: Dictionary) -> Array[String]:
 	var firm: Dictionary = state["firm"]
+	if HomeTalk.is_there(state):
+		return HomeTalk.present(state)
 	match str(state["place"]["at"]):
 		OutWork.CLINIC:
 			# He was a patient in the spring. In the autumn he works, for us or for somebody else.
@@ -124,11 +128,14 @@ static func present(state: Dictionary) -> Array[String]:
 				out.append(MillWork.ROLF)
 			if WalkIn.is_there(state):
 				out.append(WalkIn.WHO)
+			out.append_array(SpringTalk.in_the_chairs(state))
 			return out
 		MillWork.MILL:
 			return [MillWork.ROLF]
 		Auction.SITE:
 			return AuctionTalk.present(state)
+		SpringJob.SITE:
+			return SpringTalk.present(state)
 	return []
 
 
@@ -143,11 +150,22 @@ static func where_is_jocke(state: Dictionary) -> String:
 		return OUTSIDE
 	if str((state.get("place", {}) as Dictionary).get("at", "")) == Auction.SITE:
 		return Auction.SITE
+	if str((state.get("place", {}) as Dictionary).get("at", "")) == RaceDay.SITE:
+		return RaceDay.SITE
 	var school: Dictionary = firm.get("school", {})
 	if str(school.get("stage", "")) == SchoolJob.PLANNED and bool(school["self_goes"]) and int(school["go_day"]) == int(firm["day"]) \
 			and int(firm["clock"]) < GameDate.minutes_of(str((SchoolDay.file()["day"] as Dictionary)["end"])):
 		return AT_WORK  # he has a job of his own, and it is the middle of the day
+	if SpringTalk.is_that_morning(state):
+		return AT_WORK
+	if GuideShop.is_today(state):
+		return AT_WORK  # it is a Wednesday
 	if is_by_the_lamp(state):
+		return OutWork.OFFICE
+	var roofs: Dictionary = firm.get("roofs", {})
+	if not roofs.is_empty() and int(roofs["last_call"]) == int(firm["day"]):
+		return Roofs.SITE  # he calls from up there, and has not come home when the call is over
+	if str(roofs.get("state", "")) == Roofs.READY and int(roofs["day"]) == int(firm["day"]):
 		return OutWork.OFFICE
 	var office: Dictionary = firm.get("office", {})
 	var line: Dictionary = (firm.get("lines", {}) as Dictionary).get(OutWork.OFFICE, {})
@@ -196,6 +214,8 @@ static func has_heard(state: Dictionary, what: String) -> bool:
 static func topic(state: Dictionary, who: String) -> String:
 	if str(state["place"]["at"]) == Auction.SITE:
 		return AuctionTalk.topic(state, who)
+	if SpringTalk.owns(state, who):
+		return SpringTalk.topic(state, who)
 	match who:
 		"birgitta":
 			return _birgitta(state)
@@ -390,6 +410,8 @@ static func says(state: Dictionary, who: String) -> Array[String]:
 	var out: Array[String] = []
 	if str(state["place"]["at"]) == Auction.SITE:
 		return AuctionTalk.says(state, who)
+	if SpringTalk.owns(state, who):
+		return SpringTalk.says(state, who)
 	match who:
 		MillWork.ROLF:
 			return MillTalk.says(state)

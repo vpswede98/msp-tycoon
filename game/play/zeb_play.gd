@@ -15,9 +15,10 @@ const GARAGE_FOLDER := Transform3D(Basis(Vector3(0, 1, 0), 0.19), Vector3(-0.86,
 const DESK_EYES := Vector3(0.0, 1.32, 0.62)
 const DESK_LOOKS := Vector3(-0.04, 0.74, 0.02)
 const DESK_PHONE := Transform3D(Basis(Vector3(0, 1, 0), PI + 0.35), Vector3(0.62, 0.736, 0.255))
-const DESK_FOLDER := Transform3D(Basis(Vector3(0, 1, 0), 0.16), Vector3(-0.385, 0.737, -0.005))
-## What a customer or Jocke has written down, until Zeb has been sent.
-const DESK_NOTE := Transform3D(Basis(Vector3(0, 1, 0), -0.24), Vector3(0.335, 0.7385, 0.255))
+## Behind the clipboard, where nothing else is put.
+const DESK_FOLDER := Transform3D(Basis(Vector3(0, 1, 0), 0.16), Vector3(-0.868, 0.7354, -0.215))
+## What a customer or Jocke has written down, until Zeb has been sent. It is left across the keys, where it cannot be missed.
+const DESK_NOTE := Transform3D(Basis(Vector3(0, 1, 0), -0.14), Vector3(0.045, 0.7612, 0.190))
 const GARAGE_NOTE := Transform3D(Basis(Vector3(0, 1, 0), 0.31), Vector3(-1.52, 0.9052, -2.47))  ## at the left end of the bench, by the mug
 const PASSES_SECONDS := 1.4          ## how long the screen says that he is on his way
 const CALLS_AFTER := 1.2             ## and how soon after that he rings

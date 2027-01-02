@@ -1,9 +1,8 @@
 extends "res://tests/case_zeb.gd"
 ## The day Zeb has his exam and Lars-Åke Frid calls the firm. The fault is on the city network's side: a ping says so and blames nobody else, the
-## neighbour on the same branch is silent too, and everybody else answers. And the call on the 19th of December.
+## neighbour on the same branch is silent too, and everybody else answers. And what Zeb calls about when Lars-Åke Frid has been helped.
 
 const EXAM := "2008-12-09"
-const FORM := "2008-12-19"
 const HIM := "203.0.113.92"
 const NEIGHBOUR := "203.0.113.94"
 const OTHERS: PackedStringArray = ["203.0.113.91", "203.0.113.93", "203.0.113.95", "203.0.113.1", "198.51.100.10"]
@@ -151,13 +150,13 @@ func test_what_is_on_its_way() -> void:
 	eve()
 	var h: GameHost = loaded(_summer)
 	var both: Array[Dictionary] = ZebAway.waiting(h._sim.firm)
-	equal(both.map(func(one: Dictionary) -> int: return int(one["day"])), [Zeb.day_named(EXAM), Zeb.day_named(FORM)], "both, from the summer on")
+	equal(both.map(func(one: Dictionary) -> int: return int(one["day"])), [Zeb.day_named(EXAM), Zeb.day_named(EXAM)], "both, from the summer on: Zeb calls when the other one has been helped")
 	check(not bool(both[0].get("told", false)), "nobody has spoken of the exam yet")
 	h = eve()
 	both = ZebAway.waiting(h._sim.firm)
 	equal([both[0]["day"], both[0].get("told", false)], [Zeb.day_named(EXAM), true], "the day off is in the calendar")
 	h = helping()
-	equal(ZebAway.waiting(h._sim.firm).map(func(one: Dictionary) -> int: return int(one["day"])), [Zeb.day_named(EXAM) + 1, Zeb.day_named(FORM)], "he waits for an answer, and then comes the last call")
+	equal(ZebAway.waiting(h._sim.firm).map(func(one: Dictionary) -> int: return int(one["day"])), [Zeb.day_named(EXAM) + 1, Zeb.day_named(EXAM) + 1], "he waits for an answer, and then comes the last call")
 	check(not h._sim.firm.is_at_the_end(), "and the story is not over")
 	close_it()
 
@@ -397,10 +396,10 @@ func test_nobody_answers_him() -> void:
 ## The day has gone by in a game that was saved before there was any of this.
 func test_the_date_is_past() -> void:
 	eve()
-	for one: Array in [["2008-12-10", "2008-12-11", "2008-12-19"], ["2008-12-12", "2008-12-15", "2008-12-19"], ["2008-12-19", "2009-01-12", "2009-01-15"]]:
+	for one: Array in [["2008-12-10", "2008-12-11"], ["2008-12-12", "2008-12-15"], ["2008-12-19", "2009-01-12"]]:
 		var h: GameHost = loaded(_summer)
 		jump(h, Zeb.day_named(one[0]))
-		equal(ZebAway.waiting(h._sim.firm).map(func(it: Dictionary) -> int: return int(it["day"])), [Zeb.day_named(one[1]), Zeb.day_named(one[2])], "from %s" % one[0])
+		equal(ZebAway.waiting(h._sim.firm).map(func(it: Dictionary) -> int: return int(it["day"])), [Zeb.day_named(one[1]), Zeb.day_named(one[1])], "from %s" % one[0])
 	var h: GameHost = loaded(_summer)
 	jump(h, Zeb.day_named("2008-12-10"))
 	does(h, EndDayCommand.new(h._sim.firm.day + 1))
@@ -489,18 +488,20 @@ func test_the_box_is_not_looked_for_twice() -> void:
 	close_it()
 
 
-func test_the_nineteenth() -> void:
+## Zeb calls about the last thing when Lars-Åke has been helped, and not before.
+func test_he_calls_when_the_other_one_is_helped() -> void:
 	var h: GameHost = helping()
+	refused(h.submit(BoyFormCommand.new()), "NOT_RINGING", "Lars-Åke waits for an answer")
+	var waits: GameHost = loaded(JSON.stringify(h.to_save()))
+	does(waits, EndDayCommand.new(waits._sim.firm.day + 1))
+	equal(boy(waits)["state"], "open", "nobody has told him anything")
+	refused(waits.submit(BoyFormCommand.new()), "NOT_RINGING", "and the next evening Zeb has not called either")
 	for step: String in ["label", "neighbour", "city"]:
 		do_step(h, step)
 	does(h, BoyTellCommand.new())
-	while h._sim.firm.day < Zeb.day_named(FORM) - 1:
-		does(h, EndDayCommand.new(h._sim.firm.day + 1))
-		check(str(h._sim.firm.zeb.form.get("state", "")) == "waits", "not before the day")
-	refused(h.submit(BoyFormCommand.new()), "NOT_RINGING", "he has not called")
 	check(not h._sim.firm.is_at_the_end(), "something is still to come")
 	does(h, EndDayCommand.new(h._sim.firm.day + 1))
-	equal([h._sim.firm.zeb.form, h._sim.firm.clock], [{"state": "rings", "day": Zeb.day_named(FORM)}, h._sim.firm.evening()], "on the evening of the 19th")
+	equal([h._sim.firm.zeb.form, h._sim.firm.clock], [{"state": "rings", "day": Zeb.day_named(EXAM) + 1}, h._sim.firm.evening()], "the evening after")
 	h = reloaded(h)
 	equal((ZebAway.snapshot(h._sim)["form"] as Dictionary)["shop"], {}, "the drawing is not in the folder yet")
 	var kept: Array = h._sim.firm.zeb.notes
@@ -508,10 +509,13 @@ func test_the_nineteenth() -> void:
 	var told: String = "\n".join(PackedStringArray((ZebAway.snapshot(h._sim)["form"] as Dictionary)["lines"]))
 	check(told.contains("the two things you wanted, whats plugged in where and the addresses."), "he says which two: " + told)
 	h._sim.firm.zeb.notes = kept
-	# Nobody answers on the Friday, so he calls on the Monday.
+	# Nobody answers him that week, not on the Friday either, so he calls on the Monday.
 	var later: GameHost = loaded(JSON.stringify(h.to_save()))
-	does(later, EndDayCommand.new(Zeb.day_named("2008-12-22")))
-	equal(later._sim.firm.zeb.form, {"state": "rings", "day": Zeb.day_named("2008-12-22")}, "again on the next working day")
+	while later._sim.firm.day < Zeb.day_named("2008-12-12"):
+		does(later, EndDayCommand.new(later._sim.firm.day + 1))
+	equal(later._sim.firm.zeb.form, {"state": "rings", "day": Zeb.day_named("2008-12-12")}, "every evening")
+	does(later, EndDayCommand.new(Zeb.day_named("2008-12-15")))
+	equal(later._sim.firm.zeb.form, {"state": "rings", "day": Zeb.day_named("2008-12-15")}, "again on the next working day")
 	does(h, BoyFormCommand.new())
 	refused(h.submit(BoyFormCommand.new()), "NOT_RINGING", "once")
 	h = reloaded(h)

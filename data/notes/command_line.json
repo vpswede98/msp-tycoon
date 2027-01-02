@@ -1,0 +1,74 @@
+{
+	"id": "command_line",
+	"title": "The black window",
+	"in_game": "Many switches and routers can be set without a page. You connect a cable to the socket marked CONSOLE, and they wait for you to type. It works even when the box has no address, or a wrong one. Only somebody who stands beside the box can do it.\n\nThe line it waits on is called a prompt. It says the name of the box, and its last sign says how far in you are. With > you can only look. With # you can save and restart too. With (config)# you change the settings. In (config-if)# you are in one port, and in (config-vlan)# in one VLAN. Type exit to go one step back.\n\nYou do not have to remember the words. Put a question mark after a space, and you see what can follow. Put it directly after some letters, and you see the words that begin with them. You can stop as soon as only one word is left: conf t is enough for configure terminal. Tab writes the rest of the word. The arrow up brings back the line you typed last.\n\nWhen a line is wrong, a small mark stands under the first letter that did not fit.\n\nWhat you change counts at once, but on some switches it is gone when the power goes. Save it when it works.",
+	"cisco": {
+		"text": "The game's window works like the one on Cisco's switches. The lines below are for a switch, in the order you would type them.\n\nOn a Cisco switch a new VLAN is not made until you leave it with exit, or go on to something else. In the game it is there at once.\n\nMany Cisco switches want a space before the hyphen in interface range. The game takes the line without it too.\n\nThe line spanning-tree vlan 1 keeps a ring of cables from stopping VLAN 1, and with no in front it is turned off.",
+		"commands": [
+			{
+				"cmd": "enable",
+				"does": "Lets you do more than look. It asks for a password if there is one."
+			},
+			{
+				"cmd": "configure terminal",
+				"does": "Goes to the settings."
+			},
+			{
+				"cmd": "hostname Storgatan",
+				"does": "Gives the switch a name. The prompt shows it."
+			},
+			{
+				"cmd": "interface range fastethernet0/1 - 8",
+				"does": "Goes to eight ports at once."
+			},
+			{
+				"cmd": "do show vlan brief",
+				"does": "With do in front you can look without leaving the settings."
+			},
+			{
+				"cmd": "end",
+				"does": "Leaves the settings."
+			},
+			{
+				"cmd": "show running-config",
+				"does": "Shows the settings in use now."
+			},
+			{
+				"cmd": "copy running-config startup-config",
+				"does": "Saves them, so that they are still there after a restart."
+			},
+			{
+				"cmd": "reload",
+				"does": "Restarts the switch. It asks first."
+			}
+		]
+	},
+	"linux": {
+		"text": "On Linux almost everything can be done by typing. In bash, a program that reads what you type there, Tab writes the rest of a word, and the arrow up usually brings back the last line. There is no question mark. Instead each command has a page of its own to read.\n\nA Linux computer can also be the one with the window. The first line below is for that. ttyUSB0 is what the first adapter from USB to a console cable is usually called. The number after it is the speed, which is in the instructions for the box.",
+		"commands": [
+			{
+				"cmd": "screen /dev/ttyUSB0 9600",
+				"does": "Opens a window to the box at the other end of the console cable."
+			},
+			{
+				"cmd": "man hostnamectl",
+				"does": "Shows the page about the command hostnamectl."
+			},
+			{
+				"cmd": "hostnamectl hostname storgatan",
+				"does": "Gives the computer a name."
+			}
+		]
+	},
+	"left_out": "The game's switch knows a few of the lines a real one does. If you type a real one that it lacks, it says so. It also words some of its questions and answers in its own way, for example when you save or restart.\n\nThe tables are shorter than the real ones. A real switch also shows the speed of each port, and for trunks one more list, about spanning tree.\n\nHere the VLANs are among the settings you save. A Cisco switch can keep them in a file of their own, called vlan.dat. Then they can still be there after you have emptied everything else.\n\nIn the game a port must be made a trunk before you can say what it carries. The number of a VLAN without a tag must be in the trunk's list too.\n\nA real switch that has an address can also be typed to over the network, with a program that uses SSH. The game has only the cable.",
+	"read_more": [
+		{
+			"title": "Cisco Press: a small network set up line by line, router and switches",
+			"url": "https://www.ciscopress.com/articles/article.asp?p=3004580&seqNum=4"
+		},
+		{
+			"title": "Cisco Press: finding what is wrong with VLANs, with what the switch prints",
+			"url": "https://www.ciscopress.com/articles/article.asp?p=3089357&seqNum=7"
+		}
+	]
+}

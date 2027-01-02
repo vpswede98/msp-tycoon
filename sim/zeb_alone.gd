@@ -7,6 +7,7 @@ extends RefCounted
 ## here for what is only so in this one. What the player has decided is kept in Zeb.notes and Zeb.mum.
 
 const ID := "alone"
+const HAS_CALLED := "zeb_mum_called"   ## among what has been seen: she has been on the phone, and nobody answered
 const BEFORE := "sewing"
 const BOX := "a_box"
 const SWITCH := "a_s8"
@@ -393,7 +394,7 @@ static func plan_mum(firm: Firm) -> void:
 
 ## The evening the clinic opens after that night waits for nobody, and nobody else calls then.
 static func _is_monday(firm: Firm) -> bool:
-	return Care.next_stage(firm) == Care.MONDAY and Care._is_day_for(firm, Care.MONDAY)
+	return Care.next_stage(firm) == Care.MONDAY and Care.is_day_for(firm, Care.MONDAY)
 
 
 ## Asked every day before Zeb's own calls. Returns the event when she calls.
@@ -416,15 +417,33 @@ static func new_day(sim: NetworkSim) -> Array[Dictionary]:
 	if firm.day >= _test_day():
 		firm.zeb.mum = {}
 		return out
-	mum["state"] = RINGS
-	mum["day"] = firm.day
-	out.append({"type": "zeb_mum", "day": firm.day, "needs_player": true})
-	return out
+	if firm.day < _latest(firm) and (FullDays.has_company(firm, mini(_test_day(), _latest(firm) + 1)) or Zeb.is_due(sim) or Care.next_stage(firm) != "" and Care.is_day_for(firm, Care.next_stage(firm))):
+		return out  # she calls when something else has been done that day: see FullDays
+	return ring(firm)
+
+
+## She does not wait for company for ever, whatever the player leaves undone. When nobody has answered her she calls again on the day the calendar says.
+static func _latest(firm: Firm) -> int:
+	var here: Dictionary = _done(firm, ID)
+	return firm.day if firm.has_seen(HAS_CALLED) or here.is_empty() else GameDate.add_working_days(int(here["day"]), 1) + FullDays.value("small_waits")
+
+
+## She has had time to hear of it, and it is before his test.
+static func is_due(sim: NetworkSim) -> bool:
+	var mum: Dictionary = sim.firm.zeb.mum
+	return is_open() and str(mum.get("state", "")) == WAITS and sim.firm.day >= int(mum["day"]) and sim.firm.day < _test_day() and not Zeb.is_held_back(sim)
+
+
+static func ring(firm: Firm) -> Array[Dictionary]:
+	firm.zeb.mum["state"] = RINGS
+	firm.zeb.mum["day"] = firm.day
+	return [{"type": "zeb_mum", "day": firm.day, "needs_player": true}]
 
 
 ## Nobody answered her, so she calls again.
 static func night(firm: Firm) -> void:
 	if is_calling(firm):
+		firm.note_seen(HAS_CALLED)
 		_comes_on(firm.zeb, GameDate.add_working_days(firm.day, 1))
 
 
@@ -456,6 +475,8 @@ static func waiting(firm: Firm) -> Array[Dictionary]:
 		out.append({"day": mum_day(firm), "text": words["mum_again"], "told": true, "unforeseen": true})
 	elif not (firm.care.is_on() and not firm.care.is_done(firm.care.stage)):
 		out.append({"day": mum_day(firm), "text": words["customer"]})
+		if firm.day < _latest(firm) and FullDays.has_company(firm, mini(_test_day(), _latest(firm) + 1)):
+			out[-1]["then"] = -1
 	return out
 
 

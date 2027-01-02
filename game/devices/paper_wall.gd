@@ -167,6 +167,24 @@ func _high(sheet: String) -> float:
 	return SketchSheet.STRIP_HIGH if WallSheets.is_customer(_state, sheet) else DRAWING_HIGH
 
 
+## The room a sheet takes on the wall with its tape and its shadow, and the tape stands up over its upper edge.
+static func box_of(spot: Dictionary, size: Vector2) -> Rect2:
+	var turned := Transform2D(deg_to_rad(float(spot["lean"])), Vector2(float(spot["at"][0]), float(spot["at"][1])))
+	return (turned * Rect2(-size * 0.5, size)).grow_individual(0.012, 0.012, 0.012, 0.045)
+
+
+## How many papers out from the wall each of them is: only those that reach over others are further out than the first.
+static func layers(boxes: Array[Rect2]) -> PackedInt32Array:
+	var out := PackedInt32Array()
+	for i: int in boxes.size():
+		var layer: int = 1
+		for j: int in i:
+			if boxes[i].intersects(boxes[j]):
+				layer = maxi(layer, out[j] + 1)
+		out.append(layer)
+	return out
+
+
 ## The papers it is on, as parts of the whole. It is one, but two customers in the same call have one each.
 func _papers_of(sheet: String) -> Array[Rect2]:
 	var out: Array[Rect2] = []
@@ -195,9 +213,13 @@ func _hang(hang: Array[String], empty: Array) -> void:
 	tape.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var shade := SurfaceTool.new()
 	shade.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var boxes: Array[Rect2] = []
+	for sheet: String in hang:
+		boxes.append(box_of(_spot_of(sheet), _size_of(sheet)))
+	var layer: PackedInt32Array = layers(boxes)
 	for i: int in hang.size():
 		var sheet: String = hang[i]
-		var where: Transform3D = _transform_of(sheet).translated(Vector3(0, 0, APART * float(i + 1)))
+		var where: Transform3D = _transform_of(sheet).translated(Vector3(0, 0, APART * float(layer[i])))
 		if not _hung.has(sheet):
 			_hung[sheet] = _make(sheet)
 		_hung[sheet].transform = where

@@ -1,0 +1,53 @@
+{
+	"id": "switch_address",
+	"title": "An address for a switch",
+	"in_game": "A switch passes things on without having any address itself. The computers never notice that it is there.\n\nSomebody who looks after it wants to reach it all the same: to see that it is alive, and to change its settings without walking to it. For that a switch can have an address. It is put in one of the VLANs, and only those who can reach that VLAN can reach the switch.\n\nThe switch then behaves as one more computer in that VLAN. It has an address and a mask, and to answer somebody on another network it needs a gateway. Without one it hears the question and has nowhere to send the answer.\n\nThe gateway is only for what the switch sends itself. It does nothing for the computers that are plugged into it.",
+	"cisco": {
+		"text": "The address is put on an interface that is named after the VLAN. It is there while the VLAN is in the switch's list and some port that carries it has a light.",
+		"commands": [
+			{
+				"cmd": "interface vlan 10",
+				"does": "Goes to the switch's own interface in VLAN 10."
+			},
+			{
+				"cmd": "ip address 192.168.10.2 255.255.255.0",
+				"does": "Gives the switch its address there."
+			},
+			{
+				"cmd": "no shutdown",
+				"does": "Switches the interface on."
+			},
+			{
+				"cmd": "ip default-gateway 192.168.10.1",
+				"does": "Typed outside the interface: where the switch sends its answers to other networks."
+			}
+		]
+	},
+	"linux": {
+		"text": "On a Linux bridge, called br0 here, the machine itself has to be let in to the VLAN first. Then it gets an interface of its own for it.",
+		"commands": [
+			{
+				"cmd": "bridge vlan add dev br0 vid 10 self",
+				"does": "Lets the machine itself hear VLAN 10 on the bridge."
+			},
+			{
+				"cmd": "ip link add link br0 name br0.10 type vlan id 10",
+				"does": "Makes the interface br0.10 for that VLAN."
+			},
+			{
+				"cmd": "ip address add 192.168.10.2/24 dev br0.10",
+				"does": "Gives it an address."
+			},
+			{
+				"cmd": "ip link set br0.10 up",
+				"does": "Switches it on."
+			},
+			{
+				"cmd": "ip route add default via 192.168.10.1",
+				"does": "The gateway."
+			}
+		]
+	},
+	"left_out": "The switch here has one address. Some real ones can have several, one in each VLAN.\n\nWho may log in is left out. On a real switch the address belongs in a VLAN that only those who look after the network can reach.",
+	"read_more": []
+}

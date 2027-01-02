@@ -1,0 +1,52 @@
+[gd_resource type="Environment" format=3]
+
+[ext_resource type="Shader" path="res://game/materials/shaders/roof_sky.gdshader" id="1_k52b8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7evrw"]
+shader = ExtResource("1_k52b8")
+shader_parameter/sun_way = null
+shader_parameter/sun_up = null
+shader_parameter/sun_light = null
+shader_parameter/sky_light = null
+shader_parameter/glow_light = null
+shader_parameter/top = null
+shader_parameter/middle = null
+shader_parameter/pale = null
+shader_parameter/edge_warm = null
+shader_parameter/edge_cold = null
+shader_parameter/belt = null
+shader_parameter/cloud = null
+shader_parameter/snow_on = null
+shader_parameter/lamps_on = null
+shader_parameter/haze_reach = null
+shader_parameter/amount = null
+shader_parameter/moon_way = null
+shader_parameter/moon_light = null
+shader_parameter/moon_right = null
+shader_parameter/star_way = null
+shader_parameter/star_light = null
+shader_parameter/far_wood = null
+
+[sub_resource type="Sky" id="Sky_fhq1a"]
+sky_material = SubResource("ShaderMaterial_7evrw")
+process_mode = 2
+radiance_size = 1
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_fhq1a")
+ambient_light_source = 2
+ambient_light_energy = 0.4
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_exposure = 1.15
+ssao_enabled = true
+ssao_radius = 0.5
+ssao_intensity = 1.4
+glow_enabled = true
+glow_intensity = 0.42
+glow_blend_mode = 0
+glow_hdr_threshold = 1.35
+adjustment_enabled = true
+adjustment_contrast = 1.1
+adjustment_saturation = 1.14

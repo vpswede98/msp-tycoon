@@ -76,6 +76,7 @@ func _carry_out(command: NetCommand) -> Dictionary:
 	reply.merge(command.apply(_sim), true)
 	if _sim.after_command(command.type_name()):
 		reply["net_done"] = true
+	FullDays.after(_sim, command.type_name())
 	reply.merge(OutWork.after(_sim, command.type_name(), worked, swapped))
 	return reply
 

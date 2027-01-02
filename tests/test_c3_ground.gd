@@ -96,7 +96,7 @@ func _has_none_of_it(h: GameHost, about: String) -> void:
 
 
 func test_the_games_of_others_load() -> void:
-	equal(SaveFile.VERSION, 10, "the format has the same number")
+	equal(SaveFile.VERSION, 11, "the format has the same number")
 	var games: Dictionary = _old_games()
 	Care.forced = -1
 	Care.forced_c2 = -1

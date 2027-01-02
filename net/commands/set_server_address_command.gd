@@ -46,11 +46,11 @@ func _clears() -> bool:
 
 
 func validate(sim: NetworkSim) -> Dictionary:
-	if not Hosting.NICS.has(device_id) or not sim.is_present(device_id):
+	if not sim.is_server(device_id) or not sim.is_present(device_id):
 		return refuse("SERVER_NOT_HERE", sim.error_text(Checks.not_here_key(device_id)))
 	if not sim.hosting.is_powered(device_id):
 		return refuse("SERVER_OFF", sim.error_text("SERVER_OFF"))
-	if not Hosting.NICS[device_id].has(port):
+	if not sim.nics_of(device_id).has(port):
 		return refuse("BAD_VALUE", sim.error_text("NO_SUCH_SERVER_PORT"), "port")
 	if _clears():
 		return accept()
@@ -61,8 +61,8 @@ func validate(sim: NetworkSim) -> Dictionary:
 
 
 func apply(sim: NetworkSim) -> Dictionary:
-	if device_id == Hosting.SECOND:
-		sim.set_page_port(port)
+	if sim.nics_of(device_id).size() > 1:
+		sim.set_page_port(port, device_id)
 	if _clears():
 		sim.set_pc_address(device_id, -1, -1, -1)
 	else:

@@ -82,6 +82,9 @@ func test_an_older_save_means_the_same_with_everything_off_and_on() -> void:
 					# The box on the wall was called after the new office, long after it had become ours.
 					if part == PackedStringArray(["", "devices", "o_fibre", "name"]) and one.contains("\"Fibre box at the new office\", and after loading \"Fibre box at our office\""):
 						continue
+					# Barbro does not come in May any more, for whoever had not met her yet: see WalkIn.load_save().
+					if one == "/firm/walk_in/next_day: %s, and after loading %s" % [float(WalkIn.value("may_first")), float(WalkIn.value("first_day"))]:
+						continue
 					check(one.contains(": \"<nothing>\", and"), "%s: %s" % [at, one])
 			if staff_put_away:
 				# Staff.put_away() intentionally clears hired staff and resets monthly school contract when open_applicants is off.

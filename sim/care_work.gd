@@ -295,6 +295,8 @@ static func _rolf(sim: NetworkSim, out: Array[Dictionary]) -> void:
 
 ## Tomas's program tries his new way in at two o'clock.
 static func _tomas(sim: NetworkSim, out: Array[Dictionary]) -> void:
+	if Bill.is_quiet(sim, Customers.TOMAS):
+		return
 	var care: Care = sim.firm.care
 	var last: String = str(_last(care, ["tomas_no_copy", "tomas_copy_back"]).get("id", ""))
 	# That everybody else gets in there as well is another matter, and stops no copy.

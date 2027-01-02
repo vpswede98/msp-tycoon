@@ -6,9 +6,10 @@
 	"let_go_after": 10,
 	"work": "by the hour",
 	"tomas_rang": "Tomas has called. He's tried the new program, and it works.",
+	"per_rang": "Per has called. He got in, and the first photographs are on her page already.",
 	"papers_left": {
-		"one_left": "{name} is the only one still waiting, and there's time for {him} today.",
-		"one_call": "{name} is the only one still waiting. There's time to call {him} today, but not to drive there.",
+		"one_left": "One paper is left on the hooks, from {name}, and there's time for {him} today.",
+		"one_call": "One paper is left on the hooks, from {name}. There's time to call {him} today, but not to drive there.",
 		"many_left": "{names} are still waiting.",
 		"and": " and ",
 		"one_says": "{name}'s paper says what happens if {he} has to wait.",
@@ -105,6 +106,28 @@
 			"pay": 150,
 			"book": "Tomas Hedlund, a new way in",
 			"done": "Tomas's new program gets in."
+		},
+		"ingegerd": {
+			"who": "Per, for Ingegerd Byström",
+			"called": {"name": "Per", "he": "he", "him": "him"},
+			"place": "garage",
+			"text": "Ingegerd called at three. Somebody has given the heritage society forty old photographs, and she wants them on her page before the annual meeting on {meeting}. Her nephew Per is going to put them there from his home. But he can only see the page, like everybody else. He needs a way in to her machine. Call Per.",
+			"if_it_waits": "The annual meeting gets to see the page without the new photographs. On {day} it's too late to let Per in, and we are not paid.",
+			"lost_after": 2,
+			"calendar": {"last": "the last evening to let Per in", "lost": "the heritage society's annual meeting is over"},
+			"phone": {
+				"lines": {
+					"how": {"say": "How do you want to get in to her machine?", "answer": "With SSH, so I can copy the photographs over. That's TCP {inside} on her machine. On the outside of your router you can take any port that's free, as long as it leads there. I always come from the address {home}, and nobody but me should get in that way."}
+				},
+				"ends": [
+					{"after": "how", "say": "Thanks. I'll open a port for you when I'm in the garage, and only for your address.", "answer": "Good. I'm sitting here with a shoebox full of photographs, so I'll start as soon as it works. Bye."}
+				]
+			},
+			"door": {"proto": "tcp", "inside": 22, "port": 2022, "home": "192.0.2.118"},
+			"pay": 150,
+			"book": "Ingegerd Byström, a way in for Per",
+			"done": "Per gets in to Ingegerd's machine.",
+			"lost": "The annual meeting is over. Per never got in."
 		},
 		"school": {
 			"who": "Agneta Broman, Fallåsskolan",

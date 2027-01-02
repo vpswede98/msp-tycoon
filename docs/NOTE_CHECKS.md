@@ -930,3 +930,432 @@ How: the Linux, net-snmp, netcat, RFC, Nagios and OpenBSD pages and the two plug
 | --- | --- |
 | Bergfors G240 | No server or computer product found. Searched as the exact phrase, as a server maker "Bergfors", and as a "G240" tower server. A joinery, Bergfors Snickerifabrik AB in Skillingaryd, exists and makes nothing of the kind. This is a web search, not a trade mark search |
 | Kvarnbackens Tandvård | No clinic of that name found |
+
+## Checked on 2026-12-28: `old_pulls_new` and `beside_the_old`
+
+| What | Note | Result | Page |
+| --- | --- | --- | --- |
+| `test cable-diagnostics tdr interface ...`, `show cable-diagnostics tdr interface ...` | old_pulls_new | Confirmed: "to run the Time Domain Reflector (TDR) feature on an interface"; "to display the Time Domain Reflector (TDR) results"; "supported only on 10/100 and 10/100/1000 copper Ethernet ports" | https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/12-2_55_se/command/reference/2960_cr/cli3.html and cli2.html |
+| `show interfaces counters errors` | old_pulls_new | From an earlier round | cisco.com, 12027-53.html |
+| `ethtool --cable-test eth0` | old_pulls_new | Confirmed: "Perform a cable test and report the results"; "depends on the capabilities of the network interface"; "the approximate distance to the fault may be reported" | https://man7.org/linux/man-pages/man8/ethtool.8.html |
+| Not more than about 11 kilos of pull, no sharp corners | old_pulls_new | Confirmed: "pulling tension must be less than 25 pounds"; "must not be pulled around sharp corners or kinked" | https://www.thefoa.org/tech/ref/premises/install.html |
+| A hole in a fire wall is sealed again | old_pulls_new | Confirmed: "Penetrations of firewalls always require firestopping" | same |
+| Pulling the new cable with the old one, two people, a string left in the pipe | old_pulls_new | Ordinary practice, not quoted from a page | none |
+| `show mac address-table interface ...`, `show interfaces status`, `show interfaces ... description` | beside_the_old | From earlier rounds | see `wall_sockets` |
+| `ping`, once a second, a summary after Ctrl and C; `ip neigh show` | beside_the_old | From earlier rounds | man7.org, man8/ping.8 and ip-neighbour.8 |
+| Many switches wait half a minute before a port lets anything through | beside_the_old | Confirmed as a sum: listening and learning take one forward delay each, and "Forward-delay time: 15 seconds" is the default | https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/12-2_55_se/configuration/guide/scg_2960/swstp.html |
+| Two cables between two switches make a ring | beside_the_old | From an earlier round | cisco.com, 28943-170.html |
+
+### Left out
+
+| What | Why |
+| --- | --- |
+| Port Fast, which takes the half minute away | Confirmed on the page, but it needs a warning of its own |
+
+## Checked on 2026-12-28: the command line (`data/cli.json` and the note `command_line`)
+
+Three ways, and the row says which:
+
+- **Page:** opened and read as text on 2026-12-28. This goes for Cisco Press, man7.org, Debian and docs.kernel.org.
+- **Reader:** quoted from the page on cisco.com by the lead's page reader on 2026-12-28 (`notes/cli_page_checks.md` outside the repository). Base:
+  td/docs/switches/lan/catalyst2960/software/release/12-2_55_se/configuration/guide/scg_2960/. "Summary" is weaker: it was not seen word for word.
+- **Search:** only text that the search tool gave from the page. The page was not opened. These have to be opened before a release, or taken out.
+
+Port names, VLAN numbers and names are ours.
+
+### Cisco
+
+| Command or claim | How | Result | Page |
+| --- | --- | --- | --- |
+| Prompts `>`, `#`, `(config)#`, `(config-if)#`, `(config-vlan)#`; `disable` | Reader | Confirmed, table 1-1 | swcli.html |
+| `(config-if-range)#` | Page | Confirmed | ciscopress.com, article 3004580, seqNum 4 |
+| `?` after letters and after a blank, Tab, words shortened until they are the only one | Reader | Confirmed: `di?` lists `dir disable disconnect` | swcli.html |
+| `% Ambiguous command: "..."`, `% Incomplete command.`, `% Invalid input detected at '^' marker.` | Reader | Confirmed. That the mark stands under the first letter that does not fit follows from "marks the point of the error". No picture of it was seen | swcli.html |
+| `conf t`, `interface fa0/6`, `show interface trunk` as short forms | Page | Confirmed, word for word in the examples | ciscopress.com, article 3089357, seqNum 5 and 7 |
+| `Enter configuration commands, one per line.  End with CNTL/Z.` | Page | Confirmed, example 4-38 | article 3089357, seqNum 7 |
+| `hostname L2Switch2`, and the prompt changes at once | Page, Reader | Confirmed on a Catalyst 2960 | article 3004580, seqNum 4; swadmin.html |
+| `vlan 10`, `name Sales`, and a new `vlan 30` without going back first | Page | Confirmed: "you do not have to exit back to global configuration mode to execute this command" | article 3004580, seqNum 4 |
+| A new VLAN is made when one leaves its mode | Page | Confirmed: "you must exit from VLAN sub-configuration mode to create the VLAN". The game makes it at once, and the note says so | article 3089357, seqNum 7 |
+| `no vlan 10` | Page, Reader | Confirmed | article 3089357, seqNum 7; swvlan.html |
+| `interface range fastethernet 0/2 - 4`, with and without a blank after the type | Page, Reader | Confirmed | article 3004580, seqNum 4; swint.html |
+| `interface range` needs the blank before the hyphen: `0/1-4` "is not a valid range" | Search | The Reader has the form with the blank. Since the second round the game takes both | swint.html |
+| `interface range fastethernet0/1 - 3 , fastethernet0/7 - 8` | Search | A comma between several, each with its type | swint.html |
+| `switchport mode access`, then `switchport access vlan 10`; `switchport mode trunk` | Page | Confirmed, in this order | article 3089357, seqNum 5 |
+| `switchport access vlan 30` makes a VLAN that is not there | Reader | Confirmed: "the new VLAN is created". What the switch prints was not found, so the line is ours | swvlan.html |
+| `switchport trunk allowed vlan` with `add` and `remove`, commas and hyphens; `switchport trunk native vlan` | Earlier round | See the fifth round | |
+| `do show vlan brief` at `(config)#` and `(config-vlan)#`, `do show interface trunk` at `(config-if)#` | Page | Confirmed, word for word | article 3089357, seqNum 7 |
+| `do configure terminal` is refused | Search | "cannot use the do command to execute the configure terminal command" | ios-xml/ios/fundamentals/command/cf_command_ref/D_through_E.html |
+| `do copy running-config startup-config` works | Search | The same page has it as an example, and elsewhere says that `do` cannot run copy. Not settled | same |
+| The columns of `show vlan brief`, `default`, `VLAN0010` for one without a name, `active`, four ports in a row | Page | Confirmed, examples 4-24 to 4-28 | article 3089357, seqNum 7 |
+| Trunks are not among the ports in `show vlan brief` | Page | In example 4-24 the trunk Fa0/1 is missing. That this is the reason follows from example 4-29 | same |
+| The columns of `show interfaces trunk`; a trunk without a link is missing from it | Page | Confirmed, examples 4-29 to 4-31. The fourth list, about spanning tree, is left out, and the note says so | same |
+| `show interfaces status`: Port, Status, Vlan | Reader | Headings and `notconnect` as a summary. Name, Duplex, Speed and Type are left out, since the game has nothing to put there. `connected` was only seen through search, and the word trunk in the column Vlan is ours | 2960_cr/cli2.html |
+| `show running-config`: `Building configuration...`, `Current configuration : 96 bytes`, `!`, `hostname`, a blank before what belongs to a port, `end` | Page | Confirmed, examples 4-30 and 1-11 | article 3089357, seqNum 7; article 2832408, seqNum 5 |
+| `show running-config interface fa0/5` | Page | Confirmed, example 4-30 | article 3089357, seqNum 7 |
+| `copy running-config startup-config`, `write memory`, `reload` | Page, earlier rounds | Confirmed. What they print is ours, but for the next row | article 2832408, seqNum 5 |
+| `Proceed with reload? [confirm]` | Reader | Confirmed, word for word | cf_command_ref/R_through_setup.html |
+| `spanning-tree vlan 1` turns spanning tree on in one VLAN, and `no spanning-tree vlan 1` turns it off, in `(config)#` | Page | Confirmed: "Use the no spanning-tree vlan *vlan-id* global configuration command to disable spanning tree on a specific VLAN, and use the spanning-tree vlan *vlan-id* global configuration command to enable spanning tree on the desired VLAN." | cisco.com, scg_2960/swstp.html |
+| It is on from the start in every VLAN, and the number is 1 to 4094 | Page | Confirmed: "Spanning tree is enabled by default on VLAN 1 and on all newly created VLANs" | same |
+| It keeps a ring of cables from stopping the network | Page | Confirmed: "Disable spanning tree only if you are sure there are no loops in the network topology." | same |
+| Where `no spanning-tree vlan 1` stands in `show running-config`: after the name, before VLANs and ports, one line for each VLAN | Not confirmed | No page read shows a whole configuration with the line in it. The place is as we know it from such switches. A real one can write several VLANs in one line. Nothing about the place is said in the note | |
+| VLANs in a file of their own, `vlan.dat`, that is erased apart from the startup configuration | Page | Confirmed: "It may also be necessary to erase any VLAN information by using the command delete flash:vlan.dat" | article 2832408, seqNum 5 |
+
+### Linux
+
+| Command or claim | How | Result | Page |
+| --- | --- | --- | --- |
+| `screen /dev/ttyUSB0 9600` | Page | Form confirmed: a tty as the first parameter "is directly connected to this device", then the speed, "usually 300, 1200, 9600 or 19200" | manpages.debian.org, bookworm, screen(1) |
+| `/dev/ttyUSB0` for an adapter from USB | Page | Confirmed | docs.kernel.org/usb/usb-serial.html |
+| Tab completes, the arrow up fetches the line before | Page | Confirmed: `complete (TAB)`, and `previous-history`, which "may also be bound to the up arrow key on some keyboards" | man7.org, bash(1) |
+| `man hostnamectl` | Page | Form confirmed: "Each page argument given to man is normally the name of a program" | man7.org, man(1) |
+| `hostnamectl hostname NAME` | Page | Confirmed: "changes the system hostname to NAME" | man7.org, hostnamectl(1) |
+
+### Left out
+
+| What | Why |
+| --- | --- |
+| `Destination filename [startup-config]?` and `Building configuration... [OK]` after a copy | Read on a page (ciscopress.com, article 2756479, seqNum 4, example 1-1), but for a router. The K24 prints a plain line of its own, as the lead decided |
+| `<cr>` in the list after `?` | Not seen on a page. The game writes Enter |
+| That the lines for a trunk may be typed before the port is one | Not looked up. The game wants the mode first, and the note says so about the game only |
+| `all`, `none` and `except` for the list of a trunk, `no switchport access vlan`, `description` | The game's switch lacks them and says so |
+
+### The second round, 2026-12-28 (`docs/CONSOLE_BUILD.md`, section 3)
+
+cisco.com refuses to be read by a program, so nothing was opened there. "Search" is as above: text that the search tool gave from the page, here from copies of Cisco's guides that manualslib.com, manualowl.com and manualsonline.com keep. **Those rows have to be opened by a person before a release.**
+
+| Command or claim | How | Result | Page |
+| --- | --- | --- | --- |
+| A VLAN that is deleted leaves its ports in it, inactive, until they get another one or it is made again | Search | "When you delete a VLAN, any LAN ports assigned to that VLAN become inactive. They remain associated with the VLAN (and thus inactive) until you assign them to a new VLAN" | 2960 guide: manualslib.com/manual/1392129, p. 61; manualowl.com, 322905, p. 247 |
+| Such a port is missing from `show vlan brief`, and is `inactive` in `show interfaces status` | Search | Only from users | community.cisco.com, threads 3910125 and 468182 |
+| `enable secret` with 1 to 25 characters, capital letters count, blanks are allowed and those in front are ignored | Search | Confirmed. It also says that a password should not begin with a number. The game takes one that does | 2960 guide: manualowl.com, 322905, p. 139; manualsonline.com, 2960_12, p. 132 |
+| `no enable secret` takes it away | Search | "To remove a password, use the no version of the commands: no enable secret or no enable password" | 2960 guide |
+| It is shown as `enable secret 5 $1$...`, in both sets of settings | Search | Confirmed. The game makes a real one of that kind (MD5, with salt): `openssl passwd -1` gives the same letters | 2960 guide |
+| `enable` asks each time one comes from `>` | Search | Follows from "to enter privileged EXEC mode a password must be given" | 2960 guide |
+| `shutdown` and `no shutdown` on a port and on a range, and `shutdown` in the running configuration | Search, earlier round | Confirmed | 2960 guide; 2960_cr/cli3.html |
+| The lamp of a port that is shut is out | Search | "Off: no link, or port was administratively shut down" | 2960 hardware guide: manualslib.com/manual/28070, p. 26 |
+| `disabled` in `show interfaces status` | Search | Only from users | community.cisco.com, 4590441; itexamanswers.net |
+| `name test vlan`: the mark under the second word | Page | Confirmed, with `% Invalid input detected at '^' marker.` | puck.nether.net/pipermail/cisco-nsp/2010-June/071187.html |
+| VLAN 1 can't be renamed or removed | Search | Only from users for the name, so what the switch says is ours | community.cisco.com, threads 3094824 and 995992 |
+| `write memory` is `copy running-config startup-config` | Search | Confirmed | Cisco IOS 12.2 reference |
+| `write` and `wr` alone save | Search | Only from users. Taken in because the lead asked for it | |
+| `interface range` without a blank before the hyphen | Search | Needed before 12.2(18)SXE and not after it (7600 guide). The 2950 and 2960 references want it. The game takes both, and the note says that many switches want it | manualslib.com/manual/441991, p. 86 |
+| `show version` says "Switch uptime is 39 minutes" | Page | Confirmed. The game's line is its own: "Garaget has been on for 39 minutes." | study-ccna.com/show-version-command |
+| `show mac address-table` | Left out | The engine has no MAC addresses, so there is nothing true to show | |
+
+## `static_routes`, 2026-12-28
+
+How it was checked is marked as in the section before: **Page** is opened and read, **Search** is only what the search tool gave from the page, and has to be opened before a release or taken out. All pages that were tried on cisco.com
+(`ip_route.htm`, 15986, 118263, 221891, `ipaddr-i1`, 8651-21) answered 403 to a program that day, and nothing was done to get round it. **Earlier** was read on cisco.com in an earlier round (`notes/cli_page_checks.md` outside the repository).
+
+| Command or claim | How | Result | Page |
+| --- | --- | --- | --- |
+| `ip route NETWORK MASK NEXT-HOP` | Page | Confirmed: `ip route network mask { next-hop-ip \| exit-intf }` | ciscopress.com, article 2756479, seqNum 6 |
+| `ip route 0.0.0.0 0.0.0.0 NEXT-HOP` | Page | Confirmed on the same page | same |
+| A number last on the line is the distance | Earlier | `ip route PREFIX MASK ADDRESS [distance]`, "Static routes have a default administrative distance of 1" | cisco.com, ip_route.htm |
+| `no ip route PREFIX MASK` | Earlier | Confirmed without a next hop. With one it is not, so the note has it without | same |
+| `show ip route`, S for static and C for connected, "Gateway of last resort" | Page | Confirmed, examples 1-14, 1-17 and 1-22 | ciscopress.com, article 2756479, seqNum 6 |
+| A connected network counts as 0 and a static route as 1. The lowest is chosen | Page | Confirmed, table 1-4: "the router chooses the route with the lowest AD" | article 2756479, seqNum 5 |
+| Without a way that fits the packet goes to the gateway of last resort, and without that it is dropped | Page | Confirmed | same |
+| Two equally good ways share what is sent, with static routes too | Page | Confirmed: "Equal cost load balancing can be configured to use both dynamic routing protocols and static routes" | same |
+| Routers that tell each other find a new way by themselves | Page | Confirmed: "it also determines a new best path if the initial path becomes unusable" | article 2756479, seqNum 6 |
+| A static route is there while the port it goes out through is active | Page | Confirmed: "Added when a route is manually configured and the exit interface is active" | same |
+| A default route from DHCP counts as 254 | Page | Confirmed, 28 December 2026: "the default route is installed with the administrative distance 254 (floating static route)", and `show ip route 0.0.0.0` there prints "distance 254" | https://blog.ipspace.net/2007/06/dhcp-response-sets-default-route/ |
+| A floating static route has a higher distance than the one it backs up, and waits | Page | Confirmed, 28 December 2026. The word: the same page as the row above. That the higher one waits: "A lower-preference group is promoted when the higher-preference group becomes unreachable." That a static route counts as 1: article 2756479 | https://docs.frrouting.org/en/latest/static.html ; https://www.ciscopress.com/articles/article.asp?p=2756479&seqNum=5 |
+| The longest mask is chosen before the distance | Page | Confirmed, 28 December 2026. RFC 1812, 5.2.4.3: the rules "MUST be (conceptually) applied to the FIB in the order that they are presented", with Longest Match before Best Metric and Vendor Policy | https://www.rfc-editor.org/rfc/rfc1812 |
+| `ip route add PREFIX via ADDRESS`, `metric NUMBER` | Page | Confirmed: "routes with lower values are preferred" | man7.org, ip-route(8) |
+| `ip route del` takes the same arguments as `add` | Page | Confirmed | same |
+| `ip route show`, `ip route get ADDRESS` | Page | Confirmed | same |
+| An address that was lent is kept until its time has run out, also when nobody answers | Page | Confirmed: it tries to renew first, and only when "the lease expires" must it stop using it | rfc-editor.org, RFC 2131, 4.4.5 |
+| A router can try an address again and again, and take a route away when nobody answers | Page | Confirmed: "whenever the track object's state is down, the static route is removed from the routing table" | blog.ipspace.net, Not-So-Very-Static Routes |
+
+Left out: that 255 means never, `ip route ... track` with its name, and what `show ip route` prints for a floating route. None of them was read on a page.
+
+## `radio_link`, 2026-12-28
+
+| Command or claim | How | Result | Page |
+| --- | --- | --- | --- |
+| `iw dev wlan0 link` | Page | Confirmed: "To determine if you are connected to an AP or not and if you are the last TX rate used you can use the command below", and its output has `signal: -57 dBm` and `tx bitrate` | wireless.docs.kernel.org, en/users/documentation/iw.html |
+| `iw dev wlan0 station dump` | Page | Confirmed for `wlan1`: "station statistic information such as the amount of tx/rx bytes, the last TX bitrate". The output has `signal` | same |
+| Ten steps are ten times the power | Page | Confirmed: "An increase in level of 10 dB is equivalent to a ten-fold increase in power" | en.wikipedia.org, DBm |
+| A little is sent beside the way it looks, with weaker tops there | Page | Confirmed: "lobes (local maxima) of the far field radiation pattern of an antenna [...] that are not the main lobe" | en.wikipedia.org, Side lobe |
+| It needs room around the straight line | Page | Confirmed: "should ideally be 80% clear of obstacles, but must be at least 60% clear" of the first zone. The note has no number | en.wikipedia.org, Fresnel zone |
+| There are rules for how strongly one may send, and they differ | Page | Confirmed: the table has other limits for the EU than for the US on 5 GHz | en.wikipedia.org, DBm |
+| `dot11 ... antenna-alignment` and `show dot11 antenna-alignment` on a Cisco access point | Search | Not in the note. Both pages that were tried on cisco.com answered 403 to a program and one gave no answer, so the note has no part about Cisco. Somebody with a browser can add it | cisco.com |
+
+## `name_memory` and `car_or_line`, 2026-12-30
+
+| Command or claim | How | Result | Page |
+| --- | --- | --- | --- |
+| TTL is how long an answer may be remembered before one asks again | Page | Confirmed: "the time interval that the resource record may be cached before the source of the information should again be consulted" | rfc-editor.org, RFC 1035, 3.2.1 |
+| It is made shorter before a change | Page | Confirmed: "If a change can be anticipated, the TTL can be reduced prior to the change to minimize inconsistency during the change" | rfc-editor.org, RFC 1034, 3.6 |
+| `dig +noall +answer NAME` shows only the answer, with the TTL | Page | Confirmed: the manual has `dig +noall +answer example.com` as an example | bind9.readthedocs.io, manual pages, dig |
+| `resolvectl flush-caches` | Page | Confirmed: "Flushes all DNS resource record caches the service maintains locally" | man7.org, resolvectl(1) |
+| `show hosts`, `clear host NAME` | Earlier | See the note `dns_wrong` in this file | cisco.com |
+| 6 GB over 1 Mbit/s is 48,000 seconds | Counted | 6,000,000,000 bytes, 8 bits each, over 1,000,000 bits a second: 13 hours 20 minutes, the 800 minutes in `data/shop_day.json` | |
+| `rsync` sends only what is different when it is run again | Page | Confirmed: "reduces the amount of data sent over the network by sending only the differences between the source files and the existing files in the destination" | man7.org, rsync(1) |
+| `rsync -a`, `--partial`, the `/` at the end of the source | Page | Confirmed: "archive mode", "keep partially transferred files", and "copy the contents of this directory" | same |
+| `du -s`, `-h` | Page | Confirmed: "summarize", "human-readable" | man7.org, du(1) |
+
+The part about Cisco in `car_or_line`, 2027-01-01:
+
+| Command or claim | How | Result | Page |
+| --- | --- | --- | --- |
+| `show interfaces`: BW is in kilobits per second | Page | Confirmed: "Bandwidth of the interface in kilobits per second." | cisco.com, IOS Interface and Hardware Component Command Reference, ir-s4.html |
+| txload and rxload are parts of 255, and 255/255 is full | Page | Confirmed: "as a fraction of 255 (255/255 is completely saturated), calculated as an exponential average over 5 minutes". Read in the tables for Fast Ethernet and Gigabit Ethernet ports | same |
+| The 5 minute rates are in bits per second | Page | Confirmed: "Average number of bits and packets transmitted per second in the last 5 minutes." It is a weighted average, to be used as an approximation | same |
+| `bandwidth` does not change the speed of the line | Page | Confirmed: "you cannot adjust the actual bandwidth of an interface using this command" | same book, ir-a1.html |
+
+## The sheet in network mode, 2026-12-30
+
+What real equipment does with the twenty-one networks in `tests/test_lab_same_rules.gd`, and what the note `sheet_limits` and the lines in
+`data/lab_says.json` say. The numbers are those of the tests. RFC pages are `https://www.rfc-editor.org/rfc/rfcN.txt`. Pages on cisco.com answered
+403 to a program, so where one of those is named only the search result was read.
+
+| Command or claim | How | Result | Page |
+| --- | --- | --- | --- |
+| 1, 2, 3: a computer asks everybody on its own network for the one it wants to reach, and sends what is for other networks to a gateway | Page | Confirmed: the request is "to be broadcast to all stations" | rfc826, rfc1122 (3.3.1) |
+| 3, 5: with no gateway there is nowhere to send what is for another network | Page | Follows from the same: the host has to pick a gateway from its list when the destination is not on a connected network | rfc1122 (3.3.1) |
+| A computer that is no router drops what is not for itself (`GATEWAY_HOST`) | Page | Confirmed: "A host MUST silently discard an incoming datagram that is not destined for the host" | rfc1122 |
+| 4, 6: a router knows its own networks, and others when it has a route | Page | Confirmed, and see `static_routes` above | rfc1812 |
+| 7, 8: with no route the message is dropped, and the sender is told | Page | Confirmed: when "the set of routes is empty (i.e., no routes were found), the packet MUST be discarded and an appropriate ICMP error generated" | rfc1812 |
+| 9: two routers that point at each other pass it back and forth until its time is up | Page | Confirmed: "If the TTL is reduced to zero (or less), the packet MUST be discarded" | rfc1812 |
+| 10, 11, 12: tags, trunks and a VLAN that is not let through | Earlier | See the rows for `trunk` and `between_networks` | |
+| 13: with different native VLANs, what has no tag ends up in another VLAN | Earlier | See the rows for `trunk` | |
+| 13: a Cisco switch with PVST+ notices and stops both VLANs on that port | Search | Two results say the same: "both VLANs are blocked on the port where this BPDU is received". The note only says that some switches notice and stop them | cisco.com, 24063 |
+| 14: an address by DHCP comes with mask and gateway | Page | Confirmed | rfc2131 |
+| 15: the question for an address stays on its own network unless a router passes it on for that purpose | Page | Confirmed: "The client broadcasts a DHCPDISCOVER message on its local physical subnet", "BOOTP relay agents may pass the message on", and "Limited broadcasts MUST NOT be forwarded" | rfc2131, rfc1812 |
+| 16, 18: what comes from outside goes to the router itself unless a port is led on | Page | Confirmed: inbound sessions "are assumed to be directed to the NAT router as the end node, unless the target service port is statically mapped to a different node" | rfc3022 |
+| 17: a private address does not travel on the internet | Page | Confirmed: "packets with private source or destination addresses should not be forwarded across such links" | rfc1918 |
+| 19: the longest mask goes before the distance, and a route is gone with its port | Page | Confirmed: "Longest Match" comes before the metric in 5.2.4.3. For the spare route see `static_routes` above | rfc1812 |
+| 20: a ring without spanning tree is a storm that leaves no room for anything else | Page | Confirmed: "each switch may flood broadcasts endlessly", "all available bandwidth is consumed" | ciscopress.com, article 2832407 |
+| 20: with spanning tree one of the ways in the ring waits | Page | Confirmed: it works by "intentionally blocking redundant paths" | ciscopress.com, article 2832407; docs.kernel.org, networking/bridge |
+| 20: whether a switch without spanning tree passes its messages on depends on the make | Page | A bridge that follows the standard must not ("are not forwarded by 802.1D-conformant MAC bridges"), and Linux does not unless it is told to | en.wikipedia.org, Multicast_address; docs.kernel.org, networking/bridge |
+| The same: some makes do pass them on | Search | Users report it for two unmanaged switches of one make, and people in two other forums say the same. No maker's page was found, so the sheet says that it does not know | community.netgear.com, community.hpe.com, community.cisco.com |
+| 21: a name server that does not have a name says so | Page | Confirmed: "authoritative name error" | rfc1034 |
+| Two computers with the same address: what happens is not certain (`DUPLICATE_IP`) | Page | Confirmed: "problems ensue for one or both hosts" | rfc5227 |
+| Some routers answer for addresses behind them, and then a mask that is too wide is not noticed (proxy ARP) | Page | Confirmed as a way of working | rfc1027; en.wikipedia.org, Proxy_ARP |
+| The same: a Cisco router does so unless it is told not to | Search | "On Cisco IOS, Proxy ARP is enabled by default on ARP-capable interfaces". The note says "some routers" and names no make | cisco.com, 13718-5 |
+| A computer that is given no address may take one that begins with 169.254 by itself, and no router passes that on | Page | Confirmed: "A router MUST NOT forward a packet with an IPv4 Link-Local source or destination address" | rfc3927 |
+| A port with ordinary spanning tree waits about 30 seconds before it lets anything through | Page | Confirmed: "after a delay of about 30 seconds while it goes through the listening and learning states" | en.wikipedia.org, Spanning_Tree_Protocol |
+| Cables between two of the same kind once had to be crossed, and newer ports sort it out | Page | Confirmed | en.wikipedia.org, Medium-dependent_interface |
+| Some routers send what is for their own public address from inside round to the server (hairpinning) | Page | It is asked for: "A NAT MUST support \"Hairpinning\"", so there are routers that do. The note says "some" | rfc4787, REQ-9 |
+| A mask of 255.255.255.254 can be used between two routers | Page | Confirmed. The sheet refuses it, and the note says so | rfc3021 |
+
+## The second round of the sheet: DHCP from a server, 2026-12-30
+
+What real equipment does with the networks in `tests/test_lab_dhcp.gd`. The numbers are those of the tests. RFC pages are
+`https://www.rfc-editor.org/rfc/rfcN.txt`.
+
+| Command or claim | How | Result | Page |
+| --- | --- | --- | --- |
+| 1, 2: the server chooses the range by the network the question came from, or by the address of the router that passed it on | Page | Confirmed: "selected based on the subnet from which the message was received (if 'giaddr' is 0) or on the address of the relay agent that forwarded the message ('giaddr' when not 0)" | rfc2131, 4.3.1 |
+| 1: an address that somebody on the network uses already is not taken | Page | Confirmed: the client "SHOULD perform a final check on the parameters", and when it is in use it "MUST send a DHCPDECLINE message to the server" | rfc2131, 3.1 |
+| 3: no router passes the question on unless it is told to | Page | Confirmed: there must be a setting for it, and it "MUST be disabled by default" | rfc1542, 4.1.1 |
+| 4, 6: the answer goes to the address of the router that passed the question on, so the server needs a way there | Page | Confirmed: with giaddr set, the server sends its answers to the relay agent whose address is in it | rfc2131, 4.1; rfc1542, 5.4 |
+| 5: a server without a range for that network gives nothing | Page | Follows from how the address is chosen, in the first row | rfc2131, 4.3.1 |
+| Questions go to UDP port 67 | Page | Confirmed | rfc2131, 4.1 |
+| 8: which address a computer takes by itself, and that it is usually the same each time | Page | Confirmed: chosen at random between 169.254.1.0 and 169.254.254.255, from something of its own such as its MAC address | rfc3927, 2.1 |
+| 8: two that have done so reach each other on the same cables, and no router passes it on | Page | Confirmed: such an address is asked for directly on the same link, and a router "MUST NOT forward" it | rfc3927, 2.6.2 and 2.7 |
+| 8: one with an ordinary address and one with 169.254 on the same cables | Page | The RFC lets the one with 169.254 ask for everybody on the cable, but does not say what every system does with the answer. The sheet says that it does not know | rfc3927, 2.6.2 |
+| `ip helper-address` is what a Cisco router calls it (line `check_no_relay`) | Search | Confirmed by the search result: the relay agent "is provided via the ip helper-address interface configuration command", it puts "the IP address of the interface containing the ip helper-address command" in giaddr, and is on "only when the ip helper-address command is configured" | cisco.com, dhcp-relay-agent (15-sy) |
+| With two servers on one network the computer takes the offer it chooses, and nobody decides which | Page | Confirmed: the client may collect several offers and "chooses one server". Which comes first is not said. The nearest wins on the sheet, and the note says so | rfc2131, 3.1 |
+
+## `spanning_tree`, 2026-12-30
+
+Read on ciscopress.com, article 2832407, seqNum 4 to 6 (Cisco Networking Academy, Scaling Networks v6), docs.kernel.org and man7.org.
+
+| Command or claim | How | Result | Page |
+| --- | --- | --- | --- |
+| What is sent to everybody goes out through every port but the one it came in by, and nothing ends it in a ring | Page | Confirmed: frames have no time to live, so they go round until a link is broken or a port is shut | article 2832407, seqNum 4 |
+| A broadcast storm leaves no room for anything else | Page | Confirmed: "so many broadcast frames caught in a Layer 2 loop that all available bandwidth is consumed" | same |
+| The first switch is the one with the lowest bridge ID: a priority, then its hardware address. That may be a switch nobody would have chosen | Page | Confirmed: "the switch chosen to be root bridge might not be the most powerful or the most optimal switch" | seqNum 5 |
+| The ports that would close a ring are shut, and one of them opens when the other way is lost | Page | Confirmed: alternate ports "normally remain in the blocking state to logically break the loop topology" | same |
+| Each VLAN has a tree of its own, and a port can be shut in one and open in another | Page | Confirmed, PVST+ | same |
+| A ring counts in its own VLAN, and the others on the same cables suffer too | Page | The first half is confirmed for links and switches that do not have that VLAN. The second follows from the bandwidth and the load on the switches in seqNum 4 | seqNum 4 and 6 |
+| About half a minute before a port opens, and less than a second with the newer kind | Page | Confirmed: 15 seconds of listening and 15 of learning. The newer: "sometimes in as little as a few hundred milliseconds" | seqNum 5 |
+| A fast cable counts as shorter than a slow one | Page | Confirmed, table 3-1: 1 Gbps is 4 and 100 Mbps is 19 | seqNum 4 |
+| `show spanning-tree vlan 10`, with `FWD` and `BLK` | Page | Confirmed. The real table is `Interface Role Sts Cost Prio.Nbr Type`. The game shows the first and the third, and the note says so | seqNum 6 |
+| `spanning-tree vlan 10 root primary` | Page | Confirmed: "use the spanning-tree vlan vlan-id root primary command in global configuration mode" | same |
+| `spanning-tree vlan 10`, `no spanning-tree vlan 10`, on from the start, off only without a ring | Earlier round | See `command_line`, the lines about spanning tree | |
+| A port can be told that it only has a computer on it, and be shut if a switch turns up there | Page | Confirmed: PortFast and BPDU guard. No line for it in the note | seqNum 6 |
+| `ip link set dev br0 type bridge stp_state 1`, and 0 for off | Page | Confirmed: "turn spanning tree protocol on (STP_STATE > 0) or off (STP_STATE == 0)" | man7.org, ip-link(8) |
+| A Linux bridge has it off from the start | Page | Confirmed: "The default value is 0 (disabled)", under IFLA_BR_STP_STATE | docs.kernel.org, networking/bridge.html |
+| `bridge link show` | Page | Confirmed: "list ports configuration for all bridges" | man7.org, bridge(8) |
+
+Left out: the word for a shut port in the column `Role`, that the lamp of a shut port is a steady amber on a Cisco switch (only seen through search, and
+trunks are said to differ), and two cables used as one. cisco.com answered 403 to a program for both pages tried, `scg_2960/swstp.html` and the one about
+high CPU, so nothing here rests on them.
+
+## Network mode: what a computer writes, and a lease nobody answers for, 2026-12-31
+
+Read on rfc-editor.org, learn.microsoft.com (the page about `ping`, the one about troubleshooting TCP/IP, `Win32_PingStatus`, and Questions 730200) and in the
+Linux source, `net/ipv4/route.c`. The lines are those of `ping` on Windows. Not shown: size, time and TTL after a reply.
+
+| Command or claim | How | Result | Page |
+| --- | --- | --- | --- |
+| A computer goes on with the address it was lent when whoever lent it does not answer | Page | Confirmed: with neither a DHCPACK nor a DHCPNAK the client "MAY choose to use the previously allocated network address and configuration parameters for the remainder of the unexpired lease" | rfc2131, 3.2 |
+| It asks again when it starts and when its cable has been out | Page | Confirmed: it "SHOULD use DHCP to reacquire or verify its IP address and network parameters whenever the local network parameters may have changed; e.g., at system boot time or after a disconnection from the local network" | rfc2131, 3.7 |
+| It asks when half of the time is out | Page | Confirmed: T1 defaults to half the duration of the lease | rfc2131, 4.4.5 |
+| `Reply from 10.0.0.2` | Page | Confirmed: `Reply from 192.168.239.132: bytes=32 time=101ms TTL=124` | ping |
+| `Request timed out.` when nothing comes back | Page | Confirmed: no echo reply within the time | ping |
+| `Destination host unreachable.` from its own address when nobody answers for the address on its own network | Page | Confirmed: the ARP requests get no answer | troubleshooting TCP/IP |
+| The same from a router that finds nobody on the last network | Page | Confirmed: host unreachable, code 1, when a host on a connected network does not answer ARP | rfc1812, 5.2.7.1 |
+| `Destination net unreachable.` from a router without a way | Page | Confirmed for the rule, code 0, and for Linux (`ICMP_NET_UNREACH`). Some makes send code 1 instead, and the sheet's note says so | rfc1812, 5.2.7.1; route.c, `ip_error` |
+| `TTL expired in transit.` | Search and page | The status exists on the page (11013). The words were only seen through search | `Win32_PingStatus` |
+| `PING: transmit failed. General failure.` without a gateway, an address or light | Page | Confirmed in part: "General Failure" when there is no interface that can handle the request. The whole line was read on a blog, sid-500.com, about a missing gateway | troubleshooting TCP/IP |
+| `Ping request could not find host xyz.local. Please check the name and try again.` | Page | Confirmed, quoted there | Questions 730200 |
+| An ordinary computer drops what is for somebody else and says nothing | Page | Confirmed: it "MUST silently discard" it | rfc1122, 3.2.1.3 |
+| A computer begins with a TTL of 128 | Memory | Used only to say which of two routers throws it away in the end. No number is shown | |
+
+Nothing is written where it is not known: two with the same address, a ring, and an ordinary address against one that begins with 169.254.
+
+## Network mode: switches with addresses, 2026-12-31
+
+For the notes `switch_address` and `routing_switch`, and for the rules in `sim/lab/lab_vlan_ip.gd`. Read raw on ciscopress.com (Cisco's own publisher), man7.org
+and docs.kernel.org. cisco.com answers 403 to programs, so what is said of its pages was only seen through search.
+
+| Command or claim | How | Result | Page |
+| --- | --- | --- | --- |
+| `interface vlan 10` with `ip address` and `no shutdown` | Page | Confirmed: the checklist for VLAN interfaces, example 17-6 | ciscopress.com, article 2990405, part 3 |
+| An address in a VLAN is only in use when the VLAN is on the switch and a port that carries it has a light | Page | Confirmed: "The VLAN must be defined on the local switch", "The switch must have at least one up/up interface using the VLAN", an access port or a trunk that allows it and is forwarding | the same |
+| `ip routing`, and that some models have it off from the start | Page | Confirmed: "some models of Cisco switches default to enable Layer 3 switching, and some do not" | the same |
+| `no switchport` and an address on the port itself | Page | Confirmed: "make the port stop acting like a switch port and instead act like a router port" | ciscopress.com, article 2990405, part 4 |
+| `ip default-gateway 192.168.10.1` on a switch that does not route | Page | Confirmed, typed in global configuration | ciscopress.com, article 3004580, part 4 |
+| `ip default-gateway` is not used once `ip routing` is on | Search | Cisco's own text about it: "when ip routing is disabled" | 16448-default.html |
+| `ip route`, `show ip route`, `show ip interface brief` | Earlier | Confirmed in the first round | |
+| An interface in a VLAN can be told to stay up (`no autostate`) | Search | Seen on networklessons.com. The note names no command | |
+| `bridge vlan add dev br0 vid 10 self` | Page | Confirmed: "Required if the device is the bridge device" | man7.org, bridge(8) |
+| `ip link add link br0 name br0.10 type vlan id 10`, `ip address add`, `ip link set ... up`, `ip route add default via` | Earlier | Forms confirmed for `trunk` and `getting_online` | |
+| `sysctl -w net.ipv4.ip_forward=1` | Page | Confirmed: "Forward Packets between interfaces" | docs.kernel.org, networking/ip-sysctl.html |
+| A network whose port has lost its light is gone from the table, and the next best route is used | Partly | For a VLAN it follows from the first rows. That a router's own port does the same is from memory: a connected route needs an interface that is up | |
+
+Not shown: lists of what may pass between VLANs, several addresses on a switch that does not route, and `no autostate`.
+
+## Network mode: OSPF in one area, 2026-12-31
+
+For the note `ospf` and the rules in `sim/lab/lab_ospf.gd`. The RFC was read as text from rfc-editor.org, FRRouting's page and ciscopress.com raw. cisco.com answers
+403 to programs, so its pages were only seen through search.
+
+| Command or claim | How | Result | Page |
+| --- | --- | --- | --- |
+| Two are neighbours only with the same area, on the same network | Page | Confirmed: the Area ID has to "match the Area ID of the receiving interface", and the sender has to "be on the same network as the receiving interface" | RFC 2328, 8.2 |
+| The same mask, hello and dead | Page | Confirmed: "Any mismatch causes processing to stop and the packet to be dropped" | RFC 2328, 10.5 |
+| Two neighbours with the same router ID do not become neighbours | Page | Seen in a trace: "%OSPF-4-DUP_RTRID_NBR", and that each has to have its own | networklessons.com, troubleshooting-ospf-neighbor-adjacency |
+| Two with the same router ID that are not side by side | Search | Only that it is reported as a fault, and that the way of finding it is to look several times. So the sheet says that it does not know | cisco.com, 23862 |
+| The router ID is the one typed in, else the highest address on a loopback, else the highest on an interface in use | Page | Confirmed. There are no loopbacks on the sheet | ciscopress.com, 3197438 part 3, 3203554 part 3 |
+| `router ospf 1`, `router-id`, `network 10.1.13.0 0.0.0.255 area 0`, and that the process number need not match | Page | Confirmed. IOS puts 0 where the wildcard has 255 | ciscopress.com, 3197438 part 3 |
+| `ip ospf hello-interval`, `ip ospf dead-interval` | Page | Confirmed | ciscopress.com, 3203554 part 3 |
+| Hello 10, dead four times that | Page and search | 10 and 40 on FRRouting's page. "The default is four times the hello interval" in Cisco's | docs.frrouting.org, ospfd; cisco.com |
+| What is added up is the cost of the side that sends, and the last network costs what its router asks for | Page | Confirmed: `[110/2]` one router away and `[110/3]` two away, all with cost 1 | ciscopress.com, 3197438 part 3, example 22-6; RFC 2328, 16.1 |
+| 110 is what a learned way counts as | Page | Confirmed | the same |
+| Cost 1 from 100 Mbit and up | Search | Confirmed: reference 100 Mbit, rounded to 1 | cisco.com, configuring OSPF |
+| `ip ospf cost` | Page and search | Confirmed | docs.frrouting.org, ospfd; cisco.com |
+| `passive-interface`: no hello, and the network is still told of | Search and page | No hello: Cisco's guides. Still told of: "do advertise the interface as a stub link" | cisco.com; docs.frrouting.org, `ip ospf passive` |
+| `default-information originate`, with and without `always`, and `O*E2 0.0.0.0/0 [110/1]` | Search | Confirmed: without `always` only while there is a default route | cisco.com, 47868 and 13692 |
+| The nearest of several that tell of it | Page | Confirmed: equal type 2 costs "are compared by looking at the distance to the forwarding addresses" | RFC 2328, 16.4 |
+| `FULL/DR`, `FULL/BDR`, `FULL/DROTHER`, `2WAY/DROTHER`, and what each means | Page | Confirmed | ciscopress.com, 3197438 part 3 |
+| The highest router ID is DR when all begin at once with the same priority | Page | Confirmed. One that is DR already stays so | RFC 2328, 9.4 |
+| Two ways that cost the same are both kept | Page | Confirmed: the list of next hops. How a router shares what it sends between them is not said on the sheet | RFC 2328, 16.1 |
+| `ospf router-id`, `network ... area`, `ip ospf passive`, `show ip ospf neighbor`, `show ip ospf route` in FRRouting | Page | Confirmed | docs.frrouting.org, ospfd |
+
+Not shown: several areas, priorities, passwords, routes put in from elsewhere, point-to-point links, and how many equal ways a router keeps.
+
+## Network mode: routers that are typed to, 2026-12-31
+
+For the note `typed_router`, `data/cli_lab.json` and what `sim/cli/cli_lab_show.gd` prints. ciscopress.com, docs.frrouting.org and man7.org were read raw. cisco.com answers 403 to
+programs, so its pages were only seen through search.
+
+| Command or claim | How | Result | Page |
+| --- | --- | --- | --- |
+| `interface vlan 10`, `ip address`, `no shutdown`, `ip routing`, `no switchport` | Page | Confirmed | ciscopress.com, 2990405 parts 3 and 4, 3004580 part 4, 3089357 part 6 |
+| `show ip interface brief`: "Vlan10 10.1.10.1 YES manual up down", "unassigned YES manual" | Page | The columns are confirmed. A port without an address says "unset" here | ciscopress.com, 2990405 part 3 |
+| `show ip route`: "C 10.1.10.0/24 is directly connected, Vlan10", "L 10.1.10.1/32", "O ... [110/2] via", "Gateway of last resort is not set" | Page | Confirmed. The heads "is variably subnetted" and how old a route is are left out | ciscopress.com, 2990405 part 3, 3089357 part 6, 3197438 part 3 |
+| `S*    0.0.0.0/0 [1/0] via`, and the brackets are distance and metric | Search | Confirmed | cisco.com, 15986; community.cisco.com |
+| "Gateway of last resort is {address} to network 0.0.0.0" | From memory | No page was found that has the whole line | |
+| `ip route prefix mask address distance`, and a high one waits until the other is gone | Search | Confirmed | cisco.com, 118263 |
+| A default route that came with DHCP has distance 254 | Search | Confirmed: "the default AD for a DHCP-learned default route is 254" | cisco.com, 221891 |
+| A subinterface with a dot and a number, `encapsulation dot1Q` before the address, `no shutdown` on the port itself | Search | Confirmed | networklessons.com, router on a stick; ciscopress.com, 1574301 |
+| `ip dhcp excluded-address`, `ip dhcp pool`, `network`, `default-router`, `dns-server`, `show ip dhcp binding`, and that the router's own address is never given | Search | Confirmed | cisco.com, 226237, DHCP server guide 12.4T; wikiversity.org, CCENT Network Services |
+| `ip helper-address` | Search | Confirmed | cisco.com, DHCP relay agent guide 12.4T |
+| `ip default-gateway` is for a switch that does not route | Search | Confirmed, by users of the 2960 | community.cisco.com |
+| Ping: `!` an answer, `.` none in time, `U` told that it can't be reached, and `U.U.U` with "Success rate is 0 percent (0/5)" | Search | Confirmed, with that very example. The dots between are explained by a limit on how often a router says so | cisco.com, 12778 |
+| Traceroute: the first question goes to UDP port 33434, `*` is none in time | Search | Confirmed. Here it says `*  *  *` once and stops, and the reason stands in words | cisco.com, 22826 and 12778 |
+| The router asks from the address of the side it sends out through | Page | Confirmed: the source "MUST be one of the IP addresses associated with the physical interface over which the ICMP message is transmitted" | RFC 1812, 4.3.2.4 |
+| Each router on the way answers from the side the question came in on | From memory | The RFC wants the side the answer goes out on. Cisco's routers are known to give the side the question came in on. The two only differ when the way back is another one | RFC 1812, 4.3.2.4, for the first half |
+| `vtysh`, `configure terminal`, `interface eth0`, `ip address 10.0.0.1/8` in FRRouting | Page | Confirmed | docs.frrouting.org, vtysh and basic |
+| `ip address show dev eth0` | Page | Confirmed | man7.org, ip-address(8) |
+
+Not shown: `shutdown` on a router, `ip name-server`, loopbacks, passwords and lines, and several OSPF at once.
+
+## Network mode: access lists and address translation, 2026-12-31
+
+For the note `sheet_lists`, `sim/lab/lab_acl.gd`, `sim/lab/lab_acl_words.gd` and the lines about them in `data/cli_lab.json`. networkacademy.io and courses.cs.ut.ee were read raw.
+cisco.com answers 403 to programs, so its pages were only seen through search, or in an earlier round where that is said.
+
+| Command or claim | How | Result | Page |
+| --- | --- | --- | --- |
+| Read from the top, the first line that fits decides, and what fits none is refused | Search and page | Confirmed | cisco.com, 23602; networkacademy.io, standard and extended numbered lists |
+| `ip access-list extended 100`, the prompt `(config-ext-nacl)#`, a new line gets the last number and 10 more | Page | Confirmed | networkacademy.io, lab implementing extended numbered lists |
+| `ip access-group 100 in`, `ip access-group 101 out` | Page | Confirmed | the same |
+| "Extended IP access list 100", "10 deny tcp any any range 22 telnet", "20 permit ip any any" | Page | Confirmed. Ports with a name are shown with it, and 22 stays a number | the same |
+| A ping from a computer that a list for what comes in refuses shows `U.U.U` on a router | Page | Confirmed | the same |
+| "10 permit 192.168.1.0, wildcard bits 0.0.0.255" in a standard list | Search | The form is confirmed, on a switch of another series | cisco.com, ME 3400 guide |
+| A line in a standard list for one address is shown without `host` | Page | Confirmed | networkacademy.io, standard numbered lists |
+| Numbers 1 to 99 are standard, 100 to 199 extended | From earlier rounds and memory | The samples keep to it. No page with the whole sentence was read this time | |
+| A name that no list has, and a list with nothing in it, let everything through | Search | Confirmed | cisco.com, IP Named Access Control Lists |
+| `established` fits TCP with ACK or RST | Earlier round | Confirmed | see `firewall` |
+| What the router sends itself is not looked at by a list for what goes out | Search | Confirmed by several users. No page of Cisco's was found that says so | community.cisco.com |
+| In from outside: list, then translation, then route. Out: route, then translation, then list | Search | Confirmed | cisco.com, the NAT FAQ; community.cisco.com; and an earlier round, see `firewall` |
+| A list for what comes in stops a question for an address, and `permit udp any eq bootpc any eq bootps` lets it in | Search | Confirmed by users | community.cisco.com |
+| OSPF needs `permit ospf any any` | Search | Confirmed by users | community.cisco.com |
+| `ip nat inside source list 7 interface serial 0 overload`, `ip nat inside source static tcp IP PORT IP PORT`, and `... interface gi0/0 5353` | Search and page | Confirmed | cisco.com, 13772; courses.cs.ut.ee, port forwarding |
+| Traceroute writes `!A` where a list stops it | Search | Confirmed by users | community.cisco.com |
+| The line before the `!A`, when the list is for what goes out | Our own reading | The router first lets one question run out like any other, and only the next one comes to the list. So it stands there twice | |
+| `ip daddr ... tcp dport 80 accept`, `iif`, `oif`, `drop` in nft | Earlier rounds | Confirmed | see `firewall` and `between_networks` |
+
+Not shown: what a Windows computer writes when a list has refused its ping. No page was found that says which of its lines it is, so the sheet gives no such line. `gt`, `lt`, `neq`, `log`,
+`remark`, lists with times, and an address translated one to one are left out.
+
+## Network mode: spanning tree and cables that count as one, 2026-12-31
+
+For the note `sheet_tree`, `sim/lab/lab_tree.gd`, `sim/lab/lab_bundle.gd` and the lines about them in `data/cli_lab.json`. The course pages are those of the Networking Academy (CCNA 3, modules 2
+and 3) as they stand at cisco.tu-sofia.bg. cisco.com answers 403 to programs, so nothing there was read.
+
+| Command or claim | How | Result | Page |
+| --- | --- | --- | --- |
+| The lowest bridge ID is the root. It is the priority, 32768 from the start, with the VLAN added, and then the hardware address | Page | Confirmed | ciscopress.com, 2832407, parts 4 and 5; course page 2.1.2.6 |
+| Priority goes from 0 to 61440 in steps of 4096 | Page | Confirmed | ciscopress.com, 2832407, part 6 |
+| `spanning-tree vlan 10 root primary` takes 24576, or 4096 less than the lowest there is. `root secondary` takes 28672 | Page | Confirmed. That it is refused when another one has 0 is our own reading | the same |
+| `spanning-tree vlan 10 priority 4096`, which is also what stands in the settings | Page | Confirmed | the same |
+| How `show spanning-tree` is laid out: Root ID, Bridge ID, "sys-id-ext", Role, Sts, Cost, `Desg FWD 19 128.5 P2p` | Page | Confirmed. The addresses, times and port numbers are left out here, and the note says so | the same |
+| A way costs 2 at 10 Gbit/s, 4 at 1 Gbit/s, 19 at 100 Mbit/s and 100 at 10 Mbit/s, added up along the way | Page | Confirmed | course page 2.1.2.4 |
+| Between equal ways: the bridge ID of the sender, then the port of the sender, then the switch's own port | Source code | Confirmed | Linux, net/bridge/br_stp.c, br_should_become_root_port |
+| Each VLAN has a tree of its own | Page | Confirmed, for PVST+ | ciscopress.com, 2832407, part 5 |
+| Two cables of 100 Mbit/s that count as one cost 12, beside 19 for one | Page | Confirmed: `Po1 Root FWD 12 128.64 P2p` | Cisco Networking Academy, "Lab - Implement EtherChannel" (2020), read as a PDF at edu-cisco.org |
+| Two cables of 1 Gbit/s that count as one cost 3, and 4 when one of them is lost | Search | Confirmed by the search result, in a guide from Cisco. The page itself answers 403 to programs | cisco.com, Campus 3.0 Virtual Switching System Design Guide, chapter 3 |
+| What more than two cables cost | Search | Not confirmed. Users give numbers that contradict each other (2 or 3 for 4 Gbit/s), and no official page was found. The sheet gives no number, tries every cost from 1 up to that of two, and says that it doesn't know where that decides which port waits. That more cables never cost more than two is our own reading of the rows above | community.cisco.com, 2401310; cisco.com, document 221588, for the cost following the number of cables |
+| A port channel comes after the ordinary ports when two ways are equal | Page | Confirmed: it is port 64 where the ordinary ones are 1 and 2 (`128.64`, `128.1`) | the same lab, "Lab - Implement EtherChannel" |
+| LACP: active asks, passive answers, and passive with passive makes no group | Page | Confirmed | course page 3.1.2.3; docs.kernel.org, bonding, lacp_active |
+| All ports: the same speed, and the same VLANs or the same trunk. What is set on the port channel goes for its ports | Page | Confirmed | course pages 3.2.1.1 and 3.2.2.2 |
+| `channel-group 1 mode active`, `interface port-channel 1`, at most eight ports in use | Page | Confirmed | course pages 3.2.1.2 and 3.2.1.3; ciscopress.com, 2990405, part 4 |
+| `show etherchannel summary`: P, I, s, D, S and U. The number may be another at the other end | Page | Confirmed | ciscopress.com, 2990405, part 4; course page 3.2.2.1 |
+| A port that gets no answer in LACP works alone, on a Catalyst 2960 with IOS 15.0(2) | Page | Confirmed: `Po1(SD) LACP Fa0/1(I) Fa0/2(I)`, where I is stand-alone, with one end active and no LACP at the other. The sheet does the same | Cisco Networking Academy, "Lab - Troubleshooting EtherChannel" (3.2.2.4), read at sites.radford.edu |
+| On a Catalyst 9300 such a port is suspended | Search | Confirmed by the search result: "ports in the port channel are moved to suspended state". The same guide says both that working alone is off and that it is on from the start, so the note only says what is done with the port. The command is `port-channel standalone-disable`. It is not in the game | cisco.com, Catalyst 9300 Layer 2 guide, IOS XE 17.12 |
+| Linux: with nobody answering, one card of the bond is used | Page | Confirmed (`lacp_strict` off, as from the start). Not in the game, since no Linux computer is in a group there | docs.kernel.org, bonding |
+| `ip link set dev br0 type bridge priority 4096` | Page | Confirmed | man7.org, ip-link(8) |
+| `modprobe bonding mode=802.3ad miimon=100`, `ip link set eth0 master bond0`, `/proc/net/bonding/bond0` | Page | Confirmed | docs.kernel.org, bonding |
+
+Not shown: the costs and the numbers of single ports, `portfast`, BPDU guard, `mode on`, PAgP, how the cables in a group share the traffic, and ports with addresses in a group. The highest
+number of a group is 24 on the sheet. It differs between models, and no page was read for it.
+
+## Zeb's weeks at a workplace, 2026-12-30
+
+No reality note. It is what the form and the people say in March 2009.
+
+| Claim | How | Result | Page |
+| --- | --- | --- | --- |
+| Somebody at the workplace looks after the pupil, and is named | Page | Confirmed for today: a supervisor is needed for every pupil at a workplace | skolverket.se, Organisera arbetsplatsförlagt lärande (apl); av.se, Praktik för minderåriga |
+| The pupil is not employed by the company, and the school answers for the weeks | Page | Confirmed for today. The game says nothing of pay for them | skolverket.se, same page |
+| Which rules held in 2009 | Page | AFS 2012:3 replaced AFS 1996:1 in 2013, so the rules of today are not those of 2009. The game therefore names no law and no authority | av.se, AFS 2012:3 |
+
+Left out: how many hours a pupil may be there in a day in 2009, that the form has to be signed every week, and what it is called. No page was found that says so for that year. The form has hours on it that the school and the firm have agreed on, and is the school's own.

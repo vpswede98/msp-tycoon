@@ -1,7 +1,7 @@
 class_name AuctionThings
 extends GamePart
 ## What was bought in Gävle, in our own office for good: the coffee machine on a trolley by the wash basin, plugged in and used, the two antennas against
-## the wall on the floor, the box of chargers beside them, and the server under it. The switch stands on the counter once there is something to do with it.
+## the wall on the floor, the box of chargers beside them, and the server under it. The switch is ConsolePlay's.
 ## OfficePlay asks here, as it asks LampPlay. Everything is worked out from what the firm owns. It changes nothing.
 
 const KIND := "gavle"
@@ -17,8 +17,6 @@ const LEAD := Color("17181a")
 ## The things on the floor: a place at the foot of a wall, and which way is out of it. With the desk along the back wall they stand on the left.
 const BY_THE_BACK := Transform3D(Basis.IDENTITY, Vector3(0.98, 0.0, -3.395))
 const BY_THE_LEFT := Transform3D(Basis(Vector3(0, 0, -1), Vector3(0, 1, 0), Vector3(1, 0, 0)), Vector3(-2.095, 0.0, 0.36))
-const ON_THE_COUNTER := Transform3D(Basis(Vector3(0, 0, 1), Vector3(0, 1, 0), Vector3(-1, 0, 0)), Vector3(1.86, 0.941, 1.150))
-const ON_THE_FLOOR := Vector3(-0.95, 0.0, 0.20)   ## while the start lamp has the counter
 ## The machine's sound has the mill first. What is seen follows it, in seconds.
 const MUG_THERE := 0.50
 const POURS_FROM := 4.0
@@ -58,6 +56,7 @@ var _is_full: bool = false                         ## there is a cup on the tray
 var _drinks: float = -1.0                          ## how long ago it was lifted, or below 0
 var _lifted_from: Transform3D
 var _carries: Tween
+var _went_up: bool = false                         ## the antennas, when the things on the floor were put there
 
 
 func _init(game: GarageGame, play: OfficePlay) -> void:
@@ -101,16 +100,14 @@ func change() -> void:
 			_put_machine()
 		if owned.has(Auction.DISHES) or owned.has(Auction.POWER_BOXES) or owned.has(AuctionPlay.HEAVY):
 			_put_on_the_floor(owned)
-		if owned.has(Auction.SWITCH_LOT):
-			_thing("k24", _from, "Switch", ON_THE_COUNTER)
+	elif _went_up != _are_on_the_roofs():
+		if _from.has_node("Floor"):
+			_from.get_node("Floor").free()
+		_put_on_the_floor(owned)
 	var floor_things := _from.get_node_or_null("Floor") as Node3D
 	var by: Transform3D = BY_THE_LEFT if str(_play.office()["desk"]) == "sink" else BY_THE_BACK
 	if floor_things != null:
 		floor_things.transform = by
-	var switch := _from.get_node_or_null("Switch") as Node3D
-	if switch != null:
-		switch.visible = Auction.is_console_open()
-		switch.transform = by * Transform3D(Basis(Vector3.UP, 0.12), ON_THE_FLOOR) if (_play.room as OfficeRoom).start_lamp_at == "counter" else ON_THE_COUNTER
 
 
 # ---------------------------------------------------------------------------
@@ -191,11 +188,17 @@ func _plug_in() -> void:
 			Vector3(0.050, 0.760, -3.388), end + Vector3(-0.004, -0.055, -0.004), end])
 
 
+## From that Saturday on the two antennas are on two roofs, and their power boxes are not among the chargers any more.
+func _are_on_the_roofs() -> bool:
+	return str((_firm().get("roofs", {}) as Dictionary).get("state", "")) in RoofThings.UP_THERE
+
+
 func _put_on_the_floor(owned: Array) -> void:
 	var here := Node3D.new()
 	here.name = "Floor"
 	_from.add_child(here)
-	if owned.has(Auction.DISHES):
+	_went_up = _are_on_the_roofs()
+	if owned.has(Auction.DISHES) and not _went_up:
 		# Their backs to the wall, as they were put down: the second one a hand's width from the first, and not as steep.
 		_thing("radio_dish", here, "Dish", Transform3D(Basis.from_euler(Vector3(deg_to_rad(-9.0), deg_to_rad(4.0), 0)), Vector3(-0.53, 0.166, 0.085)))
 		_thing("radio_dish_dent", here, "DishDent", Transform3D(Basis.from_euler(Vector3(deg_to_rad(-14.0), deg_to_rad(-7.0), deg_to_rad(1.2))), Vector3(-0.16, 0.166, 0.115)))
@@ -233,6 +236,9 @@ func use(target: Interactable) -> bool:
 			_drink_it()
 		else:
 			_make_a_cup()
+		return true
+	if _went_up and target.target == "box":
+		_hud.say(RoofThings.say("box_after"), 6.0)
 		return true
 	var owned: Array = (_firm()["auction"] as Dictionary)["owns"] as Array
 	var both: bool = owned.has(Auction.DISHES) and owned.has(Auction.POWER_BOXES)

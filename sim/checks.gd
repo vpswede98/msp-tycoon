@@ -6,15 +6,15 @@ extends RefCounted
 ## Each check returns {"ok": true}, sometimes with what it worked out, or {"ok": false, "code",
 ## "text", "field"} with a sentence from data/command_errors.json. Nothing here changes anything.
 
-## Accept a switch that can be told about VLANs, refuse anything else.
+## Accept a switch that can be told about VLANs, and that somebody can talk to now. Refuse anything else.
 static func check_managed(sim: NetworkSim, device_id: String) -> Dictionary:
-	if sim.device_kind(device_id) != "switch":
+	if not sim.is_switch(device_id):
 		return _refuse(sim, "UNKNOWN_DEVICE", "NOT_A_SWITCH", "", {"device": sim.device_name(device_id)})
 	if not sim.is_present(device_id):
 		return _refuse(sim, "NOT_HERE", "DEVICE_NOT_HERE", "", {"device": sim.device_name(device_id)})
 	if not (sim._devices[device_id] as NetworkSim.SimDevice).managed:
 		return _refuse(sim, "NOT_MANAGED", "SWITCH_NOT_MANAGED", "", {"device": sim.device_name(device_id)})
-	return {"ok": true}
+	return Console.check_typing(sim, device_id)
 
 
 static func check_vlan(sim: NetworkSim, device_id: String, vlan: int, name: String) -> Dictionary:
@@ -24,7 +24,7 @@ static func check_vlan(sim: NetworkSim, device_id: String, vlan: int, name: Stri
 	var most: int = int(sim._net_values().get("name_max", 20))
 	if name.length() > most:
 		return _refuse(sim, "BAD_NAME", "NET_NAME_LONG", "name", {"max": most})
-	var room: int = int((sim._models[device.model] as Dictionary).get("vlans", 1))
+	var room: int = Console.room_for(sim, device)
 	if not sim.has_vlan(device_id, vlan) and device.vlans.size() >= room:
 		return _refuse(sim, "TOO_MANY_VLANS", "TOO_MANY_VLANS", "id", {"max": room})
 	return {"ok": true}
@@ -170,7 +170,7 @@ static func judged(sim: NetworkSim, found: Dictionary) -> Dictionary:
 ## the premises when the garage's router lets that one in. `host` is which of the two servers.
 ## Returns {"ok": true}, or the refusal with the failed connection under "connect".
 static func check_server_page(sim: NetworkSim, from_device: String = NetworkSim.SENDER, host: String = NetworkSim.SERVER) -> Dictionary:
-	if not Hosting.NICS.has(host) or not sim.is_present(host):
+	if not sim.is_server(host) or not sim.is_present(host):
 		return _refuse(sim, "SERVER_NOT_HERE", not_here_key(host), "", {})
 	if not from_device in [NetworkSim.SENDER, OutWork.OFFICE_PC] or not sim.has_device(from_device) or not sim.is_present(from_device):
 		return _refuse(sim, "UNKNOWN_DEVICE", "NO_SUCH_DESK", "", {})
@@ -217,7 +217,7 @@ static func not_here_key(host: String) -> String:
 
 ## Whether a machine can hang on this port of this server.
 static func check_nic(sim: NetworkSim, host: String, nic: String) -> Dictionary:
-	if Hosting.NICS.has(host) and Hosting.NICS[host].has(nic):
+	if sim.nics_of(host).has(nic):
 		return {"ok": true}
 	return _refuse(sim, "BAD_VALUE", "NO_SUCH_SERVER_PORT", "nic", {})
 
@@ -264,6 +264,74 @@ static func check_rule(sim: NetworkSim, device_id: String, rule: Dictionary, rul
 	return {"ok": true}
 
 
+## Whether the router can be told this way. `id` is the route it is written over, 0 for a new one.
+static func check_route(sim: NetworkSim, device_id: String, id: int, to_text: String, mask_text: String, via_text: String, distance: int) -> Dictionary:
+	var device: NetworkSim.SimDevice = sim._devices[device_id] as NetworkSim.SimDevice
+	var room: int = sim.routes_for(device.model)
+	if room == 0:
+		return _refuse(sim, "NO_ROUTES", "NO_ROUTES", "", {"device": device.name})
+	if id != 0 and Routes.with_id(device, id).is_empty():
+		return _refuse(sim, "UNKNOWN_ROUTE", "UNKNOWN_ROUTE", "", {})
+	if id == 0 and device.routes.size() >= room:
+		return _refuse(sim, "TOO_MANY_ROUTES", "TOO_MANY_ROUTES", "", {"device": device.name, "max": room})
+	if to_text.is_empty():
+		return _refuse(sim, "BAD_ADDRESS", "ROUTE_TO_EMPTY", "to", {})
+	var to: int = Ip.parse(to_text)
+	if to < 0 or (to != 0 and not Ip.is_unicast(to)):
+		return _refuse(sim, "BAD_ADDRESS", "ROUTE_TO_FORMAT", "to", {"value": to_text})
+	if mask_text.is_empty():
+		return _refuse(sim, "BAD_MASK", "BAD_MASK_EMPTY", "mask", {})
+	var mask: int = Ip.parse(mask_text)
+	if mask < 0 or (mask == 0) != (to == 0) or (mask != 0 and not Ip.is_valid_mask(mask)):
+		return _refuse(sim, "BAD_MASK", "ROUTE_MASK_ALL" if to == 0 or mask == 0 else "BAD_MASK_FORMAT", "mask", {"value": mask_text})
+	if not Routes.is_network(to, mask):
+		return _refuse(sim, "BAD_ADDRESS", "ROUTE_TO_INSIDE", "to", {"value": to_text, "network": Ip.to_text(Ip.network_of(to, mask))})
+	for net: RouterNet in device.nets:
+		if net.mask == mask and net.holds(to):
+			return _refuse(sim, "OVERLAPS", "ROUTE_OWN_NETWORK", "to", {"range": net.range_text(), "device": device.name})
+	var outside: Array = [sim.port_address(device_id + "/" + NetworkSim.WAN), sim.port_mask(device_id + "/" + NetworkSim.WAN)]
+	if int(outside[0]) < 0 and device.wan_mode == "auto":
+		outside = Array(sim.network_outside(device_id))
+	if int(outside[0]) >= 0 and int(outside[1]) == mask and Ip.same_network(int(outside[0]), to, mask):
+		return _refuse(sim, "OVERLAPS", "ROUTE_INTERNET_NETWORK", "to", {"range": Ip.range_text(to, mask), "device": device.name})
+	var next: Dictionary = _check_next_router(sim, device, via_text, outside)
+	if not bool(next["ok"]):
+		return next
+	if distance < Routes.LEAST or distance > Routes.MOST:
+		return _refuse(sim, "BAD_DISTANCE", "BAD_DISTANCE", "distance", {"min": Routes.LEAST, "max": Routes.MOST})
+	if mask == 0 and distance == sim.default_distance(device) and device.wan_mode != "none":
+		return _refuse(sim, "ROUTE_EXISTS", "ROUTE_LIKE_LINE", "distance", {"device": device.name})
+	var twin: Dictionary = Routes.twin_of(device, to, mask, distance, id)
+	if not twin.is_empty():
+		return _refuse(sim, "ROUTE_EXISTS", "ROUTE_EXISTS", "distance", {"via": Ip.to_text(int(twin["via"])), "distance": distance})
+	return {"ok": true}
+
+
+## Whether a route can lead through this address: another router's, on one of the networks this one is on itself. `outside` is
+## [address, mask] on the internet side, with -1 for none.
+static func _check_next_router(sim: NetworkSim, device: NetworkSim.SimDevice, text: String, outside: Array) -> Dictionary:
+	if text.is_empty():
+		return _refuse(sim, "BAD_GATEWAY", "ROUTE_VIA_EMPTY", "via", {})
+	var via: int = Ip.parse(text)
+	if via < 0 or not Ip.is_unicast(via):
+		return _refuse(sim, "BAD_GATEWAY", "ROUTE_VIA_FORMAT", "via", {"value": text})
+	var sides: Array = sim.set_nets(device).map(func(net: RouterNet) -> Array: return [net.ip, net.mask])
+	if int(outside[0]) >= 0:
+		sides.append(outside)
+	var ranges: PackedStringArray = PackedStringArray()
+	for side: Array in sides:
+		var address: int = int(side[0])
+		var mask: int = int(side[1])
+		if via == address and (side != outside or sim.port_address(device.id + "/" + NetworkSim.WAN) == via):
+			return _refuse(sim, "BAD_GATEWAY", "ROUTE_VIA_OWN", "via", {"value": text, "device": device.name})
+		if Ip.same_network(address, via, mask):
+			if via == Ip.network_of(via, mask) or via == Ip.broadcast_of(via, mask):
+				return _refuse(sim, "BAD_GATEWAY", "ROUTE_VIA_NOBODY", "via", {"value": text, "first": Ip.to_text(Ip.network_of(via, mask) + 1), "last": Ip.to_text(Ip.broadcast_of(via, mask) - 1)})
+			return {"ok": true}
+		ranges.append(Ip.range_text(address, mask))
+	return _refuse(sim, "OFF_NETWORK", "ROUTE_VIA_OFF_NETWORKS", "via", {"value": text, "device": device.name, "ranges": ", ".join(ranges)})
+
+
 ## Whether a rule can lead to this address: one on any of the router's inside networks, not its own.
 static func _check_rule_target(sim: NetworkSim, device: NetworkSim.SimDevice, text: String) -> Dictionary:
 	if text.is_empty():
@@ -304,7 +372,7 @@ static func check_range(ip: int, mask: int, first: int, last: int) -> Dictionary
 
 ## Whether a machine can be for this customer: "" is nobody yet.
 static func check_customer(sim: NetworkSim, customer: String) -> Dictionary:
-	if customer.is_empty() or sim.firm.customers.has_written(customer) or Care.has_machine_for(sim, customer):
+	if customer.is_empty() or sim.firm.customers.has_written(customer) or Care.has_machine_for(sim, customer) or ShopDay.has_machine_for(sim.firm, customer):
 		return {"ok": true}
 	if not sim.firm.customers.has(customer):
 		return _refuse(sim, "UNKNOWN_CUSTOMER", "UNKNOWN_CUSTOMER", "customer", {})

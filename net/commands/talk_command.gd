@@ -37,7 +37,9 @@ func validate(sim: NetworkSim) -> Dictionary:
 func apply(sim: NetworkSim) -> Dictionary:
 	var topic: String = SiteTalk.topic(sim.get_state(), who) if line == "" else "say/" + line
 	var clinic: ClinicJob = sim.firm.clinic
-	var what: String = AuctionTalk.key(sim, who, topic)
+	var what: String = SpringTalk.key(sim, who, topic)
+	if what == "":
+		what = AuctionTalk.key(sim, who, topic)
 	if topic != "" and not clinic.heard.has(what):
 		clinic.heard.append(what)
 	if topic == SiteTalk.WHAT_HAPPENED and who == "birgitta" and clinic.state == ClinicJob.CALLED:
@@ -54,4 +56,4 @@ func apply(sim: NetworkSim) -> Dictionary:
 		MillWork.note_talk(sim, topic)
 	if who == WalkIn.WHO:
 		WalkIn.note_talk(sim, line)
-	return AuctionTalk.note_talk(sim, who, topic).merged({"topic": topic})
+	return AuctionTalk.note_talk(sim, who, topic).merged(SpringTalk.note_talk(sim, who, topic)).merged({"topic": topic})

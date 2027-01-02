@@ -1,0 +1,70 @@
+{
+	"id": "typed_router",
+	"title": "Setting a router by typing",
+	"in_game": "A router on the sheet can be set in its own pages or by typing. Both show the same settings, so you can begin in one and go on in the other.\n\nType enable, and then configure terminal. From there you go to the part you want to change: interface gigabitethernet0/1 for a port, router ospf 1 for OSPF, ip dhcp pool and a name for the addresses it gives. Type exit to come back out.\n\nA port takes two lines: which one it is, and its address and mask. For several VLANs on one cable each of them gets a line of its own with a dot and a number, such as interface gigabitethernet0/1.10. Then say which tag it has with encapsulation dot1Q 10, and after that its address.\n\nWhen something does not work, look before you change anything. show ip interface brief says which ports have an address and a light. show ip route says which networks the router knows the way to. With ping the router itself asks for an answer.\n\nA ping from the router can work when one from the computer behind it does not. The router asks from its own address on the cable that the question goes out through. The next router always knows the way back to that one. It may not know the way back to the computer.\n\nPut a question mark after a word to see what can follow. Tab writes the rest of a word. What you have copied somewhere else is typed with Ctrl+V, all lines at once.",
+	"cisco": {
+		"text": "The lines are the ones a Cisco router takes. Here is one with an office on one port, and a cable to the next router on another.\n\nAfter a ping, an exclamation mark is an answer, a dot is no answer in time, and a U is a router that says it can't get any further.\n\nIn the table of routes, C is a network on one of its own ports, L is its own address there, S is typed in, and O was heard with OSPF. The first number in the brackets is what the route counts as, and the lowest one is used. The second is what the way costs.",
+		"commands": [
+			{
+				"cmd": "interface gigabitethernet0/1",
+				"does": "Goes to the port."
+			},
+			{
+				"cmd": "ip address 192.168.1.1 255.255.255.0",
+				"does": "Gives it an address and a mask."
+			},
+			{
+				"cmd": "no shutdown",
+				"does": "Turns the port on. On a new Cisco router the ports are off."
+			},
+			{
+				"cmd": "ip route 192.168.2.0 255.255.255.0 10.1.1.2",
+				"does": "Tells it that the network 192.168.2.0 is behind the router with the address 10.1.1.2."
+			},
+			{
+				"cmd": "show ip interface brief",
+				"does": "One line for each port: its address, and whether it is up."
+			},
+			{
+				"cmd": "show ip route",
+				"does": "Every network it knows the way to."
+			},
+			{
+				"cmd": "ping 192.168.2.10",
+				"does": "Asks an address for an answer, five times."
+			},
+			{
+				"cmd": "traceroute 192.168.2.10",
+				"does": "Shows each router on the way."
+			}
+		]
+	},
+	"linux": {
+		"text": "A Linux computer that works as a router is usually set with ordinary commands or in files. There is also a program called FRRouting, and its window, vtysh, takes many of the same lines. Its addresses are written with a slash and the length of the mask, and its ports have the names that Linux gives them.",
+		"commands": [
+			{
+				"cmd": "vtysh",
+				"does": "Opens the window to FRRouting."
+			},
+			{
+				"cmd": "interface eth0",
+				"does": "In that window, after configure terminal: goes to the port."
+			},
+			{
+				"cmd": "ip address 10.0.0.1/8",
+				"does": "Gives the port an address."
+			},
+			{
+				"cmd": "ip address show dev eth0",
+				"does": "Outside that window: shows the addresses of one port."
+			}
+		]
+	},
+	"left_out": "The number after the dot is the tag here. On a Cisco router it is only a name for that part of the port, and encapsulation dot1Q says the tag. Most people use the same number for both.\n\nThe ports are on from the start, and shutdown is not there on a router. Pull the cable out instead. On an R5 or an R8, the ports that have no address of their own belong together, as Vlan1. Not all routers have such ports.\n\nA route has to lead to a router on one of the networks this one has, so give the ports their addresses first. A Cisco router takes the line anyway, and uses it when there is a way to that address.\n\nA route that came with an address from the provider counts as 254, as on Cisco's.\n\nThe first ping to a new address often loses its first question in real life, while the router finds out where the address is. Here all five come back. There are no times after the answers, because the sheet has none to measure.\n\nEach change is kept at once. A Cisco router forgets it at the next restart, unless you have typed copy running-config startup-config.\n\nAddress translation is set with the lines a Cisco router takes: ip nat inside source, with list or static. Which side is outside can't be changed. It is GigabitEthernet0/0. A machine can't have a public address all to itself, only ports.\n\nOne OSPF at a time, no loopback addresses, and no passwords. If you type a real line that a box lacks, it often says so.",
+	"read_more": [
+		{
+			"title": "Cisco Press: a small network set up line by line, router and switches",
+			"url": "https://www.ciscopress.com/articles/article.asp?p=3004580&seqNum=4"
+		}
+	]
+}

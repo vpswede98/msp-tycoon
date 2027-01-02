@@ -75,7 +75,8 @@ func test_nobody_else_moves_the_clock() -> void:
 		equal(int(firm(h)["clock"]), clock, type)
 	# What can move the clock by more than its own minutes is not for others: an empty command would not show it.
 	for type: String in ["plan_stop", "do_stop", "ask_micke", "ask_customer", "answer_customer", "send_offer", "reply_mail", "note_seen",
-			"go_to_auction", "start_selling", "pass_lot", "leave_auction"]:
+			"go_to_auction", "start_selling", "pass_lot", "leave_auction", "visit_home", "leave_home", "spring_call", "skip_note", "shut_envelope", "phone_night", "phone_say",
+			"go_to_race", "leave_race", "lay_cable", "roll_up", "start_race", "next_heat"]:
 		check(PlaceRules.PLAYER_ONLY.has(type), type + " is the player's")
 
 
@@ -117,3 +118,21 @@ func test_spoiled_saves_are_refused() -> void:
 		var bad: Dictionary = good.duplicate(true)
 		bad["place"]["people"] = people
 		check(not host().load_save(bad), "refused: %s" % str(people))
+
+
+## The second-hand switch, its cable and its button are where they stand, for whoever sends the command.
+func test_the_switch_that_is_typed_to() -> void:
+	var h: GameHost = _both()
+	Console.forced = 1
+	for command: NetCommand in [SetPortsVlanCommand.new("switch", ["1", "2"], false, 1), SetNameCommand.new("switch", "Siv"), OpenConsoleCommand.new("switch", "x"), RestartDeviceCommand.new("switch"),
+			EmptyDeviceCommand.new("switch"), PowerPlugCommand.new("switch", false), PlugConsoleCommand.new("switch", "pc1"), SaveSettingsCommand.new("switch"),
+			CloseConsoleCommand.new("switch"), SetSecretCommand.new("switch", "x", true), SetPortsShutCommand.new("switch", ["1", "2"], false)] as Array[NetCommand]:
+		var before: Dictionary = h.get_state()
+		refused(_siv(h, command), "NOT_THERE", command.type_name() + " from the clinic")
+		same(h.get_state(), before, command.type_name())
+		equal(NetCommand.from_dict(JSON.parse_string(JSON.stringify(command.to_dict())) as Dictionary).to_dict(), command.to_dict(), command.type_name() + " comes through a network as it was")
+		for field: String in command.to_dict():
+			var broken: Dictionary = command.to_dict()
+			broken[field] = {}
+			equal(NetCommand.from_dict(broken), null, "%s with a broken %s" % [command.type_name(), field])
+	Console.forced = -1

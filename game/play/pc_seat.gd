@@ -211,6 +211,8 @@ func _about_ping(device_id: String) -> String:
 	var code: String = str(_game._last_ping["code"])
 	if code == "NO_RETURN_ROUTE" and _game._last_ping.has("nat_off"):
 		return str(_friend_data["ping"]["NO_RETURN_ROUTE_no_nat"])
+	if _game._last_ping.has("gone"):
+		return str(_friend_data["ping"]["VLAN_MISMATCH_gone"])
 	return _game._talk._lines().answered(_game._last_ping, device_id) if code == "OK" else str(_friend_data["ping"].get(code, ""))
 
 

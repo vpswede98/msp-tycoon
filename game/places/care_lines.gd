@@ -291,7 +291,7 @@ static func _rest_topic(state: Dictionary, who: String) -> String:
 	if who == "agneta" and is_left and GuideCareC2._left_at(state, SchoolDay.SITE) == [CareTalk.SCHOOL_OFFICE]:
 		return "last"
 	if who == "agneta":
-		return "" if greeted or not is_left else "holiday" if ZebDays.is_whole_day(int(state["firm"]["day"])) else "term"
+		return "" if greeted or not is_left else "holiday" if ZebDays.is_holiday(int(state["firm"]["day"])) else "term"
 	if _has_stopped_orders(state):
 		return "stopped"
 	if MillGuide.is_to_be_told(state):

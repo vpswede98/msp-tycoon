@@ -25,6 +25,7 @@ var renewed: Dictionary = {}  # device id -> the minute it last had its lease re
 var reach: Array[int] = []
 ## Where only some ports may start something: network id -> [{"proto", "port"}], never an empty list. It counts instead of `reach`. See ReachPorts.
 var only: Dictionary = {}
+var relay: int = -1  # where questions for an address are sent on to. Only a router on a sheet in network mode can: see LabDhcp
 
 
 func holds(address: int) -> bool:

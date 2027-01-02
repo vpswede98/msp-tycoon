@@ -1,0 +1,50 @@
+{
+	"first_name": "My firm",
+	"next_name": "My firm {number}",
+	"copy_name": "{name}, copy",
+	"other_name": "{name}, the other one",
+	"where": {
+		"garage": "in the garage",
+		"clinic": "at the dentist's",
+		"office": "in the office",
+		"mill": "at the sawmill",
+		"school": "at the school",
+		"churchyard": "at the churchyard",
+		"auction": "at the auction in Gävle",
+		"roof": "on the roof",
+		"home": "at Sippbacken"
+	},
+	"first_evening": "The first evening, in the garage",
+	"power_night": "{season}, the night the power went",
+	"in_the_game": "{season}, {where}",
+	"seasons": {"winter": "Winter {year}", "spring": "Spring {year}", "summer": "Summer {year}", "autumn": "Autumn {year}", "december": "December {year}"},
+	"not_begun": "Not begun yet",
+	"no_firm": "No name on the firm yet",
+	"played": {
+		"today": "Played today at {time}",
+		"yesterday": "Played yesterday at {time}",
+		"day": "Played {day} at {time}"
+	},
+	"trouble": {
+		"held": "Another program is using this one right now. You can open it, and the game waits until the file is free.",
+		"held_unknown": "Another program is using this one right now, so what is in it can't be shown.",
+		"broken": "The file is damaged, so it can't be opened.",
+		"newer": "This one was saved by a newer version of the game, so it can't be opened with this one.",
+		"refused": "The game can't go on from what is in this file, so it can't be opened. The file is left as it was.",
+		"gone": "The file with this one is no longer on the disk. There is nothing left to open."
+	},
+	"opened": {
+		"broken": "The newest file is damaged. There is one from {day}, when you last opened this playthrough.",
+		"refused": "The game can't go on from what is in the newest file. There is one from {day}, when you last opened this playthrough.",
+		"gone": "The newest file is no longer on the disk. There is one from {day}, when you last opened this playthrough."
+	},
+	"failed": {
+		"name": "Write a name first.",
+		"write": "That did not work. Check that the disk is not full or write-protected.",
+		"rename": "The new name could not be written. The old one is still there.",
+		"copy": "The copy could not be made, because another program is using the file. Wait a minute and try again.",
+		"throw_away": "It could not be thrown away, because another program is using the file. Nothing has changed. Wait a minute and try again.",
+		"protected": "It could not be thrown away, because Windows does not let the game change its folder. Nothing has changed. This is the folder: {folder}",
+		"take_opened": "It could not be opened, because another program is using the damaged file. Wait a minute and try again."
+	}
+}

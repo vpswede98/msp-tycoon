@@ -8,6 +8,7 @@ extends "res://tests/walk_school.gd"
 const PC := "b_pc"
 const ROUTER := "o_router"
 const NAME_SERVER := "198.51.100.53"
+const SUMMER := 126                     ## 2 June. The days from there to hers are left out
 ## A script error ends the walk without a word. This ends the game then too, so that no window is left open.
 const AT_MOST := 480.0
 
@@ -77,7 +78,8 @@ func _start() -> GameHost:
 	return h if WalkIn.is_there(state_now) else null
 
 
-## Friday 30 May, with the player in the garage and nothing else to do that evening. `case` is a new test_walk_in.gd, and what went wrong is in its
+## Wednesday 27 August, with the player in the garage and nothing else to do that evening. The firm is one from May: the days between are left out, as nothing in
+## them has to do with her. `case` is a new test_walk_in.gd, and what went wrong is in its
 ## `failures`. The helper that writes the save for the screen players uses it too.
 static func her_evening(case: RefCounted) -> GameHost:
 	OutWork.forced = 1
@@ -111,17 +113,22 @@ static func _seat_micke(h: GameHost) -> void:
 			h.submit(TalkCommand.new("micke", line))
 
 
-## One evening at a time, from the garage. A page that lies there is read, or it would go before her.
+## One evening at a time, from the garage, until the summer. A page that lies there is read, or it would go before her. Then it is the evening the school writes, which
+## is the one she comes on. The school itself is left out.
 static func _until_she_comes(h: GameHost) -> void:
 	if str(h.get_state()["place"]["at"]) == "office" and SiteTalk.is_micke_due(h.get_state()):
 		_seat_micke(h)
 	if str(h.get_state()["place"]["at"]) != "garage":
 		h.submit(GoCommand.new("garage"))
-	while int(h.get_state()["firm"]["day"]) < int(WalkIn.value("first_day")):
+	while int(h.get_state()["firm"]["day"]) < SUMMER:
 		if str(h.get_state()["firm"]["office"]["page"]) != "":
 			h.submit(ReadPageCommand.new())
 		if not bool(h.submit(EndDayCommand.new(int(h.get_state()["firm"]["day"]) + 1))["ok"]):
 			return
+	h._sim.firm.day = maxi(h._sim.firm.day, WalkIn.value("first_day"))
+	var happened: Array[Dictionary] = [{"type": "asked_agneta", "day": h._sim.firm.day, "needs_player": true}]
+	WalkIn.with_others(h._sim, happened)
+	h._rest = {}
 
 
 # ---------------------------------------------------------------------------

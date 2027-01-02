@@ -2,19 +2,18 @@ extends "res://tests/walk_night.gd"
 ## The night from an evening somebody has played: home, the bed, the garage, and on until the generator
 ## stands on the drive. Before that everything one can get up to in bed.
 ##
-##   godot --path . --script res://tests/walk_bed.gd -- <pictures> 3440x1440 <a name> <the save, which is only read> [read|pause|new|wild|idle] [Low]
+##   godot --path . --script res://tests/walk_bed.gd -- <pictures> 3440x1440 <a name> <the save, which is only read> [read|pause|wild|idle] [Low]
 
 func _run() -> void:
 	var args: PackedStringArray = OS.get_cmdline_user_args()
 	shot_number = 1
-	var parts: PackedStringArray = args[4].split(",") if args.size() > 4 else PackedStringArray(["read", "pause", "new", "wild", "idle"])
+	var parts: PackedStringArray = args[4].split(",") if args.size() > 4 else PackedStringArray(["read", "pause", "wild", "idle"])
 	for part: String in parts:
 		await wait(0.3)
 		await _evening_before()
 		match part:
 			"read": await _read_it()
 			"pause": await _pause_and_quit()
-			"new": await _new_game()
 			"wild": await _wildly()
 			"idle": await _nothing()
 	print("WALK_BED passed=%d failed=%d" % [passed, failed])
@@ -96,19 +95,6 @@ func _pause_and_quit() -> void:
 	check("by the door", player.global_position.distance_to((game.get_node("NightStart") as Node3D).global_position) < 0.1)
 	await snap("loaded_after_bed")
 	await expect_step("night_look", "It's Jocke")
-
-
-func _new_game() -> void:
-	print("== a new game from bed")
-	await _home()
-	await until(bed_is(BedroomRoom.Phase.RINGING), 30.0)
-	await tap(KEY_ESCAPE)
-	await wait(0.5)
-	(game.get("_evenings") as Evenings).call("_start_over")
-	check("up from bed", await until(func() -> bool: return bed() == null and not bool(game.get("_day_busy")), 20.0))
-	await wait(1.0)
-	await snap("started_over_in_bed")
-	check("it is the first evening", int(firm()["day"]) == 0 and str(night()["state"]) == "none" and step() == "cable_pc1", step())
 
 
 func _wildly() -> void:

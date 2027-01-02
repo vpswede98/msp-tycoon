@@ -16,7 +16,7 @@ const TALK_PATH := "res://data/clinic_talk.json"
 const STEPS_PATH := "res://data/site_steps.json"
 const CARDS_PATH := "res://data/site_cards.json"
 ## Commands that ask or tell, and so change nothing in a customer's network.
-const LEAVES_ALONE: PackedStringArray = ["go", "end_day", "note_seen", "set_light", "build_desk", "take_paper", "plug_hood", "ping", "lookup", "connect", "save_settings", "look", "talk", "ask_pause", "ask_guest",
+const LEAVES_ALONE: PackedStringArray = ["go", "end_day", "note_seen", "set_light", "build_desk", "build_table", "take_paper", "plug_hood", "ping", "lookup", "connect", "save_settings", "look", "talk", "ask_pause", "ask_guest",
 		"show_work", "reset", "line_turn", "pin_sheet"]
 ## What it is called when something bought has come to a place.
 const DELIVERED: Dictionary = {CLINIC: "clinic_boxes", OFFICE: "office_router", SchoolDay.SITE: "school_boxes", "mill": "mill_boxes"}

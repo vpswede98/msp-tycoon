@@ -1,0 +1,2965 @@
+{
+	"ports": {
+		"r5": {
+			"interfaces": "GigabitEthernet0/0 is the port to the internet. Vlan1 is the network on all the others",
+			"word": "GigabitEthernet",
+			"short": "Gi",
+			"slot": "0/",
+			"first": 0,
+			"names": [
+				"wan",
+				"lan1",
+				"lan2",
+				"lan3",
+				"lan4"
+			],
+			"subs": false,
+			"vlans": 1
+		},
+		"r8": {
+			"interfaces": "GigabitEthernet0/0 is the port to the internet, and 0/1 to 0/4 are the ones inside. Vlan1 is the network on every port that has none of its own. A dot and a tag, as in GigabitEthernet0/1.10, is one more network on a port",
+			"word": "GigabitEthernet",
+			"short": "Gi",
+			"slot": "0/",
+			"first": 0,
+			"names": [
+				"wan",
+				"lan1",
+				"lan2",
+				"lan3",
+				"lan4"
+			],
+			"subs": true,
+			"vlans": 1
+		},
+		"r40": {
+			"interfaces": "GigabitEthernet0/1 to 0/4. A dot and a tag, as in GigabitEthernet0/1.10, is one more network on a port",
+			"word": "GigabitEthernet",
+			"short": "Gi",
+			"slot": "0/",
+			"first": 1,
+			"names": [
+				"port1",
+				"port2",
+				"port3",
+				"port4"
+			],
+			"subs": true,
+			"vlans": 0
+		},
+		"m24": {
+			"interfaces": "GigabitEthernet0/1 to 0/24, or Vlan and a number for its address in that VLAN",
+			"word": "GigabitEthernet",
+			"short": "Gi",
+			"slot": "0/",
+			"first": 1,
+			"names": [
+				"1",
+				"2",
+				"3",
+				"4",
+				"5",
+				"6",
+				"7",
+				"8",
+				"9",
+				"10",
+				"11",
+				"12",
+				"13",
+				"14",
+				"15",
+				"16",
+				"17",
+				"18",
+				"19",
+				"20",
+				"21",
+				"22",
+				"23",
+				"24"
+			],
+			"subs": false,
+			"vlans": 4094,
+			"groups": true
+		},
+		"k24": {
+			"interfaces": "FastEthernet0/1 to 0/24, or Vlan and a number for its address in that VLAN",
+			"word": "FastEthernet",
+			"short": "Fa",
+			"slot": "0/",
+			"first": 1,
+			"names": [
+				"1",
+				"2",
+				"3",
+				"4",
+				"5",
+				"6",
+				"7",
+				"8",
+				"9",
+				"10",
+				"11",
+				"12",
+				"13",
+				"14",
+				"15",
+				"16",
+				"17",
+				"18",
+				"19",
+				"20",
+				"21",
+				"22",
+				"23",
+				"24"
+			],
+			"subs": false,
+			"vlans": 4094,
+			"groups": true
+		}
+	},
+	"in_group": [
+		"mode_access",
+		"mode_trunk",
+		"access_vlan",
+		"allowed",
+		"allowed_add",
+		"allowed_remove",
+		"native",
+		"shut",
+		"open"
+	],
+	"takes": {
+		"r5": [
+			"enable",
+			"disable",
+			"configure",
+			"show_running",
+			"show_startup",
+			"show_version",
+			"save",
+			"hostname",
+			"do",
+			"exit",
+			"end"
+		],
+		"r8": [
+			"enable",
+			"disable",
+			"configure",
+			"show_running",
+			"show_startup",
+			"show_version",
+			"save",
+			"hostname",
+			"do",
+			"exit",
+			"end"
+		],
+		"r40": [
+			"enable",
+			"disable",
+			"configure",
+			"show_running",
+			"show_startup",
+			"show_version",
+			"save",
+			"hostname",
+			"do",
+			"exit",
+			"end"
+		],
+		"m24": [
+			"enable",
+			"disable",
+			"configure",
+			"show_running",
+			"show_startup",
+			"show_version",
+			"save",
+			"hostname",
+			"do",
+			"exit",
+			"end",
+			"show_vlans",
+			"show_ports",
+			"show_trunks",
+			"show_tree",
+			"vlan",
+			"no_vlan",
+			"stp_on",
+			"stp_off",
+			"range",
+			"name",
+			"mode_access",
+			"mode_trunk",
+			"access_vlan",
+			"allowed",
+			"allowed_add",
+			"allowed_remove",
+			"native"
+		],
+		"k24": [
+			"enable",
+			"disable",
+			"configure",
+			"show_vlans",
+			"show_ports",
+			"show_trunks",
+			"show_running",
+			"show_startup",
+			"show_version",
+			"show_tree",
+			"save",
+			"reload",
+			"hostname",
+			"secret",
+			"no_secret",
+			"vlan",
+			"no_vlan",
+			"stp_on",
+			"stp_off",
+			"range",
+			"name",
+			"mode_access",
+			"mode_trunk",
+			"access_vlan",
+			"allowed",
+			"allowed_add",
+			"allowed_remove",
+			"native",
+			"shut",
+			"open",
+			"do",
+			"exit",
+			"end"
+		]
+	},
+	"deeper": [
+		"if",
+		"sub",
+		"svi",
+		"wan",
+		"router",
+		"dhcp",
+		"acl",
+		"eacl",
+		"group"
+	],
+	"modes": {
+		"if": {
+			"prompt": "(config-if)#",
+			"under": "config",
+			"about": "You are in one port. Give it an address here."
+		},
+		"sub": {
+			"prompt": "(config-subif)#",
+			"under": "config",
+			"about": "You are in one network of a port, told apart by its tag.\nType encapsulation dot1Q first."
+		},
+		"svi": {
+			"prompt": "(config-if)#",
+			"under": "config",
+			"about": "You are in the address it has in one VLAN."
+		},
+		"wan": {
+			"prompt": "(config-if)#",
+			"under": "config",
+			"about": "You are in the port to the internet."
+		},
+		"router": {
+			"prompt": "(config-router)#",
+			"under": "config",
+			"about": "You are in OSPF: what the router tells other routers."
+		},
+		"dhcp": {
+			"prompt": "(dhcp-config)#",
+			"under": "config",
+			"about": "You are in one range of addresses that it gives to those who ask."
+		},
+		"group": {
+			"prompt": "(config-if)#",
+			"under": "config",
+			"about": "You are in the ports of one group. What you type here goes for all of them."
+		},
+		"acl": {
+			"prompt": "(config-std-nacl)#",
+			"under": "config",
+			"about": "You are in an access list that looks at who sends, and at nothing else."
+		},
+		"eacl": {
+			"prompt": "(config-ext-nacl)#",
+			"under": "config",
+			"about": "You are in an access list that looks at who sends, to whom, and what it is."
+		}
+	},
+	"modes_router": {
+		"user": {
+			"prompt": ">",
+			"about": "Here you can only look. Type a word and press Enter.\nPut ? after a word to see what can follow it."
+		},
+		"admin": {
+			"prompt": "#",
+			"about": "Here you look and try things out. To change something, begin with configure.\nPut ? after a word to see what can follow it."
+		},
+		"config": {
+			"prompt": "(config)#",
+			"about": "Here you change the router. Each line counts as soon as you press Enter."
+		}
+	},
+	"holes": {
+		"<ip>": "A.B.C.D",
+		"<to>": "A.B.C.D",
+		"<via>": "A.B.C.D",
+		"<mask>": "A.B.C.D",
+		"<wild>": "A.B.C.D",
+		"<number>": "<1-65535>",
+		"<first>": "<0-61440>",
+		"<group>": "<1-24>",
+		"<area>": "<0-4294967295>",
+		"<acl>": "<1-199>",
+		"<aclname>": "WORD",
+		"<seq>": "<1-2147483647>",
+		"<inport>": "<1-65535>",
+		"<outport>": "<1-65535>",
+		"<outip>": "A.B.C.D",
+		"<rule>": "LINE",
+		"<std>": "LINE",
+		"<ext>": "LINE"
+	},
+	"commands": [
+		{
+			"line": "show running-config interface <if>",
+			"modes": [
+				"admin",
+				"do"
+			],
+			"does": "show_running_if",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24",
+				"k24"
+			]
+		},
+		{
+			"line": "show ip interface brief",
+			"modes": [
+				"user",
+				"admin",
+				"do"
+			],
+			"does": "show_if",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24",
+				"k24"
+			]
+		},
+		{
+			"line": "show ip route",
+			"modes": [
+				"user",
+				"admin",
+				"do"
+			],
+			"does": "show_route",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "show ip ospf neighbor",
+			"modes": [
+				"user",
+				"admin",
+				"do"
+			],
+			"does": "show_neighbors",
+			"on": [
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "show ip dhcp binding",
+			"modes": [
+				"user",
+				"admin",
+				"do"
+			],
+			"does": "show_bindings",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "ping <ip>",
+			"modes": [
+				"user",
+				"admin",
+				"do"
+			],
+			"does": "ping",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "traceroute <ip>",
+			"modes": [
+				"user",
+				"admin",
+				"do"
+			],
+			"does": "trace",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "interface <if>",
+			"modes": [
+				"config"
+			],
+			"does": "go",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24",
+				"k24"
+			]
+		},
+		{
+			"line": "no interface <if>",
+			"modes": [
+				"config"
+			],
+			"does": "no_if",
+			"on": [
+				"r8",
+				"r40",
+				"k24",
+				"m24"
+			]
+		},
+		{
+			"line": "ip default-gateway <ip>",
+			"modes": [
+				"config"
+			],
+			"does": "gateway",
+			"on": [
+				"k24"
+			]
+		},
+		{
+			"line": "no ip default-gateway",
+			"modes": [
+				"config"
+			],
+			"does": "no_gateway",
+			"on": [
+				"k24"
+			]
+		},
+		{
+			"line": "ip routing",
+			"modes": [
+				"config"
+			],
+			"does": "routing",
+			"on": [
+				"m24"
+			]
+		},
+		{
+			"line": "ip route <to> <mask> <via>",
+			"modes": [
+				"config"
+			],
+			"does": "route",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "ip route <to> <mask> <via> <number>",
+			"modes": [
+				"config"
+			],
+			"does": "route",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "no ip route <to> <mask>",
+			"modes": [
+				"config"
+			],
+			"does": "no_route",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "no ip route <to> <mask> <via>",
+			"modes": [
+				"config"
+			],
+			"does": "no_route",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "ip dhcp pool <word>",
+			"modes": [
+				"config"
+			],
+			"does": "pool",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "no ip dhcp pool <word>",
+			"modes": [
+				"config"
+			],
+			"does": "no_pool",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "ip dhcp excluded-address <ip>",
+			"modes": [
+				"config"
+			],
+			"does": "spare",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "ip dhcp excluded-address <ip> <to>",
+			"modes": [
+				"config"
+			],
+			"does": "spare",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "no ip dhcp excluded-address <ip>",
+			"modes": [
+				"config"
+			],
+			"does": "no_spare",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "no ip dhcp excluded-address <ip> <to>",
+			"modes": [
+				"config"
+			],
+			"does": "no_spare",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "router ospf <number>",
+			"modes": [
+				"config"
+			],
+			"does": "ospf",
+			"on": [
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "no router ospf <number>",
+			"modes": [
+				"config"
+			],
+			"does": "no_ospf",
+			"on": [
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "ip address <ip> <mask>",
+			"modes": [
+				"if",
+				"sub",
+				"svi",
+				"wan"
+			],
+			"does": "ip_address",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24",
+				"k24"
+			]
+		},
+		{
+			"line": "ip address <ip> <mask>",
+			"modes": [
+				"port"
+			],
+			"does": "ip_address",
+			"on": [
+				"m24"
+			]
+		},
+		{
+			"line": "ip address dhcp",
+			"modes": [
+				"wan"
+			],
+			"does": "dhcp_address",
+			"on": [
+				"r5",
+				"r8"
+			]
+		},
+		{
+			"line": "no ip address",
+			"modes": [
+				"if",
+				"sub",
+				"svi",
+				"wan"
+			],
+			"does": "no_ip",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24",
+				"k24"
+			]
+		},
+		{
+			"line": "no ip address",
+			"modes": [
+				"port"
+			],
+			"does": "no_ip",
+			"on": [
+				"m24"
+			]
+		},
+		{
+			"line": "encapsulation dot1Q <vlan>",
+			"modes": [
+				"sub"
+			],
+			"does": "encapsulation",
+			"on": [
+				"r8",
+				"r40"
+			]
+		},
+		{
+			"line": "ip helper-address <ip>",
+			"modes": [
+				"if",
+				"sub",
+				"svi"
+			],
+			"does": "helper",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "ip helper-address <ip>",
+			"modes": [
+				"port"
+			],
+			"does": "helper",
+			"on": [
+				"m24"
+			]
+		},
+		{
+			"line": "no ip helper-address",
+			"modes": [
+				"if",
+				"sub",
+				"svi"
+			],
+			"does": "no_helper",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "no ip helper-address",
+			"modes": [
+				"port"
+			],
+			"does": "no_helper",
+			"on": [
+				"m24"
+			]
+		},
+		{
+			"line": "ip ospf cost <number>",
+			"modes": [
+				"if",
+				"sub",
+				"svi",
+				"port"
+			],
+			"does": "ospf_cost",
+			"on": [
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "no ip ospf cost",
+			"modes": [
+				"if",
+				"sub",
+				"svi",
+				"port"
+			],
+			"does": "no_ospf_cost",
+			"on": [
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "ip ospf hello-interval <number>",
+			"modes": [
+				"if",
+				"sub",
+				"svi",
+				"port"
+			],
+			"does": "ospf_hello",
+			"on": [
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "no ip ospf hello-interval",
+			"modes": [
+				"if",
+				"sub",
+				"svi",
+				"port"
+			],
+			"does": "no_ospf_hello",
+			"on": [
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "ip ospf dead-interval <number>",
+			"modes": [
+				"if",
+				"sub",
+				"svi",
+				"port"
+			],
+			"does": "ospf_dead",
+			"on": [
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "no ip ospf dead-interval",
+			"modes": [
+				"if",
+				"sub",
+				"svi",
+				"port"
+			],
+			"does": "no_ospf_dead",
+			"on": [
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "no switchport",
+			"modes": [
+				"port",
+				"range"
+			],
+			"does": "alone",
+			"on": [
+				"m24"
+			]
+		},
+		{
+			"line": "switchport",
+			"modes": [
+				"port",
+				"range"
+			],
+			"does": "joined",
+			"on": [
+				"m24"
+			]
+		},
+		{
+			"line": "no shutdown",
+			"modes": [
+				"if",
+				"sub",
+				"svi",
+				"wan"
+			],
+			"does": "up",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24",
+				"k24"
+			]
+		},
+		{
+			"line": "no shutdown",
+			"modes": [
+				"port",
+				"range"
+			],
+			"does": "up",
+			"on": [
+				"m24"
+			]
+		},
+		{
+			"line": "router-id <ip>",
+			"modes": [
+				"router"
+			],
+			"does": "router_id",
+			"on": [
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "no router-id",
+			"modes": [
+				"router"
+			],
+			"does": "no_router_id",
+			"on": [
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "network <ip> <wild> area <area>",
+			"modes": [
+				"router"
+			],
+			"does": "network",
+			"on": [
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "no network <ip> <wild> area <area>",
+			"modes": [
+				"router"
+			],
+			"does": "no_network",
+			"on": [
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "passive-interface <if>",
+			"modes": [
+				"router"
+			],
+			"does": "quiet",
+			"on": [
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "no passive-interface <if>",
+			"modes": [
+				"router"
+			],
+			"does": "no_quiet",
+			"on": [
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "default-information originate",
+			"modes": [
+				"router"
+			],
+			"does": "default_own",
+			"on": [
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "default-information originate always",
+			"modes": [
+				"router"
+			],
+			"does": "default_always",
+			"on": [
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "no default-information originate",
+			"modes": [
+				"router"
+			],
+			"does": "no_default",
+			"on": [
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "network <ip> <mask>",
+			"modes": [
+				"dhcp"
+			],
+			"does": "pool_network",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "default-router <ip>",
+			"modes": [
+				"dhcp"
+			],
+			"does": "pool_router",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "no default-router",
+			"modes": [
+				"dhcp"
+			],
+			"does": "no_pool_router",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "dns-server <ip>",
+			"modes": [
+				"dhcp"
+			],
+			"does": "pool_dns",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "no dns-server",
+			"modes": [
+				"dhcp"
+			],
+			"does": "no_pool_dns",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "access-list <acl> permit <rule>",
+			"modes": [
+				"config"
+			],
+			"does": "acl_permit",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "permit <std>",
+			"modes": [
+				"acl"
+			],
+			"does": "permit",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "no permit <std>",
+			"modes": [
+				"acl"
+			],
+			"does": "no_permit",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "<seq> permit <std>",
+			"modes": [
+				"acl"
+			],
+			"does": "permit",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "permit <ext>",
+			"modes": [
+				"eacl"
+			],
+			"does": "permit",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "no permit <ext>",
+			"modes": [
+				"eacl"
+			],
+			"does": "no_permit",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "<seq> permit <ext>",
+			"modes": [
+				"eacl"
+			],
+			"does": "permit",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "access-list <acl> deny <rule>",
+			"modes": [
+				"config"
+			],
+			"does": "acl_deny",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "deny <std>",
+			"modes": [
+				"acl"
+			],
+			"does": "deny",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "no deny <std>",
+			"modes": [
+				"acl"
+			],
+			"does": "no_deny",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "<seq> deny <std>",
+			"modes": [
+				"acl"
+			],
+			"does": "deny",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "deny <ext>",
+			"modes": [
+				"eacl"
+			],
+			"does": "deny",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "no deny <ext>",
+			"modes": [
+				"eacl"
+			],
+			"does": "no_deny",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "<seq> deny <ext>",
+			"modes": [
+				"eacl"
+			],
+			"does": "deny",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "no <seq>",
+			"modes": [
+				"acl",
+				"eacl"
+			],
+			"does": "no_seq",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "no access-list <acl>",
+			"modes": [
+				"config"
+			],
+			"does": "no_acl",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "ip access-list standard <aclname>",
+			"modes": [
+				"config"
+			],
+			"does": "acl_std",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "no ip access-list standard <aclname>",
+			"modes": [
+				"config"
+			],
+			"does": "no_acl_std",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "ip access-list extended <aclname>",
+			"modes": [
+				"config"
+			],
+			"does": "acl_ext",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "no ip access-list extended <aclname>",
+			"modes": [
+				"config"
+			],
+			"does": "no_acl_ext",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "ip access-group <aclname> in",
+			"modes": [
+				"if",
+				"sub",
+				"svi",
+				"wan"
+			],
+			"does": "group_in",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "ip access-group <aclname> in",
+			"modes": [
+				"port"
+			],
+			"does": "group_in",
+			"on": [
+				"m24"
+			]
+		},
+		{
+			"line": "no ip access-group <aclname> in",
+			"modes": [
+				"if",
+				"sub",
+				"svi",
+				"wan"
+			],
+			"does": "no_group_in",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "no ip access-group <aclname> in",
+			"modes": [
+				"port"
+			],
+			"does": "no_group_in",
+			"on": [
+				"m24"
+			]
+		},
+		{
+			"line": "ip access-group <aclname> out",
+			"modes": [
+				"if",
+				"sub",
+				"svi",
+				"wan"
+			],
+			"does": "group_out",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "ip access-group <aclname> out",
+			"modes": [
+				"port"
+			],
+			"does": "group_out",
+			"on": [
+				"m24"
+			]
+		},
+		{
+			"line": "no ip access-group <aclname> out",
+			"modes": [
+				"if",
+				"sub",
+				"svi",
+				"wan"
+			],
+			"does": "no_group_out",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "no ip access-group <aclname> out",
+			"modes": [
+				"port"
+			],
+			"does": "no_group_out",
+			"on": [
+				"m24"
+			]
+		},
+		{
+			"line": "show access-lists",
+			"modes": [
+				"user",
+				"admin",
+				"do"
+			],
+			"does": "show_lists",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "show access-lists <aclname>",
+			"modes": [
+				"user",
+				"admin",
+				"do"
+			],
+			"does": "show_lists",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "show ip access-lists",
+			"modes": [
+				"user",
+				"admin",
+				"do"
+			],
+			"does": "show_lists",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "show ip access-lists <aclname>",
+			"modes": [
+				"user",
+				"admin",
+				"do"
+			],
+			"does": "show_lists",
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			]
+		},
+		{
+			"line": "ip nat inside source list <aclname> interface <if> overload",
+			"modes": [
+				"config"
+			],
+			"does": "nat_list",
+			"on": [
+				"r5",
+				"r8"
+			]
+		},
+		{
+			"line": "ip nat inside source static tcp <ip> <inport> interface <if> <outport>",
+			"modes": [
+				"config"
+			],
+			"does": "static_tcp",
+			"on": [
+				"r5",
+				"r8"
+			]
+		},
+		{
+			"line": "ip nat inside source static tcp <ip> <inport> <outip> <outport>",
+			"modes": [
+				"config"
+			],
+			"does": "static_tcp",
+			"on": [
+				"r5",
+				"r8"
+			]
+		},
+		{
+			"line": "ip nat inside source static udp <ip> <inport> interface <if> <outport>",
+			"modes": [
+				"config"
+			],
+			"does": "static_udp",
+			"on": [
+				"r5",
+				"r8"
+			]
+		},
+		{
+			"line": "ip nat inside source static udp <ip> <inport> <outip> <outport>",
+			"modes": [
+				"config"
+			],
+			"does": "static_udp",
+			"on": [
+				"r5",
+				"r8"
+			]
+		},
+		{
+			"line": "ip nat inside",
+			"modes": [
+				"if",
+				"sub",
+				"svi",
+				"wan"
+			],
+			"does": "nat_inside",
+			"on": [
+				"r5",
+				"r8"
+			]
+		},
+		{
+			"line": "ip nat outside",
+			"modes": [
+				"if",
+				"sub",
+				"svi",
+				"wan"
+			],
+			"does": "nat_outside",
+			"on": [
+				"r5",
+				"r8"
+			]
+		},
+		{
+			"line": "no ip nat inside source list <aclname> interface <if> overload",
+			"modes": [
+				"config"
+			],
+			"does": "no_nat_list",
+			"on": [
+				"r5",
+				"r8"
+			]
+		},
+		{
+			"line": "no ip nat inside source static tcp <ip> <inport> interface <if> <outport>",
+			"modes": [
+				"config"
+			],
+			"does": "no_static_tcp",
+			"on": [
+				"r5",
+				"r8"
+			]
+		},
+		{
+			"line": "no ip nat inside source static tcp <ip> <inport> <outip> <outport>",
+			"modes": [
+				"config"
+			],
+			"does": "no_static_tcp",
+			"on": [
+				"r5",
+				"r8"
+			]
+		},
+		{
+			"line": "no ip nat inside source static udp <ip> <inport> interface <if> <outport>",
+			"modes": [
+				"config"
+			],
+			"does": "no_static_udp",
+			"on": [
+				"r5",
+				"r8"
+			]
+		},
+		{
+			"line": "no ip nat inside source static udp <ip> <inport> <outip> <outport>",
+			"modes": [
+				"config"
+			],
+			"does": "no_static_udp",
+			"on": [
+				"r5",
+				"r8"
+			]
+		},
+		{
+			"line": "no ip nat inside",
+			"modes": [
+				"if",
+				"sub",
+				"svi",
+				"wan"
+			],
+			"does": "no_nat_inside",
+			"on": [
+				"r5",
+				"r8"
+			]
+		},
+		{
+			"line": "no ip nat outside",
+			"modes": [
+				"if",
+				"sub",
+				"svi",
+				"wan"
+			],
+			"does": "no_nat_outside",
+			"on": [
+				"r5",
+				"r8"
+			]
+		},
+		{
+			"line": "show spanning-tree",
+			"modes": [
+				"user",
+				"admin",
+				"do"
+			],
+			"does": "show_trees",
+			"on": [
+				"k24",
+				"m24"
+			]
+		},
+		{
+			"line": "spanning-tree vlan <vlan> priority <first>",
+			"modes": [
+				"config"
+			],
+			"does": "tree_first",
+			"on": [
+				"k24",
+				"m24"
+			]
+		},
+		{
+			"line": "no spanning-tree vlan <vlan> priority",
+			"modes": [
+				"config"
+			],
+			"does": "no_tree_first",
+			"on": [
+				"k24",
+				"m24"
+			]
+		},
+		{
+			"line": "spanning-tree vlan <vlan> root primary",
+			"modes": [
+				"config"
+			],
+			"does": "tree_primary",
+			"on": [
+				"k24",
+				"m24"
+			]
+		},
+		{
+			"line": "spanning-tree vlan <vlan> root secondary",
+			"modes": [
+				"config"
+			],
+			"does": "tree_secondary",
+			"on": [
+				"k24",
+				"m24"
+			]
+		},
+		{
+			"line": "channel-group <group> mode active",
+			"modes": [
+				"port",
+				"range"
+			],
+			"does": "group_active",
+			"on": [
+				"k24",
+				"m24"
+			]
+		},
+		{
+			"line": "channel-group <group> mode passive",
+			"modes": [
+				"port",
+				"range"
+			],
+			"does": "group_passive",
+			"on": [
+				"k24",
+				"m24"
+			]
+		},
+		{
+			"line": "no channel-group",
+			"modes": [
+				"port",
+				"range"
+			],
+			"does": "no_group",
+			"on": [
+				"k24",
+				"m24"
+			]
+		},
+		{
+			"line": "show etherchannel summary",
+			"modes": [
+				"user",
+				"admin",
+				"do"
+			],
+			"does": "show_groups",
+			"on": [
+				"k24",
+				"m24"
+			]
+		},
+		{
+			"line": "no shutdown",
+			"modes": [
+				"group"
+			],
+			"does": "up",
+			"on": [
+				"m24"
+			]
+		}
+	],
+	"words": {
+		"show running-config interface <if>": "{interfaces}",
+		"show ip": "addresses, and the ways it knows",
+		"show ip interface": "the ports with an address",
+		"show ip interface brief": "one line for each: its address, and whether there is a light",
+		"show ip route": "which networks it knows the way to, and how it came to know",
+		"show ip ospf": "the routers it talks to",
+		"show ip ospf neighbor": "one line for each neighbour",
+		"show ip dhcp": "the addresses it has lent out",
+		"show ip dhcp binding": "who has which",
+		"ping": "asks an address for an answer, five times",
+		"ping <ip>": "whom to ask",
+		"traceroute": "shows each router on the way to an address",
+		"traceroute <ip>": "where to",
+		"interface <if>": "{interfaces}",
+		"no interface": "takes away what was made with interface",
+		"no interface <if>": "{interfaces}",
+		"ip": "addresses, and the ways to other networks",
+		"ip default-gateway": "the router that the switch itself uses",
+		"ip default-gateway <ip>": "its address",
+		"no ip": "takes away something about addresses",
+		"no ip default-gateway": "the router that the switch itself uses",
+		"ip routing": "passes things on from one VLAN to another. This one always does",
+		"ip route": "tells it the way to a network",
+		"ip route <to>": "the number of the network. 0.0.0.0 is everything else",
+		"ip route <to> <mask>": "its mask. 0.0.0.0 for everything else",
+		"ip route <to> <mask> <via>": "the next router on the way",
+		"ip route <to> <mask> <via> <number>": "what the way counts as, 1 to 255. The lowest one is used",
+		"no ip route": "takes a way back",
+		"no ip route <to>": "the number of the network",
+		"no ip route <to> <mask>": "its mask",
+		"no ip route <to> <mask> <via>": "the next router, when there are several ways",
+		"ip dhcp": "the addresses it gives to those who ask",
+		"ip dhcp pool": "makes a range, or goes to one that is there",
+		"ip dhcp pool <word>": "a name for it",
+		"ip dhcp excluded-address": "addresses it never gives",
+		"ip dhcp excluded-address <ip>": "the first one, or the only one",
+		"ip dhcp excluded-address <ip> <to>": "the last one",
+		"no ip dhcp": "the addresses it gives to those who ask",
+		"no ip dhcp pool": "takes a range away",
+		"no ip dhcp pool <word>": "its name",
+		"no ip dhcp excluded-address": "lets it give these again",
+		"no ip dhcp excluded-address <ip>": "the first one, or the only one",
+		"no ip dhcp excluded-address <ip> <to>": "the last one",
+		"router": "tells other routers of its networks, and hears of theirs",
+		"router ospf": "with OSPF",
+		"router ospf <number>": "a number for this router's own use. The others need not have the same",
+		"no router": "stops telling other routers",
+		"no router ospf": "with OSPF",
+		"no router ospf <number>": "the number it was started with",
+		"ip address": "its address",
+		"ip address <ip>": "the address",
+		"ip address <ip> <mask>": "its mask, such as 255.255.255.0",
+		"ip address dhcp": "asks the provider for one",
+		"no ip address": "takes its address away",
+		"encapsulation": "which tag this network has",
+		"encapsulation dot1Q": "tags as in 802.1Q",
+		"encapsulation dot1Q <vlan>": "the number of the VLAN",
+		"ip helper-address": "passes questions for an address on to a server",
+		"ip helper-address <ip>": "the server's address",
+		"no ip helper-address": "stops passing them on",
+		"ip ospf": "how OSPF uses this port",
+		"ip ospf cost": "what it costs to send out here",
+		"ip ospf cost <number>": "1 if nobody has said otherwise",
+		"ip ospf hello-interval": "how often it says hello here",
+		"ip ospf hello-interval <number>": "seconds. 10 if nobody has said otherwise",
+		"ip ospf dead-interval": "how long it waits before a silent neighbour is gone",
+		"ip ospf dead-interval <number>": "seconds. Four times the other one if nobody has said otherwise",
+		"no ip ospf": "as it is from the start again",
+		"no ip ospf cost": "the cost",
+		"no ip ospf hello-interval": "how often it says hello",
+		"no ip ospf dead-interval": "how long it waits",
+		"port|no switchport": "takes the port out of the VLANs, so that it can have an address of its own",
+		"range|no switchport": "takes the ports out of the VLANs",
+		"if|no shutdown": "turns the port on. It is on from the start here",
+		"sub|no shutdown": "turns it on. It is on from the start here",
+		"svi|no shutdown": "turns it on. It is on from the start here",
+		"wan|no shutdown": "turns the port on. It is on from the start here",
+		"router-id": "the name it goes by among the others, written like an address",
+		"router-id <ip>": "such as 1.1.1.1. No two may have the same",
+		"no router-id": "goes by its highest address again",
+		"router|network": "says which of its networks OSPF is for",
+		"router|network <ip>": "the number of the network",
+		"router|network <ip> <wild>": "the mask turned round: 0.0.0.255 for 255.255.255.0",
+		"router|network <ip> <wild> area": "which area it is in",
+		"router|network <ip> <wild> area <area>": "0 when there is only one",
+		"router|no network": "takes such a line away",
+		"router|no network <ip>": "the number of the network",
+		"router|no network <ip> <wild>": "the mask turned round",
+		"router|no network <ip> <wild> area": "which area it was in",
+		"router|no network <ip> <wild> area <area>": "its number",
+		"passive-interface": "tells the others of this network, and says no hello there",
+		"passive-interface <if>": "{interfaces}",
+		"no passive-interface": "says hello there again",
+		"no passive-interface <if>": "{interfaces}",
+		"default-information": "what it says of everything else, such as the internet",
+		"default-information originate": "tells the others that it leads there, while it knows a way itself",
+		"default-information originate always": "also when it knows none",
+		"no default-information": "what it says of everything else",
+		"no default-information originate": "says nothing of it",
+		"dhcp|network": "which network the addresses are for",
+		"dhcp|network <ip>": "the number of the network",
+		"dhcp|network <ip> <mask>": "its mask",
+		"default-router": "the gateway that is given with an address",
+		"default-router <ip>": "the address of the router there",
+		"no default-router": "gives none",
+		"dns-server": "the name server that is given with an address",
+		"dns-server <ip>": "its address",
+		"no dns-server": "gives none",
+		"access-list <acl> permit": "lets through what fits",
+		"access-list <acl> permit <rule>": "what the line is about",
+		"acl|permit": "lets through what fits",
+		"acl|permit <std>": "what the line is about",
+		"acl|no permit": "takes such a line away",
+		"acl|no permit <std>": "what it is about",
+		"acl|<seq> permit": "lets through what fits",
+		"acl|<seq> permit <std>": "what the line is about",
+		"eacl|permit": "lets through what fits",
+		"eacl|permit <ext>": "what the line is about",
+		"eacl|no permit": "takes such a line away",
+		"eacl|no permit <ext>": "what it is about",
+		"eacl|<seq> permit": "lets through what fits",
+		"eacl|<seq> permit <ext>": "what the line is about",
+		"access-list <acl> deny": "stops what fits",
+		"access-list <acl> deny <rule>": "what the line is about",
+		"acl|deny": "stops what fits",
+		"acl|deny <std>": "what the line is about",
+		"acl|no deny": "takes such a line away",
+		"acl|no deny <std>": "what it is about",
+		"acl|<seq> deny": "stops what fits",
+		"acl|<seq> deny <std>": "what the line is about",
+		"eacl|deny": "stops what fits",
+		"eacl|deny <ext>": "what the line is about",
+		"eacl|no deny": "takes such a line away",
+		"eacl|no deny <ext>": "what it is about",
+		"eacl|<seq> deny": "stops what fits",
+		"eacl|<seq> deny <ext>": "what the line is about",
+		"<seq>": "the number of the line. The lowest one is read first",
+		"no <seq>": "the number of the line that goes",
+		"access-list": "writes a line in a list of what may get through",
+		"access-list <acl>": "1 to 99 look at who sends, 100 to 199 at more",
+		"no access-list": "takes a whole list away",
+		"no access-list <acl>": "its number",
+		"ip access-list": "goes to a list, so that you can write in it",
+		"no ip access-list": "takes a whole list away",
+		"ip access-list standard": "one that looks at who sends",
+		"no ip access-list standard": "one that looks at who sends",
+		"ip access-list standard <aclname>": "its name, or its number",
+		"no ip access-list standard <aclname>": "its name, or its number",
+		"ip access-list extended": "one that looks at who sends, to whom, and what it is",
+		"no ip access-list extended": "one that looks at who sends, to whom, and what it is",
+		"ip access-list extended <aclname>": "its name, or its number",
+		"no ip access-list extended <aclname>": "its name, or its number",
+		"ip access-group": "puts an access list here",
+		"ip access-group <aclname>": "which list",
+		"ip access-group <aclname> in": "for what comes in here from the network",
+		"ip access-group <aclname> out": "for what goes out here to the network",
+		"no ip access-group": "takes it away from here",
+		"no ip access-group <aclname>": "which list",
+		"no ip access-group <aclname> in": "for what comes in here from the network",
+		"no ip access-group <aclname> out": "for what goes out here to the network",
+		"show access-lists": "the lists of what may get through",
+		"show access-lists <aclname>": "only this one",
+		"show ip access-lists": "the lists of what may get through",
+		"show ip access-lists <aclname>": "only this one",
+		"ip nat": "changes addresses on the way out to the internet",
+		"config|ip nat inside": "the addresses of those inside",
+		"ip nat inside source": "the address of who sends",
+		"ip nat inside source list": "for those that an access list lets through",
+		"ip nat inside source list <aclname>": "which list",
+		"ip nat inside source list <aclname> interface": "to the address of a port",
+		"ip nat inside source list <aclname> interface <if>": "the port to the internet, GigabitEthernet0/0",
+		"ip nat inside source list <aclname> interface <if> overload": "all of them share it",
+		"ip nat inside source static": "lets somebody outside in to one computer, on one port",
+		"ip nat inside source static tcp": "a port of TCP",
+		"ip nat inside source static tcp <ip>": "the address of the computer inside",
+		"ip nat inside source static tcp <ip> <inport>": "the port it answers on",
+		"ip nat inside source static tcp <ip> <inport> interface": "on the address of a port",
+		"ip nat inside source static tcp <ip> <inport> interface <if>": "the port to the internet, GigabitEthernet0/0",
+		"ip nat inside source static tcp <ip> <inport> interface <if> <outport>": "the port they ask for outside",
+		"ip nat inside source static tcp <ip> <inport> <outip>": "the public address they ask for",
+		"ip nat inside source static tcp <ip> <inport> <outip> <outport>": "the port they ask for outside",
+		"ip nat inside source static udp": "a port of UDP",
+		"ip nat inside source static udp <ip>": "the address of the computer inside",
+		"ip nat inside source static udp <ip> <inport>": "the port it answers on",
+		"ip nat inside source static udp <ip> <inport> interface": "on the address of a port",
+		"ip nat inside source static udp <ip> <inport> interface <if>": "the port to the internet, GigabitEthernet0/0",
+		"ip nat inside source static udp <ip> <inport> interface <if> <outport>": "the port they ask for outside",
+		"ip nat inside source static udp <ip> <inport> <outip>": "the public address they ask for",
+		"ip nat inside source static udp <ip> <inport> <outip> <outport>": "the port they ask for outside",
+		"if|ip nat inside": "says that this side is inside",
+		"if|ip nat outside": "says that this side is the internet",
+		"sub|ip nat inside": "says that this side is inside",
+		"sub|ip nat outside": "says that this side is the internet",
+		"svi|ip nat inside": "says that this side is inside",
+		"svi|ip nat outside": "says that this side is the internet",
+		"wan|ip nat inside": "says that this side is inside",
+		"wan|ip nat outside": "says that this side is the internet",
+		"no ip nat": "stops changing addresses",
+		"config|no ip nat inside": "the addresses of those inside",
+		"no ip nat inside source": "the address of who sends",
+		"no ip nat inside source list": "for those that an access list lets through",
+		"no ip nat inside source list <aclname>": "which list",
+		"no ip nat inside source list <aclname> interface": "to the address of a port",
+		"no ip nat inside source list <aclname> interface <if>": "the port to the internet, GigabitEthernet0/0",
+		"no ip nat inside source list <aclname> interface <if> overload": "all of them share it",
+		"no ip nat inside source static": "lets somebody outside in to one computer, on one port",
+		"no ip nat inside source static tcp": "a port of TCP",
+		"no ip nat inside source static tcp <ip>": "the address of the computer inside",
+		"no ip nat inside source static tcp <ip> <inport>": "the port it answers on",
+		"no ip nat inside source static tcp <ip> <inport> interface": "on the address of a port",
+		"no ip nat inside source static tcp <ip> <inport> interface <if>": "the port to the internet, GigabitEthernet0/0",
+		"no ip nat inside source static tcp <ip> <inport> interface <if> <outport>": "the port they ask for outside",
+		"no ip nat inside source static tcp <ip> <inport> <outip>": "the public address they ask for",
+		"no ip nat inside source static tcp <ip> <inport> <outip> <outport>": "the port they ask for outside",
+		"no ip nat inside source static udp": "a port of UDP",
+		"no ip nat inside source static udp <ip>": "the address of the computer inside",
+		"no ip nat inside source static udp <ip> <inport>": "the port it answers on",
+		"no ip nat inside source static udp <ip> <inport> interface": "on the address of a port",
+		"no ip nat inside source static udp <ip> <inport> interface <if>": "the port to the internet, GigabitEthernet0/0",
+		"no ip nat inside source static udp <ip> <inport> interface <if> <outport>": "the port they ask for outside",
+		"no ip nat inside source static udp <ip> <inport> <outip>": "the public address they ask for",
+		"no ip nat inside source static udp <ip> <inport> <outip> <outport>": "the port they ask for outside",
+		"if|no ip nat inside": "says that this side is inside",
+		"if|no ip nat outside": "says that this side is the internet",
+		"sub|no ip nat inside": "says that this side is inside",
+		"sub|no ip nat outside": "says that this side is the internet",
+		"svi|no ip nat inside": "says that this side is inside",
+		"svi|no ip nat outside": "says that this side is the internet",
+		"wan|no ip nat inside": "says that this side is inside",
+		"wan|no ip nat outside": "says that this side is the internet",
+		"show spanning-tree": "who is the root in each VLAN, and which ports are shut to break a ring of cables",
+		"spanning-tree vlan <vlan> priority": "its number when the switches choose the root. The lowest one is chosen",
+		"spanning-tree vlan <vlan> priority <first>": "in steps of 4096. 32768 if nobody has said otherwise",
+		"spanning-tree vlan <vlan> root": "takes a number that is low enough by itself",
+		"spanning-tree vlan <vlan> root primary": "to become the root",
+		"spanning-tree vlan <vlan> root secondary": "to become it if the root is lost",
+		"no spanning-tree vlan <vlan> priority": "has 32768 again, as from the start",
+		"channel-group": "puts the port in a group. Cables between two groups count as one",
+		"channel-group <group>": "the number of the group. It only counts inside this switch",
+		"channel-group <group> mode": "who speaks first",
+		"channel-group <group> mode active": "asks the other end for it",
+		"channel-group <group> mode passive": "only answers when the other end asks",
+		"no channel-group": "takes it out of its group",
+		"show etherchannel": "ports that count as one",
+		"show etherchannel summary": "one line for each group, and what has become of each port in it",
+		"group|no shutdown": "turns the ports on. They are on from the start here"
+	},
+	"words_router": {
+		"user|exit": "leaves the router",
+		"admin|exit": "leaves the router",
+		"end": "goes all the way back, to where you look and try things out",
+		"configure": "changes how the router is set",
+		"show": "shows how the router is set, and what it knows",
+		"show startup-config": "the settings it starts with. They are the same: it keeps every change",
+		"copy running-config startup-config": "it keeps every change by itself, so there is nothing to save",
+		"write": "saves the settings. It keeps every change by itself",
+		"hostname": "gives the router a name",
+		"interface": "goes to a port, so that you can change it",
+		"no": "takes something away",
+		"do": "looks without leaving this. Try do ?",
+		"show running-config interface": "those of one port",
+		"show version": "which model it is"
+	},
+	"words_m24": {
+		"admin|exit": "leaves the switch",
+		"show startup-config": "the settings it starts with. They are the same: it keeps every change",
+		"copy running-config startup-config": "it keeps every change by itself, so there is nothing to save",
+		"write": "saves the settings. It keeps every change by itself",
+		"interface": "goes to a port, or to the address in a VLAN",
+		"switchport": "puts the port back in the VLANs, or says what it carries there"
+	},
+	"words_k24": {
+		"interface": "goes to a port, or to the address in a VLAN"
+	},
+	"gone": [
+		"show spanning-tree",
+		"spanning-tree vlan <vlan> priority",
+		"spanning-tree vlan <vlan> root",
+		"no spanning-tree vlan <vlan> priority",
+		"channel-group",
+		"interface vlan",
+		"ip",
+		"show ip",
+		"ip dhcp",
+		"no ip",
+		"interface GigabitEthernet",
+		"router",
+		"no router",
+		"no interface",
+		"no switchport",
+		"ping",
+		"traceroute",
+		"telnet",
+		"ssh"
+	],
+	"lacks": [
+		{
+			"on": [
+				"k24"
+			],
+			"modes": [
+				"config"
+			],
+			"lines": [
+				"ip dhcp",
+				"ip route",
+				"ip routing",
+				"router",
+				"ip nat",
+				"access-list",
+				"ip access-list"
+			],
+			"instead": "It is no router."
+		},
+		{
+			"on": [
+				"k24"
+			],
+			"modes": [
+				"port",
+				"range"
+			],
+			"lines": [
+				"ip address",
+				"no switchport"
+			],
+			"instead": "Its address is in a VLAN: type interface vlan 1."
+		},
+		{
+			"on": [
+				"k24"
+			],
+			"modes": [
+				"user",
+				"admin",
+				"do"
+			],
+			"lines": [
+				"show ip route"
+			],
+			"instead": "It is no router."
+		},
+		{
+			"on": [
+				"k24"
+			],
+			"modes": [
+				"user",
+				"admin",
+				"do"
+			],
+			"lines": [
+				"ping",
+				"traceroute",
+				"telnet",
+				"ssh"
+			],
+			"instead": "Ask from a computer instead."
+		},
+		{
+			"on": [
+				"m24"
+			],
+			"modes": [
+				"range"
+			],
+			"lines": [
+				"ip address"
+			],
+			"instead": "Take one port at a time."
+		},
+		{
+			"on": [
+				"k24"
+			],
+			"modes": [
+				"user",
+				"admin",
+				"do"
+			],
+			"lines": [
+				"show ip"
+			],
+			"instead": "Type show ip interface brief."
+		},
+		{
+			"on": [
+				"k24"
+			],
+			"modes": [
+				"config"
+			],
+			"lines": [
+				"interface GigabitEthernet"
+			],
+			"instead": "Its ports are FastEthernet0/1 to FastEthernet0/{last}."
+		},
+		{
+			"on": [
+				"m24"
+			],
+			"modes": [
+				"config"
+			],
+			"lines": [
+				"interface FastEthernet"
+			],
+			"instead": "Its ports are GigabitEthernet0/1 to GigabitEthernet0/{last}."
+		},
+		{
+			"on": [
+				"r5",
+				"r8",
+				"r40"
+			],
+			"modes": [
+				"config"
+			],
+			"lines": [
+				"interface FastEthernet",
+				"interface Ethernet",
+				"interface Serial"
+			],
+			"instead": "Its ports are GigabitEthernet."
+		},
+		{
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			],
+			"modes": [
+				"config"
+			],
+			"lines": [
+				"interface Loopback",
+				"interface Tunnel"
+			]
+		},
+		{
+			"on": [
+				"r5",
+				"r8",
+				"r40"
+			],
+			"modes": [
+				"config"
+			],
+			"lines": [
+				"interface Port-channel"
+			],
+			"instead": "Cables count as one between two switches here."
+		},
+		{
+			"on": [
+				"k24",
+				"m24"
+			],
+			"modes": [
+				"port",
+				"range"
+			],
+			"lines": [
+				"channel-group <group> mode on",
+				"channel-group <group> mode auto",
+				"channel-group <group> mode desirable"
+			],
+			"instead": "It asks the other end with LACP: type active or passive."
+		},
+		{
+			"on": [
+				"k24",
+				"m24"
+			],
+			"modes": [
+				"port",
+				"range"
+			],
+			"lines": [
+				"channel-protocol",
+				"lacp"
+			]
+		},
+		{
+			"on": [
+				"k24",
+				"m24"
+			],
+			"modes": [
+				"config"
+			],
+			"lines": [
+				"port-channel",
+				"lacp"
+			]
+		},
+		{
+			"on": [
+				"k24",
+				"m24"
+			],
+			"modes": [
+				"group"
+			],
+			"lines": [
+				"ip address",
+				"no switchport"
+			],
+			"instead": "Its address is in a VLAN: type interface vlan 1."
+		},
+		{
+			"on": [
+				"m24"
+			],
+			"modes": [
+				"group"
+			],
+			"lines": [
+				"shutdown"
+			],
+			"instead": "On the drawing you pull the cables out instead."
+		},
+		{
+			"on": [
+				"k24",
+				"m24"
+			],
+			"modes": [
+				"user",
+				"admin",
+				"do"
+			],
+			"lines": [
+				"show etherchannel port-channel",
+				"show etherchannel detail",
+				"show etherchannel load-balance",
+				"show lacp",
+				"show spanning-tree summary",
+				"show spanning-tree root",
+				"show spanning-tree bridge",
+				"show spanning-tree active",
+				"show interfaces port-channel"
+			],
+			"instead": "Type show etherchannel summary, or show spanning-tree."
+		},
+		{
+			"on": [
+				"r40"
+			],
+			"modes": [
+				"config"
+			],
+			"lines": [
+				"interface vlan",
+				"vlan"
+			],
+			"instead": "A network with a tag is made with interface GigabitEthernet0/1.10."
+		},
+		{
+			"on": [
+				"r5",
+				"r8"
+			],
+			"modes": [
+				"config"
+			],
+			"lines": [
+				"vlan"
+			],
+			"instead": "A network with a tag is made with interface GigabitEthernet0/1.10."
+		},
+		{
+			"on": [
+				"r5"
+			],
+			"modes": [
+				"config"
+			],
+			"lines": [
+				"router"
+			],
+			"instead": "It has one network, and no OSPF to tell others of it."
+		},
+		{
+			"on": [
+				"r8",
+				"r40",
+				"m24"
+			],
+			"modes": [
+				"config"
+			],
+			"lines": [
+				"router rip",
+				"router eigrp",
+				"router bgp",
+				"router isis"
+			],
+			"instead": "Of these it knows only OSPF."
+		},
+		{
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			],
+			"modes": [
+				"config"
+			],
+			"lines": [
+				"ip default-gateway"
+			],
+			"instead": "Type ip route 0.0.0.0 0.0.0.0 and the address of the next router."
+		},
+		{
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			],
+			"modes": [
+				"config"
+			],
+			"lines": [
+				"enable secret",
+				"enable password",
+				"line",
+				"username",
+				"service",
+				"banner",
+				"ip domain-lookup",
+				"no ip domain-lookup",
+				"ip domain-name",
+				"ip ssh",
+				"crypto",
+				"aaa",
+				"logging",
+				"ntp",
+				"snmp-server",
+				"cdp",
+				"clock",
+				"no service",
+				"no logging",
+				"no cdp",
+				"no hostname"
+			],
+			"instead": "Nobody else can log in to it here."
+		},
+		{
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			],
+			"modes": [
+				"config"
+			],
+			"lines": [
+				"ipv6",
+				"ip name-server",
+				"ip classless",
+				"ip subnet-zero",
+				"ip prefix-list",
+				"route-map",
+				"ip http",
+				"no ip routing",
+				"track",
+				"redundancy",
+				"no ip http"
+			]
+		},
+		{
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			],
+			"modes": [
+				"if",
+				"sub",
+				"svi",
+				"wan",
+				"port"
+			],
+			"lines": [
+				"shutdown"
+			],
+			"instead": "On the drawing you pull the cable out instead."
+		},
+		{
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			],
+			"modes": [
+				"range"
+			],
+			"lines": [
+				"shutdown"
+			],
+			"instead": "On the drawing you pull the cables out instead."
+		},
+		{
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			],
+			"modes": [
+				"if",
+				"sub",
+				"svi",
+				"wan",
+				"port",
+				"range"
+			],
+			"lines": [
+				"description",
+				"speed",
+				"duplex",
+				"mtu",
+				"bandwidth",
+				"clock",
+				"negotiation",
+				"media-type",
+				"delay",
+				"standby",
+				"vrrp",
+				"ipv6",
+				"ip mtu",
+				"ip proxy-arp",
+				"ip redirects",
+				"ip tcp",
+				"ip unnumbered",
+				"ip policy",
+				"ip ospf priority",
+				"ip ospf network",
+				"ip ospf authentication",
+				"ip ospf message-digest-key",
+				"ip ospf <number>",
+				"service-policy",
+				"no description",
+				"no speed",
+				"no duplex",
+				"no ip redirects",
+				"no ip proxy-arp"
+			]
+		},
+		{
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			],
+			"modes": [
+				"if",
+				"sub",
+				"svi"
+			],
+			"lines": [
+				"ip address dhcp"
+			],
+			"instead": "Here it only asks on the port to the internet."
+		},
+		{
+			"on": [
+				"r5",
+				"r8",
+				"r40"
+			],
+			"modes": [
+				"if",
+				"sub",
+				"wan"
+			],
+			"lines": [
+				"switchport",
+				"no switchport"
+			],
+			"instead": "Its ports are not in any VLAN."
+		},
+		{
+			"on": [
+				"r8",
+				"r40"
+			],
+			"modes": [
+				"if"
+			],
+			"lines": [
+				"encapsulation"
+			],
+			"instead": "Type interface and a number after the dot first, such as GigabitEthernet0/1.10."
+		},
+		{
+			"on": [
+				"m24"
+			],
+			"modes": [
+				"port",
+				"range"
+			],
+			"lines": [
+				"ip address dhcp"
+			],
+			"instead": "Give the address."
+		},
+		{
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			],
+			"modes": [
+				"router"
+			],
+			"lines": [
+				"area",
+				"redistribute",
+				"auto-cost",
+				"maximum-paths",
+				"distance",
+				"timers",
+				"log-adjacency-changes",
+				"neighbor",
+				"summary-address",
+				"passive-interface default",
+				"no passive-interface default",
+				"no auto-summary",
+				"version",
+				"max-metric"
+			]
+		},
+		{
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			],
+			"modes": [
+				"acl",
+				"eacl"
+			],
+			"lines": [
+				"remark",
+				"evaluate"
+			]
+		},
+		{
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			],
+			"modes": [
+				"config"
+			],
+			"lines": [
+				"access-list <number> remark",
+				"ip access-list resequence",
+				"ip access-list logging"
+			]
+		},
+		{
+			"on": [
+				"r40",
+				"m24"
+			],
+			"modes": [
+				"config",
+				"if",
+				"sub",
+				"svi",
+				"port"
+			],
+			"lines": [
+				"ip nat",
+				"no ip nat"
+			],
+			"instead": "It has no address translation. An R5 or an R8 has."
+		},
+		{
+			"on": [
+				"r5",
+				"r8"
+			],
+			"modes": [
+				"config"
+			],
+			"lines": [
+				"ip nat pool",
+				"ip nat outside source",
+				"ip nat inside source route-map",
+				"ip nat translation",
+				"ip nat inside destination"
+			],
+			"instead": "It has one address to change them to: the one on its port to the internet."
+		},
+		{
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			],
+			"modes": [
+				"user",
+				"admin",
+				"do"
+			],
+			"lines": [
+				"show ip nat",
+				"clear ip nat"
+			],
+			"instead": "It keeps no list of them here. Follow a ping on the drawing instead, and you see each address change."
+		},
+		{
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			],
+			"modes": [
+				"dhcp"
+			],
+			"lines": [
+				"lease",
+				"domain-name",
+				"option",
+				"host",
+				"hardware-address",
+				"client-identifier",
+				"netbios-name-server",
+				"import"
+			]
+		},
+		{
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			],
+			"modes": [
+				"user",
+				"admin",
+				"do"
+			],
+			"lines": [
+				"show interfaces",
+				"show ip interface"
+			],
+			"instead": "Type show ip interface brief."
+		},
+		{
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			],
+			"modes": [
+				"user",
+				"admin",
+				"do"
+			],
+			"lines": [
+				"show ip protocols",
+				"show ip ospf interface",
+				"show ip ospf database",
+				"show ip ospf border-routers",
+				"show ip route ospf",
+				"show ip route static",
+				"show ip route connected",
+				"show ip arp",
+				"show arp",
+				"show ip dhcp pool",
+				"show ip dhcp conflict",
+				"show ip dhcp server",
+				"show cdp",
+				"show lldp",
+				"show clock",
+				"show logging",
+				"show history",
+				"show users",
+				"show flash",
+				"show inventory",
+				"show controllers",
+				"show mac",
+				"show protocols",
+				"telnet",
+				"ssh",
+				"debug",
+				"undebug",
+				"terminal"
+			]
+		},
+		{
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			],
+			"modes": [
+				"admin",
+				"do"
+			],
+			"lines": [
+				"reload"
+			],
+			"instead": "It keeps every change, so nothing would be different."
+		},
+		{
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			],
+			"modes": [
+				"admin",
+				"do"
+			],
+			"lines": [
+				"erase",
+				"delete",
+				"clear",
+				"write erase",
+				"write terminal",
+				"dir",
+				"setup",
+				"clock",
+				"copy startup-config",
+				"copy flash",
+				"copy tftp"
+			]
+		},
+		{
+			"on": [
+				"r5",
+				"r8",
+				"r40",
+				"m24"
+			],
+			"modes": [
+				"admin"
+			],
+			"lines": [
+				"logout",
+				"quit"
+			],
+			"instead": "Type exit."
+		}
+	],
+	"says": {
+		"keeps": "It keeps every change by itself. There is nothing to save.",
+		"is_up": "{name} is on already. Here it is so from the start.",
+		"tag_first": "% Type encapsulation dot1Q {tag} first.",
+		"tag_is_name": "% On this model the number after the dot is the tag. For tag {tag}, type interface {name}.",
+		"in_a_vlan": "% {name} is in a VLAN. Type no switchport first.",
+		"alone": "% {name} is not in any VLAN. Type switchport first.",
+		"moved": "It has one address. It was in VLAN {before}, and is in VLAN {now} now.",
+		"own_first": "% It has no address yet. Type interface vlan 1, and then ip address.",
+		"address_first": "% {name} has no address yet. Give it one first.",
+		"first_stays": "% {name} always has an address. Type the new one instead.",
+		"port_stays": "% {name} is a real port, and can't be taken away. Type interface {name}, and then no ip address.",
+		"no_such_route": "% There is no such route.",
+		"no_such_pool": "% There is no range with the name {name}.",
+		"no_such_spared": "% No such line is there.",
+		"no_such_network": "% OSPF has no such line.",
+		"one_ospf": "% It runs one OSPF at a time, with the number {number}. Type router ospf {number}.",
+		"ospf_not_on": "% OSPF is not running with that number.",
+		"routes_already": "It does already.",
+		"waits_for_network": "It counts when network has been typed as well.",
+		"nobody_lent": "No address is lent out.",
+		"no_neighbors": "No neighbour.",
+		"no_routes": "It knows no way anywhere yet.",
+		"codes": "Codes: L - its own address, C - connected, S - typed in, O - from OSPF\n       E2 - from outside OSPF, * - for everything else",
+		"gateway_is": "Gateway of last resort is {via} to network 0.0.0.0",
+		"gateway_none": "Gateway of last resort is not set",
+		"all_translated": "! The addresses of its networks are changed to the one on GigabitEthernet0/0 (NAT)",
+		"sending": "Sending 5, 100-byte ICMP Echos to {target}, timeout is 2 seconds:",
+		"rate_all": "Success rate is 100 percent (5/5)",
+		"rate_none": "Success rate is 0 percent (0/5)",
+		"ping_told": "{at} says that it can't get it any further.",
+		"round": "It goes round between routers, and never gets there.",
+		"unknown": "This sheet can't say what comes of it. {why}",
+		"tracing": "Tracing the route to {target}",
+		"trace_told": "{at} says that it can't get any further.",
+		"trace_silent": "Nobody further on answers.",
+		"group_empty": "No port is in group {group} yet. Go to a port and type channel-group {group} mode active.",
+		"no_group": "% There is no group {group}.",
+		"group_alone": "% {name} is not in any VLAN. Here only ports in a VLAN can count as one. Type switchport first.",
+		"groups_none": "No port is in a group.",
+		"group_flags": "Flags:  D - no light       P - one of the group\n        I - works alone    s - held back, its VLANs differ\n        S - Layer 2        U - in use",
+		"group_count": "Number of channel-groups in use: {count}",
+		"group_split": "The ports of group {group} do not all lead to the same group at the other end. Those that do count as one, each for itself.",
+		"tree_root": "The root is {root}.",
+		"tree_unsure": "This may be wrong. There is something without spanning tree between these switches, and it depends on the make whether it passes on what they tell each other.",
+		"tree_unsure_cost": "This may be wrong. This sheet doesn't know what more than two cables cost when they count as one, and here that decides which ports are shut.",
+		"tree_no_cost": "A - stands for a cost that this sheet doesn't know: that of more than two cables that count as one.",
+		"none_translated": "! Addresses go out as they are: address translation (NAT) is off",
+		"rule_untyped": "! There is a rule on its Firewall page that has no line here: {rule}",
+		"acl_lacks": "% This model has no {word} in its access lists.",
+		"acl_there": "That line is there already.",
+		"acl_mask": "{mask} is an ordinary mask. It is taken as you typed it, but here it is written the other way round: {right}.",
+		"acl_unknown": "There is no list {list} yet. Until there is, everything gets through.",
+		"acl_number": "% 1 to 99 are standard lists, and 100 to 199 are extended ones.",
+		"acl_kind": "% {list} is there already, as the other kind.",
+		"no_such_acl": "% There is no list {list}.",
+		"no_such_line": "% There is no such line in {list}.",
+		"not_there": "% {list} is not there.",
+		"nat_side": "% Only GigabitEthernet0/0 leads to the internet here.",
+		"nat_is_so": "It is so already. GigabitEthernet0/0 is always outside here, and the others are inside.",
+		"nat_stays": "% GigabitEthernet0/0 is always outside here, and the others are inside.",
+		"nat_not_ours": "% {ip} is no address of its own on the internet side.",
+		"no_lists": "There are no access lists.",
+		"ping_barred": "{at} says that it may not get through: an access list stops it.",
+		"trace_barred": "{at} says that it may not get any further: an access list stops it."
+	},
+	"rule_words": {
+		"any": "every address",
+		"host": "one address",
+		"<address>": "the address, or the number of the network",
+		"<wild>": "the mask turned round: 0.0.0.255 for 255.255.255.0",
+		"ip": "everything",
+		"tcp": "web pages, SSH, mail and most other things",
+		"udp": "questions for names and addresses, among other things",
+		"icmp": "ping, and what routers say when something is lost",
+		"ospf": "what routers with OSPF tell each other",
+		"eq": "one port",
+		"range": "all ports from one to another",
+		"established": "only what belongs to a connection that is there already",
+		"<port>": "the number of the port",
+		"domain": "names, 53",
+		"ftp": "file transfer, 21",
+		"ftp-data": "file transfer, 20",
+		"pop3": "mail to fetch, 110",
+		"smtp": "mail to send, 25",
+		"telnet": "typing to another box, 23",
+		"www": "web pages, 80",
+		"bootpc": "addresses, 68, on the computer that asks",
+		"bootps": "addresses, 67, on the one that gives",
+		"tftp": "simple file transfer, 69",
+		"echo": "a ping",
+		"echo-reply": "the answer to a ping",
+		"time-exceeded": "it was passed on too many times",
+		"unreachable": "somebody on the way can't get it any further"
+	},
+	"rule_holes": {
+		"<address>": "A.B.C.D",
+		"<wild>": "A.B.C.D",
+		"<port>": "<0-65535>"
+	}
+}

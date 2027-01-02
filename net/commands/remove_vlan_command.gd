@@ -1,6 +1,7 @@
 class_name RemoveVlanCommand
 extends NetCommand
-## Take a VLAN off a switch. Ports that were in it go back to VLAN 1.
+## Take a VLAN off a switch. On one with a page the ports that were in it go back to VLAN 1. On one that is typed to they stay where they are, and
+## nothing gets through them.
 
 var device_id: String = ""
 var id: int = 0
@@ -29,7 +30,7 @@ func validate(sim: NetworkSim) -> Dictionary:
 	if not bool(managed["ok"]):
 		return managed
 	if id == 1:
-		return refuse("VLAN_ONE", sim.error_text("VLAN_ONE_STAYS"), "id")
+		return refuse("VLAN_ONE", sim.error_text("VLAN_ONE_FIXED" if Console.is_typed(sim, sim.dev(device_id)) else "VLAN_ONE_STAYS"), "id")
 	if not sim.has_vlan(device_id, id):
 		return refuse("UNKNOWN_VLAN", sim.error_text("UNKNOWN_VLAN", {"vlan": id, "device": sim.device_name(device_id)}), "id")
 	return accept()

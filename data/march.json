@@ -1,0 +1,16 @@
+{
+	"date": {"year": 2009, "month": 3, "day": 2},
+	"practice": ["2009-03-02", "2009-03-20"],
+	"starts": "09:45",
+	"noon": "12:01",
+	"asks_at": {"alone": "11:20", "with": "10:50"},
+	"ready_at": {"alone": "14:40", "with": "13:10"},
+	"minutes": {"player": 60, "ours": 60, "zeb": 90, "office": 30, "answer": 15, "rest": 5},
+	"latest": "21:00",
+	"beep_every": 2,
+	"watch": 900,
+	"fitter": 2400,
+	"nights_most": 3,
+	"hours_less": {"form": 4, "with": 3},
+	"why_most": 60
+}

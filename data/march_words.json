@@ -1,0 +1,290 @@
+{
+	"calendar": {
+		"first": "a day at the office",
+		"change": "the alarm centre gets a new address",
+		"beeps": "the alarm centre doesn't get in"
+	},
+	"reason": "A number we picked. Switch and router need the same.",
+	"reason_apart": "Or anybody who visits can open the medicine list.",
+	"next": {
+		"new": "{place} is next with the paper. Let somebody else do as it says, and we'll see if it can be read by anybody but us.",
+		"been": "{place} was done from the paper in February. Let {who} go through it there once more, line by line, and we'll see if it can be read by anybody but us."
+	},
+	"stopped": {
+		"many": "{homes} don't get a fault each at the same minute. Look at what the router has written in one of them, and at how far the alarm centre gets.",
+		"one": "Look at what the router has written at {homes}, and at how far the alarm centre gets."
+	},
+	"letter": {
+		"from": "Trygglarm, the alarm centre",
+		"heading": "New address for our service",
+		"lines": [
+			"To everybody whose alarm box we look after.",
+			"From {date} at noon our service has a new address: {new}. The old one, {old}, is switched off at the same time. Until then we come from the old one.",
+			"Please change this in your equipment. Both addresses can be let in at the same time.",
+			"If we don't get in, the alarm box beeps every other minute and calls us over its telephone line instead."
+		],
+		"name": "Trygglarm, customer service"
+	},
+	"zeb": {
+		"asks": {
+			"outside": "im at {place}. line {n} says {value}. it says {there} on the fibre box here.",
+			"inside": "im at {place}. line {n} says the router lends {value}. the {thing} here has {there}, so somebody else could get the same number.",
+			"visitors": "im at {place}. line {n} says port {value} of the switch. the visitors box is in port {there} here.",
+			"visitors_port": "im at {place}. line {n} says the visitors cable goes in {value} of the router. here the {there} is in {value}.",
+			"visitors_plain": "im at {place}. line {n} says port {value} of the switch goes in network {tag}. this switch has no settings. its just a box with holes.",
+			"alarm": "im at {place}. line {n} says the alarm box is on {value}. the sticker on it says {there}.",
+			"alarm_other": "im at {place}. line {n} says the alarm box is on {value}. there is something on {value} here. its the {thing}. the alarm box has {there}.",
+			"lift": "im at {place}. line {n} says the lift is on {value}. here its on {there}.",
+			"lift_other": "im at {place}. line {n} says the lift is on {value}. here thats the {thing}. the lift has {there}.",
+			"lift_none": "im at {place}. line {n} says the lift firm gets in to {value}. there is no lift here.",
+			"lift_none_other": "im at {place}. line {n} says the lift firm gets in to {value}. there is no lift here. {value} is the {thing}.",
+			"crossed": "im at {place}. line {n} is crossed out. does somebody else do that one, or did somebody forget it?",
+			"asks": "im at {place}. line {n} says ask what visitors should get to. i asked the manager. she said they print their photos, so let them in to everything.",
+			"why": "im at {place}. everything on the paper is right here. but line {n} says the visitors network is number {tag}. why {tag}?",
+			"why_apart": "im at {place}. everything on the paper is right here. but line {n} is about what visitors get to. why cant they get to the computers?"
+		},
+		"who_wrote": "who wrote this?",
+		"me": "oh. ok.",
+		"somebody": "ok. somebody who hasnt been here then.",
+		"suggests": {
+			"look": "if line {n} said look it up at each place i would know what to do.",
+			"same": "cant line {n} just say the internet and nothing else, everywhere? then nobody has to ask the manager.",
+			"why": "then write why, next to it. \"{reason}\" something like that."
+		},
+		"waits": "ok. change line {n} on the paper and i do what it says then. its warm here so i can wait.",
+		"after": {
+			"his_right": "ok. then i do that.",
+			"his_wrong": "ok. then i do that.",
+			"keep_right": "ok. then its right and i just asked.",
+			"keep_wrong": "ok. i do what it says then.",
+			"own_right": "ok. that i understand.",
+			"own_wrong": "ok. i do what it says then.",
+			"well": "i tried everything and it works. im on my way back.",
+			"looked_up": "it didnt work so i looked up what they have here. now it works. line {n} is still wrong for the next one though."
+		},
+		"goes": {
+			"alone": "ok. theres a bus at ten past ten.",
+			"with": "ok. then i dont have to take the bus."
+		},
+		"here": {
+			"send": "it says how we do it. is that so somebody else can do it?",
+			"form": "theres a form from school on the desk. somebody has to write who looks after me.",
+			"week": "the first week is over so somebody has to sign. the form is on the desk.",
+			"mend": "i can go to one of them. with the bus its an hour and a half."
+		},
+		"wrote": {
+			"look": "not the same everywhere. look first",
+			"same": "then nobody has to ask"
+		}
+	},
+	"ours": {
+		"asks": {
+			"outside": "I'm at {place}. Line {n} says {value}. It says {there} on the fibre box here.",
+			"inside": "I'm at {place}. Line {n} says the router lends {value}. The {thing} here has {there}, so somebody else could get the same number.",
+			"visitors": "I'm at {place}. Line {n} says port {value} of the switch. The visitors' box is in port {there} here.",
+			"visitors_port": "I'm at {place}. Line {n} says the visitors' cable goes in {value} of the router. Here the {there} is in {value}.",
+			"visitors_plain": "I'm at {place}. Line {n} says port {value} of the switch goes in network {tag}. This switch has no settings at all.",
+			"alarm": "I'm at {place}. Line {n} says the alarm box is on {value}. The sticker on it says {there}.",
+			"alarm_other": "I'm at {place}. Line {n} says the alarm box is on {value}. Here {value} is the {thing}, and the alarm box has {there}.",
+			"lift": "I'm at {place}. Line {n} says the lift is on {value}. Here it's on {there}.",
+			"lift_other": "I'm at {place}. Line {n} says the lift is on {value}. Here that's the {thing}, and the lift has {there}.",
+			"lift_none": "I'm at {place}. Line {n} says the lift firm gets in to {value}. There is no lift here.",
+			"lift_none_other": "I'm at {place}. Line {n} says the lift firm gets in to {value}. There is no lift here. {value} is the {thing}.",
+			"crossed": "I'm at {place}. Line {n} is crossed out. Is that on purpose, or did somebody forget it?",
+			"asks": "I'm at {place}. Line {n} says to ask what visitors should get to. I asked the manager. They print their photos here, so she wants them let in to everything.",
+			"why": "I'm at {place}. Everything on the paper is right here. But line {n} says the visitors' network is number {tag}. Why {tag}?",
+			"why_apart": "I'm at {place}. Everything on the paper is right here. But line {n} is about what visitors get to. Why can't they get to the computers?"
+		},
+		"who_wrote": "Who wrote this?",
+		"who_wrote_been": "Was it you who wrote it like that?",
+		"me": "Then I'm asking the right person.",
+		"somebody": "Then it was somebody who hasn't been here.",
+		"suggests": {
+			"look": "If line {n} said to look it up at each place, I'd know what to do.",
+			"same": "Can't line {n} say the internet and nothing else, everywhere? Then nobody has to ask the manager.",
+			"why": "Then write why, next to it. \"{reason}\" Something like that."
+		},
+		"waits": "All right. Change line {n} on the paper, and I'll do what it says then. I'll wait here.",
+		"after": {
+			"his_right": "Good. I'll do that.",
+			"his_wrong": "Good. I'll do that.",
+			"keep_right": "All right. Then it's as it should be.",
+			"keep_wrong": "All right. I'll do what it says.",
+			"own_right": "Good. That I understand.",
+			"own_wrong": "All right. I'll do what it says.",
+			"well": "I've tried everything, and it works. I'm on my way back.",
+			"looked_up": "It didn't work, so I looked up what they have here, and now it does. Line {n} is still wrong for whoever is next."
+		},
+		"goes": {
+			"alone": "All right. I'll take the paper with me, and nothing else.",
+			"with": ""
+		},
+		"wrote": {
+			"look": "It's not the same everywhere. Look first.",
+			"same": "Then nobody has to ask."
+		}
+	},
+	"say": {
+		"me": "I did.",
+		"somebody": "Does it matter who?",
+		"his": "Yes, change it to that.",
+		"his_why": "Yes, write that next to it.",
+		"keep": "Leave the line as it is.",
+		"own": "Wait. I'll change it on the paper myself.",
+		"send": "Take the paper to {place}. Do what it says, and nothing else.",
+		"send_been": "Take the paper to {place}, and go through it line by line. Do what it says, and nothing else.",
+		"send_with": "{who} goes with you to {place}. You do what the paper says."
+	},
+	"homes": {
+		"sippbacken": {
+			"calls": "Inger Stavling. The alarm box in the lift room at Sippbacken has begun to beep, every other minute. The alarm goes over the telephone line now, so nobody is in danger, but nobody can hear themselves think. It must be the storm we had last night. If it isn't quiet by the evening, somebody has to sit by the panel, and that is {watch} kronor a night for you to pay.",
+			"again": "Inger Stavling. It still beeps at Sippbacken. Somebody sat by the panel all night, and you'll pay the {watch} kronor. It'll be the same tonight if nothing is done.",
+			"own": "Inger Stavling. The alarm box at Sippbacken has just begun to beep. The alarm centre says they don't get in any more. It costs you {watch} kronor a night to have somebody by the panel.",
+			"still": "Inger Stavling at Sippbacken. No, it still beeps.",
+			"quiet": "Inger Stavling at Sippbacken. It has stopped.",
+			"last": "Inger Stavling. I'm standing in the corridor at Sippbacken, and nothing beeps. An old lady here has counted them. {count}."
+		},
+		"krakvilan": {
+			"calls": "Ragnhild, in the laundry at Kråkvilan. That box on the wall beeps, and the alarm centre says it's calling them on the telephone line. We have a new cleaner, and she was in behind the dryer with her mop. I haven't said anything to her yet.",
+			"again": "Ragnhild at Kråkvilan. It beeps, it has beeped all night, and it wasn't the cleaner. I had to say sorry to her.",
+			"own": "Ragnhild at Kråkvilan. That box in the laundry has just begun to beep. Was that you?",
+			"still": "Ragnhild at Kråkvilan. It beeped just now, so no.",
+			"quiet": "Ragnhild at Kråkvilan. It's quiet in the laundry. Apart from the dryers.",
+			"last": "Ragnhild at Kråkvilan. I've stood here with my hand on the box, and it doesn't beep. I counted {count} of them."
+		},
+		"lindvreten": {
+			"calls": "A text message. \"Tage caretaker Lindvreten. the box in the cellar beeps. we had an electrician here on thursday so its him. do you have his number\"",
+			"again": "A text message. \"Tage Lindvreten. still beeps. electrician came back and swears its not him. he wants paying for coming\"",
+			"own": "A text message. \"Tage Lindvreten. box in the cellar started beeping now. nobody has been down there\"",
+			"still": "A text message. \"Tage. beeps\"",
+			"quiet": "A text message. \"Tage. quiet in the cellar now\"",
+			"last": "A text message. \"Tage. quiet. sat on the cellar stairs and counted {count} beeps, none now\""
+		}
+	},
+	"log": "Stopped from {at}, every other minute: {from}, on its way in to port {port}.",
+	"friday": {
+		"went": "went to {place} with the paper",
+		"line": "one line on the paper was changed",
+		"nobody": "nobody answered when i called so i looked it up",
+		"rest": [
+			"answered the phone once. wrong number",
+			"carried a monitor",
+			"made coffee, wrong filter"
+		]
+	},
+	"form": {
+		"heading": "Three weeks at a workplace",
+		"school": "To be filled in at the workplace, and signed every Friday",
+		"pupil": "Pupil: Zeb",
+		"weeks": "2 to 20 March 2009",
+		"who": "Looks after the pupil at the workplace:",
+		"hours": "Hours: a quarter to ten to a quarter past four",
+		"player": "I'll do it myself",
+		"player_means": "He comes along to whatever there is.",
+		"ours": "{who} does it",
+		"ours_means": "{who} gets two more hands, and can sell {hours} hours less this month.",
+		"ours_line": "two pairs of hands, {hours} hours less for customers this month",
+		"week": "Week 10",
+		"sign": "Sign week 10",
+		"ask": "Who looks after him?",
+		"week_line": "Week {n}",
+		"signed": "Signed at the workplace"
+	},
+	"book": {
+		"watch": "Somebody by the alarm panel at {place}, one night",
+		"fitter": "The alarm centre's own fitter, {place}"
+	},
+	"desk": {
+		"form": "Read Zeb's form",
+		"mark_form": "the form",
+		"zeb": "Talk to Zeb",
+		"mark_zeb": "Zeb",
+		"take_letter": "Pick up the letter from Trygglarm",
+		"letter": "Read the letter from Trygglarm",
+		"bill": "Read the bill from Gästrike Stadsnät",
+		"tyres": "Read the leaflet about tyres",
+		"changes": "Read what has been changed on the paper",
+		"mark_how": "the paper",
+		"pinned": "The letter from Trygglarm hangs on the wall now, beside the hooks.",
+		"back_desk": "Put it back on the desk",
+		"back_wall": "Hang it back on the wall",
+		"hang": "Hang the letter on the wall"
+	},
+	"sheet": {
+		"title": "How we do it: the alarm centre",
+		"line": "Line {n}. The alarm centre gets in from",
+		"and": "and from",
+		"empty": "can be empty",
+		"whole": "The whole paper",
+		"quiet": "quiet",
+		"beeps": "beeps",
+		"trying": "has the paper, and hasn't tried yet",
+		"going": "{who} is on the way, and is there at {until}",
+		"lets_in": "The router lets in {numbers}.",
+		"lets_in_nobody": "The router lets in nobody for the alarm.",
+		"how_far": "See how far they get",
+		"by_hand": "By hand, in one home. The paper stays as it is.",
+		"on_paper": "On the paper. The homes get what the line says, right or wrong.",
+		"player": "Go to {place} yourself",
+		"ours": "Send {who} to {place}",
+		"zeb": "Send Zeb to {place}, by bus",
+		"all": "Send it to all of them at once",
+		"one_first": "Send it to {place} first, the others wait",
+		"rest": "Now send it to the others too",
+		"wait": "Wait until {until}",
+		"takes": "{time}",
+		"then": "{time}, and {more} more before they've tried",
+		"minutes": {
+			"5": "five minutes",
+			"15": "a quarter of an hour",
+			"30": "half an hour",
+			"60": "one hour",
+			"90": "an hour and a half"
+		},
+		"late": "It's past nine in the evening, and nobody lets anybody in now. Tomorrow, then.",
+		"why": "Paper {version}, line {n} was changed. Why?",
+		"write": "Write it on the paper",
+		"whys": {
+			"alarm": [
+				"Trygglarm moved on {date}.",
+				"They told us in a letter."
+			],
+			"visitors": [
+				"Not every home has the same switch.",
+				"Not the same in every home."
+			],
+			"other": [
+				"Not the same in every home.",
+				"Look at what's there first."
+			]
+		},
+		"why_number": [
+			"A number we picked. Switch and router need the same."
+		],
+		"written": "It says so on the wall now, beside the paper.",
+		"done": "All of them let in what the line says. Type another address to send something else out."
+	},
+	"bill": {
+		"heading": "Paid by direct debit",
+		"lines": [
+			"Drawn from your account on {date}:"
+		],
+		"none": "Nothing was drawn this month.",
+		"foot": "You don't need to do anything. Keep this for your books."
+	},
+	"tyres": {
+		"name": "Hagströms Däck",
+		"heading": "SUMMER TYRES",
+		"lines": [
+			"Everybody comes the same week in April, and then they stand in a queue and are angry.",
+			"Come in March instead. We change four wheels while you drink a cup of coffee."
+		],
+		"foot": "Södra Kungsgatan, at the back of the car wash"
+	},
+	"wall": {
+		"heading": "What we changed, and why",
+		"row": "Paper {version}, {date}. Line {n}",
+		"by": "{who} asked",
+		"no_why": "(nobody has written why)"
+	}
+}

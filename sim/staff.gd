@@ -58,6 +58,16 @@ static func is_open() -> bool:
 	return forced == 1 if forced != -1 else bool(OutWork.read_file(OutWork.PATH)["open_applicants"])
 
 
+## Whether somebody can work here at all: from the note of July, or from the one of January. See SpringJob.
+static func may_hire(firm: Firm) -> bool:
+	return is_open() or firm.spring.is_on()
+
+
+## What somebody says and writes about themselves: about the school in July, and about the homes and the warehouse in January.
+static func talk(firm: Firm, who: String) -> Dictionary:
+	return SpringJob.person(who) if firm.spring.is_on() else info(who)
+
+
 static func file() -> Dictionary:
 	return OutWork.read_file(PATH)
 
@@ -125,12 +135,14 @@ func answers() -> Array:
 
 ## The note can go up whenever nobody works here, from the day the school has asked for somebody in the daytime.
 static func can_hang(sim: NetworkSim) -> bool:
+	if sim.firm.spring.is_on():
+		return SpringJob.can_hang(sim.firm)
 	return is_open() and not sim.firm.staff.works_here() and not sim.firm.staff.looking and not sim.firm.school.stage in [SchoolJob.NONE, SchoolJob.MAIL]
 
 
 ## A save from when a note could hang in the window. Nobody is looked for now, so somebody still has to go to the school.
 static func put_away(firm: Firm) -> void:
-	if is_open() or not (firm.staff.looking or firm.staff.works_here()):
+	if may_hire(firm) or not (firm.staff.looking or firm.staff.works_here()):
 		return
 	firm.staff.reset()
 	var school: SchoolJob = firm.school
@@ -227,7 +239,9 @@ func set_hours(wanted: int) -> void:
 
 
 ## The hours of theirs that others buy in a month: more each month, because people talk.
-func sold() -> int:
+func sold(firm: Firm = null) -> int:
+	if firm != null and OwnPay.can_choose(firm):
+		return SpringMoney.hours_sold(firm)
 	var steps: Array = value("sold")
 	var most: int = int(steps[mini(months, steps.size() - 1)])
 	# With five hours a week nearly all of them go to the school.
@@ -240,7 +254,7 @@ static func new_day(sim: NetworkSim) -> Array[Dictionary]:
 	var staff: Staff = sim.firm.staff
 	var out: Array[Dictionary] = []
 	var today: int = sim.firm.day
-	if staff.looking:
+	if staff.looking and not sim.firm.spring.is_on():
 		for who: String in staff.applicants():
 			if not staff.letters.has(who) and today >= letter_day(staff, who):
 				staff.letters[who] = today
@@ -276,7 +290,7 @@ static func new_day(sim: NetworkSim) -> Array[Dictionary]:
 ## every month, so of him only what is known now is in it.
 func money_on(firm: Firm, bill: int) -> int:
 	var last: int = int(firm._months[-1]["in"]) - int(firm._months[-1]["out"]) - brought - Zeb.part_of(firm._months[-1]) if not firm._months.is_empty() else 0
-	return firm.money + last + Zeb.known_now(firm.zeb) + school_fee(firm, bill) + sold() * int(value("hour_sold")) - (int(value("mobile_month")) if things.has("mobile") else 0)
+	return firm.money + last + Zeb.known_now(firm.zeb) + school_fee(firm, bill) + SpringMoney.coming(firm, bill) + sold(firm) * int(value("hour_sold")) - (int(value("mobile_month")) if things.has("mobile") else 0)
 
 
 static func school_fee(firm: Firm, day: int) -> int:
@@ -304,14 +318,15 @@ static func money(firm: Firm) -> Array[Dictionary]:
 	if staff.earned == 0:
 		return out
 	var who: String = staff.hired if staff.hired != "" else str(staff.was[-1])
-	if staff.hired != "" and staff.sold() > 0:
-		var sum: int = staff.sold() * int(value("hour_sold"))
+	var hours_sold: int = maxi(0, staff.sold(firm) - March.hours_less(firm)) if staff.hired != "" else 0
+	if hours_sold > 0:
+		var sum: int = hours_sold * int(value("hour_sold"))
 		staff.brought += sum
-		firm._write(sum, str(book["sold"]).format({"month": month, "hours": staff.sold(), "who": info(who)["called"]}), Firm.IN, str(book["work"]))
+		firm._write(sum, str(book["sold"]).format({"month": month, "hours": hours_sold, "who": info(who)["called"]}), Firm.IN, str(book["work"]))
 		out.append({"type": "hours_paid", "day": firm.day, "amount": sum, "who": staff.hired})
 	var pay: int = staff.earned
 	staff.brought -= pay + (int(value("mobile_month")) if staff.things.has("mobile") else 0)
-	out.append({"type": "salary", "day": firm.day, "amount": pay, "who": who, "first": staff.months == 0, "lent": firm._pay(pay, str(book["salary"]).format({"month": month, "who": info(who)["called"]}), Firm.OUT), "needs_player": staff.months == 0})
+	out.append({"type": "salary", "day": firm.day, "amount": pay, "who": who, "first": staff.months == 0, "lent": firm._pay(pay, str(book["salary"]).format({"month": month, "who": info(who)["called"]}), Firm.OUT)})
 	if staff.things.has("mobile"):
 		firm._pay(int(value("mobile_month")), str(book["mobile_month"]).format({"month": month}), Firm.OUT)
 	staff.earned = 0
@@ -324,9 +339,11 @@ static func money(firm: Firm) -> Array[Dictionary]:
 static func snapshot(sim: NetworkSim) -> Dictionary:
 	var staff: Staff = sim.firm.staff
 	var out: Dictionary = staff.to_save()
-	out.merge({"room": staff.room(), "can_write": can_write(sim), "pay_each_month": staff.pay_each_month(), "sold": staff.sold(), "answers": staff.answers(), "can_hang": can_hang(sim), "costs": costs(sim), "all_written": staff.all_written(), "questions": {}, "people": {}, "short_each": sim.firm.school.contract == "each"})
+	out.merge({"room": staff.room(), "can_write": can_write(sim), "pay_each_month": staff.pay_each_month(), "sold": staff.sold(sim.firm), "answers": staff.answers(), "can_hang": can_hang(sim), "costs": SpringJob.note_costs(sim) if sim.firm.spring.is_on() else costs(sim), "all_written": staff.all_written(), "questions": {}, "people": {}, "short_each": sim.firm.school.contract == "each"})
 	for who: String in staff.letters:
-		out["people"][who] = {"name": info(who)["name"], "called": info(who)["called"], "letter": info(who)["again" if staff.before.has(who) else "letter"], "how": info(who)["again_how" if staff.before.has(who) else "how"]}
+		var again: String = "again" if staff.before.has(who) and not sim.firm.spring.is_on() else ""
+		var its: Dictionary = talk(sim.firm, who)
+		out["people"][who] = {"name": info(who)["name"], "called": info(who)["called"], "letter": its["again" if again != "" else "letter"], "how": its["again_how" if again != "" else "how"]}
 	for who: String in staff.met:
 		out["questions"][who] = SchoolWork.questions(sim, who)
 	return out

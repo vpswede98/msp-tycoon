@@ -5,7 +5,7 @@ extends Node3D
 ## the screen's own interface.
 
 ## What the PCs that are not in the garage are called on their own screens.
-const HOST_NAMES: Dictionary[String, String] = {"k_rec": "reception", "k_treat": "treatment", "k_xray": "x-ray", "k_guest": "zeb-laptop", "o_pc": "office-pc", "b_pc": "barbro-pc", "m_pc": "KONTOR", "m_saw": "SAGHUS", "s_office": "kansli", "s_copier": "kopiator"}
+const HOST_NAMES: Dictionary[String, String] = {"k_rec": "reception", "k_treat": "treatment", "k_xray": "x-ray", "k_guest": "zeb-laptop", "o_pc": "office-pc", "o_pc2": "gittan", "b_pc": "barbro-pc", "bb_pc": "packbord", "m_pc": "KONTOR", "m_saw": "SAGHUS", "s_office": "kansli", "s_copier": "kopiator", "t_laptop": "micke-pc"}
 
 @export var device_id: String = "pc1"
 @export var screen_pixels: Vector2i = Vector2i(1280, 1024)

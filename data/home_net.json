@@ -1,0 +1,35 @@
+{
+	"place": "sippbacken",
+	"devices": [
+		{"id": "ha_old", "name": "Old switch at Sippbacken", "kind": "switch", "model": "s8", "vlan_name": "Home", "port_count": 8, "label_prefix": "port "},
+		{
+			"id": "ha_panel", "name": "Wall sockets at Sippbacken", "kind": "panel",
+			"ports": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8"],
+			"labels": {
+				"c1": "socket 1 under the desk", "c2": "socket 2 under the desk", "c3": "socket 3 under the desk", "c4": "socket 4 under the desk",
+				"c5": "socket 5 under the desk", "c6": "socket 6 under the desk", "c7": "socket 7 under the desk", "c8": "socket 8 under the desk",
+				"r1": "left socket by the desk", "r2": "right socket by the desk", "r3": "socket by the medicine room", "r4": "first socket in the day room",
+				"r5": "second socket in the day room", "r6": "socket in the kitchen", "r7": "socket in the hall", "r8": "socket in the corridor"
+			},
+			"pairs": {"c1": "r1", "c2": "r2", "c3": "r3", "c4": "r4", "c5": "r5", "c6": "r6", "c7": "r7", "c8": "r8"}
+		},
+		{
+			"id": "ha_run1", "name": "New cable at Sippbacken", "kind": "panel", "present": false, "ports": ["lift", "office"],
+			"labels": {"lift": "end in the lift room", "office": "end in the office"}, "pairs": {"lift": "office"}
+		},
+		{
+			"id": "ha_run2", "name": "Second new cable at Sippbacken", "kind": "panel", "present": false, "ports": ["lift", "office"],
+			"labels": {"lift": "end in the lift room", "office": "end in the office"}, "pairs": {"lift": "office"}
+		}
+	],
+	"set": {
+		"ha_office": {"auto": false, "ip": "192.168.10.11", "mask": "255.255.255.0", "gateway": "192.168.10.1"},
+		"ha_day": {"auto": false, "ip": "192.168.10.12", "mask": "255.255.255.0", "gateway": "192.168.10.1"}
+	},
+	"needs": [{"id": "medicine_net", "from": "ha_medicine", "address": "198.51.100.10", "port": 80}],
+	"brought": ["ha_box", "ha_switch", "ha_air", "ha_phone"],
+	"cables": [
+		["ha_old/1", "ha_panel/c1"], ["ha_old/2", "ha_panel/c3"], ["ha_old/3", "ha_panel/c5"], ["ha_old/4", "ha_print/eth0"],
+		["ha_panel/r1", "ha_office/eth0"], ["ha_panel/r3", "ha_medicine/eth0"], ["ha_panel/r5", "ha_day/eth0"]
+	]
+}

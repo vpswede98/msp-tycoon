@@ -419,12 +419,23 @@ static func may_bring(firm: Firm) -> bool:
 # ---------------------------------------------------------------------------
 # The days
 
-## The first day this may begin, or -1 while the school is not over with.
+## The first day this may begin, or -1 while the school is not over with. Whoever works for us has their first pay before it, and that day is known.
 static func _first_day(firm: Firm) -> int:
-	if not is_open() or firm.care.is_on() or firm.school.stage != SchoolJob.OVER or (firm.staff.works_here() and firm.staff.months == 0):
+	if not is_open() or firm.care.is_on() or firm.school.stage != SchoolJob.OVER:
 		return -1
 	var begins: Dictionary = value("begins")
-	return maxi(GameDate.day_of(int(begins["year"]), int(begins["month"]), int(begins["day"])), firm.school.day + int(begins["after_school"]))
+	var out: int = maxi(GameDate.day_of(int(begins["year"]), int(begins["month"]), int(begins["day"])), firm.school.day + int(begins["after_school"]))
+	return maxi(out, _first_pay_day(firm)) if _waits_for_pay(firm) else out
+
+
+static func _waits_for_pay(firm: Firm) -> bool:
+	return firm.staff.works_here() and firm.staff.months == 0
+
+
+## The next 25th, or the day after the last one they work here when that comes first.
+static func _first_pay_day(firm: Firm) -> int:
+	var bill: int = OutWork._bill_day_from(firm, firm.day + 1)
+	return mini(bill, maxi(firm.staff.end_day, firm.day) + 1) if firm.staff.end_day >= 0 else bill
 
 
 ## The evening that comes next, or "".
@@ -445,13 +456,12 @@ static func next_day(firm: Firm) -> int:
 	if next == "":
 		return -1
 	var from: int = _first_day(firm) if next == XRAY else int(firm.care.done[firm.care.stage]) + int(value("evenings")[next]["after"])
-	# The Monday after that night waits for nobody.
+	# The Monday after that night waits for nobody. Anything else can come once Zeb is done, the same day.
 	if next != MONDAY and Zeb.is_open() and not firm.zeb.call.is_empty():
-		var zeb_day: int = firm.zeb.ring_day if firm.zeb.ring_day > firm.day else GameDate.add_working_days(firm.day, 1)
-		from = maxi(from, zeb_day + 1)
+		from = maxi(from, firm.zeb.ring_day if firm.zeb.ring_day > firm.day else GameDate.add_working_days(firm.day, 1))
 	if next == WATCHED and has_plug_out(firm):
 		return OutWork.open_day_from(firm, firm.day + 1)
-	var fits_on: int = _fitting_day(firm, next, maxi(from, firm.day + 1))
+	var fits_on: int = _fitting_day(firm, next, FullDays.care_from(firm, next, maxi(from, firm.day + 1)))
 	return OutWork.open_day_from(firm, fits_on + 1) if _is_unseen(firm, next) else fits_on
 
 
@@ -467,16 +477,11 @@ static func _fitting_day(firm: Firm, evening: String, from: int) -> int:
 	return from
 
 
-## The days somebody else has already. What comes after the Monday also keeps away from the two days of Zeb's that have been told long before.
+## The evening before the auction is no evening for what can go on through the night, or until the Monday. Anybody else can have the same day: see FullDays.
 static func _blocked_days(firm: Firm, evening: String) -> Array[int]:
 	var out: Array[int] = []
-	if evening == MONDAY:
-		return out
-	if Zeb.is_open() and firm.zeb.stage == Zeb.WORKS and firm.zeb.next_id() != "":
-		out.append(firm.zeb.ring_day)
-	out.append(ZebAlone.mum_day(firm))
-	if C3.has(evening):
-		out.append_array(ZebAway.dated_days(firm))
+	if evening in [NIGHT, WATCHED] and firm.auction.state in [Auction.TOLD, Auction.GOING]:
+		out.append(firm.auction.day - 1)
 	return out
 
 
@@ -497,14 +502,27 @@ static func _fits_day(firm: Firm, evening: String, at: int) -> bool:
 			and (not bool(facts["clinic"]) or OutWork.is_late_open(firm, at))
 
 
-static func _is_day_for(firm: Firm, evening: String) -> bool:
-	var from: int = _first_day(firm) if evening == XRAY else int(firm.care.done[firm.care.stage]) + int(value("evenings")[evening]["after"])
-	return firm.day >= from and _fits_day(firm, evening, firm.day) and (not C3.has(evening) or not _is_blocked(firm, evening, firm.day, _blocked_days(firm, evening)))
+## True when it can come today. `joins` is for a day with something in it already: then some of them do not wait for as many days as they would otherwise.
+static func is_day_for(firm: Firm, evening: String, joins: bool = false) -> bool:
+	if evening == XRAY and _waits_for_pay(firm):
+		return false
+	var facts: Dictionary = value("evenings")[evening]
+	var from: int = _first_day(firm) if evening == XRAY else int(firm.care.done[firm.care.stage]) + int(facts["after"])
+	if joins and facts.has("joins"):
+		from = int(firm.school.day if evening == XRAY else firm.care.done[firm.care.stage]) + int(facts["joins"])
+	elif not joins:
+		from = FullDays.care_from(firm, evening, maxi(from, firm.day))
+	return firm.day >= from and _fits_day(firm, evening, firm.day) and not _is_blocked(firm, evening, firm.day, _blocked_days(firm, evening))
+
+
+## How much of a day it takes: see FullDays.
+static func size_of(evening: String) -> int:
+	return int((value("evenings") as Dictionary)[evening].get("size", 1))
 
 
 ## Nobody is in trouble and Zeb has nobody waiting, so there is room for something new. A paper that still hangs on a hook holds nothing up: it is told
 ## about until it is done. Only the day of the three papers needs the hooks free.
-static func _is_quiet(sim: NetworkSim, evening: String) -> bool:
+static func is_quiet_for(sim: NetworkSim, evening: String) -> bool:
 	if evening == MONDAY:
 		return true  # the clinic opens, however the weekend was
 	if ZebAlone.mum_takes_evening(sim.firm) or ZebAway.takes_day(sim.firm):
@@ -513,7 +531,7 @@ static func _is_quiet(sim: NetworkSim, evening: String) -> bool:
 		return false
 	if not OutWork._is_quiet(sim) or not ClinicOutage.off(sim).is_empty() or sim.firm.office.page != "":
 		return false
-	if sim.firm.zeb.stage == Zeb.ASKED or not sim.firm.zeb.call.is_empty() or sim.firm.zeb.ring_day == sim.firm.day:
+	if sim.firm.zeb.stage == Zeb.ASKED or not (sim.firm.zeb.call.is_empty() or FullDays.is_building(sim.firm)) or (evening != NIGHT and Zeb.is_due(sim) and not Zeb.is_held_back(sim)):
 		return false
 	var is_mill_whole: bool = MillWork.off(sim).is_empty()
 	if evening == PAPERS:
@@ -539,14 +557,20 @@ static func new_day(sim: NetworkSim) -> Array[Dictionary]:
 		if OutWork.is_late_open(sim.firm, sim.firm.day):
 			begin(sim, next)
 			out.append({"type": "care", "day": sim.firm.day, "evening": next, "needs_player": true})
-	elif next == WATCHED and _is_day_for(sim.firm, next) and _is_quiet(sim, next) and Watch.would_see(sim).is_empty():
-		_pull_plug(sim)  # and nobody is told
-	elif next != "" and _is_day_for(sim.firm, next) and _is_quiet(sim, next):
-		begin(sim, next)
-		out.append({"type": "care", "day": sim.firm.day, "evening": next, "needs_player": true})
+	elif next != "" and is_day_for(sim.firm, next) and is_quiet_for(sim, next):
+		out.append_array(come(sim, next))
 	if _is_a_morning(sim):
 		sim.firm.clock = GameDate.minutes_of(str(value("evenings")[care.stage]["at" if care.stage == MONDAY else "else_at"]))
 	return out
+
+
+## It is the day for it, and nobody is in its way.
+static func come(sim: NetworkSim, evening: String) -> Array[Dictionary]:
+	if evening == WATCHED and Watch.would_see(sim).is_empty():
+		_pull_plug(sim)  # and nobody is told
+		return []
+	begin(sim, evening)
+	return [{"type": "care", "day": sim.firm.day, "evening": evening, "needs_player": true}]
 
 
 ## The Monday after the night begins before work, and so does every day the clinic is open until Eva has been answered. The same goes for the
@@ -576,6 +600,11 @@ static func _note_lamps(sim: NetworkSim) -> void:
 	sim.firm.care.lamp["seen"] = seen
 
 
+## It came during the day, or just now when the day has something else behind it already.
+static func _written_at(sim: NetworkSim, id: String) -> int:
+	return maxi(GameDate.minutes_of(str(words()["mails"][id]["time"])), sim.firm.clock if sim.firm.clock > sim.firm.evening() else 0)
+
+
 ## An evening comes, and what has happened out there since the last one with it.
 static func begin(sim: NetworkSim, evening: String) -> void:
 	var care: Care = sim.firm.care
@@ -590,10 +619,10 @@ static func begin(sim: NetworkSim, evening: String) -> void:
 			care.log["from_day"] = today - int(value("log")["days"])
 			care.log.merge(Knocks.print_out(sim), true)
 		COPY:
-			care.write("birgitta_disk", today, GameDate.minutes_of(str(words()["mails"]["birgitta_disk"]["time"])))
+			care.write("birgitta_disk", today, _written_at(sim, "birgitta_disk"))
 		ALONE:
 			care.pictures = XrayAlone.asked_now(sim)
-			care.write("eva_alone", today, GameDate.minutes_of(str(words()["mails"]["eva_alone"]["time"])))
+			care.write("eva_alone", today, _written_at(sim, "eva_alone"))
 		PAPERS:
 			SchoolPrank.play(sim)
 			sim.firm.errands.hang("care_school", today)

@@ -32,6 +32,7 @@ var _margin_note: MarginNote
 var _sum_line: Label
 var _sum: Label
 var _foot_gap: Control
+var own_pay: OwnPayLine                  ## only there when somebody pays for it: see OwnPay
 var _firm: Dictionary = {}
 var _filled_for: float = -1.0
 
@@ -83,6 +84,8 @@ func _init() -> void:
 	_foot_gap = Control.new()
 	_foot_gap.custom_minimum_size.x = MARGIN_WIDTH
 	foot.add_child(_foot_gap)
+	own_pay = OwnPayLine.new()
+	content.add_child(own_pay)
 	resized.connect(_on_resized)
 
 
@@ -98,6 +101,7 @@ func show_book(firm: Dictionary) -> void:
 	_fill()
 	_sum_line.text = "In the account on %s" % str(Dates.date_of(int(firm.get("day", 0)), firm)["short"])
 	_sum.text = Paper.kr(int(firm.get("money", 0)))
+	own_pay.show_pay((firm.get("spring", {}) as Dictionary).get("pay", {}) as Dictionary)
 	refit()
 	open_sheet()
 	_show_newest.call_deferred()
@@ -116,12 +120,13 @@ func _fill() -> void:
 		var amount: int = int(line.get("amount", 0))
 		var date: String = str(Dates.date_of(int(line.get("day", 0)), _firm)["short"])
 		var rows: PackedStringArray = rows_of(str(line.get("text", "")), room)
+		var struck: bool = _is_crossed_out(line, book)
 		# The sums stand where the writing ends.
 		for index: int in rows.size():
 			var last: bool = index == rows.size() - 1
 			_ledger.add_child(_row(PackedStringArray([date if index == 0 else "", rows[index],
 					Paper.number(amount) if amount > 0 and last else "", Paper.number(-amount) if amount < 0 and last else "",
-					Paper.number(int(line.get("balance", 0))) if last else ""]), true))
+					Paper.number(int(line.get("balance", 0))) if last else ""]), true, struck))
 	if book.is_empty():
 		_ledger.add_child(_row(PackedStringArray(["", "Nothing written yet.", "", "", ""]), true))
 	_scroll.custom_minimum_size.y = ROW_HEIGHT * float(clampi(_ledger.get_child_count(), 4, ROWS_SHOWN))
@@ -180,7 +185,26 @@ func _show_newest() -> void:
 	_scroll.scroll_vertical = int(_scroll.get_v_scroll_bar().max_value)
 
 
-func _row(cells: PackedStringArray, by_hand: bool) -> Control:
+## What nobody paid, and was let go later on, has a line through it. See Bill.
+static func _is_crossed_out(line: Dictionary, book: Array) -> bool:
+	var texts: Dictionary = Bill.words()["book"]
+	var his: Dictionary = {"his_name": Bill.value("names")["his_name"]}
+	var unpaid: PackedStringArray = str(texts["unpaid"]).format(his).split("{month}")
+	var text: String = str(line.get("text", ""))
+	if not text.begins_with(unpaid[0]) or not text.ends_with(unpaid[1]):
+		return false
+	var let_go: String = str(texts["let_go"]).format(his).get_slice("{months_text}", 1).get_slice("{sum}", 0)
+	return book.any(func(one: Dictionary) -> bool: return str(one["text"]).begins_with(unpaid[0]) and str(one["text"]).contains(let_go))
+
+
+## Drawn by hand, so it is never quite level.
+static func _cross_out(cell: Label) -> void:
+	var wide: float = minf(cell.get_theme_font("font").get_string_size(cell.text, HORIZONTAL_ALIGNMENT_LEFT, -1, cell.get_theme_font_size("font_size")).x, cell.size.x)
+	var high: float = cell.size.y - 13.0
+	cell.draw_polyline(PackedVector2Array([Vector2(-3.0, high + 1.5), Vector2(wide * 0.4, high - 1.0), Vector2(wide + 5.0, high - 2.5)]), Paper.MARKER_BLACK, 2.0, true)
+
+
+func _row(cells: PackedStringArray, by_hand: bool, struck: bool = false) -> Control:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 0)
 	row.custom_minimum_size.y = ROW_HEIGHT
@@ -194,6 +218,8 @@ func _row(cells: PackedStringArray, by_hand: bool) -> Control:
 			cell.theme_type_variation = "HandSmall"
 			cell.add_theme_color_override("font_color", Paper.MARKER_BLACK)
 			cell.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			if struck and index == 1:
+				cell.draw.connect(_cross_out.bind(cell))
 		else:
 			cell.theme_type_variation = "Small"
 		if COLUMNS[index] > 0.0:

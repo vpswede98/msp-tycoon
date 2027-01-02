@@ -20,7 +20,7 @@ const OVERLAP := 0.55       ## the way there fades out under the arrival. The fi
 const GONE := 0.35          ## how fast it all goes quiet when nobody goes
 const ROAD := "car_road"    ## only when the next place takes longer than the start does
 ## Where there is gravel under the snow. The other places have asphalt.
-const GRAVEL: Array[String] = ["mill"]
+const GRAVEL: Array[String] = ["mill", "track"]
 ## Below about five degrees the starter has to work longer. Days of the year, 0 is the first of January.
 const COLD_UNTIL := 95.0
 const COLD_FROM := 300.0

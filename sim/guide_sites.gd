@@ -45,7 +45,7 @@ const ATTIC_ROUTER := "k_r5"
 
 
 static func owns(step_id: String) -> bool:
-	return STEPS.has(step_id) or MillGuide.owns(step_id) or GuideErrands.STEPS.has(step_id) or GuideZeb.STEPS.has(step_id) or WalkIn.STEPS.has(step_id) or GuideAuction.owns(step_id)
+	return STEPS.has(step_id) or MillGuide.owns(step_id) or GuideErrands.STEPS.has(step_id) or GuideZeb.STEPS.has(step_id) or WalkIn.STEPS.has(step_id) or GuideAuction.owns(step_id) or GuideSpring.owns(step_id) or GuideRoofs.owns(step_id) or GuideRace.owns(step_id)
 
 
 ## The note that goes with a step as it is now, or "".
@@ -53,7 +53,7 @@ static func note_of(state: Dictionary, step_id: String) -> String:
 	var call: Dictionary = GuideZeb.of(state).get("call", {}) as Dictionary
 	if GuideZeb.STEPS.has(step_id) and CALL_NOTES.has(str(call.get("id", ""))) and not _would_tell(call):
 		return str(CALL_NOTES[str(call["id"])])
-	return str(NOTES.get(step_id, ""))
+	return GuideSpring.note_of(state) if step_id == "home_work" else str(NOTES.get(step_id, GuideRoofs.NOTES.get(step_id, GuideShop.NOTES.get(step_id, GuideRace.NOTES.get(step_id, "")))))
 
 
 ## The note about the printer says what is wrong with it. So it waits until he has told what the router lends, or which addresses the
@@ -76,7 +76,7 @@ static func _would_tell(call: Dictionary) -> bool:
 
 
 static func is_idle(step_id: String) -> bool:
-	return IDLE.has(step_id) or MillGuide.IDLE.has(step_id) or GuideAuction.IDLE.has(step_id)
+	return IDLE.has(step_id) or GuideSpring.IDLE.has(step_id) or MillGuide.IDLE.has(step_id) or GuideAuction.IDLE.has(step_id) or GuideRoofs.is_idle(step_id) or GuideRace.is_idle(step_id)
 
 
 ## True from the first time the phone rings.
@@ -655,6 +655,14 @@ static func values(state: Dictionary, step_id: String) -> Dictionary:
 		out.merge(MillGuide.values(state, step_id), true)
 	if GuideAuction.owns(step_id):
 		out.merge(GuideAuction.values(state), true)
+	if GuideSpring.owns(step_id) or (step_id == "wait_salary" and GuideSpring.while_it_waits(state) != ""):
+		out.merge(GuideSpring.values(state), true)
+	if ThirdMonth.STEPS.has(step_id):
+		out.merge(GuideSpring._later_values(state), true)
+	if GuideRoofs.owns(step_id):
+		out.merge(GuideRoofs.values(state, step_id), true)
+	if GuideRace.owns(step_id):
+		out.merge(GuideRace.values(state, step_id), true)
 	out["office_ip"] = str(office.get("ip", ""))
 	out["sign"] = str(office["sign"])
 	out["server"] = str(state["devices"][NetworkSim.SERVER]["ports"]["eth0"]["ip"])
@@ -752,6 +760,12 @@ static func targets(state: Dictionary, step_id: String) -> Dictionary:
 		return WalkIn.targets(state, step_id)
 	if GuideAuction.owns(step_id):
 		return GuideAuction.targets(state, step_id)
+	if GuideSpring.owns(step_id):
+		return GuideSpring.targets(state, step_id)
+	if GuideRoofs.owns(step_id):
+		return GuideRoofs.targets(state, step_id)
+	if GuideRace.owns(step_id):
+		return GuideRace.targets(state, step_id)
 	var things: Dictionary = {"phone_eva": "phone", "visit_invoice": "invoice", "visit_invoice_cut": "invoice", "job_invoice": "invoice", "job_invoice_cut": "invoice",
 			"office_line": "leaflet", "office_wire_order": "pricelist", "stage_month": "cashbook", "stage_month_red": "cashbook", "stage_month_no_office": "cashbook",
 			"stage_month_no_office_red": "cashbook", "stage_month_rent": "cashbook", "stage_month_soon": "cashbook", "read_contract": "letter_eva", "sign_there": "sign", "desk": "desk", "rent": "terms",

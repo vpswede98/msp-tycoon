@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/roof_holder_garage.glb" id="1_gyg1y"]
+[ext_resource type="PackedScene" path="res://assets/models/radio_dish.glb" id="2_cvvht"]
+
+[node name="RoofDishGarage" type="Node3D" unique_id=1992401700]
+
+[node name="Holder" parent="." unique_id=416057026 instance=ExtResource("1_gyg1y")]
+
+[node name="HolderGarage" parent="Holder/RoofHolderGarage" parent_id_path=PackedInt32Array(416057026, 2057903699) index="0" unique_id=605024193]
+gi_mode = 0
+
+[node name="DishSide" type="Node3D" parent="." unique_id=1903404540]
+
+[node name="DishUp" type="Node3D" parent="DishSide" unique_id=1815572612]
+
+[node name="Dish" parent="DishSide/DishUp" unique_id=1071782312 instance=ExtResource("2_cvvht")]
+
+[node name="RadioDish" parent="DishSide/DishUp/Dish" index="0" unique_id=1102449864]
+gi_mode = 0
+
+[editable path="Holder"]
+[editable path="DishSide/DishUp/Dish"]

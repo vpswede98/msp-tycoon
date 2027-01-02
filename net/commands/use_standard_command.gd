@@ -35,9 +35,9 @@ func validate(sim: NetworkSim) -> Dictionary:
 		return refuse("NO_PAPER", sim.error_text("PAPER_NONE"))
 	if not Standard.order().slice(1).has(place):
 		return refuse("UNKNOWN_PLACE", sim.error_text("PAPER_PLACE"), "place")
-	if not by in [Standard.who(), Standard.SELF, Standard.BACK]:
+	if not by in [StandardDay.goes(sim.firm), Standard.SELF, Standard.BACK]:
 		return refuse("UNKNOWN_PERSON", sim.error_text("PAPER_WHO"), "by")
-	var values: Dictionary = {"place": Sites.called(sim, place), "who": str(Staff.info(Standard.who())["called"])}
+	var values: Dictionary = {"place": Sites.called(sim, place), "who": StandardDay.called(sim.firm)}
 	if by == Standard.BACK:
 		return accept() if standard.at == place else refuse("NOT_AWAY", sim.error_text("PAPER_NOT_AWAY", values))
 	if standard.at != "":
@@ -45,16 +45,17 @@ func validate(sim: NetworkSim) -> Dictionary:
 	if Standard.works(sim, place):
 		return refuse("WORKS", sim.error_text("PAPER_WORKS", values))
 	if by == Standard.SELF:
-		return accept()
+		return StandardDay.check_time(sim, place, by)
 	if standard.version() == 0:
 		return refuse("NOT_WRITTEN", sim.error_text("PAPER_NOT_WRITTEN"))
 	# The same paper goes there again only for what there was no time for.
 	if int(standard.places[place]["version"]) == standard.version() and (standard.places[place]["left"] as Array).is_empty():
-		return refuse("SAME_PAPER", sim.error_text("PAPER_BEEN_THERE", values))
-	return accept()
+		return refuse("SAME_PAPER", sim.error_text("PAPER_BEEN_THERE" if by != NetworkSim.PLAYER else "PAPER_BEEN_THERE_YOU", values))
+	return StandardDay.check_time(sim, place, by)
 
 
 func apply(sim: NetworkSim) -> Dictionary:
+	var before: int = int(sim.firm.standard.places[place]["halves"])
 	match by:
 		Standard.SELF:
 			StandardRun.go(sim, place)
@@ -62,4 +63,6 @@ func apply(sim: NetworkSim) -> Dictionary:
 			StandardRun.come_home(sim)
 		_:
 			StandardRun.visit(sim, place)
+	if by != Standard.SELF:
+		StandardDay.came_back(sim, int(sim.firm.standard.places[place]["halves"]) - before)
 	return {"works": Standard.works(sim, place)}

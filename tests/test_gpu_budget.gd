@@ -79,17 +79,17 @@ func test_the_chosen_limit_is_kept() -> void:
 func test_the_menu_offers_what_the_screen_can_do() -> void:
 	var menu := PauseMenu.new()
 	var offered: Callable = func() -> Array:
-		return (menu._rate_buttons.values() as Array).filter(func(button: Button) -> bool: return button.visible).map(func(button: Button) -> String: return button.text)
+		return (menu.settings._rate_buttons.values() as Array).filter(func(button: Button) -> bool: return button.visible).map(func(button: Button) -> String: return button.text)
 	var ticked: Callable = func() -> Array:
-		return GameSettings.FRAME_LIMITS.duplicate() if menu._rate_buttons.is_empty() else (menu._rate_buttons.values() as Array) \
+		return GameSettings.FRAME_LIMITS.duplicate() if menu.settings._rate_buttons.is_empty() else (menu.settings._rate_buttons.values() as Array) \
 				.filter(func(button: Button) -> bool: return button.button_pressed).map(func(button: Button) -> String: return button.text)
 	for turn: Array in [[164.0, "even", ["60", "82", "164", "No limit"], "82"], [164.0, "screen", ["60", "82", "164", "No limit"], "164"],
 			[60.0, "screen", ["60", "No limit"], "60"], [120.0, "60", ["60", "120", "No limit"], "60"], [75.0, "even", ["60", "75", "No limit"], "75"]]:
-		menu.screen_rate = turn[0]
-		menu._mark_frame_limit(turn[1])
+		menu.settings.screen_rate = turn[0]
+		menu.settings._mark_frame_limit(turn[1])
 		equal(offered.call(), turn[2], "a screen at %s: the choices" % turn[0])
 		equal(ticked.call(), [turn[3]], "a screen at %s with %s: the one in use" % [turn[0], turn[1]])
-		check(menu._rate_line.text.begins_with("In use: "), "and it is said in words")
+		check(menu.settings._rate_line.text.begins_with("In use: "), "and it is said in words")
 	menu.free()
 
 

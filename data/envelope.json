@@ -1,0 +1,139 @@
+{
+	"tape": ["ceiling_office", "ceiling_lift", "floor_office", "floor_lift", "ceiling_corridor", "radio_top"],
+	"ways": [
+		{"id": "wall", "ends": ["ceiling_lift", "ceiling_office"], "metres": 5.8, "text": "5.8 metres along the ceiling, from the fibre box in the lift room and straight through the wall to the office."},
+		{"id": "floor", "ends": ["floor_lift", "floor_office"], "metres": 10.3, "text": "10.3 metres along the floor, out through one door and in through the next. Everything with wheels in this house would roll over it."},
+		{"id": "corridor", "ends": ["ceiling_lift", "ceiling_corridor"], "metres": 9.5, "text": "9.5 metres along the ceiling, from the fibre box to the middle of the corridor."},
+		{"id": "day", "ends": ["ceiling_lift", "radio_top"], "metres": 10.2, "text": "10.2 metres along the ceiling, from the fibre box to the top of the radio in the day room."}
+	],
+	"looks": {
+		"wall_concrete": {"find": "concrete", "text": "This wall is concrete. A hole for a cable takes a big drill and a lot of time."},
+		"wall_thin": {"text": "Plasterboard. You could make a hole for a cable in it in a minute."},
+		"pipe_through": {"find": "pipe", "text": "An old telephone cable comes out of a pipe in the concrete, and has been cut off. It goes nowhere any more. There's room in the pipe for one more cable."},
+		"alarm_box": {"find": "alarm", "text": "The alarm box. It calls the alarm centre on the telephone line beside it. It has a socket for a network cable too, and that one is empty."},
+		"alarm_line": {"find": "alarm", "text": "A telephone cable, with a note in red: The alarm. Don't unplug."},
+		"ha_fibre": {"text": "The fibre box, from the week before Christmas. It has power, and there's nothing in its socket."},
+		"ha_lift": {"text": "A box for the lift. It has a socket for a network cable, with nothing in it, and a sticker with 192.168.10.77."},
+		"air_ceiling": {"find": "air", "text": "The ceiling in the middle of the corridor. A box for the wireless would have nothing in its way here."},
+		"air_wall_high": {"find": "air", "text": "High up on the wall in the corridor. A box for the wireless could hang here, above everybody's heads."},
+		"air_wall_low": {"text": "Low down on the wall in the corridor. A box for the wireless would be hit by the first trolley."},
+		"outlet_1": {"text": "A network socket by the desk. The office computer is plugged in here."},
+		"outlet_2": {"text": "The other network socket by the desk. Nobody uses it."},
+		"outlet_3": {"text": "A network socket in the day room, by the door of the medicine room. The computer with the medicine list is plugged in here."},
+		"outlet_4": {"text": "A network socket in the day room, with nothing in it."},
+		"outlet_5": {"text": "Another network socket in the day room. The computer that they play cards on is plugged in here."},
+		"outlet_6": {"text": "A network socket in the kitchen. Nobody uses it."},
+		"outlet_7": {"text": "A network socket low down in the hall. It's empty."},
+		"outlet_8": {"text": "A network socket at the far end of the corridor. It's empty, like most of them."},
+		"outlet_panel": {"find": "sockets", "text": "Here is the other end of the eight sockets in the walls. The strip says: office, office, medicine, day room, day room, kitchen, hall, corridor. Three of the eight are used."},
+		"ha_old": {"find": "sockets", "text": "An old switch with eight ports. Three of the sockets in the walls go to it, and the printer. No cable goes from here to the fibre box."},
+		"keyboard_note": {"find": "password", "text": "A note under the keyboard, with the name and the password of the office computer: sippbacken, blåsippa71."},
+		"floor_times": {"find": "floor", "text": "The floor in the corridor is polished on Mondays, Wednesdays and Fridays, from twelve to two. No trolleys, no ladders, no cables. In red below that: This goes for EVERYBODY."},
+		"visitors_notice": {"find": "visitors", "text": "To those who visit. Take off your shoes, the coffee is for you too, and ask before you take a picture. At the bottom, by hand: Internet: no, sorry."},
+		"schedule": {"text": "Who works when, in weeks {week} and {next_week}."},
+		"board": {"text": "Accordion music in the day room on {music_date}, with coffee. The hairdresser comes on Tuesday. And Signe in E3 wonders who has gone off with her blue mitten, the left one."},
+		"door_bell": {"text": "A real doorbell on the door of a room. The sign says: Ring."},
+		"lift_button": {"text": "The lift goes up to the laundry and the staff room. Somebody has added: It shakes a bit. It doesn't matter."},
+		"room_w1": {"text": "Ingrid Sjödin. Her Christmas wreath is still up."},
+		"room_w2": {"text": "Nils Åhs. In the photograph he's young, and has a horse and a load of timber."},
+		"room_w3": {"text": "Märta Wiklund. A grandchild has made the drawing, and written Grandma on it."},
+		"room_w4": {"text": "Evert Norin. Only the name, by hand, and nothing else."},
+		"room_w5": {"text": "Gunborg Hed. A heart made of straw, with a ribbon."},
+		"room_e1": {"text": "Elsa Rönn. There's a picture of a house on her door."},
+		"room_e2": {"text": "Karl-Erik Ström. He's the only one here with a doorbell."},
+		"room_e3": {"text": "Signe Ödman. She wove what hangs on the door herself."},
+		"room_e4": {"text": "Tyra Lindh. Postcards from seven countries, all in the same handwriting."}
+	},
+	"finds": [
+		{"id": "length", "hours": 1},
+		{"id": "concrete", "hours": 3, "unless": "pipe"},
+		{"id": "pipe", "hours": 0},
+		{"id": "sockets", "hours": 1},
+		{"id": "alarm", "hours": 2},
+		{"id": "air", "hours": 1},
+		{"id": "visitors", "hours": 2, "offer": "Those who visit get an internet of their own, and can't get into yours.", "hers": "that the visitors get an internet of their own"},
+		{"id": "medicine", "hours": 2, "offer": "The computer with the medicine list is never off while we work.", "hers": "that the computer with the medicine list is never off while you work"},
+		{"id": "floor", "hours": 2, "offer": "We're never in the corridor while the floor is polished, from twelve to two.", "hers": "that you stay out of the corridor while the floor is polished"},
+		{"id": "password", "hours": 1, "offer": "The password under the keyboard is changed, and the new one isn't put under a keyboard.", "hers": "that the password under the keyboard has to go"},
+		{"id": "lift", "hours": 1, "offer": "The lift firm can read the box for the lift from where they are, and gets into nothing else.", "hers": "that the lift firm can read their box without coming here"}
+	],
+	"sees": {
+		"malin": {"find": "password", "there": "by the way, there's a note under the keyboard in the office. with the password. i only lifted the keyboard to see what kind it was", "car": "did you see that they've got the password on a note under the keyboard in the office? i only lifted the keyboard to see what kind it was"},
+		"kent_ove": {"find": "pipe", "there": "Look up here. There's a telephone cable that goes nowhere, out of a pipe in the concrete. If one cable got through there, one more will.", "car": "I saw a telephone cable that goes nowhere, up by the ceiling in the office. It comes out of a pipe in the concrete. If one cable got through there, one more will."},
+		"dragan": {"find": "medicine", "there": "I talked to the woman with the cycle helmet. She was alone here last night. She says that the computer with the medicine list must never be off. Two times the list has been gone when she needed it.", "car": "I talked to the woman with the cycle helmet before we left. She was alone there last night. She says that the computer with the medicine list must never be off. Two times the list has been gone when she needed it."},
+		"marita": {"find": "floor", "there": "I read what they've put up on the walls while you were busy. Between twelve and two, three days a week, nobody may be in the corridor with a ladder. They polish the floor then.", "car": "I read what they'd put up on the walls. Between twelve and two, three days a week, nobody may be in the corridor with a ladder. They polish the floor then."}
+	},
+	"paper_head": "What Sippbacken, Kråkvilan and Lindvreten need",
+	"demands": [
+		{"id": "day", "asks": "Somebody who comes in the daytime, on the day I call. Not somebody who gets back to me.", "offer": "{who} comes in the daytime, on the day you call.", "alone": "I come myself, in the daytime, on the day you call.", "missed": "who comes in the daytime"},
+		{"id": "same", "asks": "It must be done in the same way in all three houses, so that whoever works in one can work in the others.", "offer": "All three houses are done in the same way, and you get it on paper.", "missed": "doing it in the same way in all three houses"},
+		{"id": "alarm", "asks": "The alarm centre must always get through to the alarm box. Nobody else from outside may.", "offer": "The alarm centre always gets through to the alarm box, and nobody else from outside does.", "missed": "the alarm centre"},
+		{"id": "one", "asks": "One bill a month for all three, with the same sum on it every time.", "offer": "One bill a month for all three houses, with the same sum on it every time.", "missed": "one bill with the same sum every month"}
+	],
+	"room": 6,
+	"other": {"name": "Rågbacka Data", "once": 14900, "monthly": 8400},
+	"more_percent": 10,
+	"most": 99999,
+	"most_hours": 200,
+	"today": 9300,
+	"boxes_home": 2790,
+	"km_round": 112,
+	"km_kr": 3,
+	"pad": {
+		"hours": {
+			"name": "Hours of work", "unit": "hours",
+			"known": [
+				{"text": "We charge {hour} kr for an hour."},
+				{"found": "length", "text": "You've measured how long the cable at Sippbacken has to be."},
+				{"found": "pipe", "text": "There's a pipe through the concrete between the lift room and the office. Nobody has to drill there."},
+				{"found": "concrete", "not_found": "pipe", "text": "The wall between the lift room and the office is concrete, and takes time to drill through."},
+				{"found": "sockets", "text": "There are eight sockets in the walls at Sippbacken, and five of them are free. They all end under the desk in the office."},
+				{"found": "alarm", "text": "The alarm centre has to be called before anybody touches the alarm box."},
+				{"found": "air", "text": "There's a good place in the corridor for the box with the wireless."},
+				{"found": "floor", "text": "Between twelve and two on Mondays, Wednesdays and Fridays nobody can work in the corridor."},
+				{"found": "medicine", "text": "The computer with the medicine list can't be switched off while we work."},
+				{"found": "visitors", "text": "The visitors' internet has to be kept apart from everything else."},
+				{"found": "lift", "text": "The box for the lift should be plugged in too."}
+			],
+			"guess": [
+				{"text": "Jocke thinks that one house takes five hours, if nothing is in the way."},
+				{"not_found": "length", "text": "How long the cable has to be is a guess."},
+				{"not_heard": "home/manager/say/houses", "text": "You haven't seen the other two houses."},
+				{"heard": "home/manager/say/houses", "text": "Kråkvilan has everything in the laundry, and Lindvreten in a low cellar. You haven't seen either of them."}
+			]
+		},
+		"boxes": {
+			"name": "Boxes", "unit": "kr",
+			"known": [{"text": "A router, a switch and a box for the wireless cost {home_kr} kr together. For three houses that's {three_kr} kr."}],
+			"guess": [
+				{"not_heard": "home/manager/say/houses", "text": "That's if the other two houses need the same as Sippbacken."},
+				{"heard": "home/manager/say/houses", "text": "That's if the other two houses need the same as Sippbacken. They have as many computers there."}
+			]
+		},
+		"driving": {
+			"name": "Driving", "unit": "kr",
+			"known": [{"text": "Driving to all three and back once is {km} km. Jocke counts {km_kr} kr for a kilometre, so that's {trip_kr} kr."}],
+			"guess": [{"text": "That's if we only have to go to each of them once."}]
+		},
+		"month": {
+			"name": "Each month", "unit": "kr",
+			"known": [
+				{"when": "hired", "text": "{who} costs {pay} kr a month, with taxes and fees."},
+				{"when": "alone", "text": "You're the one who goes there when something stops."},
+				{"heard": "home/manager/say/today", "text": "Today they pay {today} kr a month for all three."},
+				{"when": "clinic_month", "text": "The clinic pays us {clinic} kr a month."},
+				{"when": "school_month", "text": "The school pays us {school} kr a month."}
+			],
+			"guess": [{"text": "Nobody knows how often something will stop in three houses."}]
+		},
+		"once": {"name": "Paid once", "unit": "kr"},
+		"monthly": {"name": "Paid each month", "unit": "kr"},
+		"added": "Hours, boxes and driving together: {sum} kr",
+		"known_head": "What we know",
+		"guess_head": "What we guess",
+		"offer_head": "What it says on the paper",
+		"figures_head": "What it says in the envelope. She counts a whole year.",
+		"shut": "Put it in the envelope and shut it",
+		"shut_done": "Shut. Inger Stavling opens it on {date}."
+	}
+}

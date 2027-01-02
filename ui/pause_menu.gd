@@ -2,18 +2,19 @@ class_name PauseMenu
 extends "res://ui/sheets/sheet.gd"
 ## The pause menu. Settings are read from and written to GameSettings at once. The game
 ## listens for the signals and does the rest: applying a graphics preset to its own
-## environment, turning the mouse, saving, starting over, quitting.
+## environment, turning the mouse, saving, leaving.
 ##
-## Resume, Esc and Close all emit resume_requested and close the sheet. Start over closes
-## it too, after the player has said yes once.
-
-const Settings := preload("res://game/settings/game_settings.gd")
-const Presets := preload("res://game/settings/graphics_presets.gd")
+## Resume, Esc and Close all emit resume_requested and close the sheet.
 
 signal resume_requested
-signal start_over_requested
 ## The player pressed "Save now". Answer with set_saved_text().
 signal save_requested
+## The player wants what is played now saved a second time, under this name. Answer with show_copy().
+signal copy_requested(copy_name: String)
+## Somebody else has saved the playthrough. The player wants this one there all the same, and the other one kept. Answer with set_others().
+signal save_here_requested
+## These two save first. When that does not work, answer with ask_to_leave().
+signal start_screen_requested
 signal quit_requested
 ## The player chose a preset. It is already saved. Apply it with GraphicsPresets.apply().
 ## The same is sent when only the sharpness was changed.
@@ -42,33 +43,32 @@ var _drawing_row: Array[Control] = []
 var _keys: GridContainer
 var _own_rows: Array[Control] = []
 var _resume: Button
-var _preset_buttons: Dictionary = {}
-var _preset_marks: Dictionary = {}
-var _preset_line: Label
-var _sharp_buttons: Dictionary[float, Button] = {}
-var _sharp_line: Label
-var _rate_buttons: Dictionary[String, Button] = {}
-var _rate_line: Label
-## Pictures a second the screen shows. 0 asks the display when the menu is opened.
-var screen_rate: float = 0.0
-var _sensitivity: HSlider
-var _sensitivity_value: Label
-var _volume: HSlider
-var _volume_value: Label
-var _fullscreen: CheckBox
-var _guidance: CheckBox
-var _settings: VBoxContainer
+var settings: SettingsPart
 var _main_buttons: HBoxContainer
-var _confirm: PanelContainer
-var _keep_button: Button
-var _filling: bool = false
 var _save: Button
+var _save_copy: Button
 var _saved_line: Label
+## The save the player is in, for the name of a copy.
+var own_save: String = ""
+## Where the name of the copy is written.
+var _copy: PanelContainer
+var _copy_name: LineEdit
+var _copy_line: Label
+## The question when leaving would cost the player something.
+var _confirm: PanelContainer
+var _confirm_line: Label
+var _stay: Button
+var _leave: Callable
+var _leave_button: Button
+## What only is there when somebody else has saved the playthrough.
+var _others_buttons: Array[Button] = []
+var _others: String = ""          ## the sentence about it, "" when nobody has
+var _copy_words: Label
 
 
 func _init() -> void:
 	super()
-	sheet_size = Vector2(1120, 540)
+	sheet_size = Vector2(1330, 540)  # wide enough for one line to a key, also where a room has keys of its own
 	tilt_degrees = 0.8
 	set_title("Paused")
 
@@ -82,83 +82,17 @@ func _init() -> void:
 	var columns := HBoxContainer.new()
 	columns.add_theme_constant_override("separation", 26)
 	content.add_child(columns)
-	_settings = VBoxContainer.new()
-	_settings.add_theme_constant_override("separation", 10)
-	_settings.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_settings.size_flags_stretch_ratio = 1.35
-	columns.add_child(_settings)
+	settings = SettingsPart.new(self)
+	settings.size_flags_stretch_ratio = 0.92
+	settings.graphics_changed.connect(graphics_changed.emit)
+	settings.sensitivity_changed.connect(sensitivity_changed.emit)
+	settings.guidance_changed.connect(guidance_changed.emit)
+	columns.add_child(settings)
 	columns.add_child(VSeparator.new())
 	var controls := VBoxContainer.new()
 	controls.add_theme_constant_override("separation", 10)
 	controls.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	columns.add_child(controls)
-
-	_settings.add_child(make_heading("Graphics"))
-	var presets := HBoxContainer.new()
-	presets.add_theme_constant_override("separation", 10)
-	_settings.add_child(presets)
-	var group := ButtonGroup.new()
-	for preset: String in Settings.PRESETS:
-		var button: Button = make_button(preset, "tick")
-		button.toggle_mode = true
-		button.button_group = group
-		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		button.pressed.connect(_on_preset.bind(preset))
-		presets.add_child(button)
-		_preset_buttons[preset] = button
-		_preset_marks[preset] = button.get_node("Mark")
-	_preset_line = make_text("", "Small")
-	_settings.add_child(_preset_line)
-
-	_settings.add_child(make_heading("Sharpness"))
-	var sizes := HBoxContainer.new()
-	sizes.add_theme_constant_override("separation", 10)
-	_settings.add_child(sizes)
-	var size_group := ButtonGroup.new()
-	for sharpness: float in Presets.SHARPNESS:
-		var button: Button = make_button(Presets.SHARPNESS[sharpness], "tick")
-		button.toggle_mode = true
-		button.button_group = size_group
-		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		button.pressed.connect(_on_sharpness.bind(sharpness))
-		sizes.add_child(button)
-		_sharp_buttons[sharpness] = button
-	_sharp_line = make_text("", "Small")
-	_settings.add_child(_sharp_line)
-
-	_settings.add_child(make_heading("Frame rate"))
-	var rates := HBoxContainer.new()
-	rates.add_theme_constant_override("separation", 10)
-	_settings.add_child(rates)
-	var rate_group := ButtonGroup.new()
-	for limit: String in Settings.FRAME_LIMITS:
-		# What the numbers are depends on the screen, so they are written when the menu opens.
-		var button: Button = make_button("No limit", "tick")
-		button.toggle_mode = true
-		button.button_group = rate_group
-		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		button.pressed.connect(_on_frame_limit.bind(limit))
-		rates.add_child(button)
-		_rate_buttons[limit] = button
-	_rate_line = make_text("", "Small")
-	_settings.add_child(_rate_line)
-
-	var sensitivity_row: Array = _slider_row("Mouse sensitivity", Settings.SENSITIVITY_MIN, Settings.SENSITIVITY_MAX, 0.05)
-	_sensitivity = sensitivity_row[0] as HSlider
-	_sensitivity_value = sensitivity_row[1] as Label
-	_sensitivity.value_changed.connect(_on_sensitivity)
-	var volume_row: Array = _slider_row("Volume", 0.0, 1.0, 0.05)
-	_volume = volume_row[0] as HSlider
-	_volume_value = volume_row[1] as Label
-	_volume.value_changed.connect(_on_volume)
-
-	_fullscreen = CheckBox.new()
-	_fullscreen.toggled.connect(_on_fullscreen)
-	_settings.add_child(_fullscreen)
-	_guidance = CheckBox.new()
-	_guidance.tooltip_text = "Shows marks in the room and on the screens for the step you are on."
-	_guidance.toggled.connect(_on_guidance)
-	_settings.add_child(_guidance)
 
 	controls.add_child(make_heading("Controls"))
 	var keys := GridContainer.new()
@@ -175,10 +109,17 @@ func _init() -> void:
 	set_has_drawing(false)
 	# Saving sits under the controls: the button, and under it when it was last done.
 	controls.add_child(HSeparator.new())
+	var saving := HBoxContainer.new()
+	saving.add_theme_constant_override("separation", 12)
+	controls.add_child(saving)
 	_save = make_button("Save now", "tick")
-	_save.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_save.pressed.connect(func() -> void: save_requested.emit())
-	controls.add_child(_save)
+	saving.add_child(_save)
+	_save_copy = make_button("Save a copy with a name", "note")
+	_save_copy.pressed.connect(_ask_for_name)
+	saving.add_child(_save_copy)
+	_copy = _build_copy()
+	controls.add_child(_copy)
 	_saved_line = make_text("", "Small")
 	_saved_line.visible = false
 	controls.add_child(_saved_line)
@@ -187,10 +128,10 @@ func _init() -> void:
 	_main_buttons = HBoxContainer.new()
 	_main_buttons.add_theme_constant_override("separation", 12)
 	content.add_child(_main_buttons)
-	var start_over: Button = make_button("Start over", "cable")
-	start_over.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	start_over.pressed.connect(_ask_start_over)
-	_main_buttons.add_child(start_over)
+	var to_start: Button = make_button("To the start screen", "arrow")
+	to_start.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	to_start.pressed.connect(func() -> void: start_screen_requested.emit())
+	_main_buttons.add_child(to_start)
 	var quit: Button = make_button("Quit to desktop", "close")
 	quit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	quit.pressed.connect(func() -> void: quit_requested.emit())
@@ -203,24 +144,118 @@ func _init() -> void:
 	var ask := VBoxContainer.new()
 	ask.add_theme_constant_override("separation", 10)
 	_confirm.add_child(ask)
-	ask.add_child(make_text("Start again from the first evening? The saved game is thrown away too."))
+	_confirm_line = make_text("")
+	ask.add_child(_confirm_line)
 	var answers := HBoxContainer.new()
 	answers.add_theme_constant_override("separation", 12)
 	ask.add_child(answers)
-	var yes: Button = make_button("Start over", "tick")
-	yes.pressed.connect(_on_start_over_confirmed)
-	answers.add_child(yes)
-	_keep_button = make_button("Keep it", "cross")
-	_keep_button.pressed.connect(_hide_confirm)
-	answers.add_child(_keep_button)
+	var as_copy: Button = make_button("Save mine with a new name", "note")
+	as_copy.pressed.connect(func() -> void:
+		if not is_double_click():
+			_set_confirm_visible(false)
+			_ask_for_name())
+	var here: Button = make_button("Save mine here", "tick")
+	here.pressed.connect(func() -> void:
+		if not is_double_click():
+			save_here_requested.emit())
+	_others_buttons = [as_copy, here]
+	for button: Button in _others_buttons:
+		answers.add_child(button)
+	_stay = make_button("Stay here", "cross")
+	_stay.pressed.connect(_hide_confirm)
+	answers.add_child(_stay)
+	_leave_button = make_button("Leave without saving", "arrow")
+	_leave_button.pressed.connect(func() -> void:
+		if not is_double_click():
+			_leave.call())
+	answers.add_child(_leave_button)
+
+
+func _build_copy() -> PanelContainer:
+	var panel := PanelContainer.new()
+	panel.theme_type_variation = "Field"
+	panel.visible = false
+	var lines := VBoxContainer.new()
+	lines.add_theme_constant_override("separation", 8)
+	panel.add_child(lines)
+	_copy_words = make_text("")
+	lines.add_child(_copy_words)
+	_copy_name = LineEdit.new()
+	_copy_name.max_length = Playthroughs.LONGEST_NAME
+	_copy_name.text_submitted.connect(func(_text: String) -> void: _send_copy())
+	lines.add_child(_copy_name)
+	_copy_line = make_text("", "Problem")
+	lines.add_child(_copy_line)
+	var answers := HBoxContainer.new()
+	answers.add_theme_constant_override("separation", 12)
+	lines.add_child(answers)
+	var send: Button = make_button("Save the copy", "tick")
+	send.pressed.connect(_send_copy)
+	answers.add_child(send)
+	var back: Button = make_button("No copy", "cross")
+	back.pressed.connect(_no_copy)
+	answers.add_child(back)
+	return panel
+
+
+func _ask_for_name() -> void:
+	_copy_name.text = Playthroughs.copy_name(Playthroughs.name_at(own_save))
+	_copy_line.visible = false
+	_copy_words.text = "What should the copy be called? It becomes a playthrough of its own, and you go on in the one you are in." if _others == "" \
+			else "What should yours be called? It becomes a playthrough of its own, and you go on in that one."
+	_copy.visible = true
+	_saved_line.visible = false
+	_save_copy.disabled = true
+	refit()
+	_copy_name.grab_focus()
+	_copy_name.select_all()
+
+
+func _send_copy() -> void:
+	if not is_double_click():
+		copy_requested.emit(_copy_name.text)
+
+
+## How it went with the copy. With `ok` the name field goes, and the line says where the copy is.
+func show_copy(ok: bool, text: String) -> void:
+	if ok:
+		_hide_copy()
+		set_saved_text(text)
+		return
+	_copy_line.text = text
+	_copy_line.visible = true
+	refit()
+	_copy_name.grab_focus()
+
+
+## Thinking better of it. When somebody else has saved this one, the question that led here comes back.
+func _no_copy() -> void:
+	_hide_copy()
+	if _others != "":
+		_ask()
+
+
+func _hide_copy() -> void:
+	var was_asking: bool = _copy.visible
+	_copy.visible = false
+	_save_copy.disabled = false
+	_show_saved_line()
+	if was_asking and is_open and _save_copy.is_inside_tree():
+		_save_copy.grab_focus()
+	refit()
 
 
 ## The line under "Save now": when the game was last saved, or why it could not be.
 ## Empty takes the line away.
 func set_saved_text(text: String) -> void:
 	_saved_line.text = text
-	_saved_line.visible = text != ""
+	_show_saved_line()
 	refit()
+
+
+## Not while a name is asked for, and not when the same sentence stands in the question below.
+func _show_saved_line() -> void:
+	_saved_line.visible = _saved_line.text != "" and not _copy.visible and not (_confirm.visible and _others != "")
 
 
 ## True where the player has a drawing of the place, so that Tab does something.
@@ -252,107 +287,22 @@ func set_has_drawing(on: bool) -> void:
 
 ## Open the menu showing the current settings.
 func open_menu() -> void:
-	_fill()
+	settings.fill()
 	_hide_confirm()
+	_hide_copy()
 	refit()
 	open_sheet()
 
 
 func open_sheet() -> void:
 	if not is_open:
-		_fill()
+		settings.fill()
+		_leave = Callable()
 		_set_confirm_visible(false)
+		_hide_copy()
+		if _others != "":
+			_ask()
 	super()
-
-
-func _fill() -> void:
-	_filling = true
-	_mark_preset(Settings.graphics_preset)
-	_mark_sharpness(Settings.sharpness)
-	_mark_frame_limit(Settings.frame_limit)
-	_sensitivity.value = Settings.mouse_sensitivity
-	_volume.value = Settings.volume
-	_fullscreen.button_pressed = Settings.fullscreen
-	_guidance.button_pressed = Settings.guidance
-	_filling = false
-	_write_values()
-
-
-func _write_values() -> void:
-	_sensitivity_value.text = "%.2f x" % _sensitivity.value
-	_volume_value.text = "off" if _volume.value <= 0.001 else "%d %%" % roundi(_volume.value * 100.0)
-	_fullscreen.text = "Fullscreen: on" if _fullscreen.button_pressed else "Fullscreen: off"
-	_guidance.text = "Show where to click: on" if _guidance.button_pressed else "Show where to click: off"
-
-
-func _mark_preset(preset: String) -> void:
-	for preset_name: String in _preset_buttons:
-		var chosen: bool = preset_name == preset
-		(_preset_buttons[preset_name] as Button).set_pressed_no_signal(chosen)
-		(_preset_marks[preset_name] as Control).visible = chosen
-	_preset_line.text = "In use: %s. %s" % [preset, Presets.describe(preset)]
-
-
-func _mark_sharpness(sharpness: float) -> void:
-	for size: float in _sharp_buttons:
-		var chosen: bool = is_equal_approx(size, sharpness)
-		_sharp_buttons[size].set_pressed_no_signal(chosen)
-		(_sharp_buttons[size].get_node("Mark") as Control).visible = chosen
-	_sharp_line.text = "In use: %s. %s" % [Presets.SHARPNESS[Presets.nearest_sharpness(sharpness)], Presets.describe_sharpness(sharpness)]
-
-
-## A screen at 60 has nothing between 60 and all it shows, so only different numbers are offered.
-func _mark_frame_limit(limit: String) -> void:
-	var shows: float = screen_rate
-	if shows <= 0.0:
-		shows = DisplayServer.screen_get_refresh_rate(DisplayServer.window_get_current_screen())
-	var all: int = roundi(shows) if shows > 0.0 else 60
-	var even: int = Settings.frames_of("even", shows)
-	var numbers: Dictionary[String, int] = {"even": even, "60": 60, "screen": all}
-	var offered: Dictionary[String, bool] = {"even": true, "60": even > 60, "screen": all > even, "none": true}
-	var chosen: String = limit if offered[limit] else "even"
-	for key: String in _rate_buttons:
-		var button: Button = _rate_buttons[key]
-		if numbers.has(key):
-			button.text = str(numbers[key])
-		button.visible = offered[key]
-		button.set_pressed_no_signal(key == chosen)
-		(button.get_node("Mark") as Control).visible = key == chosen
-	match chosen:
-		"even":
-			_rate_line.text = "In use: %d frames a second. Your screen can show %d, but this is easier on the graphics card." % [even, all] if even < all \
-					else "In use: %d frames a second, as many as your screen can show." % even
-		"60":
-			_rate_line.text = "In use: 60 frames a second. The least work for the graphics card."
-		"screen":
-			_rate_line.text = "In use: %d frames a second, all your screen can show. More work for the graphics card." % all
-		"none":
-			_rate_line.text = "In use: no limit. The graphics card runs flat out, and the picture can tear."
-
-
-func _slider_row(label_text: String, low: float, high: float, step: float) -> Array:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
-	_settings.add_child(row)
-	var label := Label.new()
-	label.text = label_text
-	label.custom_minimum_size.x = 190.0
-	row.add_child(label)
-	var slider := HSlider.new()
-	slider.min_value = low
-	slider.max_value = high
-	slider.step = step
-	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	slider.custom_minimum_size = Vector2(200, 28)
-	slider.tooltip_text = label_text
-	row.add_child(slider)
-	var value := Label.new()
-	value.theme_type_variation = "Mono"
-	value.custom_minimum_size.x = 86.0
-	value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	row.add_child(value)
-	return [slider, value]
 
 
 func _on_resume() -> void:
@@ -360,80 +310,52 @@ func _on_resume() -> void:
 	close_sheet()
 
 
-func _on_preset(preset: String) -> void:
-	_mark_preset(preset)
-	var its_own: float = Presets.sharpness_of(preset)
-	_mark_sharpness(its_own)
-	if preset == Settings.graphics_preset and is_equal_approx(its_own, Settings.sharpness):
-		return
-	Settings.choose_preset(preset)
-	Settings.save_settings()
-	graphics_changed.emit(preset)
+## The game could not be saved. `why` says so. `leave` is what is done when the player goes all the same.
+func ask_to_leave(why: String, leave: Callable) -> void:
+	_hide_copy()
+	_leave = leave
+	is_double_click()  # the second click of two on the button before this must not answer it
+	_ask(why)
 
 
-func _on_sharpness(sharpness: float) -> void:
-	_mark_sharpness(sharpness)
-	if is_equal_approx(sharpness, Settings.sharpness):
-		return
-	Settings.sharpness = sharpness
-	Settings.save_settings()
-	graphics_changed.emit(Settings.graphics_preset)
+## Somebody else has saved the playthrough that is played, and `why` says so. "" when that is over. It is asked about as long as the menu is open.
+func set_others(why: String) -> void:
+	var is_new: bool = why != _others
+	_others = why
+	if why == "" and is_new:
+		_set_confirm_visible(false)
+	elif why != "" and is_open and not _copy.visible and (is_new or not _confirm.visible):
+		_ask()
+	refit()
 
 
-func _on_frame_limit(limit: String) -> void:
-	_mark_frame_limit(limit)
-	if limit == Settings.frame_limit:
-		return
-	Settings.frame_limit = limit
-	Settings.save_settings()
-	Settings.apply_frame_rate()
+## Yours has been saved after all. If the player was on the way out, that is where it goes on.
+func go_on_leaving() -> void:
+	var leave: Callable = _leave
+	_leave = Callable()
+	if leave.is_valid():
+		leave.call()
 
 
-func _on_sensitivity(value: float) -> void:
-	_write_values()
-	if _filling:
-		return
-	Settings.mouse_sensitivity = value
-	Settings.save_settings()
-	sensitivity_changed.emit(value)
-
-
-func _on_volume(value: float) -> void:
-	_write_values()
-	if _filling:
-		return
-	Settings.volume = value
-	Settings.save_settings()
-	Settings.apply_audio_and_window()
-
-
-func _on_fullscreen(on: bool) -> void:
-	_write_values()
-	if _filling:
-		return
-	Settings.fullscreen = on
-	Settings.save_settings()
-	Settings.apply_audio_and_window()
-
-
-func _on_guidance(on: bool) -> void:
-	_write_values()
-	if _filling:
-		return
-	Settings.guidance = on
-	Settings.save_settings()
-	guidance_changed.emit(on)
-
-
-func _ask_start_over() -> void:
+func _ask(why: String = _others) -> void:
+	var is_leaving: bool = _leave.is_valid()
+	_confirm_line.text = why
+	if _others != "":
+		_confirm_line.text += " You can save yours with a new name and go on in that one. Or you save yours here, and then the other one gets a name of its own under My playthroughs."
+	if is_leaving:
+		_confirm_line.text += " If you leave now, what you have done since it was last saved is lost."
+	_leave_button.visible = is_leaving
+	for button: Button in _others_buttons:
+		button.visible = _others != ""
 	_set_confirm_visible(true)
-	if _keep_button.is_inside_tree():
-		_keep_button.grab_focus()
+	if _stay.is_inside_tree():
+		_stay.grab_focus()
 	refit()
 
 
 func _hide_confirm() -> void:
 	var was_asking: bool = _confirm.visible
+	_leave = Callable()
 	_set_confirm_visible(false)
 	if was_asking and is_open and _resume.is_inside_tree():
 		_resume.grab_focus()
@@ -442,18 +364,16 @@ func _hide_confirm() -> void:
 
 func _set_confirm_visible(asking: bool) -> void:
 	_confirm.visible = asking
+	_show_saved_line()
 	_main_buttons.visible = not asking
-
-
-func _on_start_over_confirmed() -> void:
-	_set_confirm_visible(false)
-	start_over_requested.emit()
-	close_sheet()
 
 
 ## Esc backs out of the question first. Otherwise it resumes.
 func _cancel() -> void:
 	if _confirm.visible:
 		_hide_confirm()
+		return
+	if _copy.visible:
+		_no_copy()
 		return
 	_on_resume()

@@ -327,10 +327,7 @@ func test_a_paper_is_left_for_tomorrow() -> void:
 	equal([home["hooks"], home["known"]], [["Rolf Westin"], true], "Rolf's can be done tomorrow")
 	var says: String = CalendarSheet._going_home(home, int(firm(h)["day"]))
 	check(says.contains("Rolf Westin") and says.count("Rolf") == 1, "it says whose: " + says)
-	if int(home["day"]) == int(firm(h)["day"]) + 1:
-		equal(CalendarSheet.way_home(firm(h)), "Go home until " + tomorrow, "and the button says the day")
-	else:
-		equal(home["soon"], int(firm(h)["day"]) + 1, "and there is a way home until tomorrow")
+	equal(CalendarSheet.way_home(firm(h)), "Go home until " + tomorrow, "and the button says the day")
 	# On the last evening it is his son-in-law who comes tomorrow.
 	var one: Dictionary = h._sim.firm.errands.paper("mill")
 	while Errands.lost_day(one) > h._sim.firm.day + 1:
@@ -340,6 +337,24 @@ func test_a_paper_is_left_for_tomorrow() -> void:
 	equal(firm(h)["rest"]["hooks"], [], "nobody says that there is time for it tomorrow")
 	# With nothing on the hooks there is nothing of the kind.
 	equal(firm(papers_done())["rest"]["hooks"], [], "nothing left, nothing said")
+
+
+## Papers can hang. They are there again the next evening they can be done, and whoever leaves them then as well is not brought back to them evening
+## after evening: the way home goes on to what comes next. A save in between remembers it, and one that is done brings the others back.
+func test_the_same_papers_left_twice() -> void:
+	var h := GameHost.new(7)
+	check(h.load_save(SaveFile.migrate(JSON.parse_string(FileAccess.get_file_as_string("res://tests/saves/v10_papers.json")) as Dictionary)), "the three papers hang in November")
+	var today: int = int(firm(h)["day"])
+	check(str(firm(h)["rest"]["left"]) != "" and bool(firm(h)["rest"]["known"]), "they can be done tonight, and that is said: %s" % firm(h)["rest"])
+	var leads_to: int = int(firm(h)["rest"]["day"])
+	does(h, EndDayCommand.new())
+	equal(int(firm(h)["day"]), leads_to, "the way home leads to the next evening for them")
+	check(leads_to > today, "which is a later one")
+	var again := GameHost.new(7)
+	check(again.load_save(JSON.parse_string(JSON.stringify(h.to_save())) as Dictionary), "it loads")
+	for one: GameHost in [h, again]:
+		check(not str(firm(one)["rest"]["left"]).contains("papers"), "they were left the evening before, so home leads past them: %s" % firm(one)["rest"])
+		check(str(firm(one)["rest"]["why"]) != "what is still on the hooks", "and they are not the reason any more: %s" % firm(one)["rest"])
 
 
 ## Agneta's mail is told of as one mail, and no longer once it has been read.

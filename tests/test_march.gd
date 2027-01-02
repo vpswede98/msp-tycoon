@@ -1,0 +1,217 @@
+extends "res://tests/case_march.gd"
+## The two Mondays: who looks after Zeb, what he does, the letter, and what a week later brings to whoever changed the number and to whoever did not.
+
+
+func test_nothing_of_it_when_it_is_off() -> void:
+	var h: GameHost = before("malin", 2, BEST, true)
+	SpringJob.forced = 0
+	for _i: int in 12:
+		does(h, EndDayCommand.new())
+	check(not March.is_on(h._sim.firm) and not (h.to_save()["firm"]["spring"] as Dictionary).has("march"), "nothing comes, and nothing is in the save")
+	check(not ZebDays.is_whole_day(GameDate.day_of(2009, 3, 5)), "and Zeb is at school")
+
+
+func test_it_comes_although_nobody_went_to_barometerboden() -> void:
+	drives = false
+	for who: String in ["malin", "nobody"]:
+		var h: GameHost = begun(who, 0)
+		equal(int(ShopDay.of(h._sim.firm)["missed"]), 2, who + ": he expected us on two days")
+		equal([March.stage(h._sim.firm), firm(h)["date"]["text"]], ["practice", "Monday 2 March"], who + ": and March is as it always is")
+	drives = true
+
+
+func test_the_first_monday() -> void:
+	var h: GameHost = begun()
+	equal(str(firm(h)["date"]["text"]), "Monday 2 March", "the day")
+	equal(clock(h), "09:45", "in the morning")
+	equal(march(h)["finder"], "zeb", "Zeb is here")
+	equal(Guide.step(h.get_state()), "march_form", "the form first")
+	equal(march(h)["can_sign"], ["player", "malin"], "two can have their name on it")
+	refused(h.submit(SignFormCommand.new("dragan")), "MARCH_WHO", "somebody who doesn't work here", "who")
+	does(h, SignFormCommand.new("malin"))
+	refused(h.submit(SignFormCommand.new("player")), "MARCH_NO_FORM", "only once")
+	equal(Guide.step(h.get_state()), "march_send", "then the paper goes out")
+	equal(march(h)["goes_to"], "Lindvreten", "to the home that has not had it")
+	equal(march(h)["along"], ["", "malin"], "alone, or with Malin")
+	does(h, SendPaperCommand.new(""))
+	equal(clock(h), "11:20", "he calls when he has got there and read it")
+	equal(Guide.step(h.get_state()), "march_call", "and that is what there is to do")
+	var asks: String = phones(h)
+	check(asks.contains("30") and asks.ends_with("who wrote this?"), "with every line right he asks why it is 30: %s" % asks)
+	check(phones(h, "me").contains("why"), "and says what he would do")
+	var version: int = h._sim.firm.standard.version()
+	phones(h, "his")
+	equal(h._sim.firm.standard.version(), version + 1, "a new paper")
+	equal((march(h)["changes"] as Array)[0]["by"], "zeb", "with his name on it")
+	check(str((march(h)["changes"] as Array)[0]["text"]) != "", "and the reason beside it")
+	check(Standard.works(h._sim, THREE), "the third place works")
+	equal(clock(h), "14:40", "and he is on his way back")
+
+	check(not str(Guide.step(h.get_state())).begins_with("march"), "there is nothing more he has to do")
+	equal(march(h)["letter"], {}, "it has not been read")
+
+
+func test_the_letter() -> void:
+	var h: GameHost = begun()
+	var reply: Dictionary = does(h, ReadLetterCommand.new("march"))
+	var text: String = " ".join(PackedStringArray(reply["lines"] as Array))
+	for word: String in ["Monday 9 March", OLD, NEW, "noon"]:
+		check(text.contains(word), "it says " + word)
+	check((h._sim.firm._waiting() as Array).any(func(one: Dictionary) -> bool: return str(one["text"]) == str(March.words("calendar")["change"]) and bool(one.get("told", false))), "whoever has read it has the day in the calendar")
+
+
+func test_hours_and_pay() -> void:
+	var sold: Dictionary = {}
+	for who: String in ["player", "malin"]:
+		var h: GameHost = begun()
+		does(h, SignFormCommand.new(who))
+		does(h, SendPaperCommand.new("malin" if who == "malin" else ""))
+		h._sim.firm.day = GameDate.day_of(2009, 3, 25)
+		sold[who] = March.hours_less(h._sim.firm)
+	equal(sold, {"player": 0, "malin": 7}, "four hours for the form and three for going along")
+
+
+func test_nothing_done_and_he_does_it_himself() -> void:
+	var h: GameHost = begun()
+	until_march(h, "change")
+	equal(str(firm(h)["date"]["text"]), "Monday 9 March", "a week later")
+	equal(march(h)["form"], "player", "the player's name is on it")
+	equal(march(h)["zeb"]["answer"], "none", "nobody answered him")
+	check(MarchPaper.has_been(h._sim, THREE), "he has been there")
+	equal(off(h), [ONE, TWO, THREE], "it beeps in all three")
+
+
+func test_the_same_stop_in_all_three() -> void:
+	var h: GameHost = begun()
+	until_march(h, "change")
+	equal(clock(h), "12:01", "one minute past twelve")
+	var codes: Array = (march(h)["homes"] as Array).map(func(home: Dictionary) -> String: return str(home["why"]["code"]))
+	check(codes.count(codes[0]) == 3 and codes[0] != "OK", "the trace says the same three times: %s" % [codes])
+	for home: Dictionary in march(h)["homes"]:
+		check(str(home["log"]).contains(NEW), "the router has written who was stopped")
+	var said: Array = []
+	for site: String in [ONE, TWO, THREE]:
+		equal(march(h)["rings"], site, "they call one after the other")
+		equal(Guide.step(h.get_state()), "march_answer", "and are answered first")
+		said.append(phones(h))
+	check(str(said[0]).contains("storm") and str(said[1]).contains("cleaner") and str(said[2]).contains("electrician"), "each believes something else")
+	equal(Guide.step(h.get_state()), "march_mend", "then it is mended")
+
+
+func test_done_in_time_with_both() -> void:
+	var h: GameHost = begun()
+	roll(h, "all", [ONE, TWO], [OLD, NEW])
+	equal(off(h), [], "both can get in")
+	until_march(h, "change")
+	equal(off(h), [], "and the day comes without a beep")
+	equal(Guide.step(h.get_state()), "march_friday", "the form for the first week")
+	check(not (march(h)["friday"] as Array).is_empty(), "with what he has done on it")
+	does(h, SignFormCommand.new("player"))
+	equal(Guide.step(h.get_state()), "march_tidy", "then the door for somebody who has moved")
+	roll(h, "all", [ONE, TWO, THREE], [NEW])
+	equal(Guide.step(h.get_state()), "march_why", "and why")
+	does(h, WriteWhyCommand.new("Trygglarm has a new address since 9 March."))
+	check(not str(Guide.step(h.get_state())).begins_with("march"), "then the day is done")
+	until_march(h, "over", 1)
+
+
+func test_changed_too_early() -> void:
+	var h: GameHost = begun()
+	var reply: Dictionary = roll(h, "all", [ONE, TWO], [NEW])
+	equal(off(h), [ONE, TWO], "until Monday they come from the old one, and now they don't get in")
+	equal((reply["says"] as Array).size(), 2, "both homes say so")
+	var money: int = h._sim.firm.money
+	does(h, EndDayCommand.new())
+	equal(str(firm(h)["date"]["text"]), "Tuesday 3 March", "it isn't slept away")
+	equal(money - h._sim.firm.money, 1800, "somebody sat by the panel in two homes")
+	go(h, "office")
+	equal(off(h), [ONE, TWO, THREE], "and the third was set up with the same number")
+	while str(march(h)["rings"]) != "":
+		phones(h)
+	roll(h, "all", [ONE, TWO, THREE], [NEW, OLD])
+	equal(off(h), [], "with both of them it is quiet")
+
+
+## The home beside the one that works takes the number by hand in time, the others don't.
+func test_by_hand_in_time_in_one() -> void:
+	var h: GameHost = begun()
+	roll(h, "hand", [TWO], [OLD, NEW])
+	until_march(h, "change")
+	equal(off(h), [ONE, THREE], "it beeps where nobody has been")
+
+
+func test_each_of_the_four_and_nobody() -> void:
+	for who: String in WHO:
+		var h: GameHost = begun("malin" if who == "marita" else who)
+		if who == "marita":
+			h._sim.firm.staff.hired = who
+			h._sim.after_command("reset")
+		equal((march(h)["can_sign"] as Array).size(), 1 if who == "nobody" else 2, "%s can sign" % who)
+		equal((march(h)["along"] as Array).size(), 1 if who == "nobody" else 2, "%s can go along" % who)
+		does(h, SignFormCommand.new((march(h)["can_sign"] as Array)[-1]))
+		does(h, SendPaperCommand.new((march(h)["along"] as Array)[-1]))
+		phones(h)
+		phones(h, "somebody")
+		phones(h, "keep")
+		until_march(h, "change")
+		equal(off(h).size(), 3, "%s: three beep" % who)
+
+
+func test_without_zeb_somebody_of_ours_finds_the_line() -> void:
+	var h: GameHost = begun("dragan", 2, BEST.merged({"outside": "same"}, true), false)
+	equal(march(h)["finder"], "dragan", "he goes")
+	check(not bool(march(h)["to_sign"]), "there is no form")
+	equal(Guide.step(h.get_state()), "march_send", "the paper goes out")
+	does(h, SendPaperCommand.new(""))
+	check(phones(h).contains("203.0.113.131"), "he reads the number that belongs to another home")
+	phones(h, "me")
+	phones(h, "his")
+	equal(MarchPaper.now(h._sim.firm, "outside"), "look", "the line is changed")
+
+
+func test_nobody_at_all_still_gets_the_letter() -> void:
+	var h: GameHost = before("nobody", 2, BEST, false)
+	for _i: int in 10:
+		if March.stage(h._sim.firm) == "change":
+			break
+		does(h, EndDayCommand.new())
+	equal(March.stage(h._sim.firm), "change", "the second Monday comes")
+	equal(off(h).size(), 2, "it beeps in both that were set up")
+
+
+func test_one_home_and_the_shop() -> void:
+	for homes: int in [1, 0]:
+		var h: GameHost = begun("malin", homes)
+		equal(March.stage(h._sim.firm), "practice", "Zeb is there with %d" % homes)
+		equal(march(h)["change_day"], -1, "and there is no second Monday")
+		refused(h.submit(ReadLetterCommand.new("march")), "SPRING_NO_LETTER", "nor a letter", "which")
+		does(h, SignFormCommand.new("player"))
+		equal(march(h)["along"], [], "nobody goes anywhere with the paper")
+		does(h, EndDayCommand.new())
+		equal(March.stage(h._sim.firm), "over", "and that was it")
+
+
+func test_the_player_changes_the_paper_while_he_waits() -> void:
+	var h: GameHost = begun("malin", 2, BEST.merged({"inside": "same"}, true))
+	does(h, SignFormCommand.new("player"))
+	does(h, SendPaperCommand.new(""))
+	check(phones(h).contains("192.168.10.101"), "the printer has a number the router lends")
+	phones(h, "somebody")
+	phones(h, "own")
+	equal(Guide.step(h.get_state()), "march_line", "the line is to be changed")
+	does(h, ChangeStandardCommand.new(BEST))
+	equal(march(h)["zeb"]["answer"], "own", "that was the answer")
+	equal(march(h)["zeb"]["right"], true, "and it holds")
+	check(Standard.works(h._sim, THREE), "he has done it")
+
+
+func test_one_choice_home_at_every_point() -> void:
+	var h: GameHost = begun()
+	equal(firm(h)["rest"]["text"], "Monday 9 March", "he is only here with the form today, so nobody comes back for it tomorrow")
+	for _i: int in 5:
+		if March.stage(h._sim.firm) == "over":
+			break
+		check(bool(h.submit(EndDayCommand.new())["ok"]), "nobody is kept from going home on %s" % firm(h)["date"]["text"])
+	var beeped: bool = h._sim.firm._book.any(func(line: Dictionary) -> bool: return str(line["text"]).begins_with("The alarm centre's own fitter"))
+	check(beeped, "whoever does nothing at all pays for it in the end")
+	equal(March.stage(h._sim.firm), "over", "and it is over")

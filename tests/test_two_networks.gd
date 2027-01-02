@@ -398,7 +398,8 @@ func test_the_list_and_the_orders_agree() -> void:
 					found[item] = true
 			end_day(h)
 	for raw: Variant in shop["items"] as Array:
-		check(found.has(str((raw as Dictionary)["id"])) or (raw as Dictionary).has("sold_by") or (raw as Dictionary).has("only") or str((raw as Dictionary).get("from", "")) == "care_c3", "%s can be bought at some time" % (raw as Dictionary)["id"])
+		# What is for the clinic's spring or the race day is not sold in these stages: tests/test_race_day.gd orders the drums.
+		check(found.has(str((raw as Dictionary)["id"])) or (raw as Dictionary).has("sold_by") or (raw as Dictionary).has("only") or str((raw as Dictionary).get("from", "")) in ["care_c3", "race"], "%s can be bought at some time" % (raw as Dictionary)["id"])
 
 
 ## Whoever has spent everything can still buy both boxes: Jocke lends what is missing.

@@ -1,0 +1,31 @@
+{
+	"steps": [
+		{"type": "lab_add", "model": "pc", "x": 1320, "y": 910},
+		{"type": "lab_add", "model": "laptop", "x": 1325, "y": 1010},
+		{"type": "lab_add", "model": "s8", "x": 1410, "y": 955},
+		{"type": "lab_add", "model": "r40", "x": 1500, "y": 950},
+		{"type": "lab_add", "model": "r40", "x": 1640, "y": 965},
+		{"type": "lab_add", "model": "s8", "x": 1735, "y": 960},
+		{"type": "lab_add", "model": "pc", "x": 1825, "y": 905},
+		{"type": "lab_add", "model": "g140", "x": 1820, "y": 1015},
+		{"type": "connect_cable", "port_a": "d1/eth0", "port_b": "d3/1"},
+		{"type": "connect_cable", "port_a": "d2/eth0", "port_b": "d3/2"},
+		{"type": "connect_cable", "port_a": "d3/8", "port_b": "d4/port1"},
+		{"type": "connect_cable", "port_a": "d4/port2", "port_b": "d5/port2"},
+		{"type": "connect_cable", "port_a": "d5/port1", "port_b": "d6/8"},
+		{"type": "connect_cable", "port_a": "d6/1", "port_b": "d7/eth0"},
+		{"type": "connect_cable", "port_a": "d6/2", "port_b": "d8/eth0"},
+		{"type": "set_router_net", "device_id": "d4", "id": 1, "net": {"name": "Office", "ip": "192.168.10.1", "mask": "255.255.255.0", "dhcp": {"on": true, "first": "192.168.10.100", "last": "192.168.10.199"}}},
+		{"type": "set_router_net", "device_id": "d4", "id": 2, "net": {"name": "To R2", "ip": "10.0.0.1", "mask": "255.255.255.252"}},
+		{"type": "set_router_net", "device_id": "d5", "id": 1, "net": {"name": "Workshop", "ip": "192.168.20.1", "mask": "255.255.255.0", "dhcp": {"on": true, "first": "192.168.20.100", "last": "192.168.20.199"}}},
+		{"type": "set_router_net", "device_id": "d5", "id": 2, "net": {"name": "To R1", "ip": "10.0.0.2", "mask": "255.255.255.252"}},
+		{"type": "set_route", "device_id": "d4", "id": 0, "to": "192.168.20.0", "mask": "255.255.255.0", "via": "10.0.0.2", "distance": 1},
+		{"type": "set_route", "device_id": "d5", "id": 0, "to": "192.168.10.0", "mask": "255.255.255.0", "via": "10.0.0.1", "distance": 1},
+		{"type": "set_server_address", "device_id": "d8", "ip": "192.168.20.10", "mask": "255.255.255.0", "gateway": "192.168.20.1"},
+		{"type": "lab_serve", "device": "d8", "services": ["web"], "names": {}},
+		{"type": "lab_frame", "id": 0, "name": "Office", "x": 1285, "y": 865, "w": 160, "h": 190},
+		{"type": "lab_frame", "id": 0, "name": "Workshop", "x": 1700, "y": 862, "w": 164, "h": 196},
+		{"type": "lab_text", "id": 0, "text": "Three networks. The one in the middle\nonly has room for the two routers.", "x": 1478, "y": 885},
+		{"type": "lab_text", "id": 0, "text": "Each router has been told the way to the other's network.\nPing the server from PC-1. Then take the route away in R2\nand ping again. It still gets there, but the answer\nhas nowhere to go.", "x": 1455, "y": 1040}
+	]
+}

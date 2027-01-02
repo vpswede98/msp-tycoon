@@ -19,9 +19,12 @@ func _run() -> void:
 		await _leave()
 		return
 	await _at_the_start("earlier", "opened the one before it")
-	await _at_the_start("broken", "could not be read")
-	await _at_the_start("newer", "newer version")
 	await _at_the_start("newer_and_before", "opened the one before it")
+	_empty()
+	_put(SAVE, "{ half of a sa")
+	await _sent_back("a broken save", "damaged")
+	_put(SAVE, JSON.stringify({"version": 999, "day": 3}))
+	await _sent_back("one from a newer game", "newer version")
 	await _locked()
 	await _while_playing()
 	await _in_the_night()
@@ -117,7 +120,7 @@ func _at_the_start(kind: String, part: String) -> void:
 	_good()
 	if kind in ["earlier", "newer_and_before"]:
 		DirAccess.rename_absolute(SAVE, SAVE + ".old")
-	_put(SAVE, "{ half of a sa" if kind in ["earlier", "broken"] else JSON.stringify({"version": 999, "day": 3}))
+	_put(SAVE, "{ half of a sa" if kind == "earlier" else JSON.stringify({"version": 999, "day": 3}))
 	await _open()
 	check(kind + ": it is said", _is_read(part), _words())
 	var text: String = _words()

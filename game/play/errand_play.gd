@@ -3,18 +3,23 @@ extends GamePart
 ## The errands on the hooks and the one who works for the firm, in our own two places: what hangs and lies there, what is read, who is rung
 ## and who comes in. Everything is worked out from firm.errands, firm.school and firm.staff, so a loaded game looks the same.
 ##
-## The papers are made when a place is shown. In the garage they lie on the bench, at the office on the desk, the hooks and the window.
+## The papers are made when a place is shown. In the garage they lie on the kitchen table, at the office on the desk, the hooks and the window.
 
 const KIND := "errand"
 const APPLICANTS: Dictionary[String, int] = {"malin": ClinicPeople.Who.MALIN, "kent_ove": ClinicPeople.Who.KENT_OVE, "dragan": ClinicPeople.Who.DRAGAN, "marita": ClinicPeople.Who.MARITA}
 const PAPER := Vector2(0.148, 0.210)
 ## Nearer than this a paper on a hook is read where it hangs.
 const READING := 0.75
-## The bench in the garage: where the paper for the school lies.
-const BENCH := Transform3D(Basis(Vector3(0, 1, 0), 0.22), Vector3(-0.62, 0.763, -1.62))
-## On the desk, from its middle: the letters and the paper.
-const ON_DESK: Dictionary[String, Vector3] = {"letters": Vector3(-0.72, 0.753, 0.05), "paper": Vector3(-0.47, 0.753, 0.17)}
-const ON_GLASS := Vector3(-0.98, 1.36, 3.352)
+## In the garage the paper for the school lies on the kitchen table, behind the mouse and on its lead: there is no room for it on the bench. Its top is towards the wall.
+const ON_TABLE := Transform3D(Basis(Vector3(0, 1, 0), -1.41), Vector3(1.392, 0.7272, -1.458))
+## On the desk, from its middle: the letters on the clipboard, and the paper by the foot of the screen, where nothing else is put.
+const ON_DESK: Dictionary[String, Vector3] = {"letters": Vector3(-0.72, 0.7399, 0.05), "paper": Vector3(-0.272, 0.7358, -0.278)}
+const TURNED: Dictionary[String, float] = {"letters": 0.3, "paper": -0.16}
+## Against the pane, with the writing towards the street. From inside the ink is seen through the paper, and what it says is read by clicking it.
+const ON_GLASS := Transform3D(Basis(Vector3(0, 1, 0), 0.03) * Basis(Vector3(1, 0, 0), PI / 2.0), Vector3(-0.98, 1.36, 3.594))
+const INK_THROUGH := Color(0.153, 0.196, 0.302, 0.30)
+## From the bend of a hook to the middle of a paper. The hook goes through it a finger's width under its upper edge.
+const UNDER_HOOK := -0.087
 
 var is_calling: bool = false     ## it is ten in the morning, dark, and the telephone can be answered
 var page: NotePage
@@ -120,7 +125,7 @@ func on_state() -> void:
 	if _place() == OutWork.OFFICE and _game._places.current() != null:
 		_show_office()
 	elif _game._places.is_garage():
-		_show("paper", _game, BENCH, _has_paper(), _say("tag_paper", {"who": _called()}))
+		_show("paper", _game, ON_TABLE, _has_paper(), _say("tag_paper", {"who": _called()}))
 
 
 func _has_paper() -> bool:
@@ -139,11 +144,29 @@ func _show_office() -> void:
 		_hang_papers(room)
 	var on_desk: Transform3D = (room.get_node("Desk") as Node3D).transform
 	var letters: Dictionary = _staff().get("letters", {})
-	_show("letters", room, on_desk * Transform3D(Basis(Vector3.UP, 0.3), ON_DESK["letters"]), not letters.is_empty() or _hired() != "", _say("tag_folder", {"who": _called()}) if _hired() != "" else _say("tag_letters"))
-	_show("paper", room, on_desk * Transform3D(Basis(Vector3.UP, -0.12), ON_DESK["paper"]), _has_paper(), _say("tag_paper", {"who": _called()}))
+	var is_spring: bool = not GuideSpring.of(_state).is_empty()      # the letters and the note of January are SpringDesk's
+	_show("letters", room, on_desk * Transform3D(Basis(Vector3.UP, TURNED["letters"]), ON_DESK["letters"]), (not letters.is_empty() and not is_spring) or _hired() != "", _say("tag_folder", {"who": _called()}) if _hired() != "" else _say("tag_letters"))
+	_show("paper", room, on_desk * Transform3D(Basis(Vector3.UP, TURNED["paper"]), ON_DESK["paper"]), _has_paper(), _say("tag_paper", {"who": _called()}))
 	var hung: bool = bool(_staff().get("looking", false))
-	var glass := Transform3D(Basis(Vector3.UP, PI + 0.03) * Basis(Vector3.RIGHT, PI / 2.0), ON_GLASS)
-	_show("note", room, glass, hung or _may_hang(), _say("tag_note" if hung else "tag_note_empty"))
+	_show("note", room, ON_GLASS, (hung or _may_hang()) and not is_spring, _say("tag_note" if hung else "tag_note_empty"), str(Staff.file()["note"]["text"]) if hung else "")
+	if _props.has("note"):
+		_shine_through(_props["note"])
+
+
+## The writing as it is seen from behind, on a paper with the light on its other side.
+func _shine_through(prop: Node3D) -> void:
+	for part: String in ["Heading", "Text"]:
+		var front := prop.get_node(part) as Label3D
+		var behind := prop.get_node_or_null(part + "Through") as Label3D
+		if behind == null:
+			behind = front.duplicate() as Label3D
+			behind.name = part + "Through"
+			behind.double_sided = true
+			behind.modulate = INK_THROUGH
+			prop.add_child(behind)
+			behind.position.y = -front.position.y
+		behind.text = front.text
+	(prop.get_node("Use") as Interactable).position.y = -0.02      # on the side it is clicked from
 
 
 func _may_hang() -> bool:
@@ -166,9 +189,13 @@ func _hang_papers(room: Node3D) -> void:
 		if hook == null:
 			continue
 		var id: String = "hook_" + str(one["id"])
-		var lean: float = [0.06, -0.09, 0.03, -0.04][(int(one["hook"]) - 1) % 4]
-		var at := Transform3D(board.global_basis.orthonormalized() * Basis(Vector3.BACK, lean) * Basis(Vector3.RIGHT, PI / 2.0), hook.global_position + board.global_basis.orthonormalized() * Vector3(0, -0.105, 0.014 + 0.004 * float(int(one["hook"]) % 2)))
-		_show(id, room, at, true, str(one["who"]).get_slice(",", 0), str(one["text"]))
+		_show(id, room, on_hook(board.global_basis.orthonormalized(), hook.global_position, int(one["hook"])), true, str(one["who"]).get_slice(",", 0), str(one["text"]))
+
+
+## Where the paper on a hook hangs. `face` is how the board is turned, and `hook` the bend of it.
+static func on_hook(face: Basis, hook: Vector3, number: int) -> Transform3D:
+	var lean: float = [0.06, -0.09, 0.03, -0.04][(number - 1) % 4]
+	return Transform3D(face * Basis(Vector3.BACK, lean) * Basis(Vector3.RIGHT, PI / 2.0), hook + face * Vector3(0, UNDER_HOOK, 0.014 + 0.004 * float(number % 2)))
 
 
 ## A sheet of paper with writing on it, that can be clicked. Its face is up along its own +Y, and its top along -Z.
@@ -195,7 +222,7 @@ func _new_paper(id: String, where: Node3D) -> Node3D:
 	box.size = Vector3(PAPER.x, 0.0007, PAPER.y)
 	sheet.mesh = box
 	var material := StandardMaterial3D.new()
-	material.albedo_color = {"hook_mill": Color("e9dfb4"), "hook_tomas": Color("dfe3df"), "hook_care_mill": Color("e9dfb4"), "hook_care_tomas": Color("dfe3df"), "hook_rest_mill": Color("e9dfb4"), "update_list": Color("ece9e0"), "note": Color("ece7d9"), "letters": Color("e2d9c3")}.get(id, Color("ebe5d3"))
+	material.albedo_color = {"hook_mill": Color("e9dfb4"), "hook_tomas": Color("dfe3df"), "hook_ingegerd": Color("e6dcc6"), "hook_care_mill": Color("e9dfb4"), "hook_care_tomas": Color("dfe3df"), "hook_rest_mill": Color("e9dfb4"), "update_list": Color("ece9e0"), "note": Color("ece7d9"), "letters": Color("e2d9c3")}.get(id, Color("ebe5d3"))
 	material.roughness = 0.93
 	sheet.material_override = material
 	prop.add_child(sheet)
@@ -325,7 +352,7 @@ func _open_hook(id: String) -> void:
 		buttons.append({"id": "drive", "text": _say("drive_garage")})
 	var lines: Array = [one["text"]]
 	for said: String in [] if Errands.only_talks(id) else one["rang"]:
-		lines.append("%s: \"%s\"" % [str(one["who"]).get_slice(",", 0), str((Errands.info(id)["phone"]["lines"] as Dictionary)[said]["answer"]).format(Errands.info(id).get("door", {}))])
+		lines.append("%s: \"%s\"" % [str(one["who"]).get_slice(",", 0), str((Errands.info(id)["phone"]["lines"] as Dictionary)[said]["answer"]).format(Errands.door_values(id))])
 	lines.append_array(updates.about(id))
 	var foot: String = _time_left(left)
 	if Errands.only_talks(id) and left >= int(one["size"]) and left - int(one["phone_size"]) < int(one["size"]):
@@ -359,7 +386,7 @@ func _time_left(left: int) -> String:
 func _ring(id: String) -> void:
 	var one: Dictionary = _paper(id)
 	var name: String = str(one["who"]).get_slice(",", 0)
-	var voice: String = {"clinic": "birgitta", "tomas": "tomas", "mill": MillWork.ROLF}.get(id, "tomas")
+	var voice: String = {"clinic": "birgitta", "tomas": "tomas", "mill": MillWork.ROLF, PerDoor.ID: "alarm_centre"}.get(id, "tomas")
 	var asked: int = (one["rang"] as Array).size()
 	var opening: String = ""
 	if Errands.only_talks(id):
@@ -738,12 +765,22 @@ func _answer_with(way: String, value: String) -> void:
 # ---------------------------------------------------------------------------
 # Jocke
 
-## In the garage he is asked about the school when there is something to ask. False when there is not.
+## In the garage he is asked about the school when there is something to ask, and about the antennas on the roof when they work. False when there is nothing.
 func talk_to_jocke() -> bool:
-	if not is_on() or not _game._places.is_garage() or (_school().get("jocke_lines", []) as Array).is_empty() or _night.is_on():
+	if not _game._places.is_garage() or _night.is_on() or _lines_for_jocke().is_empty():
 		return false
-	return _game._places.talks.begin_lines("jocke", _game._friend, str(_friend_data["name"]), "jocke", [_say("jocke_asks")], func() -> Array[Dictionary]:
-		return said_lines("jocke", _school()["jocke_lines"] as Array))
+	return _game._places.talks.begin_lines("jocke", _game._friend, str(_friend_data["name"]), "jocke", [_say("jocke_asks")], _lines_for_jocke)
+
+
+## Whoever still has something to do gets that from him, and not a talk about the roof.
+func _lines_for_jocke() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if is_on():
+		out.append_array(said_lines("jocke", _school().get("jocke_lines", []) as Array))
+	if not RoofTalk.is_calling(_state) and Guide.is_idle(Guide.step(_state)):
+		for id: String in RoofTalk.asks(_state):
+			out.append({"id": id, "text": RoofTalk.question(id), "command": AskRoofsCommand.new(id).to_dict()})
+	return out
 
 
 ## What Jocke has to say about the pay the morning after.

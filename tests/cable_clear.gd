@@ -4,7 +4,7 @@ extends SceneTree
 ##
 ##   godot --headless --audio-driver Dummy --path . --script res://tests/cable_clear.gd -- room=saw [part=still|laid] [show=20] [only=Vga]
 ##
-## Rooms: saw, hut, post, hall, yard, clinic, cupboard, treatment, office, garage, bedroom. How a cable is followed is in cable_follow.gd.
+## Rooms: saw, hut, post, hall, yard, clinic, cupboard, treatment, office, garage, bedroom, school, roof, sippbacken, barometerboden, track. How a cable is followed is in cable_follow.gd.
 
 const Follow := preload("res://tests/cable_follow.gd")
 const Rooms := preload("res://tests/cable_rooms.gd")

@@ -9,6 +9,8 @@ const TAB_TITLES: PackedStringArray = ["In the game", "On Cisco equipment", "On 
 const LINK_WIDTH := 680.0
 const TAB_KEYS: PackedStringArray = ["in_game", "cisco", "linux", "left_out", "read_more"]
 
+var has_rings: bool = false  ## messages can go round here, whatever the story has come to
+
 var _note: Dictionary = {}
 var _tabs: TabBar
 var _shown_keys: PackedStringArray = PackedStringArray()
@@ -58,9 +60,14 @@ func open_note(note_id: String) -> bool:
 	return true
 
 
+## A note as it reads where messages can go round, or where they can't.
+static func as_it_is(note: Dictionary, rings: bool) -> Dictionary:
+	return note.merged({"left_out": note["left_out_loops"]}, true) if rings and note.has("left_out_loops") else note
+
+
 ## Open a note that is already loaded.
 func open_note_data(note: Dictionary) -> void:
-	_note = note
+	_note = as_it_is(note, has_rings or Rings.is_open())
 	set_title(str(note.get("title", "Reality note")))
 	_shown_keys.clear()
 	_tabs.clear_tabs()

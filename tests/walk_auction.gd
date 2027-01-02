@@ -37,7 +37,7 @@ func _run() -> void:
 	if mode.ends_with("_0"):
 		_console = 0
 		mode = mode.trim_suffix("_0")
-	Auction.forced_console = _console
+	Console.forced = _console
 	await call("_part_" + mode)
 	print("WALK_AUCTION %s, command line %d, passed=%d failed=%d" % [mode, _console, passed, failed])
 	if game != null:
@@ -526,7 +526,7 @@ func _the_evening(desk: String = "", is_busy: bool = false) -> void:
 	if is_busy:
 		check("the evening is about something else: " + step(), not step().begins_with("auction_"), step())
 	else:
-		await now_at("auction_after")
+		await now_at("console_plug" if _console == 1 else "auction_after")  # there is something to do with the switch at once
 	print("        Jocke: ", _spoken(), "\n        card: ", _card())
 	await look(Vector3(0.9, 0, 0.2), Vector3(0.1, 0.8, -3.4))
 	await wait(3.0)
@@ -619,7 +619,7 @@ func _part_save() -> void:
 		print("        no such save here")
 		return
 	var h: GameHost = _case.call("from", from, true) as GameHost
-	Auction.forced_console = _console
+	Console.forced = _console
 	_case.call("until_told", h, 10)
 	await _part_told_from(h)
 	print("        and then: ", _card(), "   step ", step())

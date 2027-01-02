@@ -42,4 +42,5 @@ func validate(sim: NetworkSim) -> Dictionary:
 
 func apply(sim: NetworkSim) -> Dictionary:
 	sim.firm.standard.write(lines)
+	March.wrote(sim)
 	return {"version": sim.firm.standard.version()}

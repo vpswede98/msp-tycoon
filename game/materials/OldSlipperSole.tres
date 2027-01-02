@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://game/materials/shaders/surface.gdshader" id="1"]
+
+[resource]
+resource_name = "OldSlipperSole"
+shader = ExtResource("1")
+shader_parameter/albedo = Color(0.1686, 0.1529, 0.1412, 1)
+shader_parameter/roughness = 0.85
+shader_parameter/metallic = 0.0
+shader_parameter/dust = 0.0

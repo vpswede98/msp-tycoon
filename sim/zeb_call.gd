@@ -1943,6 +1943,8 @@ static func hang_up(sim: NetworkSim, how: String) -> Dictionary:
 			sim.firm.zeb.call["told"][_planned(str(cable["a"]), str(cable["b"]))] = ""
 		sim.firm.zeb.call["paper"] = TAKEN
 		go_home(sim)
+		if about(sim).has("idea"):
+			FullDays.plan_report(sim.firm)
 		return {"text": said}
 	if how == "tomorrow":
 		var text: String = str(about(sim).get("told", _words("home", "told"))).format({"called": about(sim)["called"]})

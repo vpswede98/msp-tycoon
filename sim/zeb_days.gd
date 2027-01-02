@@ -20,8 +20,13 @@ static func can_go(sim: NetworkSim) -> bool:
 	return is_open() and zeb.stage == Zeb.WORKS and zeb.done.size() >= Zeb.summer().size() and Care.is_c2_open()
 
 
-## The autumn holiday is week 44, and in the summer there is no school either.
+## In a holiday, and in the three weeks in March when he is with us instead of at school.
 static func is_whole_day(day: int) -> bool:
+	return is_holiday(day) or March.is_practice(day)
+
+
+## The autumn holiday is week 44, and in the summer there is no school either.
+static func is_holiday(day: int) -> bool:
 	return week_of(day) == int(Zeb.value("autumn_week")) or Zeb.season(day) == "summer"
 
 
@@ -127,14 +132,18 @@ static func _same_month(one: int, other: int) -> bool:
 	return [a["year"], a["month"]] == [b["year"], b["month"]]
 
 
+static func _calls_on(firm: Firm) -> int:
+	return Zeb.next_evening(firm) if firm.zeb.call.is_empty() else firm.zeb.ring_day
+
+
 ## He is at one of his own customers that day. A call that is held back moves on by a day every day, and takes none of them.
 static func is_taken(sim: NetworkSim, day: int) -> bool:
-	return sim.firm.zeb.ring_day == day and not Zeb.is_held_back(sim)
+	return _calls_on(sim.firm) == day and not Zeb.is_held_back(sim)
 
 
 ## The same for whoever only has the firm. One of the evenings of the clinic's autumn holds his calls back.
 static func _has_call(firm: Firm, day: int) -> bool:
-	return firm.zeb.ring_day == day and not (firm.care.is_on() and not firm.care.is_done(firm.care.stage))
+	return _calls_on(firm) == day and not (firm.care.is_on() and not firm.care.is_done(firm.care.stage))
 
 
 ## So many half hours are added to what he is paid for on the 25th. For his server alone he is not paid by the hour. What the customer pays for them is written where

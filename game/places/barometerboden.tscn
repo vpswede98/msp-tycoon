@@ -1,0 +1,2265 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/places/barometerboden_room.gd" id="1_qxpwi"]
+[ext_resource type="Environment" path="res://game/places/barometerboden_environment.tres" id="2_2xqjf"]
+[ext_resource type="Material" path="res://game/materials/BaroFloor.tres" id="3_vyska"]
+[ext_resource type="Material" path="res://game/materials/BaroCeiling.tres" id="4_5xqkb"]
+[ext_resource type="Material" path="res://game/materials/BaroWall.tres" id="5_bj1oe"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_trim.glb" id="6_4gxx6"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_window.glb" id="7_px5te"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_curtain.glb" id="8_71u2v"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_sign.glb" id="9_oc6pa"]
+[ext_resource type="Shader" path="res://game/materials/shaders/floor_shade.gdshader" id="10_evpb6"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_outside.glb" id="11_vwrhk"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_door.glb" id="12_tako6"]
+[ext_resource type="Script" path="res://game/interact/interactable.gd" id="13_8kxw7"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_door_bell.glb" id="14_mjunq"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_clock_station.glb" id="15_axc38"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_clock_regulator.glb" id="16_femr5"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_clock_enamel.glb" id="17_kbunu"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_clock_drop.glb" id="18_oamcx"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_clock_ship.glb" id="19_mnnuv"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_clock_electric.glb" id="20_i2e8d"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_clock_cuckoo.glb" id="21_matfh"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_clock_weights.glb" id="22_ejamu"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_clock_mantel.glb" id="23_ohtx4"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_shelf_mantel.glb" id="24_6p0cs"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_banjo.glb" id="25_mv1pu"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_aneroid.glb" id="26_bwkgv"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_carved.glb" id="27_k3w3e"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_hygrometer.glb" id="28_nah1h"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_table.glb" id="29_cwjtf"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_table_leaf.glb" id="30_n450k"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_paper_roll.glb" id="31_ouymv"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_string.glb" id="32_l8s78"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_scales.glb" id="33_7uyfq"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_packing.glb" id="34_je81w"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_bench_things.glb" id="35_4ifp0"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_stamp_pad.glb" id="36_tc7k5"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_stamp.glb" id="37_c47rn"]
+[ext_resource type="Script" path="res://game/devices/device_view.gd" id="38_bneig"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_printer.glb" id="39_lmsky"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_wood_wool.glb" id="40_cp1rh"]
+[ext_resource type="Material" path="res://game/materials/BaroClean.tres" id="41_sodwj"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_router.glb" id="42_0c8be"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_net_shelf.glb" id="43_cmaqb"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_tele_jack.glb" id="44_piwxe"]
+[ext_resource type="PackedScene" path="res://assets/models/sipp_mains.glb" id="45_1vbss"]
+[ext_resource type="Script" path="res://game/cables/cable_run.gd" id="46_y4qls"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_line_plug.glb" id="47_ot4dp"]
+[ext_resource type="PackedScene" path="res://assets/models/power_adapter_a.glb" id="48_l4yau"]
+[ext_resource type="PackedScene" path="res://assets/models/iec_plug.glb" id="49_0k3oe"]
+[ext_resource type="PackedScene" path="res://assets/models/power_plug.glb" id="50_7nj0u"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_tower.glb" id="51_0jewk"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_carton_front.glb" id="52_66o7o"]
+[ext_resource type="Script" path="res://game/devices/monitor_screen.gd" id="53_g3gkg"]
+[ext_resource type="PackedScene" path="res://assets/models/crt_monitor.glb" id="54_pawbp"]
+[ext_resource type="PackedScene" path="res://assets/models/keyboard.glb" id="55_xifcr"]
+[ext_resource type="PackedScene" path="res://assets/models/mouse.glb" id="56_e74fv"]
+[ext_resource type="PackedScene" path="res://assets/models/power_strip.glb" id="57_hydrk"]
+[ext_resource type="PackedScene" path="res://assets/models/vga_plug.glb" id="58_nffqc"]
+[ext_resource type="PackedScene" path="res://assets/models/ps2_plug_keyboard.glb" id="59_6t57u"]
+[ext_resource type="PackedScene" path="res://assets/models/ps2_plug_mouse.glb" id="60_lecy0"]
+[ext_resource type="PackedScene" path="res://assets/models/printer_plug.glb" id="61_jlged"]
+[ext_resource type="PackedScene" path="res://assets/models/power_plug_brown.glb" id="62_ichtx"]
+[ext_resource type="PackedScene" path="res://assets/models/rj45_plug.glb" id="63_fibb8"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_shelves.glb" id="64_jvmr8"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_cartons.glb" id="65_xf5kv"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_shelf_list.glb" id="66_72swk"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_cupboard.glb" id="67_31nog"]
+[ext_resource type="PackedScene" path="res://assets/models/coffee_maker.glb" id="68_5r8gt"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_cups.glb" id="69_8g77u"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_parcels.glb" id="70_itsfp"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_stool.glb" id="71_hpxr8"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_radiator.glb" id="72_10y44"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_calendar.glb" id="73_a75g6"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_coat.glb" id="74_m0l8j"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_keys.glb" id="75_ew7u6"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_barograph.glb" id="76_ajxys"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_mat.glb" id="77_pkrpt"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_tall_cloth.glb" id="78_dku3w"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_clock_tall.glb" id="79_7ubja"]
+[ext_resource type="PackedScene" path="res://assets/models/baro_lamp.glb" id="80_7iknb"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_wmgt2"]
+size = Vector3(4.9, 0.2, 5.19)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4dy0a"]
+size = Vector3(5, 0.20000005, 5.0999994)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hbuoq"]
+size = Vector3(3.3500001, 2.8, 0.1500001)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rxq4g"]
+size = Vector3(0.8, 0.3399999, 0.1500001)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qnjbs"]
+size = Vector3(0.6500001, 2.8, 0.1500001)
+
+[sub_resource type="BoxMesh" id="BoxMesh_aakmt"]
+size = Vector3(0.54999995, 2.8, 1.65)
+
+[sub_resource type="BoxMesh" id="BoxMesh_y27xj"]
+size = Vector3(0.54999995, 0.82, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tf07f"]
+size = Vector3(0.54999995, 0.55999994, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tbqik"]
+size = Vector3(0.54999995, 2.8, 2.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_764ei"]
+size = Vector3(3.15, 2.8, 0.54999995)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5k6lq"]
+size = Vector3(0.90000004, 0.74, 0.54999995)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nxw2e"]
+size = Vector3(1.4500002, 2.8, 0.54999995)
+
+[sub_resource type="BoxMesh" id="BoxMesh_loyrx"]
+size = Vector3(0.1500001, 2.8, 5.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ptsmu"]
+size = Vector3(2.3, 0.099999905, 2.65)
+
+[sub_resource type="BoxMesh" id="BoxMesh_glqp1"]
+size = Vector3(0.1, 2.8, 2.65)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pxxxg"]
+size = Vector3(0.099999905, 2.8, 2.65)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0842w"]
+albedo_color = Color(0.56078434, 0.47843137, 0.34509805, 1)
+roughness = 0.9
+emission_enabled = true
+emission = Color(0.56078434, 0.47843137, 0.34509805, 1)
+emission_energy_multiplier = 0.55
+
+[sub_resource type="BoxMesh" id="BoxMesh_r6tfm"]
+size = Vector3(2.5, 2.8, 0.099999905)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_khojq"]
+render_priority = 0
+shader = ExtResource("10_evpb6")
+shader_parameter/thing = Vector2(0.86, 2.16)
+shader_parameter/soft = 0.34
+shader_parameter/deep = 0.62
+
+[sub_resource type="QuadMesh" id="QuadMesh_wn72u"]
+material = SubResource("ShaderMaterial_khojq")
+size = Vector2(1.54, 2.8400002)
+orientation = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mqmx2"]
+render_priority = 0
+shader = ExtResource("10_evpb6")
+shader_parameter/thing = Vector2(0.84, 0.438)
+shader_parameter/soft = 0.2
+shader_parameter/deep = 0.66
+
+[sub_resource type="QuadMesh" id="QuadMesh_22427"]
+material = SubResource("ShaderMaterial_mqmx2")
+size = Vector2(1.24, 0.838)
+orientation = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gm8yo"]
+render_priority = 0
+shader = ExtResource("10_evpb6")
+shader_parameter/thing = Vector2(0.63263917, 0.38)
+shader_parameter/soft = 0.2
+shader_parameter/deep = 0.62
+
+[sub_resource type="QuadMesh" id="QuadMesh_vuboo"]
+material = SubResource("ShaderMaterial_gm8yo")
+size = Vector2(1.0326391, 0.78)
+orientation = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_88ybb"]
+render_priority = 0
+shader = ExtResource("10_evpb6")
+shader_parameter/thing = Vector2(0.35, 0.36594355)
+shader_parameter/soft = 0.2
+shader_parameter/deep = 0.38
+
+[sub_resource type="QuadMesh" id="QuadMesh_6agv7"]
+material = SubResource("ShaderMaterial_88ybb")
+size = Vector2(0.75, 0.7659435)
+orientation = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tb0c2"]
+render_priority = 0
+shader = ExtResource("10_evpb6")
+shader_parameter/thing = Vector2(0.6898351, 0.54144096)
+shader_parameter/soft = 0.2
+shader_parameter/deep = 0.62
+
+[sub_resource type="QuadMesh" id="QuadMesh_s5w8u"]
+material = SubResource("ShaderMaterial_tb0c2")
+size = Vector2(1.089835, 0.94144094)
+orientation = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lj4t6"]
+render_priority = 0
+shader = ExtResource("10_evpb6")
+shader_parameter/thing = Vector2(0.4922955, 0.34048828)
+shader_parameter/soft = 0.2
+shader_parameter/deep = 0.6
+
+[sub_resource type="QuadMesh" id="QuadMesh_p87gl"]
+material = SubResource("ShaderMaterial_lj4t6")
+size = Vector2(0.8922955, 0.7404883)
+orientation = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_avlwo"]
+render_priority = 0
+shader = ExtResource("10_evpb6")
+shader_parameter/thing = Vector2(0.4, 3.9)
+shader_parameter/soft = 0.24
+shader_parameter/deep = 0.62
+
+[sub_resource type="QuadMesh" id="QuadMesh_wyl33"]
+material = SubResource("ShaderMaterial_avlwo")
+size = Vector2(0.88, 4.38)
+orientation = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_15ynd"]
+albedo_color = Color(0.7647059, 0.8117647, 0.85882354, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="BoxMesh_pab7y"]
+size = Vector3(24, 0.2, 24)
+
+[sub_resource type="QuadMesh" id="QuadMesh_3qno1"]
+material = ExtResource("41_sodwj")
+size = Vector2(0.47, 0.214)
+orientation = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1kp25"]
+size = Vector3(3.3500001, 2.8, 0.1500001)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_umvmd"]
+size = Vector3(0.8, 0.3399999, 0.1500001)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2h38u"]
+size = Vector3(0.6500001, 2.8, 0.1500001)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sssp8"]
+size = Vector3(0.54999995, 2.8, 1.65)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_whuyt"]
+size = Vector3(0.54999995, 0.82, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dd8vn"]
+size = Vector3(0.54999995, 0.55999994, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mbdgr"]
+size = Vector3(0.54999995, 2.8, 2.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aspe3"]
+size = Vector3(3.15, 2.8, 0.54999995)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rnjm6"]
+size = Vector3(0.90000004, 0.74, 0.54999995)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s75eb"]
+size = Vector3(1.4500002, 2.8, 0.54999995)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wvr20"]
+size = Vector3(0.1500001, 2.8, 5.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qakko"]
+size = Vector3(0.8, 2.46, 0.099999905)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_23nhy"]
+size = Vector3(5.6, 0.2, 5.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x2b16"]
+size = Vector3(5.2, 0.2, 3.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4hruw"]
+size = Vector3(1.75, 2.4, 3.75)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0xyqi"]
+size = Vector3(1.6500001, 2.4, 3.75)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bhe4a"]
+size = Vector3(2.2, 2.4, 1.1999998)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4dtp3"]
+size = Vector3(0.90000004, 0.74, 1.6999999)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3tcnx"]
+size = Vector3(0.90000004, 0.94, 0.52)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_knw4l"]
+size = Vector3(0.6898351, 0.41676426, 0.54144096)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_arh8e"]
+size = Vector3(0.84, 0.8603, 0.438)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1cerw"]
+size = Vector3(0.63263917, 0.5146864, 0.38)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e33uo"]
+size = Vector3(0.35, 0.5641244, 0.36594355)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xombp"]
+size = Vector3(0.9, 0.4625, 0.1107)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vn3gh"]
+size = Vector3(0.43816888, 1.1088858, 0.20383509)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i34tj"]
+size = Vector3(0.42279983, 2.6620002, 3.924)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c166i"]
+size = Vector3(0.4922955, 2.15, 0.34048828)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lhtb5"]
+size = Vector3(0.86, 2.02, 0.05)
+
+[node name="Barometerboden" type="Node3D" unique_id=218478966]
+script = ExtResource("1_qxpwi")
+environment = ExtResource("2_2xqjf")
+metadata/environment = ExtResource("2_2xqjf")
+metadata/walls = PackedStringArray("North2", "North3", "North4", "West5", "West6", "West7", "West8", "South9", "South10", "South11", "East12", "Curtain", "Door_yard")
+metadata/cable_surfaces = [[Rect2(-1.45, -2.58, 0.9, 2.2), 0.94], [Rect2(-2.22, 1.875, 0.84, 0.42), 0.86]]
+metadata/cable_floors = [Rect2(-2.4, -2.6, 4.8, 4.8999996)]
+
+[node name="House" type="Node3D" parent="." unique_id=678410587]
+
+[node name="Floor" type="MeshInstance3D" parent="House" unique_id=1659896691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -0.15499997)
+material_override = ExtResource("3_vyska")
+mesh = SubResource("BoxMesh_wmgt2")
+
+[node name="Ceiling" type="MeshInstance3D" parent="House" unique_id=1722730613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, -0.14999998)
+material_override = ExtResource("4_5xqkb")
+mesh = SubResource("BoxMesh_4dy0a")
+
+[node name="North2" type="MeshInstance3D" parent="House" unique_id=1190714952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.725, 1.4, -2.675)
+material_override = ExtResource("5_bj1oe")
+mesh = SubResource("BoxMesh_hbuoq")
+
+[node name="North3" type="MeshInstance3D" parent="House" unique_id=1747594948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 2.63, -2.675)
+material_override = ExtResource("5_bj1oe")
+mesh = SubResource("BoxMesh_rxq4g")
+
+[node name="North4" type="MeshInstance3D" parent="House" unique_id=82512622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.075, 1.4, -2.675)
+material_override = ExtResource("5_bj1oe")
+mesh = SubResource("BoxMesh_qnjbs")
+
+[node name="West5" type="MeshInstance3D" parent="House" unique_id=1922981271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6750002, 1.4, -1.925)
+material_override = ExtResource("5_bj1oe")
+mesh = SubResource("BoxMesh_aakmt")
+
+[node name="West6" type="MeshInstance3D" parent="House" unique_id=1876965290]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6750002, 0.41, -0.5)
+material_override = ExtResource("5_bj1oe")
+mesh = SubResource("BoxMesh_y27xj")
+
+[node name="West7" type="MeshInstance3D" parent="House" unique_id=935279601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6750002, 2.52, -0.5)
+material_override = ExtResource("5_bj1oe")
+mesh = SubResource("BoxMesh_tf07f")
+
+[node name="West8" type="MeshInstance3D" parent="House" unique_id=751768773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6750002, 1.4, 1.1999999)
+material_override = ExtResource("5_bj1oe")
+mesh = SubResource("BoxMesh_tbqik")
+
+[node name="South9" type="MeshInstance3D" parent="House" unique_id=1592946239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.375, 1.4, 2.5749998)
+material_override = ExtResource("5_bj1oe")
+mesh = SubResource("BoxMesh_764ei")
+
+[node name="South10" type="MeshInstance3D" parent="House" unique_id=1782653862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65000004, 2.4299998, 2.5749998)
+material_override = ExtResource("5_bj1oe")
+mesh = SubResource("BoxMesh_5k6lq")
+
+[node name="South11" type="MeshInstance3D" parent="House" unique_id=1297471380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.825, 1.4, 2.5749998)
+material_override = ExtResource("5_bj1oe")
+mesh = SubResource("BoxMesh_nxw2e")
+
+[node name="East12" type="MeshInstance3D" parent="House" unique_id=1607452923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4750001, 1.4, -0.22500002)
+material_override = ExtResource("5_bj1oe")
+mesh = SubResource("BoxMesh_loyrx")
+
+[node name="Trim" parent="House" unique_id=1222128543 instance=ExtResource("6_4gxx6")]
+
+[node name="Window" parent="House" unique_id=742111872 instance=ExtResource("7_px5te")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.4, 0.82, -0.5)
+
+[node name="Curtain" parent="House" unique_id=1473631545 instance=ExtResource("8_71u2v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, -2.6)
+
+[node name="Sign" parent="House" unique_id=164186069 instance=ExtResource("9_oc6pa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 2.265, -2.675)
+
+[node name="ShopCeiling" type="MeshInstance3D" parent="House" unique_id=1124914052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 2.8, -4.075)
+material_override = ExtResource("4_5xqkb")
+mesh = SubResource("BoxMesh_ptsmu")
+
+[node name="ShopSideA" type="MeshInstance3D" parent="House" unique_id=355916171]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 1.4, -4.075)
+material_override = ExtResource("5_bj1oe")
+mesh = SubResource("BoxMesh_glqp1")
+
+[node name="ShopSideB" type="MeshInstance3D" parent="House" unique_id=1043685964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.55, 1.4, -4.075)
+material_override = ExtResource("5_bj1oe")
+mesh = SubResource("BoxMesh_pxxxg")
+
+[node name="ShopWindow" type="MeshInstance3D" parent="House" unique_id=1248337318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3499999, 1.4, -5.45)
+material_override = SubResource("StandardMaterial3D_0842w")
+mesh = SubResource("BoxMesh_r6tfm")
+
+[node name="TableShade" type="MeshInstance3D" parent="House" unique_id=1555934424]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.0004, -1.48)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_wn72u")
+
+[node name="CupboardShade" type="MeshInstance3D" parent="House" unique_id=2086162697]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.8, 0.0004, 2.076)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_22427")
+
+[node name="ParcelsShade" type="MeshInstance3D" parent="House" unique_id=340459157]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.42631957, 0.0004, 2.06)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_vuboo")
+
+[node name="StoolShade" type="MeshInstance3D" parent="House" unique_id=1574182529]
+transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49999997, 0.093913384, 0.0004, -2.016486)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_6agv7")
+
+[node name="WoodWoolShade" type="MeshInstance3D" parent="House" unique_id=348129064]
+transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, -1.0440257, 0.0004, -0.028770354)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_s5w8u")
+
+[node name="BehindShade" type="MeshInstance3D" parent="House" unique_id=434127256]
+transform = Transform3D(-0.9902681, 0, -0.13917288, 0, 1, 0, 0.13917288, 0, -0.9902681, 1.6998, 0.0004, 1.9776102)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_p87gl")
+
+[node name="ShelvesShade" type="MeshInstance3D" parent="House" unique_id=543491362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.0004, -0.55)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_wyl33")
+
+[node name="Outside" type="Node3D" parent="." unique_id=1451718944]
+
+[node name="Yard" parent="Outside" unique_id=2116947391 instance=ExtResource("11_vwrhk")]
+
+[node name="Outside" parent="Outside/Yard/BaroOutside" parent_id_path=PackedInt32Array(2116947391, 1082510327) index="0" unique_id=1285160855]
+cast_shadow = 0
+gi_mode = 0
+
+[node name="Bounce" type="MeshInstance3D" parent="Outside" unique_id=371171087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.42, 0)
+material_override = SubResource("StandardMaterial3D_15ynd")
+mesh = SubResource("BoxMesh_pab7y")
+
+[node name="Doors" type="Node3D" parent="." unique_id=547076271]
+
+[node name="yard" type="Node3D" parent="Doors" unique_id=827799726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0, 2.345)
+metadata/hand = "R"
+metadata/wide = 0.9
+
+[node name="Leaf" parent="Doors/yard" unique_id=49579929 instance=ExtResource("12_tako6")]
+
+[node name="BaroDoor" parent="Doors/yard/Leaf" index="0" unique_id=370651024]
+gi_mode = 0
+
+[node name="Glass" parent="Doors/yard/Leaf/BaroDoor" index="0" unique_id=299372952]
+gi_mode = 0
+
+[node name="UseDoor" type="Node3D" parent="Doors/yard" unique_id=2100292998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 1.05, -0.02)
+script = ExtResource("13_8kxw7")
+kind = "door"
+target = "yard"
+radius = 0.12
+reach = 1.9
+priority = 3
+half = Vector2(0.34, 0.92)
+
+[node name="DoorBell" parent="Doors" unique_id=923278089 instance=ExtResource("14_mjunq")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.62, 2.115, 2.3)
+
+[node name="BaroDoorBell" parent="Doors/DoorBell" index="0" unique_id=614043869]
+gi_mode = 0
+
+[node name="Spring" parent="Doors/DoorBell/BaroDoorBell" index="0" unique_id=1887807953]
+gi_mode = 0
+
+[node name="Clocks" type="Node3D" parent="." unique_id=1400365520]
+
+[node name="Clock_01" type="Node3D" parent="Clocks" unique_id=1559383093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.915, 2.505, -2.6)
+metadata/kind = "station"
+metadata/tone = 0
+
+[node name="Model" parent="Clocks/Clock_01" unique_id=1125068301 instance=ExtResource("15_axc38")]
+
+[node name="BaroClockStation" parent="Clocks/Clock_01/Model" index="0" unique_id=1167989745]
+gi_mode = 0
+
+[node name="HourHand" parent="Clocks/Clock_01/Model/BaroClockStation" index="0" unique_id=1135932248]
+gi_mode = 0
+
+[node name="MinuteHand" parent="Clocks/Clock_01/Model/BaroClockStation" index="1" unique_id=1047925382]
+gi_mode = 0
+
+[node name="Clock_02" type="Node3D" parent="Clocks" unique_id=176504123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.085, 2.075, -2.6)
+metadata/kind = "regulator"
+metadata/tone = 0
+
+[node name="Model" parent="Clocks/Clock_02" unique_id=1503732089 instance=ExtResource("16_femr5")]
+
+[node name="BaroClockRegulator" parent="Clocks/Clock_02/Model" index="0" unique_id=1230072752]
+gi_mode = 0
+
+[node name="HourHand" parent="Clocks/Clock_02/Model/BaroClockRegulator" index="0" unique_id=580588993]
+gi_mode = 0
+
+[node name="MinuteHand" parent="Clocks/Clock_02/Model/BaroClockRegulator" index="1" unique_id=2041524975]
+gi_mode = 0
+
+[node name="Pendulum" parent="Clocks/Clock_02/Model/BaroClockRegulator" index="2" unique_id=1215366223]
+gi_mode = 0
+
+[node name="Clock_03" type="Node3D" parent="Clocks" unique_id=1971006279]
+transform = Transform3D(0.99978065, 0.02094242, 0, -0.02094242, 0.99978065, 0, 0, 0, 1, -1.655, 2.415, -2.6)
+metadata/kind = "enamel"
+metadata/tone = 0
+
+[node name="Model" parent="Clocks/Clock_03" unique_id=895815488 instance=ExtResource("17_kbunu")]
+
+[node name="BaroClockEnamel" parent="Clocks/Clock_03/Model" index="0" unique_id=650529232]
+gi_mode = 0
+
+[node name="HourHand" parent="Clocks/Clock_03/Model/BaroClockEnamel" index="0" unique_id=511243083]
+gi_mode = 0
+
+[node name="MinuteHand" parent="Clocks/Clock_03/Model/BaroClockEnamel" index="1" unique_id=198947161]
+gi_mode = 0
+
+[node name="Clock_04" type="Node3D" parent="Clocks" unique_id=129921674]
+transform = Transform3D(0.99994516, -0.010471784, 0, 0.010471784, 0.99994516, 0, 0, 0, 1, -1.56, 1.945, -2.6)
+metadata/kind = "drop"
+metadata/tone = 0
+
+[node name="Model" parent="Clocks/Clock_04" unique_id=100914649 instance=ExtResource("18_oamcx")]
+
+[node name="BaroClockDrop" parent="Clocks/Clock_04/Model" index="0" unique_id=865417390]
+gi_mode = 0
+
+[node name="HourHand" parent="Clocks/Clock_04/Model/BaroClockDrop" index="0" unique_id=925058653]
+gi_mode = 0
+
+[node name="MinuteHand" parent="Clocks/Clock_04/Model/BaroClockDrop" index="1" unique_id=631447145]
+gi_mode = 0
+
+[node name="Pendulum" parent="Clocks/Clock_04/Model/BaroClockDrop" index="2" unique_id=1976508951]
+gi_mode = 0
+
+[node name="Clock_05" type="Node3D" parent="Clocks" unique_id=1381340495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 2.225, -2.6)
+metadata/kind = "ship"
+metadata/tone = 0
+
+[node name="Model" parent="Clocks/Clock_05" unique_id=618729283 instance=ExtResource("19_mnnuv")]
+
+[node name="BaroClockShip" parent="Clocks/Clock_05/Model" index="0" unique_id=1252225862]
+gi_mode = 0
+
+[node name="HourHand" parent="Clocks/Clock_05/Model/BaroClockShip" index="0" unique_id=1630638847]
+gi_mode = 0
+
+[node name="MinuteHand" parent="Clocks/Clock_05/Model/BaroClockShip" index="1" unique_id=182758852]
+gi_mode = 0
+
+[node name="SecondHand" parent="Clocks/Clock_05/Model/BaroClockShip" index="2" unique_id=112574833]
+gi_mode = 0
+
+[node name="Clock_06" type="Node3D" parent="Clocks" unique_id=311333378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.34, 1.6, -2.6)
+metadata/kind = "electric"
+metadata/tone = 0
+
+[node name="Model" parent="Clocks/Clock_06" unique_id=13008433 instance=ExtResource("20_i2e8d")]
+
+[node name="BaroClockElectric" parent="Clocks/Clock_06/Model" index="0" unique_id=878559065]
+gi_mode = 0
+
+[node name="HourHand" parent="Clocks/Clock_06/Model/BaroClockElectric" index="0" unique_id=1921820748]
+gi_mode = 0
+
+[node name="MinuteHand" parent="Clocks/Clock_06/Model/BaroClockElectric" index="1" unique_id=1207547333]
+gi_mode = 0
+
+[node name="SecondHand" parent="Clocks/Clock_06/Model/BaroClockElectric" index="2" unique_id=64967808]
+gi_mode = 0
+
+[node name="Clock_07" type="Node3D" parent="Clocks" unique_id=21921813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.41, 2.14, -2.6)
+metadata/kind = "cuckoo"
+metadata/tone = 0
+
+[node name="Model" parent="Clocks/Clock_07" unique_id=2068497345 instance=ExtResource("21_matfh")]
+
+[node name="BaroClockCuckoo" parent="Clocks/Clock_07/Model" index="0" unique_id=1644256202]
+gi_mode = 0
+
+[node name="Cuckoo" parent="Clocks/Clock_07/Model/BaroClockCuckoo" index="0" unique_id=1364702000]
+gi_mode = 0
+
+[node name="CuckooDoor" parent="Clocks/Clock_07/Model/BaroClockCuckoo" index="1" unique_id=943812239]
+gi_mode = 0
+
+[node name="HourHand" parent="Clocks/Clock_07/Model/BaroClockCuckoo" index="2" unique_id=1184118101]
+gi_mode = 0
+
+[node name="MinuteHand" parent="Clocks/Clock_07/Model/BaroClockCuckoo" index="3" unique_id=1987944149]
+gi_mode = 0
+
+[node name="Pendulum" parent="Clocks/Clock_07/Model/BaroClockCuckoo" index="4" unique_id=1435397303]
+gi_mode = 0
+
+[node name="Clock_08" type="Node3D" parent="Clocks" unique_id=1393573496]
+transform = Transform3D(0.9998477, -0.017452406, 0, 0.017452406, 0.9998477, 0, 0, 0, 1, -0.07, 2.47, -2.6)
+metadata/kind = "enamel"
+metadata/tone = 1
+
+[node name="Model" parent="Clocks/Clock_08" unique_id=634294728 instance=ExtResource("17_kbunu")]
+
+[node name="BaroClockEnamel" parent="Clocks/Clock_08/Model" index="0" unique_id=650529232]
+gi_mode = 0
+
+[node name="HourHand" parent="Clocks/Clock_08/Model/BaroClockEnamel" index="0" unique_id=511243083]
+gi_mode = 0
+
+[node name="MinuteHand" parent="Clocks/Clock_08/Model/BaroClockEnamel" index="1" unique_id=198947161]
+gi_mode = 0
+
+[node name="Clock_09" type="Node3D" parent="Clocks" unique_id=1346591757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.285, 2.18, -2.6)
+metadata/kind = "weights"
+metadata/tone = 0
+
+[node name="Model" parent="Clocks/Clock_09" unique_id=1619815409 instance=ExtResource("22_ejamu")]
+
+[node name="BaroClockWeights" parent="Clocks/Clock_09/Model" index="0" unique_id=1578778714]
+gi_mode = 0
+
+[node name="HourHand" parent="Clocks/Clock_09/Model/BaroClockWeights" index="0" unique_id=994090396]
+gi_mode = 0
+
+[node name="MinuteHand" parent="Clocks/Clock_09/Model/BaroClockWeights" index="1" unique_id=271661403]
+gi_mode = 0
+
+[node name="Pendulum" parent="Clocks/Clock_09/Model/BaroClockWeights" index="2" unique_id=2130088977]
+gi_mode = 0
+
+[node name="Clock_10" type="Node3D" parent="Clocks" unique_id=663277023]
+transform = Transform3D(0.99990255, 0.01396218, 0, -0.01396218, 0.99990255, 0, 0, 0, 1, 0.655, 2.33, -2.6)
+metadata/kind = "drop"
+metadata/tone = 1
+
+[node name="Model" parent="Clocks/Clock_10" unique_id=665883010 instance=ExtResource("18_oamcx")]
+
+[node name="BaroClockDrop" parent="Clocks/Clock_10/Model" index="0" unique_id=865417390]
+gi_mode = 0
+
+[node name="HourHand" parent="Clocks/Clock_10/Model/BaroClockDrop" index="0" unique_id=925058653]
+gi_mode = 0
+
+[node name="MinuteHand" parent="Clocks/Clock_10/Model/BaroClockDrop" index="1" unique_id=631447145]
+gi_mode = 0
+
+[node name="Pendulum" parent="Clocks/Clock_10/Model/BaroClockDrop" index="2" unique_id=1976508951]
+gi_mode = 0
+
+[node name="Clock_11" type="Node3D" parent="Clocks" unique_id=580307358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.545, 1.72, -2.6)
+metadata/kind = "ship"
+metadata/tone = 0
+
+[node name="Model" parent="Clocks/Clock_11" unique_id=1747680132 instance=ExtResource("19_mnnuv")]
+
+[node name="BaroClockShip" parent="Clocks/Clock_11/Model" index="0" unique_id=1252225862]
+gi_mode = 0
+
+[node name="HourHand" parent="Clocks/Clock_11/Model/BaroClockShip" index="0" unique_id=1630638847]
+gi_mode = 0
+
+[node name="MinuteHand" parent="Clocks/Clock_11/Model/BaroClockShip" index="1" unique_id=182758852]
+gi_mode = 0
+
+[node name="SecondHand" parent="Clocks/Clock_11/Model/BaroClockShip" index="2" unique_id=112574833]
+gi_mode = 0
+
+[node name="Clock_12" type="Node3D" parent="Clocks" unique_id=1819300302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.725, 1.445, -2.6)
+metadata/kind = "electric"
+metadata/tone = 1
+
+[node name="Model" parent="Clocks/Clock_12" unique_id=1877482954 instance=ExtResource("20_i2e8d")]
+
+[node name="BaroClockElectric" parent="Clocks/Clock_12/Model" index="0" unique_id=878559065]
+gi_mode = 0
+
+[node name="HourHand" parent="Clocks/Clock_12/Model/BaroClockElectric" index="0" unique_id=1921820748]
+gi_mode = 0
+
+[node name="MinuteHand" parent="Clocks/Clock_12/Model/BaroClockElectric" index="1" unique_id=1207547333]
+gi_mode = 0
+
+[node name="SecondHand" parent="Clocks/Clock_12/Model/BaroClockElectric" index="2" unique_id=64967808]
+gi_mode = 0
+
+[node name="Clock_13" type="Node3D" parent="Clocks" unique_id=465561773]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.4, 2.26, -2.215)
+metadata/kind = "drop"
+metadata/tone = 2
+
+[node name="Model" parent="Clocks/Clock_13" unique_id=638288239 instance=ExtResource("18_oamcx")]
+
+[node name="BaroClockDrop" parent="Clocks/Clock_13/Model" index="0" unique_id=865417390]
+gi_mode = 0
+
+[node name="HourHand" parent="Clocks/Clock_13/Model/BaroClockDrop" index="0" unique_id=925058653]
+gi_mode = 0
+
+[node name="MinuteHand" parent="Clocks/Clock_13/Model/BaroClockDrop" index="1" unique_id=631447145]
+gi_mode = 0
+
+[node name="Pendulum" parent="Clocks/Clock_13/Model/BaroClockDrop" index="2" unique_id=1976508951]
+gi_mode = 0
+
+[node name="Clock_14" type="Node3D" parent="Clocks" unique_id=62101853]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.4, 2.32, -1.85)
+metadata/kind = "weights"
+metadata/tone = 1
+
+[node name="Model" parent="Clocks/Clock_14" unique_id=1062660066 instance=ExtResource("22_ejamu")]
+
+[node name="BaroClockWeights" parent="Clocks/Clock_14/Model" index="0" unique_id=1578778714]
+gi_mode = 0
+
+[node name="HourHand" parent="Clocks/Clock_14/Model/BaroClockWeights" index="0" unique_id=994090396]
+gi_mode = 0
+
+[node name="MinuteHand" parent="Clocks/Clock_14/Model/BaroClockWeights" index="1" unique_id=271661403]
+gi_mode = 0
+
+[node name="Pendulum" parent="Clocks/Clock_14/Model/BaroClockWeights" index="2" unique_id=2130088977]
+gi_mode = 0
+
+[node name="Clock_15" type="Node3D" parent="Clocks" unique_id=1339549857]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.4, 2.44, -1.45)
+metadata/kind = "electric"
+metadata/tone = 2
+
+[node name="Model" parent="Clocks/Clock_15" unique_id=1153627549 instance=ExtResource("20_i2e8d")]
+
+[node name="BaroClockElectric" parent="Clocks/Clock_15/Model" index="0" unique_id=878559065]
+gi_mode = 0
+
+[node name="HourHand" parent="Clocks/Clock_15/Model/BaroClockElectric" index="0" unique_id=1921820748]
+gi_mode = 0
+
+[node name="MinuteHand" parent="Clocks/Clock_15/Model/BaroClockElectric" index="1" unique_id=1207547333]
+gi_mode = 0
+
+[node name="SecondHand" parent="Clocks/Clock_15/Model/BaroClockElectric" index="2" unique_id=64967808]
+gi_mode = 0
+
+[node name="Clock_16" type="Node3D" parent="Clocks" unique_id=1641454005]
+transform = Transform3D(-4.3694346e-08, 1.2204936e-09, 1, 0.02792164, 0.9996101, 0, -0.9996101, 0.02792164, -4.371139e-08, -2.4, 1.52, -1.52)
+metadata/kind = "enamel"
+metadata/tone = 2
+
+[node name="Model" parent="Clocks/Clock_16" unique_id=600992780 instance=ExtResource("17_kbunu")]
+
+[node name="BaroClockEnamel" parent="Clocks/Clock_16/Model" index="0" unique_id=650529232]
+gi_mode = 0
+
+[node name="HourHand" parent="Clocks/Clock_16/Model/BaroClockEnamel" index="0" unique_id=511243083]
+gi_mode = 0
+
+[node name="MinuteHand" parent="Clocks/Clock_16/Model/BaroClockEnamel" index="1" unique_id=198947161]
+gi_mode = 0
+
+[node name="Clock_17" type="Node3D" parent="Clocks" unique_id=12429914]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.4, 2.12, 0.47)
+metadata/kind = "regulator"
+metadata/tone = 1
+
+[node name="Model" parent="Clocks/Clock_17" unique_id=1609554698 instance=ExtResource("16_femr5")]
+
+[node name="BaroClockRegulator" parent="Clocks/Clock_17/Model" index="0" unique_id=1230072752]
+gi_mode = 0
+
+[node name="HourHand" parent="Clocks/Clock_17/Model/BaroClockRegulator" index="0" unique_id=580588993]
+gi_mode = 0
+
+[node name="MinuteHand" parent="Clocks/Clock_17/Model/BaroClockRegulator" index="1" unique_id=2041524975]
+gi_mode = 0
+
+[node name="Pendulum" parent="Clocks/Clock_17/Model/BaroClockRegulator" index="2" unique_id=1215366223]
+gi_mode = 0
+
+[node name="Clock_18" type="Node3D" parent="Clocks" unique_id=1256994068]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.4, 2.39, 0.925)
+metadata/kind = "station"
+metadata/tone = 1
+
+[node name="Model" parent="Clocks/Clock_18" unique_id=246974112 instance=ExtResource("15_axc38")]
+
+[node name="BaroClockStation" parent="Clocks/Clock_18/Model" index="0" unique_id=1167989745]
+gi_mode = 0
+
+[node name="HourHand" parent="Clocks/Clock_18/Model/BaroClockStation" index="0" unique_id=1135932248]
+gi_mode = 0
+
+[node name="MinuteHand" parent="Clocks/Clock_18/Model/BaroClockStation" index="1" unique_id=1047925382]
+gi_mode = 0
+
+[node name="Clock_19" type="Node3D" parent="Clocks" unique_id=186031229]
+transform = Transform3D(-4.3709722e-08, -3.8144898e-10, 1, -0.008726535, 0.9999619, 0, -0.9999619, -0.008726535, -4.371139e-08, -2.4, 1.9, 0.88)
+metadata/kind = "drop"
+metadata/tone = 3
+
+[node name="Model" parent="Clocks/Clock_19" unique_id=1212863705 instance=ExtResource("18_oamcx")]
+
+[node name="BaroClockDrop" parent="Clocks/Clock_19/Model" index="0" unique_id=865417390]
+gi_mode = 0
+
+[node name="HourHand" parent="Clocks/Clock_19/Model/BaroClockDrop" index="0" unique_id=925058653]
+gi_mode = 0
+
+[node name="MinuteHand" parent="Clocks/Clock_19/Model/BaroClockDrop" index="1" unique_id=631447145]
+gi_mode = 0
+
+[node name="Pendulum" parent="Clocks/Clock_19/Model/BaroClockDrop" index="2" unique_id=1976508951]
+gi_mode = 0
+
+[node name="Clock_20" type="Node3D" parent="Clocks" unique_id=1096744334]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.4, 1.395, 0.775)
+metadata/kind = "ship"
+metadata/tone = 1
+
+[node name="Model" parent="Clocks/Clock_20" unique_id=891066449 instance=ExtResource("19_mnnuv")]
+
+[node name="BaroClockShip" parent="Clocks/Clock_20/Model" index="0" unique_id=1252225862]
+gi_mode = 0
+
+[node name="HourHand" parent="Clocks/Clock_20/Model/BaroClockShip" index="0" unique_id=1630638847]
+gi_mode = 0
+
+[node name="MinuteHand" parent="Clocks/Clock_20/Model/BaroClockShip" index="1" unique_id=182758852]
+gi_mode = 0
+
+[node name="SecondHand" parent="Clocks/Clock_20/Model/BaroClockShip" index="2" unique_id=112574833]
+gi_mode = 0
+
+[node name="Clock_21" type="Node3D" parent="Clocks" unique_id=723879165]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.4, 2.18, 1.385)
+metadata/kind = "cuckoo"
+metadata/tone = 1
+
+[node name="Model" parent="Clocks/Clock_21" unique_id=562091217 instance=ExtResource("21_matfh")]
+
+[node name="BaroClockCuckoo" parent="Clocks/Clock_21/Model" index="0" unique_id=1644256202]
+gi_mode = 0
+
+[node name="Cuckoo" parent="Clocks/Clock_21/Model/BaroClockCuckoo" index="0" unique_id=1364702000]
+gi_mode = 0
+
+[node name="CuckooDoor" parent="Clocks/Clock_21/Model/BaroClockCuckoo" index="1" unique_id=943812239]
+gi_mode = 0
+
+[node name="HourHand" parent="Clocks/Clock_21/Model/BaroClockCuckoo" index="2" unique_id=1184118101]
+gi_mode = 0
+
+[node name="MinuteHand" parent="Clocks/Clock_21/Model/BaroClockCuckoo" index="3" unique_id=1987944149]
+gi_mode = 0
+
+[node name="Pendulum" parent="Clocks/Clock_21/Model/BaroClockCuckoo" index="4" unique_id=1435397303]
+gi_mode = 0
+
+[node name="Clock_22" type="Node3D" parent="Clocks" unique_id=803743225]
+transform = Transform3D(-4.3708127e-08, 5.340221e-10, 1, 0.012217001, 0.9999254, 0, -0.9999254, 0.012217001, -4.371139e-08, -2.4, 2.4, 1.79)
+metadata/kind = "enamel"
+metadata/tone = 3
+
+[node name="Model" parent="Clocks/Clock_22" unique_id=539639370 instance=ExtResource("17_kbunu")]
+
+[node name="BaroClockEnamel" parent="Clocks/Clock_22/Model" index="0" unique_id=650529232]
+gi_mode = 0
+
+[node name="HourHand" parent="Clocks/Clock_22/Model/BaroClockEnamel" index="0" unique_id=511243083]
+gi_mode = 0
+
+[node name="MinuteHand" parent="Clocks/Clock_22/Model/BaroClockEnamel" index="1" unique_id=198947161]
+gi_mode = 0
+
+[node name="Clock_23" type="Node3D" parent="Clocks" unique_id=557336204]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.02, 1.72, 2.195)
+metadata/kind = "mantel"
+metadata/tone = 0
+
+[node name="Model" parent="Clocks/Clock_23" unique_id=149737173 instance=ExtResource("23_ohtx4")]
+
+[node name="BaroClockMantel" parent="Clocks/Clock_23/Model" index="0" unique_id=919422413]
+gi_mode = 0
+
+[node name="HourHand" parent="Clocks/Clock_23/Model/BaroClockMantel" index="0" unique_id=1831851481]
+gi_mode = 0
+
+[node name="MinuteHand" parent="Clocks/Clock_23/Model/BaroClockMantel" index="1" unique_id=579588136]
+gi_mode = 0
+
+[node name="Clock_24" type="Node3D" parent="Clocks" unique_id=1897126430]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.555, 1.72, 2.195)
+metadata/kind = "mantel"
+metadata/tone = 1
+
+[node name="Model" parent="Clocks/Clock_24" unique_id=319997089 instance=ExtResource("23_ohtx4")]
+
+[node name="BaroClockMantel" parent="Clocks/Clock_24/Model" index="0" unique_id=919422413]
+gi_mode = 0
+
+[node name="HourHand" parent="Clocks/Clock_24/Model/BaroClockMantel" index="0" unique_id=1831851481]
+gi_mode = 0
+
+[node name="MinuteHand" parent="Clocks/Clock_24/Model/BaroClockMantel" index="1" unique_id=579588136]
+gi_mode = 0
+
+[node name="Clock_25" type="Node3D" parent="Clocks" unique_id=1655005403]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.655, 2.46, 2.3)
+metadata/kind = "station"
+metadata/tone = 2
+
+[node name="Model" parent="Clocks/Clock_25" unique_id=1588564915 instance=ExtResource("15_axc38")]
+
+[node name="BaroClockStation" parent="Clocks/Clock_25/Model" index="0" unique_id=1167989745]
+gi_mode = 0
+
+[node name="HourHand" parent="Clocks/Clock_25/Model/BaroClockStation" index="0" unique_id=1135932248]
+gi_mode = 0
+
+[node name="MinuteHand" parent="Clocks/Clock_25/Model/BaroClockStation" index="1" unique_id=1047925382]
+gi_mode = 0
+
+[node name="Clock_26" type="Node3D" parent="Clocks" unique_id=1356624037]
+transform = Transform3D(-0.9998766, 0.015707318, -8.742278e-08, 0.015707318, 0.9998766, 0, 8.741199e-08, -1.3731773e-09, -1, -0.17, 2.115, 2.3)
+metadata/kind = "drop"
+metadata/tone = 4
+
+[node name="Model" parent="Clocks/Clock_26" unique_id=1661122938 instance=ExtResource("18_oamcx")]
+
+[node name="BaroClockDrop" parent="Clocks/Clock_26/Model" index="0" unique_id=865417390]
+gi_mode = 0
+
+[node name="HourHand" parent="Clocks/Clock_26/Model/BaroClockDrop" index="0" unique_id=925058653]
+gi_mode = 0
+
+[node name="MinuteHand" parent="Clocks/Clock_26/Model/BaroClockDrop" index="1" unique_id=631447145]
+gi_mode = 0
+
+[node name="Pendulum" parent="Clocks/Clock_26/Model/BaroClockDrop" index="2" unique_id=1976508951]
+gi_mode = 0
+
+[node name="Clock_27" type="Node3D" parent="Clocks" unique_id=328515305]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.59, 2.44, 2.3)
+metadata/kind = "electric"
+metadata/tone = 3
+
+[node name="Model" parent="Clocks/Clock_27" unique_id=161756782 instance=ExtResource("20_i2e8d")]
+
+[node name="BaroClockElectric" parent="Clocks/Clock_27/Model" index="0" unique_id=878559065]
+gi_mode = 0
+
+[node name="HourHand" parent="Clocks/Clock_27/Model/BaroClockElectric" index="0" unique_id=1921820748]
+gi_mode = 0
+
+[node name="MinuteHand" parent="Clocks/Clock_27/Model/BaroClockElectric" index="1" unique_id=1207547333]
+gi_mode = 0
+
+[node name="SecondHand" parent="Clocks/Clock_27/Model/BaroClockElectric" index="2" unique_id=64967808]
+gi_mode = 0
+
+[node name="Clock_28" type="Node3D" parent="Clocks" unique_id=566281244]
+transform = Transform3D(-0.9997015, -0.024432179, -8.742278e-08, -0.024432179, 0.9997015, 0, 8.739668e-08, 2.135929e-09, -1, -1.05, 2.385, 2.3)
+metadata/kind = "enamel"
+metadata/tone = 4
+
+[node name="Model" parent="Clocks/Clock_28" unique_id=1119335583 instance=ExtResource("17_kbunu")]
+
+[node name="BaroClockEnamel" parent="Clocks/Clock_28/Model" index="0" unique_id=650529232]
+gi_mode = 0
+
+[node name="HourHand" parent="Clocks/Clock_28/Model/BaroClockEnamel" index="0" unique_id=511243083]
+gi_mode = 0
+
+[node name="MinuteHand" parent="Clocks/Clock_28/Model/BaroClockEnamel" index="1" unique_id=198947161]
+gi_mode = 0
+
+[node name="Clock_29" type="Node3D" parent="Clocks" unique_id=217285200]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.56, 1.89, 2.3)
+metadata/kind = "ship"
+metadata/tone = 2
+
+[node name="Model" parent="Clocks/Clock_29" unique_id=2033091235 instance=ExtResource("19_mnnuv")]
+
+[node name="BaroClockShip" parent="Clocks/Clock_29/Model" index="0" unique_id=1252225862]
+gi_mode = 0
+
+[node name="HourHand" parent="Clocks/Clock_29/Model/BaroClockShip" index="0" unique_id=1630638847]
+gi_mode = 0
+
+[node name="MinuteHand" parent="Clocks/Clock_29/Model/BaroClockShip" index="1" unique_id=182758852]
+gi_mode = 0
+
+[node name="SecondHand" parent="Clocks/Clock_29/Model/BaroClockShip" index="2" unique_id=112574833]
+gi_mode = 0
+
+[node name="Clock_30" type="Node3D" parent="Clocks" unique_id=218392013]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.13, 1.478, 0.93)
+metadata/kind = "mantel"
+metadata/tone = 2
+
+[node name="Model" parent="Clocks/Clock_30" unique_id=942733653 instance=ExtResource("23_ohtx4")]
+
+[node name="BaroClockMantel" parent="Clocks/Clock_30/Model" index="0" unique_id=919422413]
+gi_mode = 0
+
+[node name="HourHand" parent="Clocks/Clock_30/Model/BaroClockMantel" index="0" unique_id=1831851481]
+gi_mode = 0
+
+[node name="MinuteHand" parent="Clocks/Clock_30/Model/BaroClockMantel" index="1" unique_id=579588136]
+gi_mode = 0
+
+[node name="Shelf" parent="Clocks" unique_id=824319697 instance=ExtResource("24_6p0cs")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.79, 1.6, 2.3)
+
+[node name="BaroShelfMantel" parent="Clocks/Shelf" index="0" unique_id=937252932]
+gi_mode = 0
+
+[node name="Barometers" type="Node3D" parent="." unique_id=1955405379]
+
+[node name="Barometer_1" parent="Barometers" unique_id=995495829 instance=ExtResource("25_mv1pu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015, 1.765, -2.6)
+
+[node name="BaroBanjo" parent="Barometers/Barometer_1" index="0" unique_id=1049833408]
+gi_mode = 0
+
+[node name="Needle" parent="Barometers/Barometer_1/BaroBanjo" index="0" unique_id=2108615204]
+gi_mode = 0
+
+[node name="SetHand" parent="Barometers/Barometer_1/BaroBanjo" index="1" unique_id=617438018]
+gi_mode = 0
+
+[node name="Barometer_2" parent="Barometers" unique_id=2015569952 instance=ExtResource("26_bwkgv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.585, 1.5, -2.6)
+
+[node name="BaroAneroid" parent="Barometers/Barometer_2" index="0" unique_id=1144513312]
+gi_mode = 0
+
+[node name="Needle" parent="Barometers/Barometer_2/BaroAneroid" index="0" unique_id=2127114055]
+gi_mode = 0
+
+[node name="SetHand" parent="Barometers/Barometer_2/BaroAneroid" index="1" unique_id=604779384]
+gi_mode = 0
+
+[node name="Barometer_3" parent="Barometers" unique_id=221139734 instance=ExtResource("26_bwkgv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.4, 1.96, -1.48)
+
+[node name="BaroAneroid" parent="Barometers/Barometer_3" index="0" unique_id=1144513312]
+gi_mode = 0
+
+[node name="Needle" parent="Barometers/Barometer_3/BaroAneroid" index="0" unique_id=2127114055]
+gi_mode = 0
+
+[node name="SetHand" parent="Barometers/Barometer_3/BaroAneroid" index="1" unique_id=604779384]
+gi_mode = 0
+
+[node name="Barometer_4" parent="Barometers" unique_id=2034843047 instance=ExtResource("27_k3w3e")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.4, 1.905, 1.82)
+
+[node name="BaroCarved" parent="Barometers/Barometer_4" index="0" unique_id=1858660713]
+gi_mode = 0
+
+[node name="Needle" parent="Barometers/Barometer_4/BaroCarved" index="0" unique_id=932694562]
+gi_mode = 0
+
+[node name="SetHand" parent="Barometers/Barometer_4/BaroCarved" index="1" unique_id=1760146798]
+gi_mode = 0
+
+[node name="Barometer_5" parent="Barometers" unique_id=463544697 instance=ExtResource("25_mv1pu")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.4, 1.44, 1.42)
+
+[node name="BaroBanjo" parent="Barometers/Barometer_5" index="0" unique_id=1049833408]
+gi_mode = 0
+
+[node name="Needle" parent="Barometers/Barometer_5/BaroBanjo" index="0" unique_id=2108615204]
+gi_mode = 0
+
+[node name="SetHand" parent="Barometers/Barometer_5/BaroBanjo" index="1" unique_id=617438018]
+gi_mode = 0
+
+[node name="Barometer_6" parent="Barometers" unique_id=1646841689 instance=ExtResource("27_k3w3e")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.05, 1.905, 2.3)
+
+[node name="BaroCarved" parent="Barometers/Barometer_6" index="0" unique_id=1858660713]
+gi_mode = 0
+
+[node name="Needle" parent="Barometers/Barometer_6/BaroCarved" index="0" unique_id=932694562]
+gi_mode = 0
+
+[node name="SetHand" parent="Barometers/Barometer_6/BaroCarved" index="1" unique_id=1760146798]
+gi_mode = 0
+
+[node name="Barometer_7" parent="Barometers" unique_id=1116336836 instance=ExtResource("26_bwkgv")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.225, 1.59, 2.3)
+
+[node name="BaroAneroid" parent="Barometers/Barometer_7" index="0" unique_id=1144513312]
+gi_mode = 0
+
+[node name="Needle" parent="Barometers/Barometer_7/BaroAneroid" index="0" unique_id=2127114055]
+gi_mode = 0
+
+[node name="SetHand" parent="Barometers/Barometer_7/BaroAneroid" index="1" unique_id=604779384]
+gi_mode = 0
+
+[node name="Barometer_8" parent="Barometers" unique_id=1687345982 instance=ExtResource("26_bwkgv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.4, 1.62, 0.24)
+
+[node name="BaroAneroid" parent="Barometers/Barometer_8" index="0" unique_id=1144513312]
+gi_mode = 0
+
+[node name="Needle" parent="Barometers/Barometer_8/BaroAneroid" index="0" unique_id=2127114055]
+gi_mode = 0
+
+[node name="SetHand" parent="Barometers/Barometer_8/BaroAneroid" index="1" unique_id=604779384]
+gi_mode = 0
+
+[node name="Hygrometer" parent="Barometers" unique_id=1033972147 instance=ExtResource("28_nah1h")]
+transform = Transform3D(-0.99965733, 0.02617695, -8.742278e-08, 0.02617695, 0.99965733, 0, 8.739282e-08, -2.2884616e-09, -1, -2.17, 2.18, 2.3)
+
+[node name="BaroHygrometer" parent="Barometers/Hygrometer" index="0" unique_id=1497975843]
+gi_mode = 0
+
+[node name="Needle" parent="Barometers/Hygrometer/BaroHygrometer" index="0" unique_id=508376713]
+gi_mode = 0
+
+[node name="Table" type="Node3D" parent="." unique_id=1409676970]
+
+[node name="Table" parent="Table" unique_id=2068131783 instance=ExtResource("29_cwjtf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -1.23)
+
+[node name="BaroTable" parent="Table/Table" index="0" unique_id=2136915612]
+gi_mode = 0
+
+[node name="Lopers" parent="Table/Table/BaroTable" index="0" unique_id=889738799]
+gi_mode = 0
+
+[node name="Leaf" type="Node3D" parent="Table" unique_id=223546636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.895, -2.08)
+
+[node name="Model" parent="Table/Leaf" unique_id=556648191 instance=ExtResource("30_n450k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+
+[node name="BaroTableLeaf" parent="Table/Leaf/Model" index="0" unique_id=171086491]
+gi_mode = 0
+
+[node name="PaperRoll" parent="Table" unique_id=1058604901 instance=ExtResource("31_ouymv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.265, 0.94, -1.5)
+metadata/cable_round = AABB(-0.418, 0, -0.095, 0.836, 0.1644, 0.4080893)
+
+[node name="BaroPaperRoll" parent="Table/PaperRoll" index="0" unique_id=1991298593]
+gi_mode = 0
+
+[node name="String" parent="Table" unique_id=716180788 instance=ExtResource("32_l8s78")]
+transform = Transform3D(0.9135454, 0, 0.40673664, 0, 1, 0, -0.40673664, 0, 0.9135454, -1.13, 0.94, -0.985)
+
+[node name="BaroString" parent="Table/String" index="0" unique_id=1357636263]
+gi_mode = 0
+
+[node name="Scales" parent="Table" unique_id=753909743 instance=ExtResource("33_7uyfq")]
+transform = Transform3D(0.20791166, 0, 0.9781476, 0, 1, 0, -0.9781476, 0, 0.20791166, -1.25, 0.94, -1.995)
+metadata/cable_round = AABB(-0.1115, 0, -0.13, 0.223, 0.273, 0.26)
+
+[node name="BaroScales" parent="Table/Scales" index="0" unique_id=719401404]
+gi_mode = 0
+
+[node name="Packing" parent="Table" unique_id=813091805 instance=ExtResource("34_je81w")]
+transform = Transform3D(0.06975651, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975651, -0.83, 0.94, -1.36)
+metadata/cable_round = AABB(-0.26954225, 0.00020000004, -0.22648725, 0.5252266, 0.20246916, 0.45204407)
+
+[node name="BaroPacking" parent="Table/Packing" index="0" unique_id=2005310179]
+gi_mode = 0
+
+[node name="Bench" parent="Table" unique_id=203451063 instance=ExtResource("35_4ifp0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.94, -1.23)
+
+[node name="BaroBenchThings" parent="Table/Bench" index="0" unique_id=637995733]
+gi_mode = 0
+
+[node name="StampPad" parent="Table" unique_id=1448342339 instance=ExtResource("36_tc7k5")]
+transform = Transform3D(0.2756374, 0, 0.9612617, 0, 1, 0, -0.9612617, 0, 0.2756374, -0.665, 0.94, -0.955)
+
+[node name="BaroStampPad" parent="Table/StampPad" index="0" unique_id=1732313042]
+gi_mode = 0
+
+[node name="Stamp" parent="Table" unique_id=1422771616 instance=ExtResource("37_c47rn")]
+transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, -0.675, 0.957, -0.95)
+
+[node name="BaroStamp" parent="Table/Stamp" index="0" unique_id=1492743570]
+gi_mode = 0
+
+[node name="Printer" type="Node3D" parent="Table" unique_id=706605162 groups=["device"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.02, 0.94, -0.615)
+script = ExtResource("38_bneig")
+device_id = "bb_printer"
+port_names = PackedStringArray("eth0")
+flag_offset = Vector3(0, 0.4, 0)
+metadata/cable_round = AABB(-0.18, 0, -0.15730001, 0.36, 0.255, 0.52840734)
+metadata/cable_case = AABB(-0.18, 0, -0.15730001, 0.36, 0.255, 0.52840734)
+
+[node name="Model" parent="Table/Printer" unique_id=1902925788 instance=ExtResource("39_lmsky")]
+
+[node name="BaroPrinter" parent="Table/Printer/Model" index="0" unique_id=1660229675]
+gi_mode = 0
+
+[node name="Act_01" parent="Table/Printer/Model/BaroPrinter" index="0" unique_id=1678488778]
+gi_mode = 0
+
+[node name="Led_01" parent="Table/Printer/Model/BaroPrinter" index="3" unique_id=1392824949]
+gi_mode = 0
+
+[node name="Lid" parent="Table/Printer/Model/BaroPrinter" index="4" unique_id=1552406075]
+gi_mode = 0
+
+[node name="Bell" parent="Table/Printer/Model/BaroPrinter/Lid" index="0" unique_id=290521544]
+gi_mode = 0
+
+[node name="Paper" parent="Table/Printer/Model/BaroPrinter" index="5" unique_id=1551425443]
+gi_mode = 0
+
+[node name="WoodWool" parent="Table" unique_id=2086335756 instance=ExtResource("40_cp1rh")]
+transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, -1.1, 0, -0.085)
+
+[node name="BaroWoodWool" parent="Table/WoodWool" index="0" unique_id=1112263461]
+gi_mode = 0
+
+[node name="CleanSquare" type="MeshInstance3D" parent="Table" unique_id=639933854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.92, 0.0012, -2.33)
+visible = false
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("QuadMesh_3qno1")
+
+[node name="Net" type="Node3D" parent="." unique_id=949015149]
+
+[node name="Router" type="Node3D" parent="Net" unique_id=498548401 groups=["device"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33, 0.19, -2.514)
+script = ExtResource("38_bneig")
+device_id = "bb_box"
+port_names = PackedStringArray("wan", "lan1", "lan2", "lan3", "lan4")
+flag_offset = Vector3(0, 0.22, 0.05)
+metadata/cable_case = AABB(-0.089, 0, -0.062, 0.178, 0.0384, 0.148)
+
+[node name="Model" parent="Net/Router" unique_id=183741544 instance=ExtResource("42_0c8be")]
+
+[node name="BaroRouter" parent="Net/Router/Model" index="0" unique_id=1861508679]
+gi_mode = 0
+
+[node name="Act_01" parent="Net/Router/Model/BaroRouter" index="0" unique_id=1131961176]
+gi_mode = 0
+
+[node name="Act_02" parent="Net/Router/Model/BaroRouter" index="1" unique_id=168651324]
+gi_mode = 0
+
+[node name="Act_03" parent="Net/Router/Model/BaroRouter" index="2" unique_id=1993903519]
+gi_mode = 0
+
+[node name="Act_04" parent="Net/Router/Model/BaroRouter" index="3" unique_id=1777223226]
+gi_mode = 0
+
+[node name="Act_05" parent="Net/Router/Model/BaroRouter" index="4" unique_id=951380178]
+gi_mode = 0
+
+[node name="Front_Line" parent="Net/Router/Model/BaroRouter" index="6" unique_id=794002348]
+gi_mode = 0
+
+[node name="Led_01" parent="Net/Router/Model/BaroRouter" index="7" unique_id=1077258184]
+gi_mode = 0
+
+[node name="Led_02" parent="Net/Router/Model/BaroRouter" index="8" unique_id=200774349]
+gi_mode = 0
+
+[node name="Led_03" parent="Net/Router/Model/BaroRouter" index="9" unique_id=665707740]
+gi_mode = 0
+
+[node name="Led_04" parent="Net/Router/Model/BaroRouter" index="10" unique_id=1583160380]
+gi_mode = 0
+
+[node name="Led_05" parent="Net/Router/Model/BaroRouter" index="11" unique_id=958162415]
+gi_mode = 0
+
+[node name="Led_Power" parent="Net/Router/Model/BaroRouter" index="12" unique_id=968407560]
+gi_mode = 0
+
+[node name="RouterShelf" parent="Net" unique_id=952222618 instance=ExtResource("43_cmaqb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33, 0.19, -2.6)
+
+[node name="BaroNetShelf" parent="Net/RouterShelf" index="0" unique_id=1672005050]
+gi_mode = 0
+
+[node name="PhoneJack" parent="Net" unique_id=254560952 instance=ExtResource("44_piwxe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.115, 0.335, -2.6)
+
+[node name="BaroTeleJack" parent="Net/PhoneJack" index="0" unique_id=1241360286]
+gi_mode = 0
+
+[node name="MainsRouter" parent="Net" unique_id=1423862670 instance=ExtResource("45_1vbss")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.475, 0.4, -2.6)
+
+[node name="SippMains" parent="Net/MainsRouter" index="0" unique_id=1076183144]
+gi_mode = 0
+
+[node name="MainsTable" parent="Net" unique_id=1705306671 instance=ExtResource("45_1vbss")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.34, 0.52, -2.6)
+
+[node name="SippMains" parent="Net/MainsTable" index="0" unique_id=1076183144]
+gi_mode = 0
+
+[node name="MainsWindow" parent="Net" unique_id=934586514 instance=ExtResource("45_1vbss")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.4, 0.33, -1.3)
+
+[node name="SippMains" parent="Net/MainsWindow" index="0" unique_id=1076183144]
+gi_mode = 0
+
+[node name="MainsCoffee" parent="Net" unique_id=24601790 instance=ExtResource("45_1vbss")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.66, 1.14, 2.3)
+
+[node name="SippMains" parent="Net/MainsCoffee" index="0" unique_id=1076183144]
+gi_mode = 0
+
+[node name="PhoneLine" type="MeshInstance3D" parent="Net" unique_id=147821271]
+gi_mode = 0
+script = ExtResource("46_y4qls")
+points = PackedVector3Array(-0.114, 0.30900002, -2.564, -0.114, 0.29500002, -2.564, -0.11438279, 0.28142887, -2.5616503, -0.11505622, 0.26385766, -2.5576, -0.11645153, 0.24435762, -2.5519996, -0.119, 0.225, -2.545, -0.12143475, 0.21017915, -2.5385542, -0.12404092, 0.19406088, -2.5308793, -0.1271144, 0.17738783, -2.5222878, -0.13095117, 0.16090257, -2.5130918, -0.13584706, 0.14534779, -2.5036037, -0.14209804, 0.13146606, -2.4941356, -0.15, 0.12, -2.485, -0.16092242, 0.10976247, -2.4748092, -0.1739665, 0.10106413, -2.463987, -0.18851426, 0.094071835, -2.4530647, -0.20394778, 0.088952474, -2.442572, -0.219649, 0.0858729, -2.4330406, -0.235, 0.085, -2.425, -0.2532236, 0.08688958, -2.4171891, -0.2727218, 0.09167607, -2.4103386, -0.2921082, 0.099017784, -2.4048934, -0.3099964, 0.10857299, -2.401299, -0.325, 0.12, -2.4, -0.33729443, 0.13618545, -2.4015098, -0.34779605, 0.15735182, -2.4055328, -0.35625046, 0.17918046, -2.4113007, -0.36240327, 0.19735274, -2.418046, -0.366, 0.20755, -2.425, -0.366, 0.20755, -2.439)
+radius = 0.0019
+colour = Color(0.7254902, 0.69803923, 0.627451, 1)
+
+[node name="LinePlug" parent="Net/PhoneLine" unique_id=1183522047 instance=ExtResource("47_ot4dp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.366, 0.20755, -2.454)
+
+[node name="BaroLinePlug" parent="Net/PhoneLine/LinePlug" index="0" unique_id=1423574888]
+gi_mode = 0
+
+[node name="RouterPower" type="MeshInstance3D" parent="Net" unique_id=977185933]
+gi_mode = 0
+script = ExtResource("46_y4qls")
+points = PackedVector3Array(-0.4995, 0.3425, -2.5622997, -0.4995, 0.3325, -2.5622997, -0.49830782, 0.31777126, -2.5631447, -0.496, 0.3, -2.56, -0.49421477, 0.28837097, -2.5520966, -0.49222317, 0.2756051, -2.5397983, -0.48981556, 0.26229376, -2.524772, -0.48678228, 0.24902828, -2.5086854, -0.48291364, 0.2363999, -2.4932055, -0.478, 0.225, -2.48, -0.47028223, 0.21109204, -2.4652312, -0.4611392, 0.19740544, -2.4508486, -0.45092654, 0.18626612, -2.438542, -0.44, 0.18, -2.43, -0.42298794, 0.18002494, -2.4263148, -0.408, 0.186, -2.425, -0.40125787, 0.1969195, -2.42022, -0.398, 0.2065, -2.4185, -0.398, 0.2065, -2.4285)
+radius = 0.0019
+colour = Color(0.05, 0.05, 0.055, 1)
+
+[node name="RouterAdapter" parent="Net/RouterPower" unique_id=224965679 instance=ExtResource("48_l4yau")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5105, 0.4, -2.5877998)
+
+[node name="PowerAdapter" parent="Net/RouterPower/RouterAdapter" index="0" unique_id=1315451163]
+gi_mode = 0
+
+[node name="PrinterPower" type="MeshInstance3D" parent="Net" unique_id=1812168384]
+gi_mode = 0
+script = ExtResource("46_y4qls")
+points = PackedVector3Array(-1.2262, 0.992, -0.735, -1.2382, 0.992, -0.735, -1.2525192, 0.98674256, -0.73555684, -1.270761, 0.97814, -0.73656976, -1.29, 0.97, -0.738, -1.3067908, 0.9642303, -0.73968995, -1.324567, 0.958624, -0.741783, -1.3425596, 0.95370555, -0.74398464, -1.36, 0.95, -0.746, -1.3806845, 0.94757104, -0.7481017, -1.4009421, 0.9466392, -0.7500765, -1.419, 0.9462, -0.752, -1.435899, 0.94720995, -0.7535447, -1.449, 0.9462, -0.756, -1.4582, 0.934, -0.764, -1.4596845, 0.92266285, -0.7688131, -1.4590576, 0.9086397, -0.7743571, -1.4572, 0.895, -0.782, -1.4541065, 0.88236076, -0.79193014, -1.4495902, 0.8694056, -0.8039452, -1.4445788, 0.8581227, -0.81748754, -1.44, 0.8505, -0.832, -1.4356848, 0.8480799, -0.84775364, -1.4313326, 0.84960884, -0.86474496, -1.4274392, 0.8525834, -0.8828639, -1.4245, 0.8545, -0.902, -1.4230815, 0.8548169, -0.9183275, -1.4224501, 0.8549057, -0.9351188, -1.4223561, 0.8548423, -0.9526279, -1.4225496, 0.85470283, -0.97110856, -1.4227808, 0.8545634, -0.99081457, -1.4228, 0.8545, -1.012, -1.4226995, 0.8545, -1.0278018, -1.4226311, 0.8545, -1.044618, -1.4225907, 0.8545, -1.062321, -1.4225739, 0.8545, -1.0807825, -1.4225768, 0.8545, -1.0998753, -1.4225949, 0.8545, -1.1194713, -1.4226242, 0.8545, -1.1394429, -1.4226605, 0.8545, -1.159662, -1.4226996, 0.8545, -1.1800011, -1.4227372, 0.8545, -1.2003323, -1.4227693, 0.8545, -1.2205275, -1.4227916, 0.8545, -1.2404594, -1.4228, 0.8545, -1.26, -1.4228, 0.8545, -1.2797251, -1.4228, 0.8545, -1.2993916, -1.4228, 0.8545, -1.3190281, -1.4228, 0.8545, -1.3386632, -1.4228, 0.8545, -1.3583251, -1.4228, 0.8545, -1.3780422, -1.4228, 0.8545, -1.3978432, -1.4228, 0.8545, -1.4177563, -1.4228, 0.8545, -1.4378101, -1.4228, 0.8545, -1.458033, -1.4228, 0.8545, -1.4784532, -1.4228, 0.8545, -1.4990994, -1.4228, 0.8545, -1.52, -1.4227737, 0.8545, -1.5381995, -1.4227015, 0.8545, -1.55703, -1.4225932, 0.8545, -1.5763807, -1.4224586, 0.8545, -1.5961412, -1.4223077, 0.8545, -1.6162008, -1.4221501, 0.8545, -1.636449, -1.4219959, 0.8545, -1.6567754, -1.4218549, 0.8545, -1.6770688, -1.4217366, 0.8545, -1.6972194, -1.4216512, 0.8545, -1.717116, -1.4216086, 0.8545, -1.7366486, -1.4216185, 0.8545, -1.7557061, -1.4216907, 0.8545, -1.7741781, -1.4218351, 0.8545, -1.791954, -1.4220616, 0.8545, -1.8089234, -1.4223799, 0.8545, -1.8249756, -1.4228, 0.8545, -1.84, -1.4234543, 0.8545, -1.8610598, -1.4240632, 0.8545, -1.8804822, -1.4247576, 0.8545, -1.8986089, -1.4256679, 0.8545, -1.9157821, -1.4269246, 0.8545, -1.9323437, -1.4286584, 0.8545, -1.9486357, -1.431, 0.8545, -1.965, -1.435291, 0.85456824, -1.9849604, -1.4408726, 0.85470474, -2.0041125, -1.4468086, 0.85480714, -2.0227845, -1.452163, 0.854773, -2.041304, -1.456, 0.8545, -2.06, -1.4578158, 0.85491955, -2.0782464, -1.4583875, 0.8560891, -2.0966218, -1.4583515, 0.85664886, -2.114874, -1.4583436, 0.8552391, -2.1327505, -1.459, 0.8505, -2.15, -1.4602075, 0.84361553, -2.1635644, -1.4617536, 0.83457154, -2.1764956, -1.4635081, 0.82374054, -2.189032, -1.4653406, 0.81149524, -2.2014124, -1.4671204, 0.79820836, -2.2138748, -1.468717, 0.7842524, -2.2266579, -1.47, 0.77, -2.24, -1.4709014, 0.75823176, -2.2509184, -1.4718688, 0.7454847, -2.2621028, -1.4728516, 0.73192155, -2.2735145, -1.473799, 0.7177053, -2.285114, -1.47466, 0.7029987, -2.296863, -1.4753839, 0.68796456, -2.3087218, -1.4759197, 0.6727657, -2.3206518, -1.4762168, 0.657565, -2.3326137, -1.4762241, 0.64252526, -2.3445683, -1.4758911, 0.6278092, -2.356477, -1.4751666, 0.61357987, -2.3683007, -1.474, 0.6, -2.38, -1.4722912, 0.58493596, -2.3932776, -1.4702952, 0.5695271, -2.4069166, -1.4679787, 0.55400807, -2.4207575, -1.4653085, 0.5386135, -2.4346428, -1.4622515, 0.52357805, -2.4484131, -1.4587743, 0.5091364, -2.4619105, -1.4548439, 0.49552312, -2.4749765, -1.4504268, 0.48297283, -2.4874523, -1.4454899, 0.47172028, -2.4991796, -1.44, 0.462, -2.51, -1.4312394, 0.4502388, -2.523436, -1.4208736, 0.43917924, -2.5363464, -1.4100884, 0.4303003, -2.548139, -1.4000686, 0.4250809, -2.5582209, -1.392, 0.425, -2.566, -1.3846116, 0.43412915, -2.5719163, -1.3788614, 0.44911918, -2.57514, -1.3755001, 0.46199998, -2.5767999, -1.3755001, 0.47399998, -2.5767999)
+radius = 0.0032
+colour = Color(0.05, 0.05, 0.055, 1)
+
+[node name="PowerInPrinter" parent="Net/PrinterPower" unique_id=2004506588 instance=ExtResource("49_0k3oe")]
+transform = Transform3D(-1.07284414e-07, 0, -1, 0, 1, 0, 1, 0, -1.07284414e-07, -1.1732, 0.992, -0.735)
+
+[node name="IecPlug" parent="Net/PrinterPower/PowerInPrinter" index="0" unique_id=1904838445]
+gi_mode = 0
+
+[node name="PrinterMains" parent="Net/PrinterPower" unique_id=1422895074 instance=ExtResource("50_7nj0u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3755001, 0.52, -2.5877998)
+
+[node name="PowerPlug" parent="Net/PrinterPower/PrinterMains" index="0" unique_id=1894007655]
+gi_mode = 0
+
+[node name="RadiatorLead" type="MeshInstance3D" parent="Net" unique_id=750210319]
+gi_mode = 0
+script = ExtResource("46_y4qls")
+points = PackedVector3Array(-2.3500001, 0.155, -0.86, -2.3500001, 0.141, -0.86, -2.3498795, 0.124606594, -0.86193806, -2.3497586, 0.10411405, -0.8661111, -2.35, 0.085, -0.875, -2.3505287, 0.07422725, -0.88460696, -2.351325, 0.06393745, -0.8969877, -2.3522792, 0.054250203, -0.91142976, -2.3532827, 0.04528513, -0.9272209, -2.354226, 0.03716186, -0.9436484, -2.355, 0.030000001, -0.96, -2.3555765, 0.024043646, -0.9755305, -2.3560824, 0.01874628, -0.9917417, -2.3565307, 0.014175199, -1.0085479, -2.3569338, 0.010397722, -1.0258627, -2.3573048, 0.007481156, -1.0436003, -2.3576558, 0.0054928116, -1.0616748, -2.358, 0.0045, -1.08, -2.358244, 0.004329983, -1.0971549, -2.358386, 0.004719392, -1.1154186, -2.358468, 0.005750258, -1.1343825, -2.358531, 0.0075046173, -1.1536385, -2.358616, 0.010064502, -1.1727779, -2.3587642, 0.013511951, -1.1913923, -2.359017, 0.017928993, -1.209073, -2.3594148, 0.023397664, -1.2254117, -2.36, 0.03, -1.24, -2.361009, 0.039705127, -1.2560773, -2.3622663, 0.050977863, -1.270746, -2.363683, 0.06373096, -1.2839893, -2.3651702, 0.077877186, -1.2957907, -2.3666391, 0.09332928, -1.3061332, -2.368, 0.11, -1.315, -2.3690956, 0.12569907, -1.3208387, -2.370283, 0.14424935, -1.3253505, -2.37151, 0.16465162, -1.3287222, -2.3727248, 0.18590665, -1.3311415, -2.3738756, 0.2070152, -1.3327954, -2.3749104, 0.22697803, -1.3338709, -2.3757775, 0.24479592, -1.3345554, -2.3764248, 0.2594697, -1.335036, -2.3768003, 0.27, -1.3355, -2.3768003, 0.284, -1.3355)
+radius = 0.0034
+colour = Color(0.41960785, 0.4, 0.36078432, 1)
+
+[node name="RadiatorMains" parent="Net/RadiatorLead" unique_id=953771909 instance=ExtResource("50_7nj0u")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.3878002, 0.33, -1.3355)
+
+[node name="PowerPlug" parent="Net/RadiatorLead/RadiatorMains" index="0" unique_id=1894007655]
+gi_mode = 0
+
+[node name="CoffeeLead" type="MeshInstance3D" parent="Net" unique_id=1882548706]
+gi_mode = 0
+script = ExtResource("46_y4qls")
+points = PackedVector3Array(-1.9876745, 0.88, 2.2292566, -1.9890662, 0.88, 2.2391593, -1.9852247, 0.87423337, 2.254043, -1.975, 0.868, 2.268, -1.9610814, 0.86669916, 2.2726052, -1.9422998, 0.8671155, 2.2738323, -1.9211185, 0.86897403, 2.2731433, -1.9, 0.872, 2.272, -1.8823314, 0.87511563, 2.270611, -1.863383, 0.8788206, 2.2681746, -1.8439155, 0.8833882, 2.2650928, -1.8246887, 0.88909185, 2.2617683, -1.8064635, 0.8962046, 2.258603, -1.79, 0.905, 2.256, -1.7754512, 0.91557217, 2.2538297, -1.761578, 0.928086, 2.2516494, -1.7486379, 0.94191337, 2.2496176, -1.7368897, 0.9564268, 2.247893, -1.7265911, 0.9709983, 2.2466345, -1.718, 0.985, 2.246, -1.7102478, 1.0017409, 2.2454855, -1.7047716, 1.018974, 2.2452822, -1.7009099, 1.03547, 2.2464378, -1.698, 1.05, 2.25, -1.6961569, 1.0631669, 2.2587223, -1.6956408, 1.0745724, 2.2697732, -1.6955, 1.084, 2.2768002, -1.6955, 1.094, 2.2768002)
+colour = Color(0.05, 0.05, 0.055, 1)
+
+[node name="CoffeeMains" parent="Net/CoffeeLead" unique_id=236897789 instance=ExtResource("50_7nj0u")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.6955, 1.14, 2.2878)
+
+[node name="PowerPlug" parent="Net/CoffeeLead/CoffeeMains" index="0" unique_id=1894007655]
+gi_mode = 0
+
+[node name="Computer" type="Node3D" parent="." unique_id=656597629]
+
+[node name="Tower" type="Node3D" parent="Computer" unique_id=1856692514 groups=["device"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.92, 0, -2.33)
+script = ExtResource("38_bneig")
+device_id = "bb_pc"
+port_names = PackedStringArray("eth0")
+flag_offset = Vector3(0, 0.62, 0)
+metadata/cable_round = AABB(-0.12817658, 0, -0.2234, 0.26435316, 0.48619986, 0.4488)
+metadata/cable_case = AABB(-0.12817658, 0, -0.2234, 0.26435316, 0.48619986, 0.4488)
+
+[node name="Model" parent="Computer/Tower" unique_id=1259763377 instance=ExtResource("51_0jewk")]
+
+[node name="BaroTower" parent="Computer/Tower/Model" index="0" unique_id=585297719]
+gi_mode = 0
+
+[node name="Act_01" parent="Computer/Tower/Model/BaroTower" index="0" unique_id=698257757]
+gi_mode = 0
+
+[node name="Fan" parent="Computer/Tower/Model/BaroTower" index="7" unique_id=745723021]
+gi_mode = 0
+
+[node name="Led_01" parent="Computer/Tower/Model/BaroTower" index="8" unique_id=1690894838]
+gi_mode = 0
+
+[node name="Carton" parent="Computer" unique_id=811651782 instance=ExtResource("52_66o7o")]
+transform = Transform3D(0.06975651, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975651, -1.318, 0, -2.31)
+metadata/cable_round = AABB(-0.17615086, 0, -0.11, 0.35175085, 0.3856, 0.22497508)
+
+[node name="BaroCartonFront" parent="Computer/Carton" index="0" unique_id=412745972]
+gi_mode = 0
+
+[node name="Screen" type="Node3D" parent="Computer" unique_id=824261050 groups=["monitor"]]
+transform = Transform3D(0.10452842, 0, 0.9945219, 0, 1, 0, -0.9945219, 0, 0.10452842, -1.13, 0.94, -2.345)
+script = ExtResource("53_g3gkg")
+device_id = "bb_pc"
+screen_pixels = Vector2i(1024, 768)
+metadata/cable_round = AABB(-0.1985, 0, -0.213, 0.397, 0.386, 0.421)
+
+[node name="Model" parent="Computer/Screen" unique_id=1795717127 instance=ExtResource("54_pawbp")]
+
+[node name="CrtMonitor" parent="Computer/Screen/Model" index="0" unique_id=558664052]
+gi_mode = 0
+
+[node name="Led_Power" parent="Computer/Screen/Model/CrtMonitor" index="2" unique_id=531682357]
+gi_mode = 0
+
+[node name="Screen" parent="Computer/Screen/Model/CrtMonitor" index="3" unique_id=275407990]
+gi_mode = 0
+
+[node name="Keyboard" parent="Computer" unique_id=1532957223 instance=ExtResource("55_xifcr")]
+transform = Transform3D(0.034899496, 0, 0.99939084, 0, 1, 0, -0.99939084, 0, 0.034899496, -0.69, 0.94, -2.315)
+metadata/cable_round = AABB(-0.225, -0.0008, -0.09150001, 0.45, 0.025799999, 0.158)
+
+[node name="Keyboard" parent="Computer/Keyboard" index="0" unique_id=277539705]
+gi_mode = 0
+
+[node name="Mouse" parent="Computer" unique_id=1978356609 instance=ExtResource("56_e74fv")]
+transform = Transform3D(-0.13917308, 0, 0.99026805, 0, 1, 0, -0.99026805, 0, -0.13917308, -0.698, 0.94, -2.062)
+metadata/cable_round = AABB(-0.029159978, 0.0005, -0.0635, 0.058319956, 0.035992216, 0.12100001)
+
+[node name="Mouse" parent="Computer/Mouse" index="0" unique_id=1391745420]
+gi_mode = 0
+
+[node name="Strip" parent="Computer" unique_id=1719271069 instance=ExtResource("57_hydrk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.02, 0.3, -2.6)
+
+[node name="PowerStrip" parent="Computer/Strip" index="0" unique_id=1172262474]
+gi_mode = 0
+
+[node name="Led_Rocker" parent="Computer/Strip/PowerStrip" index="3" unique_id=1511098701]
+gi_mode = 0
+
+[node name="Plug_1" parent="Computer/Strip/PowerStrip" index="4" unique_id=1130197799]
+gi_mode = 0
+
+[node name="Plug_2" parent="Computer/Strip/PowerStrip" index="5" unique_id=1677351305]
+gi_mode = 0
+
+[node name="VgaCable" type="MeshInstance3D" parent="Computer" unique_id=1368804227]
+gi_mode = 0
+script = ExtResource("46_y4qls")
+points = PackedVector3Array(-1.3937767, 1.099, -2.3274763, -1.409689, 1.099, -2.3291488, -1.4123034, 1.0882277, -2.3303435, -1.4111722, 1.0694623, -2.3315365, -1.4079646, 1.046783, -2.3338175, -1.4043506, 1.024269, -2.3382757, -1.402, 1.006, -2.346, -1.4011166, 0.99373853, -2.3557658, -1.4004173, 0.9824778, -2.367969, -1.3998294, 0.97234565, -2.3820515, -1.3992794, 0.96347, -2.397456, -1.3986938, 0.95597875, -2.4136248, -1.398, 0.95, -2.43, -1.3971516, 0.9461635, -2.4472845, -1.3961517, 0.9442808, -2.466958, -1.3950895, 0.94384676, -2.4877594, -1.394054, 0.9443567, -2.508426, -1.3931347, 0.9453054, -2.5276964, -1.3924202, 0.9461882, -2.5443082, -1.392, 0.9465, -2.557, -1.392, 0.9465, -2.577, -1.392, 0.936, -2.5865, -1.3923936, 0.9239909, -2.5884252, -1.3927871, 0.90811235, -2.5880458, -1.392, 0.89, -2.5875, -1.3909593, 0.87292564, -2.5874531, -1.3900647, 0.8526773, -2.5872276, -1.3884188, 0.8310078, -2.586896, -1.3851242, 0.80966985, -2.5865319, -1.3792837, 0.79041636, -2.5862088, -1.37, 0.775, -2.586, -1.3585621, 0.7648904, -2.5860054, -1.3446281, 0.75719166, -2.5861804, -1.3285545, 0.75133646, -2.5864224, -1.3106982, 0.7467571, -2.586628, -1.2914158, 0.74288625, -2.5866947, -1.2710643, 0.7391564, -2.5865197, -1.25, 0.735, -2.586, -1.234941, 0.7321038, -2.5854218, -1.2186738, 0.7295509, -2.5846803, -1.201352, 0.7272969, -2.583791, -1.1831287, 0.72529745, -2.58277, -1.1641577, 0.723508, -2.581633, -1.1445923, 0.72188437, -2.5803962, -1.1245859, 0.72038203, -2.5790746, -1.1042918, 0.71895677, -2.5776846, -1.0838637, 0.71756405, -2.576242, -1.0634549, 0.7161596, -2.5747626, -1.0432189, 0.7146989, -2.5732625, -1.023309, 0.71313775, -2.5717568, -1.0038787, 0.7114316, -2.570262, -0.9850815, 0.70953625, -2.5687938, -0.9670708, 0.7074071, -2.5673678, -0.95, 0.705, -2.566, -0.9288138, 0.7019925, -2.5642796, -0.90786207, 0.6993957, -2.5625453, -0.887239, 0.69697297, -2.5607955, -0.86703885, 0.6944874, -2.559029, -0.84735596, 0.69170237, -2.5572448, -0.82828456, 0.68838114, -2.5554404, -0.80991906, 0.684287, -2.553615, -0.7923535, 0.6791833, -2.5517678, -0.77568245, 0.6728332, -2.5498965, -0.76, 0.665, -2.548, -0.74350643, 0.65442735, -2.5459795, -0.7279937, 0.642272, -2.5441213, -0.71345276, 0.6287821, -2.5423117, -0.69987416, 0.6142059, -2.5404367, -0.6872488, 0.5987914, -2.5383823, -0.67556757, 0.5827868, -2.5360339, -0.66482097, 0.56644034, -2.5332778, -0.655, 0.55, -2.53, -0.6470424, 0.534751, -2.5265665, -0.64001423, 0.518735, -2.5227575, -0.63383406, 0.50212884, -2.5186257, -0.6284205, 0.48510933, -2.5142238, -0.6236919, 0.4678533, -2.5096042, -0.6195671, 0.45053753, -2.5048196, -0.6159645, 0.43333885, -2.4999223, -0.61280257, 0.41643408, -2.4949648, -0.61, 0.4, -2.49, -0.6071322, 0.3805356, -2.484142, -0.6048776, 0.36070457, -2.4782524, -0.60332763, 0.3409055, -2.4722366, -0.6025735, 0.32153693, -2.4659982, -0.6027067, 0.3029974, -2.459443, -0.6038184, 0.28568563, -2.4524753, -0.606, 0.27, -2.445, -0.6099421, 0.25338167, -2.4348552, -0.6153589, 0.23720124, -2.4229555, -0.6217946, 0.22282997, -2.4112282, -0.6287936, 0.21163912, -2.4016004, -0.6359, 0.205, -2.396, -0.6519, 0.205, -2.396)
+radius = 0.0035
+colour = Color(0.05, 0.05, 0.055, 1)
+
+[node name="VgaInScreen" parent="Computer/VgaCable" unique_id=422367149 instance=ExtResource("58_nffqc")]
+transform = Transform3D(-0.10452833, 0, -0.9945219, 0, 1, 0, 0.9945219, 0, -0.10452833, -1.3465369, 1.099, -2.3225112)
+
+[node name="VgaPlug" parent="Computer/VgaCable/VgaInScreen" index="0" unique_id=1369958929]
+gi_mode = 0
+
+[node name="VgaInPc" parent="Computer/VgaCable" unique_id=1045920011 instance=ExtResource("58_nffqc")]
+transform = Transform3D(-8.510921e-15, -1.9470718e-07, 1, 1, -4.371139e-08, 0, 4.371139e-08, 1, 1.9470718e-07, -0.6994, 0.205, -2.396)
+
+[node name="VgaPlug" parent="Computer/VgaCable/VgaInPc" index="0" unique_id=1369958929]
+gi_mode = 0
+
+[node name="KeyboardCable" type="MeshInstance3D" parent="Computer" unique_id=754092720]
+gi_mode = 0
+script = ExtResource("46_y4qls")
+points = PackedVector3Array(-0.78144425, 0.951, -2.3181934, -0.79343694, 0.951, -2.3186123, -0.8010445, 0.94773644, -2.3305392, -0.806, 0.944, -2.35, -0.80716556, 0.943057, -2.3644137, -0.806878, 0.94276375, -2.3818076, -0.8055773, 0.94291586, -2.4011226, -0.8037039, 0.94330883, -2.4212992, -0.8016981, 0.9437384, -2.441278, -0.8, 0.944, -2.46, -0.79805, 0.944192, -2.4809668, -0.7956432, 0.94447553, -2.5027447, -0.7932115, 0.94478315, -2.523739, -0.7911866, 0.9450471, -2.5423558, -0.79, 0.9452, -2.557, -0.79, 0.9452, -2.577, -0.79, 0.936, -2.5852, -0.7904236, 0.9247576, -2.5870066, -0.79084706, 0.9093823, -2.5866392, -0.79, 0.89, -2.5862, -0.7887047, 0.8771623, -2.5864267, -0.7869104, 0.8620207, -2.5868244, -0.78465486, 0.84491295, -2.5873353, -0.7819757, 0.82617676, -2.587902, -0.7789104, 0.8061499, -2.5884664, -0.7754966, 0.78517014, -2.5889716, -0.77177185, 0.76357514, -2.5893595, -0.76777387, 0.7417028, -2.5895727, -0.76354015, 0.7198907, -2.5895534, -0.7591083, 0.6984766, -2.5892441, -0.75451595, 0.6777983, -2.588587, -0.7498006, 0.6581935, -2.587525, -0.745, 0.64, -2.586, -0.7391361, 0.62009585, -2.5841017, -0.7326811, 0.600215, -2.5823295, -0.72577035, 0.58050734, -2.5804782, -0.71853906, 0.5611229, -2.5783412, -0.71112263, 0.5422115, -2.575713, -0.7036563, 0.52392316, -2.572388, -0.69627565, 0.5064079, -2.5681598, -0.6891158, 0.48981565, -2.5628233, -0.68231213, 0.4742964, -2.5561717, -0.676, 0.46, -2.548, -0.6686672, 0.44556412, -2.536115, -0.6605326, 0.4325804, -2.5212455, -0.6522089, 0.4208315, -2.5044038, -0.64430887, 0.41009998, -2.4866009, -0.6374452, 0.40016845, -2.4688478, -0.63223064, 0.39081952, -2.4521556, -0.62927806, 0.38183585, -2.4375358, -0.6292, 0.37300003, -2.4259999, -0.6355992, 0.35834354, -2.4121819, -0.6465816, 0.34494853, -2.4018216, -0.6572, 0.337, -2.396, -0.6692, 0.337, -2.396)
+radius = 0.0022
+colour = Color(0.62, 0.6, 0.54, 1)
+
+[node name="KeysInPc" parent="Computer/KeyboardCable" unique_id=171124803 instance=ExtResource("59_6t57u")]
+transform = Transform3D(1.9470718e-07, 0, 1, 0, 1, 0, -1, 0, 1.9470718e-07, -0.7002, 0.337, -2.396)
+
+[node name="Ps2PlugKeyboard" parent="Computer/KeyboardCable/KeysInPc" index="0" unique_id=927066675]
+gi_mode = 0
+
+[node name="MouseCable" type="MeshInstance3D" parent="Computer" unique_id=776086281]
+gi_mode = 0
+script = ExtResource("46_y4qls")
+points = PackedVector3Array(-0.760882, 0.9475, -2.0531626, -0.7707847, 0.9475, -2.051771, -0.7799273, 0.94658554, -2.0599148, -0.7901608, 0.9451338, -2.0747097, -0.8, 0.944, -2.092, -0.8068047, 0.9436533, -2.1049912, -0.81374925, 0.9435562, -2.1191988, -0.8204874, 0.94362557, -2.1347132, -0.82667273, 0.9437781, -2.151625, -0.83195907, 0.9439306, -2.1700237, -0.836, 0.944, -2.19, -0.8378552, 0.9439961, -2.2053394, -0.8389306, 0.9439854, -2.2224832, -0.8393223, 0.9439699, -2.2411323, -0.83912647, 0.94395137, -2.2609875, -0.8384392, 0.9439316, -2.2817492, -0.8373567, 0.94391245, -2.303118, -0.83597493, 0.9438957, -2.3247948, -0.83439016, 0.94388324, -2.3464797, -0.8326984, 0.94387686, -2.3678737, -0.83099586, 0.94387835, -2.3886771, -0.8293786, 0.9438896, -2.4085913, -0.8279428, 0.94391245, -2.4273157, -0.82678455, 0.9439486, -2.444552, -0.826, 0.944, -2.46, -0.82501626, 0.9441392, -2.4836762, -0.82402825, 0.9443297, -2.5057952, -0.82313204, 0.9445305, -2.5257761, -0.822424, 0.9447009, -2.5430381, -0.822, 0.9448, -2.557, -0.822, 0.9448, -2.577, -0.822, 0.936, -2.5848, -0.8222136, 0.92498624, -2.5865722, -0.8224272, 0.90975213, -2.5862145, -0.822, 0.89, -2.5858, -0.82157445, 0.8779582, -2.5860531, -0.82120323, 0.863588, -2.5865335, -0.8208387, 0.847179, -2.5871859, -0.82043314, 0.82902044, -2.5879545, -0.81993884, 0.8094018, -2.5887835, -0.8193081, 0.78861254, -2.5896177, -0.8184931, 0.7669419, -2.5904014, -0.81744635, 0.74467945, -2.5910785, -0.81611997, 0.72211444, -2.591594, -0.8144663, 0.6995364, -2.591892, -0.8124377, 0.6772347, -2.591917, -0.80998635, 0.65549874, -2.5916133, -0.80706465, 0.6346178, -2.5909255, -0.8036248, 0.6148815, -2.5897975, -0.7996192, 0.5965791, -2.5881743, -0.795, 0.58, -2.586, -0.78808105, 0.56071824, -2.582643, -0.7799745, 0.5423329, -2.5788097, -0.7709106, 0.52478135, -2.5744913, -0.7611197, 0.5080009, -2.5696797, -0.75083184, 0.49192888, -2.564367, -0.7402775, 0.47650245, -2.5585449, -0.729687, 0.4616591, -2.5522053, -0.71929026, 0.44733602, -2.54534, -0.70931786, 0.43347055, -2.537941, -0.7, 0.42, -2.53, -0.68906003, 0.40509892, -2.520016, -0.67672193, 0.3902634, -2.5086594, -0.66391194, 0.3758573, -2.4963644, -0.65155625, 0.36224437, -2.4835644, -0.6405809, 0.34978837, -2.470694, -0.63191235, 0.33885312, -2.458187, -0.62647665, 0.3298024, -2.446478, -0.6252, 0.32299998, -2.4359999, -0.63283485, 0.3172428, -2.419772, -0.6468664, 0.3155015, -2.4047863, -0.6592, 0.315, -2.396, -0.6692, 0.315, -2.396)
+radius = 0.0018
+colour = Color(0.62, 0.6, 0.54, 1)
+
+[node name="MouseInPc" parent="Computer/MouseCable" unique_id=843309289 instance=ExtResource("60_lecy0")]
+transform = Transform3D(1.9470718e-07, 0, 1, 0, 1, 0, -1, 0, 1.9470718e-07, -0.7002, 0.315, -2.396)
+
+[node name="Ps2PlugMouse" parent="Computer/MouseCable/MouseInPc" index="0" unique_id=505717599]
+gi_mode = 0
+
+[node name="PrinterCable" type="MeshInstance3D" parent="Computer" unique_id=938567374]
+gi_mode = 0
+script = ExtResource("46_y4qls")
+points = PackedVector3Array(-1.2243, 0.992, -0.595, -1.2423, 0.992, -0.595, -1.2543566, 0.9876375, -0.5960536, -1.2687261, 0.9804563, -0.59778535, -1.2843076, 0.97254705, -0.59987444, -1.3, 0.966, -0.602, -1.3171717, 0.960855, -0.60426456, -1.3352126, 0.95646214, -0.60669863, -1.3531471, 0.9528382, -0.60928345, -1.37, 0.95, -0.612, -1.3873864, 0.94793534, -0.6154223, -1.4038424, 0.94683003, -0.6190145, -1.419, 0.9462, -0.622, -1.4357095, 0.9471898, -0.62373596, -1.449, 0.9462, -0.626, -1.4582, 0.934, -0.634, -1.4598069, 0.92210335, -0.6386533, -1.4593024, 0.9075208, -0.64403754, -1.4572, 0.895, -0.652, -1.4519886, 0.8851685, -0.6658928, -1.4446235, 0.8781157, -0.6832601, -1.438, 0.873, -0.702, -1.4337925, 0.8704047, -0.71803945, -1.430059, 0.86943316, -0.73500943, -1.426921, 0.8692452, -0.7529748, -1.4245, 0.869, -0.772, -1.4232378, 0.8686818, -0.78809, -1.4226537, 0.8685926, -0.80433244, -1.4225333, 0.8686563, -0.82128584, -1.4226607, 0.86879635, -0.8395091, -1.4228213, 0.86893636, -0.85956097, -1.4228, 0.869, -0.882, -1.4227033, 0.869, -0.89664525, -1.4226274, 0.869, -0.9126091, -1.4225707, 0.869, -0.9297618, -1.4225314, 0.869, -0.94797367, -1.4225075, 0.869, -0.96711487, -1.4224974, 0.869, -0.9870556, -1.4224992, 0.869, -1.0076661, -1.4225111, 0.869, -1.0288167, -1.4225314, 0.869, -1.0503775, -1.4225582, 0.869, -1.0722189, -1.4225898, 0.869, -1.0942109, -1.4226245, 0.869, -1.1162238, -1.4226602, 0.869, -1.1381279, -1.4226955, 0.869, -1.1597935, -1.4227283, 0.869, -1.1810907, -1.422757, 0.869, -1.2018896, -1.4227797, 0.869, -1.2220607, -1.4227946, 0.869, -1.241474, -1.4228, 0.869, -1.26, -1.4228, 0.869, -1.281516, -1.4228, 0.869, -1.3024014, -1.4228, 0.869, -1.3227594, -1.4228, 0.869, -1.3426929, -1.4228, 0.869, -1.362305, -1.4228, 0.869, -1.3816987, -1.4228, 0.869, -1.4009774, -1.4228, 0.869, -1.4202437, -1.4228, 0.869, -1.439601, -1.4228, 0.869, -1.4591522, -1.4228, 0.869, -1.4790004, -1.4228, 0.869, -1.4992486, -1.4228, 0.869, -1.52, -1.4227737, 0.869, -1.5381995, -1.4227015, 0.869, -1.55703, -1.4225932, 0.869, -1.5763807, -1.4224586, 0.869, -1.5961412, -1.4223077, 0.869, -1.6162008, -1.4221501, 0.869, -1.636449, -1.4219959, 0.869, -1.6567754, -1.4218549, 0.869, -1.6770688, -1.4217366, 0.869, -1.6972194, -1.4216512, 0.869, -1.717116, -1.4216086, 0.869, -1.7366486, -1.4216185, 0.869, -1.7557061, -1.4216907, 0.869, -1.7741781, -1.4218351, 0.869, -1.791954, -1.4220616, 0.869, -1.8089234, -1.4223799, 0.869, -1.8249756, -1.4228, 0.869, -1.84, -1.4234543, 0.869, -1.8610598, -1.4240632, 0.869, -1.8804822, -1.4247576, 0.869, -1.8986089, -1.4256679, 0.869, -1.9157821, -1.4269246, 0.869, -1.9323437, -1.4286584, 0.869, -1.9486357, -1.431, 0.869, -1.965, -1.435291, 0.86906826, -1.9849604, -1.4408726, 0.86920476, -2.0041125, -1.4468086, 0.86930716, -2.0227845, -1.452163, 0.869273, -2.041304, -1.456, 0.869, -2.06, -1.4579263, 0.8684961, -2.0773425, -1.4587189, 0.86781865, -2.0939102, -1.4588487, 0.8669931, -2.1108065, -1.4587855, 0.86604506, -2.1291351, -1.459, 0.865, -2.15, -1.4593778, 0.86428237, -2.1653843, -1.459838, 0.8635199, -2.182494, -1.4603516, 0.8627121, -2.2010334, -1.4608891, 0.86185825, -2.220707, -1.4614215, 0.8609578, -2.2412186, -1.4619198, 0.8600101, -2.2622728, -1.4623548, 0.85901445, -2.283574, -1.4626971, 0.8579703, -2.304826, -1.4629178, 0.856877, -2.3257332, -1.4629874, 0.855734, -2.3460002, -1.4628772, 0.8545405, -2.3653307, -1.4625578, 0.8532961, -2.3834293, -1.462, 0.852, -2.4, -1.4615407, 0.8502391, -2.420271, -1.461574, 0.8483824, -2.4401803, -1.4615536, 0.84643966, -2.4593198, -1.4609325, 0.84442043, -2.4772801, -1.4591644, 0.84233433, -2.4936528, -1.4557024, 0.840191, -2.508029, -1.45, 0.838, -2.52, -1.4399483, 0.8350121, -2.5313592, -1.4274977, 0.83183753, -2.5393047, -1.4125483, 0.82874423, -2.5450983, -1.395, 0.826, -2.55, -1.3807, 0.82434934, -2.5528111, -1.3644339, 0.8228603, -2.5545428, -1.3465056, 0.82151794, -2.5553827, -1.3272191, 0.8203078, -2.5555172, -1.3068784, 0.81921506, -2.5551338, -1.2857875, 0.8182252, -2.5544198, -1.26425, 0.8173234, -2.5535624, -1.2425705, 0.81649506, -2.5527484, -1.2210525, 0.8157255, -2.5521653, -1.2, 0.815, -2.552, -1.181791, 0.81446517, -2.552098, -1.1632545, 0.81407624, -2.5522025, -1.1444335, 0.81380713, -2.5523071, -1.1253707, 0.8136321, -2.5524063, -1.1061094, 0.813525, -2.5524933, -1.0866917, 0.8134599, -2.5525618, -1.0671612, 0.8134109, -2.5526056, -1.0475602, 0.8133519, -2.5526187, -1.0279317, 0.81325716, -2.5525944, -1.0083187, 0.8131006, -2.5525267, -0.98876375, 0.8128561, -2.5524092, -0.9693099, 0.8124979, -2.5522356, -0.95, 0.812, -2.552, -0.93041825, 0.8117819, -2.551763, -0.9102636, 0.8121531, -2.5515723, -0.8897081, 0.81292063, -2.5514019, -0.86892414, 0.813892, -2.5512247, -0.8480838, 0.8148743, -2.5510154, -0.82735944, 0.8156748, -2.5507467, -0.80692315, 0.8161009, -2.550393, -0.7869472, 0.8159597, -2.5499272, -0.76760375, 0.8150586, -2.5493236, -0.74906516, 0.8132048, -2.5485551, -0.7315034, 0.8102056, -2.5475962, -0.71509105, 0.80586827, -2.5464199, -0.7, 0.8, -2.545, -0.68370724, 0.7913565, -2.543085, -0.6684883, 0.78121257, -2.540969, -0.65431917, 0.7697089, -2.5386453, -0.6411757, 0.75698596, -2.5361078, -0.6290338, 0.7431842, -2.5333507, -0.61786944, 0.7284443, -2.5303674, -0.6076584, 0.71290654, -2.527152, -0.5983766, 0.6967116, -2.5236983, -0.59, 0.68, -2.52, -0.58339167, 0.66391474, -2.5164192, -0.5778227, 0.6463769, -2.512588, -0.57320523, 0.62765425, -2.5085273, -0.56945175, 0.6080145, -2.5042572, -0.5664744, 0.5877252, -2.4997978, -0.5641855, 0.5670542, -2.49517, -0.56249744, 0.546269, -2.490394, -0.5613225, 0.5256374, -2.4854898, -0.560573, 0.505427, -2.480478, -0.56016123, 0.48590553, -2.475379, -0.55999947, 0.4673406, -2.4702127, -0.56, 0.45, -2.465, -0.56017464, 0.43008983, -2.4583158, -0.56068325, 0.41035634, -2.450979, -0.56169087, 0.39105555, -2.4432886, -0.5633629, 0.37244332, -2.4355438, -0.56586456, 0.35477573, -2.4280434, -0.56936115, 0.33830866, -2.4210868, -0.5740179, 0.32329807, -2.4149725, -0.58, 0.31, -2.41, -0.59171045, 0.29338253, -2.4046454, -0.60635066, 0.2788821, -2.4005697, -0.62129056, 0.26769063, -2.3977094, -0.6339, 0.261, -2.396, -0.6519, 0.261, -2.396)
+radius = 0.0032
+colour = Color(0.33333334, 0.3372549, 0.30980393, 1)
+
+[node name="PrinterEnd" parent="Computer/PrinterCable" unique_id=1766316072 instance=ExtResource("61_jlged")]
+transform = Transform3D(-1.07284414e-07, 0, -1, 0, 1, 0, 1, 0, -1.07284414e-07, -1.1768, 0.992, -0.595)
+
+[node name="PrinterPlug" parent="Computer/PrinterCable/PrinterEnd" index="0" unique_id=1597083192]
+gi_mode = 0
+
+[node name="PrinterInPc" parent="Computer/PrinterCable" unique_id=588720969 instance=ExtResource("61_jlged")]
+transform = Transform3D(7.5497915e-08, 1.192093e-07, 1, -1, 5.699935e-15, 7.5497915e-08, 3.3001187e-15, -1, 1.192093e-07, -0.6994, 0.261, -2.396)
+
+[node name="PrinterPlug" parent="Computer/PrinterCable/PrinterInPc" index="0" unique_id=1597083192]
+gi_mode = 0
+
+[node name="StripLead" type="MeshInstance3D" parent="Computer" unique_id=1978652425]
+gi_mode = 0
+script = ExtResource("46_y4qls")
+points = PackedVector3Array(-1.216, 0.34500003, -2.58, -1.216, 0.35500002, -2.58, -1.2176087, 0.37338066, -2.5784366, -1.224, 0.392, -2.576, -1.2345378, 0.39888307, -2.5738351, -1.2484422, 0.40318584, -2.571464, -1.262, 0.408, -2.57, -1.2807858, 0.41664675, -2.5703301, -1.296, 0.428, -2.572, -1.3024619, 0.4463538, -2.5746193, -1.3045, 0.464, -2.5767999, -1.3045, 0.47399998, -2.5767999)
+radius = 0.0034
+colour = Color(0.2901961, 0.20392157, 0.14901961, 1)
+
+[node name="StripMains" parent="Computer/StripLead" unique_id=1713159907 instance=ExtResource("62_ichtx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3045, 0.52, -2.5877998)
+
+[node name="PowerPlug" parent="Computer/StripLead/StripMains" index="0" unique_id=253875751]
+gi_mode = 0
+
+[node name="PcPower" type="MeshInstance3D" parent="Computer" unique_id=935704894]
+gi_mode = 0
+script = ExtResource("46_y4qls")
+points = PackedVector3Array(-1.17, 0.3, -2.508, -1.17, 0.3, -2.4919999, -1.170202, 0.28870448, -2.486258, -1.1705203, 0.26952428, -2.4826107, -1.1695783, 0.24683195, -2.480658, -1.166, 0.225, -2.48, -1.1615742, 0.2095349, -2.480661, -1.1560841, 0.1928032, -2.482599, -1.149453, 0.17551503, -2.4854295, -1.1416054, 0.1583805, -2.4887688, -1.1324646, 0.14210972, -2.492233, -1.1219549, 0.12741286, -2.495438, -1.11, 0.115, -2.498, -1.0956918, 0.104406275, -2.500203, -1.0796306, 0.095660515, -2.5023317, -1.0620155, 0.08848698, -2.5043328, -1.0430458, 0.08260991, -2.506153, -1.0229206, 0.07775355, -2.5077398, -1.0018389, 0.07364217, -2.5090399, -0.98, 0.07, -2.51, -0.964054, 0.06795193, -2.5106177, -0.94677186, 0.06656238, -2.5113647, -0.9283867, 0.065759204, -2.5121708, -0.90913135, 0.06547031, -2.5129664, -0.88923913, 0.065623574, -2.513682, -0.868943, 0.06614686, -2.5142472, -0.84847593, 0.06696805, -2.5145931, -0.8280712, 0.068015054, -2.5146492, -0.80796164, 0.06921572, -2.5143461, -0.7883804, 0.070497945, -2.5136142, -0.76956064, 0.07178961, -2.5123832, -0.75173527, 0.07301858, -2.5105836, -0.73513734, 0.07411275, -2.5081458, -0.72, 0.075, -2.505, -0.700879, 0.07569735, -2.4996278, -0.68296534, 0.07596543, -2.4932778, -0.6662161, 0.07620804, -2.4860394, -0.65058804, 0.076829, -2.4780028, -0.6360381, 0.07823211, -2.4692574, -0.6225231, 0.08082118, -2.4598932, -0.61, 0.085, -2.45, -0.59670585, 0.09138021, -2.437288, -0.58457404, 0.098942526, -2.422912, -0.57382107, 0.107886285, -2.4076831, -0.5646634, 0.118410885, -2.3924136, -0.55731755, 0.13071565, -2.3779154, -0.552, 0.145, -2.365, -0.54940355, 0.1583692, -2.3557253, -0.5482353, 0.17380896, -2.3467715, -0.5483518, 0.19084471, -2.3382213, -0.54960966, 0.2090019, -2.330157, -0.5518654, 0.22780597, -2.3226607, -0.55497575, 0.24678238, -2.3158145, -0.55879724, 0.26545656, -2.3097007, -0.56318647, 0.28335395, -2.3044019, -0.568, 0.3, -2.3, -0.57474756, 0.3192444, -2.2963033, -0.5832308, 0.33989698, -2.2939653, -0.59284157, 0.3606067, -2.2926815, -0.6029719, 0.38002276, -2.2921474, -0.6130138, 0.39679426, -2.2920587, -0.6223592, 0.4095703, -2.2921112, -0.63040006, 0.417, -2.2919998, -0.64640003, 0.417, -2.2919998)
+radius = 0.0034
+colour = Color(0.05, 0.05, 0.055, 1)
+
+[node name="PowerInPc" parent="Computer/PcPower" unique_id=505499531 instance=ExtResource("49_0k3oe")]
+transform = Transform3D(1.9470718e-07, 0, 1, 0, 1, 0, -1, 0, 1.9470718e-07, -0.6994, 0.417, -2.2919998)
+
+[node name="IecPlug" parent="Computer/PcPower/PowerInPc" index="0" unique_id=1904838445]
+gi_mode = 0
+
+[node name="ScreenPower" type="MeshInstance3D" parent="Computer" unique_id=2088693869]
+gi_mode = 0
+script = ExtResource("46_y4qls")
+points = PackedVector3Array(-1.112, 0.254, -2.5489998, -1.112, 0.24200001, -2.5489998, -1.1087745, 0.22201973, -2.5453248, -1.1, 0.205, -2.54, -1.0856427, 0.20235401, -2.5357559, -1.0672268, 0.20577754, -2.5312905, -1.052, 0.215, -2.528, -1.044673, 0.22689448, -2.5266347, -1.0395092, 0.24343649, -2.5259402, -1.0361841, 0.26332206, -2.5259233, -1.0343739, 0.28524715, -2.5265899, -1.0337539, 0.30790782, -2.5279467, -1.034, 0.33, -2.53, -1.0347117, 0.3474594, -2.5323915, -1.0359964, 0.3661333, -2.5356684, -1.0379219, 0.38569468, -2.539633, -1.0405552, 0.4058165, -2.5440872, -1.0439641, 0.4261716, -2.5488324, -1.048216, 0.44643298, -2.5536714, -1.0533779, 0.46627358, -2.5584054, -1.0595176, 0.4853663, -2.5628371, -1.0667026, 0.5033841, -2.5667677, -1.075, 0.52, -2.57, -1.0850372, 0.53635675, -2.572781, -1.0965357, 0.5524077, -2.5752735, -1.1092818, 0.5679599, -2.577494, -1.123062, 0.58282053, -2.5794578, -1.1376628, 0.5967967, -2.5811818, -1.1528705, 0.6096956, -2.5826817, -1.1684718, 0.62132436, -2.5839741, -1.1842527, 0.6314901, -2.5850747, -1.2, 0.64, -2.586, -1.2166594, 0.64598584, -2.586646, -1.2345457, 0.649113, -2.5869334, -1.2531657, 0.6503128, -2.5869484, -1.2720258, 0.6505165, -2.5867794, -1.2906327, 0.6506558, -2.5865126, -1.3084931, 0.6516618, -2.5862355, -1.3251132, 0.65446615, -2.5860357, -1.34, 0.66, -2.586, -1.3557795, 0.6694414, -2.586121, -1.3704704, 0.6807043, -2.5862923, -1.3839054, 0.69359016, -2.5864892, -1.3959168, 0.7079004, -2.5866885, -1.4063375, 0.72343653, -2.5868666, -1.415, 0.74, -2.587, -1.4207741, 0.7564348, -2.5870929, -1.4247382, 0.77524954, -2.5871844, -1.42724, 0.795585, -2.5872657, -1.428628, 0.81658185, -2.5873275, -1.4292498, 0.83738106, -2.5873606, -1.4294538, 0.85712326, -2.5873566, -1.4295877, 0.87494934, -2.587306, -1.43, 0.89, -2.5872, -1.4304368, 0.9085864, -2.5876837, -1.4302183, 0.924257, -2.58808, -1.43, 0.936, -2.5862, -1.43, 0.9462, -2.577, -1.43, 0.9462, -2.557, -1.4305899, 0.9460479, -2.5412998, -1.4314545, 0.9466924, -2.5229027, -1.432, 0.952, -2.505, -1.4323635, 0.9602774, -2.4931638, -1.4329444, 0.97193164, -2.481083, -1.4333704, 0.985847, -2.469242, -1.4332696, 1.0009074, -2.458125, -1.4322702, 1.015997, -2.4482162, -1.43, 1.03, -2.44, -1.4247503, 1.0495147, -2.4317636, -1.4176185, 1.0706394, -2.4257169, -1.4096209, 1.0886943, -2.4215147, -1.4017733, 1.099, -2.4188123, -1.389839, 1.099, -2.417558)
+radius = 0.0032
+colour = Color(0.05, 0.05, 0.055, 1)
+
+[node name="PowerInScreen" parent="Computer/ScreenPower" unique_id=610276114 instance=ExtResource("49_0k3oe")]
+transform = Transform3D(-0.10452833, 0, -0.9945219, 0, 1, 0, 0.9945219, 0, -0.10452833, -1.3371294, 1.099, -2.412018)
+
+[node name="IecPlug" parent="Computer/ScreenPower/PowerInScreen" index="0" unique_id=1904838445]
+gi_mode = 0
+
+[node name="PcToRouter" type="MeshInstance3D" parent="Computer" unique_id=1083333447]
+gi_mode = 0
+script = ExtResource("46_y4qls")
+points = PackedVector3Array(-0.6555, 0.12945, -2.36, -0.6355, 0.12945, -2.36, -0.6286652, 0.117315136, -2.3586617, -0.62200004, 0.09944999, -2.356, -0.6143135, 0.08480365, -2.3533933, -0.60496485, 0.06714897, -2.3502357, -0.5942594, 0.04887246, -2.3462818, -0.5825027, 0.032360632, -2.3412852, -0.57, 0.019999998, -2.335, -0.5576455, 0.01289728, -2.3271885, -0.54445195, 0.008670587, -2.317623, -0.5304357, 0.0063552507, -2.3074632, -0.5156129, 0.0049866084, -2.297869, -0.5, 0.0035999997, -2.29, -0.48437122, 0.003, -2.283949, -0.46730176, 0.003, -2.2782292, -0.44956076, 0.003, -2.2733073, -0.4319174, 0.003, -2.2696507, -0.41514078, 0.003, -2.2677262, -0.4, 0.0036, -2.268, -0.38176867, 0.009201019, -2.272355, -0.36471415, 0.016720407, -2.2802699, -0.34980258, 0.026779588, -2.2900496, -0.338, 0.04, -2.3, -0.33188736, 0.05306413, -2.3075573, -0.327939, 0.06926295, -2.3159711, -0.32567886, 0.0874614, -2.3249016, -0.32463095, 0.10652439, -2.3340092, -0.32431918, 0.12531687, -2.3429546, -0.32426757, 0.14270377, -2.351398, -0.324, 0.15755, -2.359, -0.32409805, 0.17817034, -2.368861, -0.32518885, 0.19635572, -2.3778002, -0.326, 0.20755, -2.3875, -0.326, 0.20755, -2.4075)
+radius = 0.0026
+colour = Color(0.7882353, 0.63529414, 0.15294118, 1)
+
+[node name="PcToRouterPlug1" parent="Computer/PcToRouter" unique_id=682033525 instance=ExtResource("63_fibb8")]
+transform = Transform3D(1.9470718e-07, 0, 1, 0, 1, 0, -1, 0, 1.9470718e-07, -0.702, 0.12945, -2.36)
+
+[node name="Rj45Plug" parent="Computer/PcToRouter/PcToRouterPlug1" index="0" unique_id=1375276778]
+gi_mode = 0
+
+[node name="PcToRouterPlug2" parent="Computer/PcToRouter" unique_id=1920112550 instance=ExtResource("63_fibb8")]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, -0.326, 0.20755, -2.454)
+
+[node name="Rj45Plug" parent="Computer/PcToRouter/PcToRouterPlug2" index="0" unique_id=1375276778]
+gi_mode = 0
+
+[node name="Shelves" type="Node3D" parent="." unique_id=935944934]
+
+[node name="Shelves" parent="Shelves" unique_id=1246918576 instance=ExtResource("64_jvmr8")]
+
+[node name="BaroShelves" parent="Shelves/Shelves" index="0" unique_id=1933745174]
+gi_mode = 0
+
+[node name="Cartons" parent="Shelves" unique_id=645742761 instance=ExtResource("65_xf5kv")]
+
+[node name="BaroCartons" parent="Shelves/Cartons" index="0" unique_id=1813177445]
+gi_mode = 0
+
+[node name="ShelfList" parent="Shelves" unique_id=702453179 instance=ExtResource("66_72swk")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.985, 1.44, -0.16)
+
+[node name="BaroShelfList" parent="Shelves/ShelfList" index="0" unique_id=1905321090]
+gi_mode = 0
+
+[node name="Things" type="Node3D" parent="." unique_id=673101385]
+
+[node name="Cupboard" parent="Things" unique_id=1506595956 instance=ExtResource("67_31nog")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.8, 0, 2.085)
+
+[node name="BaroCupboard" parent="Things/Cupboard" index="0" unique_id=1989203600]
+gi_mode = 0
+
+[node name="CoffeeMaker" parent="Things" unique_id=1748380157 instance=ExtResource("68_5r8gt")]
+transform = Transform3D(-0.99026805, 0, 0.13917318, 0, 1, 0, -0.13917318, 0, -0.99026805, -2.02, 0.86, 2.1)
+metadata/cable_round = AABB(-0.0825, 0.0029999996, -0.124, 0.165, 0.32200003, 0.28019315)
+
+[node name="CoffeeMaker" parent="Things/CoffeeMaker" index="0" unique_id=671416240]
+gi_mode = 0
+
+[node name="Pot" parent="Things/CoffeeMaker/CoffeeMaker" index="1" unique_id=1876993181]
+gi_mode = 0
+
+[node name="Cups" parent="Things" unique_id=1304565249 instance=ExtResource("69_8g77u")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.62, 0.86, 2.03)
+metadata/cable_round = AABB(-0.1092, 0, -0.12182136, 0.25236356, 0.078, 0.19979826)
+
+[node name="BaroCups" parent="Things/Cups" index="0" unique_id=861098642]
+gi_mode = 0
+
+[node name="Parcels" parent="Things" unique_id=1588485481 instance=ExtResource("70_itsfp")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.42, 0, 2.06)
+
+[node name="BaroParcels" parent="Things/Parcels" index="0" unique_id=481161701]
+gi_mode = 0
+
+[node name="Stool" parent="Things" unique_id=173346722 instance=ExtResource("71_hpxr8")]
+transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49999997, 0.1, 0, -2.02)
+metadata/cable_round = AABB(-0.175, -0.0036243796, -0.17594355, 0.35, 0.5641244, 0.36594355)
+
+[node name="BaroStool" parent="Things/Stool" index="0" unique_id=1801455761]
+gi_mode = 0
+
+[node name="Radiator" parent="Things" unique_id=1892923197 instance=ExtResource("72_10y44")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.4, 0, -0.5)
+
+[node name="BaroRadiator" parent="Things/Radiator" index="0" unique_id=912806343]
+gi_mode = 0
+
+[node name="Calendar" parent="Things" unique_id=212777031 instance=ExtResource("73_a75g6")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.4, 1.5, -2.17)
+
+[node name="BaroCalendar" parent="Things/Calendar" index="0" unique_id=1749979054]
+gi_mode = 0
+
+[node name="Coat" parent="Things" unique_id=222922544 instance=ExtResource("74_m0l8j")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.4, 1.62, 2.1)
+
+[node name="BaroCoat" parent="Things/Coat" index="0" unique_id=64420815]
+gi_mode = 0
+
+[node name="Keys" parent="Things" unique_id=437911857 instance=ExtResource("75_ew7u6")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.6, 1.52, 0.1)
+
+[node name="BaroKeys" parent="Things/Keys" index="0" unique_id=1059882910]
+gi_mode = 0
+
+[node name="Barograph" parent="Things" unique_id=572734743 instance=ExtResource("76_ajxys")]
+transform = Transform3D(0.1391731, 0, 0.99026805, 0, 1, 0, -0.99026805, 0, 0.1391731, -2.575, 0.835, -0.78)
+
+[node name="BaroBarograph" parent="Things/Barograph" index="0" unique_id=77556271]
+gi_mode = 0
+
+[node name="Glass" parent="Things/Barograph/BaroBarograph" index="0" unique_id=1567327436]
+gi_mode = 0
+
+[node name="Mat" parent="Things" unique_id=2080920226 instance=ExtResource("77_pkrpt")]
+transform = Transform3D(0.9986295, 0, 0.05233596, 0, 1, 0, -0.05233596, 0, 0.9986295, 0.63, 0, 1.96)
+
+[node name="BaroMat" parent="Things/Mat" index="0" unique_id=1143585995]
+gi_mode = 0
+
+[node name="TallClock" type="Node3D" parent="." unique_id=799677499]
+
+[node name="Behind" parent="TallClock" unique_id=370734317 instance=ExtResource("78_dku3w")]
+transform = Transform3D(-0.9902681, 0.012129715, -0.1386433, 0, 0.9961947, 0.08715574, 0.13917288, 0.08630755, -0.98649985, 1.7, 0, 2.005)
+
+[node name="BaroTallCloth" parent="TallClock/Behind" index="0" unique_id=1546922369]
+gi_mode = 0
+
+[node name="Clock_31" type="Node3D" parent="TallClock" unique_id=1509041527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.93, 0, -2.455)
+visible = false
+metadata/kind = "tall"
+metadata/tone = 0
+
+[node name="Model" parent="TallClock/Clock_31" unique_id=88449165 instance=ExtResource("79_7ubja")]
+
+[node name="BaroClockTall" parent="TallClock/Clock_31/Model" index="0" unique_id=2139992372]
+gi_mode = 0
+
+[node name="HourHand" parent="TallClock/Clock_31/Model/BaroClockTall" index="0" unique_id=858314143]
+gi_mode = 0
+
+[node name="MinuteHand" parent="TallClock/Clock_31/Model/BaroClockTall" index="1" unique_id=1602345411]
+gi_mode = 0
+
+[node name="Pendulum" parent="TallClock/Clock_31/Model/BaroClockTall" index="2" unique_id=627973320]
+gi_mode = 0
+
+[node name="Lights" type="Node3D" parent="." unique_id=1189531243]
+
+[node name="Lamp" parent="Lights" unique_id=2082517521 instance=ExtResource("80_7iknb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2.8, -1.18)
+
+[node name="TableLight" type="SpotLight3D" parent="Lights" unique_id=994766189]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -1, 1.665, -1.18)
+light_color = Color(1, 0.827451, 0.6039216, 1)
+light_energy = 2.9
+shadow_enabled = true
+shadow_blur = 1.5
+spot_range = 3.4
+spot_attenuation = 0.5
+spot_angle = 64.0
+spot_angle_attenuation = 0.55
+
+[node name="TableBack" type="OmniLight3D" parent="Lights" unique_id=1216621562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.42, -1.18)
+light_color = Color(1, 0.79607844, 0.5568628, 1)
+light_energy = 0.46
+light_specular = 0.0
+shadow_blur = 1.6
+omni_range = 3.6
+omni_attenuation = 1.1
+
+[node name="DayWindow" type="AreaLight3D" parent="Lights" unique_id=1260546808]
+transform = Transform3D(-4.371139e-08, 0.06975647, -0.9975641, 0, 0.9975641, 0.06975647, 1, 3.0491523e-09, -4.360491e-08, -2.38, 1.55, -0.5)
+light_color = Color(0.827451, 0.87058824, 0.91764706, 1)
+light_energy = 8.5
+light_specular = 0.25
+shadow_enabled = true
+shadow_blur = 1.6
+area_range = 6.5
+area_size = Vector2(1.06, 1.24)
+
+[node name="DayDoor" type="AreaLight3D" parent="Lights" unique_id=1178522848]
+transform = Transform3D(1, 0, 0, 0, 0.9975641, 0.06975647, 0, -0.06975647, 0.9975641, 0.65, 1.15, 2.3999999)
+light_color = Color(0.827451, 0.87058824, 0.91764706, 1)
+light_energy = 4.5
+light_specular = 0.25
+shadow_blur = 1.6
+area_range = 4.5
+area_size = Vector2(0.8, 1.7)
+
+[node name="Reflections" type="ReflectionProbe" parent="Lights" unique_id=1150382781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -0.14999998)
+blend_distance = 0.05
+size = Vector3(4.92, 2.9199998, 5.0199995)
+origin_offset = Vector3(0.45, 0.15, 0.35)
+box_projection = true
+interior = true
+ambient_mode = 0
+
+[node name="Places" type="Node3D" parent="." unique_id=1485624295]
+
+[node name="PlayerStart" type="Marker3D" parent="Places" unique_id=274369754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 0, 4.3)
+
+[node name="PlayerInside" type="Marker3D" parent="Places" unique_id=2118483079]
+transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, 0.55, 0, 1.45)
+
+[node name="StandSixten" type="Marker3D" parent="Places" unique_id=1980744773]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.28, 0, -1.24)
+
+[node name="StandSixtenPrinter" type="Marker3D" parent="Places" unique_id=2065705140]
+transform = Transform3D(-0.10452851, 0, -0.9945219, 0, 1, 0, 0.9945219, 0, -0.10452851, -0.18, 0, -0.66)
+
+[node name="StandSixtenDoor" type="Marker3D" parent="Places" unique_id=2067424903]
+transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, -0.05, 0, 0.95)
+
+[node name="StandSixtenEnd" type="Marker3D" parent="Places" unique_id=1318334245]
+transform = Transform3D(-0.6691307, 0, -0.7431448, 0, 1, 0, 0.7431448, 0, -0.6691307, -0.1, 0, -1.62)
+
+[node name="SeatSixten" type="Marker3D" parent="Places" unique_id=1200115300]
+transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49999997, 0.1, 0, -2.02)
+
+[node name="StandHelper" type="Marker3D" parent="Places" unique_id=324874497]
+transform = Transform3D(-0.46947157, 0, -0.88294756, 0, 1, 0, 0.88294756, 0, -0.46947157, 0.42, 0, -1.55)
+
+[node name="StandUnderTable" type="Marker3D" parent="Places" unique_id=1451938660]
+transform = Transform3D(-0.46947157, 0, -0.88294756, 0, 1, 0, 0.88294756, 0, -0.46947157, -0.34, 0, -1.84)
+
+[node name="StandRouter" type="Marker3D" parent="Places" unique_id=1068586956]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.3, 0, -1.95)
+
+[node name="StandPrinter" type="Marker3D" parent="Places" unique_id=1238169699]
+transform = Transform3D(-0.25881904, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, -0.25881904, -0.25, 0, -0.45)
+
+[node name="StandHelperShelves" type="Marker3D" parent="Places" unique_id=387284478]
+transform = Transform3D(0.1391731, 0, 0.99026805, 0, 1, 0, -0.99026805, 0, 0.1391731, 1.45, 0, 0.35)
+
+[node name="PutUnderTable" type="Marker3D" parent="Places" unique_id=2073178622]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.91, 0, -2.33)
+
+[node name="PutTallClock" type="Marker3D" parent="Places" unique_id=1182207309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.93, 0, -2.455)
+
+[node name="PutParcel" type="Marker3D" parent="Places" unique_id=1100680269]
+transform = Transform3D(0.06975651, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975651, -0.78, 0.94, -1.36)
+
+[node name="PutDoneParcel" type="Marker3D" parent="Places" unique_id=474342535]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.4, 0.52, 2.06)
+
+[node name="PutLaptop" type="Marker3D" parent="Places" unique_id=1593515044]
+transform = Transform3D(0.10452842, 0, 0.9945219, 0, 1, 0, -0.9945219, 0, 0.10452842, -0.72, 0.94, -1.86)
+
+[node name="PutDrive" type="Marker3D" parent="Places" unique_id=806434091]
+transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, -0.76, 0.94, -1.98)
+
+[node name="PutNoteByRouter" type="Marker3D" parent="Places" unique_id=1167248303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.52, -2.596)
+
+[node name="Finds" type="Node3D" parent="Places" unique_id=2038057432]
+
+[node name="ReadCalendar" type="Node3D" parent="Places/Finds" unique_id=1365800462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.38, 1.5, -2.17)
+script = ExtResource("13_8kxw7")
+kind = "look"
+target = "b_calendar"
+radius = 0.16
+reach = 2.2
+
+[node name="ReadShelfList" type="Node3D" parent="Places/Finds" unique_id=1439824628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.965, 1.44, -0.16)
+script = ExtResource("13_8kxw7")
+kind = "look"
+target = "b_shelf_list"
+radius = 0.15
+reach = 1.9
+
+[node name="ReadPrinterSheet" type="Node3D" parent="Places/Finds" unique_id=1010000196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.06, -0.615)
+script = ExtResource("13_8kxw7")
+kind = "look"
+target = "b_sheet"
+radius = 0.12
+reach = 1.8
+
+[node name="LookPrinterBell" type="Node3D" parent="Places/Finds" unique_id=502353348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.885, 1.075, -0.705)
+script = ExtResource("13_8kxw7")
+kind = "look"
+target = "b_printer_bell"
+radius = 0.05
+
+[node name="LookParcels" type="Node3D" parent="Places/Finds" unique_id=2015142425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.34, 1.98)
+script = ExtResource("13_8kxw7")
+kind = "look"
+target = "b_parcels"
+radius = 0.26
+reach = 2.0
+
+[node name="LookPacking" type="Node3D" parent="Places/Finds" unique_id=1084346180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.83, 1.04, -1.36)
+script = ExtResource("13_8kxw7")
+kind = "look"
+target = "b_packing"
+radius = 0.16
+
+[node name="LookBarograph" type="Node3D" parent="Places/Finds" unique_id=265856752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.56, 0.92, -0.78)
+script = ExtResource("13_8kxw7")
+kind = "look"
+target = "b_barograph"
+radius = 0.13
+reach = 2.0
+
+[node name="LookHygrometer" type="Node3D" parent="Places/Finds" unique_id=1879460761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.17, 2.18, 2.27)
+script = ExtResource("13_8kxw7")
+kind = "look"
+target = "b_hygrometer"
+radius = 0.08
+reach = 2.4
+
+[node name="LookBarometer" type="Node3D" parent="Places/Finds" unique_id=249035922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015, 1.765, -2.55)
+script = ExtResource("13_8kxw7")
+kind = "look"
+target = "b_barometer"
+radius = 0.14
+reach = 2.4
+
+[node name="LookKeys" type="Node3D" parent="Places/Finds" unique_id=1306761566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 1.52, 0.08)
+script = ExtResource("13_8kxw7")
+kind = "look"
+target = "b_keys"
+radius = 0.12
+reach = 2.2
+
+[node name="LookSign" type="Node3D" parent="Places/Finds" unique_id=1114711994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 2.265, -2.6499999)
+script = ExtResource("13_8kxw7")
+kind = "look"
+target = "b_sign"
+radius = 0.2
+reach = 3.0
+
+[node name="LookCurtain" type="Node3D" parent="Places/Finds" unique_id=1071325235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 1.35, -2.56)
+script = ExtResource("13_8kxw7")
+kind = "look"
+target = "b_shop"
+radius = 0.35
+reach = 1.8
+
+[node name="LookTallCloth" type="Node3D" parent="Places/Finds" unique_id=1479468684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 1.25, 1.9)
+script = ExtResource("13_8kxw7")
+kind = "look"
+target = "b_tall"
+radius = 0.28
+reach = 1.9
+
+[node name="LookTallClock" type="Node3D" parent="Places/Finds" unique_id=1315948300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.93, 1.55, -2.3149998)
+script = ExtResource("13_8kxw7")
+kind = "look"
+target = "b_tall"
+radius = 0.24
+reach = 2.4
+
+[node name="LookGap" type="Node3D" parent="Places/Finds" unique_id=1334795372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 1.62, -2.58)
+script = ExtResource("13_8kxw7")
+kind = "look"
+target = "b_gap"
+radius = 0.22
+reach = 2.4
+
+[node name="LookCleanSquare" type="Node3D" parent="Places/Finds" unique_id=1706932501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.92, 0.02, -2.33)
+script = ExtResource("13_8kxw7")
+kind = "look"
+target = "b_clean_square"
+radius = 0.16
+reach = 2.0
+
+[node name="OutletRouter" type="Node3D" parent="Places/Finds" unique_id=179197066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, 0.4, -2.58)
+script = ExtResource("13_8kxw7")
+kind = "look"
+target = "b_outlet_router"
+radius = 0.05
+reach = 1.9
+
+[node name="OutletTable" type="Node3D" parent="Places/Finds" unique_id=801816664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.34, 0.52, -2.58)
+script = ExtResource("13_8kxw7")
+kind = "look"
+target = "b_outlet_table"
+radius = 0.07
+reach = 1.9
+
+[node name="OutletWindow" type="Node3D" parent="Places/Finds" unique_id=821156022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.38, 0.33, -1.27)
+script = ExtResource("13_8kxw7")
+kind = "look"
+target = "b_outlet_window"
+radius = 0.06
+reach = 1.9
+
+[node name="PhoneJack" type="Node3D" parent="Places/Finds" unique_id=711535306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.115, 0.335, -2.56)
+script = ExtResource("13_8kxw7")
+kind = "look"
+target = "b_phone_jack"
+radius = 0.05
+reach = 1.9
+
+[node name="TowerButton" type="Node3D" parent="Places/Finds" unique_id=1941433507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1444, 0.231, -2.29)
+script = ExtResource("13_8kxw7")
+kind = "look"
+target = "b_pc_button"
+radius = 0.05
+reach = 1.7
+
+[node name="UnderTable" type="Node3D" parent="Places/Finds" unique_id=252499458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.3, -1.98)
+script = ExtResource("13_8kxw7")
+kind = "look"
+target = "b_under_table"
+radius = 0.2
+reach = 1.9
+
+[node name="Start" type="Marker3D" parent="." unique_id=2105920289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 0, 4.3)
+
+[node name="Solid" type="StaticBody3D" parent="." unique_id=2035141350]
+
+[node name="North2" type="CollisionShape3D" parent="Solid" unique_id=829876378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.725, 1.4, -2.675)
+shape = SubResource("BoxShape3D_1kp25")
+
+[node name="North3" type="CollisionShape3D" parent="Solid" unique_id=416016627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 2.63, -2.675)
+shape = SubResource("BoxShape3D_umvmd")
+
+[node name="North4" type="CollisionShape3D" parent="Solid" unique_id=419106708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.075, 1.4, -2.675)
+shape = SubResource("BoxShape3D_2h38u")
+
+[node name="West5" type="CollisionShape3D" parent="Solid" unique_id=1616708844]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6750002, 1.4, -1.925)
+shape = SubResource("BoxShape3D_sssp8")
+
+[node name="West6" type="CollisionShape3D" parent="Solid" unique_id=326187902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6750002, 0.41, -0.5)
+shape = SubResource("BoxShape3D_whuyt")
+
+[node name="West7" type="CollisionShape3D" parent="Solid" unique_id=2027646369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6750002, 2.52, -0.5)
+shape = SubResource("BoxShape3D_dd8vn")
+
+[node name="West8" type="CollisionShape3D" parent="Solid" unique_id=113409274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6750002, 1.4, 1.1999999)
+shape = SubResource("BoxShape3D_mbdgr")
+
+[node name="South9" type="CollisionShape3D" parent="Solid" unique_id=958227353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.375, 1.4, 2.5749998)
+shape = SubResource("BoxShape3D_aspe3")
+
+[node name="South10" type="CollisionShape3D" parent="Solid" unique_id=315284452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65000004, 2.4299998, 2.5749998)
+shape = SubResource("BoxShape3D_rnjm6")
+
+[node name="South11" type="CollisionShape3D" parent="Solid" unique_id=1449093697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.825, 1.4, 2.5749998)
+shape = SubResource("BoxShape3D_s75eb")
+
+[node name="East12" type="CollisionShape3D" parent="Solid" unique_id=2098990149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4750001, 1.4, -0.22500002)
+shape = SubResource("BoxShape3D_wvr20")
+
+[node name="Curtain" type="CollisionShape3D" parent="Solid" unique_id=1810095133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 1.23, -2.6499999)
+shape = SubResource("BoxShape3D_qakko")
+
+[node name="Floor" type="CollisionShape3D" parent="Solid" unique_id=1679026275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.20000005, -0.1, 0.05000007)
+shape = SubResource("BoxShape3D_23nhy")
+
+[node name="YardPath" type="CollisionShape3D" parent="Solid" unique_id=707568486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, -0.1, 4.7)
+shape = SubResource("BoxShape3D_x2b16")
+
+[node name="YardWest" type="CollisionShape3D" parent="Solid" unique_id=1625085416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.325, 1.2, 4.725)
+shape = SubResource("BoxShape3D_4hruw")
+
+[node name="YardEast" type="CollisionShape3D" parent="Solid" unique_id=1733207893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.575, 1.2, 4.725)
+shape = SubResource("BoxShape3D_0xyqi")
+
+[node name="YardEnd" type="CollisionShape3D" parent="Solid" unique_id=1062593269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 1.2, 6)
+shape = SubResource("BoxShape3D_bhe4a")
+
+[node name="TableTop" type="CollisionShape3D" parent="Solid" unique_id=1629972861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.57, -1.23)
+shape = SubResource("BoxShape3D_4dtp3")
+
+[node name="TableEnd" type="CollisionShape3D" parent="Solid" unique_id=809924516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.47, -2.34)
+shape = SubResource("BoxShape3D_3tcnx")
+
+[node name="TableWoodWool" type="CollisionShape3D" parent="Solid" unique_id=1036836332]
+transform = Transform3D(0.9975641, 0, 0.06975646, 0, 1, 0, -0.06975646, 0, 0.9975641, -1.0440257, 0.1812377, -0.028770354)
+shape = SubResource("BoxShape3D_knw4l")
+
+[node name="ThingsCupboard" type="CollisionShape3D" parent="Solid" unique_id=343625609]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.8, 0.43015, 2.076)
+shape = SubResource("BoxShape3D_arh8e")
+
+[node name="ThingsParcels" type="CollisionShape3D" parent="Solid" unique_id=572987817]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.42631957, 0.2573432, 2.06)
+shape = SubResource("BoxShape3D_1cerw")
+
+[node name="ThingsStool" type="CollisionShape3D" parent="Solid" unique_id=1007458052]
+transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49999997, 0.093913384, 0.27843782, -2.016486)
+shape = SubResource("BoxShape3D_e33uo")
+
+[node name="ThingsRadiator" type="CollisionShape3D" parent="Solid" unique_id=2093100371]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.3456502, 0.38625002, -0.5)
+shape = SubResource("BoxShape3D_xombp")
+
+[node name="ThingsCoat" type="CollisionShape3D" parent="Solid" unique_id=1951169852]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.3159583, 1.1775572, 2.0919583)
+shape = SubResource("BoxShape3D_vn3gh")
+
+[node name="ShelvesShelves" type="CollisionShape3D" parent="Solid" unique_id=680000803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2086, 1.3290001, -0.5500001)
+shape = SubResource("BoxShape3D_i34tj")
+
+[node name="TallClockBehind" type="CollisionShape3D" parent="Solid" unique_id=681582195]
+transform = Transform3D(-0.9902681, 0, -0.13917264, 0, 1, 0, 0.13917264, 0, -0.9902681, 1.6998, 1.0814818, 1.9776102)
+shape = SubResource("BoxShape3D_c166i")
+
+[node name="Door_yard" type="CollisionShape3D" parent="Solid" unique_id=1473968697]
+shape = SubResource("BoxShape3D_lhtb5")
+
+[editable path="Outside/Yard"]
+[editable path="Doors/yard/Leaf"]
+[editable path="Doors/DoorBell"]
+[editable path="Clocks/Clock_01/Model"]
+[editable path="Clocks/Clock_02/Model"]
+[editable path="Clocks/Clock_03/Model"]
+[editable path="Clocks/Clock_04/Model"]
+[editable path="Clocks/Clock_05/Model"]
+[editable path="Clocks/Clock_06/Model"]
+[editable path="Clocks/Clock_07/Model"]
+[editable path="Clocks/Clock_08/Model"]
+[editable path="Clocks/Clock_09/Model"]
+[editable path="Clocks/Clock_10/Model"]
+[editable path="Clocks/Clock_11/Model"]
+[editable path="Clocks/Clock_12/Model"]
+[editable path="Clocks/Clock_13/Model"]
+[editable path="Clocks/Clock_14/Model"]
+[editable path="Clocks/Clock_15/Model"]
+[editable path="Clocks/Clock_16/Model"]
+[editable path="Clocks/Clock_17/Model"]
+[editable path="Clocks/Clock_18/Model"]
+[editable path="Clocks/Clock_19/Model"]
+[editable path="Clocks/Clock_20/Model"]
+[editable path="Clocks/Clock_21/Model"]
+[editable path="Clocks/Clock_22/Model"]
+[editable path="Clocks/Clock_23/Model"]
+[editable path="Clocks/Clock_24/Model"]
+[editable path="Clocks/Clock_25/Model"]
+[editable path="Clocks/Clock_26/Model"]
+[editable path="Clocks/Clock_27/Model"]
+[editable path="Clocks/Clock_28/Model"]
+[editable path="Clocks/Clock_29/Model"]
+[editable path="Clocks/Clock_30/Model"]
+[editable path="Clocks/Shelf"]
+[editable path="Barometers/Barometer_1"]
+[editable path="Barometers/Barometer_2"]
+[editable path="Barometers/Barometer_3"]
+[editable path="Barometers/Barometer_4"]
+[editable path="Barometers/Barometer_5"]
+[editable path="Barometers/Barometer_6"]
+[editable path="Barometers/Barometer_7"]
+[editable path="Barometers/Barometer_8"]
+[editable path="Barometers/Hygrometer"]
+[editable path="Table/Table"]
+[editable path="Table/Leaf/Model"]
+[editable path="Table/PaperRoll"]
+[editable path="Table/String"]
+[editable path="Table/Scales"]
+[editable path="Table/Packing"]
+[editable path="Table/Bench"]
+[editable path="Table/StampPad"]
+[editable path="Table/Stamp"]
+[editable path="Table/Printer/Model"]
+[editable path="Table/WoodWool"]
+[editable path="Net/Router/Model"]
+[editable path="Net/RouterShelf"]
+[editable path="Net/PhoneJack"]
+[editable path="Net/MainsRouter"]
+[editable path="Net/MainsTable"]
+[editable path="Net/MainsWindow"]
+[editable path="Net/MainsCoffee"]
+[editable path="Net/PhoneLine/LinePlug"]
+[editable path="Net/RouterPower/RouterAdapter"]
+[editable path="Net/PrinterPower/PowerInPrinter"]
+[editable path="Net/PrinterPower/PrinterMains"]
+[editable path="Net/RadiatorLead/RadiatorMains"]
+[editable path="Net/CoffeeLead/CoffeeMains"]
+[editable path="Computer/Tower/Model"]
+[editable path="Computer/Carton"]
+[editable path="Computer/Screen/Model"]
+[editable path="Computer/Keyboard"]
+[editable path="Computer/Mouse"]
+[editable path="Computer/Strip"]
+[editable path="Computer/VgaCable/VgaInScreen"]
+[editable path="Computer/VgaCable/VgaInPc"]
+[editable path="Computer/KeyboardCable/KeysInPc"]
+[editable path="Computer/MouseCable/MouseInPc"]
+[editable path="Computer/PrinterCable/PrinterEnd"]
+[editable path="Computer/PrinterCable/PrinterInPc"]
+[editable path="Computer/StripLead/StripMains"]
+[editable path="Computer/PcPower/PowerInPc"]
+[editable path="Computer/ScreenPower/PowerInScreen"]
+[editable path="Computer/PcToRouter/PcToRouterPlug1"]
+[editable path="Computer/PcToRouter/PcToRouterPlug2"]
+[editable path="Shelves/Shelves"]
+[editable path="Shelves/Cartons"]
+[editable path="Shelves/ShelfList"]
+[editable path="Things/Cupboard"]
+[editable path="Things/CoffeeMaker"]
+[editable path="Things/Cups"]
+[editable path="Things/Parcels"]
+[editable path="Things/Stool"]
+[editable path="Things/Radiator"]
+[editable path="Things/Calendar"]
+[editable path="Things/Coat"]
+[editable path="Things/Keys"]
+[editable path="Things/Barograph"]
+[editable path="Things/Mat"]
+[editable path="TallClock/Behind"]
+[editable path="TallClock/Clock_31/Model"]

@@ -1,0 +1,253 @@
+{
+	"letter": {
+		"from": "Stadsnät",
+		"how": "A printed letter, half a page",
+		"lines": ["To all households on Björkgatan.", "We are moving cables in the street between 1 and 5 in the morning on {date}. Your line may be down for some of that time.", "Kind regards, Stadsnät"]
+	},
+	"names": {
+		"rune": {"called": "An old man", "phone": "NO NAME"},
+		"homes": {"called": "The night nurse at Sippbacken", "phone": "SIPPBACKEN"},
+		"shop": {"called": "Sixten Lagerlund", "phone": "LAGERLUND"},
+		"man": {"called": "The man in the hole", "phone": ""}
+	},
+	"rune": {
+		"rune_first": {
+			"opening": ["Rune? It's about the outboard."],
+			"say": {"outboard": "What about the outboard?", "wrong": "You've got the wrong number."},
+			"answer": {
+				"outboard": "It coughs. You said that you'd come and fetch it, and it's still in my bathtub.",
+				"wrong": "What? You have to speak up, Rune. It's a bad line. I'll call you again."
+			}
+		},
+		"rune_second": {
+			"opening": ["Rune? It's about the outboard. I've got the note in front of me now, and I'm pressing what it says.", "070-174 06 13. That's what it says, and that's you."],
+			"say": {
+				"no_rune": "There's no Rune here.",
+				"missing": "You've left a figure out.",
+				"other": "One of the figures is wrong. The rest is right.",
+				"swapped": "The last two figures have changed places. You've called {ours}."
+			},
+			"answer": {
+				"no_rune": "No Rune? Then I'll cycle over to him in the morning and ask what he's up to. Good night, whoever you are.",
+				"missing": "I have not. I was a postman for forty years.",
+				"other": "Which one, then? No, they're all right. I've got my glasses on.",
+				"swapped": "Three, one. One, three. So it is. And there you lie, listening to me about the outboard. Good night, and thank you."
+			}
+		}
+	},
+	"homes": {
+		"first": {
+			"opening": ["Oh. Somebody answers.", "I only wanted to know that. I've got a note here with your number on it."],
+			"say": {"ask": "Is everything all right there?", "asked_what": "What did it ask?", "night": "Good night."},
+			"answer": {
+				"ask": "Yes. Nine people are asleep. The computer with the medicine list has asked me something, but it does that.",
+				"asked_what": "If it should try again. I pressed Yes. I usually do.",
+				"night": "Good night. I'm here until seven, but I won't call."
+			}
+		},
+		"third": {
+			"after_good_night": "It's Sippbacken. I'm sorry, I said that I wouldn't call.",
+			"opening": ["It's Sippbacken. I'm sorry to call at this hour.", "On the medicine computer it says that there's no copy of tonight's list, and that I should call you. I've given everybody what they should have, and the list is on the screen in front of me. But I've been told that there's always a copy, in case the computer dies.", "Shall I write it down by hand? It's eleven pages."]
+		},
+		"third_again": {
+			"opening": ["It's Sippbacken again. I called a while ago, but I don't think you heard it.", "There's no copy of tonight's medicine list. The list is on the screen, but if the computer dies I haven't got it anywhere else. Shall I write it down by hand? It's eleven pages."]
+		},
+		"again": {
+			"opening": ["It's Sippbacken. It's four o'clock, so I've begun to write. I'm on page two.", "Do you know anything?"]
+		},
+		"again_soon": {
+			"opening": ["It's Sippbacken. It's been ten minutes, and it says the same as before.", "Do you know anything more?"]
+		},
+		"back": {"opening": ["Sippbacken, night shift. Is it you?", "What have you found out?"]},
+		"back_missed": {"opening": ["Sippbacken, night shift. Good, it's you. I called before."]},
+		"say": {
+			"find_out": "I don't know yet. I'll find out, and call you back in a quarter of an hour.",
+			"knew": "I knew about it. They're moving cables in our street tonight. It'll be over by five at the latest.",
+			"what": "They're digging in the street outside our garage. The copy comes to us through a cable down there, and it's off.",
+			"half_past": "It'll be over at half past four.",
+			"soon": "It'll be over in ten minutes.",
+			"morning": "It won't be over before the morning.",
+			"is_back": "It's over now. The copy comes by itself.",
+			"write_no": "You don't have to write anything. Leave the computer on, and that's enough.",
+			"write_yes": "Yes, write it down.",
+			"dont_know": "I still don't know what it is.",
+			"bye": "That was all. Good night."
+		},
+		"answer": {
+			"find_out": "A quarter of an hour. Then I'll wait until four with the pen.",
+			"knew": "By five. It's nice when somebody knows. I'll keep an eye on the computer until then.",
+			"what": "At this hour? In this cold? Poor things.",
+			"half_past": "Half past four. I'll write that on the note.",
+			"soon": "Ten minutes. Then I'll look again in ten minutes.",
+			"morning": "Then I'd better write. I've got the time, it's only the hand that gets tired.",
+			"morning_no": "Not before the morning. Oh well. Then I'll keep an eye on it.",
+			"is_back": "Wait, I'll look. Yes. It says that the copy was made just now.",
+			"write_no": "Not one page? Good. Then I'll make some tea.",
+			"write_no_begun": "Then I'll stop there. What I've written can go in the bin.",
+			"write_yes": "All eleven. Then I'll fetch another pen.",
+			"dont_know": "Then I'll go on writing. It's quiet here anyway.",
+			"dont_know_yet": "Then I'd better begin to write. It's quiet here anyway.",
+			"bye": "Good night. It's good that there's somebody to ask.",
+			"bye_asks": "Wait. Shall I write, or not?",
+			"bye_writes": "Then I'll write. It's better to have it."
+		}
+	},
+	"shop": {
+		"first": {
+			"opening": ["Lagerlund. So it was true.", "I'm in my kitchen with your letter. It says that somebody answers at night, and I couldn't sleep until I'd tried it. Wait. One of the clocks is striking one now. It's always late."],
+			"say": {"ask": "Do the pages work?", "asked_what": "What does it say, exactly?", "night": "Good night."},
+			"answer": {
+				"ask": "I haven't looked since ten. I'll do it now. It's thinking. It does that sometimes, at this hour.",
+				"asked_what": "Nothing yet. It's white, and there's a small thing that goes round.",
+				"night": "Good night. I won't do this again."
+			}
+		},
+		"third": {
+			"after_good_night": "Lagerlund. I said that I wouldn't do it again.",
+			"opening": ["Lagerlund. It's a quarter to four, by most of my clocks.", "I've had a mail from a man in Bergen. He's been trying to buy a barometer since two o'clock, and the page doesn't come up. He's written four times. The last time he asked if I'm still alive.", "Do I have to sit up and write to him?"]
+		},
+		"third_again": {
+			"opening": ["Lagerlund. I called a while ago and nobody answered, so I thought that I'd let you sleep. But it doesn't get any better.", "There's a man in Bergen who has been trying to buy a barometer since two o'clock. The page doesn't come up. Do I have to sit up and write to him?"]
+		},
+		"again": {
+			"opening": ["Lagerlund. The clocks have struck four here, all but one. I've begun a letter to Bergen, and I've got as far as Dear Sir.", "Do you know anything?"]
+		},
+		"again_soon": {
+			"opening": ["Lagerlund. Ten minutes by six of the seven clocks. The page is still white.", "Do you know anything more?"]
+		},
+		"back": {"opening": ["Lagerlund. I'm sitting by the telephone.", "What have you found out?"]},
+		"back_missed": {"opening": ["Lagerlund. So you do call back. I called before."]},
+		"say": {
+			"find_out": "I don't know yet. I'll find out, and call you back in a quarter of an hour.",
+			"knew": "I knew about it. They're moving cables in our street tonight. It'll be over by five at the latest.",
+			"what": "They're digging in the street outside our garage. Your pages come out through a cable down there, and it's off.",
+			"half_past": "It'll be over at half past four.",
+			"soon": "It'll be over in ten minutes.",
+			"morning": "It won't be over before the morning.",
+			"is_back": "It's over now. The pages are up.",
+			"write_no": "You don't have to write to him. Go to bed. He can buy it in the morning.",
+			"write_yes": "Yes, write to him.",
+			"dont_know": "I still don't know what it is.",
+			"bye": "That was all. Good night."
+		},
+		"answer": {
+			"find_out": "A quarter of an hour. I'll go by the kitchen clock. It's the only one I trust.",
+			"knew": "By five. Then I'll tell Bergen that, and nothing more.",
+			"what": "A cable. In Stockholm they'd have sent me a number and told me to wait.",
+			"half_past": "Half past four. I'll set one of the clocks to it.",
+			"soon": "Ten minutes. I'll look then.",
+			"morning": "Then he has to have an answer. I'd better write.",
+			"morning_no": "Not before the morning. Well. He has lived without a barometer until now.",
+			"is_back": "Wait. Yes, there it is, with the barometers and all.",
+			"write_no": "To bed. That's the best thing anybody has said tonight.",
+			"write_no_begun": "Then he'll have to do without my letter. Good.",
+			"write_yes": "All of it in English. That will take me until breakfast.",
+			"dont_know": "Then I'll go on. Dear Sir.",
+			"dont_know_yet": "Then I'd better write to him. I'm awake now anyway.",
+			"bye": "Good night. In Stockholm nobody ever answered at night.",
+			"bye_asks": "Wait. Do I write to him, or not?",
+			"bye_writes": "Then I'll write. I'm awake now."
+		}
+	},
+	"man": {
+		"opening": ["Didn't you get the letter?"],
+		"opening_again": ["Still up?"],
+		"opening_up": ["That was it. Your line should be up again now."],
+		"say": {
+			"letter": "What letter?",
+			"had_letter": "I did. I didn't think of it.",
+			"long": "How long will it take?",
+			"drops": "Drops what?",
+			"coffee": "I'd like some coffee, please.",
+			"bye": "I'll let you work."
+		},
+		"answer": {
+			"letter": "It went to everybody here two weeks ago. We're moving the cable over to the other side of the pipe, and while we do that the whole street is off. Nobody reads the letter. There's coffee, if you want some.",
+			"had_letter": "Then you're the first. The whole street is off until we've moved the cable over. There's coffee, if you want some.",
+			"long": "Twenty past four. Half past, if he drops it again.",
+			"long_late": "Any minute now. Half past, if he drops it again.",
+			"drops": "The end of the fibre. It's as thin as a hair, and we've been cold since one.",
+			"coffee": "Mind the edge of the cup. It's been under the digger.",
+			"bye": "Good night. Mind the kerb, it's ice."
+		}
+	},
+	"card": {
+		"rings": ["Answer the phone", "It's on the table by the bed. Click it, or let it ring."],
+		"rings_street": ["Answer the phone", "It's in your jacket pocket. Press F, or let it ring."],
+		"talks": ["{Who} is waiting for an answer", "Choose what to say."],
+		"sleep": ["You have the phone tonight", "Close your eyes. If somebody calls, it wakes you."],
+		"awake": ["You have the phone tonight", "Nobody is waiting for you."],
+		"promised": ["Call {who} back before four", "You said that you'd find out what it is. Get up and look out of the window. The number is in your phone."],
+		"owed": ["Call {who} back", "You haven't said what it is, or how long it takes. The number is in your phone."],
+		"missed": ["{Who} has called", "You didn't answer. The number is in your phone."],
+		"answered": ["You have the phone tonight", "{Who} has had an answer."],
+		"over": ["Go back to sleep", "It's five in the morning, and nobody is waiting for you."]
+	},
+	"way_office": "Go to our office. ",
+	"intro": "We've promised {customer} that somebody answers at night. This week it's you.",
+	"customer": {"homes": "the three homes", "shop": "Barometerboden"},
+	"do": {
+		"answer": "Answer the phone",
+		"time": "Look at the time",
+		"rise": "Get up",
+		"lie_down": "Lie down again",
+		"blind_up": "Pull up the blind",
+		"blind_down": "Let down the blind",
+		"dress": "Put on your trousers and jacket, and go down to the street",
+		"man": "Talk to the man in the hole",
+		"man_after": "Talk to him",
+		"home": "Go in and up again"
+	},
+	"line": {"back": "Call {who}", "wait_bed": "Sleep", "wait_street": "Stay for a while"},
+	"caller": {"homes": "Sippbacken", "shop": "Lagerlund"},
+	"who_card": {"homes": "the night nurse", "shop": "Sixten Lagerlund"},
+	"calendar": {"night": "the first weekend of your week with the phone"},
+	"rota": {
+		"title": "Who has the phone",
+		"head": "Calls from ten at night to six in the morning",
+		"days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+		"player": "You",
+		"nobody": "Nobody",
+		"who": {
+			"player": {"name": "You, again", "says": "", "cost": "Costs nothing. You have the phone every night."},
+			"staff": {"name": "{staff}", "says": "\"Ten hours, we said. None of them at night.\"", "cost": "For {staff_week} kr a week, every other week. You have the weeks between."},
+			"zeb": {"name": "Zeb", "says": "\"i can have it. im never asleep then\"", "cost": "Jocke says no: \"He's sixteen.\""},
+			"jocke": {"name": "Jocke", "says": "\"I'll answer. But I say what I think when somebody wakes me.\"", "cost": "Costs nothing."},
+			"nobody": {"name": "Nobody after ten at night", "says": "", "cost": "You have to call {manager} and say so. It was a promise, and {off} kr of the price every month is for that."}
+		},
+		"now": "Has it now",
+		"choose": "Write this on the paper",
+		"call": "Call {manager}",
+		"took": {
+			"player": "Jocke reads the paper, and says nothing.",
+			"staff": "{staff} writes the first week in the calendar, and then the phone number, very neatly.",
+			"jocke": "Jocke crosses you out and writes himself in. \"Now I'm somebody people call.\"",
+			"nobody_homes": "Inger Stavling: \"Nobody after ten. Then I know that, and it's better than if I'd found out one night. Take {off} kronor a month off. I'll buy a pad for those who work nights, so they can write down what they'd have asked you.\"",
+			"nobody_shop": "Sixten Lagerlund: \"That's reasonable. Take {off} kronor a month off, and I'll buy a sleeping pill.\""
+		},
+		"managers": {"homes": "Inger Stavling", "shop": "Sixten Lagerlund"}
+	},
+	"jocke_monday": {
+		"slept": "The line to the garage was dead for three hours the first night you had the phone, and nobody noticed. The server used the office's line instead, through the antennas on the roofs. They're the best thing we've ever bought.",
+		"rule": "The server had another way out that night, through the antennas and the office. But the router at Sippbacken only let in the garage's address, and the office has another one. I've added the office's address there now.",
+		"at_once": "I've heard about the night {caller} called. You gave a straight answer, and it was right. That's more than most people get.",
+		"right": "I've heard about the night {caller} called. You promised to find out what was wrong, and you did. That's more than most people get.",
+		"some": "I've heard about the night {caller} called. It got sorted out, but you never gave a time that was right.",
+		"all_homes": "The night nurse at Sippbacken wrote out the medicine list by hand the first night you had the phone, all eleven pages. At half past four the copy was made by itself.",
+		"all_shop": "The first night you had the phone, Lagerlund sat up until breakfast and wrote to a man in Bergen. The page was up again at half past four.",
+		"nobody": "{Who} called the first night you had the phone, and nobody answered. We've promised that somebody does.",
+		"rota": "Somebody has to have the phone at night from now on too."
+	},
+	"lamp": {"who": "the garage", "text": "The garage, {down} to {up}, through the office"},
+	"desk": {
+		"to_all": ["To the household", "Björkgatan", "Gävle"],
+		"bills": {"sweep": {"from": "Karlsson & Son", "does": "Chimney sweeps", "ink": "3a3632"}, "parts": {"from": "{shop}", "does": "Invoice", "ink": "7a3d22"}},
+		"take": "Pick up the letter from Stadsnät",
+		"read": "Read the letter from Stadsnät again",
+		"lay_back": "Put the letter back on the desk",
+		"decide": "Decide who has the phone at night",
+		"paper": "See who has the phone at night, or change it",
+		"mark_paper": "who has the phone"
+	},
+	"book": {"staff": "The phone at night, {staff}, {weeks}", "staff_gone": "The phone at night, {weeks}", "week": "1 week", "weeks": "{n} weeks", "off": "Taken off for {manager}: nobody answers after ten"}
+}

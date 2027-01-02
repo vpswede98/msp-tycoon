@@ -9,6 +9,9 @@ func _on_mail_action(mail_id: String, action_id: String) -> void:
 	if action_id.begins_with("reply:"):
 		_send_reply(mail_id, action_id)
 		return
+	if action_id == "shop_names":
+		_game._places.shop.open_page()
+		return
 	if action_id == "zeb_answer":
 		_game._zeb.open_answers()
 		return

@@ -1,0 +1,38 @@
+{
+	"id": "car_or_line",
+	"title": "A full car is a fast line",
+	"in_game": "A line is measured in bits per second, and files in bytes. There are eight bits in a byte. Sixten Lagerlund's line sends 1 Mbit/s, so 6 GB takes 48,000 seconds. That's more than 13 hours.\n\nThe same 6 GB on a disk takes half an hour to copy and a quarter of an hour in the car. For a lot of files, the car is the faster line.\n\nMost lines to shops and homes are slower out than in. When files are sent from there, it's the slow way that counts.\n\nWhile the files are on their way, the shop goes on. What's bought after the copy was made isn't in the copy. So it's done in two parts: first everything, while the shop is open, and then only what has changed, while it's shut. The second part is small, so the shop is shut for minutes and not for a night.",
+	"cisco": {
+		"text": "A router counts what goes through each of its ports. Before you send a lot of files over a line, look at how full it already is.\n\nThe output rate is an average over the last five minutes, in bits per second. The load is written as a part of 255: 255/255 means that the line is full.\n\nThe router compares with the number after BW, and that number can be wrong. The command bandwidth only changes what the router believes. The line doesn't get any faster.",
+		"commands": [
+			{
+				"cmd": "show interfaces GigabitEthernet0/1",
+				"does": "Shows BW in kilobits per second, txload for what goes out and rxload for what comes in, and the 5 minute input and output rates."
+			}
+		]
+	},
+	"linux": {
+		"text": "The tool rsync copies a folder, and looks at what is already there. The first time it copies everything. When the same command is run again it only sends what is different, which makes it right for the last piece.\n\nThe / at the end of the first folder means: what is in it, and not the folder itself.",
+		"commands": [
+			{
+				"cmd": "du -sh /srv/shop",
+				"does": "Shows how much the folder holds, before you decide how to move it."
+			},
+			{
+				"cmd": "rsync -a --partial /srv/shop/ shop@203.0.113.58:/srv/shop/",
+				"does": "Copies the folder over the line. With --partial, a file that was cut off in the middle is kept, so not all of it has to be sent again."
+			},
+			{
+				"cmd": "rsync -a /srv/shop/ /mnt/disk/shop/",
+				"does": "The same to a disk that is plugged into the computer."
+			}
+		]
+	},
+	"left_out": "The game counts as if the whole line were free all the time. In reality some of it goes to other things, and the files take longer.\n\nA shop with a database can't always be copied like ordinary files while it's running, because it changes in the middle of the copy. There are tools that take a copy of the database as it was at one moment.\n\nA disk in a car can be dropped or stolen. If there are names and addresses on it, it should be encrypted, and emptied afterwards.",
+	"read_more": [
+		{
+			"title": "The Linux manual page for rsync",
+			"url": "https://man7.org/linux/man-pages/man1/rsync.1.html"
+		}
+	]
+}

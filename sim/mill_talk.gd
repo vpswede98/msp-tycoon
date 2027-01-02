@@ -297,7 +297,7 @@ static func more(state: Dictionary, topic: String) -> Array[String]:
 		var said: Array[String] = _about_the_low(state)
 		said.append_array(["rolf/mill/storm_bill_" + bill + ("_glass" if bill != "both" and MillGuide.is_glass(state) else ""), "rolf/sends_on"])
 		return said
-	return ["rolf/sends_on"] if topic.begins_with("say/glass_") else [] as Array[String]
+	return ["rolf/sends_on"] as Array[String] if topic.begins_with("say/glass_") else [] as Array[String]
 
 
 ## Somebody who has read the old cable in the shed hears one thing more when the length is spoken of. The cat is only in it for

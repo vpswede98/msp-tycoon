@@ -16,6 +16,9 @@ func validate(sim: NetworkSim) -> Dictionary:
 
 
 func apply(sim: NetworkSim) -> Dictionary:
+	if sim.firm.spring.is_on():
+		SpringJob.hang(sim)
+		return {}
 	sim.firm.staff.hang(sim.firm.day)
 	if sim.firm.school.stage == SchoolJob.DAYTIME:
 		sim.firm.school.come_to(SchoolJob.NOTE, sim.firm.day)

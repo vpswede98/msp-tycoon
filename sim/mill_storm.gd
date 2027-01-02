@@ -192,7 +192,7 @@ static func due(firm: Firm) -> Array[Dictionary]:
 		return []
 	var out: Dictionary = MillWork.sum_of(firm, "mill_storm", mill.warned)
 	out["visit_day"] = mill.sent_on
-	return [out] if int(out["amount"]) > 0 else []
+	return [out] as Array[Dictionary] if int(out["amount"]) > 0 else [] as Array[Dictionary]
 
 
 ## What he said that he would pay: "both", "part" or "none".

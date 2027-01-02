@@ -1,0 +1,31 @@
+[gd_resource type="Environment" format=3]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_h3kit"]
+sky_curve = 0.22
+sun_angle_max = 0.0
+
+[sub_resource type="Sky" id="Sky_0qh6d"]
+sky_material = SubResource("ProceduralSkyMaterial_h3kit")
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_0qh6d")
+ambient_light_source = 3
+ambient_light_energy = 0.16
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_exposure = 1.08
+ssao_enabled = true
+ssao_radius = 0.5
+ssao_intensity = 2.2
+ssil_enabled = true
+sdfgi_enabled = true
+sdfgi_read_sky_light = false
+sdfgi_min_cell_size = 0.1
+sdfgi_energy = 1.5
+glow_enabled = true
+glow_intensity = 0.45
+glow_bloom = 0.03
+glow_hdr_threshold = 2.6
+volumetric_fog_density = 0.0
+volumetric_fog_length = 8.0

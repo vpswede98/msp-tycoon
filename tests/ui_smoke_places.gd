@@ -310,18 +310,22 @@ func _talk() -> void:
 	sheet.show_talk({"who": phone["who"], "phone": true, "lines": phone["opening"], "choices": all})
 	await _settle(0.8)
 	_check(_count("spoke") > 2 and sheet.first_choice() == null, "she is talking, and nothing can be said yet")
-	_check((sheet.get("_rows") as Node).get_children().all(func(row: Node) -> bool: return (row as Control).modulate.a == 0.0), "an answer is not shown before its question")
+	_check((sheet.get("_rows") as Node).get_children().all(func(row: Node) -> bool: return not (row as Control).visible), "an answer is not shown before its question")
 	await _shot(sheet, "talk_talking")
+	var low: float = (sheet.get("_paper") as Control).size.y
 	var go_on: Button = sheet.get("_go_on")
 	var said: Label = sheet.get("_said")
 	await _click(go_on)
 	_check(said.visible_characters == -1 and said.text == phone["opening"][0], "a press shows the whole sentence")
 	await _click(said)
 	_check(said.text == phone["opening"][1], "a click on the words goes on to the next one")
+	var foot: float = (sheet.get("_leave") as Control).get_global_rect().end.y
 	await _click(go_on)
-	await _settle(0.1)
+	await _settle(0.4)
+	_check((sheet.get("_paper") as Control).size.y > low + 60.0, "the paper is higher when there is something to answer (%s, %s)" % [low, (sheet.get("_paper") as Control).size.y])
+	_check(absf((sheet.get("_leave") as Control).get_global_rect().end.y - foot) < 1.5, "and grows upwards: what is at the bottom of it stays")
 	_check(_focus() == sheet.first_choice() and sheet.first_choice() != null, "when she has finished the keyboard is at the first thing to say")
-	_check((sheet.get("_rows") as Node).get_children().all(func(row: Node) -> bool: return (row as Control).modulate.a == 1.0), "and is there when it has been asked")
+	_check((sheet.get("_rows") as Node).get_children().all(func(row: Node) -> bool: return (row as Control).visible), "and is there when it has been asked")
 	await _shot(sheet, "talk_choices")
 	var places: Array = _rows_of(sheet)
 	await _click(_row_named(sheet, "else"))
@@ -336,6 +340,7 @@ func _talk() -> void:
 	sheet.show_talk({"who": phone["who"], "phone": true, "you": all[1]["text"], "lines": [phone["say"][1]["answer"]], "choices": [all[0], all[2]]})
 	await _settle(0.1)
 	await _click(go_on)
+	await _settle(0.4)
 	_check(_rows_of(sheet) == places, "the lines have not moved (%s, %s)" % [_rows_of(sheet), places])
 	await _shot(sheet, "talk_answer")
 	_check((sheet.get("_you") as Label).text == "", "it is ticked off in the list, and is not written once more beside the name")
@@ -348,6 +353,7 @@ func _talk() -> void:
 	_check(_last("line") == ["line", "come"], "the arrow keys pass over it (%s)" % [_last("line")])
 	sheet.show_talk({"who": phone["who"], "phone": true, "lines": [phone["say"][2]["answer"]], "choices": []})
 	await _click(go_on)
+	await _settle(0.4)
 	_check(_focus() == sheet.get("_leave") and (sheet.get("_leave") as Button).text == "Hang up", "with nothing more to say there is only hanging up")
 	await _esc_closes(sheet, "talk")
 	# Five things to say, and the longest thing anybody says.
@@ -355,15 +361,17 @@ func _talk() -> void:
 	sheet.show_talk({"who": "Gittan", "lines": gittan["first"], "choices": (gittan["say"] as Array).map(func(line: Dictionary) -> Dictionary: return {"id": line["id"], "text": line["you"]})})
 	for i: int in 5:
 		await _click(go_on) if not go_on.disabled else await process_frame
+	await _settle(0.4)
 	await _shot(sheet, "talk_gittan")
 	_check((sheet.get("_leave") as Button).text == "Leave", "nobody hangs up on somebody in the room")
 	# Three offers. One is made, he asks something back, and nobody has said the other two.
 	var offers: Array = [{"id": "half", "text": "I can put a switch half way over."}, {"id": "fibre", "text": "I can put in fibre."}, {"id": "copper", "text": "I can put up a new cable."}]
 	sheet.show_talk({"who": "Rolf", "lines": ["It comes and goes."], "choices": offers})
 	await _click(go_on)
+	await _settle(0.4)
 	await _click(_row_named(sheet, "half"))
 	sheet.show_talk({"who": "Rolf", "you": offers[0]["text"], "lines": ["What's the catch?"], "choices": [{"id": "none", "text": "There isn't one."}]})
-	_check(_rows_of(sheet).map(func(row: Array) -> String: return str(row[0])) == ["half", "none"] and (_row_named(sheet, "none") as Control).modulate.a == 0.0, "only what was said is ticked off (%s)" % [_rows_of(sheet)])
+	_check(_rows_of(sheet).map(func(row: Array) -> String: return str(row[0])) == ["half", "none"] and not (_row_named(sheet, "none") as Control).visible, "only what was said is ticked off (%s)" % [_rows_of(sheet)])
 	await _click(go_on)
 	await _shot(sheet, "talk_offers")
 	await create_timer(0.47).timeout
@@ -379,6 +387,7 @@ func _talk() -> void:
 	sheet.show_talk({"who": "Birgitta", "you": longest, "lines": ["I see."], "choices": [offers[0]]})
 	await _settle(0.1)
 	await _click(go_on)
+	await _settle(0.4)
 	await _shot(sheet, "talk_longest")
 	for wanted: Vector2i in SIZES:
 		await _screen(wanted)
@@ -388,7 +397,8 @@ func _talk() -> void:
 	await _screen(SIZES[0])
 	var rows: Array = _rows_of(sheet)
 	sheet.show_talk({"who": "Birgitta", "lines": ["Yes."], "choices": [offers[0]]})
-	await _settle(0.1)
+	await _click(go_on)
+	await _settle(0.4)
 	_check(_rows_of(sheet) == rows, "nothing moves when it goes")
 	sheet.queue_free()
 

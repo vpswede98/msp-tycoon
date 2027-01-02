@@ -84,12 +84,14 @@ func test_what_he_could_not_do_brings_the_player_back() -> void:
 	check(false, "he never went")
 
 
-## The day he is out stands in the calendar all the same, and whoever wants to be there that evening can.
+## The day he is out stands in the calendar all the same, and nobody is brought back for it.
 func test_the_calendar_still_has_his_day() -> void:
 	var h: GameHost = _begins()
 	_tomas(h)
 	var day: int = int(h.submit(SendErrandCommand.new("care_school", LINES["care_school"]))["go_day"])
 	h.submit(SendErrandCommand.new("care_mill", LINES["care_mill"]))
 	check((load("res://ui/sheets/calendar_sheet.gd") as GDScript).call("notes_of", firm(h)).has(day), "the school is in the calendar on %s" % GameDate.of(day)["text"])
+	if h._sim.firm.auction.state == Auction.TOLD:
+		h.submit(AnswerAuctionCommand.new(true))  # Jocke has asked about the auction the same evening
 	var home: Dictionary = firm(h)["rest"]
-	check(int(home["day"]) == day or int(home["soon"]) == day, "and one can go home until then: %s" % str(home))
+	check(int(home["day"]) != day, "and it is no evening of its own: %s" % str(home))

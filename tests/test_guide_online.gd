@@ -121,7 +121,7 @@ func test_both_are_ordered_the_same_evening() -> void:
 	does(h, OrderFibreCommand.new("foretag"))
 	check(_says(h).contains("can't share it between several machines") and _says(h).contains("Monday 11 February"), "why, and by when: " + _says(h))
 	does(h, OrderItemCommand.new("r5"))
-	equal(firm(h)["rest"], {"day": 14, "text": "Monday 11 February", "idle": true, "known": true, "waits": false, "why": "fibre installation", "passes": true, "over": false, "hooks": [], "soon": 1, "soon_text": "Tuesday 29 January"}, "the calendar leads to the installer")
+	equal(firm(h)["rest"], {"day": 14, "text": "Monday 11 February", "idle": true, "known": true, "waits": false, "why": "fibre installation", "passes": true, "over": false, "hooks": [], "left": ""}, "the calendar leads to the installer")
 	check(_says(h).contains("the router tomorrow") and _says(h).contains("Monday 11 February"), "both dates: " + _says(h))
 	var reply: Dictionary = rest(h)
 	equal(types(reply), ["arrived", "fibre_installed"], "the box came first and was left there")

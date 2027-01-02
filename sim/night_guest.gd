@@ -88,7 +88,7 @@ static func is_clinic_working(sim: NetworkSim) -> bool:
 ## Whether the phone rings when the player goes home tonight.
 static func is_due(sim: NetworkSim) -> bool:
 	var care: Care = sim.firm.care
-	return care.is_on() and care.stage == Care.NIGHT and care.night.is_empty() and not care.is_done(Care.NIGHT) and Care._fits_day(sim.firm, Care.NIGHT, sim.firm.day) and Care._is_quiet(sim, Care.NIGHT)
+	return care.is_on() and care.stage == Care.NIGHT and care.night.is_empty() and not care.is_done(Care.NIGHT) and Care._fits_day(sim.firm, Care.NIGHT, sim.firm.day) and Care.is_quiet_for(sim, Care.NIGHT)
 
 
 static func begin(sim: NetworkSim) -> void:

@@ -12,7 +12,7 @@ const CAME := "you/came_%d"  ## the player was at the school on the day they had
 ## What changes something at the school. In the evening of the first visit Agneta says no to it.
 const CHANGES: PackedStringArray = ["set_pc_address", "set_pc_auto", "set_router_lan", "set_internet", "set_nat", "set_dhcp", "free_lease", "set_extra_address", "add_rule", "remove_rule",
 		"change_rule", "move_rule", "set_vlan", "remove_vlan", "set_port_vlan", "set_router_net", "remove_router_net", "set_reach", "connect_cable", "disconnect_cable",
-		"place_device", "swap_device", "unplace_device"]
+		"place_device", "swap_device", "unplace_device", "set_ports_vlan", "set_name", "set_spanning_tree", "set_ports_shut", "set_secret", "restart_device"]
 
 
 static func file() -> Dictionary:
@@ -295,8 +295,8 @@ static func questions(sim: NetworkSim, who: String) -> Array:
 	var asked: Array = sim.firm.staff.met.get(who, []) as Array
 	if asked.size() >= int(Staff.value("questions")):
 		return []
-	var all: Array = (Staff.info(who)["questions"] as Dictionary).keys()
-	var known: Array = sim.firm.staff.before.get(who, []) as Array
+	var all: Array = (Staff.talk(sim.firm, who)["questions"] as Dictionary).keys()
+	var known: Array = sim.firm.staff.before.get(who, []) as Array if not sim.firm.spring.is_on() else []
 	# What was asked the last time is known, until there is nothing else to ask.
 	if all.all(func(line: String) -> bool: return known.has(line) or asked.has(line)):
 		known = []
@@ -326,7 +326,7 @@ static func say(sim: NetworkSim, who: String, line: String) -> Dictionary:
 		return {"text": SchoolDay.agneta_on(line)}
 	if Staff.PEOPLE.has(who):
 		(sim.firm.staff.met[who] as Array).append(line)
-		return {"text": str(((Staff.info(who)["questions"] as Dictionary)[line] as Dictionary)["answer"])}
+		return {"text": str(((Staff.talk(sim.firm, who)["questions"] as Dictionary)[line] as Dictionary)["answer"])}
 	if who == "teacher":
 		return _all_at_once(sim)
 	if not school.has_said(who, line):
@@ -395,7 +395,7 @@ static func waiting(firm: Firm) -> Array[Dictionary]:
 	var who: Dictionary = {"who": str(Staff.info(staff.hired)["called"]) if staff.hired != "" else ""}
 	if first_day(firm) >= 0:
 		out.append({"day": maxi(first_day(firm), GameDate.working_day_from(firm.day + 1)), "text": str(words["school"])})
-	if staff.looking:
+	if staff.looking and not firm.spring.is_on():
 		for one: String in staff.applicants():
 			if not staff.letters.has(one):
 				out.append({"day": maxi(firm.day + 1, Staff.letter_day(staff, one)), "text": str(words["letter"])})
@@ -414,7 +414,7 @@ static func waiting(firm: Firm) -> Array[Dictionary]:
 		SchoolJob.RESULT, SchoolJob.AGAIN:
 			out.append({"day": SchoolDay.next_school_day(firm.day), "text": str(words["after"]), "told": true})
 	if staff.works_here() and staff.months == 0:
-		out.append({"day": OutWork._bill_day_from(firm, firm.day + 1), "text": str(words["salary"]).format(who), "told": true})
+		out.append({"day": OutWork._bill_day_from(firm, firm.day + 1), "text": str(words["salary"]).format(who), "told": true, "then": -1})  # money is no evening
 	return out
 
 

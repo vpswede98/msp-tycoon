@@ -219,7 +219,7 @@ size = Vector3(0.1319265, 0.48035854, 0.04615947)
 [sub_resource type="BoxShape3D" id="BoxShape3D_wr6fn"]
 size = Vector3(0.61362207, 0.8886514, 0.32036838)
 
-[node name="ChurchyardRoom" type="Node3D" unique_id=220366004]
+[node name="ChurchyardRoom" type="Node3D" unique_id=272950733]
 script = ExtResource("1_gtm16")
 environment = ExtResource("2_ywych")
 candles = Array[Transform3D]([Transform3D(0.97814804, 0.0004166562, 0.20790951, 0.0007012569, 0.9999857, -0.0053031887, -0.20790875, 0.005333101, 0.97813374, -6.2872076, 0.064567134, -2.0595987), Transform3D(0.17363754, -0.00062472816, 0.98480946, 0.017170837, 0.99984974, -0.002393222, -0.9846599, 0.017325556, 0.17362216, -5.920855, 0.0693398, -2.1388807), Transform3D(-0.939722, 0.0052037598, -0.34189987, -0.0031959368, 0.99970686, 0.023999795, 0.34192452, 0.023645828, -0.9394299, -4.5354652, 0.04674248, -2.303986), Transform3D(0.8569724, -0.013323781, 0.5151902, 0.020342575, 0.9997612, -0.0079823425, -0.5149608, 0.01732094, 0.85703874, -3.4329824, 0.05813841, -2.0458724), Transform3D(-0.76603967, 0.0004164713, 0.64279324, 0.011669677, 0.999844, 0.013259363, -0.64268744, 0.017658386, -0.76592505, -3.1409323, 0.059152167, -1.9309518), Transform3D(-0.17379887, 0.012910174, -0.98469657, -0.010552983, 0.9998323, 0.014971216, 0.9847247, 0.012993465, -0.17363349, -2.9237583, 0.059258025, -2.094767), Transform3D(0.7070757, -0.002221038, 0.70713437, 0.014763077, 0.99982345, -0.011621508, -0.7069837, 0.018656764, 0.7069837, 1.6177572, 0.04904489, -1.9887), Transform3D(0.64273584, 0.004443127, -0.7660751, -0.013067053, 0.9999013, -0.005163951, 0.7659765, 0.013329399, 0.6427304, 1.9609548, 0.048932116, -2.0408099), Transform3D(0.96591586, -0.001665666, 0.25885084, 0.0067824903, 0.99979883, -0.018875672, -0.25876734, 0.019987965, 0.9657328, 3.2690086, 0.05649809, -2.0356705), Transform3D(-0.17387435, -0.010406718, 0.98471284, 0.02082017, 0.99968183, 0.014241207, -0.98454773, 0.022978071, -0.17360236, 4.27, 0.04900102, -2.46), Transform3D(-0.9848032, -0.0018747775, -0.17366393, -0.0033511345, 0.9999607, 0.008208406, 0.17364171, 0.008665637, -0.98477083, 4.7, 0.053225797, -2.3899999), Transform3D(0.34221426, 0.0095742, 0.93957317, 0.01862882, 0.9996824, -0.016971756, -0.93943727, 0.02331112, 0.3419272, 6.5307665, 0.071081206, -2.0728621), Transform3D(-0.76601106, -0.002498574, -0.6428226, -0.014334514, 0.99981016, 0.013195392, 0.6426676, 0.019322364, -0.7659015, -6.72421, 0.052410167, -4.4453883), Transform3D(0.9659336, 0.0024989413, 0.258778, 0.0018976838, 0.99985814, -0.01673876, -0.25878313, 0.01665961, 0.9657918, -6.3568783, 0.05083279, -4.5282583), Transform3D(-0.5734915, 0.007289604, 0.819179, 0.01373523, 0.9999054, 0.00071794353, -0.81909627, 0.0116633475, -0.57353747, -4.9313316, 0.048964065, -4.7353706), Transform3D(0.49978018, -0.010824707, 0.8660847, 0.023007598, 0.999735, -0.000781565, -0.8658467, 0.020317137, 0.49989676, -2.636935, 0.05339388, -4.6715007), Transform3D(0.99617356, 0.008535447, 0.08697976, -0.006733914, 0.9997572, -0.0209845, -0.087137744, 0.02031849, 0.9959891, -2.4835365, 0.05142645, -4.5767965), Transform3D(0.17336066, 0.015612253, -0.98473465, -0.019765427, 0.99972814, 0.012370298, 0.9846601, 0.01731918, 0.17362212, -2.1761682, 0.05033831, -4.6575727), Transform3D(-0.98477715, 0.005553181, 0.1737331, 0.008246648, 0.9998567, 0.014785469, -0.1736261, 0.015993107, -0.98468184, 1.5327649, 0.065379664, -4.6606455), Transform3D(-0.49992287, -0.0037470178, -0.8660618, -0.021488214, 0.9997365, 0.008078431, 0.8658033, 0.022648716, -0.49987167, 4.2466564, 0.06443958, -4.8172655), Transform3D(0.8387397, 0.006452053, 0.54449433, 0.00800827, 0.9996755, -0.024181727, -0.54447365, 0.024642633, 0.83841586, 4.62782, 0.06248979, -4.7539077), Transform3D(-6.365998e-05, -0.004165097, 0.99999136, 0.015271743, 0.9998747, 0.0041655838, -0.9998834, 0.015271876, -4.3706294e-08, 5.669947, 0.06404762, -4.2811723), Transform3D(-0.81915003, 0.00041663056, 0.57357925, 0.005120651, 0.9999652, 0.006586649, -0.57355654, 0.008332552, -0.8191236, 6.215075, 0.06467633, -4.1320567), Transform3D(0.9397304, 0.008741018, 0.3418046, 0.00021118019, 0.99965817, -0.026145002, -0.34191626, 0.024641436, 0.9394073, -6.1200004, 0.045526307, -9.09), Transform3D(0.5000033, -0.00062495744, -0.8660233, -0.0051720194, 0.99997973, -0.0037077193, 0.8660081, 0.00633296, 0.4999899, -5.087376, 0.049209397, -8.775774), Transform3D(-0.34185082, 0.011661163, 0.93968195, 0.016511228, 0.99984324, -0.006401056, -0.9396092, 0.013327096, -0.34198976, -4.7032094, 0.048581403, -8.872808), Transform3D(0.25861168, -0.013325691, 0.96588945, 0.017285097, 0.9998086, 0.009165659, -0.96582675, 0.014325147, 0.25879252, -3.5731034, 0.060955565, -9.229305), Transform3D(0.984806, -0.0011110661, 0.17365465, 0.002136033, 0.9999814, -0.0057155555, -0.17364506, 0.0059996448, 0.9847901, 2.0454884, 0.057002347, -8.988631), Transform3D(-0.81907654, -0.006663993, -0.57364553, -0.014059387, 0.9998654, 0.008459264, 0.57351196, 0.014993889, -0.81906, 2.3074238, 0.06283955, -9.039521), Transform3D(-0.93959665, 0.011107453, 0.34210345, 0.013856944, 0.99988836, 0.005593995, -0.34200314, 0.009996607, -0.9396457, 2.533445, 0.05740265, -8.921561), Transform3D(0.8191999, 0.0031210117, 0.57349956, 0.014054846, 0.9995756, -0.025516002, -0.5733358, 0.028963154, 0.81880844, 4.11909, 0.061036866, -9.290974), Transform3D(-0.64301515, -0.0147714615, 0.765711, 0.010644489, 0.99954504, 0.028221235, -0.7657795, 0.026297282, -0.64256537, 5.1858225, 0.061554234, -8.917211), Transform3D(0.3419659, 0.005415674, -0.9396967, -0.010934282, 0.99993867, 0.0017837554, 0.93964875, 0.009664926, 0.34200412, 5.5509286, 0.0642827, -8.845115), Transform3D(0.573585, 0.0010414992, 0.81914544, 0.007865809, 0.9999461, -0.0067792023, -0.81910837, 0.010331689, 0.5735459, 6.4371963, 0.07338743, -9.13535), Transform3D(-0.99999446, -0.0033305648, -7.775673e-05, -0.0033314724, 0.99972266, 0.023313696, 8.7399016e-08, 0.023313826, -0.9997282, -5.7862673, 0.037915748, -11.7032585), Transform3D(0.9062462, 0.014786006, 0.4224917, -0.010866461, 0.99987274, -0.011684094, -0.4226107, 0.005997676, 0.9062915, -5.3340983, 0.033809226, -11.649006), Transform3D(-0.087032944, 0.01332828, -0.99611634, 0.009791349, 0.9998737, 0.012523062, 0.99615735, -0.008663403, -0.087152444, -3.8022826, 0.04719023, -11.369061), Transform3D(-0.08731377, -0.01207731, 0.99610776, 0.012554202, 0.9998338, 0.013222925, -0.99610186, 0.0136598805, -0.087147646, -2.462295, 0.05268554, -11.7571), Transform3D(0.9396654, 0.0039569535, -0.3420722, -0.008733256, 0.9998847, -0.012423812, 0.34198362, 0.014661631, 0.9395916, -2.093573, 0.059848826, -11.833547), Transform3D(0.6424602, -0.015539637, 0.7661615, 0.026059452, 0.9996592, -0.0015764581, -0.7658759, 0.02097856, 0.6426462, 2.3360038, 0.06413369, -11.475375), Transform3D(-0.90628976, -0.0031244473, -0.42264548, -0.0071981447, 0.99994177, 0.008043004, 0.42259574, 0.010331554, -0.9062595, 5.57, 0.07286601, -11.47), Transform3D(0.17369136, 0.018531637, 0.98462576, 0.0007184462, 0.9998203, -0.01894435, -0.98479986, 0.0039978707, 0.17364684, 5.98, 0.06486015, -11.400001), Transform3D(0.98480695, -0.0003811045, 0.17365238, 0.0023275584, 0.99993676, -0.011005407, -0.17363721, 0.011242389, 0.9847455, -9.447951, 0.06349163, -15.015669), Transform3D(-0.08689343, 0.009243008, 0.9961748, 0.028772308, 0.99956316, -0.006764721, -0.99580204, 0.028074436, -0.08712141, -8.972783, 0.06441097, -15.011761), Transform3D(-0.86602986, -0.013118735, 0.4998203, -0.0053441995, 0.9998415, 0.016982945, -0.49996388, 0.0120365955, -0.86596274, -4.6925826, 0.06568484, -16.497473), Transform3D(0.93962985, 0.011039602, 0.34201446, -0.01087368, 0.999938, -0.0024024816, -0.34201977, -0.0014615121, 0.93969166, -4.385864, 0.06763105, -16.545675), Transform3D(0.34159297, -0.021017717, 0.939613, 0.023911905, 0.9996207, 0.013666911, -0.9395438, 0.017799413, 0.341966, -1.9718084, 0.059087794, -14.845288), Transform3D(-0.57351685, -0.0035396225, -0.81918615, -0.017823534, 0.9998079, 0.008158286, 0.8189999, 0.019279707, -0.57346976, -1.5371641, 0.06368594, -14.76793), Transform3D(0.5000225, -0.027742371, -0.86556804, 0.0061257943, 0.9995751, -0.028498683, 0.86599076, 0.008947691, 0.49997988, 3.1648262, 0.05269603, -15.801888), Transform3D(0.707084, 0.016450705, 0.7069382, -0.00720076, 0.9998451, -0.016064506, -0.7070929, 0.0062684626, 0.7070929, 3.5526626, 0.05791406, -15.821459), Transform3D(-0.4226454, -0.004999442, 0.9062814, 0.004357592, 0.99996203, 0.0075483937, -0.9062847, 0.007139498, -0.42260757, 7.653043, 0.064809605, -17.42319), Transform3D(-0.9846347, 0.019274706, -0.17355952, 0.018465728, 0.9998098, 0.0062747444, 0.17364746, 0.0029734285, -0.9848034, 7.9653497, 0.060740273, -17.410358), Transform3D(0.8658646, -0.016034573, 0.5000214, 0.016970731, 0.9998525, 0.0026755868, -0.49999052, 0.006169032, 0.866009, -7.5788994, 0.06705503, -19.65774), Transform3D(-0.17358695, 0.008331911, -0.98478335, 0.008067459, 0.9999427, 0.0070381253, 0.9847856, -0.006722972, -0.17364421, -7.225238, 0.06497531, -19.77742), Transform3D(0.08713883, -0.005555245, 0.9961807, 0.0032966114, 0.99998057, 0.005288072, -0.9961907, 0.0028232238, 0.087155454, 0.24959947, 0.06602554, -20.369442), Transform3D(-0.98442954, 0.027745653, 0.17357638, 0.02729193, 0.999615, -0.0050006323, -0.1736483, -0.00018553519, -0.9848077, 0.6136055, 0.058395665, -20.41416), Transform3D(0.76605517, -0.013328074, -0.64263666, 0.0042943317, 0.99986887, -0.015617892, 0.6427606, 0.0092044715, 0.7660119, 4.9032245, 0.04655103, -21.933285), Transform3D(0.50003874, 0.008331702, 0.865963, 0.0025695087, 0.9999351, -0.011104419, -0.86599934, 0.007777738, 0.4999849, 5.220663, 0.046390336, -21.89166), Transform3D(-0.9396871, 0.0020832343, -0.34202904, 0.0036375755, 0.99998575, -0.0039031133, 0.34201604, -0.004911862, -0.9396813, -3.473171, 0.051307958, -23.228682), Transform3D(0.9659266, -0.001041629, 0.25881392, -0.00027216354, 0.9999873, 0.0050403224, -0.25881588, -0.004939022, 0.9659141, -3.000967, 0.050289433, -23.189651)])
@@ -230,277 +230,277 @@ flame_material = SubResource("ShaderMaterial_fnjro")
 metadata/environment = ExtResource("2_ywych")
 metadata/walls = PackedStringArray()
 
-[node name="Churchyard" type="Node3D" parent="." unique_id=1808128530]
+[node name="Churchyard" type="Node3D" parent="." unique_id=256737245]
 
-[node name="Ground" parent="Churchyard" unique_id=1590927252 instance=ExtResource("4_hs5kp")]
+[node name="Ground" parent="Churchyard" unique_id=918451474 instance=ExtResource("4_hs5kp")]
 
-[node name="Wall" parent="Churchyard" unique_id=1732477738 instance=ExtResource("5_8nfld")]
+[node name="Wall" parent="Churchyard" unique_id=847690873 instance=ExtResource("5_8nfld")]
 
-[node name="Gate" parent="Churchyard" unique_id=630055982 instance=ExtResource("6_qibpd")]
+[node name="Gate" parent="Churchyard" unique_id=967119467 instance=ExtResource("6_qibpd")]
 
-[node name="LeafL" parent="Churchyard/Gate/ChurchyardGate" parent_id_path=PackedInt32Array(630055982, 52991182) index="0" unique_id=21584879]
+[node name="LeafL" parent="Churchyard/Gate/ChurchyardGate" parent_id_path=PackedInt32Array(967119467, 1984043954) index="0" unique_id=794134111]
 gi_mode = 0
 
-[node name="LeafL_Snow" parent="Churchyard/Gate/ChurchyardGate" parent_id_path=PackedInt32Array(630055982, 52991182) index="1" unique_id=1577608673]
+[node name="LeafL_Snow" parent="Churchyard/Gate/ChurchyardGate" parent_id_path=PackedInt32Array(967119467, 1984043954) index="1" unique_id=1807172694]
 gi_mode = 0
 
-[node name="LeafR" parent="Churchyard/Gate/ChurchyardGate" parent_id_path=PackedInt32Array(630055982, 52991182) index="2" unique_id=802166980]
+[node name="LeafR" parent="Churchyard/Gate/ChurchyardGate" parent_id_path=PackedInt32Array(967119467, 1984043954) index="2" unique_id=602378141]
 gi_mode = 0
 
-[node name="LeafR_Snow" parent="Churchyard/Gate/ChurchyardGate" parent_id_path=PackedInt32Array(630055982, 52991182) index="3" unique_id=138555729]
+[node name="LeafR_Snow" parent="Churchyard/Gate/ChurchyardGate" parent_id_path=PackedInt32Array(967119467, 1984043954) index="3" unique_id=2138634285]
 gi_mode = 0
 
-[node name="PostL" parent="Churchyard/Gate/ChurchyardGate" parent_id_path=PackedInt32Array(630055982, 52991182) index="4" unique_id=2125952565]
+[node name="PostL" parent="Churchyard/Gate/ChurchyardGate" parent_id_path=PackedInt32Array(967119467, 1984043954) index="4" unique_id=2059396140]
 gi_mode = 0
 
-[node name="PostL_Snow" parent="Churchyard/Gate/ChurchyardGate" parent_id_path=PackedInt32Array(630055982, 52991182) index="5" unique_id=1618246333]
+[node name="PostL_Snow" parent="Churchyard/Gate/ChurchyardGate" parent_id_path=PackedInt32Array(967119467, 1984043954) index="5" unique_id=1396536174]
 gi_mode = 0
 
-[node name="PostR" parent="Churchyard/Gate/ChurchyardGate" parent_id_path=PackedInt32Array(630055982, 52991182) index="6" unique_id=1548658855]
+[node name="PostR" parent="Churchyard/Gate/ChurchyardGate" parent_id_path=PackedInt32Array(967119467, 1984043954) index="6" unique_id=1259377147]
 gi_mode = 0
 
-[node name="PostR_Snow" parent="Churchyard/Gate/ChurchyardGate" parent_id_path=PackedInt32Array(630055982, 52991182) index="7" unique_id=756719318]
+[node name="PostR_Snow" parent="Churchyard/Gate/ChurchyardGate" parent_id_path=PackedInt32Array(967119467, 1984043954) index="7" unique_id=1364993565]
 gi_mode = 0
 
-[node name="Stones" parent="Churchyard" unique_id=1521339537 instance=ExtResource("7_7dxdl")]
+[node name="Stones" parent="Churchyard" unique_id=1374018624 instance=ExtResource("7_7dxdl")]
 
-[node name="A1" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="0" unique_id=1952714596]
+[node name="A1" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="0" unique_id=1882564363]
 gi_mode = 0
 
-[node name="A1_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="1" unique_id=1284457937]
+[node name="A1_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="1" unique_id=1989295175]
 gi_mode = 0
 
-[node name="A2" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="3" unique_id=147306678]
+[node name="A2" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="3" unique_id=849536918]
 gi_mode = 0
 
-[node name="A2_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="4" unique_id=1208361700]
+[node name="A2_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="4" unique_id=335855026]
 gi_mode = 0
 
-[node name="A3" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="6" unique_id=1993438782]
+[node name="A3" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="6" unique_id=408347522]
 gi_mode = 0
 
-[node name="A3_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="7" unique_id=1733095108]
+[node name="A3_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="7" unique_id=891393728]
 gi_mode = 0
 
-[node name="A4" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="9" unique_id=167118268]
+[node name="A4" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="9" unique_id=620502285]
 gi_mode = 0
 
-[node name="A4_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="10" unique_id=1023548448]
+[node name="A4_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="10" unique_id=1569518336]
 gi_mode = 0
 
-[node name="A5" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="12" unique_id=1070724591]
+[node name="A5" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="12" unique_id=1898759536]
 gi_mode = 0
 
-[node name="A5_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="13" unique_id=306923550]
+[node name="A5_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="13" unique_id=561402286]
 gi_mode = 0
 
-[node name="A6" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="15" unique_id=1211838465]
+[node name="A6" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="15" unique_id=1808673339]
 gi_mode = 0
 
-[node name="A6_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="16" unique_id=1118691419]
+[node name="A6_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="16" unique_id=1264570698]
 gi_mode = 0
 
-[node name="A7" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="18" unique_id=883053107]
+[node name="A7" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="18" unique_id=946630109]
 gi_mode = 0
 
-[node name="A7_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="19" unique_id=1860964739]
+[node name="A7_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="19" unique_id=414334827]
 gi_mode = 0
 
-[node name="A8" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="21" unique_id=337378832]
+[node name="A8" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="21" unique_id=1697732688]
 gi_mode = 0
 
-[node name="A8_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="22" unique_id=1838668788]
+[node name="A8_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="22" unique_id=1633515172]
 gi_mode = 0
 
-[node name="B1" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="24" unique_id=451582464]
+[node name="B1" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="24" unique_id=2007417535]
 gi_mode = 0
 
-[node name="B1_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="25" unique_id=986351744]
+[node name="B1_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="25" unique_id=1089431503]
 gi_mode = 0
 
-[node name="B2" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="27" unique_id=2020457495]
+[node name="B2" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="27" unique_id=1445532299]
 gi_mode = 0
 
-[node name="B2_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="28" unique_id=20390819]
+[node name="B2_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="28" unique_id=904772776]
 gi_mode = 0
 
-[node name="B3" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="30" unique_id=1879416140]
+[node name="B3" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="30" unique_id=1526122387]
 gi_mode = 0
 
-[node name="B3_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="31" unique_id=1064337040]
+[node name="B3_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="31" unique_id=557745235]
 gi_mode = 0
 
-[node name="B4" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="33" unique_id=1460298968]
+[node name="B4" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="33" unique_id=990141454]
 gi_mode = 0
 
-[node name="B4_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="34" unique_id=656089082]
+[node name="B4_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="34" unique_id=455190320]
 gi_mode = 0
 
-[node name="B5" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="36" unique_id=1378900633]
+[node name="B5" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="36" unique_id=878861179]
 gi_mode = 0
 
-[node name="B5_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="37" unique_id=456992739]
+[node name="B5_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="37" unique_id=1450251304]
 gi_mode = 0
 
-[node name="B6" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="39" unique_id=1950772882]
+[node name="B6" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="39" unique_id=2013278135]
 gi_mode = 0
 
-[node name="B6_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="40" unique_id=1115839766]
+[node name="B6_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="40" unique_id=1074405883]
 gi_mode = 0
 
-[node name="B7" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="42" unique_id=1778852633]
+[node name="B7" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="42" unique_id=1279045581]
 gi_mode = 0
 
-[node name="B7_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="43" unique_id=254602266]
+[node name="B7_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="43" unique_id=293089489]
 gi_mode = 0
 
-[node name="B8" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="45" unique_id=817094281]
+[node name="B8" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="45" unique_id=1002654753]
 gi_mode = 0
 
-[node name="B8_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="46" unique_id=2014212620]
+[node name="B8_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="46" unique_id=482051470]
 gi_mode = 0
 
-[node name="C1" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="48" unique_id=637850120]
+[node name="C1" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="48" unique_id=1785278741]
 gi_mode = 0
 
-[node name="C1_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="49" unique_id=1507259751]
+[node name="C1_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="49" unique_id=2112836933]
 gi_mode = 0
 
-[node name="C2" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="51" unique_id=365872264]
+[node name="C2" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="51" unique_id=327347984]
 gi_mode = 0
 
-[node name="C2_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="52" unique_id=1149538588]
+[node name="C2_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="52" unique_id=1855646529]
 gi_mode = 0
 
-[node name="C3" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="54" unique_id=605195274]
+[node name="C3" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="54" unique_id=1494742493]
 gi_mode = 0
 
-[node name="C3_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="55" unique_id=206203674]
+[node name="C3_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="55" unique_id=1284917878]
 gi_mode = 0
 
-[node name="C4" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="57" unique_id=499620992]
+[node name="C4" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="57" unique_id=704592021]
 gi_mode = 0
 
-[node name="C4_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="58" unique_id=10472322]
+[node name="C4_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="58" unique_id=720287748]
 gi_mode = 0
 
-[node name="C5" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="60" unique_id=573459587]
+[node name="C5" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="60" unique_id=927493028]
 gi_mode = 0
 
-[node name="C5_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="61" unique_id=1060319550]
+[node name="C5_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="61" unique_id=239801909]
 gi_mode = 0
 
-[node name="C6" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="63" unique_id=94357219]
+[node name="C6" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="63" unique_id=2039347131]
 gi_mode = 0
 
-[node name="C6_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="64" unique_id=314882067]
+[node name="C6_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="64" unique_id=318275233]
 gi_mode = 0
 
-[node name="C7" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="66" unique_id=1735241445]
+[node name="C7" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="66" unique_id=1058658293]
 gi_mode = 0
 
-[node name="C7_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="67" unique_id=701526249]
+[node name="C7_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="67" unique_id=2093924697]
 gi_mode = 0
 
-[node name="C8" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="69" unique_id=1637977530]
+[node name="C8" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="69" unique_id=1734482275]
 gi_mode = 0
 
-[node name="C8_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="70" unique_id=1500505061]
+[node name="C8_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="70" unique_id=2044663248]
 gi_mode = 0
 
-[node name="D1" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="72" unique_id=287270031]
+[node name="D1" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="72" unique_id=1210665014]
 gi_mode = 0
 
-[node name="D1_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="73" unique_id=1234942714]
+[node name="D1_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="73" unique_id=1097643057]
 gi_mode = 0
 
-[node name="D2" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="75" unique_id=144099771]
+[node name="D2" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="75" unique_id=1211926609]
 gi_mode = 0
 
-[node name="D2_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="76" unique_id=1455333018]
+[node name="D2_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="76" unique_id=872514486]
 gi_mode = 0
 
-[node name="D3" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="78" unique_id=1074738046]
+[node name="D3" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="78" unique_id=482823992]
 gi_mode = 0
 
-[node name="D3_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="79" unique_id=790299962]
+[node name="D3_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="79" unique_id=2012777829]
 gi_mode = 0
 
-[node name="D4" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="81" unique_id=1674430599]
+[node name="D4" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="81" unique_id=510846696]
 gi_mode = 0
 
-[node name="D4_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="82" unique_id=227379697]
+[node name="D4_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="82" unique_id=1438463046]
 gi_mode = 0
 
-[node name="D5" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="84" unique_id=770587517]
+[node name="D5" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="84" unique_id=2074118007]
 gi_mode = 0
 
-[node name="D5_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="85" unique_id=1444089137]
+[node name="D5_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="85" unique_id=1180517920]
 gi_mode = 0
 
-[node name="D6" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="87" unique_id=727302532]
+[node name="D6" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="87" unique_id=1589418920]
 gi_mode = 0
 
-[node name="D6_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="88" unique_id=522037322]
+[node name="D6_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="88" unique_id=1251912745]
 gi_mode = 0
 
-[node name="E1" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="90" unique_id=300439399]
+[node name="E1" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="90" unique_id=1002284841]
 gi_mode = 0
 
-[node name="E1_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="91" unique_id=412582794]
+[node name="E1_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="91" unique_id=63418533]
 gi_mode = 0
 
-[node name="E2" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="93" unique_id=2026951257]
+[node name="E2" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="93" unique_id=1025688304]
 gi_mode = 0
 
-[node name="E2_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="94" unique_id=713850194]
+[node name="E2_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="94" unique_id=445627129]
 gi_mode = 0
 
-[node name="E3" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="96" unique_id=1230150562]
+[node name="E3" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="96" unique_id=397877375]
 gi_mode = 0
 
-[node name="E3_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="97" unique_id=644882218]
+[node name="E3_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="97" unique_id=1714844001]
 gi_mode = 0
 
-[node name="E4" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="99" unique_id=2005538174]
+[node name="E4" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="99" unique_id=1754233199]
 gi_mode = 0
 
-[node name="E4_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="100" unique_id=1487684799]
+[node name="E4_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="100" unique_id=751805298]
 gi_mode = 0
 
-[node name="E5" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="102" unique_id=1649364440]
+[node name="E5" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="102" unique_id=1248879620]
 gi_mode = 0
 
-[node name="E5_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="103" unique_id=512900397]
+[node name="E5_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="103" unique_id=422727630]
 gi_mode = 0
 
-[node name="E6" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="105" unique_id=998017754]
+[node name="E6" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="105" unique_id=1817972364]
 gi_mode = 0
 
-[node name="E6_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="106" unique_id=1537702647]
+[node name="E6_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="106" unique_id=198306253]
 gi_mode = 0
 
-[node name="E7" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="108" unique_id=2112418091]
+[node name="E7" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="108" unique_id=2038843294]
 gi_mode = 0
 
-[node name="E7_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="109" unique_id=1770527212]
+[node name="E7_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="109" unique_id=1541968506]
 gi_mode = 0
 
-[node name="E8" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="111" unique_id=1234782597]
+[node name="E8" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="111" unique_id=322293273]
 gi_mode = 0
 
-[node name="E8_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="112" unique_id=7233977]
+[node name="E8_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="112" unique_id=465489892]
 gi_mode = 0
 
-[node name="E9" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="114" unique_id=842301185]
+[node name="E9" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="114" unique_id=2138159017]
 gi_mode = 0
 
-[node name="E9_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1521339537, 1205037174) index="115" unique_id=1278043390]
+[node name="E9_Snow" parent="Churchyard/Stones/ChurchyardStones" parent_id_path=PackedInt32Array(1374018624, 140122941) index="115" unique_id=1412334674]
 gi_mode = 0
 
-[node name="Trees" parent="Churchyard" unique_id=1316930385 instance=ExtResource("8_3od1b")]
+[node name="Trees" parent="Churchyard" unique_id=1426060876 instance=ExtResource("8_3od1b")]
 
-[node name="ReijoName" type="Label3D" parent="Churchyard" unique_id=1556475464]
+[node name="ReijoName" type="Label3D" parent="Churchyard" unique_id=972003448]
 transform = Transform3D(0.99745804, 0.06944292, -0.015976112, -0.014581674, 0.41837826, 0.90815586, 0.06974905, -0.9056144, 0.41832733, 3.0039837, 0.27944976, -4.9102373)
 pixel_size = 0.00071875
 shaded = true
@@ -513,7 +513,7 @@ font = SubResource("SystemFont_pcxex")
 font_size = 64
 outline_size = 0
 
-[node name="ReijoYear" type="Label3D" parent="Churchyard" unique_id=799307285]
+[node name="ReijoYear" type="Label3D" parent="Churchyard" unique_id=13739495]
 transform = Transform3D(0.99745804, 0.06944292, -0.015976112, -0.014581674, 0.41837826, 0.90815586, 0.06974905, -0.9056144, 0.41832733, 2.9994004, 0.2518368, -4.8504667)
 pixel_size = 0.000625
 shaded = true
@@ -526,7 +526,7 @@ font = SubResource("SystemFont_pcxex")
 font_size = 64
 outline_size = 0
 
-[node name="PegNumber" type="Label3D" parent="Churchyard" unique_id=1110536467]
+[node name="PegNumber" type="Label3D" parent="Churchyard" unique_id=2073025992]
 transform = Transform3D(0.98765534, -0.066089496, 0.14201812, 0.008176856, 0.9271529, 0.3745941, -0.15642925, -0.36880857, 0.91624784, -2.0772514, 0.45675966, -9.309515)
 pixel_size = 0.000671875
 shaded = true
@@ -539,24 +539,24 @@ font = SubResource("SystemFont_w5d4b")
 font_size = 64
 outline_size = 0
 
-[node name="Candles" type="Node3D" parent="." unique_id=363437632]
+[node name="Candles" type="Node3D" parent="." unique_id=1694705811]
 
-[node name="Bodies" type="MultiMeshInstance3D" parent="Candles" unique_id=293641654]
+[node name="Bodies" type="MultiMeshInstance3D" parent="Candles" unique_id=1235848599]
 cast_shadow = 0
 gi_mode = 0
 
-[node name="Flames" type="MultiMeshInstance3D" parent="Candles" unique_id=1635723477]
+[node name="Flames" type="MultiMeshInstance3D" parent="Candles" unique_id=109256184]
 cast_shadow = 0
 gi_mode = 0
 
-[node name="Pools" type="MeshInstance3D" parent="Candles" unique_id=2037177906]
+[node name="Pools" type="MeshInstance3D" parent="Candles" unique_id=1583643751]
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("ArrayMesh_82lv1")
 
-[node name="Lights" type="Node3D" parent="." unique_id=880133893]
+[node name="Lights" type="Node3D" parent="." unique_id=1358791320]
 
-[node name="PathLight1" type="OmniLight3D" parent="Lights" unique_id=1103927031]
+[node name="PathLight1" type="OmniLight3D" parent="Lights" unique_id=27130697]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, 0.35, -2)
 light_color = Color(1, 0.70980394, 0.41960785, 1)
 light_energy = 0.16
@@ -566,7 +566,7 @@ shadow_blur = 1.6
 omni_range = 2.6
 omni_attenuation = 1.1
 
-[node name="PathLight2" type="OmniLight3D" parent="Lights" unique_id=2135780196]
+[node name="PathLight2" type="OmniLight3D" parent="Lights" unique_id=2100328269]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0.35, -4.7)
 light_color = Color(1, 0.70980394, 0.41960785, 1)
 light_energy = 0.16
@@ -576,7 +576,7 @@ shadow_blur = 1.6
 omni_range = 2.6
 omni_attenuation = 1.1
 
-[node name="PathLight3" type="OmniLight3D" parent="Lights" unique_id=1454310751]
+[node name="PathLight3" type="OmniLight3D" parent="Lights" unique_id=1659359387]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 0.35, -4.6)
 light_color = Color(1, 0.70980394, 0.41960785, 1)
 light_energy = 0.16
@@ -586,7 +586,7 @@ shadow_blur = 1.6
 omni_range = 2.6
 omni_attenuation = 1.1
 
-[node name="PathLight4" type="OmniLight3D" parent="Lights" unique_id=1071152760]
+[node name="PathLight4" type="OmniLight3D" parent="Lights" unique_id=254768856]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.35, -8.9)
 light_color = Color(1, 0.70980394, 0.41960785, 1)
 light_energy = 0.16
@@ -596,7 +596,7 @@ shadow_blur = 1.6
 omni_range = 2.6
 omni_attenuation = 1.1
 
-[node name="PathLight5" type="OmniLight3D" parent="Lights" unique_id=362065021]
+[node name="PathLight5" type="OmniLight3D" parent="Lights" unique_id=1413163486]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0.35, -8.8)
 light_color = Color(1, 0.70980394, 0.41960785, 1)
 light_energy = 0.16
@@ -606,33 +606,33 @@ shadow_blur = 1.6
 omni_range = 2.6
 omni_attenuation = 1.1
 
-[node name="Dawn" type="DirectionalLight3D" parent="Lights" unique_id=967883126]
+[node name="Dawn" type="DirectionalLight3D" parent="Lights" unique_id=1258213621]
 transform = Transform3D(-0.7878424, 0.011081775, -0.6157772, 0, 0.9998381, 0.01799349, 0.6158769, 0.014176033, -0.78771484, -6.16, 0.17999999, -7.88)
 light_color = Color(0.8509804, 0.6039216, 0.42352942, 1)
 light_energy = 0.5
 sky_mode = 2
 
-[node name="Places" type="Node3D" parent="." unique_id=1427649431]
+[node name="Places" type="Node3D" parent="." unique_id=1294682670]
 
-[node name="PlayerStart" type="Marker3D" parent="Places" unique_id=651132612]
+[node name="PlayerStart" type="Marker3D" parent="Places" unique_id=1921215595]
 transform = Transform3D(0.9975641, 0, -0.06975647, 0, 1, 0, 0.06975647, 0, 0.9975641, -0.35, 0, 1.7)
 
-[node name="StandMarja" type="Marker3D" parent="Places" unique_id=1117527889]
+[node name="StandMarja" type="Marker3D" parent="Places" unique_id=44714870]
 transform = Transform3D(-0.99026805, 0, 0.13917318, 0, 1, 0, -0.13917318, 0, -0.99026805, 2.75, 0.049192667, -3.95)
 
-[node name="CameraGate" type="Marker3D" parent="Places" unique_id=463639648]
+[node name="CameraGate" type="Marker3D" parent="Places" unique_id=1661966806]
 transform = Transform3D(0.9975641, 0, -0.06975647, 0, 1, 0, 0.06975647, 0, 0.9975641, -0.35, 1.62, 1.7)
 
-[node name="reijo_1" type="Marker3D" parent="Places" unique_id=1246294056]
+[node name="reijo_1" type="Marker3D" parent="Places" unique_id=1291025567]
 transform = Transform3D(0.91343683, -0.006655631, 0.406926, 0.019347833, 0.9994459, -0.027083745, -0.4065203, 0.032612428, 0.91305953, 2.84, 0.050843757, -4.44)
 
-[node name="reijo_2" type="Marker3D" parent="Places" unique_id=608667202]
+[node name="reijo_2" type="Marker3D" parent="Places" unique_id=1561917444]
 transform = Transform3D(-0.939174, 0.024392555, 0.34257433, 0.032711778, 0.99929315, 0.018526617, -0.34188026, 0.028605936, -0.9393081, 3.17, 0.05330829, -4.49)
 
-[node name="low" type="Marker3D" parent="Places" unique_id=471086540]
+[node name="low" type="Marker3D" parent="Places" unique_id=711947560]
 transform = Transform3D(0.76621145, 0.013106572, 0.6424548, 0.007713245, 0.99953234, -0.029590283, -0.64254224, 0.027627826, 0.765752, -1.772341, 0.06345634, -2.30795)
 
-[node name="UseGrave" type="Node3D" parent="Places/low" unique_id=578029214]
+[node name="UseGrave" type="Node3D" parent="Places/low" unique_id=1738062120]
 transform = Transform3D(0.80916643, 0.007713245, -0.5875288, 0.011147427, 0.99953234, 0.028474793, 0.58747375, -0.029590283, 0.80870205, 0.07820451, 0.14367753, -0.19555283)
 script = ExtResource("9_m6s6m")
 kind = "grave"
@@ -641,10 +641,10 @@ radius = 0.6
 reach = 2.8
 enabled = false
 
-[node name="iron" type="Marker3D" parent="Places" unique_id=2014386337]
+[node name="iron" type="Marker3D" parent="Places" unique_id=144882495]
 transform = Transform3D(0.7659458, -0.0077049364, 0.642859, 0.015754482, 0.9998529, -0.0067873006, -0.6427121, 0.0153266145, 0.7659545, -4.0678535, 0.057665866, -4.417606)
 
-[node name="UseGrave" type="Node3D" parent="Places/iron" unique_id=337610166]
+[node name="UseGrave" type="Node3D" parent="Places/iron" unique_id=2119035638]
 transform = Transform3D(0.6819096, 0.01575448, -0.73126674, -0.0057796594, 0.9998528, 0.016151367, 0.73141354, -0.0067872987, 0.6819003, 0.18953109, 0.14640084, -0.09351349)
 script = ExtResource("9_m6s6m")
 kind = "grave"
@@ -653,10 +653,10 @@ radius = 0.6
 reach = 2.8
 enabled = false
 
-[node name="number" type="Marker3D" parent="Places" unique_id=880879254]
+[node name="number" type="Marker3D" parent="Places" unique_id=1620864464]
 transform = Transform3D(0.7661723, 0.013111223, 0.6425015, 0.0047209216, 0.99965006, -0.026029006, -0.6426179, 0.022975901, 0.7658422, -1.9340562, 0.080799624, -9.083291)
 
-[node name="UseGrave" type="Node3D" parent="Places/number" unique_id=803209406]
+[node name="UseGrave" type="Node3D" parent="Places/number" unique_id=47157026]
 transform = Transform3D(0.85726696, 0.0047209226, -0.5148505, 0.00935558, 0.99965, 0.024744079, 0.5147871, -0.026029004, 0.85692286, 0.00676775, 0.14637011, -0.1401968)
 script = ExtResource("9_m6s6m")
 kind = "grave"
@@ -665,10 +665,10 @@ radius = 0.6
 reach = 2.8
 enabled = false
 
-[node name="leaning" type="Marker3D" parent="Places" unique_id=1691924944]
+[node name="leaning" type="Marker3D" parent="Places" unique_id=2104529350]
 transform = Transform3D(0.76608694, 0.002497051, 0.6427321, 0.016063152, 0.9996057, -0.02302956, -0.64253616, 0.02796695, 0.7657448, 4.260483, 0.06634025, -11.774745)
 
-[node name="UseGrave" type="Node3D" parent="Places/leaning" unique_id=2132710457]
+[node name="UseGrave" type="Node3D" parent="Places/leaning" unique_id=2067622165]
 transform = Transform3D(0.71939987, 0.016063152, -0.6944105, 0.0044418424, 0.99960566, 0.027724637, 0.6945821, -0.02302956, 0.71904474, 0.11586285, 0.1439188, -0.18571043)
 script = ExtResource("9_m6s6m")
 kind = "grave"
@@ -677,164 +677,164 @@ radius = 0.6
 reach = 2.8
 enabled = false
 
-[node name="Start" type="Marker3D" parent="." unique_id=515654612]
+[node name="Start" type="Marker3D" parent="." unique_id=1172969182]
 transform = Transform3D(0.9975641, 0, -0.06975647, 0, 1, 0, 0.06975647, 0, 0.9975641, -0.35, 0, 1.7)
 
-[node name="Solid" type="StaticBody3D" parent="." unique_id=1528255472]
+[node name="Solid" type="StaticBody3D" parent="." unique_id=656448673]
 
-[node name="Floor" type="CollisionShape3D" parent="Solid" unique_id=117365457]
+[node name="Floor" type="CollisionShape3D" parent="Solid" unique_id=450796325]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.19, -5.5)
 shape = SubResource("BoxShape3D_njhkb")
 
-[node name="WallLeft" type="CollisionShape3D" parent="Solid" unique_id=1993882552]
+[node name="WallLeft" type="CollisionShape3D" parent="Solid" unique_id=102522594]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.465, 0.65, 0)
 shape = SubResource("BoxShape3D_pxwey")
 
-[node name="WallRight" type="CollisionShape3D" parent="Solid" unique_id=1197303106]
+[node name="WallRight" type="CollisionShape3D" parent="Solid" unique_id=1712738961]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.465, 0.65, 0)
 shape = SubResource("BoxShape3D_pow5r")
 
-[node name="EndWest" type="CollisionShape3D" parent="Solid" unique_id=1077666885]
+[node name="EndWest" type="CollisionShape3D" parent="Solid" unique_id=1995023487]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.75, 1.25, -5)
 shape = SubResource("BoxShape3D_qtawn")
 
-[node name="EndEast" type="CollisionShape3D" parent="Solid" unique_id=1462379886]
+[node name="EndEast" type="CollisionShape3D" parent="Solid" unique_id=560506143]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.75, 1.25, -5)
 shape = SubResource("BoxShape3D_kdb1o")
 
-[node name="EndNorth" type="CollisionShape3D" parent="Solid" unique_id=294652870]
+[node name="EndNorth" type="CollisionShape3D" parent="Solid" unique_id=1878253834]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -13.25)
 shape = SubResource("BoxShape3D_0mwql")
 
-[node name="EndSouth" type="CollisionShape3D" parent="Solid" unique_id=433916842]
+[node name="EndSouth" type="CollisionShape3D" parent="Solid" unique_id=1122507508]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 3.45)
 shape = SubResource("BoxShape3D_qobvq")
 
-[node name="LeafL" type="CollisionShape3D" parent="Solid" unique_id=1851866004]
+[node name="LeafL" type="CollisionShape3D" parent="Solid" unique_id=1360543391]
 transform = Transform3D(0.087155804, 0, 0.9961947, 0, 1, 0, -0.9961947, 0, 0.087155804, -0.9149083, 0.6, -0.45824957)
 shape = SubResource("BoxShape3D_jvvaf")
 
-[node name="LeafR" type="CollisionShape3D" parent="Solid" unique_id=1485016562]
+[node name="LeafR" type="CollisionShape3D" parent="Solid" unique_id=1666403762]
 transform = Transform3D(0.98162717, 0, -0.190809, 0, 1, 0, 0.190809, 0, 0.98162717, 0.50345147, 0.6, -0.08777214)
 shape = SubResource("BoxShape3D_jux0o")
 
-[node name="StoneA1" type="CollisionShape3D" parent="Solid" unique_id=1384205707]
+[node name="StoneA1" type="CollisionShape3D" parent="Solid" unique_id=1404127676]
 transform = Transform3D(0.9986295, 0, 0.052335963, 0, 1, 0, -0.052335963, 0, 0.9986295, -6.093312, 0.407251, -2.5003505)
 shape = SubResource("BoxShape3D_xv1r4")
 
-[node name="StoneA2" type="CollisionShape3D" parent="Solid" unique_id=665102376]
+[node name="StoneA2" type="CollisionShape3D" parent="Solid" unique_id=1536355774]
 transform = Transform3D(0.99939084, 0, -0.03489949, 0, 1, 0, 0.03489949, 0, 0.99939084, -4.699665, 0.4089239, -2.7499883)
 shape = SubResource("BoxShape3D_mcxoe")
 
-[node name="StoneA3" type="CollisionShape3D" parent="Solid" unique_id=1489482790]
+[node name="StoneA3" type="CollisionShape3D" parent="Solid" unique_id=1826891955]
 transform = Transform3D(0.9998477, 0, 0.017452404, 0, 1, 0, -0.017452404, 0, 0.9998477, -3.2121143, 0.37860382, -2.4947183)
 shape = SubResource("BoxShape3D_cj7qf")
 
-[node name="StoneA5" type="CollisionShape3D" parent="Solid" unique_id=213752176]
+[node name="StoneA5" type="CollisionShape3D" parent="Solid" unique_id=811203014]
 transform = Transform3D(0.9986295, 0, -0.052335963, 0, 1, 0, 0.052335963, 0, 0.9986295, 1.8063103, 0.44771516, -2.585937)
 shape = SubResource("BoxShape3D_5e8nu")
 
-[node name="StoneA6" type="CollisionShape3D" parent="Solid" unique_id=1088208556]
+[node name="StoneA6" type="CollisionShape3D" parent="Solid" unique_id=1577678035]
 transform = Transform3D(0.9945219, 0, 0.10452845, 0, 1, 0, -0.10452845, 0, 0.9945219, 3.1084666, 0.5874745, -2.4008899)
 shape = SubResource("BoxShape3D_a73bq")
 
-[node name="StoneA7" type="CollisionShape3D" parent="Solid" unique_id=1658065044]
+[node name="StoneA7" type="CollisionShape3D" parent="Solid" unique_id=2059686801]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.51227, 0.48030013, -2.85)
 shape = SubResource("BoxShape3D_5qo1k")
 
-[node name="StoneA8" type="CollisionShape3D" parent="Solid" unique_id=951340787]
+[node name="StoneA8" type="CollisionShape3D" parent="Solid" unique_id=2123970239]
 transform = Transform3D(0.9975641, 0, -0.06975647, 0, 1, 0, 0.06975647, 0, 0.9975641, 6.3221087, 0.35846382, -2.5454504)
 shape = SubResource("BoxShape3D_i47h3")
 
-[node name="StoneB1" type="CollisionShape3D" parent="Solid" unique_id=106098760]
+[node name="StoneB1" type="CollisionShape3D" parent="Solid" unique_id=1639805224]
 transform = Transform3D(0.99939084, 0, 0.0348995, 0, 1, 0, -0.0348995, 0, 0.99939084, -6.594019, 0.425168, -4.9460287)
 shape = SubResource("BoxShape3D_d2j1q")
 
-[node name="StoneB2" type="CollisionShape3D" parent="Solid" unique_id=373668259]
+[node name="StoneB2" type="CollisionShape3D" parent="Solid" unique_id=2012840875]
 transform = Transform3D(0.9986295, 0, -0.052335978, 0, 1, 0, 0.052335978, 0, 0.9986295, -5.203377, 0.3332515, -5.150177)
 shape = SubResource("BoxShape3D_qhdph")
 
-[node name="StoneB4" type="CollisionShape3D" parent="Solid" unique_id=1621413039]
+[node name="StoneB4" type="CollisionShape3D" parent="Solid" unique_id=677398375]
 transform = Transform3D(0.99939084, 0, 0.034899488, 0, 1, 0, -0.034899488, 0, 0.99939084, -2.398747, 0.38087818, -5.050044)
 shape = SubResource("BoxShape3D_umja0")
 
-[node name="StoneB5" type="CollisionShape3D" parent="Solid" unique_id=751060286]
+[node name="StoneB5" type="CollisionShape3D" parent="Solid" unique_id=1312109866]
 transform = Transform3D(0.9986295, 0, 0.05233597, 0, 1, 0, -0.05233597, 0, 0.9986295, 1.6840281, 0.44410977, -5.099163)
 shape = SubResource("BoxShape3D_kytay")
 
-[node name="StoneB7" type="CollisionShape3D" parent="Solid" unique_id=1698621190]
+[node name="StoneB7" type="CollisionShape3D" parent="Solid" unique_id=1114458465]
 transform = Transform3D(0.9998477, 0, 0.017452402, 0, 1, 0, -0.017452402, 0, 0.9998477, 4.386963, 0.4413455, -5.1997724)
 shape = SubResource("BoxShape3D_sn3ad")
 
-[node name="StoneB8" type="CollisionShape3D" parent="Solid" unique_id=183418996]
+[node name="StoneB8" type="CollisionShape3D" parent="Solid" unique_id=837919963]
 transform = Transform3D(0.99939084, 0, -0.034899488, 0, 1, 0, 0.034899488, 0, 0.99939084, 6.0018115, 0.38880154, -4.8496327)
 shape = SubResource("BoxShape3D_hbwry")
 
-[node name="StoneC1" type="CollisionShape3D" parent="Solid" unique_id=1545741430]
+[node name="StoneC1" type="CollisionShape3D" parent="Solid" unique_id=752546199]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3040075, 0.5123491, -9.5)
 shape = SubResource("BoxShape3D_xu36q")
 
-[node name="StoneC2" type="CollisionShape3D" parent="Solid" unique_id=9175948]
+[node name="StoneC2" type="CollisionShape3D" parent="Solid" unique_id=1507143652]
 transform = Transform3D(0.9975641, 0, 0.06975645, 0, 1, 0, -0.06975645, 0, 0.9975641, -4.9022145, 0.3717395, -9.2498455)
 shape = SubResource("BoxShape3D_ornuf")
 
-[node name="StoneC3" type="CollisionShape3D" parent="Solid" unique_id=1501663846]
+[node name="StoneC3" type="CollisionShape3D" parent="Solid" unique_id=1380629022]
 transform = Transform3D(0.99939084, 0, -0.034899488, 0, 1, 0, 0.034899488, 0, 0.99939084, -3.272793, 0.4143759, -9.64532)
 shape = SubResource("BoxShape3D_wcrpa")
 
-[node name="StoneC5" type="CollisionShape3D" parent="Solid" unique_id=1900551762]
+[node name="StoneC5" type="CollisionShape3D" parent="Solid" unique_id=297683086]
 transform = Transform3D(0.99939084, 0, -0.0348995, 0, 1, 0, 0.0348995, 0, 0.99939084, 2.2892919, 0.45403972, -9.400373)
 shape = SubResource("BoxShape3D_547yv")
 
-[node name="StoneC6" type="CollisionShape3D" parent="Solid" unique_id=1474184113]
+[node name="StoneC6" type="CollisionShape3D" parent="Solid" unique_id=1865572051]
 transform = Transform3D(0.9986295, 0, 0.05233595, 0, 1, 0, -0.05233595, 0, 0.9986295, 3.8787518, 0.33245632, -9.693195)
 shape = SubResource("BoxShape3D_3vjqr")
 
-[node name="StoneC7" type="CollisionShape3D" parent="Solid" unique_id=1375006089]
+[node name="StoneC7" type="CollisionShape3D" parent="Solid" unique_id=373888531]
 transform = Transform3D(0.9961947, 0, -0.08715575, 0, 1, 0, 0.08715575, 0, 0.9961947, 5.386716, 0.47220817, -9.301163)
 shape = SubResource("BoxShape3D_yskgc")
 
-[node name="StoneC8" type="CollisionShape3D" parent="Solid" unique_id=1361060821]
+[node name="StoneC8" type="CollisionShape3D" parent="Solid" unique_id=1872576675]
 transform = Transform3D(0.9998477, 0, 0.017452404, 0, 1, 0, -0.017452404, 0, 0.9998477, 6.6966724, 0.37064826, -9.549942)
 shape = SubResource("BoxShape3D_l4h1x")
 
-[node name="StoneD1" type="CollisionShape3D" parent="Solid" unique_id=1193355524]
+[node name="StoneD1" type="CollisionShape3D" parent="Solid" unique_id=1846660557]
 transform = Transform3D(0.99939084, 0, 0.03489949, 0, 1, 0, -0.03489949, 0, 0.99939084, -5.592466, 0.34520566, -12.157909)
 shape = SubResource("BoxShape3D_pxp71")
 
-[node name="StoneD2" type="CollisionShape3D" parent="Solid" unique_id=747794001]
+[node name="StoneD2" type="CollisionShape3D" parent="Solid" unique_id=1168627712]
 transform = Transform3D(0.9986295, 0, -0.052335978, 0, 1, 0, 0.052335978, 0, 0.9986295, -4.012442, 0.44285935, -11.8006525)
 shape = SubResource("BoxShape3D_6n0xk")
 
-[node name="StoneD3" type="CollisionShape3D" parent="Solid" unique_id=1900588309]
+[node name="StoneD3" type="CollisionShape3D" parent="Solid" unique_id=724684994]
 transform = Transform3D(0.9998477, 0, 0.01745241, 0, 1, 0, -0.01745241, 0, 0.9998477, -2.2962563, 0.403679, -12.200066)
 shape = SubResource("BoxShape3D_k3v3n")
 
-[node name="StoneD4" type="CollisionShape3D" parent="Solid" unique_id=566365295]
+[node name="StoneD4" type="CollisionShape3D" parent="Solid" unique_id=533655335]
 transform = Transform3D(0.9961947, 0, 0.08715573, 0, 1, 0, -0.08715573, 0, 0.9961947, 2.6070814, 0.39528897, -11.9006195)
 shape = SubResource("BoxShape3D_nagxe")
 
-[node name="StoneD6" type="CollisionShape3D" parent="Solid" unique_id=1968492537]
+[node name="StoneD6" type="CollisionShape3D" parent="Solid" unique_id=1944833048]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.78861, 0.43167463, -11.85)
 shape = SubResource("BoxShape3D_qinym")
 
-[node name="StoneA4" type="CollisionShape3D" parent="Solid" unique_id=1682940064]
+[node name="StoneA4" type="CollisionShape3D" parent="Solid" unique_id=1502197317]
 transform = Transform3D(0.9975641, 0, 0.069756456, 0, 1, 0, -0.069756456, 0, 0.9975641, -1.9008017, 0.15238139, -2.699944)
 shape = SubResource("BoxShape3D_ltti3")
 
-[node name="StoneB3" type="CollisionShape3D" parent="Solid" unique_id=453843285]
+[node name="StoneB3" type="CollisionShape3D" parent="Solid" unique_id=621757930]
 transform = Transform3D(0.99254614, 0, -0.121869355, 0, 1, 0, 0.121869355, 0, 0.99254614, -3.8545907, 0.52179, -4.7944245)
 shape = SubResource("BoxShape3D_8rm71")
 
-[node name="StoneB6" type="CollisionShape3D" parent="Solid" unique_id=986717876]
+[node name="StoneB6" type="CollisionShape3D" parent="Solid" unique_id=1203697074]
 transform = Transform3D(0.9975641, 0, -0.06975646, 0, 1, 0, 0.06975646, 0, 0.9975641, 3.0016234, 0.16749558, -4.8998866)
 shape = SubResource("BoxShape3D_57v4c")
 
-[node name="StoneC4" type="CollisionShape3D" parent="Solid" unique_id=502407634]
+[node name="StoneC4" type="CollisionShape3D" parent="Solid" unique_id=187391701]
 transform = Transform3D(0.98768836, 0, 0.15643446, 0, 1, 0, -0.15643446, 0, 0.98768836, -2.0767708, 0.2579953, -9.315804)
 shape = SubResource("BoxShape3D_gkgjd")
 
-[node name="StoneD5" type="CollisionShape3D" parent="Solid" unique_id=1037944304]
+[node name="StoneD5" type="CollisionShape3D" parent="Solid" unique_id=1913839637]
 transform = Transform3D(0.9975641, 0, -0.06975646, 0, 1, 0, 0.06975646, 0, 0.9975641, 4.2492914, 0.45623496, -12.252435)
 shape = SubResource("BoxShape3D_wr6fn")
 

@@ -28,7 +28,8 @@ func _morning() -> GameHost:
 	return h
 
 
-## The big button every time, with the day it says.
+## The big button every time: until there is something to do again. It is pressed as the calendar presses it, without a day, because only then is it known that a job was
+## left, and the next way home leads past it. See EndDayCommand.rest().
 func _play(work: bool) -> PackedStringArray:
 	var h: GameHost = _morning()
 	var until: int = int(firm(h)["day"]) + 95
@@ -49,8 +50,7 @@ func _play(work: bool) -> PackedStringArray:
 			h._sim.firm.customers.note_worked("micke", int(firm(h)["day"]), true)
 		elif work and now == "tomas_moved":
 			h._sim.firm.customers.note_worked("tomas", int(firm(h)["day"]), true)
-		var said: Dictionary = firm(h)["rest"]
-		var reply: Dictionary = does(h, EndDayCommand.new(int(said["day"])))
+		var reply: Dictionary = does(h, EndDayCommand.new())
 		var new_things: Array = types(reply).filter(func(type: String) -> bool: return EndDayCommand.NEEDS_PLAYER.has(type))
 		nothing = nothing + 1 if new_things.is_empty() and step(h) == now else 0
 		check(nothing < 2, "day %d: %d evenings in a row with nothing new, at %s" % [firm(h)["day"], nothing, now])

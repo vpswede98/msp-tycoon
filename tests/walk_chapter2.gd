@@ -201,6 +201,7 @@ func _quit_and_load() -> void:
 		await wait(0.3)
 	else:
 		print("        this time the window is closed")
+		auto_accept_quit = true  # or the walk would end with it
 		game.notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)
 	await stop_game()
 	check("the save is on the disk", FileAccess.file_exists(SAVE))

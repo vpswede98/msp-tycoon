@@ -1,0 +1,186 @@
+{
+	"letters": {
+		"homes": {
+			"from": "Inger Stavling, Sippbacken",
+			"how": "A typed letter, one page",
+			"lines": [
+				"Dear {firm},",
+				"I am the manager of three care homes: Sippbacken, Kråkvilan and Lindvreten. In the week before Christmas a firm put in fibre in all three. In each house there is now a small box on the wall with nothing plugged into it. They said that the rest was not their job.",
+				"I need somebody who does the rest, and who can come at ten in the morning when something has stopped. In the evening there are two of us for the whole house, and nobody has time to show you round.",
+				"I can wait three weeks. Please call me, and do not send a brochure.",
+				"Inger Stavling"
+			]
+		},
+		"shop": {
+			"from": "Sixten Lagerlund, Barometerboden",
+			"how": "A letter by hand, on the back of an order form",
+			"lines": [
+				"To {firm}.",
+				"I sell clocks and barometers by post. For some years people have ordered them on two web pages, and both of them live in a computer under my packing table. On the 19th of December it stopped. I noticed it on the 22nd, because it had been so quiet. A firm in Stockholm is paid to keep an eye on it, and I had to call them.",
+				"I want somebody to look after the pages and the list of what is on my shelves, and to notice the same day if they stop. That somebody also has to be able to come here at ten on a weekday, when we pack.",
+				"If it is done in a month from now, that is soon enough. People who buy barometers are seldom in a hurry.",
+				"Yours sincerely, Sixten Lagerlund"
+			]
+		}
+	},
+	"calls": {
+		"homes": {
+			"hello": {"say": "", "answer": "Inger Stavling. So the letter got there. I'm in the middle of a staff list, so ask."},
+			"what": {"say": "What is it that you need?", "answer": "That the computers in three houses work, and that somebody comes when they don't. There are four things I won't do without. You'll get them on paper when you come here."},
+			"who_else": {"say": "Have you asked anybody else?", "answer": "One more. Rågbacka Data. They've already been here, and they took their shoes off in the hall."},
+			"wait": {"say": "I'd like to come and look, and give you a price.", "answer": "Then come to Sippbacken on {visit_date}, at {at}. I've got eleven minutes for you, and after that you can look around on your own. I want the price in a shut envelope, from you and from Rågbacka Data, the other ones I've asked. I open them on {open_date}, and then I call."},
+			"no": {"say": "No, we can't take on three houses.", "answer": "Then I know that. Thank you for calling."},
+			"evening": {"say": "", "answer": "Inger Stavling. I promised to call about the three homes, so I'm calling."},
+			"won": {"say": "", "answer": "You get it. Both of you have promised all four things, and you're {differs} kronor cheaper in a year. I'd like you to begin on {start_date}, at ten."},
+			"won_same": {"say": "", "answer": "You get it. Both of you have promised all four things, and in a year you cost exactly the same. I wrote to you first, so that decides it. I'd like you to begin on {start_date}, at ten."},
+			"won_seen": {"say": "", "answer": "You get it. The others are {differs} kronor cheaper in a year, but you had written {seen}, and I should have asked for that myself. I'd like you to begin on {start_date}, at ten."},
+			"lost_dear": {"say": "", "answer": "Rågbacka Data gets it. Both of you have promised all four things, and they're {differs} kronor cheaper in a year. Thank you for coming here to look."},
+			"lost_dear_seen": {"say": "", "answer": "Rågbacka Data gets it. You had written {seen}, and I'd have paid a bit more for that, but not {differs} kronor more in a year."},
+			"lost_missing": {"say": "", "answer": "Rågbacka Data gets it. I asked for four things, and there was nothing on your paper about {missing}."},
+			"none": {"say": "", "answer": "Rågbacka Data gets it. It was easy to choose, since I only got one envelope. I'd have liked to open two."},
+			"absent": {"say": "", "answer": "Rågbacka Data gets it. On Monday I stood in the hall for eleven minutes, and nobody came."}
+		},
+		"shop": {
+			"hello": {"say": "", "answer": "Barometerboden, Lagerlund. Wait a moment, the clocks are striking. They don't all agree about when."},
+			"what": {"say": "What would you like us to do?", "answer": "The two web pages, and the list of what's on the shelves. They should stand on a computer at yours, where somebody sees if it stops. The table I can look after myself."},
+			"today": {"say": "What does it cost you today?", "answer": "{shop_today} kronor a month, to a firm in Stockholm that looks after the computer from there. When it stopped in December I called them, and they thanked me for letting them know."},
+			"wait": {"say": "I'd like to do it. Can you wait a little for an answer?", "answer": "A little, as I wrote. I've done the sums already: I'd pay {shop_once} kronor for moving it, and then {shop_month} a month. I'll call you when I want to know."},
+			"no": {"say": "No, we can't take on a web shop.", "answer": "No. Well, that was quick. In Stockholm it takes them a week to say that."},
+			"evening": {"say": "", "answer": "Lagerlund, at Barometerboden. You've had my letter for a while, so now I'd like to know. It's still {shop_once} kronor for moving it and {shop_month} a month. Can you do it?"},
+			"evening_won": {"say": "", "answer": "Lagerlund, at Barometerboden. You've had my letter for a while, so now I'd like to know. It's still {shop_once} kronor for moving it and {shop_month} a month. Can you do it, or have you got your hands full?"},
+			"first": {"say": "Yes. We can begin on {start_date}.", "answer": "{start_date}. Then I'll clear the table before that. There's coffee, but not until the parcels have gone."},
+			"april": {"say": "Yes, but you'll have to wait a while.", "answer": "How long is a while? No, you don't have to say. I'd hoped for something earlier, but I can wait. I'll write to you again, and then I'd like to have a date."},
+			"no_now": {"say": "No. We can't do it.", "answer": "Then I'll ask somebody else. I'd have been glad to know that when I wrote to you, but now I know."}
+		},
+		"zeb": {
+			"tell": {"say": "I might hang a note in our window. We need somebody at ten in the morning, and you're at school then.", "answer": "ok. but do i keep my customers? good. then i dont mind. i cant be in maths and at a customers at the same time, ive tried"},
+			"tell_late": {"say": "There's a note in our window now. It's for somebody who can come at ten, when you're at school.", "answer": "and i still have my job? and my customers? good. you could have said it before you hung it up"}
+		},
+		"agneta": {
+			"month": {"say": "{who} works here now, and can come to the school at ten when something is wrong.", "answer": "In the middle of a lesson, when it happens? Then you'll get {school_month} kronor a month from me instead of {school_each}. I'll tell the teachers that they don't have to wait for the evening any more."}
+		}
+	},
+	"note": {
+		"text": "Wanted: somebody who can help our customers with computers and networks, about ten hours a week, in the daytime. Come in on {chairs_date} after four o'clock and talk to us.",
+		"cost": "Ten hours a week cost {pay} kr a month, with taxes and fees. Other customers would buy some of the hours, for about {sold} kr the first month and more after that.",
+		"school": "Jocke thinks that the school would pay {month} kr a month instead of {each}, if somebody could come there at ten.",
+		"hang": "Hang it in the window",
+		"skip": "I'll do it myself",
+		"take_down": "Take the note down. I'll do it myself",
+		"none_of_them": "None of them. The note stays up",
+		"myself": "You can go at ten yourself. It costs nothing, but you can't be at another customer's at the same time."
+	},
+	"people": {
+		"malin": {
+			"how": "A mail, sent at 01:12",
+			"letter": [
+				"hi, malin here. i saw the note from the bus and got off. i fix all my friends' computers and i've built three of my own",
+				"i did a course in networks at upper secondary school and i learn fast. i'm at gittan's in the evenings if you want to talk"
+			],
+			"questions": {
+				"old": {"say": "Say that a customer is a care home. How are you with people who are ninety?", "answer": "my gran's 91 and she has a newer phone than me. we set it up together, it took a whole sunday"},
+				"other": {"say": "You're at a customer's, and you see something else that's wrong. What do you do?", "answer": "i fix that too. you don't have to pay extra for it"},
+				"told": {"say": "How do I find out what you've changed?", "answer": "you ask me? i remember most of it"},
+				"ten": {"say": "Our customers want somebody at ten in the morning. Can you be there?", "answer": "ten is fine. ten-ish"}
+			},
+			"yes": "really? ok. wow. do i get a key, or do i knock"
+		},
+		"kent_ove": {
+			"how": "A typed letter, two pages. This is how it begins",
+			"letter": [
+				"I worked with telephone lines for 29 years, until they closed the office in Gävle in October 2007. I have pulled cable in most of the cellars around here, and I remember where nearly all of it goes.",
+				"I have one computer. It is my daughter's old one. I will come in and introduce myself, since you ask for that."
+			],
+			"questions": {
+				"old": {"say": "Do you know Sippbacken, Kråkvilan and Lindvreten, the care homes?", "answer": "I've been in all three. The cables were pulled by somebody who was in a hurry, and in 1991 at Lindvreten that was me."},
+				"settings": {"say": "Have you changed the settings in a router?", "answer": "No. But I can read, and I can type what it says on a paper. If the paper doesn't say, I call you. I guessed once, in 1983, and Storvik had no telephones for a day."},
+				"table": {"say": "Say that a customer has the whole shop in a computer under a table. What would you do there?", "answer": "Lift it up from the floor, because of the dust. After that somebody has to tell me what to type."},
+				"done": {"say": "How do you know that you're finished?", "answer": "When everything on the paper is done. Then I try the one that's furthest away, and if that one works I pack up."}
+			},
+			"yes": "Thank you. Then I'll tell my wife that I'm out of the house in the daytime again."
+		},
+		"dragan": {
+			"how": "A letter by hand, on squared paper",
+			"letter": [
+				"I drive a taxi in the evenings and at night. In Novi Sad I worked with the network at a hospital for six years. My papers from there are not valid here, but I still know what I know.",
+				"I can work in the daytime, but on Tuesdays and Thursdays I must be finished at two o'clock, because I fetch my son. I will come so that you can see who I am."
+			],
+			"questions": {
+				"old": {"say": "Say that a customer is a care home. What would you do first there?", "answer": "Ask the one who worked last night. At the hospital it was always the night nurses who knew what did not work."},
+				"table": {"say": "Say that a customer sells clocks on two web pages, and has a list of what's on the shelves. What matters most there?", "answer": "The list. If the pages are gone, people come back tomorrow. If the list is wrong, the same clock is sold two times."},
+				"call": {"say": "Is there anything I should do before you go to a customer?", "answer": "Yes. Call them, say my name, and say that I come from you. Some people decide what I am before I have put down my bag."},
+				"two": {"say": "What happens if you're not finished at two?", "answer": "Then I go anyway, and I come back the next day. He is seven. He stands at the gate and counts the cars."}
+			},
+			"yes": "Thank you. I will put your number first in my telephone. Second. The school is first."
+		},
+		"marita": {
+			"how": "A letter on paper with the name of a haulage firm crossed out",
+			"letter": [
+				"I ran the office at a haulage firm for eleven years, until the owner sold the lorries. The computers were nobody's job, so they were mine.",
+				"I have never been on a course. I had nine drivers who wanted their lists at six in the morning, and they got them. I saw that the note was still up, so I am coming in."
+			],
+			"questions": {
+				"old": {"say": "What do you know about care homes?", "answer": "My mother-in-law lived at Kråkvilan. The telephone was answered by whoever walked past it. I'd find out who that is, and be nice to them."},
+				"parcels": {"say": "Say that a customer sends clocks by post. Do you know anything about that?", "answer": "I know what a driver says when something is broken. I had nine of them, and it was never their fault."},
+				"settings": {"say": "Have you changed the settings in a router?", "answer": "I've had the page open, with a man on the phone who told me where to click. Tell me what to write there, and I'll write it."},
+				"done": {"say": "How do you know that you're finished?", "answer": "When nobody is standing in my doorway any more."}
+			},
+			"yes": "Good. Then I can throw away the rest of this paper with their name on it."
+		}
+	},
+	"desk": {
+		"for": {
+			"somebody": "Whoever the note brings has to have somewhere to sit.",
+			"hired": "{who} has to have somewhere to sit.",
+			"has": "{who} has to have somewhere to sit, and not only when you're out.",
+			"nobody": "You do two people's work now, and there's one desk with papers all over it. You need another."
+		},
+		"there": {"mirrors": "where the mirrors hung", "window": "under the window"},
+		"now": {
+			"top": "The table top leans against the wall on the left. Lay it on the floor {there}. It's put together upside down.",
+			"side": "Carry the two pairs of legs to the table top. Each of them goes in between two strips.",
+			"bar": "The bar goes between the two pairs of legs.",
+			"turn": "It holds together now. Click the table to turn it over.",
+			"things": "The computer, the screen and the chair go to the table. Take them in any order."
+		}
+	},
+	"calendar": {
+		"letters": "two letters",
+		"again": "the two letters, and who can go out at ten",
+		"chairs": "those who have read the note in the window",
+		"one_more": "one more who has read the note",
+		"chairs_again": "somebody who wants to know about the job",
+		"visit": "Sippbacken, at {at}",
+		"shop": "Barometerboden wants an answer",
+		"open": "Inger Stavling chooses who gets the three homes",
+		"pad": "the price for the three homes"
+	},
+	"mails": {
+		"manager_wrote": {
+			"time": "08:40",
+			"from": "Inger Stavling",
+			"subject": "Who gets the three homes",
+			"lines": ["I have chosen who gets the three homes. I called you this morning, but nobody answered, so you get it in writing."],
+			"ends": ["Inger Stavling, Sippbacken"]
+		},
+		"manager_card": {
+			"time": "16:20",
+			"from": "Inger Stavling",
+			"subject": "My answer about the three homes",
+			"lines": ["I have called you three days in a row, so now I am writing instead."],
+			"ends": ["Inger Stavling, Sippbacken"]
+		}
+	},
+	"card": {
+		"way_to_office": "Click the garage door, then our office on the map. ",
+		"together": {"homes": "Inger Stavling at Sippbacken", "shop": "Sixten Lagerlund at Barometerboden"},
+		"in_the_day": "Somebody has to be able to go out at ten in the morning. I'm at work then, and Zeb is at school.",
+		"in_the_day_alone": "Somebody has to be able to go out at ten in the morning, and I'm at work then.",
+		"three": "Malin, Kent-Ove and Dragan have read the note, and all three have come. They're waiting at Gittan's.",
+		"one": "Marita has come. She read the note later than the others, and she's waiting at Gittan's.",
+		"with": "{who} is coming with you, and can hold the other end of the tape measure.",
+		"alone": "You're on your own, so hook the tape measure on to something at the other end.",
+		"home_with": "{who} is coming with you.", "home_alone": "You're on your own today. If a cable needs somebody at the other end, ask in the house.",
+		"home_boxes": "The boxes and the drill are in the car.", "home_rest": "What you need for the rest is in the car."
+	}
+}

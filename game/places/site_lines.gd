@@ -36,6 +36,8 @@ static func step(state: Dictionary, isp: Dictionary, step_id: String, key: Strin
 	# He tells that Tomas has rung before anything else, whoever comes next.
 	if is_said and step_id != "errand_done_tomas" and GuideErrands.STEPS.has(step_id) and str(state["place"]["at"]) == NetworkSim.GARAGE and Errands.is_tomas_just_done(state):
 		found = str(Errands.file()["tomas_rang"]) + " " + str(found)
+	if is_said and (GuideErrands.STEPS.has(step_id) or step_id == "bill_decide") and str(state["place"]["at"]) == NetworkSim.GARAGE and Errands.is_per_just_done(state):
+		found = str(Errands.file()["per_rang"]) + " " + str(found)
 	return _by_the_door_here(state, fill(str(found), values(state, isp, step_id)))
 
 
@@ -63,6 +65,12 @@ static func _others(state: Dictionary, step_id: String) -> Array[String]:
 		out.append("unread_")
 	if step_id == "visit_invoice" and not (state["firm"]["clinic"]["said"] as Array).has(SiteTalk.TOLD_TWO_HOURS):
 		out.append("per_hour_")
+	if ThirdMonth.STEPS.has(step_id):
+		out.append_array(ThirdMonth.versions(state, step_id))
+	if step_id == "wait_salary":
+		var spring: String = GuideSpring.while_it_waits(state)
+		if spring != "":
+			out.append(spring)
 	if step_id in ["see_window", "go_office"] and GuideSites.has_been_at_office_today(state):
 		out.append("been_")
 	if step_id == "stage_end" and SiteTalk.is_micke_woken(state):
@@ -103,6 +111,10 @@ static func _others(state: Dictionary, step_id: String) -> Array[String]:
 		out.append("drive_")
 	if step_id == "errand_tomas" and not GuideErrands.rule_in_the_way(state).is_empty():
 		out.append(str(GuideErrands.rule_in_the_way(state)["do"]) + "_")
+	if step_id == "errand_ingegerd" and PerDoor.is_open_to_all(state):
+		out.append("open_")
+	elif step_id == "errand_ingegerd" and not PerDoor.in_the_way(state).is_empty():
+		out.append(str(PerDoor.in_the_way(state)["do"]) + "_")
 	var left: String = GuideSites.office_left(state)
 	if left != "":
 		out.append(left + "_")
@@ -266,6 +278,13 @@ static func note(state: Dictionary, isp: Dictionary, step_id: String) -> PackedS
 		return PackedStringArray()
 	if step_id == "errand_tomas" and int(GuideErrands.rule_in_the_way(state).get("good", 0)) > 0:
 		return PackedStringArray()  # his rule is there, so nothing has to be typed in
+	if step_id == "errand_ingegerd" and PerDoor.is_open_to_all(state):
+		return PackedStringArray()  # a rule has to be made narrower, or go
+	var per_stands: String = str(PerDoor.in_the_way(state).get("do", "")) if step_id == "errand_ingegerd" else ""
+	if per_stands == "hidden":
+		return PackedStringArray()  # his rule only has to be moved
+	if per_stands == "port":
+		step_id = "errand_ingegerd_port"
 	if step_id == "office_server_stopped" and not OfficeWay.is_about_rule(state["firm"]["office"]["way"]):
 		return PackedStringArray()  # nothing has to be typed in for a cable
 	var place: String = str({"office_server_here": "office_server", "office_server_there": "office_server_try"}.get(step_id, step_id))

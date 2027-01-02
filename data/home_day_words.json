@@ -1,0 +1,202 @@
+{
+	"calendar": {
+		"first": "the first day at Sippbacken, at ten in the morning",
+		"again": "Sippbacken, at ten in the morning"
+	},
+	"book": "Inger Stavling, the work in the three homes",
+	"who": {"polisher": "The man with the floor polisher", "alarm_centre": "The alarm centre", "driver": "The man from the alarm centre", "nephew": "Elsa's nephew"},
+	"works": {
+		"box": {"name": "Put up the router", "hows": {"shelf": "On the shelf in the lift room, beside the fibre box", "office": "In the office"}},
+		"through": {"name": "Pull a cable between the lift room and the office", "hows": {
+			"pipe": "Through the old pipe. You pull in the office", "pipe_lift": "Through the old pipe. You feed the cable in from the lift room", "floor": "Along the floor, out through one door and in through the next", "drill": "Drill through the wall"}},
+		"air": {"name": "Put up the box for the wireless", "hows": {
+			"radio": "On the radio in the day room, with a cable from the lift room", "radio_socket": "On the radio in the day room, with a cable to a socket in the wall there", "ceiling": "In the ceiling in the corridor", "high": "High up on the wall in the corridor",
+			"low": "Low down on the wall in the corridor"}},
+		"switch": {"name": "Put up the new switch", "hows": {"beside": "Under the desk, beside the old one", "over": "Under the desk, in place of the old one", "shelf": "On the shelf in the lift room"}},
+		"alarm": {"name": "Put up a cable to the alarm box", "hows": {"line": "Along the wall in the lift room"}},
+		"lift": {"name": "Put up a cable to the lift's box", "hows": {"line": "Along the wall in the lift room"}},
+		"fetch": {"name": "Drive for a longer cable", "hows": {"cable": "There and back"}},
+		"coffee": {"name": "Sit down in the day room", "hows": {"sit": "Coffee, and bread from the oven"}},
+		"wait": {"name": "Wait", "hows": {"sit": "Sit on a chair in the hall for half an hour"}}
+	},
+	"own": {"tidy": "Take down the ladder", "air": "Put up the box for the wireless", "fetch": "Drive for a longer cable", "plugs": "Move the cables from the old switch to the new one", "numbers": "Read the numbers on the boxes", "phone": "Sit down with the visitor's phone and say what it says"},
+	"rooms": {"lift": "in the lift room", "office": "in the office", "day": "in the day room", "kitchen": "in the kitchen", "hall": "in the hall", "corridor": "in the corridor"},
+	"asked_head": "What has to work when you go home",
+	"asked": {
+		"net": "The computers in the office and the day room can get onto the internet, and so can the one with the medicine list.",
+		"medicine": "The medicine list can be opened from the office.",
+		"print": "The office can print.",
+		"phone": "Those who visit can get onto the internet with their telephones.",
+		"apart": "Those who visit can't get into anything of ours.",
+		"alarm": "The alarm centre gets through to the alarm box over the new network.",
+		"nobody": "Nobody else gets in from outside.",
+		"lift": "The lift firm can read their box from where they are, and gets into nothing else.",
+		"password": "The password under the keyboard is changed."
+	},
+	"letter": {"from": "Gästrike Stadsnät", "text": "The fibre at Sippbacken is on. Your router needs these numbers on its internet side.", "address": "Address", "mask": "Mask", "gateway": "Gateway"},
+	"arrive": {
+		"first": [{"who": "manager", "text": "Good morning. I've told everybody that you're coming. The boxes can stand in the hall, and the office is yours when I'm not on the telephone."},
+			{"who": "manager", "text": "Here's a paper with what has to work when you go home, and the letter from the fibre firm with the numbers for the router. How you do it is up to you. Supper is at five, and then I want the ladder out of the house."}],
+		"second": [{"who": "manager", "text": "Good morning again. Everything is where you left it, and nobody has touched it."}],
+		"malin": {"second": "ok, same house. i know which door is which now"},
+		"kent_ove": {"first": "I'll take the ladder and the cables. The pages with numbers on them are yours.", "second": "Then let's do what's left."},
+		"dragan": {"first": "I will begin by saying good morning to everybody. Then nobody has to wonder who I am.", "second": "Everybody here knows me now. That makes it easier.", "son": "Everybody here knows me now. That makes it easier. But at two I have to go. My son stands at the gate and counts the cars."},
+		"marita": {"first": "I've put the boxes in the order you'll need them.", "no_cable": "I've put the boxes in the order you'll need them. But there's no long cable among them. Nobody measured, so somebody has to drive for one.",
+			"second": "I've packed what we need for the rest. It's at the top."},
+		"electrician": {"pipe": "There's a pipe through the wall between the lift room and the office, up by the ceiling. I should have said so the last time. The old telephone cable in it goes nowhere, so tape the new one to that and pull.",
+			"second": "I've been up since six. If anything has two ends today, I'll take the other one."}
+	},
+	"asks_you": {
+		"alarm": "that box in the lift room has a note in red. who do we tell before we touch it? inger says the alarm centre, or they send a car",
+		"floor": "there's a sign in the corridor. nobody can be there between twelve and two, they polish the floor. did you know that",
+		"medicine": "what happens with the medicine list while we move the cables? i asked inger. she opens it in the office at twelve and at four",
+		"paper": "when we've done this one, how does whoever does the next house know what we did? i'm not going to remember all of it"
+	},
+	"house": {
+		"talked": {"who": "dragan", "text": "I have talked to everybody now. Inger Stavling opens the medicine list in the office at twelve and at four, and it has to be there then. And Gunborg Hed sleeps after lunch, so I will be quiet outside her door."},
+		"list_ok": {"who": "", "text": "Inger Stavling opens the medicine list in the office, reads it and goes out again."},
+		"list_gone": {"who": "manager", "text": "I can't open the medicine list. It's {time}, and that's when they get their medicine. I'll write the list by hand, so I'll be busy for half an hour."},
+		"list_promised": {"who": "manager", "text": "You had written on your paper that it would never be off."},
+		"floor_begins": {"who": "", "text": "The man with the floor polisher begins in the corridor. Nobody can have a ladder there before {until}."},
+		"floor_break": {"who": "polisher", "text": "It's twelve, and now the floor in here gets polished. I can wait while you take the ladder down. After two it's yours again."},
+		"floor_waits": {"who": "marita", "text": "I told the man with the floor polisher that we need the corridor for {time} more. He's having a bun in the kitchen until then."},
+		"floor_dry": {"who": "", "text": "The floor in the corridor is dry again."},
+		"bread": {"who": "", "text": "The bread is out of the oven. There's coffee in the day room for anybody who wants to sit down."},
+		"walker": [{"who": "aunt", "text": "Something is lying on the floor here, and I've got wheels."},
+			{"who": "electrician", "text": "Stand still, Elsa. I've got my foot under the cable. There. Now it's out of the way."},
+			{"who": "manager", "text": "A cable can't lie across two doorways in this house. Take it away, and find another way for it."}],
+		"cart": {"who": "", "text": "The linen cart has gone past in the corridor, and it took the box for the wireless with it. The box still works, but it can't hang there."},
+		"son": {"who": "dragan", "text": "It is two o'clock, so I am going to fetch my son. He has counted all the cars by now."},
+		"supper": {"who": "manager", "text": "It's five, and they're eating now. What you haven't begun has to wait."}
+	},
+	"work_says": {
+		"no_cable": {"who": "", "text": "None of the cables in the boxes is long enough. Nobody measured the last time, so nobody brought a long one. Somebody has to drive for it, and that takes an hour."},
+		"stop_drill": {"who": "electrician", "text": "Stop. You don't drill in that one. It's concrete, and there's a pipe through it already, up by the ceiling. The old telephone cable in it goes nowhere, so tape the new one to that and pull."},
+		"offers": {"who": "electrician", "text": "I put that pipe there myself in 1971. I can sit in the lift room and feed a cable as well as anybody."},
+		"pipe_done": {"who": "electrician", "text": "They wanted a thinner pipe in 1971. I said that somebody would be glad of the room one day."},
+		"drilled": {"who": "electrician", "text": "Well, now there are two holes in that wall. The other one was free."},
+		"sockets": {"who": "", "text": "Nobody knew where the sockets in the walls end, so all eight had to be tried, one after the other. It took an hour more. It says where they go on the strip under the desk."},
+		"air": {"who": "", "text": "Nobody had thought of a place for the box, so it was carried around until the phone found it everywhere. It took an hour more."},
+		"visitors": {"who": "", "text": "Nobody had known that the visitors need the internet, so the box for the wireless wasn't ready when it came here. That was done on the floor in the hall, and it took an hour more."},
+		"car": {"who": "driver", "text": "Somebody touched the alarm here, and nobody had called us. So now I have to look in on all nine of them before I can go."},
+		"joined": {"who": "electrician", "text": "I'll join that cable again while he looks in on people. I've done worse ones in the dark."},
+		"joined_alone": {"who": "electrician", "text": "That was the alarm's own cable. Give me the ends, and I'll join them again. I've done worse ones in the dark."},
+		"fetched": {"who": "", "text": "A hundred metres of cable on a reel. Now it's long enough for all of it."},
+		"over": {"who": "", "text": "Every cable from the old switch sits in the same number on the new one."}
+	},
+	"coffee": [
+		{"who": "aunt", "text": "The family with the dog sent me a card at Christmas. They wrote that he still lies down in the hall where my chair used to be."},
+		{"who": "electrician", "text": "Nils drove timber with a horse called Direktören. When he fell asleep on the load, the horse took him home and stopped at the stable door. He says that nothing he has driven since has been as good."}
+	],
+	"pull": {
+		"malin": {"lines": ["stop. it's caught", "back a little", "now"], "off": "the tape came off. wait, i'll put it on again. pull slower this time"},
+		"kent_ove": {"lines": ["Stop. It's caught.", "Back a little.", "Now."], "off": "That was the tape. I'll put it on again. Slowly, and it comes by itself."},
+		"dragan": {"lines": ["Stop. It is caught.", "Back a little.", "Now."], "off": "The tape has come off. I will put it on again. Pull slower, please."},
+		"marita": {"lines": ["Stop. It's caught.", "Back a little.", "Now."], "off": "You pulled the tape off. I'll put it on again. Take it slower."},
+		"electrician": {"lines": ["Stop. It's caught.", "Back a little.", "Now."], "off": "Now you pulled the tape off. I'll put it on again. Slower. I'm not going anywhere."}
+	},
+	"ours": {
+		"malin": {"yes": "ok, i'll do that", "air": "the box for the wireless is up now, {where}", "fetch": "i'm back with the cable. a hundred metres, they only had one size", "plugs": "i moved {things} to the new switch. they're in {ports}",
+			"broken": "a man with a floor polisher needs the corridor. i'm taking the ladder down, so the box isn't up. it'll be a while", "phone_ok": "the phone's on the internet", "phone_off": "the phone is on the wireless, but no pages open", "phone_none": "the phone can't find any wireless here",
+			"phone_in": "it gets to the {thing} too, and it shouldn't"},
+		"kent_ove": {"yes": "I'll see to that.", "air": "The box for the wireless is up, {where}.", "fetch": "Here's the cable, a hundred metres. It's good quality.", "plugs": "I've moved {things} to the new switch. They're in {ports}.",
+			"broken": "They're going to polish the floor in the corridor now. I'm taking the ladder down, and then I'll have to begin again."},
+		"dragan": {"yes": "I will do that.", "air": "The box for the wireless is up, {where}.", "fetch": "I am back. Here is the cable, a hundred metres.", "plugs": "I have moved {things} to the new switch. They are in {ports}.",
+			"broken": "The man must polish the floor in the corridor now. I am taking down the ladder. The box is not up yet.", "phone_ok": "The phone is on the internet.", "phone_off": "The phone is on the wireless, but it opens no pages.", "phone_none": "The phone finds no wireless here.",
+			"phone_in": "The phone can also reach the {thing}. That is not good."},
+		"marita": {"yes": "Fine, I'll do that.", "air": "The box for the wireless is up, {where}.", "fetch": "Here's your cable, a hundred metres. I kept the receipt.", "plugs": "I've moved {things} to the new switch. They're in {ports}.",
+			"broken": "They're polishing the floor in the corridor now. The ladder is coming down, and the box isn't up yet.", "phone_ok": "The phone's on the internet.", "phone_off": "The phone is on the wireless, but no pages open.", "phone_none": "The phone can't find any wireless.",
+			"phone_in": "And it gets to the {thing}. I don't think it should."}
+	},
+	"numbers": "On the {thing} it says {ip}.",
+	"where": {"radio": "on the radio in the day room", "radio_socket": "on the radio in the day room", "ceiling": "in the ceiling in the corridor", "high": "high up on the wall in the corridor", "low": "low down on the wall in the corridor"},
+	"things": {"office": "office computer", "day": "computer in the day room", "medicine": "computer with the medicine list", "print": "printer", "alarm": "alarm box", "lift": "box for the lift", "old": "old switch", "panel": "socket in the wall", "run": "cable to the lift room", "box": "router", "air": "box for the wireless", "fibre": "fibre box"},
+	"call_alarm": {"you": "We're going to work with the alarm at Sippbacken today.", "who": "alarm_centre", "text": "Good that you call before and not after. Then we won't send anybody to Sippbacken today. Pull a cord when you're finished, so that we both know that it works."},
+	"cut": {"ask": "This one has a note in red: The alarm. Don't unplug. Do you want to cut it?", "yes": "Cut it", "no": "Let it go"},
+	"cord": {
+		"ok": [{"who": "alarm_centre", "text": "Sippbacken, room E2, is everybody all right?"}, {"who": "electrician", "text": "Yes, thank you. I'm only pulling a cord. It came over the new cable, didn't it? It sounded as if you were standing in here."}],
+		"line": [{"who": "alarm_centre", "text": "Sippbacken, room E2, is everybody all right?"}, {"who": "electrician", "text": "We're fine. But that came on the old telephone line, I could hear it crackle. The box doesn't get out over your new cable yet."}]
+	},
+	"password": [{"who": "manager", "text": "There. I'm not telling you what it is. It isn't going under the keyboard, and it isn't going under the flowerpot either, because I saw where you looked."}],
+	"show": {
+		"ok": [{"who": "nephew", "text": "It works here. I only went over to the window because I always do."}, {"who": "manager", "text": "Then you can do the other two in the same way."}],
+		"not_yet": {"who": "manager", "text": "Come and find me when you've looked at it."},
+		"lift_too": {"who": "manager", "text": "The man from the lift firm called. He can read the box in the lift room from home now. I hadn't asked for that, but he was very pleased."},
+		"password_too": {"who": "manager", "text": "And the note under the keyboard is gone. That wasn't on my paper, but I noticed."},
+		"list_once": {"who": "manager", "text": "And I wrote the medicine list by hand today. I'd like to be told beforehand the next time."},
+		"list_more": {"who": "manager", "text": "And I've written the medicine list by hand {times} times. I'd like to be told beforehand the next time."},
+		"floor_promised": {"who": "manager", "text": "You had also written that you'd stay out of the corridor while the floor was polished. He told me about the ladder."}
+	},
+	"faults": {
+		"net_office": {"who": "manager", "text": "I can't get onto the internet from the office."},
+		"net_day": {"who": "manager", "text": "The computer in the day room can't get onto the internet. Two of them have been to tell me about it already."},
+		"net_medicine": {"who": "manager", "text": "The computer with the medicine list can't get onto the internet. The orders go to the pharmacy from that one."},
+		"medicine": {"who": "manager", "text": "I can't open the medicine list from the office."},
+		"print": {"who": "manager", "text": "I printed a page from the office, and nothing came out of the printer."},
+		"phone": {"who": "nephew", "text": "No, I don't get any internet. I've tried by the window too."},
+		"apart": {"who": "nephew", "text": "I can reach the {thing} from my phone. Should I be able to do that?"},
+		"alarm_none": {"who": "manager", "text": "The alarm still has nothing but the old telephone line. That was one of my four things."},
+		"alarm": {"who": "manager", "text": "I called the alarm centre. They can't get through to our box over the new network, only on the old telephone line."},
+		"nobody": {"who": "manager", "text": "I asked my brother to try to get in from his kitchen, and he got to the {thing}. Nobody from outside should."},
+		"nobody_alarm": {"who": "manager", "text": "The alarm centre gets to the {thing} too. They should only get to the alarm box."},
+		"nobody_lift": {"who": "manager", "text": "The lift firm gets to the {thing} too. They should only get to their own box."},
+		"lift": {"who": "manager", "text": "The lift firm called. They can't read their box from where they are, and you had written that they would."},
+		"password": {"who": "manager", "text": "The note is still under the keyboard, with the old password on it. You had written that it would be gone."},
+		"floor": {"who": "manager", "text": "There's a cable across two doorways. Everybody who comes to the coffee has wheels on something. It has to go another way."},
+		"low": {"who": "manager", "text": "The box for the wireless is hanging where the linen cart goes past. It has to hang somewhere else."}
+	},
+	"leave": {
+		"tomorrow": {"who": "manager", "text": "Then we'll see each other again on {date}, at ten. The old things still work, so nobody has to go without anything until then."},
+		"jocke": {"who": "manager", "text": "Jocke has called. He's taking {date} off and coming here to do the rest."}
+	},
+	"pad": {
+		"price": "Price: {all} hours for three houses, {each} for each. Took: {took}.",
+		"no_price": "Price: no hours written. Took: {took}.",
+		"more": "The price had {hours} more in it for this house than it took.",
+		"half": "half an hour", "one": "1 hour", "hours": "{count} hours",
+		"line": "{hours}. {text}",
+		"lost": {
+			"length": "Drove for a cable that was long enough. Nobody had measured from the lift room to the office.",
+			"concrete": "Began to drill in a wall of concrete. There's a pipe through it, up by the ceiling in the office.",
+			"drill": "Drilled through the concrete. The pipe beside the hole would have taken half an hour.",
+			"sockets": "Tried all the sockets in the walls. The strip under the desk says where each of them goes.",
+			"alarm": "Waited for the man from the alarm centre. Inger Stavling knew that they have to be called first, and there's a note in red.",
+			"cut": "Cut the alarm's telephone cable. It has a note in red.",
+			"air": "Looked for a place for the wireless. There's nothing in the way in the ceiling in the corridor.",
+			"visitors": "Got the visitors' internet ready on the floor in the hall. The notice in the hall says that they haven't got any.",
+			"floor": "Took down the ladder and began again. The sign in the corridor says when the floor is polished.",
+			"walker": "Took away the cable on the floor again. Everything in this house has wheels.",
+			"low": "Put up the wireless again, higher up. The linen cart goes past where it was.",
+			"alone": "Had nobody at the other end of the cable.",
+			"list_once": "Inger Stavling wrote the medicine list by hand. She opens it at twelve and at four.",
+			"list_more": "Inger Stavling wrote the medicine list by hand {times} times. She opens it at twelve and at four.",
+			"missed": "Came here later than we had said.",
+			"jocke": "Jocke did the rest on {date}."
+		}
+	},
+	"looks": {
+		"boxes": "On the floor in the hall: a router, a switch with eight ports, a box for the wireless, a phone to try it with, a drill, a ladder, {cable}.",
+		"with_cable": "and a hundred metres of cable on a reel",
+		"no_cable": "and some short cables. None of them is longer than five metres",
+		"in_use": "{was} There's a cable in it now.",
+		"empty": "{was} There's nothing in it now.",
+		"names": {
+			"ha_fibre": "The fibre box, from the week before Christmas.", "ha_lift": "The box for the lift, with a sticker with 192.168.10.77.", "alarm_box": "The alarm box. It calls the alarm centre on the telephone line beside it, and it has a socket for a network cable too.",
+			"outlet_1": "The left socket by the desk.", "outlet_2": "The right socket by the desk.", "outlet_3": "The socket by the door of the medicine room.", "outlet_4": "The first socket in the day room.", "outlet_5": "The second socket in the day room.",
+			"outlet_6": "The socket in the kitchen.", "outlet_7": "The socket in the hall.", "outlet_8": "The socket in the corridor."
+		},
+		"outlet_panel": "Here is the other end of the eight sockets in the walls. The strip says: office, office, medicine, day room, day room, kitchen, hall, corridor. {used} of the eight are used.",
+		"pipe_through": "The new cable goes through the pipe in the concrete now.",
+		"keyboard_note": "There's nothing under the keyboard."
+	},
+	"people": {
+		"manager": {"again": ["I'm here all day, so ask."], "after": ["I'm in the office or on my way to it."], "done": ["Drive carefully. It gets dark early."]},
+		"electrician": {"again": ["Have you got something for me to hold?"], "after": ["I'm not going anywhere. I live here."], "done": ["Good work. I've seen worse, and I've had to sign for it."]},
+		"aunt": {"again": ["You're back again. Have they given you anything to eat?"], "after": ["I'll be in the day room at three, for the coffee."], "done": ["Come again soon. Bring a scarf."]},
+		"nephew": {"again": ["I only drove here to say hello. But if you want somebody to try the internet, I've got a phone."], "after": ["She thinks that you're me. I've stopped correcting her."], "done": ["She'll ask me about the internet every time now, and I'll have to say that it was you."]},
+		"malin": {"again": ["what do i do now"], "busy": ["i'm on it"], "done": ["i wrote some of it down. not all of it"]},
+		"kent_ove": {"again": ["Say what's next."], "busy": ["I'm not finished yet."], "done": ["I've counted the tools. All of them are here."]},
+		"dragan": {"again": ["What shall I do next?"], "busy": ["I am not finished with this yet."], "done": ["Everybody here has said goodbye to me. That is good."]},
+		"marita": {"again": ["I'm free. What's next?"], "busy": ["I'm not finished. Give me a while."], "done": ["The empty boxes are in the car. They were in the way."]}
+	}
+}

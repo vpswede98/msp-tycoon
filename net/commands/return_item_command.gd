@@ -61,7 +61,7 @@ func validate(sim: NetworkSim) -> Dictionary:
 	var device_id: String = str(sim.firm.item_info(str(order["item"])).get("device", ""))
 	if str(order["state"]) == "placed" and Hosting.NICS.has(device_id) and not sim.hosting.machines(device_id).is_empty():
 		return refuse("HAS_MACHINES", sim.error_text("RETURN_HAS_MACHINES", values))
-	if str(order["state"]) == "placed" and (order.has("site") or not sim.is_replaced(str(order["item"]))) and sim.device_in_use(sim.device_for_order(order_id)):
+	if str(order["state"]) == "placed" and (order.has("site") or not sim.is_replaced(str(order["item"]))) and not Sites.has_made_way(sim, order) and sim.device_in_use(sim.device_for_order(order_id)):
 		return refuse("HAS_CABLE", sim.error_text("RETURN_HAS_CABLE", values))
 	return accept()
 

@@ -3,14 +3,12 @@ extends "res://ui/sheets/sheet.gd"
 ## The month page of the wall calendar by the door. Days that are over are crossed out,
 ## today has a ring round it, and what the player has ordered, planned or been promised is
 ## written on its day in a few words. The day the month is added up is marked on every page.
-## Under the page: go home until there is something to do, or only until the next evening with something in it, when there is
-## one before that. While a job can be done this evening the page says which, and tomorrow is the first choice. The sheet only asks.
+## Under the page is one button: go home until there is something to do. While a job can be done this evening the page says which. The sheet only asks.
 ##
 ## The date sums for every sheet live here too: date_of() turns a day of the game into a
 ## weekday and a date.
 
-## The player goes home. -1 is until there is something to do again. Any
-## other number is the day to come back on at the latest.
+## The player goes home. It is always -1: until there is something to do again.
 signal end_day_requested(to_day: int)
 
 const MONTHS: PackedStringArray = ["January", "February", "March", "April", "May", "June", "July", "August",
@@ -23,6 +21,7 @@ const ISP_PATH := "res://data/isp.json"
 const THINGS: Dictionary = {
 	"r5": "router", "r5g": "router", "s8": "switch", "t140": "server", "mem2": "memory", "disk146": "disks",
 	"shelf": "shelf", "s24v": "switch", "r8": "router", "r5_attic": "router",
+	"antennas": "two antennas", "antenna_boxes": "two power boxes", "race_drums": "two drums of cable",
 }
 ## A stop, by what is done in it: the words on the day, and those in the line under the page.
 const STOP_NOTES: Dictionary = {"network": "new switch + router", "mem2": "memory in", "disk146": "disks in", "move": "server on shelf"}
@@ -40,8 +39,6 @@ var _today_line: Label
 var _tonight_row: HBoxContainer
 var _tonight: Label
 var _go_home: Button
-var _tomorrow: Button   ## the short way home
-var _soon: int = -1   ## the day it leads to
 var _to_do_row: HBoxContainer
 var _to_do: Label
 
@@ -95,37 +92,16 @@ func _init() -> void:
 
 	_today_line = make_text("")
 	content.add_child(_today_line)
-	var ways := HBoxContainer.new()
-	ways.add_theme_constant_override("separation", 14)
-	content.add_child(ways)
 	_go_home = make_button("", "tick")
-	_go_home.pressed.connect(_leave.bind(false))
-	ways.add_child(_go_home)
-	_tomorrow = make_button("", "tick")
-	_tomorrow.pressed.connect(_leave.bind(true))
-	ways.add_child(_tomorrow)
+	_go_home.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_go_home.pressed.connect(_leave)
+	content.add_child(_go_home)
 	_first_focus = _go_home
 
 
-func _leave(is_short: bool) -> void:
-	if is_double_click():
-		return
-	end_day_requested.emit(_soon if is_short else -1)
-
-
-## The one that is meant comes first, and the other beside it is smaller.
-func _put_first(button: Button, others: Array[Button]) -> void:
-	button.get_parent().move_child(button, 0)
-	button.remove_theme_font_size_override("font_size")
-	button.size_flags_vertical = Control.SIZE_FILL
-	for other: Button in others:
-		other.add_theme_font_size_override("font_size", Paper.SIZE_SMALL)
-		other.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_first_focus = button
-	# Only the first one has the tick.
-	for each: Button in [button] + others:
-		each.theme_type_variation = &"IconButton" if each == button else &""
-		(each.get_node("Mark") as Control).visible = each == button
+func _leave() -> void:
+	if not is_double_click():
+		end_day_requested.emit(-1)
 
 
 ## Show the month the firm is in and open the sheet. Call it again after a day has
@@ -188,26 +164,17 @@ func show_days(firm: Dictionary) -> void:
 	if not at_night:
 		_today_line.text += _going_home(rest, day)
 	_go_home.text = way_home(firm)
-	# There is no second way when it would lead to an evening with nothing in it. A mail that nobody has read is something.
-	_soon = int(rest.get("soon", -1))
-	if bool(firm.get("unread", false)) and rest_day > day + 1:
-		_soon = day + 1
-	_tomorrow.visible = _soon > day
-	# What can be done tonight is not slept away: the short way home is the one in front.
+	# What can be done tonight, and a mail that nobody has read, are said before anybody goes home.
 	var waits: bool = bool(rest.get("waits", false)) and str(firm.get("to_do", "")) != "" and not at_night
-	_to_do_row.visible = waits
+	var unread: bool = bool(firm.get("unread", false)) and not at_night
+	_to_do_row.visible = waits or unread
 	# "Choose what to do today" does not say the time of day twice.
-	_to_do.text = str(firm.get("to_do", "")) if bool(firm.get("to_do_said", false)) \
-			else "There is still something to do %s: %s." % ["today" if SiteLines.is_daytime(firm) else "tonight", str(firm.get("to_do", "")).trim_suffix(" today").trim_suffix(" tonight")]
-	_tomorrow.text = short_way(rest, _soon == day + 1, waits)
-	if waits and _tomorrow.visible:
-		_put_first(_tomorrow, [_go_home])
-	else:
-		_put_first(_go_home, [_tomorrow])
+	var words: Dictionary = OutWork.read_file(OutWork.CARDS_PATH)["going_home"]
+	_to_do.text = str(words["unread"]) if not waits else str(firm.get("to_do", "")) if bool(firm.get("to_do_said", false)) \
+			else str(words["to_do_today" if SiteLines.is_daytime(firm) else "to_do"]).format({"what": str(firm.get("to_do", "")).trim_suffix(" today").trim_suffix(" tonight")})
 	if at_night:
 		_today_line.text = "It is the small hours of %s." % today["text"]
 		_go_home.text = "Go home and sleep"
-		_tomorrow.visible = false
 	refit()
 	open_sheet()
 
@@ -219,15 +186,6 @@ static func way_home(firm: Dictionary) -> String:
 	if not bool(rest.get("known", true)):
 		return str(words["unknown"])
 	return str(words["day"]).format({"date": rest["text"]}) if int(rest.get("day", -1)) > int(firm.get("day", 0)) and str(rest.get("text", "")) != "" else str(words["none"])
-
-
-## The words on the button for the short way. With a job left tonight it leads to the first evening it can be done, which is not always tomorrow.
-static func short_way(rest: Dictionary, is_tomorrow: bool, waits: bool) -> String:
-	var words: Dictionary = OutWork.read_file(OutWork.CARDS_PATH)["way_home"]
-	var date: String = str(rest.get("soon_text", ""))
-	if is_tomorrow:
-		return str(words["job" if waits else "soon_tomorrow"])
-	return str(words["soon_unknown" if date == "" else "day" if waits else "soon"]).format({"date": date})
 
 
 ## Why going home leads where it leads, for a day further off than tomorrow, and what becomes of the marks before it.

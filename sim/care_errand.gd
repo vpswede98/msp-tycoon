@@ -179,6 +179,7 @@ static func _go(sim: NetworkSim, who: String, errand: String, lines: Array) -> D
 	if not sim.people.has(who):
 		sim.add_person(who)
 	var said: Array = []
+	var goes_again: bool = false
 	SlipRunner.act(sim, who, GoCommand.new(str(Care.paper_info(errand)["place"])))
 	match errand:
 		"care_school":
@@ -186,7 +187,7 @@ static func _go(sim: NetworkSim, who: String, errand: String, lines: Array) -> D
 		"care_mill":
 			_mill(sim, who, lines, said)
 		_:
-			_rest(sim, who, errand, lines, said)
+			goes_again = _rest(sim, who, errand, lines, said)
 	_as_they_write(who, said)
 	var at: int = sim.firm.clock
 	# He has gone home before anything is saved: a save where Zeb stands somewhere without a call is not a sound one.
@@ -199,8 +200,11 @@ static func _go(sim: NetworkSim, who: String, errand: String, lines: Array) -> D
 		ZebDays.note_paper(sim, errand, at - came)
 	var paper: Dictionary = sim.firm.errands.paper(errand)
 	paper["tells"] = {"who": who, "day": sim.firm.day, "said": said}
+	# There was only too little time. They take the same paper with them on their next day, and nobody has to write it again.
+	if goes_again and str(paper["state"]) == Errands.OPEN and go_day(sim, errand) >= 0:
+		send(sim, errand, lines)
 	return {"type": "staff_errand", "day": sim.firm.day, "who": who, "at": at, "errand": errand, "for": CareWork.words("places")[errand], "said": "\n".join(PackedStringArray(told(sim, errand))),
-			"done": str(paper["state"]) == Errands.DONE, "needs_player": str(paper["state"]) != Errands.DONE}
+			"done": str(paper["state"]) == Errands.DONE, "needs_player": str(paper["state"]) != Errands.DONE and sent(sim, errand).is_empty()}
 
 
 ## One command from them. Zeb is paid by the hour, so his clock goes on.
@@ -318,7 +322,8 @@ static func _mill(sim: NetworkSim, who: String, lines: Array, said: Array) -> vo
 # The rest of the computers
 
 ## As many as there is time for, the one in the saw house last, when the saw is off. What was let in is lost if the computer is restarted after it.
-static func _rest(sim: NetworkSim, who: String, errand: String, lines: Array, said: Array) -> void:
+## True when time was all that was missing, and some of them are done.
+static func _rest(sim: NetworkSim, who: String, errand: String, lines: Array, said: Array) -> bool:
 	var facts: Dictionary = Care.c2("rest")
 	var place: String = str(Care.c2("papers")[errand]["place"])
 	var came_to: Dictionary = {"done": [], "waits": [], "late": [], "refused": ""}
@@ -351,6 +356,7 @@ static func _rest(sim: NetworkSim, who: String, errand: String, lines: Array, sa
 		_try(sim, who, place, said)
 	elif not left.is_empty():
 		_tell(said, "rest_not_tried")
+	return not (came_to["done"] as Array).is_empty() and not (came_to["late"] as Array).is_empty() and (came_to["waits"] as Array).is_empty() and str(came_to["refused"]) == ""
 
 
 ## One computer, when there is time for it before they have to be home.

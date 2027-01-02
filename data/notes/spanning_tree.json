@@ -1,0 +1,54 @@
+{
+	"id": "spanning_tree",
+	"title": "A ring of cables",
+	"in_game": "Some of what a computer sends is meant for everybody. A switch passes it on through every port but the one it came in by.\n\nIf there are two ways between the same two switches, it goes out by one cable and comes back by the other. Then it is passed on again, and again. Nothing stops it, and soon there is no room for anything else. That is called a broadcast storm. The lamps flash as fast as they can, and nobody gets through.\n\nIt is enough that a cable goes from a switch back to itself, or that three switches stand in a ring. The LAN ports of a router are a small switch too.\n\nA switch with settings guards against this. The switches agree on which of them is the first. All the others keep their best way to it, and shut the ports that would close a ring. This is called spanning tree. A shut port has a yellow lamp, and the switch's page says which port leads to the same place.\n\nA shut port is not a fault. It is a spare: if the other cable is lost, it opens.\n\nEach VLAN has a tree of its own. So a port can be shut in one VLAN and open in another.\n\nA switch without settings has no spanning tree. If the ring goes only through such switches, somebody has to pull out a cable.",
+	"cisco": {
+		"text": "Spanning tree is on in every VLAN from the start. Turn it off only if you are sure that there is no ring.\n\nThe first switch is called the root bridge. It is the one with the lowest bridge ID, which is a priority followed by the switch's own hardware address. If nobody has set the priority, the address decides, and that may be a switch nobody would have chosen. So it is better to set it.",
+		"commands": [
+			{
+				"cmd": "show spanning-tree vlan 10",
+				"does": "Every port in VLAN 10. FWD means that it is open, and BLK that it is shut."
+			},
+			{
+				"cmd": "spanning-tree vlan 10",
+				"does": "In the settings: turns it on in VLAN 10."
+			},
+			{
+				"cmd": "no spanning-tree vlan 10",
+				"does": "Turns it off in VLAN 10."
+			},
+			{
+				"cmd": "spanning-tree vlan 10 root primary",
+				"does": "Makes this switch the first one in VLAN 10. The game's switch does not have this line."
+			}
+		]
+	},
+	"linux": {
+		"text": "A Linux computer with several network cards can be a switch. It is then called a bridge. Here the bridge is called br0.\n\nA bridge has spanning tree turned off from the start.",
+		"commands": [
+			{
+				"cmd": "ip link set dev br0 type bridge stp_state 1",
+				"does": "Turns spanning tree on. A 0 turns it off."
+			},
+			{
+				"cmd": "bridge link show",
+				"does": "Shows the ports of every bridge, and how they are set."
+			}
+		]
+	},
+	"left_out": "In the game everything happens at once. A real switch with the older kind of spanning tree waits about half a minute before it opens a port. The newer kind is often done in less than a second.\n\nThe game chooses the first switch by itself, and you cannot change it. It also counts every cable as equally long. A real switch counts a fast cable as shorter than a slow one.\n\nIn the game only the VLAN with the ring stands still. In a real storm the others suffer too, because they share the same cables and the same switches.\n\nThe table in the black window is shorter than the real one, which also has the role, the cost and the number of each port.\n\nReal switches can be told that a port only ever has a computer on it, and to shut it if a switch turns up there. The game's switch can't.",
+	"read_more": [
+		{
+			"title": "Cisco Press: what goes round when there are two ways",
+			"url": "https://www.ciscopress.com/articles/article.asp?p=2832407&seqNum=4"
+		},
+		{
+			"title": "Cisco Press: the kinds of spanning tree, and one for each VLAN",
+			"url": "https://www.ciscopress.com/articles/article.asp?p=2832407&seqNum=5"
+		},
+		{
+			"title": "The Linux kernel's own page about bridges",
+			"url": "https://docs.kernel.org/networking/bridge.html"
+		}
+	]
+}

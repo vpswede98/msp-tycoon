@@ -455,90 +455,90 @@ size = Vector3(0.48, 0.9, 0.48)
 [sub_resource type="BoxShape3D" id="BoxShape3D_q7mup"]
 size = Vector3(2.04, 0.75, 0.8)
 
-[node name="Office" type="Node3D" unique_id=124260160]
+[node name="Office" type="Node3D" unique_id=2081352151]
 script = ExtResource("1_c6fn8")
 environment = ExtResource("2_ljqxx")
 metadata/cable_surfaces = [[Rect2(1.555, 0.475, 0.54, 1.25), 0.94], [Rect2(1.555, 0.475, 0.09, 1.25), 0.943], [Rect2(1.635, 1.22, 0.17, 0.2), 0.953], [Rect2(-1.85, 3.36, 2.4, 0.22), 0.745]]
 metadata/cable_floors = [Rect2(-2.07, -3.37, 4.14, 6.93)]
 metadata/environment = ExtResource("2_ljqxx")
 
-[node name="Room" type="Node3D" parent="." unique_id=1112038257]
+[node name="Room" type="Node3D" parent="." unique_id=1930688810]
 
-[node name="Floor" type="MeshInstance3D" parent="Room" unique_id=674008185]
+[node name="Floor" type="MeshInstance3D" parent="Room" unique_id=255169554]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -0.089999914)
 material_override = ExtResource("3_mk7ks")
 mesh = SubResource("BoxMesh_5eatg")
 
-[node name="Ceiling" type="MeshInstance3D" parent="Room" unique_id=1181198342]
+[node name="Ceiling" type="MeshInstance3D" parent="Room" unique_id=1177241250]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0.05000007)
 material_override = ExtResource("4_2vxjn")
 mesh = SubResource("BoxMesh_b5qkc")
 
-[node name="Left" type="MeshInstance3D" parent="Room" unique_id=419479925]
+[node name="Left" type="MeshInstance3D" parent="Room" unique_id=25279754]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1999998, 1.45, 0.05000007)
 material_override = ExtResource("5_0i1qb")
 mesh = SubResource("BoxMesh_obm7p")
 
-[node name="Right" type="MeshInstance3D" parent="Room" unique_id=243149753]
+[node name="Right" type="MeshInstance3D" parent="Room" unique_id=984164909]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1999998, 1.45, 0.05000007)
 material_override = ExtResource("5_0i1qb")
 mesh = SubResource("BoxMesh_rqgef")
 
-[node name="Back" type="MeshInstance3D" parent="Room" unique_id=35231250]
+[node name="Back" type="MeshInstance3D" parent="Room" unique_id=1162240371]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, -3.5)
 material_override = ExtResource("5_0i1qb")
 mesh = SubResource("BoxMesh_lrru1")
 
-[node name="StreetLow" type="MeshInstance3D" parent="Room" unique_id=2066151049]
+[node name="StreetLow" type="MeshInstance3D" parent="Room" unique_id=1134392046]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0.36, 3.5500002)
 material_override = ExtResource("5_0i1qb")
 mesh = SubResource("BoxMesh_xea5x")
 
-[node name="StreetHigh" type="MeshInstance3D" parent="Room" unique_id=1471610193]
+[node name="StreetHigh" type="MeshInstance3D" parent="Room" unique_id=883430744]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 2.66, 3.5500002)
 material_override = ExtResource("5_0i1qb")
 mesh = SubResource("BoxMesh_lge6d")
 
-[node name="StreetLeft" type="MeshInstance3D" parent="Room" unique_id=1009964030]
+[node name="StreetLeft" type="MeshInstance3D" parent="Room" unique_id=938882185]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9749999, 1.45, 3.5500002)
 material_override = ExtResource("5_0i1qb")
 mesh = SubResource("BoxMesh_mb8tt")
 
-[node name="StreetMiddle" type="MeshInstance3D" parent="Room" unique_id=99547541]
+[node name="StreetMiddle" type="MeshInstance3D" parent="Room" unique_id=1694066900]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.745, 1.45, 3.5500002)
 material_override = ExtResource("5_0i1qb")
 mesh = SubResource("BoxMesh_gt22n")
 
-[node name="StreetRight" type="MeshInstance3D" parent="Room" unique_id=1831940900]
+[node name="StreetRight" type="MeshInstance3D" parent="Room" unique_id=1350160611]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.98, 1.45, 3.5500002)
 material_override = ExtResource("5_0i1qb")
 mesh = SubResource("BoxMesh_0tn5p")
 
-[node name="OverDoor" type="MeshInstance3D" parent="Room" unique_id=1980242009]
+[node name="OverDoor" type="MeshInstance3D" parent="Room" unique_id=493807337]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 2.66, 3.5500002)
 material_override = ExtResource("5_0i1qb")
 mesh = SubResource("BoxMesh_3r4yo")
 
-[node name="Trim" parent="Room" unique_id=167612207 instance=ExtResource("6_j5it8")]
+[node name="Trim" parent="Room" unique_id=623424172 instance=ExtResource("6_j5it8")]
 
-[node name="Radiator" parent="Room" unique_id=709614185 instance=ExtResource("7_bab7h")]
+[node name="Radiator" parent="Room" unique_id=1946407501 instance=ExtResource("7_bab7h")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.7, 0, 3.4)
 
-[node name="Window" parent="Room" unique_id=2026576511 instance=ExtResource("8_ngivy")]
+[node name="Window" parent="Room" unique_id=1721336308 instance=ExtResource("8_ngivy")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.65, 0.72, 3.4)
 
-[node name="Pane" parent="Room/Window/OfficeWindow" parent_id_path=PackedInt32Array(2026576511, 1323546357) index="0" unique_id=1545912838]
+[node name="Pane" parent="Room/Window/OfficeWindow" parent_id_path=PackedInt32Array(1721336308, 1569146964) index="0" unique_id=12841583]
 cast_shadow = 0
 
-[node name="WindowPaper" parent="Room" unique_id=525478488 instance=ExtResource("9_ticin")]
+[node name="WindowPaper" parent="Room" unique_id=790048226 instance=ExtResource("9_ticin")]
 
-[node name="WindowPaper" parent="Room/WindowPaper" index="0" unique_id=135705440]
+[node name="WindowPaper" parent="Room/WindowPaper" index="0" unique_id=116321381]
 cast_shadow = 0
 
-[node name="Paper" parent="Room/WindowPaper/WindowPaper" index="0" unique_id=1056785326]
+[node name="Paper" parent="Room/WindowPaper/WindowPaper" index="0" unique_id=1608941788]
 cast_shadow = 0
 
-[node name="Farewell" type="Label3D" parent="Room/WindowPaper" unique_id=1317008329]
+[node name="Farewell" type="Label3D" parent="Room/WindowPaper" unique_id=1713541741]
 transform = Transform3D(0.9997015, -0.024432179, 0, 0.024432179, 0.9997015, 0, 0, 0, 1, -0.4, 1.66, 3.5335)
 pixel_size = 0.002890625
 texture_filter = 5
@@ -550,7 +550,7 @@ font = SubResource("SystemFont_5mdh2")
 font_size = 64
 outline_size = 7
 
-[node name="Thanks" type="Label3D" parent="Room/WindowPaper" unique_id=415742523]
+[node name="Thanks" type="Label3D" parent="Room/WindowPaper" unique_id=1158591083]
 transform = Transform3D(0.99994516, -0.010471784, 0, 0.010471784, 0.99994516, 0, 0, 0, 1, -0.37, 1.42, 3.5335)
 pixel_size = 0.00153125
 texture_filter = 5
@@ -562,7 +562,7 @@ font = SubResource("SystemFont_5mdh2")
 font_size = 64
 outline_size = 7
 
-[node name="PaperShade" type="MeshInstance3D" parent="Room/WindowPaper" unique_id=1845587811]
+[node name="PaperShade" type="MeshInstance3D" parent="Room/WindowPaper" unique_id=1608457525]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.64, 1.54, 3.52)
 layers = 1024
 material_override = SubResource("StandardMaterial3D_x4wtf")
@@ -570,7 +570,7 @@ cast_shadow = 3
 gi_mode = 0
 mesh = SubResource("BoxMesh_wg01n")
 
-[node name="TakeDown" type="Node3D" parent="Room/WindowPaper" unique_id=152305142]
+[node name="TakeDown" type="Node3D" parent="Room/WindowPaper" unique_id=1501962960]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 1.56, 3.53)
 script = ExtResource("10_8imac")
 kind = "paper"
@@ -580,38 +580,38 @@ reach = 2.3
 priority = 3
 half = Vector2(1.1, 0.74)
 
-[node name="PaperRests" parent="Room" unique_id=1129116540 instance=ExtResource("11_6o6wi")]
+[node name="PaperRests" parent="Room" unique_id=2079072820 instance=ExtResource("11_6o6wi")]
 
-[node name="Sign" type="Node3D" parent="Room" unique_id=471797059]
+[node name="Sign" type="Node3D" parent="Room" unique_id=214815121]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 1.74, 3.6036)
 
-[node name="Name" type="MeshInstance3D" parent="Room/Sign" unique_id=874036929]
+[node name="Name" type="MeshInstance3D" parent="Room/Sign" unique_id=1568348583]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_35s4q")
 mesh = SubResource("TextMesh_p6wq4")
 
-[node name="Line" type="MeshInstance3D" parent="Room/Sign" unique_id=756924760]
+[node name="Line" type="MeshInstance3D" parent="Room/Sign" unique_id=716527563]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.13, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_35s4q")
 mesh = SubResource("TextMesh_fwt0d")
 
-[node name="Stroke" type="MeshInstance3D" parent="Room/Sign" unique_id=1430984973]
+[node name="Stroke" type="MeshInstance3D" parent="Room/Sign" unique_id=336555358]
 visible = false
 material_override = SubResource("StandardMaterial3D_c6fkg")
 mesh = SubResource("ArrayMesh_ysj5t")
 
-[node name="Door" parent="Room" unique_id=805100864 instance=ExtResource("12_13e64")]
+[node name="Door" parent="Room" unique_id=549532061 instance=ExtResource("12_13e64")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.95, 0, 3.4)
 
-[node name="Glass" parent="Room/Door/OfficeDoor" parent_id_path=PackedInt32Array(805100864, 1581396355) index="1" unique_id=1428942992]
+[node name="Glass" parent="Room/Door/OfficeDoor" parent_id_path=PackedInt32Array(549532061, 959467814) index="1" unique_id=1076521290]
 cast_shadow = 0
 
-[node name="Pane" parent="Room/Door/OfficeDoor" parent_id_path=PackedInt32Array(805100864, 1581396355) index="3" unique_id=1891976401]
+[node name="Pane" parent="Room/Door/OfficeDoor" parent_id_path=PackedInt32Array(549532061, 959467814) index="3" unique_id=1089019211]
 cast_shadow = 0
 
-[node name="UseDoor" type="Node3D" parent="Room" unique_id=1319054875]
+[node name="UseDoor" type="Node3D" parent="Room" unique_id=158851526]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 1.05, 3.5)
 script = ExtResource("10_8imac")
 kind = "leave"
@@ -621,10 +621,10 @@ reach = 1.9
 priority = 3
 half = Vector2(0.34, 0.95)
 
-[node name="DoorMat" parent="Room" unique_id=1704835991 instance=ExtResource("13_nflbg")]
+[node name="DoorMat" parent="Room" unique_id=2096663712 instance=ExtResource("13_nflbg")]
 transform = Transform3D(-0.9986295, 0, 0.05233605, 0, 1, 0, -0.05233605, 0, -0.9986295, 1.37, 0, 3.02)
 
-[node name="UseLights" type="Node3D" parent="Room" unique_id=1749526313]
+[node name="UseLights" type="Node3D" parent="Room" unique_id=449916683]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08, 1.1, 3.12)
 script = ExtResource("10_8imac")
 kind = "light"
@@ -632,68 +632,68 @@ target = "office"
 radius = 0.09
 reach = 1.7
 
-[node name="LampHookL" type="Node3D" parent="Room" unique_id=390601035]
+[node name="LampHookL" type="Node3D" parent="Room" unique_id=810373941]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3899388, 2.4684877, 3.3502998)
 
-[node name="Ring" type="MeshInstance3D" parent="Room/LampHookL" unique_id=1769966059]
+[node name="Ring" type="MeshInstance3D" parent="Room/LampHookL" unique_id=495153311]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.0068, 0)
 material_override = ExtResource("14_6byr4")
 mesh = SubResource("TorusMesh_yxje6")
 
-[node name="Screw" type="MeshInstance3D" parent="Room/LampHookL" unique_id=1823855151]
+[node name="Screw" type="MeshInstance3D" parent="Room/LampHookL" unique_id=2085140867]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.0136, 0.018350082)
 material_override = ExtResource("14_6byr4")
 mesh = SubResource("CylinderMesh_j70p5")
 
-[node name="LampHookR" type="Node3D" parent="Room" unique_id=1945972334]
+[node name="LampHookR" type="Node3D" parent="Room" unique_id=83513947]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17975271, 2.4754481, 3.3512173)
 
-[node name="Ring" type="MeshInstance3D" parent="Room/LampHookR" unique_id=2063705866]
+[node name="Ring" type="MeshInstance3D" parent="Room/LampHookR" unique_id=1834601670]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.0068, 0)
 material_override = ExtResource("14_6byr4")
 mesh = SubResource("TorusMesh_hq4m0")
 
-[node name="Screw" type="MeshInstance3D" parent="Room/LampHookR" unique_id=1077770734]
+[node name="Screw" type="MeshInstance3D" parent="Room/LampHookR" unique_id=1553561597]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.0068, 0.021291366)
 material_override = ExtResource("14_6byr4")
 mesh = SubResource("CylinderMesh_xl1g5")
 
-[node name="Outside" type="Node3D" parent="." unique_id=1484423883]
+[node name="Outside" type="Node3D" parent="." unique_id=1465641383]
 
-[node name="Square" parent="Outside" unique_id=1128998000 instance=ExtResource("15_ildan")]
+[node name="Square" parent="Outside" unique_id=713823431 instance=ExtResource("15_ildan")]
 
-[node name="GittanWindow" parent="Outside/Square/OutsideSquare" parent_id_path=PackedInt32Array(1128998000, 1219798088) index="0" unique_id=463196637]
+[node name="GittanWindow" parent="Outside/Square/OutsideSquare" parent_id_path=PackedInt32Array(713823431, 1341878827) index="0" unique_id=1399636171]
 layers = 16385
 cast_shadow = 0
 gi_mode = 0
 
-[node name="Leaves" parent="Outside/Square/OutsideSquare" parent_id_path=PackedInt32Array(1128998000, 1219798088) index="1" unique_id=673142728]
+[node name="Leaves" parent="Outside/Square/OutsideSquare" parent_id_path=PackedInt32Array(713823431, 1341878827) index="1" unique_id=369020167]
 layers = 16385
 gi_mode = 0
 
-[node name="OwnFront" parent="Outside/Square/OutsideSquare" parent_id_path=PackedInt32Array(1128998000, 1219798088) index="2" unique_id=1948528363]
+[node name="OwnFront" parent="Outside/Square/OutsideSquare" parent_id_path=PackedInt32Array(713823431, 1341878827) index="2" unique_id=1895988976]
 layers = 16385
 gi_mode = 0
 
-[node name="Square" parent="Outside/Square/OutsideSquare" parent_id_path=PackedInt32Array(1128998000, 1219798088) index="3" unique_id=1480549651]
+[node name="Square" parent="Outside/Square/OutsideSquare" parent_id_path=PackedInt32Array(713823431, 1341878827) index="3" unique_id=30268440]
 layers = 16385
 gi_mode = 0
 
-[node name="SquareGround" parent="Outside/Square/OutsideSquare" parent_id_path=PackedInt32Array(1128998000, 1219798088) index="4" unique_id=2119495600]
+[node name="SquareGround" parent="Outside/Square/OutsideSquare" parent_id_path=PackedInt32Array(713823431, 1341878827) index="4" unique_id=971831992]
 layers = 16385
 gi_mode = 0
 
-[node name="SquareLampGlass" parent="Outside/Square/OutsideSquare" parent_id_path=PackedInt32Array(1128998000, 1219798088) index="5" unique_id=1841850744]
-layers = 16385
-cast_shadow = 0
-gi_mode = 0
-
-[node name="SquareWindows" parent="Outside/Square/OutsideSquare" parent_id_path=PackedInt32Array(1128998000, 1219798088) index="6" unique_id=1383842619]
+[node name="SquareLampGlass" parent="Outside/Square/OutsideSquare" parent_id_path=PackedInt32Array(713823431, 1341878827) index="5" unique_id=2084744693]
 layers = 16385
 cast_shadow = 0
 gi_mode = 0
 
-[node name="YarnText" type="Label3D" parent="Outside/Square" unique_id=1701196228]
+[node name="SquareWindows" parent="Outside/Square/OutsideSquare" parent_id_path=PackedInt32Array(713823431, 1341878827) index="6" unique_id=2081368358]
+layers = 16385
+cast_shadow = 0
+gi_mode = 0
+
+[node name="YarnText" type="Label3D" parent="Outside/Square" unique_id=1811090670]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.955, 2.52, 7.1)
 pixel_size = 0.0046875
 shaded = true
@@ -706,15 +706,15 @@ font = SubResource("SystemFont_lc8cw")
 font_size = 64
 outline_size = 0
 
-[node name="ToLet" type="Node3D" parent="Outside" unique_id=1531131691]
+[node name="ToLet" type="Node3D" parent="Outside" unique_id=1559340623]
 transform = Transform3D(-4.3694346e-08, -1.2204936e-09, -1, -0.02792164, 0.9996101, 0, 0.9996101, 0.02792164, -4.371139e-08, 3.045, 1.86, 6.86)
 
-[node name="Card" type="MeshInstance3D" parent="Outside/ToLet" unique_id=923888164]
+[node name="Card" type="MeshInstance3D" parent="Outside/ToLet" unique_id=1666435763]
 material_override = SubResource("StandardMaterial3D_ar0t2")
 gi_mode = 0
 mesh = SubResource("BoxMesh_a8d23")
 
-[node name="CardText" type="Label3D" parent="Outside/ToLet" unique_id=1432368629]
+[node name="CardText" type="Label3D" parent="Outside/ToLet" unique_id=2005747027]
 transform = Transform3D(0.9998477, -0.017452406, 0, 0.017452406, 0.9998477, 0, 0, 0, 1, 0, 0, 0.004)
 pixel_size = 0.001796875
 double_sided = false
@@ -728,14 +728,14 @@ font = SubResource("SystemFont_5mdh2")
 font_size = 64
 outline_size = 8
 
-[node name="Bicycle" parent="Outside" unique_id=1560943055 instance=ExtResource("16_y2hyj")]
+[node name="Bicycle" parent="Outside" unique_id=195140621 instance=ExtResource("16_y2hyj")]
 transform = Transform3D(0.99965733, -0.0040949774, 0.02585467, 0, 0.98768836, 0.15643448, -0.02617695, -0.15638088, 0.9873499, -0.02, -0.16, 4.12)
 
-[node name="Bicycle_001" parent="Outside/Bicycle/Bicycle" parent_id_path=PackedInt32Array(1560943055, 299202732) index="0" unique_id=1057029466]
+[node name="Bicycle_001" parent="Outside/Bicycle/Bicycle" parent_id_path=PackedInt32Array(195140621, 1969177981) index="0" unique_id=212895626]
 layers = 16385
 gi_mode = 0
 
-[node name="EveningSun" type="DirectionalLight3D" parent="Outside" unique_id=1268082279]
+[node name="EveningSun" type="DirectionalLight3D" parent="Outside" unique_id=27721369]
 light_color = Color(1, 0.8862745, 0.72156864, 1)
 light_energy = 1.4
 shadow_enabled = true
@@ -746,52 +746,52 @@ directional_shadow_mode = 1
 directional_shadow_split_1 = 0.33
 directional_shadow_max_distance = 22.0
 
-[node name="Salon" type="Node3D" parent="." unique_id=610012324]
+[node name="Salon" type="Node3D" parent="." unique_id=55132901]
 
-[node name="PlaceShelf" parent="Salon" unique_id=1952080851 instance=ExtResource("17_38yk0")]
+[node name="PlaceShelf" parent="Salon" unique_id=555343179 instance=ExtResource("17_38yk0")]
 transform = Transform3D(-4.3708127e-08, -5.340221e-10, 1, -0.012217001, 0.9999254, 0, -0.9999254, -0.012217001, -4.371139e-08, -2.1, 0.905, -1.52)
 
-[node name="PlaceShelf" parent="Salon/PlaceShelf" index="0" unique_id=1331517431]
+[node name="PlaceShelf" parent="Salon/PlaceShelf" index="0" unique_id=1188426898]
 gi_mode = 0
 
-[node name="Jar" parent="Salon/PlaceShelf/PlaceShelf" index="0" unique_id=1004423655]
+[node name="Jar" parent="Salon/PlaceShelf/PlaceShelf" index="0" unique_id=2133145829]
 gi_mode = 0
 
-[node name="ShelfPane" parent="Salon/PlaceShelf/PlaceShelf" index="1" unique_id=557833182]
+[node name="ShelfPane" parent="Salon/PlaceShelf/PlaceShelf" index="1" unique_id=1796984327]
 gi_mode = 0
 
-[node name="Basin" parent="Salon" unique_id=182115244 instance=ExtResource("18_q68wl")]
+[node name="Basin" parent="Salon" unique_id=1147226398 instance=ExtResource("18_q68wl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0, -3.4)
 
-[node name="WashSink" parent="Salon/Basin" index="0" unique_id=874885924]
+[node name="WashSink" parent="Salon/Basin" index="0" unique_id=1748425758]
 gi_mode = 0
 
-[node name="BackShelf" parent="Salon" unique_id=20073477 instance=ExtResource("19_qt4kl")]
+[node name="BackShelf" parent="Salon" unique_id=677552472 instance=ExtResource("19_qt4kl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 1.83, -3.4)
 
-[node name="BackShelf" parent="Salon/BackShelf" index="0" unique_id=585967243]
+[node name="BackShelf" parent="Salon/BackShelf" index="0" unique_id=105265465]
 gi_mode = 0
 
-[node name="TinText" type="MeshInstance3D" parent="Salon/BackShelf" unique_id=609631515]
+[node name="TinText" type="MeshInstance3D" parent="Salon/BackShelf" unique_id=277684512]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0.062, 0.13)
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("ArrayMesh_7l8iw")
 
-[node name="Leftovers" parent="Salon" unique_id=1790136603 instance=ExtResource("20_0bxu1")]
+[node name="Leftovers" parent="Salon" unique_id=449737912 instance=ExtResource("20_0bxu1")]
 
-[node name="Leftovers" parent="Salon/Leftovers" index="0" unique_id=1909682603]
+[node name="Leftovers" parent="Salon/Leftovers" index="0" unique_id=379193622]
 gi_mode = 0
 
-[node name="WallCalendar" parent="Salon" unique_id=720152554 instance=ExtResource("21_wwwsm")]
+[node name="WallCalendar" parent="Salon" unique_id=687452028 instance=ExtResource("21_wwwsm")]
 transform = Transform3D(0.9998766, 0.015707316, 0, -0.015707316, 0.9998766, 0, 0, 0, 1, -0.258, 1.962, -3.398)
 script = ExtResource("22_fphy0")
 own_words = true
 
-[node name="OfficeCalendar" parent="Salon/WallCalendar" index="0" unique_id=37321321]
+[node name="OfficeCalendar" parent="Salon/WallCalendar" index="0" unique_id=849588760]
 gi_mode = 0
 
-[node name="UseCalendar" type="Node3D" parent="Salon/WallCalendar" unique_id=292893653]
+[node name="UseCalendar" type="Node3D" parent="Salon/WallCalendar" unique_id=1647773838]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.27, 0.01)
 script = ExtResource("10_8imac")
 kind = "thing"
@@ -799,35 +799,35 @@ target = "calendar"
 radius = 0.24
 reach = 2.6
 
-[node name="Broom" parent="Salon" unique_id=997645104 instance=ExtResource("23_qbyy2")]
+[node name="Broom" parent="Salon" unique_id=139227406 instance=ExtResource("23_qbyy2")]
 transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, -1.82, 0, -3.1)
 
-[node name="Broom" parent="Salon/Broom" index="0" unique_id=1042254340]
+[node name="Broom" parent="Salon/Broom" index="0" unique_id=1448514047]
 gi_mode = 0
 
-[node name="DryingHood" parent="Salon" unique_id=2006794774 instance=ExtResource("24_addyj")]
+[node name="DryingHood" parent="Salon" unique_id=127130793 instance=ExtResource("24_addyj")]
 transform = Transform3D(0.087155804, 0, -0.9961947, 0, 1, 0, 0.9961947, 0, 0.087155804, 1.66, 0, -0.74)
 metadata/cable_round = AABB(-0.17578, 0.00036461465, -0.4452474, 0.7775239, 1.6823643, 0.6599914)
 
-[node name="DryingHood" parent="Salon/DryingHood" index="0" unique_id=314460294]
+[node name="DryingHood" parent="Salon/DryingHood" index="0" unique_id=2144108856]
 gi_mode = 0
 
-[node name="HoodLead" parent="Salon/DryingHood/DryingHood" index="1" unique_id=994587203]
+[node name="HoodLead" parent="Salon/DryingHood/DryingHood" index="1" unique_id=1010433494]
 gi_mode = 0
 
-[node name="HoodPilot" parent="Salon/DryingHood/DryingHood" index="2" unique_id=817857732]
+[node name="HoodPilot" parent="Salon/DryingHood/DryingHood" index="2" unique_id=991509043]
 gi_mode = 0
 
-[node name="HoodTop" parent="Salon/DryingHood/DryingHood" index="3" unique_id=1373214235]
+[node name="HoodTop" parent="Salon/DryingHood/DryingHood" index="3" unique_id=209650846]
 layers = 8193
 gi_mode = 0
 
-[node name="HoodVisor" parent="Salon/DryingHood/DryingHood" index="4" unique_id=1968120174]
+[node name="HoodVisor" parent="Salon/DryingHood/DryingHood" index="4" unique_id=1269792875]
 layers = 8193
 cast_shadow = 0
 gi_mode = 0
 
-[node name="LookHood" type="Node3D" parent="Salon" unique_id=457952177]
+[node name="LookHood" type="Node3D" parent="Salon" unique_id=445025359]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.66, 1.5, -0.74)
 script = ExtResource("10_8imac")
 kind = "look"
@@ -835,7 +835,7 @@ target = "hood"
 radius = 0.2
 reach = 1.8
 
-[node name="PlugHood" type="Node3D" parent="Salon" unique_id=1714393442]
+[node name="PlugHood" type="Node3D" parent="Salon" unique_id=1255652045]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.66, 1.5, -0.74)
 script = ExtResource("10_8imac")
 kind = "hood"
@@ -843,14 +843,14 @@ target = "hood"
 radius = 0.21
 reach = 2.1
 
-[node name="HoodChair" parent="Salon" unique_id=251253104 instance=ExtResource("25_h2xs5")]
+[node name="HoodChair" parent="Salon" unique_id=2073989916 instance=ExtResource("25_h2xs5")]
 transform = Transform3D(0.1391731, 0, -0.99026805, 0, 1, 0, 0.99026805, 0, 0.1391731, 1.66, 0, -0.74)
 metadata/cable_round = AABB(-0.31, 0, -0.3233099, 0.62, 0.87571114, 0.59851795)
 
-[node name="HoodChair" parent="Salon/HoodChair" index="0" unique_id=2040729157]
+[node name="HoodChair" parent="Salon/HoodChair" index="0" unique_id=706196798]
 gi_mode = 0
 
-[node name="LookBasin" type="Node3D" parent="Salon" unique_id=1553510072]
+[node name="LookBasin" type="Node3D" parent="Salon" unique_id=792325149]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.92, -3.06)
 script = ExtResource("10_8imac")
 kind = "look"
@@ -858,7 +858,7 @@ target = "basin"
 radius = 0.24
 reach = 1.8
 
-[node name="LookPlaces" type="Node3D" parent="Salon" unique_id=1973746284]
+[node name="LookPlaces" type="Node3D" parent="Salon" unique_id=1157741018]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.08, 1.45, 0.21)
 script = ExtResource("10_8imac")
 kind = "look"
@@ -866,13 +866,13 @@ target = "ovals"
 radius = 0.42
 reach = 2.4
 
-[node name="Hooks" parent="Salon" unique_id=1373241930 instance=ExtResource("26_u5owv")]
+[node name="Hooks" parent="Salon" unique_id=793986289 instance=ExtResource("26_u5owv")]
 transform = Transform3D(-4.3709722e-08, 3.8144898e-10, -1, 0.008726535, 0.9999619, 0, 0.9999619, -0.008726535, -4.371139e-08, 2.1, 1.66, 2.36)
 
-[node name="HookBoard" parent="Salon/Hooks" index="0" unique_id=640889720]
+[node name="HookBoard" parent="Salon/Hooks" index="0" unique_id=1718811875]
 gi_mode = 0
 
-[node name="Four" type="Label3D" parent="Salon/Hooks" unique_id=1499986210]
+[node name="Four" type="Label3D" parent="Salon/Hooks" unique_id=437234351]
 transform = Transform3D(0.9876884, -0.15643448, 0, 0.15643448, 0.9876884, 0, 0, 0, 1, 0.332, 0.041, 0.0188)
 pixel_size = 0.00040625
 shaded = true
@@ -885,13 +885,13 @@ font = SubResource("SystemFont_5mdh2")
 font_size = 64
 outline_size = 0
 
-[node name="Cape" parent="Salon/Hooks" unique_id=1683544673 instance=ExtResource("27_aqago")]
+[node name="Cape" parent="Salon/Hooks" unique_id=1018452321 instance=ExtResource("27_aqago")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12238017, 0.015655274, 0.077999994)
 
-[node name="Cape" parent="Salon/Hooks/Cape" index="0" unique_id=133761859]
+[node name="Cape" parent="Salon/Hooks/Cape" index="0" unique_id=1302488747]
 gi_mode = 0
 
-[node name="LookHooks" type="Node3D" parent="Salon/Hooks" unique_id=1185974247]
+[node name="LookHooks" type="Node3D" parent="Salon/Hooks" unique_id=636009467]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.04)
 script = ExtResource("10_8imac")
 kind = "look"
@@ -899,16 +899,16 @@ target = "hooks"
 radius = 0.22
 reach = 1.8
 
-[node name="PriceBoard" parent="Salon" unique_id=1061804511 instance=ExtResource("28_aegny")]
+[node name="PriceBoard" parent="Salon" unique_id=217135749 instance=ExtResource("28_aegny")]
 transform = Transform3D(-4.3700137e-08, -9.916948e-10, -1, -0.022687333, 0.9997426, 0, 0.9997426, 0.022687333, -4.371139e-08, 2.1, 1.78, 1.08)
 
-[node name="PriceBoard" parent="Salon/PriceBoard" index="0" unique_id=2094829946]
+[node name="PriceBoard" parent="Salon/PriceBoard" index="0" unique_id=555173812]
 gi_mode = 0
 
-[node name="Counter" parent="Salon" unique_id=1356697041 instance=ExtResource("29_e8b64")]
+[node name="Counter" parent="Salon" unique_id=1508851598 instance=ExtResource("29_e8b64")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.85, 0, 1.1)
 
-[node name="LookTill" type="Node3D" parent="Salon" unique_id=1083313890]
+[node name="LookTill" type="Node3D" parent="Salon" unique_id=1371558316]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.83, 0.96, 1.34)
 script = ExtResource("10_8imac")
 kind = "look"
@@ -916,31 +916,31 @@ target = "till"
 radius = 0.12
 reach = 1.7
 
-[node name="Fibre" type="Node3D" parent="Salon" unique_id=1142295910 groups=["device"]]
+[node name="Fibre" type="Node3D" parent="Salon" unique_id=1413878346 groups=["device"]]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.1, 1.34, 0.66)
 script = ExtResource("30_4ede0")
 device_id = "o_fibre"
 port_names = PackedStringArray("lan")
 flag_offset = Vector3(-0.09, 0.07, 0.13)
 
-[node name="Model" parent="Salon/Fibre" unique_id=1598595951 instance=ExtResource("31_j2s8d")]
+[node name="Model" parent="Salon/Fibre" unique_id=308042994 instance=ExtResource("31_j2s8d")]
 
-[node name="FibreBox" parent="Salon/Fibre/Model" index="0" unique_id=2130660856]
+[node name="FibreBox" parent="Salon/Fibre/Model" index="0" unique_id=1671868640]
 gi_mode = 0
 
-[node name="Act_01" parent="Salon/Fibre/Model/FibreBox" index="0" unique_id=1339690278]
+[node name="Act_01" parent="Salon/Fibre/Model/FibreBox" index="0" unique_id=523800097]
 gi_mode = 0
 
-[node name="Led_01" parent="Salon/Fibre/Model/FibreBox" index="2" unique_id=1676767358]
+[node name="Led_01" parent="Salon/Fibre/Model/FibreBox" index="2" unique_id=596341512]
 gi_mode = 0
 
-[node name="Led_Fibre" parent="Salon/Fibre/Model/FibreBox" index="3" unique_id=385543501]
+[node name="Led_Fibre" parent="Salon/Fibre/Model/FibreBox" index="3" unique_id=651248108]
 gi_mode = 0
 
-[node name="Led_Power" parent="Salon/Fibre/Model/FibreBox" index="4" unique_id=772217346]
+[node name="Led_Power" parent="Salon/Fibre/Model/FibreBox" index="4" unique_id=1325096260]
 gi_mode = 0
 
-[node name="LookFibre" type="Node3D" parent="Salon/Fibre" unique_id=1290146283]
+[node name="LookFibre" type="Node3D" parent="Salon/Fibre" unique_id=1905918497]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.04)
 script = ExtResource("10_8imac")
 kind = "look"
@@ -948,50 +948,50 @@ target = "o_fibre"
 radius = 0.09
 reach = 1.8
 
-[node name="FibrePowerAdapter" parent="Salon" unique_id=638637789 instance=ExtResource("32_ornqw")]
+[node name="FibrePowerAdapter" parent="Salon" unique_id=1135478821 instance=ExtResource("32_ornqw")]
 transform = Transform3D(-4.368476e-08, 1.5255054e-09, -1, 0.034899496, 0.99939084, 0, 0.99939084, -0.034899496, -4.371139e-08, 2.0898, 1.13, 0.978)
 
-[node name="PowerAdapter" parent="Salon/FibrePowerAdapter" index="0" unique_id=1962877837]
+[node name="PowerAdapter" parent="Salon/FibrePowerAdapter" index="0" unique_id=845636081]
 gi_mode = 0
 
-[node name="FibrePower" type="MeshInstance3D" parent="Salon" unique_id=1816510315]
+[node name="FibrePower" type="MeshInstance3D" parent="Salon" unique_id=1155896211]
 gi_mode = 0
 script = ExtResource("33_u4evk")
 points = PackedVector3Array(2.0723, 1.0813202, 0.9736963, 2.0723, 1.0613202, 0.9736963, 2.06, 1, 0.95, 2.07, 0.975, 0.8, 2.075, 1.06, 0.62, 2.089, 1.2145001, 0.60800004)
 radius = 0.0019
 colour = Color(0.16, 0.16, 0.17, 1)
 
-[node name="Mirrors" type="Node3D" parent="." unique_id=304069195]
+[node name="Mirrors" type="Node3D" parent="." unique_id=1587311738]
 
-[node name="Towels" parent="Mirrors" unique_id=695898368 instance=ExtResource("34_u8fc0")]
+[node name="Towels" parent="Mirrors" unique_id=2100335385 instance=ExtResource("34_u8fc0")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.875, 0, -1.95)
 metadata/cable_round = AABB(-0.6544297, -9.313226e-10, -0.17353818, 1.3169835, 0.0384, 0.2879142)
 
-[node name="MirrorTowels" parent="Mirrors/Towels" index="0" unique_id=1967897158]
+[node name="MirrorTowels" parent="Mirrors/Towels" index="0" unique_id=536715618]
 gi_mode = 0
 
-[node name="Mirror1" parent="Mirrors" unique_id=1918921316 instance=ExtResource("35_jwx3t")]
+[node name="Mirror1" parent="Mirrors" unique_id=1932982927 instance=ExtResource("35_jwx3t")]
 transform = Transform3D(0.026176995, 0.17358868, -0.98447025, 0, 0.9848077, 0.17364818, 0.99965733, -0.0045455876, 0.025779307, 1.895, 0.026, -1.56)
 metadata/cable_round = AABB(-0.28690165, 0.011149764, -0.016, 0.5738033, 0.8737005, 0.036647215)
 
-[node name="MirrorBack" parent="Mirrors/Mirror1" index="0" unique_id=1061139723]
+[node name="MirrorBack" parent="Mirrors/Mirror1" index="0" unique_id=19343380]
 gi_mode = 0
 
-[node name="Mirror2" parent="Mirrors" unique_id=1117693626 instance=ExtResource("36_mrvf5")]
+[node name="Mirror2" parent="Mirrors" unique_id=1329369661 instance=ExtResource("36_mrvf5")]
 transform = Transform3D(-0.034899462, 0.18212451, -0.98265594, 0, 0.9832549, 0.18223552, 0.99939084, 0.006359922, -0.03431507, 1.905, 0.034, -2.4)
 metadata/cable_round = AABB(-0.26784983, 0.011991441, -0.016, 0.53569967, 0.81201714, 0.036645737)
 
-[node name="MirrorBack" parent="Mirrors/Mirror2" index="0" unique_id=1779985105]
+[node name="MirrorBack" parent="Mirrors/Mirror2" index="0" unique_id=1853849882]
 gi_mode = 0
 
-[node name="Mirror3" parent="Mirrors" unique_id=1495465588 instance=ExtResource("37_vyt7o")]
+[node name="Mirror3" parent="Mirrors" unique_id=1353412357 instance=ExtResource("37_vyt7o")]
 transform = Transform3D(0.043619454, 0.19917817, -0.97899204, 0, 0.9799247, 0.19936793, 0.99904823, -0.0086963205, 0.04274378, 1.838, 0.034, -2.06)
 metadata/cable_round = AABB(-0.2869389, 0.011266202, -0.016, 0.5738778, 0.87346756, 0.036647126)
 
-[node name="MirrorBack" parent="Mirrors/Mirror3" index="0" unique_id=1345774866]
+[node name="MirrorBack" parent="Mirrors/Mirror3" index="0" unique_id=769520125]
 gi_mode = 0
 
-[node name="Whose" type="Label3D" parent="Mirrors/Mirror3" unique_id=2044314785]
+[node name="Whose" type="Label3D" parent="Mirrors/Mirror3" unique_id=180445942]
 transform = Transform3D(0.99254614, -0.121869616, 0, 0.121869616, 0.99254614, 0, 0, 0, 1, -0.026507078, 0.6339882, 0.0146)
 pixel_size = 0.000625
 shaded = true
@@ -1005,7 +1005,7 @@ font = SubResource("SystemFont_5mdh2")
 font_size = 64
 outline_size = 0
 
-[node name="LookMirrors" type="Node3D" parent="Mirrors" unique_id=693981481]
+[node name="LookMirrors" type="Node3D" parent="Mirrors" unique_id=1096496775]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.88, 0.5, -1.98)
 script = ExtResource("10_8imac")
 kind = "look"
@@ -1013,15 +1013,15 @@ target = "mirrors"
 radius = 0.36
 reach = 1.9
 
-[node name="Firm" type="Node3D" parent="." unique_id=84503164]
+[node name="Firm" type="Node3D" parent="." unique_id=1992770775]
 
-[node name="Coils" parent="Firm" unique_id=1058823850 instance=ExtResource("38_pyuyw")]
+[node name="Coils" parent="Firm" unique_id=1142288559 instance=ExtResource("38_pyuyw")]
 transform = Transform3D(-4.3709722e-08, 3.8144898e-10, -1, 0.008726535, 0.9999619, 0, 0.9999619, -0.008726535, -4.371139e-08, 2.1, 1.66, 2.36)
 
-[node name="FirmCoils" parent="Firm/Coils" index="0" unique_id=132348486]
+[node name="FirmCoils" parent="Firm/Coils" index="0" unique_id=896630160]
 gi_mode = 0
 
-[node name="KeyText" type="Label3D" parent="Firm/Coils" unique_id=1417170547]
+[node name="KeyText" type="Label3D" parent="Firm/Coils" unique_id=1956190219]
 transform = Transform3D(0.98768836, 0.15643449, 0, -0.15643449, 0.98768836, 0, 0, 0, 1, -0.353, -0.072, 0.0584)
 pixel_size = 0.0001328125
 shaded = true
@@ -1035,13 +1035,13 @@ font = SubResource("SystemFont_5mdh2")
 font_size = 64
 outline_size = 0
 
-[node name="Box1" parent="Firm" unique_id=1849161263 instance=ExtResource("39_5i7mt")]
+[node name="Box1" parent="Firm" unique_id=1428291069 instance=ExtResource("39_5i7mt")]
 transform = Transform3D(0.20791166, 0, 0.9781476, 0, 1, 0, -0.9781476, 0, 0.20791166, -1.78, 0, -2.42)
 
-[node name="MovingBox" parent="Firm/Box1" index="0" unique_id=935627978]
+[node name="MovingBox" parent="Firm/Box1" index="0" unique_id=632559602]
 gi_mode = 0
 
-[node name="BoxText" type="Label3D" parent="Firm/Box1" unique_id=987121561]
+[node name="BoxText" type="Label3D" parent="Firm/Box1" unique_id=1906634024]
 transform = Transform3D(0.99939084, 0.034899496, 0, -0.034899496, 0.99939084, 0, 0, 0, 1, 0.06, 0.2, 0.1606)
 pixel_size = 0.0008125
 shaded = true
@@ -1055,123 +1055,123 @@ font = SubResource("SystemFont_5mdh2")
 font_size = 64
 outline_size = 0
 
-[node name="Box2" parent="Firm" unique_id=2032139316 instance=ExtResource("40_2sfd1")]
+[node name="Box2" parent="Firm" unique_id=1363768913 instance=ExtResource("40_2sfd1")]
 transform = Transform3D(-0.19080903, 0, 0.98162717, 0, 1, 0, -0.98162717, 0, -0.19080903, -1.76, 0.34, -2.35)
 
-[node name="CableBox" parent="Firm/Box2" index="0" unique_id=1442462232]
+[node name="CableBox" parent="Firm/Box2" index="0" unique_id=1815357613]
 gi_mode = 0
 
-[node name="Thermos" parent="Firm" unique_id=1176452078 instance=ExtResource("41_056qx")]
+[node name="Thermos" parent="Firm" unique_id=1218726341 instance=ExtResource("41_056qx")]
 transform = Transform3D(0.90630776, 0, 0.42261827, 0, 1, 0, -0.42261827, 0, 0.90630776, 1.99, 0.94, 1.545)
 
-[node name="Thermos" parent="Firm/Thermos" index="0" unique_id=2075425253]
+[node name="Thermos" parent="Firm/Thermos" index="0" unique_id=1571071798]
 gi_mode = 0
 
-[node name="Router" type="Node3D" parent="Firm" unique_id=778902717 groups=["device"]]
+[node name="Router" type="Node3D" parent="Firm" unique_id=112631799 groups=["device"]]
 transform = Transform3D(-0.15643445, 0, -0.98768836, 0, 1, 0, 0.98768836, 0, -0.15643445, 1.895, 0.941, 0.8)
 script = ExtResource("30_4ede0")
 device_id = "o_router"
 port_names = PackedStringArray("wan", "lan1", "lan2", "lan3", "lan4")
 flag_offset = Vector3(0, 0.07, 0)
 
-[node name="Model" parent="Firm/Router" unique_id=1169514977 instance=ExtResource("42_quf2w")]
+[node name="Model" parent="Firm/Router" unique_id=164325059 instance=ExtResource("42_quf2w")]
 metadata/cable_case = AABB(-0.1015, 0, -0.0715, 0.203, 0.0403, 0.143)
 
-[node name="Router5" parent="Firm/Router/Model" index="0" unique_id=1831022577]
+[node name="Router5" parent="Firm/Router/Model" index="0" unique_id=1967114161]
 gi_mode = 0
 
-[node name="Act_01" parent="Firm/Router/Model/Router5" index="0" unique_id=599024221]
+[node name="Act_01" parent="Firm/Router/Model/Router5" index="0" unique_id=1088356741]
 gi_mode = 0
 
-[node name="Act_02" parent="Firm/Router/Model/Router5" index="1" unique_id=1072227414]
+[node name="Act_02" parent="Firm/Router/Model/Router5" index="1" unique_id=1385241047]
 gi_mode = 0
 
-[node name="Act_03" parent="Firm/Router/Model/Router5" index="2" unique_id=1811392483]
+[node name="Act_03" parent="Firm/Router/Model/Router5" index="2" unique_id=1187026317]
 gi_mode = 0
 
-[node name="Act_04" parent="Firm/Router/Model/Router5" index="3" unique_id=377045112]
+[node name="Act_04" parent="Firm/Router/Model/Router5" index="3" unique_id=1007614959]
 gi_mode = 0
 
-[node name="Act_05" parent="Firm/Router/Model/Router5" index="4" unique_id=2059327300]
+[node name="Act_05" parent="Firm/Router/Model/Router5" index="4" unique_id=137012091]
 gi_mode = 0
 
-[node name="Front_1" parent="Firm/Router/Model/Router5" index="6" unique_id=210304988]
+[node name="Front_1" parent="Firm/Router/Model/Router5" index="6" unique_id=1033815999]
 gi_mode = 0
 
-[node name="Front_2" parent="Firm/Router/Model/Router5" index="7" unique_id=1492857247]
+[node name="Front_2" parent="Firm/Router/Model/Router5" index="7" unique_id=149778188]
 gi_mode = 0
 
-[node name="Front_3" parent="Firm/Router/Model/Router5" index="8" unique_id=348967481]
+[node name="Front_3" parent="Firm/Router/Model/Router5" index="8" unique_id=1643014687]
 gi_mode = 0
 
-[node name="Front_4" parent="Firm/Router/Model/Router5" index="9" unique_id=688461870]
+[node name="Front_4" parent="Firm/Router/Model/Router5" index="9" unique_id=1689161764]
 gi_mode = 0
 
-[node name="Front_Wan" parent="Firm/Router/Model/Router5" index="10" unique_id=658658704]
+[node name="Front_Wan" parent="Firm/Router/Model/Router5" index="10" unique_id=1566183184]
 gi_mode = 0
 
-[node name="Led_01" parent="Firm/Router/Model/Router5" index="12" unique_id=1837925363]
+[node name="Led_01" parent="Firm/Router/Model/Router5" index="12" unique_id=1534540239]
 gi_mode = 0
 
-[node name="Led_02" parent="Firm/Router/Model/Router5" index="13" unique_id=825035125]
+[node name="Led_02" parent="Firm/Router/Model/Router5" index="13" unique_id=2027947317]
 gi_mode = 0
 
-[node name="Led_03" parent="Firm/Router/Model/Router5" index="14" unique_id=1170277504]
+[node name="Led_03" parent="Firm/Router/Model/Router5" index="14" unique_id=1283574921]
 gi_mode = 0
 
-[node name="Led_04" parent="Firm/Router/Model/Router5" index="15" unique_id=1856814926]
+[node name="Led_04" parent="Firm/Router/Model/Router5" index="15" unique_id=63349273]
 gi_mode = 0
 
-[node name="Led_05" parent="Firm/Router/Model/Router5" index="16" unique_id=81489000]
+[node name="Led_05" parent="Firm/Router/Model/Router5" index="16" unique_id=1464721350]
 gi_mode = 0
 
-[node name="Led_Power" parent="Firm/Router/Model/Router5" index="17" unique_id=1724221574]
+[node name="Led_Power" parent="Firm/Router/Model/Router5" index="17" unique_id=1682529247]
 gi_mode = 0
 
-[node name="ModelR8" parent="Firm/Router" unique_id=1833368492 instance=ExtResource("43_vysy1")]
+[node name="ModelR8" parent="Firm/Router" unique_id=2064972770 instance=ExtResource("43_vysy1")]
 visible = false
 metadata/cable_case = AABB(-0.137, 0, -0.083, 0.24, 0.0471, 0.154)
 
-[node name="RouterR8" parent="Firm/Router/ModelR8" index="0" unique_id=1595367726]
+[node name="RouterR8" parent="Firm/Router/ModelR8" index="0" unique_id=1825704054]
 gi_mode = 0
 
-[node name="Act_01" parent="Firm/Router/ModelR8/RouterR8" index="0" unique_id=1777379936]
+[node name="Act_01" parent="Firm/Router/ModelR8/RouterR8" index="0" unique_id=1405099423]
 gi_mode = 0
 
-[node name="Act_02" parent="Firm/Router/ModelR8/RouterR8" index="1" unique_id=2095879640]
+[node name="Act_02" parent="Firm/Router/ModelR8/RouterR8" index="1" unique_id=330640348]
 gi_mode = 0
 
-[node name="Act_03" parent="Firm/Router/ModelR8/RouterR8" index="2" unique_id=2128182702]
+[node name="Act_03" parent="Firm/Router/ModelR8/RouterR8" index="2" unique_id=1920119660]
 gi_mode = 0
 
-[node name="Act_04" parent="Firm/Router/ModelR8/RouterR8" index="3" unique_id=1718115652]
+[node name="Act_04" parent="Firm/Router/ModelR8/RouterR8" index="3" unique_id=85023478]
 gi_mode = 0
 
-[node name="Act_05" parent="Firm/Router/ModelR8/RouterR8" index="4" unique_id=353122350]
+[node name="Act_05" parent="Firm/Router/ModelR8/RouterR8" index="4" unique_id=1066496072]
 gi_mode = 0
 
-[node name="Led_01" parent="Firm/Router/ModelR8/RouterR8" index="7" unique_id=1495304776]
+[node name="Led_01" parent="Firm/Router/ModelR8/RouterR8" index="7" unique_id=1953308171]
 gi_mode = 0
 
-[node name="Led_02" parent="Firm/Router/ModelR8/RouterR8" index="8" unique_id=551417499]
+[node name="Led_02" parent="Firm/Router/ModelR8/RouterR8" index="8" unique_id=920177434]
 gi_mode = 0
 
-[node name="Led_03" parent="Firm/Router/ModelR8/RouterR8" index="9" unique_id=1599919585]
+[node name="Led_03" parent="Firm/Router/ModelR8/RouterR8" index="9" unique_id=1005797068]
 gi_mode = 0
 
-[node name="Led_04" parent="Firm/Router/ModelR8/RouterR8" index="10" unique_id=417774177]
+[node name="Led_04" parent="Firm/Router/ModelR8/RouterR8" index="10" unique_id=742727727]
 gi_mode = 0
 
-[node name="Led_05" parent="Firm/Router/ModelR8/RouterR8" index="11" unique_id=567587346]
+[node name="Led_05" parent="Firm/Router/ModelR8/RouterR8" index="11" unique_id=1137700580]
 gi_mode = 0
 
-[node name="Led_Power" parent="Firm/Router/ModelR8/RouterR8" index="12" unique_id=573036466]
+[node name="Led_Power" parent="Firm/Router/ModelR8/RouterR8" index="12" unique_id=1342727156]
 gi_mode = 0
 
-[node name="Led_Sys" parent="Firm/Router/ModelR8/RouterR8" index="13" unique_id=180001347]
+[node name="Led_Sys" parent="Firm/Router/ModelR8/RouterR8" index="13" unique_id=1182977977]
 gi_mode = 0
 
-[node name="UseRouter" type="Node3D" parent="Firm/Router" unique_id=1518670111]
+[node name="UseRouter" type="Node3D" parent="Firm/Router" unique_id=115107702]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 script = ExtResource("10_8imac")
 kind = "router5"
@@ -1179,7 +1179,7 @@ target = "o_router"
 radius = 0.11
 reach = 1.8
 
-[node name="ModelLabel" type="Label3D" parent="Firm/Router" unique_id=356661128]
+[node name="ModelLabel" type="Label3D" parent="Firm/Router" unique_id=774778369]
 transform = Transform3D(0.9997015, 0.024432179, 0, -0.024432179, 0.9997015, 0, 0, 0, 1, 0.0812848, 0.02774069, 0.0705)
 pixel_size = 9.0625e-05
 shaded = true
@@ -1194,20 +1194,20 @@ outline_size = 0
 horizontal_alignment = 0
 vertical_alignment = 0
 
-[node name="RouterPowerAdapter" parent="Firm" unique_id=1020911213 instance=ExtResource("44_lyk2u")]
+[node name="RouterPowerAdapter" parent="Firm" unique_id=224965679 instance=ExtResource("44_lyk2u")]
 transform = Transform3D(-4.3651482e-08, -2.2876774e-09, -1, -0.05233596, 0.9986295, 0, 0.9986295, 0.05233596, -4.371139e-08, 2.0898, 1.13, 1.052)
 
-[node name="PowerAdapter" parent="Firm/RouterPowerAdapter" index="0" unique_id=1698055540]
+[node name="PowerAdapter" parent="Firm/RouterPowerAdapter" index="0" unique_id=1315451163]
 gi_mode = 0
 
-[node name="RouterPower" type="MeshInstance3D" parent="Firm" unique_id=171737537]
+[node name="RouterPower" type="MeshInstance3D" parent="Firm" unique_id=186350116]
 gi_mode = 0
 script = ExtResource("33_u4evk")
 points = PackedVector3Array(2.0642998, 1.0720031, 1.0599756, 2.0642998, 1.0520031, 1.0599756, 2.05, 0.985, 1.06, 2.03, 0.9485, 1, 1.9, 0.9478, 0.955, 1.79, 0.9478, 0.9, 1.7686598, 0.9505, 0.7150824, 1.8136598, 0.9565, 0.7030824)
 radius = 0.0019
 colour = Color(0.05, 0.05, 0.055, 1)
 
-[node name="BarbroPc" type="Node3D" parent="Firm" unique_id=1628829185 groups=["device"]]
+[node name="BarbroPc" type="Node3D" parent="Firm" unique_id=882470716 groups=["device"]]
 transform = Transform3D(0.121869326, 0, -0.99254614, 0, 1, 0, 0.99254614, 0, 0.121869326, 1.815, 0.941, 1.275)
 visible = false
 script = ExtResource("30_4ede0")
@@ -1215,83 +1215,83 @@ device_id = "b_pc"
 port_names = PackedStringArray("eth0")
 flag_offset = Vector3(0, 0.3, 0)
 
-[node name="Model" parent="Firm/BarbroPc" unique_id=1340368151 instance=ExtResource("45_amtcr")]
+[node name="Model" parent="Firm/BarbroPc" unique_id=767679105 instance=ExtResource("45_amtcr")]
 
-[node name="BarbroLaptop" parent="Firm/BarbroPc/Model" index="0" unique_id=233997427]
+[node name="BarbroLaptop" parent="Firm/BarbroPc/Model" index="0" unique_id=1530130277]
 gi_mode = 0
 
-[node name="Act_01" parent="Firm/BarbroPc/Model/BarbroLaptop" index="0" unique_id=416630103]
+[node name="Act_01" parent="Firm/BarbroPc/Model/BarbroLaptop" index="0" unique_id=187093359]
 gi_mode = 0
 
-[node name="Led_01" parent="Firm/BarbroPc/Model/BarbroLaptop" index="2" unique_id=378516742]
+[node name="Led_01" parent="Firm/BarbroPc/Model/BarbroLaptop" index="2" unique_id=1944300912]
 gi_mode = 0
 
-[node name="BarbroLid" type="Node3D" parent="Firm" unique_id=7719535 groups=["monitor"]]
+[node name="BarbroLid" type="Node3D" parent="Firm" unique_id=1258414869 groups=["monitor"]]
 transform = Transform3D(0.121869326, 0, -0.99254614, 0, 1, 0, 0.99254614, 0, 0.121869326, 1.815, 0.941, 1.275)
 visible = false
 script = ExtResource("46_mje4t")
 device_id = "b_pc"
 screen_pixels = Vector2i(1280, 960)
 
-[node name="Model" parent="Firm/BarbroLid" unique_id=44357293 instance=ExtResource("47_5pobg")]
+[node name="Model" parent="Firm/BarbroLid" unique_id=1694082010 instance=ExtResource("47_5pobg")]
 
-[node name="BarbroLaptopLid" parent="Firm/BarbroLid/Model" index="0" unique_id=1485827821]
+[node name="BarbroLaptopLid" parent="Firm/BarbroLid/Model" index="0" unique_id=145983003]
 gi_mode = 0
 
-[node name="Screen" parent="Firm/BarbroLid/Model/BarbroLaptopLid" index="0" unique_id=402441290]
+[node name="Screen" parent="Firm/BarbroLid/Model/BarbroLaptopLid" index="0" unique_id=843716405]
 gi_mode = 0
 
-[node name="Chair" parent="Firm" unique_id=117986352 instance=ExtResource("48_1aoyy")]
+[node name="Chair" parent="Firm" unique_id=849697136 instance=ExtResource("48_1aoyy")]
 transform = Transform3D(0.2756374, 0, 0.9612617, 0, 1, 0, -0.9612617, 0, 0.2756374, -1.34, 0, -1.52)
 metadata/cable_round = AABB(-0.298, 0, -0.30253124, 0.61508846, 0.8035161, 0.78549427)
 
-[node name="SalonChair" parent="Firm/Chair" index="0" unique_id=488239941]
+[node name="SalonChair" parent="Firm/Chair" index="0" unique_id=1535455549]
 gi_mode = 0
 
-[node name="StartLamp" type="Node3D" parent="Firm" unique_id=1367460269]
+[node name="StartLamp" type="Node3D" parent="Firm" unique_id=1392458051]
 transform = Transform3D(-0.9999254, 0.012217001, -8.742278e-08, 0.012217001, 0.9999254, 0, 8.7416254e-08, -1.0680442e-09, -1, 0.1, 2.066, 3.35)
 visible = false
 script = ExtResource("49_5ylej")
 
-[node name="Model" parent="Firm/StartLamp" unique_id=1829140879 instance=ExtResource("50_hp7bt")]
+[node name="Model" parent="Firm/StartLamp" unique_id=687882453 instance=ExtResource("50_hp7bt")]
 
-[node name="StartLamp" parent="Firm/StartLamp/Model" index="0" unique_id=1456444841]
+[node name="StartLamp" parent="Firm/StartLamp/Model" index="0" unique_id=1510167427]
 gi_mode = 0
 
-[node name="Chain_L" parent="Firm/StartLamp/Model/StartLamp" index="1" unique_id=1431407169]
+[node name="Chain_L" parent="Firm/StartLamp/Model/StartLamp" index="1" unique_id=683172945]
 gi_mode = 0
 
-[node name="Chain_R" parent="Firm/StartLamp/Model/StartLamp" index="2" unique_id=1250024630]
+[node name="Chain_R" parent="Firm/StartLamp/Model/StartLamp" index="2" unique_id=1124774525]
 gi_mode = 0
 
-[node name="Green_1" parent="Firm/StartLamp/Model/StartLamp" index="3" unique_id=623074047]
+[node name="Green_1" parent="Firm/StartLamp/Model/StartLamp" index="3" unique_id=1246013484]
 gi_mode = 0
 
-[node name="Green_2" parent="Firm/StartLamp/Model/StartLamp" index="4" unique_id=518348105]
+[node name="Green_2" parent="Firm/StartLamp/Model/StartLamp" index="4" unique_id=202333935]
 gi_mode = 0
 
-[node name="Green_3" parent="Firm/StartLamp/Model/StartLamp" index="5" unique_id=531738377]
+[node name="Green_3" parent="Firm/StartLamp/Model/StartLamp" index="5" unique_id=1526587512]
 gi_mode = 0
 
-[node name="Red_1" parent="Firm/StartLamp/Model/StartLamp" index="8" unique_id=419320336]
+[node name="Red_1" parent="Firm/StartLamp/Model/StartLamp" index="8" unique_id=1243569681]
 gi_mode = 0
 
-[node name="Red_2" parent="Firm/StartLamp/Model/StartLamp" index="9" unique_id=852932265]
+[node name="Red_2" parent="Firm/StartLamp/Model/StartLamp" index="9" unique_id=319253877]
 gi_mode = 0
 
-[node name="Red_3" parent="Firm/StartLamp/Model/StartLamp" index="10" unique_id=1683353635]
+[node name="Red_3" parent="Firm/StartLamp/Model/StartLamp" index="10" unique_id=206396956]
 gi_mode = 0
 
-[node name="Red_4" parent="Firm/StartLamp/Model/StartLamp" index="11" unique_id=377406568]
+[node name="Red_4" parent="Firm/StartLamp/Model/StartLamp" index="11" unique_id=512133260]
 gi_mode = 0
 
-[node name="TapeStrips" parent="Firm/StartLamp/Model/StartLamp" index="16" unique_id=2070515783]
+[node name="TapeStrips" parent="Firm/StartLamp/Model/StartLamp" index="16" unique_id=1438523712]
 gi_mode = 0
 
-[node name="TapeWires" parent="Firm/StartLamp/Model/StartLamp" index="17" unique_id=882322489]
+[node name="TapeWires" parent="Firm/StartLamp/Model/StartLamp" index="17" unique_id=663978670]
 gi_mode = 0
 
-[node name="LampPickUp" type="Node3D" parent="Firm/StartLamp" unique_id=1281927376]
+[node name="LampPickUp" type="Node3D" parent="Firm/StartLamp" unique_id=238718138]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0.02)
 script = ExtResource("10_8imac")
 kind = "lamp"
@@ -1300,7 +1300,7 @@ radius = 0.17
 reach = 1.9
 enabled = false
 
-[node name="LampHooks" type="Node3D" parent="Firm" unique_id=767479162]
+[node name="LampHooks" type="Node3D" parent="Firm" unique_id=871243946]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1024434, 2.265985, 3.33)
 script = ExtResource("10_8imac")
 kind = "put"
@@ -1309,133 +1309,133 @@ radius = 0.3
 reach = 2.2
 enabled = false
 
-[node name="StartLampLead" type="Node3D" parent="Firm" unique_id=152314269]
+[node name="StartLampLead" type="Node3D" parent="Firm" unique_id=1607680131]
 visible = false
 
-[node name="Adapter" parent="Firm/StartLampLead" unique_id=2109191137 instance=ExtResource("32_ornqw")]
+[node name="Adapter" parent="Firm/StartLampLead" unique_id=1686640609 instance=ExtResource("32_ornqw")]
 transform = Transform3D(-4.3651482e-08, -2.2876774e-09, 1, -0.05233596, 0.9986295, 0, -0.9986295, -0.05233596, -4.371139e-08, -2.0898, 0.985, 1.587)
 
-[node name="PowerAdapter" parent="Firm/StartLampLead/Adapter" index="0" unique_id=1962877837]
+[node name="PowerAdapter" parent="Firm/StartLampLead/Adapter" index="0" unique_id=845636081]
 gi_mode = 0
 
-[node name="Cable" type="MeshInstance3D" parent="Firm/StartLampLead" unique_id=1201423791]
+[node name="Cable" type="MeshInstance3D" parent="Firm/StartLampLead" unique_id=1410834155]
 gi_mode = 0
 script = ExtResource("33_u4evk")
 points = PackedVector3Array(0.08655082, 2.1111677, 3.3702, 0.08719361, 2.0993128, 3.3707232, 0.085550815, 2.0871677, 3.3711998, 0.07796889, 2.0732155, 3.3715103, 0.06585355, 2.0586889, 3.371728, 0.05, 2.047, 3.372, 0.035688058, 2.0414915, 3.3722868, 0.018482108, 2.0378335, 3.3726294, -0.0006537568, 2.0356402, 3.373, -0.020755459, 2.0345268, 3.3733704, -0.040858887, 2.0341086, 3.373713, -0.06, 2.034, 3.374, -0.07873121, 2.033737, 3.374202, -0.097946845, 2.0335348, 3.374335, -0.117164224, 2.0340266, 3.3744404, -0.13590068, 2.035846, 3.374559, -0.15367347, 2.039626, 3.3747318, -0.17, 2.046, 3.375, -0.18532573, 2.0552542, 3.3753858, -0.19989514, 2.0668452, 3.3758569, -0.21347776, 2.0804439, 3.3763838, -0.2258431, 2.095722, 3.3769364, -0.23676068, 2.1123502, 3.3774848, -0.246, 2.13, 3.378, -0.25189334, 2.1457524, 3.37841, -0.25614515, 2.163156, 3.3788335, -0.2590894, 2.1818397, 3.3792624, -0.2610601, 2.2014313, 3.379689, -0.26239124, 2.2215593, 3.3801048, -0.2634168, 2.2418518, 3.380502, -0.2644708, 2.2619374, 3.380872, -0.2658872, 2.2814438, 3.3812075, -0.268, 2.3, 3.3815, -0.27011335, 2.319016, 3.381759, -0.27149552, 2.338898, 3.3819873, -0.27260312, 2.358996, 3.3821871, -0.2738926, 2.378661, 3.3823593, -0.27582055, 2.3972433, 3.382505, -0.2788434, 2.4140935, 3.3826263, -0.2834177, 2.4285624, 3.382724, -0.29, 2.44, 3.3828, -0.30108678, 2.45031, 3.3828497, -0.31411391, 2.4563851, 3.3828444, -0.33008406, 2.4602678, 3.3828168, -0.35, 2.464, 3.3828, -0.36127502, 2.46588, 3.3828, -0.3739697, 2.4674249, 3.3828, -0.38798258, 2.4686596, 3.3828, -0.40321225, 2.469609, 3.3828, -0.41955724, 2.4702978, 3.3828, -0.4369162, 2.4707503, 3.3828, -0.4551876, 2.4709916, 3.3828, -0.4742701, 2.4710462, 3.3828, -0.49406222, 2.4709387, 3.3828, -0.51446253, 2.4706938, 3.3828, -0.5353697, 2.4703364, 3.3828, -0.55668217, 2.469891, 3.3828, -0.5782985, 2.4693825, 3.3828, -0.60011744, 2.4688354, 3.3828, -0.6220375, 2.4682744, 3.3828, -0.6439571, 2.4677243, 3.3828, -0.66577494, 2.4672096, 3.3828, -0.68738955, 2.4667552, 3.3828, -0.70869964, 2.4663856, 3.3828, -0.7296035, 2.4661257, 3.3828, -0.75, 2.466, 3.3828, -0.7682588, 2.465937, 3.3828, -0.7867074, 2.4658399, 3.3828, -0.80533177, 2.4657123, 3.3828, -0.824118, 2.4655569, 3.3828, -0.84305197, 2.4653766, 3.3828, -0.86211973, 2.465174, 3.3828, -0.88130724, 2.4649527, 3.3828, -0.9006005, 2.464715, 3.3828, -0.91998553, 2.464464, 3.3828, -0.93944836, 2.464203, 3.3828, -0.95897484, 2.4639342, 3.3828, -0.9785512, 2.4636612, 3.3828, -0.9981632, 2.4633863, 3.3828, -1.0177971, 2.4631128, 3.3828, -1.0374385, 2.462844, 3.3828, -1.0570737, 2.4625819, 3.3828, -1.0766888, 2.46233, 3.3828, -1.0962694, 2.4620912, 3.3828, -1.1158017, 2.4618683, 3.3828, -1.1352719, 2.4616644, 3.3828, -1.1546657, 2.4614823, 3.3828, -1.1739691, 2.4613247, 3.3828, -1.1931684, 2.4611948, 3.3828, -1.2122492, 2.4610956, 3.3828, -1.2311977, 2.4610295, 3.3828, -1.25, 2.461, 3.3828, -1.2701993, 2.4610138, 3.3828, -1.2906108, 2.4610744, 3.3828, -1.3111959, 2.4611773, 3.3828, -1.331916, 2.461318, 3.3828, -1.3527327, 2.4614913, 3.3828, -1.3736073, 2.4616933, 3.3828, -1.3945013, 2.461919, 3.3828, -1.4153764, 2.4621637, 3.3828, -1.4361937, 2.4624236, 3.3828, -1.4569148, 2.4626927, 3.3828, -1.4775012, 2.4629674, 3.3828, -1.4979143, 2.4632428, 3.3828, -1.5181156, 2.4635143, 3.3828, -1.5380665, 2.4637773, 3.3828, -1.5577286, 2.4640274, 3.3828, -1.5770633, 2.4642594, 3.3828, -1.5960319, 2.4644692, 3.3828, -1.6145961, 2.4646518, 3.3828, -1.6327173, 2.464803, 3.3828, -1.6503567, 2.4649181, 3.3828, -1.667476, 2.4649923, 3.3828, -1.6840366, 2.4650214, 3.3828, -1.7, 2.465, 3.3828, -1.7217815, 2.464988, 3.3828037, -1.7433712, 2.4650562, 3.3828127, -1.7645932, 2.4651604, 3.3828256, -1.7852714, 2.4652562, 3.3828397, -1.8052295, 2.4653, 3.3828533, -1.824292, 2.465248, 3.3828638, -1.8422819, 2.4650555, 3.3828695, -1.8590239, 2.4646783, 3.382868, -1.8743416, 2.464073, 3.3828576, -1.8880589, 2.4631946, 3.3828354, -1.9, 2.462, 3.3828, -1.921941, 2.4596162, 3.382279, -1.938, 2.453, 3.3825, -1.9483063, 2.4405265, 3.384496, -1.9561174, 2.4235582, 3.387436, -1.962, 2.405, 3.39, -1.9652884, 2.3889031, 3.3915205, -1.9667515, 2.372087, 3.3927164, -1.9673388, 2.3529778, 3.3936791, -1.968, 2.33, 3.3945, -1.9684379, 2.3168013, 3.3948445, -1.9687604, 2.3023193, 3.3951142, -1.9689794, 2.2866557, 3.395316, -1.9691073, 2.2699118, 3.395457, -1.969156, 2.2521882, 3.3955448, -1.969138, 2.2335868, 3.395586, -1.9690651, 2.2142088, 3.3955877, -1.9689497, 2.1941552, 3.3955574, -1.9688039, 2.1735282, 3.3955014, -1.9686397, 2.152428, 3.395428, -1.9684695, 2.1309564, 3.3953428, -1.9683052, 2.1092148, 3.3952541, -1.9681592, 2.087304, 3.3951688, -1.9680436, 2.0653262, 3.3950934, -1.9679704, 2.043382, 3.3950355, -1.9679519, 2.0215728, 3.395002, -1.968, 2, 3.395, -1.9680749, 1.9825561, 3.3950121, -1.9681611, 1.9647251, 3.3950222, -1.9682583, 1.946538, 3.3950305, -1.9683653, 1.9280248, 3.3950374, -1.968482, 1.9092163, 3.3950424, -1.9686074, 1.8901428, 3.3950465, -1.968741, 1.870835, 3.3950489, -1.9688824, 1.8513232, 3.39505, -1.9690307, 1.831638, 3.3950503, -1.9691852, 1.8118098, 3.3950493, -1.9693455, 1.7918692, 3.395048, -1.9695108, 1.7718465, 3.3950455, -1.9696805, 1.7517725, 3.3950424, -1.969854, 1.7316774, 3.3950388, -1.9700307, 1.711592, 3.395035, -1.9702098, 1.6915466, 3.395031, -1.9703908, 1.6715714, 3.3950264, -1.9705731, 1.6516974, 3.3950222, -1.970756, 1.6319549, 3.3950179, -1.9709389, 1.6123743, 3.3950138, -1.971121, 1.5929863, 3.39501, -1.9713019, 1.5738212, 3.3950067, -1.9714808, 1.5549095, 3.395004, -1.9716574, 1.5362818, 3.395002, -1.9718306, 1.5179685, 3.3950005, -1.972, 1.5, 3.395, -1.9721017, 1.4787735, 3.395, -1.9720343, 1.4570494, 3.395, -1.9718299, 1.4349496, 3.395, -1.9715203, 1.412597, 3.395, -1.9711375, 1.3901129, 3.395, -1.9707134, 1.36762, 3.395, -1.9702802, 1.3452405, 3.395, -1.9698699, 1.3230965, 3.395, -1.969514, 1.3013101, 3.395, -1.9692448, 1.2800037, 3.395, -1.9690944, 1.2592992, 3.395, -1.9690948, 1.239319, 3.395, -1.9692776, 1.2201853, 3.395, -1.9696751, 1.20202, 3.395, -1.970319, 1.1849456, 3.395, -1.9712415, 1.1690843, 3.395, -1.9724746, 1.1545581, 3.395, -1.97405, 1.1414893, 3.395, -1.976, 1.13, 3.395, -1.9811028, 1.1064774, 3.39507, -1.9874946, 1.08882, 3.39514, -1.998, 1.076, 3.395, -2.0113163, 1.0700076, 3.395567, -2.028164, 1.0675516, 3.3965902, -2.0454292, 1.0668198, 3.3963184, -2.06, 1.066, 3.393, -2.0730746, 1.0648767, 3.3848097, -2.083992, 1.0644252, 3.3734128, -2.092, 1.064, 3.36, -2.095588, 1.0634375, 3.3480399, -2.096536, 1.0628717, 3.3351386, -2.0963411, 1.0623701, 3.3196678, -2.0965, 1.062, 3.3, -2.0968423, 1.0619025, 3.2894363, -2.0971308, 1.0618573, 3.2775786, -2.0973692, 1.0618603, 3.2645013, -2.0975604, 1.0619075, 3.2502801, -2.0977077, 1.061995, 3.2349901, -2.0978146, 1.0621185, 3.2187061, -2.0978842, 1.0622743, 3.2015033, -2.0979197, 1.0624582, 3.183457, -2.0979247, 1.0626663, 3.1646419, -2.0979023, 1.0628943, 3.1451335, -2.0978558, 1.0631386, 3.125007, -2.0977883, 1.0633949, 3.1043375, -2.0977035, 1.0636593, 3.0831995, -2.0976043, 1.0639277, 3.0616689, -2.0974941, 1.064196, 3.0398207, -2.0973763, 1.0644605, 3.0177298, -2.0972543, 1.0647168, 2.995471, -2.097131, 1.0649612, 2.97312, -2.09701, 1.0651894, 2.950752, -2.0968943, 1.0653976, 2.9284413, -2.0967875, 1.0655816, 2.9062638, -2.0966928, 1.0657376, 2.8842947, -2.0966134, 1.0658613, 2.8626082, -2.0965526, 1.0659492, 2.8412802, -2.0965135, 1.0659966, 2.820386, -2.0965, 1.066, 2.8, -2.0965, 1.0659684, 2.7814238, -2.0965, 1.0659115, 2.7626524, -2.0965, 1.0658312, 2.7437, -2.0965, 1.0657284, 2.7245822, -2.0965, 1.0656049, 2.7053134, -2.0965, 1.0654621, 2.6859083, -2.0965, 1.0653018, 2.666382, -2.0965, 1.065125, 2.646749, -2.0965, 1.0649334, 2.6270251, -2.0965, 1.0647287, 2.6072242, -2.0965, 1.0645121, 2.5873616, -2.0965, 1.0642853, 2.567452, -2.0965, 1.0640496, 2.5475101, -2.0965, 1.0638067, 2.5275512, -2.0965, 1.0635577, 2.5075896, -2.0965, 1.0633045, 2.4876406, -2.0965, 1.0630486, 2.467719, -2.0965, 1.0627912, 2.4478395, -2.0965, 1.0625339, 2.428017, -2.0965, 1.0622784, 2.4082663, -2.0965, 1.0620258, 2.3886023, -2.0965, 1.061778, 2.36904, -2.0965, 1.0615361, 2.349594, -2.0965, 1.0613018, 2.3302794, -2.0965, 1.0610768, 2.3111107, -2.0965, 1.0608622, 2.2921033, -2.0965, 1.0606595, 2.2732716, -2.0965, 1.0604706, 2.2546306, -2.0965, 1.0602968, 2.236195, -2.0965, 1.0601394, 2.21798, -2.0965, 1.06, 2.2, -2.0965028, 1.0599331, 2.1791916, -2.096511, 1.0600176, 2.1580346, -2.0965233, 1.0602317, 2.1366012, -2.0965395, 1.0605533, 2.1149628, -2.0965586, 1.0609608, 2.0931904, -2.0965796, 1.061432, 2.0713563, -2.096602, 1.0619453, 2.0495312, -2.0966249, 1.0624787, 2.0277874, -2.0966475, 1.0630101, 2.0061963, -2.0966692, 1.0635179, 1.9848291, -2.0966887, 1.06398, 1.9637576, -2.0967062, 1.0643747, 1.9430534, -2.0967197, 1.0646799, 1.9227878, -2.0967295, 1.0648739, 1.9030324, -2.0967343, 1.0649346, 1.8838588, -2.096733, 1.0648404, 1.8653386, -2.0967257, 1.0645692, 1.8475432, -2.0967107, 1.0640992, 1.8305444, -2.0966878, 1.0634084, 1.8144134, -2.096656, 1.062475, 1.799222, -2.0966146, 1.061277, 1.7850416, -2.0965629, 1.0597926, 1.7719437, -2.0965, 1.058, 1.76, -2.0963988, 1.0543996, 1.7387799, -2.0963235, 1.0508133, 1.720621, -2.096199, 1.0462272, 1.7050723, -2.0959496, 1.0396274, 1.6916823, -2.0955, 1.03, 1.68, -2.0951433, 1.0169504, 1.6717045, -2.0949452, 1.0001844, 1.6663357, -2.0946193, 0.98140407, 1.6626873, -2.0938773, 0.9623117, 1.6595527, -2.0924335, 0.9446095, 1.6557257, -2.09, 0.93, 1.65, -2.0849423, 0.91476357, 1.6403441, -2.0782259, 0.90032566, 1.6291184, -2.0719714, 0.88994503, 1.618216, -2.0683, 0.88688046, 1.6095301, -2.0694559, 0.9020306, 1.6004593, -2.0723, 0.9228805, 1.59553, -2.0723, 0.93688047, 1.59553)
 radius = 0.0022
 colour = Color(0.05, 0.05, 0.055, 1)
 
-[node name="Staple1" type="MeshInstance3D" parent="Firm/StartLampLead" unique_id=1533793932]
+[node name="Staple1" type="MeshInstance3D" parent="Firm/StartLampLead" unique_id=542124237]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 2.464, 3.3828)
 material_override = SubResource("StandardMaterial3D_rwng0")
 gi_mode = 0
 mesh = SubResource("BoxMesh_4eicx")
 
-[node name="Staple2" type="MeshInstance3D" parent="Firm/StartLampLead" unique_id=2017241040]
+[node name="Staple2" type="MeshInstance3D" parent="Firm/StartLampLead" unique_id=920341966]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.83, 2.4655, 3.3828)
 material_override = SubResource("StandardMaterial3D_rwng0")
 gi_mode = 0
 mesh = SubResource("BoxMesh_rpcck")
 
-[node name="Staple3" type="MeshInstance3D" parent="Firm/StartLampLead" unique_id=1266228826]
+[node name="Staple3" type="MeshInstance3D" parent="Firm/StartLampLead" unique_id=737007609]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.33, 2.4615, 3.3828)
 material_override = SubResource("StandardMaterial3D_rwng0")
 gi_mode = 0
 mesh = SubResource("BoxMesh_68al5")
 
-[node name="Staple4" type="MeshInstance3D" parent="Firm/StartLampLead" unique_id=356760710]
+[node name="Staple4" type="MeshInstance3D" parent="Firm/StartLampLead" unique_id=1044296740]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.84, 2.4635, 3.3828)
 material_override = SubResource("StandardMaterial3D_rwng0")
 gi_mode = 0
 mesh = SubResource("BoxMesh_wyirf")
 
-[node name="Staple5" type="MeshInstance3D" parent="Firm/StartLampLead" unique_id=426275444]
+[node name="Staple5" type="MeshInstance3D" parent="Firm/StartLampLead" unique_id=1442391452]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.968, 1.96, 3.395)
 material_override = SubResource("StandardMaterial3D_rwng0")
 gi_mode = 0
 mesh = SubResource("BoxMesh_e8ava")
 
-[node name="Staple6" type="MeshInstance3D" parent="Firm/StartLampLead" unique_id=999015948]
+[node name="Staple6" type="MeshInstance3D" parent="Firm/StartLampLead" unique_id=1556360494]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.973, 1.42, 3.395)
 material_override = SubResource("StandardMaterial3D_rwng0")
 gi_mode = 0
 mesh = SubResource("BoxMesh_lgakn")
 
-[node name="Staple7" type="MeshInstance3D" parent="Firm/StartLampLead" unique_id=715447332]
+[node name="Staple7" type="MeshInstance3D" parent="Firm/StartLampLead" unique_id=815865576]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0965, 1.063, 3.14)
 material_override = SubResource("StandardMaterial3D_rwng0")
 gi_mode = 0
 mesh = SubResource("BoxMesh_75bj1")
 
-[node name="Staple8" type="MeshInstance3D" parent="Firm/StartLampLead" unique_id=1225829809]
+[node name="Staple8" type="MeshInstance3D" parent="Firm/StartLampLead" unique_id=1398912136]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0965, 1.0625, 2.48)
 material_override = SubResource("StandardMaterial3D_rwng0")
 gi_mode = 0
 mesh = SubResource("BoxMesh_gr7nl")
 
-[node name="Staple9" type="MeshInstance3D" parent="Firm/StartLampLead" unique_id=1244124522]
+[node name="Staple9" type="MeshInstance3D" parent="Firm/StartLampLead" unique_id=219369907]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0965, 1.058, 1.83)
 material_override = SubResource("StandardMaterial3D_rwng0")
 gi_mode = 0
 mesh = SubResource("BoxMesh_ays1h")
 
-[node name="StartLampCoil" type="Node3D" parent="Firm" unique_id=348129223]
+[node name="StartLampCoil" type="Node3D" parent="Firm" unique_id=780504671]
 visible = false
 
-[node name="Adapter" parent="Firm/StartLampCoil" unique_id=827190499 instance=ExtResource("32_ornqw")]
+[node name="Adapter" parent="Firm/StartLampCoil" unique_id=252048021 instance=ExtResource("32_ornqw")]
 transform = Transform3D(-0.9393727, 0.3428978, 0, 0, 0, 1, 0.3428978, 0.9393727, 0, 1.954, 0.9414, 1.334)
 metadata/hangs = true
 
-[node name="PowerAdapter" parent="Firm/StartLampCoil/Adapter" index="0" unique_id=1962877837]
+[node name="PowerAdapter" parent="Firm/StartLampCoil/Adapter" index="0" unique_id=845636081]
 gi_mode = 0
 
-[node name="Cable" type="MeshInstance3D" parent="Firm/StartLampCoil" unique_id=1326390298]
+[node name="Cable" type="MeshInstance3D" parent="Firm/StartLampCoil" unique_id=379419797]
 gi_mode = 0
 script = ExtResource("33_u4evk")
 points = PackedVector3Array(1.6677809, 0.9886302, 1.3487226, 1.6560748, 0.98623776, 1.3496307, 1.6457809, 0.9826302, 1.3527225, 1.6387957, 0.9752714, 1.3616464, 1.6341143, 0.9659307, 1.3741317, 1.634, 0.959, 1.386, 1.6434078, 0.9564452, 1.400423, 1.66, 0.9565, 1.412, 1.6757454, 0.9562175, 1.4163787, 1.6950543, 0.95627207, 1.4180957, 1.715586, 0.95644057, 1.4182649, 1.735, 0.9565, 1.418, 1.7519706, 0.95677, 1.4172597, 1.7688358, 0.9572431, 1.4156289, 1.7850331, 0.9572196, 1.4136837, 1.8, 0.956, 1.412, 1.8141328, 0.95253783, 1.4116021, 1.8270781, 0.94797915, 1.4112836, 1.84, 0.9445, 1.408, 1.8530679, 0.9436, 1.3981932, 1.8665082, 0.9436, 1.3837245, 1.8791418, 0.9436, 1.3707352, 1.8897886, 0.9438, 1.3653668, 1.8992989, 0.9439081, 1.3733832, 1.9082987, 0.9440875, 1.3849554, 1.9204067, 0.94423175, 1.3918624, 1.9336809, 0.944375, 1.396445, 1.9477965, 0.9445189, 1.3984258, 1.9620699, 0.9446625, 1.397799, 1.9759626, 0.9448061, 1.3944445, 1.9889511, 0.94495, 1.3885946, 2.0003757, 0.9450934, 1.3803806, 2.0099394, 0.94523746, 1.3701892, 2.0170312, 0.9453809, 1.3584152, 2.0215878, 0.945525, 1.3455358, 2.0231996, 0.9456686, 1.3321149, 2.022038, 0.94581246, 1.3186684, 2.0179596, 0.94595635, 1.3057922, 2.0113587, 0.9461, 1.2939593, 2.0023522, 0.94624394, 1.2836959, 1.9914924, 0.94638747, 1.2753202, 1.9791284, 0.94653124, 1.2692335, 1.9658356, 0.946675, 1.2655245, 1.9521649, 0.9468184, 1.2644188, 1.9385699, 0.9469625, 1.2657942, 1.9257317, 0.94710565, 1.2696395, 1.9139096, 0.94725, 1.2757087, 1.9037824, 0.94739306, 1.28373, 1.895431, 0.9475375, 1.2934117, 1.889387, 0.94768065, 1.3042822, 1.8855985, 0.94782495, 1.3160238, 1.8843691, 0.9479685, 1.3280942, 1.885529, 0.9481125, 1.3401414, 1.8891648, 0.9482564, 1.3516729, 1.8949708, 0.94839996, 1.3623229, 1.9028757, 0.948544, 1.3717018, 1.9124368, 0.9486875, 1.3795019, 1.9234645, 0.94883156, 1.3854291, 1.9354323, 0.94897497, 1.3893139, 1.9480318, 0.94911885, 1.3909507, 1.9607433, 0.9492625, 1.3903474, 1.9731393, 0.94940615, 1.3874156, 1.9847856, 0.94955, 1.3823284, 1.9951813, 0.94969356, 1.3751599, 2.004021, 0.9498375, 1.3662208, 2.0108228, 0.9499811, 1.3557558, 2.0154376, 0.950125, 1.3442011, 2.0174942, 0.95026886, 1.3319187, 2.0170443, 0.9504125, 1.3194538, 2.0138736, 0.95055676, 1.307209, 2.008286, 0.9507, 1.2957643, 2.000236, 0.9508443, 1.2855124, 1.9902686, 0.95098746, 1.276933, 1.9785297, 0.9511316, 1.2703817, 1.9656925, 0.951275, 1.266107, 1.9521254, 0.9514189, 1.2643783, 1.9384587, 0.95156246, 1.2651697, 1.925267, 0.95170593, 1.2685707, 1.9129999, 0.95185, 1.2743402, 1.9023271, 0.9519932, 1.2823026, 1.8934687, 0.9521375, 1.292096, 1.8870147, 0.95228076, 1.3032857, 1.8829685, 0.952425, 1.3154532, 1.8816966, 0.95256853, 1.3280149, 1.8830041, 0.9527125, 1.3405386, 1.8869864, 0.9528563, 1.3524349, 1.8932712, 0.953, 1.3633213, 1.9017094, 0.95314384, 1.3727, 1.9118122, 0.9532875, 1.3803252, 1.9232289, 0.9534312, 1.3858354, 1.9354663, 0.95357496, 1.3891757, 1.9480125, 0.9537184, 1.3901536, 1.9604828, 0.9538625, 1.3888841, 1.9722698, 0.95400566, 1.3853827, 1.9831468, 0.95414996, 1.379863, 1.9925189, 0.95429313, 1.3725579, 2.0002983, 0.9544375, 1.3637247, 2.0060158, 0.9545808, 1.3537574, 2.009688, 0.95472497, 1.3429533, 2.0110312, 0.9548687, 1.331761, 2.0101686, 0.9550125, 1.3205354, 2.0069885, 0.95515645, 1.3096839, 2.0017574, 0.9553, 1.2995989, 1.9944887, 0.9554442, 1.2906117, 1.9856089, 0.9555875, 1.2830735, 1.9752364, 0.95573175, 1.2772528, 1.9639102, 0.955875, 1.2733635, 1.9518738, 0.956019, 1.271616, 1.9396805, 0.9561625, 1.2720324, 1.9277146, 0.9563062, 1.2747235, 1.9164464, 0.95645, 1.2795249, 1.9063604, 0.9565936, 1.2863858, 1.8977834, 0.95673746, 1.294989, 1.8911982, 0.95688117, 1.3050995, 1.8867548, 0.957025, 1.3162748, 1.8848261, 0.9571688, 1.3281432, 1.8853459, 0.95731246, 1.3401703, 1.8885164, 0.9574566, 1.3519309, 1.894023, 0.9576, 1.3628798, 1.9018764, 0.95774424, 1.3726033, 1.9115452, 0.9578875, 1.380677, 1.9228332, 0.95803154, 1.3867399, 1.9351162, 0.958175, 1.3906012, 1.9479766, 0.9583186, 1.3920109, 1.9608651, 0.9584625, 1.3910317, 1.9731808, 0.95860577, 1.387614, 1.9845665, 0.95875, 1.3819988, 1.9943621, 0.9588932, 1.3744036, 2.0024276, 0.9590375, 1.3651524, 2.008213, 0.9591806, 1.3547022, 2.011764, 0.95932496, 1.3434038, 2.0127645, 0.9594684, 1.3318326, 2.0114145, 0.9596125, 1.3203394, 2.0076568, 0.95975626, 1.3094788, 2.0018272, 0.95989996, 1.2995579, 1.9940813, 0.9600438, 1.2910258, 1.9848439, 0.9601875, 1.2840818, 1.974432, 0.9603312, 1.2790408, 1.9632747, 0.96047497, 1.275951, 1.9518121, 0.9606185, 1.2749801, 1.9403934, 0.9607625, 1.2760376, 1.9272029, 0.96049786, 1.2800003, 1.9194582, 0.96105, 1.2840554, 1.9324093, 0.96586746, 1.2853355, 1.9430057, 0.9589, 1.286383)
 radius = 0.0022
 colour = Color(0.05, 0.05, 0.055, 1)
 
-[node name="Desk" type="Node3D" parent="." unique_id=538284792]
+[node name="Desk" type="Node3D" parent="." unique_id=1952538516]
 transform = Transform3D(0.017452383, 0, 0.9998477, 0, 1, 0, -0.9998477, 0, 0.017452383, -1.655, 0, 0.16)
 
-[node name="Top" parent="Desk" unique_id=573095759 instance=ExtResource("51_c31fo")]
+[node name="Top" parent="Desk" unique_id=16908094 instance=ExtResource("51_c31fo")]
 
-[node name="Leaf" parent="Desk/Top/DoorDesk" parent_id_path=PackedInt32Array(573095759, 957412045) index="2" unique_id=983559092]
+[node name="Leaf" parent="Desk/Top/DoorDesk" parent_id_path=PackedInt32Array(16908094, 858985793) index="2" unique_id=2097686342]
 gi_mode = 0
 
-[node name="TrestleA" parent="Desk/Top/DoorDesk" parent_id_path=PackedInt32Array(573095759, 957412045) index="3" unique_id=1991840443]
+[node name="TrestleA" parent="Desk/Top/DoorDesk" parent_id_path=PackedInt32Array(16908094, 858985793) index="3" unique_id=59828048]
 gi_mode = 0
 
-[node name="TrestleB" parent="Desk/Top/DoorDesk" parent_id_path=PackedInt32Array(573095759, 957412045) index="4" unique_id=292612774]
+[node name="TrestleB" parent="Desk/Top/DoorDesk" parent_id_path=PackedInt32Array(16908094, 858985793) index="4" unique_id=1516737671]
 gi_mode = 0
 
-[node name="Pc" type="Node3D" parent="Desk" unique_id=1255937610 groups=["device"]]
+[node name="Pc" type="Node3D" parent="Desk" unique_id=613111421 groups=["device"]]
 transform = Transform3D(0.9702957, 0, -0.2419219, 0, 1, 0, 0.2419219, 0, 0.9702957, 0.8, 0.735, -0.115)
 script = ExtResource("30_4ede0")
 device_id = "o_pc"
 port_names = PackedStringArray("eth0")
 flag_offset = Vector3(0, 0.45, 0)
-metadata/cable_round = AABB(-0.095400006, 0, -0.22729999, 0.18990001, 0.429, 0.45369998)
+metadata/cable_round = AABB(-0.095400006, 0, -0.2279, 0.18990001, 0.429, 0.4543)
 
-[node name="Model" parent="Desk/Pc" unique_id=275259161 instance=ExtResource("52_8upe7")]
+[node name="Model" parent="Desk/Pc" unique_id=421125335 instance=ExtResource("52_8upe7")]
 
-[node name="PcPatched" parent="Desk/Pc/Model" index="0" unique_id=1223858926]
+[node name="PcPatched" parent="Desk/Pc/Model" index="0" unique_id=2032242454]
 gi_mode = 0
 
-[node name="Act_01" parent="Desk/Pc/Model/PcPatched" index="0" unique_id=425633209]
+[node name="Act_01" parent="Desk/Pc/Model/PcPatched" index="0" unique_id=795040225]
 gi_mode = 0
 
-[node name="Led_01" parent="Desk/Pc/Model/PcPatched" index="6" unique_id=1390722591]
+[node name="Led_01" parent="Desk/Pc/Model/PcPatched" index="7" unique_id=1524997331]
 gi_mode = 0
 
-[node name="Led_Hdd" parent="Desk/Pc/Model/PcPatched" index="7" unique_id=1045861676]
+[node name="Led_Hdd" parent="Desk/Pc/Model/PcPatched" index="8" unique_id=1870643579]
 gi_mode = 0
 
-[node name="Led_Power" parent="Desk/Pc/Model/PcPatched" index="8" unique_id=1983930394]
+[node name="Led_Power" parent="Desk/Pc/Model/PcPatched" index="9" unique_id=173349805]
 gi_mode = 0
 
-[node name="TapeText" type="Label3D" parent="Desk/Pc" unique_id=1203760714]
+[node name="TapeText" type="Label3D" parent="Desk/Pc" unique_id=123387956]
 transform = Transform3D(0.9989706, -0.045362994, 0, 0.045362994, 0.9989706, 0, 0, 0, 1, 0.004, 0.264, 0.221)
 pixel_size = 0.0001375
 shaded = true
@@ -1448,44 +1448,44 @@ font = SubResource("SystemFont_5mdh2")
 font_size = 64
 outline_size = 0
 
-[node name="Monitor" type="Node3D" parent="Desk" unique_id=920057483 groups=["monitor"]]
+[node name="Monitor" type="Node3D" parent="Desk" unique_id=1141812569 groups=["monitor"]]
 transform = Transform3D(0.9986295, 0, -0.05233596, 0, 1, 0, 0.05233596, 0, 0.9986295, 0.06, 0.735, -0.13)
 script = ExtResource("46_mje4t")
 device_id = "o_pc"
 metadata/cable_round = AABB(-0.206, 0, -0.09414, 0.412, 0.43455374, 0.16428)
 
-[node name="Model" parent="Desk/Monitor" unique_id=1110965532 instance=ExtResource("53_oblcg")]
+[node name="Model" parent="Desk/Monitor" unique_id=492021865 instance=ExtResource("53_oblcg")]
 
-[node name="Monitor" parent="Desk/Monitor/Model" index="0" unique_id=1000889485]
+[node name="Monitor" parent="Desk/Monitor/Model" index="0" unique_id=684871238]
 gi_mode = 0
 
-[node name="Led_Power" parent="Desk/Monitor/Model/Monitor" index="2" unique_id=1212961328]
+[node name="Led_Power" parent="Desk/Monitor/Model/Monitor" index="2" unique_id=353782000]
 gi_mode = 0
 
-[node name="Screen" parent="Desk/Monitor/Model/Monitor" index="3" unique_id=2127426342]
+[node name="Screen" parent="Desk/Monitor/Model/Monitor" index="3" unique_id=1146326639]
 gi_mode = 0
 
-[node name="Keyboard" parent="Desk" unique_id=549661728 instance=ExtResource("54_siqkm")]
+[node name="Keyboard" parent="Desk" unique_id=1532957223 instance=ExtResource("54_siqkm")]
 transform = Transform3D(0.99939084, 0, 0.034899496, 0, 1, 0, -0.034899496, 0, 0.99939084, 0.03, 0.735, 0.195)
 metadata/cable_round = AABB(-0.225, -0.0008, -0.09150001, 0.45, 0.025799999, 0.158)
 
-[node name="Keyboard" parent="Desk/Keyboard" index="0" unique_id=70129584]
+[node name="Keyboard" parent="Desk/Keyboard" index="0" unique_id=277539705]
 gi_mode = 0
 
-[node name="Mouse" parent="Desk" unique_id=856166448 instance=ExtResource("55_p30ui")]
+[node name="Mouse" parent="Desk" unique_id=1978356609 instance=ExtResource("55_p30ui")]
 transform = Transform3D(0.98162717, 0, -0.190809, 0, 1, 0, 0.190809, 0, 0.98162717, 0.36, 0.735, 0.185)
 metadata/cable_round = AABB(-0.029159978, 0.0005, -0.0635, 0.058319956, 0.035992216, 0.12100001)
 
-[node name="Mouse" parent="Desk/Mouse" index="0" unique_id=818379844]
+[node name="Mouse" parent="Desk/Mouse" index="0" unique_id=1391745420]
 gi_mode = 0
 
-[node name="Lamp" parent="Desk" unique_id=346910055 instance=ExtResource("56_g2ay5")]
+[node name="Lamp" parent="Desk" unique_id=1836572089 instance=ExtResource("56_g2ay5")]
 transform = Transform3D(0.9135454, 0, 0.40673664, 0, 1, 0, -0.40673664, 0, 0.9135454, -0.62, 0.735, -0.352)
 
-[node name="ArmLamp" parent="Desk/Lamp" index="0" unique_id=1717434779]
+[node name="ArmLamp" parent="Desk/Lamp" index="0" unique_id=770439641]
 gi_mode = 0
 
-[node name="UseLamp" type="Node3D" parent="Desk/Lamp" unique_id=849587259]
+[node name="UseLamp" type="Node3D" parent="Desk/Lamp" unique_id=914699034]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 script = ExtResource("10_8imac")
 kind = "light"
@@ -1493,42 +1493,42 @@ target = "desk_lamp"
 radius = 0.14
 reach = 1.9
 
-[node name="Strip" parent="Desk" unique_id=1654390338 instance=ExtResource("57_y1bed")]
+[node name="Strip" parent="Desk" unique_id=1719271069 instance=ExtResource("57_y1bed")]
 transform = Transform3D(0.99254614, -0.12186935, 0, -5.3270783e-09, -4.338557e-08, 1, -0.12186935, -0.99254614, -4.371139e-08, 0.21, 0.001, -0.2)
 
-[node name="PowerStrip" parent="Desk/Strip" index="0" unique_id=509652138]
+[node name="PowerStrip" parent="Desk/Strip" index="0" unique_id=1172262474]
 gi_mode = 0
 
-[node name="Led_Rocker" parent="Desk/Strip/PowerStrip" index="3" unique_id=1084000993]
+[node name="Led_Rocker" parent="Desk/Strip/PowerStrip" index="3" unique_id=1511098701]
 gi_mode = 0
 
-[node name="Plug_1" parent="Desk/Strip/PowerStrip" index="4" unique_id=1673214364]
+[node name="Plug_1" parent="Desk/Strip/PowerStrip" index="4" unique_id=1130197799]
 gi_mode = 0
 
-[node name="Plug_2" parent="Desk/Strip/PowerStrip" index="5" unique_id=1384092342]
+[node name="Plug_2" parent="Desk/Strip/PowerStrip" index="5" unique_id=1677351305]
 gi_mode = 0
 
-[node name="Mug" parent="Desk" unique_id=804155560 instance=ExtResource("58_0qnut")]
+[node name="Mug" parent="Desk" unique_id=701443125 instance=ExtResource("58_0qnut")]
 transform = Transform3D(-0.64278764, 0, 0.76604444, 0, 1, 0, -0.76604444, 0, -0.64278764, -0.33, 0.735, 0.235)
 metadata/cable_round = AABB(-0.0421, 0, -0.0421, 0.1091, 0.0856, 0.0842)
 
-[node name="Mug" parent="Desk/Mug" index="0" unique_id=537537430]
+[node name="Mug" parent="Desk/Mug" index="0" unique_id=71494981]
 gi_mode = 0
 
-[node name="Clipboard" parent="Desk" unique_id=1679545666 instance=ExtResource("59_m13qg")]
+[node name="Clipboard" parent="Desk" unique_id=1345250391 instance=ExtResource("59_m13qg")]
 transform = Transform3D(-0.12186929, 0, 0.99254614, 0, 1, 0, -0.99254614, 0, -0.12186929, -0.72, 0.735, 0.13)
 
-[node name="Clipboard" parent="Desk/Clipboard" index="0" unique_id=371260893]
+[node name="Clipboard" parent="Desk/Clipboard" index="0" unique_id=11166625]
 gi_mode = 0
 
-[node name="Paper" parent="Desk/Clipboard/Clipboard" index="0" unique_id=1575025141]
+[node name="Paper" parent="Desk/Clipboard/Clipboard" index="0" unique_id=717712553]
 gi_mode = 0
 
-[node name="Drawing" type="Node3D" parent="Desk/Clipboard" unique_id=1690938723]
+[node name="Drawing" type="Node3D" parent="Desk/Clipboard" unique_id=1234075363]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.0055, 0.015999999)
 script = ExtResource("60_2qor2")
 
-[node name="UseDrawing" type="Node3D" parent="Desk/Clipboard" unique_id=648809241]
+[node name="UseDrawing" type="Node3D" parent="Desk/Clipboard" unique_id=1666088089]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
 script = ExtResource("10_8imac")
 kind = "thing"
@@ -1536,98 +1536,98 @@ target = "drawing"
 radius = 0.15
 reach = 1.9
 
-[node name="Plugs" parent="Desk" unique_id=430838946 instance=ExtResource("61_a3n75")]
+[node name="Plugs" parent="Desk" unique_id=2084189729 instance=ExtResource("61_a3n75")]
 transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -0.44, 0.735, -0.23)
 metadata/cable_round = AABB(-0.042, -0.002362507, -0.042, 0.11862014, 0.020939007, 0.08459441)
 
-[node name="JarLidPlugs" parent="Desk/Plugs" index="0" unique_id=1842629738]
+[node name="JarLidPlugs" parent="Desk/Plugs" index="0" unique_id=1764521759]
 gi_mode = 0
 
-[node name="VgaCable" type="MeshInstance3D" parent="Desk" unique_id=265966977]
+[node name="VgaCable" type="MeshInstance3D" parent="Desk" unique_id=1750576420]
 gi_mode = 0
 script = ExtResource("33_u4evk")
 points = PackedVector3Array(0.0062312386, 0.84322596, -0.15493362, 0.0061582564, 0.82728684, -0.15354104, 0.004101474, 0.8206797, -0.16335745, 0.00026989728, 0.81488323, -0.18093592, -0.0033491144, 0.80916154, -0.20205207, -0.0047681998, 0.8027791, -0.22248155, -0.002, 0.795, -0.238, 0.0054213866, 0.78482753, -0.24779272, 0.01620914, 0.7726409, -0.25487098, 0.029486205, 0.7601406, -0.26025286, 0.04437551, 0.74902683, -0.26495653, 0.06, 0.741, -0.27, 0.07541236, 0.7389, -0.2749312, 0.09201755, 0.7389, -0.27937347, 0.10979724, 0.7389, -0.28351417, 0.1287331, 0.7389, -0.28754064, 0.14880681, 0.7389, -0.29164016, 0.17, 0.7389, -0.296, 0.18625112, 0.7389, -0.29932773, 0.2036142, 0.7389, -0.30275124, 0.22191471, 0.7389, -0.3062511, 0.24097808, 0.7389, -0.3098081, 0.2606297, 0.7389, -0.31340283, 0.28069508, 0.7389, -0.31701607, 0.30099964, 0.7389, -0.32062837, 0.32136875, 0.7389, -0.32422045, 0.3416279, 0.7389, -0.32777297, 0.36160257, 0.7389, -0.33126664, 0.3811181, 0.7389, -0.33468208, 0.4, 0.7389, -0.338, 0.41884366, 0.7389, -0.34134638, 0.43772426, 0.7389, -0.344734, 0.45658538, 0.7389, -0.34813207, 0.4753706, 0.7389, -0.35150987, 0.4940234, 0.7389, -0.35483652, 0.5124874, 0.7389, -0.35808128, 0.5307062, 0.7389, -0.36121345, 0.54862326, 0.7389, -0.36420217, 0.56618226, 0.7389, -0.36701667, 0.5833267, 0.7389, -0.36962622, 0.6, 0.7389, -0.372, 0.6206374, 0.7390874, -0.3747607, 0.6404189, 0.7389, -0.37726098, 0.6595878, 0.7389, -0.379505, 0.67838705, 0.7389, -0.38149682, 0.6970601, 0.7398713, -0.38324055, 0.71585, 0.7438888, -0.38474023, 0.735, 0.751, -0.386, 0.74913204, 0.7583105, -0.3867112, 0.76417655, 0.76757663, -0.38725507, 0.7798895, 0.7785394, -0.38764435, 0.7960268, 0.7909396, -0.38789192, 0.8123444, 0.8045182, -0.38801053, 0.8285982, 0.8190161, -0.3880131, 0.8445442, 0.83417416, -0.38791242, 0.85993814, 0.84973323, -0.3877213, 0.8745362, 0.8654342, -0.38745254, 0.88809425, 0.8810181, -0.38711908, 0.9003681, 0.8962257, -0.38673365, 0.9111139, 0.91079795, -0.38630912, 0.9200873, 0.92447567, -0.38585827, 0.92704445, 0.9369999, -0.38539398, 0.9343774, 0.9578955, -0.3851897, 0.93797547, 0.9800609, -0.3854623, 0.9389619, 1.0007784, -0.38525483, 0.93845993, 1.0173306, -0.38361046, 0.9375929, 1.027, -0.3795722, 0.9337222, 1.027, -0.36404747)
 radius = 0.0035
 colour = Color(0.05, 0.05, 0.055, 1)
 
-[node name="VgaInScreen" parent="Desk/VgaCable" unique_id=940378472 instance=ExtResource("62_33wq7")]
+[node name="VgaInScreen" parent="Desk/VgaCable" unique_id=422367149 instance=ExtResource("62_33wq7")]
 transform = Transform3D(0.9986295, -0.05213681, -0.004561376, 0, 0.08715568, -0.9961947, 0.05233596, 0.9948295, 0.08703623, 0.006447904, 0.8905452, -0.15906784)
 
-[node name="VgaPlug" parent="Desk/VgaCable/VgaInScreen" index="0" unique_id=1926190957]
+[node name="VgaPlug" parent="Desk/VgaCable/VgaInScreen" index="0" unique_id=1369958929]
 gi_mode = 0
 
-[node name="VgaInPc" parent="Desk/VgaCable" unique_id=309530081 instance=ExtResource("62_33wq7")]
+[node name="VgaInPc" parent="Desk/VgaCable" unique_id=1247327146 instance=ExtResource("62_33wq7")]
 transform = Transform3D(4.2412974e-08, 0.9702957, 0.24192207, 1, -4.3711395e-08, 0, 1.0574749e-08, 0.24192207, -0.9702957, 0.9222309, 1.027, -0.3179584)
 
-[node name="VgaPlug" parent="Desk/VgaCable/VgaInPc" index="0" unique_id=1926190957]
+[node name="VgaPlug" parent="Desk/VgaCable/VgaInPc" index="0" unique_id=1369958929]
 gi_mode = 0
 
-[node name="KeyboardCable" type="MeshInstance3D" parent="Desk" unique_id=2084852900]
+[node name="KeyboardCable" type="MeshInstance3D" parent="Desk" unique_id=335589633]
 gi_mode = 0
 script = ExtResource("33_u4evk")
 points = PackedVector3Array(0.026806695, 0.746, 0.10355573, 0.026248302, 0.746, 0.08756548, 0.036060672, 0.7450154, 0.08124978, 0.0531977, 0.7432786, 0.07618586, 0.074803725, 0.7412342, 0.07152325, 0.09802304, 0.7393265, 0.06641145, 0.120000005, 0.738, 0.06, 0.13619821, 0.7376, 0.053990938, 0.15294495, 0.7376, 0.047444113, 0.17015192, 0.7376, 0.04041542, 0.18773082, 0.7376, 0.032960743, 0.20559338, 0.7376, 0.025135972, 0.22365128, 0.73774064, 0.016997002, 0.24181624, 0.73792434, 0.008599712, 0.26, 0.738, 0, 0.27670902, 0.738, -0.0077279457, 0.29403833, 0.738, -0.0153882755, 0.31177947, 0.738, -0.023112355, 0.3297242, 0.738, -0.031031534, 0.34766415, 0.738, -0.03927718, 0.36539096, 0.738, -0.04798066, 0.38269627, 0.738, -0.057273313, 0.3993718, 0.738, -0.067286514, 0.41520914, 0.738, -0.07815162, 0.43, 0.738, -0.09, 0.44390613, 0.738, -0.10336252, 0.45696294, 0.738, -0.11816829, 0.46928847, 0.738, -0.13409586, 0.4810006, 0.738, -0.15082383, 0.49221736, 0.738, -0.16803075, 0.50305676, 0.738, -0.18539523, 0.51363677, 0.738, -0.2025958, 0.5240753, 0.738, -0.21931109, 0.5344904, 0.738, -0.23521961, 0.545, 0.738, -0.25, 0.5566129, 0.7379247, -0.26654682, 0.5672581, 0.7377491, -0.28318873, 0.5774794, 0.7376, -0.29947367, 0.5878204, 0.7376, -0.3149494, 0.5988251, 0.7376, -0.32916382, 0.611037, 0.7376, -0.34166473, 0.625, 0.738, -0.352, 0.6414224, 0.737965, -0.36015195, 0.65947217, 0.7376, -0.36611763, 0.6787457, 0.7376, -0.37029266, 0.69883895, 0.7376, -0.37307277, 0.7193483, 0.7376, -0.37485355, 0.73986995, 0.74058616, -0.37603077, 0.76, 0.747, -0.377, 0.7743518, 0.75354946, -0.37726498, 0.7898287, 0.7617802, -0.3767572, 0.80614305, 0.77148986, -0.37559152, 0.8230071, 0.78247595, -0.37388262, 0.84013325, 0.79453605, -0.37174544, 0.8572337, 0.80746764, -0.3692947, 0.8740207, 0.8210683, -0.36664525, 0.89020675, 0.8351356, -0.3639119, 0.905504, 0.849467, -0.36120945, 0.91962487, 0.86386013, -0.3586527, 0.9322815, 0.8781124, -0.35635647, 0.9431863, 0.8920215, -0.35443556, 0.9520516, 0.9053849, -0.35300478, 0.9585896, 0.9180001, -0.35217893, 0.96437323, 0.9372156, -0.35174298, 0.9663781, 0.9574371, -0.35183012, 0.96548486, 0.9776453, -0.3523363, 0.96257406, 0.9968211, -0.3531575, 0.9585262, 1.0139458, -0.3541898, 0.95422196, 1.0280001, -0.35532916, 0.94324696, 1.046824, -0.3600188, 0.93287545, 1.0580001, -0.36065143, 0.9290047, 1.0580001, -0.3451267)
 radius = 0.0022
 colour = Color(0.62, 0.6, 0.54, 1)
 
-[node name="KeysInPc" parent="Desk/KeyboardCable" unique_id=206854317 instance=ExtResource("63_anrru")]
+[node name="KeysInPc" parent="Desk/KeyboardCable" unique_id=171124803 instance=ExtResource("63_anrru")]
 transform = Transform3D(-0.9702957, 0, 0.24192207, 0, 1, 0, -0.24192207, 0, -0.9702957, 0.92150515, 1.0580001, -0.31504753)
 
-[node name="Ps2PlugKeyboard" parent="Desk/KeyboardCable/KeysInPc" index="0" unique_id=166820991]
+[node name="Ps2PlugKeyboard" parent="Desk/KeyboardCable/KeysInPc" index="0" unique_id=927066675]
 gi_mode = 0
 
-[node name="MouseCable" type="MeshInstance3D" parent="Desk" unique_id=700967237]
+[node name="MouseCable" type="MeshInstance3D" parent="Desk" unique_id=715996236]
 gi_mode = 0
 script = ExtResource("33_u4evk")
 points = PackedVector3Array(0.3721164, 0.7425, 0.12266667, 0.37516934, 0.7425, 0.10696064, 0.3807287, 0.7403983, 0.09482467, 0.39, 0.738, 0.08, 0.39757887, 0.7373727, 0.06990498, 0.4073601, 0.7372, 0.058342293, 0.41876698, 0.7372, 0.04552362, 0.43122277, 0.7372, 0.03166066, 0.4441507, 0.7374239, 0.016965115, 0.45697403, 0.7376927, 0.0016486957, 0.46911603, 0.7379104, -0.014076912, 0.48, 0.738, -0.030000001, 0.48899403, 0.738, -0.045207057, 0.49752524, 0.738, -0.061349824, 0.5056844, 0.738, -0.07822681, 0.5135621, 0.738, -0.095636554, 0.5212492, 0.738, -0.113377556, 0.5288363, 0.738, -0.13124835, 0.53641427, 0.738, -0.14904748, 0.54407376, 0.738, -0.16657346, 0.55190533, 0.738, -0.18362477, 0.56, 0.738, -0.2, 0.5690857, 0.7379311, -0.2188159, 0.57762796, 0.7377637, -0.23823938, 0.58599335, 0.73755693, -0.25774294, 0.59454846, 0.7373699, -0.27679914, 0.60366005, 0.73726153, -0.29488042, 0.6136948, 0.7372911, -0.3114593, 0.6250192, 0.73751754, -0.32600835, 0.638, 0.738, -0.338, 0.6540494, 0.73777896, -0.34765613, 0.67221713, 0.7372, -0.35468054, 0.69179374, 0.7372, -0.35963538, 0.7120697, 0.7372, -0.36308268, 0.73233575, 0.7372, -0.36558452, 0.7518823, 0.7393243, -0.3677029, 0.77, 0.747, -0.37, 0.782589, 0.7554884, -0.3715883, 0.7954537, 0.7664446, -0.37267596, 0.80843574, 0.77951264, -0.3733239, 0.82137686, 0.79433626, -0.3735929, 0.8341189, 0.81055945, -0.37354398, 0.84650344, 0.82782614, -0.37323788, 0.8583723, 0.84578025, -0.3727355, 0.86956716, 0.86406577, -0.37209773, 0.87992984, 0.8823264, -0.37138543, 0.88930196, 0.90020627, -0.3706594, 0.8975253, 0.9173492, -0.36998063, 0.90444165, 0.9333992, -0.36940992, 0.90989274, 0.9480001, -0.36900812, 0.91511244, 0.9693306, -0.3691285, 0.9176666, 0.9920431, -0.3698826, 0.9182402, 1.0142019, -0.37056503, 0.91751784, 1.0338714, -0.37047023, 0.91618454, 1.049116, -0.36889267, 0.914925, 1.0580001, -0.36512697, 0.91105425, 1.0580001, -0.34960222)
 radius = 0.0018
 colour = Color(0.62, 0.6, 0.54, 1)
 
-[node name="MouseInPc" parent="Desk/MouseCable" unique_id=479394722 instance=ExtResource("64_76guw")]
+[node name="MouseInPc" parent="Desk/MouseCable" unique_id=843309289 instance=ExtResource("64_76guw")]
 transform = Transform3D(-0.9702957, 0, 0.24192207, 0, 1, 0, -0.24192207, 0, -0.9702957, 0.9035547, 1.0580001, -0.31952307)
 
-[node name="Ps2PlugMouse" parent="Desk/MouseCable/MouseInPc" index="0" unique_id=627410585]
+[node name="Ps2PlugMouse" parent="Desk/MouseCable/MouseInPc" index="0" unique_id=505717599]
 gi_mode = 0
 
-[node name="PcPower" type="MeshInstance3D" parent="Desk" unique_id=1536728996]
+[node name="PcPower" type="MeshInstance3D" parent="Desk" unique_id=1986476163]
 gi_mode = 0
 script = ExtResource("33_u4evk")
 points = PackedVector3Array(0.061118066, 0.093, -0.1817196, 0.061118066, 0.109000005, -0.1817196, 0.06136474, 0.118806705, -0.18931463, 0.06177813, 0.12960893, -0.2020967, 0.062081963, 0.1428567, -0.21676032, 0.062, 0.16, -0.23, 0.06174002, 0.17207448, -0.23645213, 0.061375126, 0.18611313, -0.24292961, 0.06090859, 0.2018748, -0.24939772, 0.060343653, 0.21911833, -0.25582173, 0.059683587, 0.23760255, -0.26216698, 0.058931656, 0.25708628, -0.2683987, 0.058091108, 0.27732837, -0.2744822, 0.05716521, 0.29808772, -0.2803827, 0.05615722, 0.31912306, -0.28606558, 0.0550704, 0.34019333, -0.2914961, 0.05390801, 0.3610573, -0.2966395, 0.052673303, 0.38147387, -0.3014611, 0.051369548, 0.40120178, -0.30592617, 0.05, 0.42, -0.31, 0.048282202, 0.44024715, -0.3140292, 0.046237715, 0.4610393, -0.3176935, 0.04394461, 0.48217678, -0.32100993, 0.04148095, 0.5034598, -0.32399544, 0.03892481, 0.5246887, -0.3266669, 0.03635425, 0.54566383, -0.32904136, 0.033847347, 0.56618536, -0.33113578, 0.03148216, 0.5860536, -0.332967, 0.029336767, 0.6050689, -0.33455214, 0.027489228, 0.62303156, -0.33590803, 0.026017617, 0.63974184, -0.33705166, 0.024999999, 0.65500003, -0.338, 0.024009155, 0.6795096, -0.338676, 0.023687683, 0.70186436, -0.3383132, 0.024022367, 0.720787, -0.33779377, 0.024999999, 0.735, -0.338, 0.027999999, 0.748, -0.34, 0.03905233, 0.74964696, -0.3422209, 0.056105595, 0.7473088, -0.34505656, 0.075, 0.745, -0.348, 0.09162887, 0.7441803, -0.3504776, 0.10988099, 0.7433645, -0.35306662, 0.12931867, 0.7425787, -0.35571685, 0.14950423, 0.74184847, -0.35837805, 0.17, 0.7412, -0.361, 0.18719266, 0.7407236, -0.36320868, 0.2046415, 0.7402933, -0.3654851, 0.2224686, 0.7399081, -0.36777544, 0.24079597, 0.7395671, -0.3700259, 0.2597456, 0.7392694, -0.37218267, 0.27943963, 0.73901397, -0.37419197, 0.3, 0.7388, -0.376, 0.31647944, 0.7388, -0.37721685, 0.33395407, 0.7388, -0.37831962, 0.35222644, 0.7388, -0.37932158, 0.37109908, 0.7388, -0.38023606, 0.39037463, 0.7388, -0.38107637, 0.40985566, 0.7388, -0.38185582, 0.42934468, 0.7388, -0.38258773, 0.4486443, 0.7388, -0.3832854, 0.46755707, 0.7388, -0.38396215, 0.48588553, 0.7388, -0.3846313, 0.50343233, 0.7388, -0.38530615, 0.52, 0.7388, -0.386, 0.5395267, 0.742786, -0.38673896, 0.5583687, 0.74720365, -0.38726845, 0.5765785, 0.7522712, -0.38769487, 0.5942094, 0.75820696, -0.3881244, 0.61131406, 0.7652294, -0.3886634, 0.6279454, 0.7735568, -0.38941815, 0.64415646, 0.78340757, -0.3904949, 0.66, 0.795, -0.392, 0.67223054, 0.8056639, -0.39366338, 0.68449056, 0.8180001, -0.39585137, 0.69668865, 0.8317566, -0.39845207, 0.70873344, 0.8466814, -0.40135363, 0.7205333, 0.8625227, -0.40444425, 0.7319971, 0.87902826, -0.40761203, 0.7430332, 0.89594615, -0.41074508, 0.75355023, 0.91302437, -0.41373163, 0.7634568, 0.93001086, -0.41645974, 0.7726616, 0.94665366, -0.4188176, 0.78107315, 0.96270084, -0.42069337, 0.7885999, 0.9779002, -0.42197517, 0.7951505, 0.992, -0.42255113, 0.80340165, 1.0133864, -0.4226517, 0.8101734, 1.0361304, -0.4222452, 0.81545484, 1.0582982, -0.42109957, 0.8192349, 1.0779554, -0.4189828, 0.8215028, 1.0931673, -0.41566283, 0.8222474, 1.102, -0.4109076, 0.81837666, 1.102, -0.39538285)
 radius = 0.0034
 colour = Color(0.05, 0.05, 0.055, 1)
 
-[node name="PowerInPc" parent="Desk/PcPower" unique_id=1678905754 instance=ExtResource("65_6bvxv")]
+[node name="PowerInPc" parent="Desk/PcPower" unique_id=2004506588 instance=ExtResource("65_6bvxv")]
 transform = Transform3D(-0.9702957, 0, 0.24192207, 0, 1, 0, -0.24192207, 0, -0.9702957, 0.8055548, 1.102, -0.3439572)
 
-[node name="IecPlug" parent="Desk/PcPower/PowerInPc" index="0" unique_id=888660909]
+[node name="IecPlug" parent="Desk/PcPower/PowerInPc" index="0" unique_id=1904838445]
 gi_mode = 0
 
-[node name="MonitorPower" type="MeshInstance3D" parent="Desk" unique_id=1583808868]
+[node name="MonitorPower" type="MeshInstance3D" parent="Desk" unique_id=1665985088]
 gi_mode = 0
 script = ExtResource("33_u4evk")
 points = PackedVector3Array(0.12429173, 0.052, -0.1431309, 0.12624164, 0.052, -0.12725016, 0.12656598, 0.048118733, -0.107548505, 0.125, 0.05, -0.09, 0.12261084, 0.059050124, -0.08602807, 0.11905399, 0.0732995, -0.08509655, 0.11465076, 0.091532834, -0.086747035, 0.10972244, 0.11253485, -0.090521045, 0.10459035, 0.13509023, -0.09596018, 0.09957576, 0.15798372, -0.102605976, 0.095, 0.18, -0.11, 0.09210193, 0.19456834, -0.11585587, 0.089121155, 0.20981888, -0.12309028, 0.08607782, 0.22567135, -0.13152623, 0.08299211, 0.24204545, -0.14098673, 0.07988418, 0.25886092, -0.15129477, 0.076774225, 0.27603745, -0.16227335, 0.0736824, 0.29349476, -0.1737455, 0.07062887, 0.31115264, -0.18553418, 0.06763382, 0.3289307, -0.19746244, 0.06471741, 0.3467487, -0.20935325, 0.061899815, 0.3645264, -0.22102961, 0.059201207, 0.3821835, -0.23231456, 0.056641746, 0.39963967, -0.24303105, 0.054241616, 0.41681466, -0.25300214, 0.052020974, 0.4336282, -0.26205078, 0.05, 0.45, -0.27, 0.04778116, 0.4695957, -0.278683, 0.045726612, 0.48950583, -0.28704473, 0.043835577, 0.5095616, -0.29502547, 0.042107273, 0.52959424, -0.30256563, 0.040540922, 0.549435, -0.3096056, 0.03913574, 0.5689152, -0.31608564, 0.037890945, 0.58786595, -0.32194617, 0.036805753, 0.60611856, -0.32712752, 0.035879385, 0.6235043, -0.33157003, 0.035111062, 0.6398544, -0.33521408, 0.0345, 0.65500003, -0.338, 0.033869687, 0.6788574, -0.34084457, 0.033709574, 0.70107096, -0.34167925, 0.033944674, 0.720249, -0.3406743, 0.0345, 0.735, -0.338, 0.0365, 0.751, -0.328, 0.04151853, 0.7492864, -0.31395394, 0.049999997, 0.746, -0.298, 0.062216412, 0.7496958, -0.28777727, 0.077261314, 0.75657445, -0.2782612, 0.09, 0.765, -0.265, 0.0958741, 0.77151036, -0.25087997, 0.10051519, 0.77927923, -0.23207264, 0.104087956, 0.7878725, -0.21085912, 0.106757075, 0.7968561, -0.18952063, 0.10868722, 0.8057959, -0.17033835, 0.11004306, 0.8142578, -0.15559341, 0.110989265, 0.82180774, -0.14756706, 0.11106224, 0.83774686, -0.14895964)
 radius = 0.0032
 colour = Color(0.05, 0.05, 0.055, 1)
 
-[node name="PowerInScreen" parent="Desk/MonitorPower" unique_id=1990415754 instance=ExtResource("65_6bvxv")]
+[node name="PowerInScreen" parent="Desk/MonitorPower" unique_id=1746735465 instance=ExtResource("65_6bvxv")]
 transform = Transform3D(0.9986295, -0.05213681, -0.004561376, 0, 0.08715568, -0.9961947, 0.05233596, 0.9948295, 0.08703623, 0.111304, 0.8905452, -0.15357256)
 
-[node name="IecPlug" parent="Desk/MonitorPower/PowerInScreen" index="0" unique_id=888660909]
+[node name="IecPlug" parent="Desk/MonitorPower/PowerInScreen" index="0" unique_id=1904838445]
 gi_mode = 0
 
-[node name="LampLead" type="MeshInstance3D" parent="Desk" unique_id=2000488905]
+[node name="LampLead" type="MeshInstance3D" parent="Desk" unique_id=1251767326]
 gi_mode = 0
 script = ExtResource("33_u4evk")
 points = PackedVector3Array(-0.6313886, 0.73800004, -0.37757927, -0.6303886, 0.7395, -0.38557926, -0.6283886, 0.7422, -0.392, -0.6253886, 0.7422, -0.405, -0.6243886, 0.74, -0.4105, -0.6233886, 0.735, -0.4125, -0.6233886, 0.719, -0.4125, -0.62308127, 0.71009105, -0.41247025, -0.6226844, 0.69817936, -0.41244572, -0.6221842, 0.6835932, -0.41242084, -0.6215669, 0.666661, -0.41238996, -0.6208187, 0.64771104, -0.41234744, -0.6199257, 0.6270718, -0.41228762, -0.61887413, 0.6050714, -0.41220492, -0.6176504, 0.5820384, -0.41209364, -0.61624044, 0.55830103, -0.4119482, -0.6146305, 0.53418773, -0.41176298, -0.6128069, 0.5100268, -0.41153228, -0.6107558, 0.48614657, -0.41125053, -0.60846335, 0.46287543, -0.41091204, -0.6059158, 0.4405417, -0.41051123, -0.6030992, 0.4194738, -0.4100424, -0.6, 0.4, -0.4095, -0.5965347, 0.3792384, -0.40882462, -0.5932493, 0.35824493, -0.40808812, -0.5900075, 0.3371524, -0.40729064, -0.586673, 0.31609362, -0.40643236, -0.5831095, 0.29520145, -0.4055135, -0.57918066, 0.27460867, -0.40453413, -0.57475024, 0.25444812, -0.40349448, -0.5696818, 0.23485264, -0.4023947, -0.5638392, 0.21595503, -0.401235, -0.55708605, 0.19788815, -0.40001553, -0.54928595, 0.18078479, -0.3987364, -0.5403027, 0.16477782, -0.39739782, -0.53, 0.15, -0.396, -0.5178987, 0.13604848, -0.39447948, -0.50423586, 0.12302306, -0.3928461, -0.4892311, 0.110888734, -0.39111668, -0.47310376, 0.09961047, -0.38930795, -0.45607322, 0.08915326, -0.38743678, -0.4383589, 0.07948206, -0.38551992, -0.4201802, 0.07056186, -0.3835742, -0.4017565, 0.062357638, -0.38161632, -0.38330722, 0.05483437, -0.3796632, -0.3650518, 0.047957018, -0.3777316, -0.34720957, 0.041690566, -0.37583825, -0.33, 0.036, -0.374, -0.31199288, 0.030922953, -0.37203878, -0.29389706, 0.027110865, -0.37002525, -0.27573812, 0.024354132, -0.36798412, -0.25754154, 0.022443151, -0.36594006, -0.2393328, 0.021168306, -0.3639179, -0.22113743, 0.020319996, -0.3619423, -0.20298098, 0.019688617, -0.36003798, -0.18488891, 0.019064564, -0.35822967, -0.16688675, 0.018238226, -0.35654208, -0.149, 0.017, -0.355, -0.12997024, 0.015402411, -0.35353324, -0.111010335, 0.013860267, -0.3522364, -0.092117354, 0.012390021, -0.35107464, -0.073288344, 0.011008133, -0.35001338, -0.05452037, 0.009731056, -0.3490179, -0.035810497, 0.008575248, -0.3480535, -0.017155774, 0.0075571653, -0.3470855, 0.0014467388, 0.0066932645, -0.34607923, 0.019999998, 0.006, -0.345, 0.038267188, 0.0054853535, -0.34405392, 0.056903694, 0.0051097325, -0.3433317, 0.07569879, 0.004868696, -0.3427196, 0.09444179, 0.004757802, -0.34210417, 0.112921946, 0.004772608, -0.34137172, 0.13092856, 0.004908673, -0.34040868, 0.14825092, 0.005161555, -0.33910143, 0.1646783, 0.005526811, -0.33733642, 0.18, 0.006, -0.335, 0.2002311, 0.006308045, -0.3315741, 0.22072802, 0.006332802, -0.3279289, 0.2393094, 0.006803536, -0.32349664, 0.25379384, 0.008449513, -0.3177096, 0.262, 0.012, -0.31, 0.2620892, 0.017866742, -0.2999986, 0.25571063, 0.025635084, -0.2879271, 0.24563621, 0.034490056, -0.27467263, 0.23463786, 0.04361668, -0.26112244, 0.22548741, 0.052199997, -0.24816367)
 radius = 0.0028
 colour = Color(0.05, 0.05, 0.055, 1)
 
-[node name="LampPlug" parent="Desk/LampLead" unique_id=1712141319 instance=ExtResource("66_ciyo4")]
+[node name="LampPlug" parent="Desk/LampLead" unique_id=1422895074 instance=ExtResource("66_ciyo4")]
 transform = Transform3D(-0.9834523, 0.18116713, 0, 7.919066e-09, 4.2988066e-08, 1, 0.18116713, 0.9834523, -4.371139e-08, 0.2338211, 0.041199997, -0.20292486)
 
-[node name="PowerPlug" parent="Desk/LampLead/LampPlug" index="0" unique_id=1950937563]
+[node name="PowerPlug" parent="Desk/LampLead/LampPlug" index="0" unique_id=1894007655]
 gi_mode = 0
 
-[node name="DeskLight" type="OmniLight3D" parent="Desk" unique_id=330202162]
+[node name="DeskLight" type="OmniLight3D" parent="Desk" unique_id=937265512]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.43517488, 0.9758348, 0.063124)
 light_color = Color(1, 0.8392157, 0.627451, 1)
 light_energy = 0.75
@@ -1640,7 +1640,7 @@ shadow_caster_mask = 4294966271
 omni_range = 2.6
 omni_attenuation = 1.2
 
-[node name="DeskPhone" type="Node3D" parent="Desk" unique_id=1594726625]
+[node name="DeskPhone" type="Node3D" parent="Desk" unique_id=936480703]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 0.756, 0.255)
 script = ExtResource("10_8imac")
 kind = "phone"
@@ -1649,55 +1649,55 @@ reach = 2.1
 priority = 0
 enabled = false
 
-[node name="Runs" type="Node3D" parent="." unique_id=1868962047]
+[node name="Runs" type="Node3D" parent="." unique_id=2032364259]
 
-[node name="PlugWindow" parent="Runs" unique_id=1936948738 instance=ExtResource("66_ciyo4")]
+[node name="PlugWindow" parent="Runs" unique_id=2081301705 instance=ExtResource("66_ciyo4")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.0898, 0.215, 2.86)
 
-[node name="PowerPlug" parent="Runs/PlugWindow" index="0" unique_id=1950937563]
+[node name="PowerPlug" parent="Runs/PlugWindow" index="0" unique_id=1894007655]
 gi_mode = 0
 
-[node name="RunWindow" type="MeshInstance3D" parent="Runs" unique_id=399635696]
+[node name="RunWindow" type="MeshInstance3D" parent="Runs" unique_id=1062575493]
 gi_mode = 0
 script = ExtResource("33_u4evk")
 points = PackedVector3Array(-0.72612226, 0.021, 3.0609186, -0.6851636, 0.017500002, 3.0620646, -0.6459599, 0.012999999, 3.069521, -0.66, 0.005, 3.12, -0.67497855, 0.004488, 3.1348784, -0.69205093, 0.0044239997, 3.1521785, -0.71563387, 0.0046159998, 3.170039, -0.7501446, 0.004872, 3.1865997, -0.8, 0.005, 3.2, -0.821206, 0.005, 3.203722, -0.84524745, 0.005, 3.2073944, -0.87176, 0.005, 3.210976, -0.9003793, 0.005, 3.2144263, -0.9307407, 0.005, 3.2177038, -0.96248, 0.005, 3.2207682, -0.9952326, 0.005, 3.2235782, -1.0286341, 0.005, 3.226093, -1.06232, 0.005, 3.2282722, -1.095926, 0.005, 3.2300744, -1.1290874, 0.0050000004, 3.2314587, -1.1614401, 0.0050000004, 3.2323842, -1.1926193, 0.0050000004, 3.2328105, -1.2222608, 0.0050000004, 3.2326963, -1.25, 0.005, 3.232, -1.2859129, 0.005, 3.2301505, -1.3209392, 0.005, 3.2273676, -1.3551015, 0.005, 3.22371, -1.3884223, 0.005, 3.2192369, -1.4209242, 0.005, 3.2140064, -1.4526297, 0.005, 3.208077, -1.4835613, 0.005, 3.201507, -1.5137415, 0.0050000004, 3.1943564, -1.5431931, 0.0050000004, 3.1866825, -1.5719384, 0.0050000004, 3.178544, -1.6, 0.005, 3.17, -1.6333882, 0.0046982164, 3.1585956, -1.6657476, 0.0041, 3.1458738, -1.6970371, 0.0041, 3.132074, -1.7272155, 0.0041, 3.117435, -1.7562414, 0.0041, 3.1021948, -1.7840742, 0.0041, 3.0865927, -1.8106723, 0.0041, 3.070867, -1.8359947, 0.0041, 3.0552566, -1.86, 0.005, 3.04, -1.8890951, 0.00993586, 3.0196502, -1.9163032, 0.01658892, 2.9978135, -1.9415091, 0.024513122, 2.975452, -1.9645971, 0.033262394, 2.9535275, -1.9854518, 0.04239067, 2.933003, -2.0039577, 0.0514519, 2.9148397, -2.02, 0.06, 2.9, -2.0667999, 0.119, 2.86, -2.0788, 0.169, 2.86)
 radius = 0.0036
 colour = Color(0.8117647, 0.79607844, 0.74509805, 1)
 
-[node name="PlugMirrors" parent="Runs" unique_id=659821932 instance=ExtResource("66_ciyo4")]
+[node name="PlugMirrors" parent="Runs" unique_id=1771880343 instance=ExtResource("66_ciyo4")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.0898, 0.99, 0.427)
 
-[node name="PowerPlug" parent="Runs/PlugMirrors" index="0" unique_id=1950937563]
+[node name="PowerPlug" parent="Runs/PlugMirrors" index="0" unique_id=1894007655]
 gi_mode = 0
 
-[node name="RunMirrors" type="MeshInstance3D" parent="Runs" unique_id=718049473]
+[node name="RunMirrors" type="MeshInstance3D" parent="Runs" unique_id=2005544061]
 gi_mode = 0
 script = ExtResource("33_u4evk")
 points = PackedVector3Array(-1.8755704, 0.021, 0.14617157, -1.8723279, 0.017500002, 0.18020228, -1.886965, 0.012999999, 0.22598487, -1.9088596, 0.0065519987, 0.24458323, -1.9398386, 0.0041, 0.26468113, -1.9741739, 0.0041, 0.28488135, -2.0061371, 0.0041, 0.30378672, -2.03, 0.005, 0.32, -2.038097, 0.021305999, 0.3269851, -2.0446262, 0.041328, 0.33353698, -2.0498009, 0.06477201, 0.33965263, -2.0538344, 0.09134401, 0.34532908, -2.0569396, 0.12075001, 0.3505634, -2.0593297, 0.15269601, 0.35535276, -2.0612175, 0.18688802, 0.35969397, -2.0628169, 0.22303203, 0.36358425, -2.0643399, 0.26083404, 0.3670206, -2.066, 0.3, 0.37, -2.066, 0.8, 0.375, -2.0667999, 0.894, 0.427, -2.0788, 0.944, 0.427)
 radius = 0.0036
 colour = Color(0.8117647, 0.79607844, 0.74509805, 1)
 
-[node name="PlugSink" parent="Runs" unique_id=1201727336 instance=ExtResource("66_ciyo4")]
+[node name="PlugSink" parent="Runs" unique_id=555150900 instance=ExtResource("66_ciyo4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.157, 0.975, -3.3898)
 
-[node name="PowerPlug" parent="Runs/PlugSink" index="0" unique_id=1950937563]
+[node name="PowerPlug" parent="Runs/PlugSink" index="0" unique_id=1894007655]
 gi_mode = 0
 
-[node name="RunSink" type="MeshInstance3D" parent="Runs" unique_id=1104487939]
+[node name="RunSink" type="MeshInstance3D" parent="Runs" unique_id=328911741]
 gi_mode = 0
 script = ExtResource("33_u4evk")
 points = PackedVector3Array(0.94305843, 0.021, -3.1756172, 0.9245826, 0.017500002, -3.1719086, 0.86320585, 0.012999999, -3.1867332, 0.8434973, 0.012260127, -3.1946952, 0.8200507, 0.011400462, -3.2049918, 0.79350257, 0.010460937, -3.2171626, 0.7644891, 0.009481482, -3.2307467, 0.73364687, 0.008502025, -3.2452834, 0.7016122, 0.0075624995, -3.2603114, 0.66902137, 0.0067028357, -3.2753701, 0.6365109, 0.0059629628, -3.2899992, 0.60471725, 0.005382812, -3.3037379, 0.57427657, 0.005002314, -3.3161244, 0.5458254, 0.004861401, -3.3266988, 0.52, 0.005, -3.335, 0.48417276, 0.0041, -3.3435967, 0.44969648, 0.0041, -3.3488781, 0.41672808, 0.0041, -3.351631, 0.3854246, 0.0041, -3.3526416, 0.35594308, 0.0041, -3.3526974, 0.32844046, 0.0041, -3.3525846, 0.3030738, 0.0041, -3.35309, 0.28, 0.02, -3.355, 0.26938048, 0.037503053, -3.3565078, 0.2593799, 0.05877441, -3.3581407, 0.24997254, 0.08336365, -3.3598752, 0.24113283, 0.11082031, -3.3616874, 0.23283508, 0.14069396, -3.363555, 0.22505373, 0.17253418, -3.3654532, 0.21776307, 0.20589049, -3.3673594, 0.21093751, 0.2403125, -3.36925, 0.2045514, 0.27534974, -3.3711016, 0.19857913, 0.31055173, -3.3728907, 0.19299501, 0.3454681, -3.374594, 0.18777345, 0.3796484, -3.3761878, 0.18288882, 0.41264212, -3.3776488, 0.17831546, 0.443999, -3.3789537, 0.17402776, 0.47326836, -3.380079, 0.17, 0.5, -3.381, 0.155, 0.83, -3.381, 0.157, 0.879, -3.3668, 0.157, 0.929, -3.3788002)
 radius = 0.0036
 colour = Color(0.05, 0.05, 0.055, 1)
 
-[node name="HoodPlug" parent="Runs" unique_id=1390947369 instance=ExtResource("66_ciyo4")]
+[node name="HoodPlug" parent="Runs" unique_id=2042554152 instance=ExtResource("66_ciyo4")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.0898, 0.215, -0.52)
 visible = false
 
-[node name="PowerPlug" parent="Runs/HoodPlug" index="0" unique_id=1950937563]
+[node name="PowerPlug" parent="Runs/HoodPlug" index="0" unique_id=1894007655]
 gi_mode = 0
 
-[node name="HoodRun" type="MeshInstance3D" parent="Runs" unique_id=608827750]
+[node name="HoodRun" type="MeshInstance3D" parent="Runs" unique_id=2068968808]
 visible = false
 gi_mode = 0
 script = ExtResource("33_u4evk")
@@ -1705,7 +1705,7 @@ points = PackedVector3Array(1.8780384, 1.3, -0.42781535, 1.8980384, 1.1199999, -
 radius = 0.0038
 colour = Color(0.05, 0.05, 0.055, 1)
 
-[node name="PullHood" type="Node3D" parent="Runs" unique_id=478264947]
+[node name="PullHood" type="Node3D" parent="Runs" unique_id=506920967]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.95, 0.27, -0.45)
 script = ExtResource("10_8imac")
 kind = "hood"
@@ -1713,18 +1713,18 @@ target = "plug"
 radius = 0.17
 reach = 2.0
 
-[node name="Papers" type="Node3D" parent="." unique_id=1034760607]
+[node name="Papers" type="Node3D" parent="." unique_id=1516032562]
 
-[node name="Terms" parent="Papers" unique_id=1864519235 instance=ExtResource("67_nhow2")]
+[node name="Terms" parent="Papers" unique_id=1848789323 instance=ExtResource("67_nhow2")]
 transform = Transform3D(0.2419219, 0, -0.9702957, 0, 1, 0, 0.9702957, 0, 0.2419219, 1.838, 0.9412, 1.02)
 
-[node name="PaperSheetFlat" parent="Papers/Terms" index="0" unique_id=508372471]
+[node name="PaperSheetFlat" parent="Papers/Terms" index="0" unique_id=1429293862]
 gi_mode = 0
 
-[node name="Paper" parent="Papers/Terms/PaperSheetFlat" index="0" unique_id=475983487]
+[node name="Paper" parent="Papers/Terms/PaperSheetFlat" index="0" unique_id=667706247]
 gi_mode = 0
 
-[node name="ReadTerms" type="Node3D" parent="Papers/Terms" unique_id=1497576158]
+[node name="ReadTerms" type="Node3D" parent="Papers/Terms" unique_id=703617566]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
 script = ExtResource("10_8imac")
 kind = "thing"
@@ -1732,7 +1732,7 @@ target = "terms"
 radius = 0.13
 reach = 1.9
 
-[node name="Heading" type="Label3D" parent="Papers/Terms" unique_id=1186467797]
+[node name="Heading" type="Label3D" parent="Papers/Terms" unique_id=1204809714]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.085, 0.003, -0.125)
 pixel_size = 0.00011875
 shaded = true
@@ -1749,7 +1749,7 @@ vertical_alignment = 0
 autowrap_mode = 3
 width = 1431.579
 
-[node name="Text" type="Label3D" parent="Papers/Terms" unique_id=1542997879]
+[node name="Text" type="Label3D" parent="Papers/Terms" unique_id=1484994950]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.085, 0.003, -0.098)
 pixel_size = 0.0001109375
 shaded = true
@@ -1771,7 +1771,7 @@ vertical_alignment = 0
 autowrap_mode = 3
 width = 1532.3944
 
-[node name="Name" type="Label3D" parent="Papers/Terms" unique_id=1668388568]
+[node name="Name" type="Label3D" parent="Papers/Terms" unique_id=1702238400]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.01, 0.003, 0.1)
 pixel_size = 0.00015625
 shaded = true
@@ -1786,17 +1786,17 @@ outline_size = 0
 horizontal_alignment = 0
 vertical_alignment = 0
 
-[node name="Slip" type="Node3D" parent="Papers/Terms" unique_id=953353840]
+[node name="Slip" type="Node3D" parent="Papers/Terms" unique_id=1643447496]
 transform = Transform3D(0.99897057, 0, 0.04536299, 0, 1, 0, -0.04536299, 0, 0.99897057, 0.006, 0, 0.172)
 visible = false
 
-[node name="Paper" type="MeshInstance3D" parent="Papers/Terms/Slip" unique_id=408456619]
+[node name="Paper" type="MeshInstance3D" parent="Papers/Terms/Slip" unique_id=46135394]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0006, 0)
 material_override = SubResource("StandardMaterial3D_oew2k")
 gi_mode = 0
 mesh = SubResource("BoxMesh_a814c")
 
-[node name="Rows" type="Label3D" parent="Papers/Terms/Slip" unique_id=875017616]
+[node name="Rows" type="Label3D" parent="Papers/Terms/Slip" unique_id=1015186294]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.088, 0.0014, -0.024)
 pixel_size = 6.875e-05
 shaded = true
@@ -1810,7 +1810,7 @@ outline_size = 0
 horizontal_alignment = 0
 vertical_alignment = 0
 
-[node name="Sums" type="Label3D" parent="Papers/Terms/Slip" unique_id=876732915]
+[node name="Sums" type="Label3D" parent="Papers/Terms/Slip" unique_id=1843629410]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.088, 0.0014, -0.024)
 pixel_size = 6.875e-05
 shaded = true
@@ -1824,14 +1824,14 @@ outline_size = 0
 horizontal_alignment = 2
 vertical_alignment = 0
 
-[node name="IspEnvelope" parent="Papers" unique_id=766834526 instance=ExtResource("68_rdk7f")]
+[node name="IspEnvelope" parent="Papers" unique_id=116278941 instance=ExtResource("68_rdk7f")]
 transform = Transform3D(0.9135454, 0, 0.40673664, 0, 1, 0, -0.40673664, 0, 0.9135454, 1.33, 0.0135, 2.76)
 visible = false
 
-[node name="IspEnvelope" parent="Papers/IspEnvelope" index="0" unique_id=508302087]
+[node name="IspEnvelope" parent="Papers/IspEnvelope" index="0" unique_id=1963112965]
 gi_mode = 0
 
-[node name="OpenIsp" type="Node3D" parent="Papers/IspEnvelope" unique_id=1582106373]
+[node name="OpenIsp" type="Node3D" parent="Papers/IspEnvelope" unique_id=253869855]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
 script = ExtResource("10_8imac")
 kind = "thing"
@@ -1839,7 +1839,7 @@ target = "letter_isp_new"
 radius = 0.19
 reach = 2.6
 
-[node name="Address" type="Label3D" parent="Papers/IspEnvelope" unique_id=190159925]
+[node name="Address" type="Label3D" parent="Papers/IspEnvelope" unique_id=1509302689]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.092, 0.0065, 0.003)
 pixel_size = 9.6875e-05
 shaded = true
@@ -1856,14 +1856,14 @@ outline_size = 0
 horizontal_alignment = 0
 vertical_alignment = 0
 
-[node name="IspLetter" parent="Papers" unique_id=508342101 instance=ExtResource("69_8jstp")]
+[node name="IspLetter" parent="Papers" unique_id=2138952723 instance=ExtResource("69_8jstp")]
 transform = Transform3D(-4.368982e-08, 1.3730078e-09, -1, 0.031410757, 0.99950653, 0, 0.99950653, -0.031410757, -4.371139e-08, 2.0985, 1.45, 1.665)
 visible = false
 
-[node name="IspLetter" parent="Papers/IspLetter" index="0" unique_id=596083673]
+[node name="IspLetter" parent="Papers/IspLetter" index="0" unique_id=1484321700]
 gi_mode = 0
 
-[node name="ReadIsp" type="Node3D" parent="Papers/IspLetter" unique_id=578073398]
+[node name="ReadIsp" type="Node3D" parent="Papers/IspLetter" unique_id=1426904371]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.02)
 script = ExtResource("10_8imac")
 kind = "thing"
@@ -1871,7 +1871,7 @@ target = "letter_isp"
 radius = 0.16
 reach = 2.0
 
-[node name="Title" type="Label3D" parent="Papers/IspLetter" unique_id=1929632367]
+[node name="Title" type="Label3D" parent="Papers/IspLetter" unique_id=166199970]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.086, 0.101, 0.0011)
 pixel_size = 9.0625e-05
 shaded = true
@@ -1886,7 +1886,7 @@ outline_size = 0
 horizontal_alignment = 0
 vertical_alignment = 0
 
-[node name="Body" type="Label3D" parent="Papers/IspLetter" unique_id=976690311]
+[node name="Body" type="Label3D" parent="Papers/IspLetter" unique_id=990829620]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.086, 0.0925, 0.0011)
 pixel_size = 6.5625e-05
 shaded = true
@@ -1905,7 +1905,7 @@ vertical_alignment = 0
 autowrap_mode = 3
 width = 2620.9524
 
-[node name="Values" type="Label3D" parent="Papers/IspLetter" unique_id=1990440702]
+[node name="Values" type="Label3D" parent="Papers/IspLetter" unique_id=1553465438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.086, 0.037, 0.0011)
 pixel_size = 6.25e-05
 shaded = true
@@ -1919,7 +1919,7 @@ outline_size = 0
 horizontal_alignment = 0
 vertical_alignment = 0
 
-[node name="Foot" type="Label3D" parent="Papers/IspLetter" unique_id=239074823]
+[node name="Foot" type="Label3D" parent="Papers/IspLetter" unique_id=766421811]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.086, 0.002, 0.0011)
 pixel_size = 6.5625e-05
 shaded = true
@@ -1938,22 +1938,22 @@ vertical_alignment = 0
 autowrap_mode = 3
 width = 2620.9524
 
-[node name="Wall" type="Node3D" parent="Papers" unique_id=31268160]
+[node name="Wall" type="Node3D" parent="Papers" unique_id=280592241]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.099, 0, 0)
 script = ExtResource("70_pcb08")
 
-[node name="SignPaper" type="Node3D" parent="Papers" unique_id=41273008]
-transform = Transform3D(-1.5988207, 0, 0.061420497, -0.061420497, 0, -1.5988207, 0, -1.6, 0, 0.3, 1.42, 3.49)
+[node name="SignPaper" type="Node3D" parent="Papers" unique_id=217957798]
+transform = Transform3D(-1.5988207, 0, 0.061420497, -0.061420497, 0, -1.5988207, 0, -1.6, 0, 0.3, 1.42, 3.516)
 
-[node name="Sheet" parent="Papers/SignPaper" unique_id=1508566255 instance=ExtResource("71_o46bf")]
+[node name="Sheet" parent="Papers/SignPaper" unique_id=996658522 instance=ExtResource("71_o46bf")]
 
-[node name="PaperSheet" parent="Papers/SignPaper/Sheet" index="0" unique_id=120644660]
+[node name="PaperSheet" parent="Papers/SignPaper/Sheet" index="0" unique_id=1373061732]
 gi_mode = 0
 
-[node name="Paper" parent="Papers/SignPaper/Sheet/PaperSheet" index="0" unique_id=1963883682]
+[node name="Paper" parent="Papers/SignPaper/Sheet/PaperSheet" index="0" unique_id=639321190]
 gi_mode = 0
 
-[node name="WriteSign" type="Node3D" parent="Papers/SignPaper" unique_id=198009616]
+[node name="WriteSign" type="Node3D" parent="Papers/SignPaper" unique_id=442375435]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
 script = ExtResource("10_8imac")
 kind = "thing"
@@ -1961,7 +1961,7 @@ target = "sign"
 radius = 0.26
 reach = 2.4
 
-[node name="Firm" type="Label3D" parent="Papers/SignPaper" unique_id=1828240597]
+[node name="Firm" type="Label3D" parent="Papers/SignPaper" unique_id=1006938794]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.009, -0.12)
 pixel_size = 0.0005625
 shaded = true
@@ -1976,7 +1976,7 @@ vertical_alignment = 0
 autowrap_mode = 3
 width = 320.0
 
-[node name="Ask" type="Label3D" parent="Papers/SignPaper" unique_id=549039649]
+[node name="Ask" type="Label3D" parent="Papers/SignPaper" unique_id=51512885]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.0045, -0.064)
 pixel_size = 0.000390625
 shaded = true
@@ -1992,7 +1992,7 @@ vertical_alignment = 0
 autowrap_mode = 3
 width = 473.6
 
-[node name="Line" type="Label3D" parent="Papers/SignPaper" unique_id=701353292]
+[node name="Line" type="Label3D" parent="Papers/SignPaper" unique_id=1986173631]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.0045, 0.044)
 pixel_size = 0.0004375
 shaded = true
@@ -2007,70 +2007,70 @@ vertical_alignment = 0
 autowrap_mode = 3
 width = 422.85712
 
-[node name="Tape1" type="MeshInstance3D" parent="Papers/SignPaper" unique_id=1112257611]
+[node name="Tape1" type="MeshInstance3D" parent="Papers/SignPaper" unique_id=205723508]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.085, 0.001, -0.146)
 material_override = SubResource("StandardMaterial3D_encg5")
 gi_mode = 0
 mesh = SubResource("BoxMesh_p0rfu")
 
-[node name="Tape2" type="MeshInstance3D" parent="Papers/SignPaper" unique_id=1729798033]
+[node name="Tape2" type="MeshInstance3D" parent="Papers/SignPaper" unique_id=2031277441]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.085, 0.001, -0.146)
 material_override = SubResource("StandardMaterial3D_o5xwa")
 gi_mode = 0
 mesh = SubResource("BoxMesh_kmgoh")
 
-[node name="TapeWindow" type="Node3D" parent="Papers" unique_id=571576934]
+[node name="TapeWindow" type="Node3D" parent="Papers" unique_id=1791464879]
 transform = Transform3D(-0.9998477, 0, -0.017452395, 0, 1, 0, 0.017452395, 0, -0.9998477, -0.72, 0, 2.84)
 
-[node name="Along00" type="MeshInstance3D" parent="Papers/TapeWindow" unique_id=1749182658]
+[node name="Along00" type="MeshInstance3D" parent="Papers/TapeWindow" unique_id=741467394]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.945, 0.0012, -0.387)
 material_override = SubResource("StandardMaterial3D_h758y")
 gi_mode = 0
 mesh = SubResource("BoxMesh_v3cjj")
 
-[node name="Across00" type="MeshInstance3D" parent="Papers/TapeWindow" unique_id=1653348949]
+[node name="Across00" type="MeshInstance3D" parent="Papers/TapeWindow" unique_id=1996247333]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.007, 0.0016, -0.34)
 material_override = SubResource("StandardMaterial3D_h758y")
 gi_mode = 0
 mesh = SubResource("BoxMesh_q4kqf")
 
-[node name="Along02" type="MeshInstance3D" parent="Papers/TapeWindow" unique_id=946774414]
+[node name="Along02" type="MeshInstance3D" parent="Papers/TapeWindow" unique_id=1964520238]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.0012, 0.387)
 material_override = SubResource("StandardMaterial3D_b3f3a")
 gi_mode = 0
 mesh = SubResource("BoxMesh_m038n")
 
-[node name="Across02" type="MeshInstance3D" parent="Papers/TapeWindow" unique_id=1821216258]
+[node name="Across02" type="MeshInstance3D" parent="Papers/TapeWindow" unique_id=1747336314]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.007, 0.0016, 0.304)
 material_override = SubResource("StandardMaterial3D_b3f3a")
 gi_mode = 0
 mesh = SubResource("BoxMesh_f5qoo")
 
-[node name="Along20" type="MeshInstance3D" parent="Papers/TapeWindow" unique_id=1874691330]
+[node name="Along20" type="MeshInstance3D" parent="Papers/TapeWindow" unique_id=1326055179]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.945, 0.0012, -0.387)
 material_override = SubResource("StandardMaterial3D_snxrh")
 gi_mode = 0
 mesh = SubResource("BoxMesh_a5fjo")
 
-[node name="Across20" type="MeshInstance3D" parent="Papers/TapeWindow" unique_id=1551939481]
+[node name="Across20" type="MeshInstance3D" parent="Papers/TapeWindow" unique_id=1159859149]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.007, 0.0016, -0.34)
 material_override = SubResource("StandardMaterial3D_snxrh")
 gi_mode = 0
 mesh = SubResource("BoxMesh_bc3ws")
 
-[node name="Along22" type="MeshInstance3D" parent="Papers/TapeWindow" unique_id=39550756]
+[node name="Along22" type="MeshInstance3D" parent="Papers/TapeWindow" unique_id=1409638350]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0.0012, 0.387)
 material_override = SubResource("StandardMaterial3D_bs27s")
 gi_mode = 0
 mesh = SubResource("BoxMesh_thxu0")
 
-[node name="Across22" type="MeshInstance3D" parent="Papers/TapeWindow" unique_id=1151450607]
+[node name="Across22" type="MeshInstance3D" parent="Papers/TapeWindow" unique_id=471955351]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.007, 0.0016, 0.304)
 material_override = SubResource("StandardMaterial3D_bs27s")
 gi_mode = 0
 mesh = SubResource("BoxMesh_jqata")
 
-[node name="PutDesk" type="Node3D" parent="Papers/TapeWindow" unique_id=1941910986]
+[node name="PutDesk" type="Node3D" parent="Papers/TapeWindow" unique_id=679788003]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.1)
 script = ExtResource("10_8imac")
 kind = "desk"
@@ -2078,58 +2078,58 @@ target = "window"
 radius = 0.62
 reach = 5.5
 
-[node name="TapeMirrors" type="Node3D" parent="Papers" unique_id=1489671202]
+[node name="TapeMirrors" type="Node3D" parent="Papers" unique_id=1206865031]
 transform = Transform3D(0.017452383, 0, 0.9998477, 0, 1, 0, -0.9998477, 0, 0.017452383, -1.655, 0, 0.16)
 
-[node name="Along00" type="MeshInstance3D" parent="Papers/TapeMirrors" unique_id=1833433325]
+[node name="Along00" type="MeshInstance3D" parent="Papers/TapeMirrors" unique_id=1432268891]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.945, 0.0012, -0.387)
 material_override = SubResource("StandardMaterial3D_3nwyl")
 gi_mode = 0
 mesh = SubResource("BoxMesh_slg1k")
 
-[node name="Across00" type="MeshInstance3D" parent="Papers/TapeMirrors" unique_id=1449862887]
+[node name="Across00" type="MeshInstance3D" parent="Papers/TapeMirrors" unique_id=1289068318]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.007, 0.0016, -0.34)
 material_override = SubResource("StandardMaterial3D_3nwyl")
 gi_mode = 0
 mesh = SubResource("BoxMesh_ncldn")
 
-[node name="Along02" type="MeshInstance3D" parent="Papers/TapeMirrors" unique_id=396985488]
+[node name="Along02" type="MeshInstance3D" parent="Papers/TapeMirrors" unique_id=1141674836]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.0012, 0.387)
 material_override = SubResource("StandardMaterial3D_5ewai")
 gi_mode = 0
 mesh = SubResource("BoxMesh_u045k")
 
-[node name="Across02" type="MeshInstance3D" parent="Papers/TapeMirrors" unique_id=2143418310]
+[node name="Across02" type="MeshInstance3D" parent="Papers/TapeMirrors" unique_id=389465776]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.007, 0.0016, 0.304)
 material_override = SubResource("StandardMaterial3D_5ewai")
 gi_mode = 0
 mesh = SubResource("BoxMesh_u4vgt")
 
-[node name="Along20" type="MeshInstance3D" parent="Papers/TapeMirrors" unique_id=819175058]
+[node name="Along20" type="MeshInstance3D" parent="Papers/TapeMirrors" unique_id=1700170672]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.945, 0.0012, -0.387)
 material_override = SubResource("StandardMaterial3D_rlw5y")
 gi_mode = 0
 mesh = SubResource("BoxMesh_6k5dq")
 
-[node name="Across20" type="MeshInstance3D" parent="Papers/TapeMirrors" unique_id=1971091969]
+[node name="Across20" type="MeshInstance3D" parent="Papers/TapeMirrors" unique_id=273453510]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.007, 0.0016, -0.34)
 material_override = SubResource("StandardMaterial3D_rlw5y")
 gi_mode = 0
 mesh = SubResource("BoxMesh_dnm3t")
 
-[node name="Along22" type="MeshInstance3D" parent="Papers/TapeMirrors" unique_id=2132517171]
+[node name="Along22" type="MeshInstance3D" parent="Papers/TapeMirrors" unique_id=779272890]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0.0012, 0.387)
 material_override = SubResource("StandardMaterial3D_8m23m")
 gi_mode = 0
 mesh = SubResource("BoxMesh_1fpf1")
 
-[node name="Across22" type="MeshInstance3D" parent="Papers/TapeMirrors" unique_id=389673638]
+[node name="Across22" type="MeshInstance3D" parent="Papers/TapeMirrors" unique_id=2030441537]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.007, 0.0016, 0.304)
 material_override = SubResource("StandardMaterial3D_8m23m")
 gi_mode = 0
 mesh = SubResource("BoxMesh_kesvb")
 
-[node name="PutDesk" type="Node3D" parent="Papers/TapeMirrors" unique_id=310872388]
+[node name="PutDesk" type="Node3D" parent="Papers/TapeMirrors" unique_id=1287152675]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.1)
 script = ExtResource("10_8imac")
 kind = "desk"
@@ -2137,58 +2137,58 @@ target = "mirrors"
 radius = 0.62
 reach = 5.5
 
-[node name="TapeSink" type="Node3D" parent="Papers" unique_id=1008652682]
+[node name="TapeSink" type="Node3D" parent="Papers" unique_id=1199973152]
 transform = Transform3D(0.99990255, 0, -0.01396218, 0, 1, 0, 0.01396218, 0, 0.99990255, 0.93, 0, -2.955)
 
-[node name="Along00" type="MeshInstance3D" parent="Papers/TapeSink" unique_id=1867357795]
+[node name="Along00" type="MeshInstance3D" parent="Papers/TapeSink" unique_id=529495413]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.945, 0.0012, -0.387)
 material_override = SubResource("StandardMaterial3D_fclxy")
 gi_mode = 0
 mesh = SubResource("BoxMesh_3rr65")
 
-[node name="Across00" type="MeshInstance3D" parent="Papers/TapeSink" unique_id=1776142892]
+[node name="Across00" type="MeshInstance3D" parent="Papers/TapeSink" unique_id=1276600626]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.007, 0.0016, -0.34)
 material_override = SubResource("StandardMaterial3D_fclxy")
 gi_mode = 0
 mesh = SubResource("BoxMesh_slwl3")
 
-[node name="Along02" type="MeshInstance3D" parent="Papers/TapeSink" unique_id=1201360550]
+[node name="Along02" type="MeshInstance3D" parent="Papers/TapeSink" unique_id=1882971817]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.0012, 0.387)
 material_override = SubResource("StandardMaterial3D_3vl8w")
 gi_mode = 0
 mesh = SubResource("BoxMesh_xlq2h")
 
-[node name="Across02" type="MeshInstance3D" parent="Papers/TapeSink" unique_id=1105540087]
+[node name="Across02" type="MeshInstance3D" parent="Papers/TapeSink" unique_id=1486248991]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.007, 0.0016, 0.304)
 material_override = SubResource("StandardMaterial3D_3vl8w")
 gi_mode = 0
 mesh = SubResource("BoxMesh_8jd22")
 
-[node name="Along20" type="MeshInstance3D" parent="Papers/TapeSink" unique_id=58711107]
+[node name="Along20" type="MeshInstance3D" parent="Papers/TapeSink" unique_id=1300381272]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.945, 0.0012, -0.387)
 material_override = SubResource("StandardMaterial3D_8nc06")
 gi_mode = 0
 mesh = SubResource("BoxMesh_tlsm8")
 
-[node name="Across20" type="MeshInstance3D" parent="Papers/TapeSink" unique_id=1566125445]
+[node name="Across20" type="MeshInstance3D" parent="Papers/TapeSink" unique_id=257444397]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.007, 0.0016, -0.34)
 material_override = SubResource("StandardMaterial3D_8nc06")
 gi_mode = 0
 mesh = SubResource("BoxMesh_jqmwp")
 
-[node name="Along22" type="MeshInstance3D" parent="Papers/TapeSink" unique_id=1443950336]
+[node name="Along22" type="MeshInstance3D" parent="Papers/TapeSink" unique_id=73159448]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0.0012, 0.387)
 material_override = SubResource("StandardMaterial3D_uvngy")
 gi_mode = 0
 mesh = SubResource("BoxMesh_onfyl")
 
-[node name="Across22" type="MeshInstance3D" parent="Papers/TapeSink" unique_id=762531158]
+[node name="Across22" type="MeshInstance3D" parent="Papers/TapeSink" unique_id=38673026]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.007, 0.0016, 0.304)
 material_override = SubResource("StandardMaterial3D_uvngy")
 gi_mode = 0
 mesh = SubResource("BoxMesh_2yk65")
 
-[node name="PutDesk" type="Node3D" parent="Papers/TapeSink" unique_id=1038456303]
+[node name="PutDesk" type="Node3D" parent="Papers/TapeSink" unique_id=1809484994]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.1)
 script = ExtResource("10_8imac")
 kind = "desk"
@@ -2196,64 +2196,64 @@ target = "sink"
 radius = 0.62
 reach = 5.5
 
-[node name="Brought" type="Node3D" parent="." unique_id=1353232972]
+[node name="Brought" type="Node3D" parent="." unique_id=257028606]
 
-[node name="OldRouter" parent="Brought" unique_id=899688419 instance=ExtResource("42_quf2w")]
+[node name="OldRouter" parent="Brought" unique_id=430524184 instance=ExtResource("42_quf2w")]
 transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, 1.02, 0, 1.62)
 metadata/cable_round = AABB(-0.1015, 0, -0.0715, 0.203, 0.0403, 0.1675)
 
-[node name="Router5" parent="Brought/OldRouter" index="0" unique_id=1831022577]
+[node name="Router5" parent="Brought/OldRouter" index="0" unique_id=1967114161]
 gi_mode = 0
 
-[node name="Act_01" parent="Brought/OldRouter/Router5" index="0" unique_id=599024221]
+[node name="Act_01" parent="Brought/OldRouter/Router5" index="0" unique_id=1088356741]
 gi_mode = 0
 
-[node name="Act_02" parent="Brought/OldRouter/Router5" index="1" unique_id=1072227414]
+[node name="Act_02" parent="Brought/OldRouter/Router5" index="1" unique_id=1385241047]
 gi_mode = 0
 
-[node name="Act_03" parent="Brought/OldRouter/Router5" index="2" unique_id=1811392483]
+[node name="Act_03" parent="Brought/OldRouter/Router5" index="2" unique_id=1187026317]
 gi_mode = 0
 
-[node name="Act_04" parent="Brought/OldRouter/Router5" index="3" unique_id=377045112]
+[node name="Act_04" parent="Brought/OldRouter/Router5" index="3" unique_id=1007614959]
 gi_mode = 0
 
-[node name="Act_05" parent="Brought/OldRouter/Router5" index="4" unique_id=2059327300]
+[node name="Act_05" parent="Brought/OldRouter/Router5" index="4" unique_id=137012091]
 gi_mode = 0
 
-[node name="Front_1" parent="Brought/OldRouter/Router5" index="6" unique_id=210304988]
+[node name="Front_1" parent="Brought/OldRouter/Router5" index="6" unique_id=1033815999]
 gi_mode = 0
 
-[node name="Front_2" parent="Brought/OldRouter/Router5" index="7" unique_id=1492857247]
+[node name="Front_2" parent="Brought/OldRouter/Router5" index="7" unique_id=149778188]
 gi_mode = 0
 
-[node name="Front_3" parent="Brought/OldRouter/Router5" index="8" unique_id=348967481]
+[node name="Front_3" parent="Brought/OldRouter/Router5" index="8" unique_id=1643014687]
 gi_mode = 0
 
-[node name="Front_4" parent="Brought/OldRouter/Router5" index="9" unique_id=688461870]
+[node name="Front_4" parent="Brought/OldRouter/Router5" index="9" unique_id=1689161764]
 gi_mode = 0
 
-[node name="Front_Wan" parent="Brought/OldRouter/Router5" index="10" unique_id=658658704]
+[node name="Front_Wan" parent="Brought/OldRouter/Router5" index="10" unique_id=1566183184]
 gi_mode = 0
 
-[node name="Led_01" parent="Brought/OldRouter/Router5" index="12" unique_id=1837925363]
+[node name="Led_01" parent="Brought/OldRouter/Router5" index="12" unique_id=1534540239]
 gi_mode = 0
 
-[node name="Led_02" parent="Brought/OldRouter/Router5" index="13" unique_id=825035125]
+[node name="Led_02" parent="Brought/OldRouter/Router5" index="13" unique_id=2027947317]
 gi_mode = 0
 
-[node name="Led_03" parent="Brought/OldRouter/Router5" index="14" unique_id=1170277504]
+[node name="Led_03" parent="Brought/OldRouter/Router5" index="14" unique_id=1283574921]
 gi_mode = 0
 
-[node name="Led_04" parent="Brought/OldRouter/Router5" index="15" unique_id=1856814926]
+[node name="Led_04" parent="Brought/OldRouter/Router5" index="15" unique_id=63349273]
 gi_mode = 0
 
-[node name="Led_05" parent="Brought/OldRouter/Router5" index="16" unique_id=81489000]
+[node name="Led_05" parent="Brought/OldRouter/Router5" index="16" unique_id=1464721350]
 gi_mode = 0
 
-[node name="Led_Power" parent="Brought/OldRouter/Router5" index="17" unique_id=1724221574]
+[node name="Led_Power" parent="Brought/OldRouter/Router5" index="17" unique_id=1682529247]
 gi_mode = 0
 
-[node name="ModelLabel" type="Label3D" parent="Brought/OldRouter" unique_id=900975720]
+[node name="ModelLabel" type="Label3D" parent="Brought/OldRouter" unique_id=1094473416]
 transform = Transform3D(0.9997015, 0.024432179, 0, -0.024432179, 0.9997015, 0, 0, 0, 1, 0.0812848, 0.02774069, 0.0705)
 pixel_size = 9.0625e-05
 shaded = true
@@ -2268,7 +2268,7 @@ outline_size = 0
 horizontal_alignment = 0
 vertical_alignment = 0
 
-[node name="PickUp" type="Node3D" parent="Brought/OldRouter" unique_id=335595292]
+[node name="PickUp" type="Node3D" parent="Brought/OldRouter" unique_id=679362064]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 script = ExtResource("10_8imac")
 kind = "box"
@@ -2276,14 +2276,14 @@ target = "r5_attic"
 radius = 0.19
 reach = 2.6
 
-[node name="ShopBox" parent="Brought" unique_id=1450916923 instance=ExtResource("72_xbao5")]
+[node name="ShopBox" parent="Brought" unique_id=1373001506 instance=ExtResource("72_xbao5")]
 transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, 1.02, 0, 1.62)
 metadata/cable_round = AABB(-0.15113297, -0.00022340007, -0.11025, 0.30226594, 0.1115234, 0.22767809)
 
-[node name="ShopBox" parent="Brought/ShopBox" index="0" unique_id=1303188759]
+[node name="ShopBox" parent="Brought/ShopBox" index="0" unique_id=424568147]
 gi_mode = 0
 
-[node name="ModelLabel" type="Label3D" parent="Brought/ShopBox" unique_id=1259958981]
+[node name="ModelLabel" type="Label3D" parent="Brought/ShopBox" unique_id=864463620]
 transform = Transform3D(0.9997807, -0.020942425, 0, 0.020942423, 0.9997807, 0, 0, 0, 1, 0.09169613, 0.07271571, 0.110800005)
 pixel_size = 0.000153125
 shaded = true
@@ -2298,7 +2298,7 @@ outline_size = 0
 horizontal_alignment = 0
 vertical_alignment = 0
 
-[node name="PickUp" type="Node3D" parent="Brought/ShopBox" unique_id=1489712399]
+[node name="PickUp" type="Node3D" parent="Brought/ShopBox" unique_id=314071829]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
 script = ExtResource("10_8imac")
 kind = "box"
@@ -2306,7 +2306,7 @@ target = "r5"
 radius = 0.21
 reach = 2.6
 
-[node name="PutRouter" type="Node3D" parent="Brought" unique_id=1880928320]
+[node name="PutRouter" type="Node3D" parent="Brought" unique_id=2067054456]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.895, 0.991, 0.8)
 script = ExtResource("10_8imac")
 kind = "put"
@@ -2314,9 +2314,9 @@ target = "o_router"
 radius = 0.2
 reach = 1.9
 
-[node name="Lights" type="Node3D" parent="." unique_id=1237331914]
+[node name="Lights" type="Node3D" parent="." unique_id=1571476935]
 
-[node name="StreetLamp" type="OmniLight3D" parent="Lights" unique_id=1851177902]
+[node name="StreetLamp" type="OmniLight3D" parent="Lights" unique_id=1128530796]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 4.45, 6.66)
 visible = false
 light_color = Color(1, 0.72156864, 0.4509804, 1)
@@ -2331,25 +2331,25 @@ shadow_caster_mask = 4294966271
 omni_range = 12.0
 omni_attenuation = 1.1
 
-[node name="Globe" parent="Lights" unique_id=81929013 instance=ExtResource("73_2gxnw")]
+[node name="Globe" parent="Lights" unique_id=1126279034 instance=ExtResource("73_2gxnw")]
 transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -1.42, 2.9, 0.8)
 
-[node name="GlobeLamp" parent="Lights/Globe" index="0" unique_id=1702365665]
+[node name="GlobeLamp" parent="Lights/Globe" index="0" unique_id=530457467]
 cast_shadow = 0
 
-[node name="Globe" parent="Lights/Globe/GlobeLamp" index="0" unique_id=21380317]
+[node name="Globe" parent="Lights/Globe/GlobeLamp" index="0" unique_id=1337835362]
 cast_shadow = 0
 
-[node name="GlobeDead" parent="Lights" unique_id=223872767 instance=ExtResource("74_88s6y")]
+[node name="GlobeDead" parent="Lights" unique_id=997134945 instance=ExtResource("74_88s6y")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.39, 2.9, -1.52)
 
-[node name="GlobeLamp" parent="Lights/GlobeDead" index="0" unique_id=2093192295]
+[node name="GlobeLamp" parent="Lights/GlobeDead" index="0" unique_id=594470827]
 cast_shadow = 0
 
-[node name="Globe" parent="Lights/GlobeDead/GlobeLamp" index="0" unique_id=551232506]
+[node name="Globe" parent="Lights/GlobeDead/GlobeLamp" index="0" unique_id=167296052]
 cast_shadow = 0
 
-[node name="GlobeLight" type="OmniLight3D" parent="Lights" unique_id=907826351]
+[node name="GlobeLight" type="OmniLight3D" parent="Lights" unique_id=877353592]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.42, 2.398, 0.8)
 light_color = Color(1, 0.9137255, 0.8117647, 1)
 light_energy = 1.5
@@ -2361,7 +2361,7 @@ shadow_caster_mask = 4294966271
 omni_range = 9.0
 omni_attenuation = 1.1
 
-[node name="GlobeDeadLight" type="OmniLight3D" parent="Lights" unique_id=881706487]
+[node name="GlobeDeadLight" type="OmniLight3D" parent="Lights" unique_id=1289671861]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4005003, 2.4363208, -1.52)
 visible = false
 light_color = Color(1, 0.9137255, 0.8117647, 1)
@@ -2373,7 +2373,7 @@ shadow_caster_mask = 4294966271
 omni_range = 8.5
 omni_attenuation = 1.1
 
-[node name="BackFill" type="OmniLight3D" parent="Lights" unique_id=1800190185]
+[node name="BackFill" type="OmniLight3D" parent="Lights" unique_id=697458475]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.75, -2)
 light_color = Color(0.91764706, 0.8509804, 0.7411765, 1)
 light_energy = 0.36
@@ -2385,7 +2385,7 @@ shadow_caster_mask = 4294966271
 omni_range = 3.6
 omni_attenuation = 1.1
 
-[node name="WindowLight" type="SpotLight3D" parent="Lights" unique_id=342193117]
+[node name="WindowLight" type="SpotLight3D" parent="Lights" unique_id=1747646544]
 transform = Transform3D(0.9979691, 0.012850201, -0.062390562, 0, 0.9794413, 0.2017295, 0.063700154, -0.20131981, 0.9774521, -0.65, 1.62, 3.5)
 light_specular = 0.0
 shadow_enabled = true
@@ -2398,7 +2398,7 @@ spot_attenuation = 0.9
 spot_angle = 74.0
 spot_angle_attenuation = 0.5
 
-[node name="DoorLight" type="SpotLight3D" parent="Lights" unique_id=1298502614]
+[node name="DoorLight" type="SpotLight3D" parent="Lights" unique_id=817515138]
 transform = Transform3D(0.9927956, -0.05026765, 0.10876596, 0, 0.9077434, 0.41952583, -0.11982016, -0.4165034, 0.90120363, 1.4, 1.45, 3.5)
 light_specular = 0.0
 shadow_bias = 0.08
@@ -2409,7 +2409,7 @@ spot_attenuation = 0.9
 spot_angle = 50.0
 spot_angle_attenuation = 0.7
 
-[node name="RoomReflections" type="ReflectionProbe" parent="Lights" unique_id=467467016]
+[node name="RoomReflections" type="ReflectionProbe" parent="Lights" unique_id=1907820517]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
 blend_distance = 0.06
 size = Vector3(4.46, 3.16, 7.06)
@@ -2418,7 +2418,7 @@ box_projection = true
 interior = true
 ambient_mode = 0
 
-[node name="HoodGlow" type="SpotLight3D" parent="Lights" unique_id=179383571]
+[node name="HoodGlow" type="SpotLight3D" parent="Lights" unique_id=1133487192]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.66, 1.56, -0.74)
 visible = false
 light_color = Color(1, 0.6039216, 0.33333334, 1)
@@ -2430,7 +2430,7 @@ spot_range = 1.05
 spot_angle = 52.0
 spot_angle_attenuation = 0.8
 
-[node name="HoodBowlGlow" type="OmniLight3D" parent="Lights" unique_id=1945886805]
+[node name="HoodBowlGlow" type="OmniLight3D" parent="Lights" unique_id=2053424892]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.66, 1.53, -0.74)
 visible = false
 light_color = Color(1, 0.5411765, 0.27058825, 1)
@@ -2444,176 +2444,176 @@ shadow_caster_mask = 4294966271
 omni_range = 0.3
 omni_attenuation = 1.1
 
-[node name="Places" type="Node3D" parent="." unique_id=1737128197]
+[node name="Places" type="Node3D" parent="." unique_id=184664816]
 
-[node name="PlayerStart" type="Marker3D" parent="Places" unique_id=1021994610]
+[node name="PlayerStart" type="Marker3D" parent="Places" unique_id=8084106]
 transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, 1.36, 0, 2.62)
 
-[node name="StandGittan" type="Marker3D" parent="Places" unique_id=1045266770]
+[node name="StandGittan" type="Marker3D" parent="Places" unique_id=1244283690]
 transform = Transform3D(0.88294756, 0, 0.46947157, 0, 1, 0, -0.46947157, 0, 0.88294756, 0.72, 0, 0.62)
 
-[node name="StandGittanHooks" type="Marker3D" parent="Places" unique_id=391827303]
+[node name="StandGittanHooks" type="Marker3D" parent="Places" unique_id=1528855422]
 transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, 1.42, 0, 2.1)
 
-[node name="StandJocke" type="Marker3D" parent="Places" unique_id=1014844265]
+[node name="StandJocke" type="Marker3D" parent="Places" unique_id=77004190]
 transform = Transform3D(0.7880108, 0, 0.6156615, 0, 1, 0, -0.6156615, 0, 0.7880108, 0.42, 0, 1.36)
 
-[node name="StandJockeDesk" type="Marker3D" parent="Places" unique_id=92879330]
+[node name="StandJockeDesk" type="Marker3D" parent="Places" unique_id=53318893]
 transform = Transform3D(0.92718387, 0, 0.37460658, 0, 1, 0, -0.37460658, 0, 0.92718387, -1.45, 0, 0.22)
 
-[node name="StandJockeMirrors" type="Marker3D" parent="Places" unique_id=938178488]
+[node name="StandJockeMirrors" type="Marker3D" parent="Places" unique_id=994147051]
 transform = Transform3D(-0.99026805, 0, 0.13917318, 0, 1, 0, -0.13917318, 0, -0.99026805, -1.35, 0, 2.25)
 
-[node name="StandJockeSink" type="Marker3D" parent="Places" unique_id=509561930]
+[node name="StandJockeSink" type="Marker3D" parent="Places" unique_id=229650937]
 transform = Transform3D(-0.34202012, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, -0.34202012, -1.45, 0, -1.55)
 
-[node name="StandMicke" type="Marker3D" parent="Places" unique_id=1221541645]
+[node name="StandMicke" type="Marker3D" parent="Places" unique_id=515091980]
 transform = Transform3D(0.8480481, 0, 0.52991927, 0, 1, 0, -0.52991927, 0, 0.8480481, 0.62, 0, 1.42)
 
-[node name="SeatMicke" type="Marker3D" parent="Places" unique_id=519602026]
+[node name="SeatMicke" type="Marker3D" parent="Places" unique_id=497082784]
 transform = Transform3D(0.1391731, 0, -0.99026805, 0, 1, 0, 0.99026805, 0, 0.1391731, 1.66, 0.44, -0.74)
 
-[node name="DeskWindow" type="Marker3D" parent="Places" unique_id=2006886844]
+[node name="DeskWindow" type="Marker3D" parent="Places" unique_id=215177798]
 transform = Transform3D(-0.9998477, 0, -0.017452395, 0, 1, 0, 0.017452395, 0, -0.9998477, -0.72, 0, 2.84)
 
-[node name="DeskMirrors" type="Marker3D" parent="Places" unique_id=1696899105]
+[node name="DeskMirrors" type="Marker3D" parent="Places" unique_id=933744187]
 transform = Transform3D(0.017452383, 0, 0.9998477, 0, 1, 0, -0.9998477, 0, 0.017452383, -1.655, 0, 0.16)
 
-[node name="DeskSink" type="Marker3D" parent="Places" unique_id=616003721]
+[node name="DeskSink" type="Marker3D" parent="Places" unique_id=42535367]
 transform = Transform3D(0.99990255, 0, -0.01396218, 0, 1, 0, 0.01396218, 0, 0.99990255, 0.93, 0, -2.955)
 
-[node name="SeatWindow" type="Marker3D" parent="Places" unique_id=510571594]
+[node name="SeatWindow" type="Marker3D" parent="Places" unique_id=561858041]
 transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.99026805, -0.7, 0.47, 2.16)
 
-[node name="SeatMirrors" type="Marker3D" parent="Places" unique_id=1828463418]
+[node name="SeatMirrors" type="Marker3D" parent="Places" unique_id=608669231]
 transform = Transform3D(0.10452842, 0, -0.9945219, 0, 1, 0, 0.9945219, 0, 0.10452842, -0.98, 0.47, 0.12)
 
-[node name="SeatSink" type="Marker3D" parent="Places" unique_id=638288690]
+[node name="SeatSink" type="Marker3D" parent="Places" unique_id=1124984759]
 transform = Transform3D(-0.99026805, 0, 0.13917318, 0, 1, 0, -0.13917318, 0, -0.99026805, 0.9, 0.47, -2.26)
 
-[node name="CameraWindow" type="Marker3D" parent="Places" unique_id=1553053658]
+[node name="CameraWindow" type="Marker3D" parent="Places" unique_id=1261358481]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.76, 1.42, 2.02)
 
-[node name="CameraMirrors" type="Marker3D" parent="Places" unique_id=1529819623]
+[node name="CameraMirrors" type="Marker3D" parent="Places" unique_id=1435435525]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.82, 1.42, 0.1)
 
-[node name="CameraSink" type="Marker3D" parent="Places" unique_id=1004654125]
+[node name="CameraSink" type="Marker3D" parent="Places" unique_id=1068822040]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, 1.42, -2.12)
 
-[node name="CameraRoom" type="Marker3D" parent="Places" unique_id=1657899358]
+[node name="CameraRoom" type="Marker3D" parent="Places" unique_id=1064093008]
 transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, 1.36, 1.62, 2.62)
 
-[node name="CameraSign" type="Marker3D" parent="Places" unique_id=1105781178]
+[node name="CameraSign" type="Marker3D" parent="Places" unique_id=831318381]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.55, 1.62, 0.9)
 
-[node name="CameraHood" type="Marker3D" parent="Places" unique_id=1824635124]
+[node name="CameraHood" type="Marker3D" parent="Places" unique_id=2099816845]
 transform = Transform3D(0.06975651, 0, -0.9975641, 0, 1, 0, 0.9975641, 0, 0.06975651, 0.05, 1.55, -0.55)
 
-[node name="CameraGittanWindow" type="Marker3D" parent="Places" unique_id=1493870611]
+[node name="CameraGittanWindow" type="Marker3D" parent="Places" unique_id=403165041]
 transform = Transform3D(-0.93358046, 0, -0.35836786, 0, 1, 0, 0.35836786, 0, -0.93358046, 1.02, 1.62, 2.75)
 
-[node name="FibreSpot" type="Marker3D" parent="Places" unique_id=229049139]
+[node name="FibreSpot" type="Marker3D" parent="Places" unique_id=729248147]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.1, 1.34, 0.66)
 
-[node name="RouterSpot" type="Marker3D" parent="Places" unique_id=1419899841]
+[node name="RouterSpot" type="Marker3D" parent="Places" unique_id=1672696952]
 transform = Transform3D(-0.15643445, 0, -0.98768836, 0, 1, 0, 0.98768836, 0, -0.15643445, 1.895, 0.941, 0.8)
 
-[node name="SocketWindow" type="Marker3D" parent="Places" unique_id=1122116418]
+[node name="SocketWindow" type="Marker3D" parent="Places" unique_id=2106578772]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.1, 0.215, 2.86)
 
-[node name="SocketMirrors" type="Marker3D" parent="Places" unique_id=1645151861]
+[node name="SocketMirrors" type="Marker3D" parent="Places" unique_id=893698765]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.1, 0.99, 0.39)
 
-[node name="SocketSink" type="Marker3D" parent="Places" unique_id=1433792098]
+[node name="SocketSink" type="Marker3D" parent="Places" unique_id=1416341561]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.975, -3.4)
 
-[node name="SocketCounter" type="Marker3D" parent="Places" unique_id=1798028456]
+[node name="SocketCounter" type="Marker3D" parent="Places" unique_id=1374266085]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.1, 1.13, 1.015)
 
-[node name="SocketHood" type="Marker3D" parent="Places" unique_id=212947647]
+[node name="SocketHood" type="Marker3D" parent="Places" unique_id=214314191]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.1, 0.215, -0.52)
 
-[node name="CableCounter" type="Marker3D" parent="Places" unique_id=604415258]
+[node name="CableCounter" type="Marker3D" parent="Places" unique_id=74218956]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.6, 0.955, 0.6)
 
-[node name="CableWindow" type="Marker3D" parent="Places" unique_id=1209539086]
+[node name="CableWindow" type="Marker3D" parent="Places" unique_id=194727783]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.45, 0.004, 3.2)
 
-[node name="CableMirrors" type="Marker3D" parent="Places" unique_id=662895382]
+[node name="CableMirrors" type="Marker3D" parent="Places" unique_id=1154019766]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.98, 0.004, 1.24)
 
-[node name="CableSink" type="Marker3D" parent="Places" unique_id=829060102]
+[node name="CableSink" type="Marker3D" parent="Places" unique_id=229774576]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.98, 0.004, -2.62)
 
-[node name="Boxes" type="Marker3D" parent="Places" unique_id=360370320]
+[node name="Boxes" type="Marker3D" parent="Places" unique_id=263787839]
 transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, 1.02, 0, 1.62)
 
-[node name="LampPlaces" type="Node3D" parent="." unique_id=1525060317]
+[node name="LampPlaces" type="Node3D" parent="." unique_id=1394074120]
 
-[node name="LampCounter" type="Marker3D" parent="LampPlaces" unique_id=222474104]
+[node name="LampCounter" type="Marker3D" parent="LampPlaces" unique_id=365005592]
 transform = Transform3D(0.052029844, 0.9986295, -0.00565225, 0.107999355, 0, 0.99415094, 0.99278843, -0.05233596, -0.10785134, 1.622, 1.0072, 1.335)
 
-[node name="LampWindow" type="Marker3D" parent="LampPlaces" unique_id=598856651]
+[node name="LampWindow" type="Marker3D" parent="LampPlaces" unique_id=1814332585]
 transform = Transform3D(-0.9999254, 0.012217001, -8.742278e-08, 0.012217001, 0.9999254, 0, 8.7416254e-08, -1.0680442e-09, -1, 0.1, 2.066, 3.35)
 
-[node name="Start" type="Marker3D" parent="." unique_id=415702306]
+[node name="Start" type="Marker3D" parent="." unique_id=484190355]
 transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, 1.36, 0, 2.62)
 
-[node name="Solid" type="StaticBody3D" parent="." unique_id=1195949391]
+[node name="Solid" type="StaticBody3D" parent="." unique_id=1346099160]
 
-[node name="Floor" type="CollisionShape3D" parent="Solid" unique_id=1211943251]
+[node name="Floor" type="CollisionShape3D" parent="Solid" unique_id=1305480124]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0.05000007)
 shape = SubResource("BoxShape3D_l82to")
 
-[node name="Left" type="CollisionShape3D" parent="Solid" unique_id=198654018]
+[node name="Left" type="CollisionShape3D" parent="Solid" unique_id=1323948432]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1999998, 1.45, 0.05000007)
 shape = SubResource("BoxShape3D_fqta1")
 
-[node name="Right" type="CollisionShape3D" parent="Solid" unique_id=14421089]
+[node name="Right" type="CollisionShape3D" parent="Solid" unique_id=902479311]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1999998, 1.45, 0.05000007)
 shape = SubResource("BoxShape3D_v3nrg")
 
-[node name="Back" type="CollisionShape3D" parent="Solid" unique_id=1632837594]
+[node name="Back" type="CollisionShape3D" parent="Solid" unique_id=911419157]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, -3.5)
 shape = SubResource("BoxShape3D_m3yw6")
 
-[node name="Street" type="CollisionShape3D" parent="Solid" unique_id=788494295]
+[node name="Street" type="CollisionShape3D" parent="Solid" unique_id=247219149]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 3.5500002)
 shape = SubResource("BoxShape3D_bp53c")
 
-[node name="Radiator" type="CollisionShape3D" parent="Solid" unique_id=1566644544]
+[node name="Radiator" type="CollisionShape3D" parent="Solid" unique_id=986436278]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.4, 3.335)
 shape = SubResource("BoxShape3D_fsx0b")
 
-[node name="Counter" type="CollisionShape3D" parent="Solid" unique_id=443733635]
+[node name="Counter" type="CollisionShape3D" parent="Solid" unique_id=929772045]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8499999, 0.5, 1.0999999)
 shape = SubResource("BoxShape3D_p2yaw")
 
-[node name="Hood" type="CollisionShape3D" parent="Solid" unique_id=810179439]
+[node name="Hood" type="CollisionShape3D" parent="Solid" unique_id=43619233]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7149999, 0.85, -0.65000004)
 shape = SubResource("BoxShape3D_iwsep")
 
-[node name="Basin" type="CollisionShape3D" parent="Solid" unique_id=1564599641]
+[node name="Basin" type="CollisionShape3D" parent="Solid" unique_id=1394705144]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.5, -3.08)
 shape = SubResource("BoxShape3D_bn0gh")
 
-[node name="Broom" type="CollisionShape3D" parent="Solid" unique_id=1153330271]
+[node name="Broom" type="CollisionShape3D" parent="Solid" unique_id=131936795]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8299999, 0.6, -3.2)
 shape = SubResource("BoxShape3D_x5hnw")
 
-[node name="Mirrors" type="CollisionShape3D" parent="Solid" unique_id=301231501]
+[node name="Mirrors" type="CollisionShape3D" parent="Solid" unique_id=712310823]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9399999, 0.475, -1.995)
 shape = SubResource("BoxShape3D_8x342")
 
-[node name="Boxes" type="CollisionShape3D" parent="Solid" unique_id=1897500300]
+[node name="Boxes" type="CollisionShape3D" parent="Solid" unique_id=400994601]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8399999, 0.35, -2.4)
 shape = SubResource("BoxShape3D_4aeps")
 
-[node name="Chair" type="CollisionShape3D" parent="Solid" unique_id=147644971]
+[node name="Chair" type="CollisionShape3D" parent="Solid" unique_id=552449785]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 shape = SubResource("BoxShape3D_03f3s")
 
-[node name="Desk" type="CollisionShape3D" parent="Solid" unique_id=1853242694]
+[node name="Desk" type="CollisionShape3D" parent="Solid" unique_id=911906799]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0)
 shape = SubResource("BoxShape3D_q7mup")
 

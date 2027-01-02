@@ -42,6 +42,8 @@ var _mains: bool = true
 var _plugged_in: bool = true
 var _powered: bool = true
 var _links: Dictionary[String, bool] = {}  # what the lights say, also while there is no power
+var _waits: Dictionary[String, bool] = {}  # ports that the switch has shut, since another one leads to the same place
+var _storm: Dictionary[String, bool] = {}  # ports with something on them that goes round and round
 var _waking: Tween
 var _case: AABB
 
@@ -92,6 +94,12 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if not _storm.is_empty() and _powered and not _is_waking():
+		# By the same clock for every box in the room, so that all of them flash at once.
+		var together: bool = fmod(Time.get_ticks_msec() / 1000.0 * BLINK_HZ, 1.0) < 0.5
+		for port_name: String in _storm:
+			_light(_act_leds.get(port_name), _lit_amber if together else null)
+			_light(_link_leds.get(port_name), _lit_green if together else null)
 	if _flash_left.is_empty():
 		return
 	_clock += delta
@@ -99,7 +107,9 @@ func _process(delta: float) -> void:
 	for port_name: String in _flash_left.keys():
 		_flash_left[port_name] -= delta
 		var act: MeshInstance3D = _act_leds.get(port_name)
-		if _flash_left[port_name] <= 0.0:
+		if _storm.has(port_name):
+			_flash_left.erase(port_name)
+		elif _flash_left[port_name] <= 0.0:
 			_flash_left.erase(port_name)
 			_light(act, null)
 		else:
@@ -167,6 +177,35 @@ func show_front(light: String, on: bool) -> void:
 		led.material_override = _lit_green if on and _powered else null
 
 
+## The same socket under the name that the rules have for it.
+func rename_port(was: String, now: String) -> void:
+	if was == now or not _markers.has(was):
+		return
+	port_names[port_names.find(was)] = now
+	for by_name: Dictionary in [_markers, _link_leds, _act_leds, _tab_up, _links]:
+		if by_name.has(was):
+			by_name[now] = by_name[was]
+			by_name.erase(was)
+	var spot := get_node("Port_" + was) as Interactable
+	spot.target = device_id + "/" + now
+	spot.name = "Port_" + now
+
+
+## A cable is fixed in this socket and ends somewhere else: that end is what is plugged into. `at` is the mouth there, and null is the socket itself again.
+func lead_out(port_name: String, at: Node3D) -> void:
+	if not _led_out.has(port_name):
+		if at == null:
+			return
+		_led_out[port_name] = _markers[port_name]
+	_markers[port_name] = at if at != null else _led_out[port_name]
+	(get_node("Port_" + port_name) as Interactable).global_transform = _markers[port_name].global_transform.orthonormalized()
+	if at == null:
+		_led_out.erase(port_name)
+
+
+var _led_out: Dictionary[String, Node3D] = {}
+
+
 func has_port(port_name: String) -> bool:
 	return _markers.has(port_name)
 
@@ -186,7 +225,21 @@ func hand(port_name: String) -> Transform3D:
 
 func set_link(port_name: String, on: bool) -> void:
 	_links[port_name] = on
-	_light(_link_leds.get(port_name), _lit_green if on and _powered and not _is_waking() else null)
+	_light(_link_leds.get(port_name), (_lit_amber if _waits.has(port_name) else _lit_green) if on and _powered and not _is_waking() else null)
+
+
+## The same from the port's entry in the state. A port that the switch has shut to break a ring has a steady amber lamp in place of the green one. One
+## that something goes round and round on flashes, together with all the others.
+func show_port(port_name: String, port: Dictionary) -> void:
+	if bool(port.get("waits", false)):
+		_waits[port_name] = true
+	else:
+		_waits.erase(port_name)
+	if bool(port.get("storm", false)):
+		_storm[port_name] = true
+	elif _storm.erase(port_name):
+		_light(_act_leds.get(port_name), null)
+	set_link(port_name, bool(port.get("lit", port.get("link", false))))
 
 
 ## Light one small lamp in this colour, or put it out with null.

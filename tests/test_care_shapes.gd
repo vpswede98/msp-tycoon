@@ -59,7 +59,7 @@ func test_a_real_save_from_before_comes_along() -> void:
 # Every evening
 
 func test_every_evening_comes_and_has_its_shape() -> void:
-	var days: Array = ["", "Monday 1 September", "Thursday 11 September", "Monday 22 September", "Thursday 2 October", "Monday 20 October"]
+	var days: Array = ["", "Monday 1 September", "Thursday 18 September", "Monday 29 September", "Monday 13 October", "Monday 27 October"]
 	for evening: int in [1, 2, 3, 4, 5]:
 		var h: GameHost = at(evening)
 		var care: Dictionary = c(h)

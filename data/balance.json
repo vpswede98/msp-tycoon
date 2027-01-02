@@ -36,7 +36,9 @@
 			"ask_stellan": 1, "care_say": 2, "mark_log": 0, "set_password": 2, "set_copy": 15, "stop_copy": 1, "copy_now": 10, "try_copy_back": 5,
 			"set_reach_ports": 2, "set_picture_address": 2, "install_update": 25, "restart_pc": 4, "put_label": 3, "invoice_care": 5, "send_errand": 10,
 			"set_guard": 2, "undo_update": 15, "plan_updates": 5, "write_slips": 5, "pc_power": 1, "night_drive": 15, "wipe_pc": 50, "put_back": 20, "put_candle": 1,
-			"set_watch": 2, "hang_lamp": 5, "call_clinic": 2
+			"set_watch": 2, "hang_lamp": 5, "call_clinic": 2,
+			"set_ports_vlan": 1, "set_name": 1, "open_console": 1, "close_console": 0, "set_secret": 1, "set_ports_shut": 1, "restart_device": 2, "empty_device": 2, "power_plug": 1, "plug_console": 2,
+			"set_route": 3, "remove_route": 1
 		}
 	},
 	"rest_max": 60,

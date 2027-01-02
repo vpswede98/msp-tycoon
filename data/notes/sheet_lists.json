@@ -1,0 +1,74 @@
+{
+	"id": "sheet_lists",
+	"title": "Access lists on a router",
+	"in_game": "An access list is a row of lines that say permit or deny. A router reads it from the top, and the first line that fits decides. What stands below that line no longer matters. When no line fits, the answer is no. Nobody has written that last no, so it is easy to forget.\n\nThere are two kinds. Lists 1 to 99 only look at who sends. Lists 100 to 199 also look at who it is for, whether it is TCP, UDP or a ping, and which port it asks for. A list can also have a name of your own.\n\nA list does nothing until it is put on one of the router's networks. In is what comes to the router there, and out is what the router sends out there. Think of standing in the router and looking at the cable.\n\nThe address is followed by a mask turned round. 0.0.0.255 means that the last number may be anything, so 192.168.1.0 0.0.0.255 is everybody in 192.168.1.0/24.\n\nA list has no memory. When a computer behind the router asks something, the answer comes back the other way, with sender and receiver changed round. If there is a list there too, the answer needs a line that fits it. For TCP that line can end with established. For a ping it ends with echo-reply.\n\nThree things are often stopped without anybody meaning to. A computer that asks for an address sends from 0.0.0.0. OSPF is neither TCP nor UDP and needs permit ospf any any. And a name server is asked over UDP, not TCP.\n\nOn an R5 or an R8 a list can also say whose addresses are changed on the way to the internet. There, permit means change it, and what the list doesn't permit goes out as it is.\n\nWhen something should get through and doesn't, follow it on the drawing. The place where it stops says which list it was, and which line.",
+	"cisco": {
+		"text": "Here the office, 192.168.1.0, may open web pages on one server and nothing else on that server's network. Everything else is free.\n\nThe lines come in the order they are typed. To put one between two others, go into the list and begin the line with a number between theirs.",
+		"commands": [
+			{
+				"cmd": "ip access-list extended 101",
+				"does": "Goes into list 101, or begins it."
+			},
+			{
+				"cmd": "permit tcp 192.168.1.0 0.0.0.255 host 192.168.2.10 eq 80",
+				"does": "The office may ask for web pages from that server."
+			},
+			{
+				"cmd": "deny ip 192.168.1.0 0.0.0.255 192.168.2.0 0.0.0.255",
+				"does": "Nothing else from the office to that network."
+			},
+			{
+				"cmd": "permit ip any any",
+				"does": "All the rest may pass. Without this line nothing more would."
+			},
+			{
+				"cmd": "interface GigabitEthernet0/1",
+				"does": "The port where the office is."
+			},
+			{
+				"cmd": "ip access-group 101 in",
+				"does": "Puts the list there, for what comes in from the office."
+			},
+			{
+				"cmd": "show ip access-lists",
+				"does": "Shows the lists with the number of each line. A real router also counts what each line has caught."
+			},
+			{
+				"cmd": "access-list 7 permit 192.168.1.0 0.0.0.255",
+				"does": "A list that only looks at who sends."
+			},
+			{
+				"cmd": "ip nat inside source list 7 interface GigabitEthernet0/0 overload",
+				"does": "Whoever list 7 permits goes out on the internet with the router's own address there."
+			}
+		]
+	},
+	"linux": {
+		"text": "On Linux the same is done with nft. The lines are read from the top too. The big difference is that Linux remembers conversations, so one line lets all the answers through. Here eth1 is the port where the office is.",
+		"commands": [
+			{
+				"cmd": "add rule filter forward ct state established,related accept",
+				"does": "Lets answers through, in both directions."
+			},
+			{
+				"cmd": "add rule filter forward iif eth1 ip daddr 192.168.2.10 tcp dport 80 accept",
+				"does": "The office may ask for web pages from that server."
+			},
+			{
+				"cmd": "add rule filter forward iif eth1 oif eth2 drop",
+				"does": "Nothing else from the office to the network on eth2."
+			},
+			{
+				"cmd": "list ruleset",
+				"does": "Shows everything that is set."
+			}
+		]
+	},
+	"left_out": "The lists on the sheet know addresses, TCP, UDP, OSPF, four kinds of ICMP, established, and ports with eq and range. Cisco's have more words, such as gt, lt, neq, log and remark. If you type one of those, the window says that it isn't there.\n\nThe lists come on top of the other settings. If a router has been told on its own pages to keep two networks apart, it does so whatever the lists say. A visitor from the internet needs both a line in the list on that port and a rule on the Firewall page.\n\nA list on the internet port doesn't keep the router itself from getting its address from the provider here. On a real one it can.\n\nWhat the router sends itself is not stopped by a list for what goes out, as on Cisco's. What comes back to it can be stopped by a list for what comes in.\n\nAn empty list and a list that nobody has written let everything through, as on Cisco's. It isn't the same on every make.\n\nNothing counts how often a line was used. On a real router that count is the quickest way to find the line that is wrong.\n\nA computer picks a port of its own for its side of a connection, from 49152 up. The sheet doesn't say which one, so a range that goes above 49152 has to go all the way to 65535.",
+	"read_more": [
+		{
+			"title": "Cisco: access lists for common jobs, with drawings",
+			"url": "https://www.cisco.com/c/en/us/support/docs/ip/access-lists/26448-ACLsamples.html"
+		}
+	]
+}

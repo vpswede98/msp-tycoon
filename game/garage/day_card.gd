@@ -76,6 +76,8 @@ static func lines(state: Dictionary, reply: Dictionary, words: Dictionary, lette
 			key = "rolf_there"
 		if key in ["barbro_door", "barbro_back"] and str(state["place"]["at"]) == OutWork.OFFICE:
 			key = {"barbro_door": "barbro_there", "barbro_back": "barbro_back_there"}[key]
+		if key in ["errand_warned", "errand_lost"] and (OutWork.read_file(OutWork.CARDS_PATH)["days"] as Dictionary).has("%s_%s" % [key, event["errand"]]):
+			key = "%s_%s" % [key, event["errand"]]
 		if key == "rolf_phone" and bool(event["again"]):
 			key = "rolf_phone_again"
 		if is_late(event):
@@ -114,7 +116,7 @@ static func lines(state: Dictionary, reply: Dictionary, words: Dictionary, lette
 				"short": PaperTheme.kr(int(month.get("out", 0)) - int(month.get("in", 0))),
 				"bills": " and ".join(bills) if bills.size() < 3 else "%s and %s" % [", ".join(bills.slice(0, -1)), bills[-1]],
 				"amount": PaperTheme.kr(sum), "ip": str(event.get("ip", "")),
-				"who": CareLines.called(str(event["who"])) if event.has("who") else FriendLines.customer_name(letters, str(event.get("customer", ""))), "said": one_after_another(str(event.get("said", ""))), "for": str(event.get("for", "")), "back": FirmMail.clock_text(int(event.get("back_at", 0)))})
+				"who": CareLines.called(str(event["who"])) if event.has("who") else FriendLines.customer_name(letters, str(event.get("customer", ""))), "said": one_after_another(str(event.get("said", ""))), "for": str(event.get("for", "")), "took": str(event.get("took", "")), "orders": str(event.get("orders", "")), "back": FirmMail.clock_text(int(event.get("back_at", 0)))})
 		if key in ["month_closed", "month_short"]:
 			var jobs: int = MonthSheet.paid_once(month)
 			if jobs > 0:

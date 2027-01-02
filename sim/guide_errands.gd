@@ -4,7 +4,7 @@ extends RefCounted
 ## GuideSites it reads the state, names one step and changes nothing. The words are in data/site_steps.json.
 ## step() is "" when nothing of this is going on, and then GuideSites decides.
 
-const STEPS: PackedStringArray = ["errands_read", "errands_pick", "errands_left", "errand_clinic", "errand_mill", "errand_tomas", "errand_done_here", "errand_done_last", "errand_done_tomas", "errands_full",
+const STEPS: PackedStringArray = ["errands_read", "errands_pick", "errands_left", "errand_clinic", "errand_mill", "errand_tomas", "errand_ingegerd", "errand_done_here", "errand_done_last", "errand_done_tomas", "errands_full",
 		"go_school", "school_weekend", "school_look", "school_ask", "home_school", "ask_jocke", "hang_note", "school_come", "school_come_mail", "wait_letters", "meet", "meet_full", "choose", "write_paper", "wait_school", "wait_lesson", "go_school_day",
 		"school_mend", "school_renew", "school_double", "school_taken", "school_all", "school_copier", "school_others", "school_done", "school_done_day", "staff_rings", "read_tells", "wait_result", "school_again", "school_back", "answer_agneta", "answer_school", "wait_salary"]
 const IDLE: PackedStringArray = ["errands_full", "errand_done_tomas", "school_weekend", "wait_letters", "meet_full", "wait_school", "wait_lesson", "wait_result", "wait_salary"]
@@ -105,6 +105,8 @@ static func step(state: Dictionary) -> String:
 		return "errands_read"
 	if not paper(state, "tomas").is_empty() and not (paper(state, "tomas")["rang"] as Array).is_empty():
 		return "errand_tomas"
+	if not paper(state, PerDoor.ID).is_empty() and not (paper(state, PerDoor.ID)["rang"] as Array).is_empty():
+		return "errand_ingegerd"
 	if small.any(func(one: Dictionary) -> bool: return _fits(state, one)):
 		return "errands_pick" if none_done else "errands_left"
 	return school if school != "" else "errands_full"
@@ -113,7 +115,8 @@ static func step(state: Dictionary) -> String:
 ## The note can hang there whatever is going on at the school, so its steps come where there would be nothing else to do.
 static func _school(state: Dictionary, at: String) -> String:
 	var own: String = _school_only(state, at)
-	if (own == "" or IDLE.has(own)) and own != "wait_letters" and at != SchoolDay.SITE and bool((state["firm"].get("staff", {}) as Dictionary).get("looking", false)) and str(state["firm"]["school"]["stage"]) != SchoolJob.NOTE:
+	if (own == "" or IDLE.has(own)) and own != "wait_letters" and at != SchoolDay.SITE and bool((state["firm"].get("staff", {}) as Dictionary).get("looking", false)) and str(state["firm"]["school"]["stage"]) != SchoolJob.NOTE \
+			and not (state["firm"] as Dictionary).has("spring"):  # those who come in January are with GuideSpring
 		var note: String = _note(state)
 		if own == "" or not IDLE.has(note):
 			return note
@@ -263,7 +266,7 @@ static func targets(state: Dictionary, step_id: String) -> Dictionary:
 			return {"kind": "map", "place": OutWork.OFFICE}
 		"errands_pick", "errands_left":
 			return {"kind": "thing", "thing": "hooks"} if str(state["place"]["at"]) == OutWork.OFFICE else {"kind": "map", "place": OutWork.OFFICE}
-		"errand_tomas":
+		"errand_tomas", "errand_ingegerd":
 			return {"kind": "router5", "field": "rules"} if str(state["place"]["at"]) == NetworkSim.GARAGE else {"kind": "map", "place": NetworkSim.GARAGE}
 		"errand_done_here", "errand_done_last", "home_school", "school_done", "school_done_day":
 			return {"kind": "map", "place": NetworkSim.GARAGE}
@@ -357,6 +360,8 @@ static func values(state: Dictionary) -> Dictionary:
 		out["open_at"] = stands["at"]
 		out["open_rest"] = str(words["own_is_there" if int(stands["good"]) > 0 else "own_is_missing"]).format({"good_no": stands["good"]})
 		out["good_no"] = stands["good"]
+	if not paper(state, PerDoor.ID).is_empty():
+		out.merge(PerDoor.values(state))
 	out["papers_left"] = _papers_left(state)
 	var asks := PackedStringArray(((firm.get("school", {}) as Dictionary).get("can_ask", []) as Array).map(func(id: String) -> String: return str(id.trim_prefix("s_pc").to_int())))
 	out["asks"] = "".join(asks) if asks.size() < 2 else ", ".join(asks.slice(0, -1)) + " or " + asks[-1]

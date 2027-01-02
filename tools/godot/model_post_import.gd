@@ -14,7 +14,7 @@ const OWN_COLOURS: PackedStringArray = ["birgitta", "carpet_strip", "child_bike"
 ## They breathe. Every part of them gets a shadow of its own kind, because that one does not follow
 ## each breath: a lamp has nothing to do as long as nothing moves.
 const PEOPLE: PackedStringArray = ["agneta", "birgitta", "dragan", "eva", "friend", "gittan", "jocke_indoors", "jocke_standing", "kent_ove", "lineman", "malin", "marita", "marja_sitting", "marja_standing", "micke",
-		"pupil", "sawmill_owner", "sawmill_owner_sitting", "zeb",
+		"pupil", "sawmill_owner", "sawmill_owner_sitting", "sipp_aunt", "sipp_electrician", "sipp_manager", "sipp_nurse", "sixten", "sixten_sitting", "zeb",
 		"auction_majvor", "auction_clerk", "auction_jacket", "auction_harbour", "auction_po", "auction_crowd_1", "auction_crowd_2", "auction_crowd_3", "auction_crowd_4",
 		"auction_crowd_5", "auction_crowd_6", "auction_crowd_7", "auction_crowd_8"]
 ## Pieces with fewer triangles than this are drawn as they are, also far away. All the smaller lists of

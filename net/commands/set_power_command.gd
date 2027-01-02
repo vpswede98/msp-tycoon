@@ -28,7 +28,7 @@ func read(data: Dictionary) -> void:
 
 
 func validate(sim: NetworkSim) -> Dictionary:
-	if not Hosting.NICS.has(device_id) or not sim.is_present(device_id):
+	if not sim.is_server(device_id) or not sim.is_present(device_id):
 		return refuse("SERVER_NOT_HERE", sim.error_text(Checks.not_here_key(device_id)))
 	if not sim.hosting.is_level(device_id):
 		return refuse("NOT_LEVEL", sim.error_text("SERVER_CROOKED"))

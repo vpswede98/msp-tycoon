@@ -1,13 +1,15 @@
 extends "res://tests/case_zeb.gd"
-## The calendar has one way home when every evening before the day it names would be an empty one. Otherwise the short way leads to the first
-## evening that is not, and says which when the player has been told. Looked at on
-## every evening of the whole story, by letting somebody else go home one evening at a time from there.
+## The calendar has one way home, and it leads to the first evening with something to do. Looked at on every evening of the whole story, by letting
+## somebody else go home one evening at a time from there: none of the evenings that are passed has anything to do in it. What only falls on those
+## days, such as money, a parcel or the new meter, is told when the player is back.
 
 const Days := preload("res://tests/story_days.gd")
 
+## Money, a box inside the door, and a customer who writes that a stop took long. They are there when the player is back.
+const PASSED: PackedStringArray = ["month_page", "box_here", "late_read"]
+
 var _seen_days: Array[Dictionary] = []
 var _wrong: PackedStringArray = []
-var _letters: Dictionary = Firm._read_json("res://data/letters.json")
 
 
 func _copy(h: GameHost) -> GameHost:
@@ -16,16 +18,11 @@ func _copy(h: GameHost) -> GameHost:
 	return again
 
 
-func _mails(h: GameHost) -> int:
-	return FirmMail.mails(h.get_state(), _letters, {}).size()
-
-
-## What one meets on the evenings before the named day, as "date: what".
+## What there is to do on the evenings before the named day, as "date: what".
 func _found_before(h: GameHost, until: int) -> PackedStringArray:
 	var out: PackedStringArray = []
 	var by_day: GameHost = _copy(h)
 	var before: String = Guide.step(by_day.get_state())
-	var mails: int = _mails(by_day)
 	while int(firm(by_day)["day"]) < until - 1:
 		var today: int = int(firm(by_day)["day"])
 		var reply: Dictionary = by_day.submit(EndDayCommand.new(today + 1))
@@ -34,8 +31,8 @@ func _found_before(h: GameHost, until: int) -> PackedStringArray:
 			# The night the power goes begins on the same date, and nobody goes home from it before it is over. Without this the look never ended.
 			out.append("%s: %s, %s" % [GameDate.of(today)["text"], "the night begins" if by_day._sim.firm.night_call.is_on() else "refused, " + str(reply["code"]), step])
 			break
-		if not bool(reply["ok"]) or not (reply["events"] as Array).is_empty() or not (reply["months"] as Array).is_empty() or (not Guide.is_idle(step) and step != before) or _mails(by_day) != mails:
-			out.append("%s: %s, %s" % [GameDate.of(int(firm(by_day)["day"]))["text"], types(reply) if bool(reply["ok"]) else reply["code"], step])
+		if not Guide.is_idle(step) and step != before and not step in PASSED:
+			out.append("%s: %s, %s" % [GameDate.of(int(firm(by_day)["day"]))["text"], types(reply), step])
 	return out
 
 
@@ -46,67 +43,50 @@ func _press(h: GameHost, to: int, label: String) -> void:
 	var was_night: bool = there._sim.firm.night_call.is_on()
 	var reply: Dictionary = there.submit(EndDayCommand.new(to))
 	var night_begins: bool = not was_night and there._sim.firm.night_call.is_on()
+	var is_night: bool = there._sim.firm.night_call.is_on() or NightGuest.is_on(there._sim.firm)
+	_seen_days[-1].merge({"there": int(firm(there)["day"]), "comes": types(reply), "empty": not is_night and not bool(firm(there)["rest"]["over"]) and EndDayCommand._is_free(there.get_state())})
 	if not bool(reply["ok"]) or int(firm(there)["day"]) <= from and not night_begins:
 		_wrong.append("%s: the way home to %d leads nowhere, %s %s" % [label, to, reply["code"], reply["text"]])
 
 
-## With a job to do, or a paper on the hooks: the short button leads to the first evening it can be done, not to one when they are closed.
-func _look_with_a_job(h: GameHost, soon: int, label: String) -> void:
+## With a job to do, or a paper on the hooks: it leads to the first evening it can be done, not to one when they are closed.
+func _look_with_a_job(h: GameHost, label: String) -> void:
 	var by_day: GameHost = _copy(h)
-	while int(firm(by_day)["day"]) < int(firm(h)["rest"]["day"]) - 1:
+	var until: int = int(firm(h)["rest"]["day"])
+	while int(firm(by_day)["day"]) < until:
 		var today: int = int(firm(by_day)["day"])
 		var reply: Dictionary = by_day.submit(EndDayCommand.new(today + 1))
 		if int(firm(by_day)["day"]) == today:
 			return
 		var state: Dictionary = by_day.get_state()
-		var is_something: bool = not Guide.is_idle(Guide.step(state)) or not GuideErrands.fitting(state).is_empty() or not (reply["events"] as Array).is_empty() or not (reply["months"] as Array).is_empty()
-		if today + 1 == soon:
-			if not is_something:
-				_wrong.append("%s: nothing can be done on that evening, %s" % [label, Guide.step(state)])
-			return
-		if is_something:
+		var is_something: bool = not Guide.is_idle(Guide.step(state)) or not GuideErrands.fitting(state).is_empty() or EndDayCommand._is_dentist_waiting(by_day._sim) and OutWork.is_late_open(by_day._sim.firm, today + 1)
+		if today + 1 == until and not is_something:
+			_wrong.append("%s: nothing can be done on that evening, %s" % [label, Guide.step(state)])
+		if today + 1 < until and is_something:
 			_wrong.append("%s: passes %s, %s %s" % [label, GameDate.of(today + 1)["text"], Guide.step(state), types(reply)])
 			return
-	if soon >= 0:
-		_wrong.append(label + ": the evening never comes")
 
 
-## Both buttons, on this evening. The short one leads to an evening with something in it, the first there is, and has its date when somebody
-## has told it. Without it there is nothing before the day on the long one, or nothing the player could know of.
+## The way home on this evening.
 func _look(h: GameHost) -> void:
 	var rest: Dictionary = firm(h)["rest"]
 	var from: int = int(firm(h)["day"])
 	var is_far: bool = int(rest["day"]) > from + 1
-	var soon: int = int(rest["soon"])
-	var label: String = "%s to %s, or %s" % [GameDate.of(from)["text"], rest["text"], GameDate.of(soon)["text"] if soon >= 0 else "-"]
-	var one: Dictionary = {"from": from, "to": int(rest["day"]), "step": Guide.step(h.get_state()), "one_way": is_far and soon < 0, "soon": soon}
-	_seen_days.append(one)
+	var label: String = "%s to %s" % [GameDate.of(from)["text"], rest["text"]]
+	_seen_days.append({"from": from, "to": int(rest["day"]), "step": Guide.step(h.get_state()), "far": is_far})
+	if rest.has("soon"):
+		_wrong.append(label + ": there are two ways home")
 	if EndDayCommand.rest(h._sim, h._sim.get_state()) != rest:
 		_wrong.append(label + ": the calendar kept what is not so any more")
 	_press(h, -1, label)
-	if soon >= 0:
-		_press(h, soon, label)
 	if not is_far:
-		if soon >= 0:
-			_wrong.append(label + ": two buttons for tomorrow")
 		return
-	if soon >= 0 and (soon <= from or soon >= int(rest["day"])):
-		_wrong.append(label + ": it is not before that")
-	if not bool(rest["idle"]) or not h._sim.firm.errands.open_papers().is_empty():
-		_look_with_a_job(h, soon, label)
-		return
-	var found: PackedStringArray = _found_before(h, soon if soon >= 0 else int(rest["day"]))
-	if bool(rest["known"]) and not found.is_empty():
-		_wrong.append("%s passes %s" % [label, found])
-	if soon >= 0:
-		if str(rest["soon_text"]) != "" and str(rest["soon_text"]) != str(GameDate.of(soon)["text"]) or str(rest["soon_text"]) == "" and not bool(rest["known"]):
-			_wrong.append("%s has the name '%s'" % [label, rest["soon_text"]])
-		var there: GameHost = _copy(h)
-		var before: Array = [Guide.step(there.get_state()), _mails(there)]
-		var reply: Dictionary = there.submit(EndDayCommand.new(soon))
-		var is_open: bool = OutWork.is_late_open(there._sim.firm, soon) and EndDayCommand._dentist_needs_somebody(there._sim)
-		if not bool(reply["ok"]) or not is_open and (reply["events"] as Array).is_empty() and (reply["months"] as Array).is_empty() and before == [Guide.step(there.get_state()), _mails(there)]:
-			_wrong.append(label + ": nothing happens on that evening")
+	if str(rest["left"]) != "":
+		_look_with_a_job(h, label)
+	elif bool(rest["idle"]) and h._sim.firm.errands.open_papers().is_empty():
+		var found: PackedStringArray = _found_before(h, int(rest["day"]))
+		if bool(rest["known"]) and not found.is_empty():
+			_wrong.append("%s passes %s" % [label, found])
 
 
 func _watch(play: Callable) -> Array[Dictionary]:
@@ -125,7 +105,7 @@ func test_chapter_1() -> void:
 			var story: RefCounted = (load("res://tests/story.gd") as GDScript).new()
 			story.set("plan", plan)
 			story.call("play", host(2008), plan == "foretag", "Copy, March"))
-		check(days.any(func(one: Dictionary) -> bool: return bool(one["one_way"])), plan + ": some evenings have one way home")
+		check(days.any(func(one: Dictionary) -> bool: return bool(one["far"])), plan + ": some evenings lead further than tomorrow")
 		check(days.size() > 10, "%s: the whole chapter: %d" % [plan, days.size()])
 
 
@@ -154,8 +134,40 @@ func test_the_school_with_somebody_hired() -> void:
 	check(days.size() > 5, "the school: %d" % days.size())
 
 
-## The bill to the sawmill is posted: nothing before 10 July. With anything left to do, both ways are there.
-func test_what_keeps_the_second_way() -> void:
+## From the evening before the two letters until the paper is written, with somebody hired and with nobody: every evening the way home leads to has something to do.
+func test_january_and_february() -> void:
+	for who: String in ["malin", "nobody"]:
+		var winter: RefCounted = (load("res://tests/case_february.gd") as GDScript).new()
+		(winter.get("_kept") as Dictionary).clear()  # played here, and not taken from what another test has left
+		var days: Array[Dictionary] = _watch(func() -> void: winter.call("paper_day", who))
+		equal(Array(winter.get("failures") as PackedStringArray), [], who + ": it can be played")
+		days = days.filter(func(one: Dictionary) -> bool: return int(one["to"]) >= GameDate.day_of(2009, 1, 7))
+		check(days.size() >= 4, "%s: %d" % [who, days.size()])
+		for one: Dictionary in days:
+			check(not bool(one["empty"]), "%s: %s has nothing in it, %s" % [who, GameDate.of(int(one["there"]))["text"], one["comes"]])
+
+
+## The bills nobody has paid: whoever writes a reminder, or asks him so late that he comes another evening, is back on that evening and on none before it.
+func test_the_two_bills() -> void:
+	for what: String in ["reminder", "bring"]:
+		var winter: RefCounted = (load("res://tests/case_bill.gd") as GDScript).new()
+		var h: GameHost = winter.call("owes") as GameHost
+		if what == "bring":
+			h._sim.firm.clock = GameDate.minutes_of("20:00")
+			winter.call("calls_him", h, ["bring"])
+		else:
+			does(h, BillWayCommand.new("reminder"))
+		var its: Dictionary = h._sim.firm.spring.bill
+		var day: int = int(its["comes" if what == "bring" else "answer_day"])
+		var days: Array[Dictionary] = _watch(func() -> void: does(h, EndDayCommand.new()))
+		equal(int(firm(h)["day"]), day, what + ": that is where home leads")
+		check(not bool(days[0]["empty"]), what + ": and there is something to do")
+		equal(Array(winter.get("failures") as PackedStringArray), [], what)
+
+
+## The bill to the sawmill is posted: nothing before 10 July. A parcel tomorrow is no reason to come back, and something that is off at the dentist's is,
+## on her next late evening. Whoever leaves that as well has chosen, and goes on to what comes next.
+func test_what_is_worth_coming_back_for() -> void:
 	var saw: RefCounted = (load("res://tests/case_sawmill.gd") as GDScript).new()
 	var h: GameHost = saw.call("shown_round") as GameHost
 	saw.call("half", h)
@@ -163,12 +175,8 @@ func test_what_keeps_the_second_way() -> void:
 	does(h, ShowWorkCommand.new("mill"))
 	does(h, GoCommand.new("garage"))
 	does(h, InvoiceMillCommand.new())
-	equal([firm(h)["rest"]["idle"], firm(h)["rest"]["soon"]], [true, -1], "nothing until he pays")
-	var ordered: GameHost = _copy(h)
-	# The firm has one of everything by then, so one of them is sent back first.
-	_send_back(ordered, "s8")
-	does(ordered, OrderItemCommand.new("s8"))
-	equal([firm(ordered)["rest"]["day"], firm(ordered)["rest"]["soon"]], [int(firm(ordered)["day"]) + 1, -1], "a box from the shop comes tomorrow, so that is the one way home")
+	var paid: int = int(firm(h)["rest"]["day"])
+	equal([firm(h)["rest"]["idle"], firm(h)["rest"]["left"]], [true, ""], "nothing until he pays")
 	var unsaved: GameHost = _copy(h)
 	for port: String in ["lan1", "lan2", "lan3", "lan4"]:
 		if unsaved._sim.peer_of("k_router/" + port) != "":
@@ -176,13 +184,16 @@ func test_what_keeps_the_second_way() -> void:
 			break
 	unsaved._sim._settle()
 	unsaved._rest = {}  # the cable was pulled without a command
-	check(OutWork.open_day_from(unsaved._sim.firm, int(firm(unsaved)["day"]) + 1) < int(firm(unsaved)["rest"]["day"]), "she is open late before that")
-	equal(firm(unsaved)["rest"]["soon"], OutWork.open_day_from(unsaved._sim.firm, int(firm(unsaved)["day"]) + 1), "something is off at the dentist's: not tomorrow, a Friday, but her next late evening")
-	equal(CalendarSheet.short_way(firm(unsaved)["rest"], false, true), "Go home until Monday 30 June", "and the button says so")
-	var friday: GameHost = _copy(unsaved)
-	does(friday, EndDayCommand.new(int(firm(friday)["day"]) + 1))
-	# By then the dentist has asked for the player, so her evening is the way home itself and no second one is needed.
-	equal([GameDate.weekday_of(int(firm(friday)["day"])), firm(friday)["rest"]["day"], firm(friday)["rest"]["known"]], [4, OutWork.open_day_from(friday._sim.firm, int(firm(friday)["day"]) + 1), true], "and the same said on the Friday")
+	var late: int = OutWork.open_day_from(unsaved._sim.firm, int(firm(unsaved)["day"]) + 1)
+	check(late < paid, "she is open late before that")
+	equal([firm(unsaved)["rest"]["day"], firm(unsaved)["rest"]["known"]], [late, true], "something is off at the dentist's: not tomorrow, a Friday, but her next late evening")
+	equal(CalendarSheet.way_home(firm(unsaved)), "Go home until Monday 30 June", "and the button says so")
+	# Birgitta has no internet the morning after, and calls about it. That comes unforeseen, so the player is back for it, and from there it is the same evening.
+	does(unsaved, EndDayCommand.new())
+	if int(firm(unsaved)["day"]) < late:
+		equal([firm(unsaved)["rest"]["day"], firm(unsaved)["rest"]["known"]], [late, true], "she says it herself, and her evening is still the way home")
+		does(unsaved, EndDayCommand.new())
+	equal(int(firm(unsaved)["day"]), late, "that is where it leads")
 
 
 ## What the shop says to every line on its list, for every place it drives to: {"garage": {"s8": "OK"}}.
@@ -230,9 +241,7 @@ func test_the_friday_with_nothing_in_it() -> void:
 	does(h, GoCommand.new("garage"))
 	var state: Dictionary = h.get_state()
 	equal(Guide.step(state), "wait_month", "nothing more tonight")
-	var clinic: Dictionary = state["firm"]["clinic"]
 	var rest: Dictionary = state["firm"]["rest"]
-	var is_near: bool = str(clinic["meter"]) == "coming"
-	equal([rest["soon"], rest["soon_text"]], [int(clinic["meter_day"]), GameDate.of(int(clinic["meter_day"]))["text"]] if is_near else [-1, ""], "the new meter, or one way home")
+	check(int(rest["day"]) > int(firm(h)["day"]) + 1, "not the next evening: %s" % rest)
 	for key: String in ["ask", "task"]:
 		check(SiteLines.step(state, {}, "wait_month", key).begins_with(CalendarSheet.way_home(state["firm"])), "he says what stands on the button: " + key)

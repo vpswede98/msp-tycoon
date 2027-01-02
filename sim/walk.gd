@@ -55,9 +55,15 @@ static func _hops_before(sim: NetworkSim, passed: Array, at: int, hops: Array[Di
 
 ## True when a program on this device answers on the port.
 static func _listens(sim: NetworkSim, device: NetworkSim.SimDevice, proto: String, port: int) -> bool:
+	if sim.answers_more(device, proto, port):
+		return true
 	if device.kind == "vm" and Errands.listens(sim, device.customer, proto, port):
 		return true
 	if sim.firm.care.is_on() and Care.listens(sim, device, proto, port):
+		return true
+	if ShopDay.listens(sim, device, proto, port):
+		return true
+	if sim.firm.roofs.is_on() and RoofWay.listens(sim, device, proto, port):
 		return true
 	match device.kind:
 		"vm":
@@ -96,13 +102,13 @@ static func _exchange(sim: NetworkSim, result: Dictionary, values: Dictionary, f
 		result["forward"] = [TraceWords._hop(source, "", "", TraceWords._code_text(sim, "NO_POWER", "hop", values, str(out["variant"])), false, "NO_POWER")]
 		return _failed(out, "NO_POWER", from_device, "")
 
-	if source.auto and source_port.ip < 0:
+	if source.auto and (source_port.ip < 0 or (target != source_port.ip and sim.is_by_itself(source, target))):
 		var asked_code: String = "NO_LEASE" if source_port.cable_id >= 0 else "NO_LINK"
 		if _ends_in_the_wall(sim, source_port_id, values):
 			asked_code = "NO_LINK"
 			out["variant"] = "wall"
 		if asked_code == "NO_LEASE":
-			out["variant"] = _why_no_lease(sim, source, source_port, values)
+			out["variant"] = sim.why_no_lease(source, source_port, values)
 		result["forward"] = [TraceWords._hop(source, "", source_port.name, TraceWords._code_text(sim, asked_code, "hop", values, str(out["variant"])), false, asked_code)]
 		return _failed(out, asked_code, from_device, source_port_id)
 
@@ -131,6 +137,12 @@ static func _exchange(sim: NetworkSim, result: Dictionary, values: Dictionary, f
 		result["forward"] = [TraceWords._hop(source, "", source_port.name, TraceWords._code_text(sim, "DUPLICATE_IP", "hop", values), false, "DUPLICATE_IP")]
 		return _failed(out, "DUPLICATE_IP", from_device, source_port_id)
 
+	var near_only: Dictionary = sim.never_passed_on(source, source_port, target)
+	if not near_only.is_empty():
+		out["variant"] = near_only["variant"]
+		result["forward"] = [TraceWords._hop(source, "", source_port.name, TraceWords._code_text(sim, near_only["code"], "hop", values, near_only["variant"]), false, near_only["code"])]
+		return _failed(out, near_only["code"], from_device, source_port_id)
+
 	var translations: Array[Dictionary] = []
 	var started: Array[String] = []
 	var forward: Dictionary = _walk(sim, from_device, source_port.ip, target, ask, false, translations, started, connection)
@@ -143,6 +155,11 @@ static func _exchange(sim: NetworkSim, result: Dictionary, values: Dictionary, f
 		out["variant"] = str(forward["variant"])
 		if _is_outside(sim, str(forward["fail_device"])) and str(forward["code"]) == "HOST_UNREACHABLE" and str(forward["variant"]) != "line_down":
 			out["variant"] = "in" if from_outside else "far"
+			var told: Dictionary = Routes.why_outside(sim, forward["hops"] as Array, Ip.parse(str(values["dest"]))) if not from_outside else {}
+			if not told.is_empty():
+				values.merge(told["values"] as Dictionary, true)
+				out["variant"] = told["variant"]
+				result["no_route"] = told["router"]
 		return _failed(out, str(forward["code"]), str(forward["fail_device"]), str(forward["fail_port"]))
 
 	# It arrived. Now the answer has to find its own way home, to the sender address the
@@ -182,11 +199,25 @@ static func _exchange(sim: NetworkSim, result: Dictionary, values: Dictionary, f
 		back_code = "WRONG_DEVICE"
 	if back_code == "OK" and from_outside and int(back["source"]) != target:
 		back_code = "WRONG_SENDER"
-	var no_home: NetworkSim.SimDevice = _has_no_home_on(sim, back["hops"] as Array, translations, source_port.ip) if back_code != "OK" and not from_outside else null
+	if back_code == "NOT_KNOWN":
+		# Nobody can say that the answer is lost either.
+		values.merge(back["values"] as Dictionary, true)
+		out["variant"] = back["variant"]
+		return _failed(out, "NOT_KNOWN", str(back["fail_device"]), "")
+	if back_code != "OK":
+		var lost: Dictionary = Routes.no_way_back(sim, forward["hops"] as Array, back["hops"] as Array, Ip.parse(str((back["values"] as Dictionary).get("dest", ""))), source_port)
+		if not lost.is_empty():
+			values.merge(lost["values"] as Dictionary, true)
+			values["device"] = sim.device_name(answerer)
+			out["variant"] = lost["variant"]
+			result["no_route"] = lost["router"]
+			return _failed(out, "NO_RETURN_ROUTE", str(lost["router"]), "")
+	var no_home: NetworkSim.SimDevice = _has_no_home_on(sim, back["hops"] as Array, translations, source_port.ip) if not back_code in ["OK", LabAcl.CODE] and not from_outside else null
 	if back_code == "NO_NAT" and bool(forward["internet"]) and Ip.is_private(int(forward["source"])):
 		values["inside"] = Ip.to_text(int(forward["source"]))
 		values["router"] = TraceWords._sent_it_out(sim, forward["hops"] as Array)
 		_note_nat_off(sim, result, forward["hops"] as Array)
+		out["variant"] = sim.why_unchanged(str(result.get("nat_off", "")))
 		return _failed(out, "NO_NAT", str(back["fail_device"]), str(back["fail_port"]))
 	var unchanged: Dictionary = {}
 	if not from_outside and (no_home != null or back_code in ["NO_ROUTE", "NO_NAT"]):
@@ -194,13 +225,13 @@ static func _exchange(sim: NetworkSim, result: Dictionary, values: Dictionary, f
 	if not unchanged.is_empty():
 		# Past that router nobody knows the address, so nobody there can send the answer back to it.
 		values.merge({"device": sim.device_name(answerer), "router": sim.device_name(str(unchanged["device"])), "inside": Ip.to_text(int(unchanged["inside"]))}, true)
-		out["variant"] = "no_nat"
+		out["variant"] = "_".join(PackedStringArray(["no_nat", sim.why_unchanged(str(unchanged["device"]))])).trim_suffix("_")
 		result["nat_off"] = unchanged["device"]
 		return _failed(out, "NO_RETURN_ROUTE", str(unchanged["device"]), "")
 	if no_home != null:
 		# The router has nowhere inside to take the answer. That is about the sender's own numbers.
 		var ranges: PackedStringArray = PackedStringArray()
-		for net: RouterNet in no_home.nets:
+		for net: RouterNet in sim.set_nets(no_home):
 			ranges.append(net.range_text())
 		values.merge({"device": sim.device_name(answerer), "router": no_home.name, "inside": Ip.to_text(source_port.ip), "mask": Ip.to_text(source_port.mask),
 				"network": TraceWords._range_text(source_port.ip, source_port.mask), "homes": str(sim._net_texts.get("home" if ranges.size() == 1 else "homes", "")).format({"ranges": " and ".join(ranges)})}, true)
@@ -218,6 +249,7 @@ static func _exchange(sim: NetworkSim, result: Dictionary, values: Dictionary, f
 		var reason_key: String = str(back["reason"]) if not str(back["reason"]).is_empty() else back_code
 		if sim._return_reasons.has("%s_%s" % [reason_key, back["variant"]]):
 			reason_key += "_" + str(back["variant"])
+		back_values = Routes.with_its_place(sim, str(result["from"]), str(back["fail_device"]), (forward["hops"] as Array) + back_hops, back_values)
 		values["reason"] = DeviceNames.fill(str(sim._return_reasons.get(reason_key, "")), back_values)
 		values["device"] = sim.device_name(answerer)
 		result["dup_devices"] = back["dup"]
@@ -225,10 +257,11 @@ static func _exchange(sim: NetworkSim, result: Dictionary, values: Dictionary, f
 			# The far end is not the player's to mend: point at the place the answer stopped.
 			out["variant"] = "far"
 			return _failed(out, "NO_RETURN_ROUTE", str(back["fail_device"]), str(back["fail_port"]))
-		if back_code in ["VLAN_MISMATCH", "BLOCKED_BETWEEN_NETWORKS", "NO_POWER", CableLength.FLAPS, CableLength.NEVER] or str(back["variant"]) in ["first", "last"]:
+		if back_code in ["VLAN_MISMATCH", "PORT_SHUT", "BLOCKED_BETWEEN_NETWORKS", "NO_POWER", CableLength.FLAPS, CableLength.NEVER, Rings.CODE, LabAcl.CODE] or str(back["variant"]) in ["first", "last", "route", "route_host", "round", "spare_waits"]:
 			# The answerer did its part. Something on the way stopped it.
 			out["variant"] = "stopped"
 			return _failed(out, "NO_RETURN_ROUTE", str(back["fail_device"]), str(back["fail_port"]))
+		out["variant"] = sim.lost_answer(back_code, str(back["variant"]))
 		return _failed(out, "NO_RETURN_ROUTE", answerer, str(back["fail_port"]))
 
 	out["routers"] = int(forward["routers"]) + int(back["routers"])
@@ -242,8 +275,8 @@ static func _has_no_home_on(sim: NetworkSim, hops: Array, translations: Array[Di
 		return null
 	for place: int in range(hops.size() - 1, -1, -1):
 		var device: NetworkSim.SimDevice = sim._dev(str((hops[place] as Dictionary)["device"]))
-		if device.kind == "nat_router" and str((hops[place] as Dictionary)["key"]) != "bridge":
-			return device if str(_nat_route(device, sender)["side"]) != "lan" else null
+		if device.kind == "nat_router" and not str((hops[place] as Dictionary)["key"]) in Routes.PASSED:
+			return device if str(_nat_route(sim, device, sender)["side"]) != "lan" else null
 	return null
 
 
@@ -256,7 +289,7 @@ static func _passed_on_unchanged(sim: NetworkSim, there: Array, back: Array, tra
 		var id: String = str(hop["device"])
 		if str(hop["key"]) == "nat_out":
 			source = sim.port_address(id + "/" + NetworkSim.WAN)
-		if str(hop["key"]) != "no_nat_out" or str(_nat_route(sim._dev(id), source)["side"]) != "lan":
+		if str(hop["key"]) != "no_nat_out" or str(_nat_route(sim, sim._dev(id), source)["side"]) != "lan":
 			continue
 		if translations.any(func(changed: Dictionary) -> bool: return int(changed["inside"]) == source) or back.any(func(other: Dictionary) -> bool: return str(other["device"]) == id):
 			continue
@@ -280,9 +313,15 @@ static func _ends_in_the_wall(sim: NetworkSim, port_id: String, values: Dictiona
 	return true
 
 
-## "vlan" when there is a router that would hand out an address, but VLANs keep it out of reach. "full" when the
+## "vlan" when there is a router that would hand out an address, but VLANs keep it out of reach, or "gone" or "shut" when it is a VLAN that the
+## switch does not have, or a port of it that is shut. "full" when the
 ## nearest one lends for a time and has none left.
 static func _why_no_lease(sim: NetworkSim, device: NetworkSim.SimDevice, port: NetworkSim.SimPort, values: Dictionary) -> String:
+	var ring: Dictionary = Rings.at(sim, device, port.name)
+	if not ring.is_empty():
+		values["why"] = Rings.text(sim, ring, "plain")
+		values.merge(Rings.values(sim, ring), true)
+		return "loop"
 	if SchoolDay.can_ask_again(sim).has(device.id):
 		return "again"
 	for entry: Dictionary in Wires.segment(sim, device, port.name, null, true):
@@ -295,9 +334,9 @@ static func _why_no_lease(sim: NetworkSim, device: NetworkSim.SimDevice, port: N
 			var stopped: Dictionary = Wires.follow(sim, device, null, entry)
 			values.merge(stopped["values"] as Dictionary, true)
 			values["net"] = net.called()
-			values["why"] = TraceWords._code_text(sim, "VLAN_MISMATCH", "hop", values, str(stopped["variant"]))
+			values["why"] = TraceWords._code_text(sim, _code_of(stopped), "hop", values, str(stopped["variant"]))
 			values["device"] = device.name
-			return "vlan"
+			return "vlan" if not values.has("gone") and not values.has("shut_port") else "gone" if values.has("gone") else "shut"
 	var found: Dictionary = sim._giver_near(device, port.name)
 	if not found.is_empty() and (found["net"] as RouterNet).lease_minutes > 0:
 		var pool: Dictionary = Leases.full(sim, found["router"] as NetworkSim.SimDevice, found["net"] as RouterNet)
@@ -359,6 +398,7 @@ static func _walk(sim: NetworkSim, start_device: String, source_address: int, de
 		var lan_side: bool = false
 		var out_net: RouterNet = null
 		var sent_key: String = "forward"
+		var by_route: bool = false  # it goes to another router because a route says so
 
 		match device.kind:
 			"nethost":
@@ -418,7 +458,7 @@ static func _walk(sim: NetworkSim, start_device: String, source_address: int, de
 					return _stop(out, "NO_LINK", device_id, out_port_id)
 			"nat_router":
 				var wan: NetworkSim.SimPort = device.ports[NetworkSim.WAN] as NetworkSim.SimPort
-				var way: Dictionary = _nat_route(device, dest)
+				var way: Dictionary = _nat_route(sim, device, dest)
 				var side: String = str(way["side"])
 				if not let_in.is_empty() and side != "lan":
 					# The inside network was changed after the rule was written.
@@ -432,10 +472,25 @@ static func _walk(sim: NetworkSim, start_device: String, source_address: int, de
 						values.merge(clash, true)
 						hops.append(TraceWords._hop(device, in_port, "", TraceWords._code_text(sim, "SAME_ON_BOTH_SIDES", "hop", values), false, "SAME_ON_BOTH_SIDES"))
 						return _stop(out, "SAME_ON_BOTH_SIDES", device_id, device_id + "/" + NetworkSim.WAN)
-					if device.site != NetworkSim.GARAGE and wan.ip < 0:
+					if sim.learns(device):
+						out["variant"] = "ospf"
+					elif not device.routes.is_empty() or sim.may_have_no_address(device):
+						out["variant"] = "routes"
+					elif device.site != NetworkSim.GARAGE and wan.ip < 0:
 						out["variant"] = "no_way_out"
 					hops.append(TraceWords._hop(device, in_port, "", TraceWords._code_text(sim, "NO_ROUTE", "hop", values, str(out["variant"])), false, "NO_ROUTE"))
 					return _stop(out, "NO_ROUTE", device_id, "")
+				if way.has("unsure"):
+					# Nobody can say which way it goes from here.
+					out["variant"] = way["unsure"]["variant"]
+					values.merge({"names": way["unsure"]["names"], "value": way["unsure"]["value"]}, true)
+					hops.append(TraceWords._hop(device, in_port, "", TraceWords._code_text(sim, "NOT_KNOWN", "hop", values, str(out["variant"])), false, "NOT_KNOWN"))
+					return _stop(out, "NOT_KNOWN", device_id, "")
+				if way.has("via"):
+					by_route = true
+					next_hop = int(way["via"])
+					sent_key = "forward_route"
+					values["network"] = Routes.called(sim, int(way["to"]), int(way["mask"]))
 				if side == "lan":
 					lan_side = true
 					out_net = way["net"] as RouterNet
@@ -451,8 +506,8 @@ static func _walk(sim: NetworkSim, start_device: String, source_address: int, de
 							hops.append(TraceWords._hop(device, in_port, "", TraceWords._code_text(sim, "BLOCKED_BETWEEN_NETWORKS", "hop", values, str(out["variant"])), false, "BLOCKED_BETWEEN_NETWORKS"))
 							return _stop(out, "BLOCKED_BETWEEN_NETWORKS", device_id, device_id + "/" + in_port)
 					if has_ports.is_empty():
-						out["variant"] = "no_port"
-						hops.append(TraceWords._hop(device, in_port, "", TraceWords._code_text(sim, "NO_LINK", "hop", values, "no_port"), false, "NO_LINK"))
+						out["variant"] = "no_port" if not LabVlanIp.is_core(device) else "no_vlan_port"
+						hops.append(TraceWords._hop(device, in_port, "", TraceWords._code_text(sim, "NO_LINK", "hop", values, str(out["variant"])), false, "NO_LINK"))
 						return _stop(out, "NO_LINK", device_id, "")
 					var cabled: PackedStringArray = sim._cabled_ports(device, out_net)
 					out_name = cabled[0] if not cabled.is_empty() else has_ports[0]
@@ -493,13 +548,14 @@ static func _walk(sim: NetworkSim, start_device: String, source_address: int, de
 							values["outside"] = Ip.to_text(int(opened["outside"]))
 							source = int(opened["outside"])
 							sent_key = "forward_back"
-						elif device.nat:
+						elif device.nat and sim.is_translated(device, what, returning, source, dest, connection):
 							values["outside"] = Ip.to_text(wan.ip)
 							translations.append({"device": device_id, "inside": source, "outside": wan.ip})
 							source = wan.ip
 							sent_key = "nat_out"
 						elif Ip.is_private(source):
 							sent_key = "no_nat_out"
+							values["nat_is"] = str(sim._hop_texts.get("nat_is_" + sim.why_unchanged(device_id), ""))
 			_:
 				var own: NetworkSim.SimPort = device.ports[sim.own_port(device)] as NetworkSim.SimPort
 				values["port"] = own.label
@@ -519,10 +575,14 @@ static func _walk(sim: NetworkSim, start_device: String, source_address: int, de
 					sent_key = "send_gateway"
 				if _ends_in_the_wall(sim, out_port_id, values):
 					out["variant"] = "wall"
-				if (own.cable_id < 0 and not device.kind in ["vm", NetworkSim.SERVER]) or str(out["variant"]) == "wall":
+				if (own.cable_id < 0 and own.name != LabVlanIp.OWN and not device.kind in ["vm", NetworkSim.SERVER]) or str(out["variant"]) == "wall":
 					hops.append(TraceWords._hop(device, in_port, out_name, TraceWords._code_text(sim, "NO_LINK", "hop", values, str(out["variant"])), false, "NO_LINK"))
 					return _stop(out, "NO_LINK", device_id, out_port_id)
 		undone = {}
+		if device.kind == "nat_router" and not in_port.is_empty():
+			var kept_in: Dictionary = sim.barred_by(device, out_net.id if out_net != null else 0, false, what, returning, source, dest, connection)
+			if not kept_in.is_empty():
+				return _stop_at_list(sim, out, kept_in, device, in_port, hops)
 		var was_let_in: bool = not let_in.is_empty()
 		var let_in_door: String = str(let_in.get("door", ""))
 		let_in = {}
@@ -533,6 +593,17 @@ static func _walk(sim: NetworkSim, start_device: String, source_address: int, de
 		for entry: Dictionary in Wires.segment(sim, device, out_name, out_net):
 			if sim.answers_at(entry, next_hop) and not for_all:
 				matches.append(entry)
+		var stuck: Dictionary = sim.stuck_at(device, out_name, out_net)
+		if not stuck.is_empty() and not matches.any(func(entry: Dictionary) -> bool: return (entry["cables"] as Array).is_empty()):
+			values["next"] = Ip.to_text(next_hop)
+			values.merge(stuck["values"] as Dictionary, true)
+			hops.append(TraceWords._hop(device, in_port, out_name, DeviceNames.fill(str(sim._hop_texts.get(sent_key, "")), values), true, sent_key))
+			hops.append(TraceWords._hop(sim._dev(str(stuck["device"])), "", "", TraceWords._code_text(sim, str(stuck["code"]), "hop", values), false, str(stuck["code"])))
+			return _stop(out, str(stuck["code"]), str(stuck["device"]), "")
+		var ring: Dictionary = Rings.at(sim, device, out_name, out_net)
+		if not ring.is_empty() and not matches.any(func(entry: Dictionary) -> bool: return (entry["cables"] as Array).is_empty()):
+			values["next"] = Ip.to_text(next_hop)
+			return _stop_at_ring(sim, out, ring, device, in_port, out_name, out_net, sent_key, hops, cables)
 		# A machine that is off holds its address on paper only. It counts when nobody else has it.
 		var awake: Array[Dictionary] = matches.filter(func(entry: Dictionary) -> bool: return sim._is_awake(str(entry["device"])))
 		if awake.is_empty() and matches.size() > 1:
@@ -566,7 +637,7 @@ static func _walk(sim: NetworkSim, start_device: String, source_address: int, de
 				return _stop(out, code, device_id, out_port_id)
 			var missed: Dictionary = Wires.why_not(sim, device, out_name, out_net, next_hop)
 			if not missed.is_empty():
-				values["looked"] = str(sim._net_texts.get("gateway" if next_hop != dest else "address", "")).format({"next": Ip.to_text(next_hop)})
+				values["looked"] = str(sim._net_texts.get("next_router" if by_route else "gateway" if next_hop != dest else "address", "")).format({"next": Ip.to_text(next_hop)})
 				values.merge(missed["values"] as Dictionary, true)
 				out["variant"] = missed["variant"]
 				var way: Dictionary = missed["entry"] as Dictionary
@@ -578,7 +649,16 @@ static func _walk(sim: NetworkSim, start_device: String, source_address: int, de
 			dark = NightPower._dark_way(sim, device, out_name, out_net, next_hop, true)
 			if not dark.is_empty():
 				return _go_into_the_dark(sim, out, dark, device, in_port, out_name, lan_side, sent_key, hops, cables)
-			hops.append(TraceWords._hop(device, in_port, "" if lan_side else out_name, TraceWords._code_text(sim, code, "hop", values), false, code))
+			if by_route:
+				code = "GATEWAY_UNREACHABLE"
+				out["variant"] = "route"
+			elif not device.routes.is_empty() and next_hop == device.wan_gateway and out_name == NetworkSim.WAN and next_hop != dest:
+				var spare: Dictionary = Routes.waiting_for_line(sim, device, dest)
+				if not spare.is_empty():
+					values.merge(spare, true)
+					out["variant"] = "spare_waits"
+			hops.append(TraceWords._hop(device, in_port, "" if lan_side else out_name, TraceWords._code_text(sim, code, "hop", values,
+					str(out["variant"]) if not device.routes.is_empty() else ""), false, code))
 			return _stop(out, code, device_id, out_port_id)
 		if matches.size() > 1:
 			var dup: Array[String] = []
@@ -596,6 +676,8 @@ static func _walk(sim: NetworkSim, start_device: String, source_address: int, de
 			out_name = str(found["start"])
 			out_port_id = device_id + "/" + out_name
 			values["port"] = (device.ports[out_name] as NetworkSim.SimPort).label
+		elif out_name == LabVlanIp.OWN:
+			out_name = str(found["start"])
 		hops.append(TraceWords._hop(device, in_port, out_name, DeviceNames.fill(str(sim._hop_texts.get(sent_key, "")), values), true, sent_key))
 		var fault: Dictionary = CableLength.first_fault(sim, found, sim._links)
 		if not fault.is_empty():
@@ -626,6 +708,10 @@ static func _walk(sim: NetworkSim, start_device: String, source_address: int, de
 			out["variant"] = "server" if next_device.kind == "server" or not sim.hosting.is_powered(sim.host_of(next_device.id)) else ""
 			hops.append(TraceWords._hop(next_device, arrived_port, "", TraceWords._code_text(sim, "MACHINE_OFF", "hop", values, str(out["variant"])), false, "MACHINE_OFF"))
 			return _stop(out, "MACHINE_OFF", next_device.id, "")
+		if next_device.kind == "nat_router":
+			var kept_out: Dictionary = sim.barred_by(next_device, int(found["net"]), true, what, returning, source, dest, connection)
+			if not kept_out.is_empty():
+				return _stop_at_list(sim, out, kept_out, next_device, arrived_port, hops)
 		if (next_hop == dest and by_isp.is_empty()) or _owns(sim, next_device, dest):
 			if not returning and not connection.is_empty() and next_device.kind == "nat_router" and arrived_port == NetworkSim.WAN:
 				values["device"] = next_device.name
@@ -661,6 +747,9 @@ static func _walk(sim: NetworkSim, start_device: String, source_address: int, de
 			return out
 		if not NetworkSim.ROUTING_KINDS.has(next_device.kind):
 			values["device"] = next_device.name
+			if by_route:
+				values.merge({"gateway": Ip.to_text(next_hop), "other": next_device.name}, true)
+				out["variant"] = "route_host"
 			hops.append(TraceWords._hop(next_device, arrived_port, "", DeviceNames.fill(str(sim._hop_texts.get("not_a_router", "")), values), false, "not_a_router"))
 			values["device"] = device.name
 			return _stop(out, "GATEWAY_UNREACHABLE", device_id, out_port_id)
@@ -670,6 +759,10 @@ static func _walk(sim: NetworkSim, start_device: String, source_address: int, de
 		in_net = int(found["net"])
 
 	hops.append(TraceWords._hop(sim._dev(device_id), in_port, "", str(sim._hop_texts.get("too_many_hops", "")), false, "too_many_hops"))
+	var two: Array[String] = Routes.went_round(sim, hops)
+	if not two.is_empty():
+		out["variant"] = "round"
+		(out["values"] as Dictionary).merge({"router": two[0], "other": two[1], "dest": Ip.to_text(dest)}, true)
 	return _stop(out, "HOST_UNREACHABLE", device_id, "")
 
 
@@ -704,7 +797,7 @@ static func _let_in(sim: NetworkSim, device: NetworkSim.SimDevice, connection: D
 		return out
 	var to_port: int = FirewallRule.inside_port(rule, port)
 	connection["at_port"] = to_port
-	(connection["forwarded"] as Array).append({"device": device.id, "outside": dest, "inside": Ip.parse(str(rule["to_ip"]))})
+	(connection["forwarded"] as Array).append({"device": device.id, "outside": dest, "port": port, "inside": Ip.parse(str(rule["to_ip"]))})
 	out["code"] = "OK"
 	out["to"] = Ip.parse(str(rule["to_ip"]))
 	out["inside"] = str(rule["to_ip"])
@@ -736,7 +829,23 @@ static func _closest_rule(device: NetworkSim.SimDevice, from: String, outside: i
 	return best
 
 
-## Write down how far something got before a VLAN or a tag stopped it, and end the walk there.
+## An access list of this router says no, and the walk ends there.
+static func _stop_at_list(sim: NetworkSim, out: Dictionary, barred: Dictionary, device: NetworkSim.SimDevice, in_port: String, hops: Array[Dictionary]) -> Dictionary:
+	var values: Dictionary = out["values"] as Dictionary
+	values.merge(barred["values"] as Dictionary, true)
+	values["device"] = device.name
+	out["variant"] = barred["variant"]
+	hops.append(TraceWords._hop(device, in_port, "", TraceWords._code_text(sim, LabAcl.CODE, "hop", values, str(out["variant"])), false, LabAcl.CODE))
+	hops[-1]["barred"] = barred["values"]
+	return _stop(out, LabAcl.CODE, device.id, device.id + "/" + in_port)
+
+
+## The code for what Wires.follow() found.
+static func _code_of(missed: Dictionary) -> String:
+	return "PORT_SHUT" if str(missed["variant"]) in [Wires.SHUT, Wires.APART] else "VLAN_MISMATCH"
+
+
+## Write down how far something got before a VLAN, a tag or a port that is shut stopped it, and end the walk there.
 static func _stop_at_vlan(sim: NetworkSim, out: Dictionary, missed: Dictionary, hops: Array[Dictionary], cables: Array[int]) -> Dictionary:
 	var values: Dictionary = out["values"] as Dictionary
 	var way: Dictionary = missed["entry"] as Dictionary
@@ -749,12 +858,13 @@ static func _stop_at_vlan(sim: NetworkSim, out: Dictionary, missed: Dictionary, 
 	var in_name: String = fail_port
 	if at < passed.size():
 		in_name = str((passed[at] as Dictionary)["in"])
-		fail_port = str((passed[at] as Dictionary)["out"]) if str(missed["variant"]) in ["", "trunk", "from_tag", "from_native"] else in_name
+		fail_port = str((passed[at] as Dictionary)["out"]) if str(missed["variant"]) in ["", "trunk", "from_tag", "from_native"] else str(missed.get("port", in_name))
 		all_cables = all_cables.slice(0, pulled)
 	for cable_id: Variant in all_cables:
 		cables.append(int(cable_id))
-	hops.append(TraceWords._hop(stopper, in_name, "", TraceWords._code_text(sim, "VLAN_MISMATCH", "hop", values, str(missed["variant"])), false, "VLAN_MISMATCH"))
-	return _stop(out, "VLAN_MISMATCH", stopper.id, stopper.id + "/" + fail_port)
+	var code: String = _code_of(missed)
+	hops.append(TraceWords._hop(stopper, in_name, "", TraceWords._code_text(sim, code, "hop", values, str(missed["variant"])), false, code))
+	return _stop(out, code, stopper.id, stopper.id + "/" + fail_port)
 
 
 ## Write down how far something got before it came to a cable that is too long, and end the walk at whoever
@@ -779,6 +889,29 @@ static func _stop_at_cable(sim: NetworkSim, out: Dictionary, fault: Dictionary, 
 	out["variant"] = "read" if CableLength.is_read(sim, sim.site_of(str(last["device"]))) else ""
 	TraceWords._rewrite(last, code, TraceWords._code_text(sim, code, "hop", values, str(out["variant"])), false)
 	return _stop(out, code, str(last["device"]), "%s/%s" % [last["device"], last["out"]])
+
+
+## Write down how far something got before it came to a ring that nothing gets through, and end the walk there.
+static func _stop_at_ring(sim: NetworkSim, out: Dictionary, ring: Dictionary, device: NetworkSim.SimDevice, in_port: String, out_name: String, out_net: RouterNet,
+		sent_key: String, hops: Array[Dictionary], cables: Array[int]) -> Dictionary:
+	var values: Dictionary = out["values"] as Dictionary
+	var way: Dictionary = Rings.way_to(sim, device, out_name, out_net)
+	var passed: Array = way["passed"] as Array
+	var stopper: NetworkSim.SimDevice = sim._dev(str(way["device"]))
+	values.merge(Rings.values(sim, ring), true)
+	out["variant"] = values["shape"]
+	if stopper != device:
+		if out_net != null:
+			out_name = str(way["start"])
+			values["port"] = sim.port_label(device, out_name)
+		hops.append(TraceWords._hop(device, in_port, out_name, DeviceNames.fill(str(sim._hop_texts.get(sent_key, "")), values), true, sent_key))
+		_hops_before(sim, passed, passed.size(), hops)
+		in_port = str(way["in"])
+	for cable_id: Variant in way["cables"] as Array:
+		cables.append(int(cable_id))
+	values["at"] = stopper.name
+	hops.append(TraceWords._hop(stopper, in_port, "", TraceWords._code_text(sim, Rings.CODE, "hop", values, str(out["variant"])), false, Rings.CODE))
+	return _stop(out, Rings.CODE, sim.device_of(str(ring["pull"])), str(ring["pull"]))
 
 
 ## Everything in a place with this address, awake or not: {"device", "ip", "mask"}.
@@ -817,7 +950,7 @@ static func _is_behind_router(sim: NetworkSim, device: NetworkSim.SimDevice, des
 		var far_net: RouterNet = null
 		var far_port: String = ""
 		if router.kind == "nat_router":
-			far_net = _nat_route(router, dest)["net"] as RouterNet
+			far_net = _nat_route(sim, router, dest)["net"] as RouterNet
 		else:
 			var port: NetworkSim.SimPort = _route(router, dest)
 			far_port = port.name if port != null else ""
@@ -896,7 +1029,7 @@ static func _stop(out: Dictionary, code: String, fail_device: String, fail_port:
 
 
 static func _owns(sim: NetworkSim, device: NetworkSim.SimDevice, address: int) -> bool:
-	if device.nets.any(func(net: RouterNet) -> bool: return net.ip == address):
+	if device.nets.any(func(net: RouterNet) -> bool: return net.ip == address and sim.is_up(device, net)):
 		return true
 	for port_name: String in device.port_order:
 		if sim._answers_to(device, port_name, address):
@@ -926,8 +1059,11 @@ static func _route(device: NetworkSim.SimDevice, dest: int) -> NetworkSim.SimPor
 ## Where a router with address translation sends something for this address: {"side", "net"}.
 ## "side" is "lan" or "wan" when the address is on one of its own networks (longest prefix
 ## wins), with "net" the inside one, "default" for everything else once the internet side has
-## an address and a gateway, "" for no route.
-static func _nat_route(device: NetworkSim.SimDevice, dest: int) -> Dictionary:
+## an address and a gateway, "" for no route. One that has been told of other networks asks Routes, and then there can be
+## "via", the next router, as well.
+static func _nat_route(sim: NetworkSim, device: NetworkSim.SimDevice, dest: int) -> Dictionary:
+	if not device.routes.is_empty() or sim.learns(device):
+		return Routes.pick(sim, device, dest)
 	var wan: NetworkSim.SimPort = device.ports[NetworkSim.WAN] as NetworkSim.SimPort
 	var best: RouterNet = null
 	for net: RouterNet in device.nets:

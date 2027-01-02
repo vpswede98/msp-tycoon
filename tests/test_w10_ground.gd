@@ -167,7 +167,7 @@ func test_what_is_kept_of_the_day_he_is_away() -> void:
 
 
 func test_the_games_of_others_load() -> void:
-	equal(SaveFile.VERSION, 10, "the format has the same number")
+	equal(SaveFile.VERSION, 11, "the format has the same number")
 	for name: String in ["v7_july", "v8_fibre_up", "v9_care_copy"]:
 		for on: int in 2:
 			open_it(on, on, on)

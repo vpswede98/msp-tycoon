@@ -6,10 +6,10 @@ extends RefCounted
 ## A result begins as _blank_result() and is done when it has been through _finish(), which also
 ## ticks the jobs that a ping has proved.
 
-## "VLAN 10 (Servers)"
+## "VLAN 10 (Servers)", or only its number on a switch that nobody has the password to.
 static func vlan_text(sim: NetworkSim, device: NetworkSim.SimDevice, vlan: int) -> String:
 	for known: Dictionary in device.vlans:
-		if int(known["id"]) == vlan and not str(known["name"]).is_empty():
+		if int(known["id"]) == vlan and not str(known["name"]).is_empty() and not device.locked:
 			return str(sim._net_texts.get("vlan", "")).format(known)
 	return str(sim._net_texts.get("vlan_bare", "")).format({"id": vlan})
 
@@ -88,8 +88,12 @@ static func _sent_it_out(sim: NetworkSim, hops: Array) -> String:
 static func _finish(sim: NetworkSim, result: Dictionary, code: String, fail_device: String, fail_port: String, values: Dictionary,
 		variant: String, is_ping: bool) -> Dictionary:
 	result["code"] = code
+	if code == "VLAN_MISMATCH" and variant.begins_with(Wires.GONE):
+		result["gone"] = true  # not two VLANs, but one that the switch does not have
 	result["fail_device"] = fail_device
 	result["fail_port"] = fail_port
+	if code != "OK":
+		values = Routes.with_its_place(sim, str(result["from"]), fail_device, (result["forward"] as Array) + (result["back"] as Array), values)
 	for key: String in ["title", "text", "check", "plain"]:
 		result[key] = _connect_text(sim, code, key, values, variant) if result.has("proto") else _code_text(sim, code, key, values, variant)
 	if is_ping:
@@ -189,6 +193,8 @@ static func _passed_text(sim: NetworkSim, between: NetworkSim.SimDevice, passed:
 			key = "switch_tag"
 		elif int(passed["vlan"]) != 1:
 			key = "switch_vlan"
+	elif key.begins_with("air_"):
+		passed_values["other"] = sim.device_name(AirLink.other(sim, between.id))
 	elif key == "wall":
 		passed_values["socket"] = str(passed["in"]).substr(1)
 	elif key == "bridge" and (sim.is_wireless(between.id + "/" + str(passed["in"])) or sim.is_wireless(between.id + "/" + str(passed["out"]))):

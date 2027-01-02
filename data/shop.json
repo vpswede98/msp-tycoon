@@ -195,6 +195,46 @@
 			"from": "auction",
 			"arrives": "the second-hand switch from {shop} arrives",
 			"event": "office_k24"
+		},
+		{
+			"id": "race_drums",
+			"name": "Outdoor network cable, 2 drums of 100 m",
+			"said": "two drums of cable",
+			"price": 890,
+			"group": "race_drums",
+			"kind": "race",
+			"from": "race",
+			"no_return": true,
+			"arrives": "the two drums of cable from {shop} arrive",
+			"event": "race_box"
+		},
+		{
+			"id": "antennas",
+			"name": "Radio antennas, a pair",
+			"said": "two antennas",
+			"price": 2690,
+			"days": 2,
+			"group": "antennas",
+			"kind": "roof",
+			"only": "office",
+			"from": "roofs",
+			"no_return": true,
+			"arrives": "the antennas from {shop} arrive",
+			"event": "roofs_box"
+		},
+		{
+			"id": "antenna_boxes",
+			"name": "Power boxes for radio antennas, a pair",
+			"said": "two power boxes",
+			"price": 490,
+			"days": 2,
+			"group": "antenna_boxes",
+			"kind": "roof",
+			"only": "office",
+			"from": "roofs",
+			"no_return": true,
+			"arrives": "the power boxes from {shop} arrive",
+			"event": "roofs_box"
 		}
 	],
 	"book": {
@@ -205,6 +245,7 @@
 		"title": "Datorhallen's price list",
 		"heading": "Datorhallen, Sandviken. Network price list, 2008",
 		"heading_autumn": "Datorhallen, Sandviken. Network price list, autumn 2008",
+		"heading_winter": "Datorhallen, Sandviken. Network price list, winter 2009",
 		"phone": "Orders by phone: 070-174 06 43",
 		"items": {
 			"r5": "Router for a home or a small office. One port for the internet and four for your own network. All your machines share the one address your internet provider gives you.",
@@ -218,6 +259,9 @@
 			"fibre_set": "200 metres of outdoor fibre with a plug on each end, and two small boxes, Tallnet MC1. Put one box at each end. It turns light into ordinary network signals and back, and needs a power socket. Glass carries no electricity, and it reaches much further than copper.",
 			"drum": "Black network cable for outdoors, 200 metres, and two plugs. A metre number is printed along the whole length, so you can see how much is left.",
 			"r5w": "Router for a home or a small office. One port on the outside and four on the inside. Nothing gets in from the outside until you make a rule for it.",
+			"race_drums": "Black network cable for outdoors on two drums with a handle, 100 metres on each, and a bag of plugs. A metre number is printed along the whole length.",
+			"antennas": "Two flat antennas for outdoors, 5 GHz, and a holder with two steel bands for each. One on each house, turned towards each other, and it works like a network cable between them. Nothing may stand in between. They get their power through the network cable, from a box each that is sold separately.",
+			"antenna_boxes": "Two small boxes that send power up the network cable to an antenna on a roof or a wall. One socket for the antenna and one for your own network, and a light that is lit when the antenna hears the other one.",
 			"disk_usb": "A disk in a case of its own, with a cable for the computer and one for the wall. It does nothing by itself. You need a program that copies to it.",
 			"disk_usb_2": "Two of the ones above, so that one can lie somewhere else while the other is plugged in. Somebody has to remember to change them.",
 			"g240": "Server in a tower case, with 4 GB of memory and room for 292 GB on its disks. It has two network ports, and each machine you make on it uses one of them. Lift it with somebody else.",

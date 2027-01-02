@@ -18,7 +18,7 @@ const COMMAND_ERRORS_PATH := "res://data/command_errors.json"
 const INTERNET_PATH := "res://data/internet.json"
 const SITES_PATH := "res://data/sites.json"
 
-const SAVE_VERSION := 10
+const SAVE_VERSION := 11
 ## The place everything of chapter 1 stands in.
 const GARAGE := "garage"
 const PLAYER := "player"
@@ -39,7 +39,7 @@ const PORT_MAX := 65535
 const VLAN_MAX := 4094
 ## Commands that leave everything as it was for what gets through where.
 const ONLY_LOOKS: PackedStringArray = ["ping", "lookup", "connect", "reach_from_machine", "note_seen", "order_item", "order_fibre", "set_firm_name",
-		"send_invoice", "cancel_stop", "close_chapter"]
+		"send_invoice", "cancel_stop", "close_chapter", "aim_dish"]
 ## Kinds that pass a packet on when it is not for themselves.
 const ROUTING_KINDS: PackedStringArray = ["router", "nat_router", "isp"]
 
@@ -79,11 +79,14 @@ var known: Array[String] = [GARAGE]
 var _apart: Dictionary = {}  # what Apart found the last time, or {} when something may have changed
 var _night: Dictionary = {}  # what the night's work found the last time, or {} in the same way
 var _all_lit: bool = false  # while asking what would be so if everything had power
-var _tried_out: String = ""  # while Watch asks what would be so with this one's plug out, or with Watch.PLUG_IN what would be so with every plug in
+var _tried_out: String = ""  # while Watch asks what would be so with this one's plug out, or with Watch.PLUG_IN what would be so with every plug in. PhoneWeek asks with its cable in the street cut
 var _keeps_ways: bool = false  # see Wires.remember()
 var _met_tags: bool = false  # whether the way that is followed right now has come to somebody who reads tags
 var _ways: Dictionary = {}
 var _ways_for: Array = []  # what they hold for: see Wires._laid_out()
+var _rings: Dictionary = {}  # what Rings has counted, for as long as the same holds
+## True while the two dishes hear each other. Whoever turns them says so, also when a save has been read. See AirLink.
+var air_up: bool = false
 var _links: CableLength.View = CableLength.View.NOW  # what a link that comes and goes is taken for
 var _balance: Dictionary = {}
 var _codes: Dictionary = {}
@@ -102,6 +105,7 @@ var _here: Dictionary = {}  # who is there while a school day is worked out: ask
 var _site_found: Dictionary = {}  # what SiteCheck found the last time for each place, emptied in the same way
 var _drawn: Dictionary = {}  # the drawing of each call that is over, and what it was made of: see ZebCall.kept_drawing()
 var _error_texts: Dictionary = {}
+var name_memory := NameMemory.new()  # how long others remember where a name leads: off until the day at Barometerboden
 
 
 func _init(seed_value: int = 1) -> void:
@@ -189,8 +193,16 @@ func _factory(device: SimDevice) -> void:
 	device.guard = {"on": false, "open": []}
 	device.ill = false
 	device.password = ""
+	device.called = ""
+	device.stp_off = []
+	device.plugged = true
+	device.locked = false
+	device.console_to = ""
+	device.secret = ""
+	device.let_in = false
 	device.rules = []
 	device.next_rule_id = 1
+	device.routes = []
 	device.vlans = []
 	device.nets = []
 	_become(device, str(info.get("model", "")))
@@ -202,6 +214,7 @@ func _factory(device: SimDevice) -> void:
 		port.trunk = false
 		port.vlan = 1
 		port.allowed = []
+		port.shut = false
 	if device.kind == "nat_router":
 		var first := RouterNet.new()
 		first.name = str(lan.get("name", ""))
@@ -233,6 +246,7 @@ func _become(device: SimDevice, model: String) -> void:
 	device.model = model
 	device.managed = bool(facts.get("managed", false))
 	device.net_limit = int(facts.get("nets", 1))
+	device.routes = device.routes.slice(0, int(facts.get("routes", 0)))
 	if device.kind == "switch" and device.vlans.is_empty():
 		device.vlans.append({"id": 1, "name": str(device.info.get("vlan_name", ""))})
 
@@ -377,6 +391,7 @@ func other_end(cable_id: int, port_id: String) -> String:
 ## Everything a player's screen needs. Addresses are dotted text, "" when not set.
 func get_state() -> Dictionary:
 	var kept_ways: bool = Wires.remember(self, true)
+	var ring_marks: Dictionary = Rings.marks(self)
 	var devices: Dictionary = {}
 	for device_id: String in _device_order:
 		var device: SimDevice = _devices[device_id] as SimDevice
@@ -386,7 +401,7 @@ func get_state() -> Dictionary:
 		var is_on: bool = has_power(device_id)
 		for port_name: String in device.port_order:
 			var port: SimPort = device.ports[port_name] as SimPort
-			# Most holes are empty, and there is nothing to follow from those.
+			# Most holes are empty, and there is nothing to follow from those. An antenna has light on the air side without a cable.
 			var has_cable: bool = port.cable_id >= 0
 			ports[port_name] = {
 				"ip": Ip.to_text(port.ip),
@@ -394,10 +409,14 @@ func get_state() -> Dictionary:
 				"link": has_cable,
 				"cable_id": port.cable_id,
 				"peer": peer_of(device_id + "/" + port_name) if has_cable else "",
-				"lit": has_cable and is_on and NightPower._is_lit(self, device_id + "/" + port_name),
+				"lit": (has_cable or device.kind == AirLink.KIND) and is_on and NightPower._is_lit(self, device_id + "/" + port_name),
 			}
-			if device.kind == "switch":
+			if device.kind == "switch" and not device.locked:
 				(ports[port_name] as Dictionary).merge(_port_vlans(port))
+			if ring_marks.has(device_id + "/" + port_name):
+				(ports[port_name] as Dictionary).merge(ring_marks[device_id + "/" + port_name] as Dictionary)
+				if device.locked:
+					(ports[port_name] as Dictionary).erase("held")  # its VLANs are nobody's business, but anybody sees the lamp
 		var entry: Dictionary = {"kind": device.kind, "name": device.name, "site": device.site, "present": device.present, "powered": is_on, "ports": ports}
 		if HOST_KINDS.has(device.kind):
 			entry["gateway"] = Ip.to_text(device.gateway)
@@ -413,7 +432,9 @@ func get_state() -> Dictionary:
 		elif device.kind == "switch":
 			entry["model"] = device.model
 			entry["managed"] = device.managed
-			entry["vlans"] = device.vlans.duplicate(true)
+			if not device.locked:
+				entry["vlans"] = device.vlans.duplicate(true)
+			entry.merge(Console.entry(self, device))
 		elif device.kind == "nat_router":
 			var lan: RouterNet = device.nets[0]
 			var wan: SimPort = device.ports[WAN] as SimPort
@@ -437,6 +458,8 @@ func get_state() -> Dictionary:
 			entry["nets"] = _nets_snapshot(device)
 			entry["dhcp"] = (entry["nets"][0]["dhcp"] as Dictionary).duplicate(true)
 			entry["wide_open"] = _is_wide_open(device)
+			if not device.routes.is_empty():
+				entry["routes"] = Routes.snapshot(self, device)
 			if device.info.has("wireless_name"):
 				entry["wireless_name"] = str(device.info["wireless_name"])
 		if device.site == MillWork.MILL:
@@ -469,7 +492,7 @@ func get_state() -> Dictionary:
 		firm_entry["customers"][customer]["only_from"] = home if _is_private(customer) else ""
 	var on_map: Array = known.filter(func(site: String) -> bool: return not Sites.is_by_phone(self, site))
 	for site: String in on_map:
-		if not site in [GARAGE, Auction.SITE]:
+		if not site in [GARAGE, Auction.SITE, SpringJob.SITE, Roofs.SITE, RaceDay.SITE]:
 			(firm_entry.get_or_add(site, {}) as Dictionary).merge(how_site(site))
 		if site == SchoolDay.SITE:
 			(firm_entry[site] as Dictionary).merge(firm.school.snapshot())
@@ -495,8 +518,14 @@ func get_state() -> Dictionary:
 		firm_entry["zeb"] = Zeb.snapshot(self)
 	if firm.auction.is_on():
 		firm_entry["auction"] = Auction.snapshot(self)
+	if firm.spring.is_on():
+		firm_entry["spring"] = SpringJob.snapshot(self)
 	if firm.standard.is_shown():
 		firm_entry["standard"] = Standard.snapshot(self)
+	if firm.roofs.is_on():
+		firm_entry["roofs"] = Roofs.snapshot(self)
+	if firm.race.is_on():
+		firm_entry["race"] = RaceDay.snapshot(self)
 	(firm_entry["net"] as Dictionary).merge(_how_apart())
 	(firm_entry["night"] as Dictionary).merge(who_is_in())
 	var where: Dictionary = {"at": place, "known": on_map}
@@ -535,9 +564,12 @@ func _is_private(customer: String) -> bool:
 	return firm.customers.info("only_from_home", customer) is bool
 
 
-## A switch port's place among the VLANs, as plain values.
+## A switch port's place among the VLANs, as plain values. "shut" is only there when it is.
 func _port_vlans(port: SimPort) -> Dictionary:
-	return {"mode": "trunk" if port.trunk else "access", "vlan": port.vlan, "allowed": port.allowed.duplicate()}
+	var out: Dictionary = {"mode": "trunk" if port.trunk else "access", "vlan": port.vlan, "allowed": port.allowed.duplicate()}
+	if port.shut:
+		out["shut"] = true
+	return out
 
 
 ## A router's inside networks. "ports" are the LAN ports each one is on, and "near" is who
@@ -608,6 +640,12 @@ func port_label(device: SimDevice, port_name: String) -> String:
 	return (device.ports[port_name] as SimPort).label
 
 
+## Whether a port is held back because it is set otherwise than those it is to count as one with. That is only so on a sheet in network mode. When it is, the
+## names for the words are put in `values`.
+func is_held_apart(_device: SimDevice, _port_name: String, _values: Dictionary) -> bool:
+	return false
+
+
 ## The router's inside network with this id, or null.
 func net_of(device: SimDevice, net_id: int) -> RouterNet:
 	for net: RouterNet in device.nets:
@@ -635,8 +673,150 @@ func answers_at(entry: Dictionary, address: int) -> bool:
 	return _answers_to(device, str(entry["port"]), address)
 
 
+# What the sheet in network mode answers in its own way: see LabSim. Here it is as it is in the story.
+
+## The line that comes out of this fibre box, as IspLines knows it: every place has one.
+func line_of(box: SimDevice) -> String:
+	return box.site
+
+
+## True for a server with a page of its own, that machines can be put on.
+func is_server(device_id: String) -> bool:
+	return Hosting.NICS.has(device_id)
+
+
+func nics_of(device_id: String) -> Array:
+	return Hosting.NICS.get(device_id, []) as Array
+
+
+## Whether this router listens to what others tell it of their networks, and what they have told it, as in Routes.ways(). In the story nobody does.
+func learns(_device: SimDevice) -> bool:
+	return false
+
+
+func learned(_device: SimDevice) -> Array[Dictionary]:
+	return []
+
+
+## What the way out to the internet counts as, beside the routes that somebody has typed in. See Routes.
+func default_distance(_device: SimDevice) -> int:
+	return Routes.LEAST
+
+
+## How many routes a router of this model holds.
+func routes_for(model: String) -> int:
+	return Routes.room_for(model)
+
+
+## Whether anybody can say which ports get from one of a router's networks to another. {} when they can, or else why not.
+func why_no_port_lists() -> Dictionary:
+	return {} if firm.care.is_on() else Care.not_yet(self)
+
+
+## True for whatever somebody can sit at and send something from.
+func is_sender(device_id: String) -> bool:
+	return device_kind(device_id) == "pc"
+
+
+## True when something more than usual answers on this port of a device.
+func answers_more(_device: SimDevice, _proto: String, _port: int) -> bool:
+	return false
+
+
+func is_name_server(device: SimDevice) -> bool:
+	return device.kind == "nethost" and device.role == "dns"
+
+
+## What a name server says that a name stands for, or -1.
+func address_at(_server: SimDevice, host_name: String) -> int:
+	return IspLines._address_of_name(self, host_name)
+
+
+## True when the one address the ISP gives on this line is taken by somebody else.
+func is_line_taken(device: SimDevice, line: String) -> bool:
+	return IspLines.is_taken(self, device, line)
+
+
+## What keeps this side of a device from reaching anybody by cable, however it is all set: {"code", "device", "values"}, or {}.
+func stuck_at(_device: SimDevice, _port_name: String, _net: RouterNet) -> Dictionary:
+	return {}
+
+
+## Which of the words for "nobody gave it an address" fit. See Walk._why_no_lease().
+func why_no_lease(device: SimDevice, port: SimPort, values: Dictionary) -> String:
+	return Walk._why_no_lease(self, device, port, values)
+
+
+## True when this one was given no address, took one by itself, and gets nowhere near the target with that.
+func is_by_itself(_device: SimDevice, _target: int) -> bool:
+	return false
+
+
+## The variant of NO_RETURN_ROUTE when it is the one that was to answer that could not, for this reason. In the story there is none.
+func lost_answer(_code: String, _variant: String) -> String:
+	return ""
+
+
+## What there is to say of an address that no router passes on: {"code", "variant"}, or {} for all others.
+func never_passed_on(_device: SimDevice, _port: SimPort, _target: int) -> Dictionary:
+	return {}
+
+
+## What keeps this out where it comes in to one of a router's networks, or where it goes out there: {"variant", "values"}, or {}. In the story nothing does.
+func barred_by(_device: SimDevice, _net_id: int, _is_in: bool, _what: String, _returning: bool, _source: int, _dest: int, _connection: Dictionary) -> Dictionary:
+	return {}
+
+
+## Whether a router that changes addresses changes this one. In the story it changes all of them.
+func is_translated(_device: SimDevice, _what: String, _returning: bool, _source: int, _dest: int, _connection: Dictionary) -> bool:
+	return true
+
+
+## Which words tell why a router that has this id left an address as it was. "" is that it changes none at all.
+func why_unchanged(_device_id: String) -> String:
+	return ""
+
+
+## Whether a network of a router is there at all. In the story it is as soon as it has an address.
+func is_up(_device: SimDevice, _net: RouterNet) -> bool:
+	return true
+
+
+## True for everything whose ports can be put in VLANs.
+func is_switch(device_id: String) -> bool:
+	return device_kind(device_id) == "switch"
+
+
+## True for a router whose ports can be without an address.
+func may_have_no_address(_device: SimDevice) -> bool:
+	return false
+
+
+## Whether a switch that is typed to has to have its cable in a computer first.
+func needs_blue_cable() -> bool:
+	return true
+
+
+func check_name(device_id: String, name: String) -> Dictionary:
+	var managed: Dictionary = check_managed(device_id)
+	if not bool(managed["ok"]):
+		return managed
+	if not Console.is_name(name):
+		return NetCommand.refuse("BAD_NAME", error_text("BAD_PROMPT_NAME", {"max": Console.LONGEST}), "name")
+	return NetCommand.accept()
+
+
+func give_name(device_id: String, name: String) -> void:
+	dev(device_id).called = name
+
+
+## The networks a router has an address on. One that nobody has given any is on none.
+func set_nets(device: SimDevice) -> Array[RouterNet]:
+	return device.nets.filter(func(net: RouterNet) -> bool: return net.ip >= 0)
+
+
 func has_vlan(device_id: String, vlan: int) -> bool:
-	return (_devices[device_id] as SimDevice).vlans.any(func(known: Dictionary) -> bool: return int(known["id"]) == vlan)
+	return (_devices[device_id] as SimDevice).knows(vlan)
 
 
 func _net_values() -> Dictionary:
@@ -672,11 +852,14 @@ func set_vlan(device_id: String, vlan: int, name: String) -> void:
 	_settle()
 
 
-## The VLAN goes. Ports that were in it go back to VLAN 1.
+## The VLAN goes. On a switch with a page the ports that were in it go back to VLAN 1. On one that is typed to they stay in it, and nothing gets
+## through them until it is there again.
 func remove_vlan(device_id: String, vlan: int) -> void:
 	var device: SimDevice = _devices[device_id] as SimDevice
 	device.vlans = device.vlans.filter(func(known: Dictionary) -> bool: return int(known["id"]) != vlan)
 	for port_name: String in device.port_order:
+		if Console.is_typed(self, device):
+			break
 		var port: SimPort = device.ports[port_name] as SimPort
 		port.allowed.erase(vlan)
 		if port.vlan == vlan:
@@ -690,6 +873,23 @@ func set_port_vlan(port_id: String, trunk: bool, vlan: int, allowed: Array[int])
 	port.trunk = trunk
 	port.vlan = vlan
 	port.allowed.assign(allowed if trunk else [])
+	_settle()
+
+
+## The same for several ports of one switch at once.
+func set_ports_vlan(device_id: String, names: Array, trunk: bool, vlan: int, allowed: Array[int]) -> void:
+	for port_name: String in names:
+		var port: SimPort = _port(device_id + "/" + port_name)
+		port.trunk = trunk
+		port.vlan = vlan
+		port.allowed.assign(allowed if trunk else [])
+	_settle()
+
+
+## Shut these ports of a switch down, or turn them on again.
+func shut_ports(device_id: String, names: Array, shut: bool) -> void:
+	for port_name: String in names:
+		_port(device_id + "/" + port_name).shut = shut
 	_settle()
 
 
@@ -837,11 +1037,21 @@ func after_command(type: String) -> bool:
 			Errands.look(self)
 		if firm.care.is_on():
 			Care.look(self)
+		if March.is_on(firm):
+			March.look(self)
+		ThirdMonth.look(self)
 		finish_stop()
 		NightPower.note_who_is_in(self)
+	# The Saturday follows from what is ordered, and that only looks.
+	if firm.roofs.is_on() and (type == "order_item" or not ONLY_LOOKS.has(type)):
+		Roofs.look(self)
+	if firm.race.is_on() and not ONLY_LOOKS.has(type):
+		RaceDay.look(self)
 	# Also after what only looks: time has passed.
 	if NightGuest.is_on(firm):
 		NightGuest.after(self, type)
+	if ShopDay.is_today(firm):
+		ShopClock.after(self)
 	if not firm.net.is_known() or firm.net.state == NetStep.DONE or not has_net_boxes():
 		return false
 	var found: Dictionary = _how_apart()
@@ -868,6 +1078,11 @@ func _is_wide_open(device: SimDevice) -> bool:
 ## A sentence for a refused command, from data/command_errors.json.
 func error_text(key: String, values: Dictionary = {}) -> String:
 	return DeviceNames.fill(str(_error_texts.get(key, key)), values)
+
+
+## Whether the provider has given the place this router stands in a second address. See Firm.extra_at().
+func extra_for(device_id: String) -> Dictionary:
+	return firm.extra_at(site_of(device_id))
 
 
 func extra_ip(device_id: String) -> int:
@@ -1099,7 +1314,7 @@ func set_power(on: bool, device_id: String = SERVER) -> void:
 
 
 ## The second server's page moves to this port, with the address it gets there. The other port has none.
-func set_page_port(port_name: String) -> void:
+func set_page_port(port_name: String, _device_id: String = Hosting.SECOND) -> void:
 	var server: SimDevice = _dev(Hosting.SECOND)
 	for other: String in server.port_order:
 		(server.ports[other] as SimPort).ip = -1
@@ -1266,6 +1481,7 @@ func point_name(customer: String = Customers.MICKE, ip: int = -1) -> void:
 		person["named_day"] = firm.day
 		person["named_at"] = firm.customers.clock
 	person["name_ip"] = ip if ip >= 0 else internet_address()
+	name_memory.change(str(firm.customers.info("host_name", customer)), ShopClock.now(firm), int(person["name_ip"]))
 
 
 func send_invoice(customer: String = Customers.MICKE, note: String = "") -> int:
@@ -1311,6 +1527,8 @@ func place_order(order_id: int) -> void:
 	device.present = true
 	if device.site == GARAGE or Sites.devices_of(self, order_id).size() == 1:
 		device.name = str(firm.order_info(order_id)["name"])
+	if Console.is_typed(self, device):
+		Console.as_it_came(self, device)
 	firm.mark_placed(order_id, device.id)
 	_settle()
 
@@ -1323,6 +1541,8 @@ func unplace_order(order_id: int) -> bool:
 		_settle()
 		return true
 	for device_id: String in Sites.devices_of(self, order_id):
+		if Console.is_typed(self, _devices[device_id] as SimDevice):
+			firm.note_seen(Console.PACKED)
 		_factory(_devices[device_id] as SimDevice)
 	if str(firm.order_info(order_id)["item"]) == "fibre_set":
 		firm.mill.glass = MillGlass.fresh()
@@ -1337,7 +1557,7 @@ func return_order(order_id: int) -> void:
 	if str(firm.item_info(str(order["item"])).get("device", "")) == Hosting.SECOND:
 		hosting.clear_second()  # it goes back empty
 	# In the garage a new router takes the place of the one before, which then lies in the attic.
-	if str(order["state"]) == "placed" and (order.has("site") or not is_replaced(str(order["item"]))):
+	if str(order["state"]) == "placed" and (order.has("site") or not is_replaced(str(order["item"]))) and not Sites.has_made_way(self, order):
 		_factory(_devices[device_for_order(order_id)] as SimDevice)
 	if str(order["item"]) == "fibre_set":
 		firm.mill.glass = MillGlass.fresh()
@@ -1408,6 +1628,10 @@ func end_day(to_day: int) -> Array[Dictionary]:
 		happened.append_array(Zeb.new_day(self))
 		happened.append_array(Care.new_day(self))  # after Zeb, so that it knows whether he takes this evening
 		happened.append_array(AuctionDays.new_day(self))  # and after both of them
+		happened.append_array(SpringDays.new_day(self))
+		happened.append_array(RoofDays.new_day(self))
+		happened.append_array(RaceDay.new_day(self))
+		WalkIn.with_others(self, happened)  # last, because she comes when there is something else to do
 	return happened
 
 
@@ -1449,6 +1673,7 @@ func reset() -> void:
 	_customer_ip = -1
 	who = PLAYER
 	people = {PLAYER: GARAGE}
+	air_up = false
 	known = [GARAGE]
 	_sleepers = false
 	_school_found = {}
@@ -1464,6 +1689,9 @@ func reset() -> void:
 	jobs.reset()
 	firm.reset()
 	hosting.reset()
+	HomeDay.lay_out(self)
+	ShopDay.lay_out(self)
+	name_memory.stop()
 
 
 ## Runs after every change to cables, devices, plans and addresses: addresses from the ISP
@@ -1482,7 +1710,7 @@ func _settle() -> void:
 			continue
 		var line: String = IspLines.line_at(self, device_id + "/" + WAN) if device.present else ""
 		var linked: bool = not line.is_empty()
-		if linked and not device.wan_leased and not IspLines.is_taken(self, device, line):
+		if linked and not device.wan_leased and not is_line_taken(device, line) and Rings.at(self, device, WAN).is_empty():
 			IspLines._lease(self, device, line)
 		elif not linked and (device.wan_leased or device.present):
 			_settle_behind(device)
@@ -1514,12 +1742,13 @@ func _settle_auto(device: SimDevice) -> void:
 		port.mask = -1
 		device.gateway = -1
 		return
-	var found: Dictionary = _giver_near(device, port.name)
+	var stands_still: bool = not Rings.at(self, device, port.name).is_empty()
+	var found: Dictionary = _giver_near(device, port.name) if not stands_still else _lender_near(device, port.name)
 	var giver: RouterNet = found.get("net", null) as RouterNet
 	var address: int = _lease_from(giver, device.id)
 	if address < 0 and giver != null:
 		SchoolDay.gives_up(self, device)
-	if giver != null and address >= 0 and address != port.ip:
+	if giver != null and address >= 0 and address != port.ip and not stands_still:
 		Leases.renew(self, giver, device.id)
 	port.ip = address
 	port.mask = giver.mask if address >= 0 else -1
@@ -1553,6 +1782,19 @@ func _giver_near(device: SimDevice, port_name: String) -> Dictionary:
 				if nearest.is_empty():
 					nearest = found
 	return nearest
+
+
+## The same while something goes round and round on this piece of network. Nobody can ask, so whoever has been lent an address keeps it, and nobody
+## gets a new one.
+func _lender_near(device: SimDevice, port_name: String) -> Dictionary:
+	var out: Dictionary = {}
+	for entry: Dictionary in Wires.segment(self, device, port_name):
+		var router: SimDevice = _dev(str(entry["device"]))
+		var net: RouterNet = net_of(router, int(entry["net"])) if int(entry["net"]) > 0 else null
+		var held: int = int(net.leases.get(device.id, -1)) if net != null and net.dhcp_on else -1
+		if held >= 0 and held >= net.dhcp_first and held <= net.dhcp_last and (out.is_empty() or held == port_address(device.id + "/" + port_name)):
+			out = {"net": net, "router": router}
+	return out
 
 
 ## True when this network has lent the asker an address, or has one left.
@@ -1592,7 +1834,8 @@ func _lease_from(giver: RouterNet, asker: String) -> int:
 ## A router that asks for its internet side's address and is not on the ISP's line gets one from the
 ## router it is behind, like any other. It takes none from its own inside network's numbers.
 func _settle_behind(device: SimDevice) -> void:
-	var found: Dictionary = _giver_near(device, WAN)
+	var stands_still: bool = not Rings.at(self, device, WAN).is_empty()
+	var found: Dictionary = _giver_near(device, WAN) if not stands_still else _lender_near(device, WAN)
 	var giver: RouterNet = found.get("net", null) as RouterNet
 	if giver != null and net_overlapping(device.id, giver.ip, giver.mask) != null:
 		giver = null
@@ -1602,7 +1845,7 @@ func _settle_behind(device: SimDevice) -> void:
 			IspLines._release(device)
 		return
 	var wan: SimPort = device.ports[WAN] as SimPort
-	if address != wan.ip:
+	if address != wan.ip and not stands_still:
 		Leases.renew(self, giver, device.id)
 	wan.ip = address
 	wan.mask = giver.mask
@@ -1654,7 +1897,10 @@ func now() -> int:
 ## Everything else that is awake on this port's piece of network with the same address.
 func _same_address(device: SimDevice, port: SimPort) -> Array[String]:
 	var twins: Array[String] = []
+	var stands_still: bool = not Rings.at(self, device, port.name).is_empty()
 	for entry: Dictionary in Wires.segment(self, device, port.name):
+		if stands_still and not (entry["cables"] as Array).is_empty():
+			continue  # it is there, and nobody hears it
 		if answers_at(entry, port.ip) and _is_awake(str(entry["device"])) and Wires.hears_back(self, device, port.name, null, entry) \
 				and CableLength.first_fault(self, entry, _links).is_empty():
 			twins.append(str(entry["device"]))
@@ -1663,7 +1909,7 @@ func _same_address(device: SimDevice, port: SimPort) -> Array[String]:
 
 ## False for a machine that is stopped, and for the server and all on it when it is off.
 func _is_awake(device_id: String) -> bool:
-	if Hosting.NICS.has(device_id):
+	if is_server(device_id):
 		return hosting.is_powered(device_id)
 	var machine: SimDevice = hosting.machine(device_id)
 	return machine == null or (machine.on and hosting.is_powered(Hosting.host_of(machine)))
@@ -1840,7 +2086,7 @@ func _ask(result: Dictionary, values: Dictionary, from_device: String, host_name
 	var asked_router: String = "_router" if server.kind == "nat_router" and server.site != GARAGE else ""
 	var forward: Array = result["forward"] as Array
 	var arrival: Dictionary = forward[forward.size() - 1] as Dictionary
-	if server.kind != "nethost" or server.role != "dns":
+	if not is_name_server(server):
 		values["device"] = server.name
 		values["reason"] = DeviceNames.fill(str(_return_reasons.get("NOT_A_NAME_SERVER" + asked_router, "")), values)
 		TraceWords._rewrite(arrival, "not_a_name_server", DeviceNames.fill(str(_hop_texts.get("not_a_name_server" + asked_router, "")), values), false)
@@ -1850,7 +2096,7 @@ func _ask(result: Dictionary, values: Dictionary, from_device: String, host_name
 		out["code"] = "DNS_NO_ANSWER"
 		out["fail_device"] = server.id
 		return out
-	var known: int = IspLines._address_of_name(self, host_name.to_lower())
+	var known: int = address_at(server, host_name.to_lower())
 	if known < 0:
 		TraceWords._rewrite(arrival, "NAME_NOT_FOUND", TraceWords._code_text(self, "NAME_NOT_FOUND", "hop", values), false)
 		out["code"] = "NAME_NOT_FOUND"
@@ -2058,16 +2304,24 @@ func _finish(result: Dictionary, code: String, fail_device: String, fail_port: S
 
 func _exchange(result: Dictionary, values: Dictionary, from_device: String, target: int, ask: String, answer: String,
 		connection: Dictionary = {}) -> Dictionary:
-	return Walk._exchange(self, result, values, from_device, target, ask, answer, connection)
+	# Rings are counted once for the whole way, and not again at every step of it.
+	var kept_ways: bool = Wires.remember(self, true) if Rings.is_open() else _keeps_ways
+	var out: Dictionary = Walk._exchange(self, result, values, from_device, target, ask, answer, connection)
+	Wires.remember(self, kept_ways)
+	return out
 
 
 func _walk(start_device: String, source_address: int, dest_address: int, what: String, returning: bool,
 		translations: Array[Dictionary], started: Array[String], connection: Dictionary = {}) -> Dictionary:
-	return Walk._walk(self, start_device, source_address, dest_address, what, returning, translations, started, connection)
+	# Rings are counted once for the whole way, and not again at every step of it.
+	var kept_ways: bool = Wires.remember(self, true) if Rings.is_open() else _keeps_ways
+	var out: Dictionary = Walk._walk(self, start_device, source_address, dest_address, what, returning, translations, started, connection)
+	Wires.remember(self, kept_ways)
+	return out
 
 
 func _nat_route(device: SimDevice, dest: int) -> Dictionary:
-	return Walk._nat_route(device, dest)
+	return Walk._nat_route(self, device, dest)
 
 
 # ---------------------------------------------------------------------------

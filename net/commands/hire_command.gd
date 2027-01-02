@@ -24,7 +24,7 @@ func read(data: Dictionary) -> void:
 
 func validate(sim: NetworkSim) -> Dictionary:
 	var staff: Staff = sim.firm.staff
-	if not staff.looking:
+	if not staff.looking or (sim.firm.spring.is_on() and sim.firm.spring.stage != SpringJob.CHAIRS):
 		return refuse("NOT_NOW", sim.error_text("HIRE_NOT_NOW"))
 	if who == "nobody":
 		return accept()
@@ -36,6 +36,8 @@ func validate(sim: NetworkSim) -> Dictionary:
 
 
 func apply(sim: NetworkSim) -> Dictionary:
+	if sim.firm.spring.is_on():
+		return SpringJob.chosen(sim, who)
 	var staff: Staff = sim.firm.staff
 	staff.looking = false
 	if who == "nobody":
