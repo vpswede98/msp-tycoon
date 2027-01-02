@@ -226,7 +226,7 @@ func _hear_new_mail(at_start: bool) -> void:
 
 
 func _has_unread() -> bool:
-	return not FirmMail.waiting(_inbox()).is_empty()
+	return not FirmMail.waiting(_inbox(), int(_state["firm"]["day"])).is_empty()
 
 
 ## The mails that have come. A mail that has been answered cannot be answered again, and

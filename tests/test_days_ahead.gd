@@ -5,8 +5,21 @@ extends "res://tests/case_zeb.gd"
 const Days := preload("res://tests/story_days.gd")
 
 
+## This player knows nothing of the spring: the story ends in December here. test_spring_whole plays the rest.
+func _without_the_spring() -> void:
+	SpringJob.forced = 0
+	Roofs.forced = 0
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		SpringJob.forced = -1
+		Roofs.forced = -1
+
+
 func _through(deal: String, only_to_the_end: bool = false) -> Days:
 	var h: GameHost = zeb_ready(true)
+	_without_the_spring()
 	var player: Days = Days.new()
 	player.deal = deal
 	player.who = "alone"
@@ -32,6 +45,7 @@ func test_the_end_says_so() -> void:
 	var player: Days = _through("not_now", true)
 	var h: GameHost = player.h
 	zeb_ready(true)  # the parts are open again
+	_without_the_spring()
 	Care.forced = 0
 	equal(str(player.homes[-1]["why"]), "the month is added up", "the way home led to the evening the month is added up")
 	var state: Dictionary = h.get_state()
@@ -185,7 +199,7 @@ func test_papers_can_hang() -> void:
 func test_the_reason_stands_there() -> void:
 	var sheet: GDScript = load("res://ui/sheets/calendar_sheet.gd")
 	var rest: Dictionary = {"day": 9, "text": "Monday 25 August", "known": true, "why": "the month is added up", "passes": true}
-	equal(sheet.call("_going_home", rest, 3), " On Monday 25 August, the month is added up. Everything marked before that day gets done without you.", "both are said")
+	equal(sheet.call("_going_home", rest, 3), " Monday 25 August: the month is added up. Everything marked before that day gets done without you.", "both are said")
 	rest["why"] = ""
 	rest["passes"] = false
 	check(str(sheet.call("_going_home", rest, 3)).contains("Nobody needs you before Monday 25 August."), "a day, and no name")

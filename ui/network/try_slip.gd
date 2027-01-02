@@ -295,6 +295,11 @@ func _follow() -> void:
 			_scroll.ensure_control_visible(line)
 
 
+## What stands in the line for the address now.
+func typed() -> String:
+	return _to.text.strip_edges()
+
+
 func at_step() -> int:
 	return _at
 

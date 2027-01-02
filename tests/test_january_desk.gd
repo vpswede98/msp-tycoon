@@ -43,6 +43,38 @@ func test_it_stands_there_that_evening() -> void:
 	refused(h.submit(BuildTableCommand.new("top")), "TABLE_NOT_HERE", "from the garage")
 
 
+## Somebody who has built it begins another game, or loads one from before that evening, without closing the game in between.
+func test_the_next_game_has_all_its_parts() -> void:
+	spring_opened()
+	for game: String in ["the first game", "the next one"]:
+		var h: GameHost = host()
+		check(h.load_save(SaveFile.migrate(old_save())), "the old save loads")
+		until_letters(h)      # the evening comes in the running game: from a save each has parts of its own
+		equal((table(h)["left"] as Array).size(), SecondDesk.PARTS.size(), game + ": all of it is in pieces")
+		loaded(h)
+		built(h)
+		check((h.get_state()["devices"] as Dictionary).has(PC), game + ": the computer comes")
+		loaded(h)
+
+
+## Whatever a part of the spring begins with is its own, and not what another game has changed.
+func test_nothing_to_begin_with_is_shared() -> void:
+	var looked_at: int = 0
+	for file: String in DirAccess.get_files_at("res://sim"):
+		if not file.ends_with(".gd"):
+			continue
+		var script: GDScript = load("res://sim/" + file) as GDScript
+		if not script.get_script_method_list().any(func(one: Dictionary) -> bool: return str(one["name"]) == "blank" and (one["args"] as Array).is_empty() and bool(int(one["flags"]) & METHOD_FLAG_STATIC)):
+			continue
+		looked_at += 1
+		var first: Dictionary = script.call("blank")
+		var second: Dictionary = script.call("blank")
+		for key: String in first:
+			if first[key] is Array or first[key] is Dictionary:
+				check(not is_same(first[key], second[key]), "%s: %s is the same in every game" % [file, key])
+	check(looked_at >= 10, "the parts were found: %d" % looked_at)
+
+
 func test_only_an_order_that_holds() -> void:
 	var h: GameHost = on("note")
 	go(h, "office")

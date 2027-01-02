@@ -74,7 +74,7 @@ func read(data: Dictionary) -> void:
 static func rest(sim: NetworkSim, state: Dictionary) -> Dictionary:
 	if NightGuest.is_on(sim.firm):
 		return {"day": sim.firm.day + 1, "text": str(GameDate.of(sim.firm.day + 1)["text"]), "idle": true, "known": true, "waits": false, "why": "", "passes": false, "over": false,
-				"hooks": [], "left": ""}
+				"hooks": [], "left": "", "marks": marks(sim.firm)}
 	var has_paper: bool = GuidePhone.hangs(state) and Guide.step(state) == GuidePhone.PAPER
 	state = GuidePhone.without(state)
 	# Whoever ends the day in the office is told what one in the garage would be: the days are the same.
@@ -112,7 +112,16 @@ static func rest(sim: NetworkSim, state: Dictionary) -> Dictionary:
 	return {"day": needed["day"], "text": str(GameDate.of(int(needed["day"]))["text"]), "idle": idle and not has_paper, "known": needed["known"],
 			"waits": has_paper or not idle and step != "box_here" and not sim.firm.night_call.is_on(),
 			"why": needed.get("why", ""), "passes": bool(needed["known"]) and sim.firm.passes_something(int(needed["day"])), "over": over,
-			"hooks": hooks, "left": left}
+			"hooks": hooks, "left": left, "marks": marks(sim.firm)}
+
+
+## What somebody has said the date of, in the few words one writes in a calendar: [{"day", "mark"}].
+static func marks(firm: Firm) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for event: Dictionary in firm._waiting():
+		if str(event.get("mark", "")) != "" and int(event["day"]) > firm.day:
+			out.append({"day": int(event["day"]), "mark": str(event["mark"])})
+	return out
 
 
 ## The first evening before `until` on which something that is there now can be done: {"day", "left"}, with -1 when there is none. Nobody opens

@@ -225,7 +225,7 @@ static func waiting(firm: Firm) -> Array[Dictionary]:
 			if int(its["answer_day"]) > firm.day:
 				out.append({"day": int(its["answer_day"]), "text": str(texts["reminder"]), "told": true})
 		COMES, HERE:
-			out.append({"day": maxi(GameDate.working_day_from(firm.day + 1), int(its["comes"])), "text": fill(firm, str(texts["bag"])), "told": true})
+			out.append({"day": maxi(GameDate.working_day_from(firm.day + 1), int(its["comes"])), "text": fill(firm, str(texts["bag"])), "mark": str(texts["mark_bag"]), "told": true})
 	out.append_array(BillAfter.waiting(firm))
 	for event: Dictionary in out:
 		event["bill"] = true

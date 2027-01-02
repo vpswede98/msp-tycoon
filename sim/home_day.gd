@@ -112,11 +112,11 @@ static func next(firm: Firm, from: int) -> int:
 static func waiting(firm: Firm) -> Array[Dictionary]:
 	var tomorrow: int = GameDate.working_day_from(firm.day + 1)
 	if _can_come(firm):
-		return [{"day": next(firm, firm.day + 1), "text": str(words("calendar")["first"]), "told": true}]
+		return [{"day": next(firm, firm.day + 1), "text": str(words("calendar")["first"]), "mark": str(words("calendar")["mark"]), "told": true}]
 	if not is_on(firm) or is_over(firm) or is_jockes_turn(firm):
 		return []
 	var its: Dictionary = of(firm)
-	return [{"day": maxi(tomorrow, int(its["day"])), "text": str(words("calendar")["first" if int(its["nth"]) == 1 else "again"]), "told": true}]
+	return [{"day": maxi(tomorrow, int(its["day"])), "text": str(words("calendar")["first" if int(its["nth"]) == 1 else "again"]), "mark": str(words("calendar")["mark"]), "told": true}]
 
 
 static func taken(firm: Firm) -> Array[int]:

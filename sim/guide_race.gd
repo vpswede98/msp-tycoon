@@ -191,17 +191,22 @@ static func goes_before(state: Dictionary, other: String) -> bool:
 # ---------------------------------------------------------------------------
 # What the texts say of it
 
+static func _cables_text(count: int) -> String:
+	var texts: Array = RaceDay.words()["left"]
+	return str(texts[count]) if count < texts.size() else "%d cables" % count
+
+
 static func values(state: Dictionary, step_id: String) -> Dictionary:
 	var its: Dictionary = of(state)
 	if step_id == "race_yellow":
 		var port: String = yellow_port(state)
 		return {"race_port": port.get_slice("/", 1), "race_switch": str(state["devices"][port.get_slice("/", 0)]["name"]) if port != "" else ""}
 	var spots: Dictionary = RaceDay.words()["spots"]
-	var out: Dictionary = {"race_date": str(its["date"]), "race_kr": int(its["kr"]), "race_missing": str(its.get("missing", "")), "race_left": (its["roads"] as Array).size(), "race_spot": "", "race_from": "", "race_to": ""}
+	var out: Dictionary = {"race_date": str(its["date"]), "race_kr": SchoolWork.kr(int(its["kr"])), "race_missing": str(its.get("missing", "")), "race_left": _cables_text((its["roads"] as Array).size()), "race_gone": RaceDay.gone_text(its.get("works", {})), "race_spot": "", "race_from": "", "race_to": ""}
 	if not RaceDay.THERE.has(str(its["state"])):
 		return out
 	var plug: Dictionary = plug_of_step(its, step_id)
-	var about: Dictionary = _road(its, broken_road(its)) if step_id == "race_mend" else _crushed(its) if step_id == "race_stopped" else _road(its, int(plug.get("road", -1)))
+	var about: Dictionary = _road(its, broken_road(its)) if step_id == "race_mend" else _crushed(its) if step_id == "race_stopped" else _road(its, int(its["loose"])) if step_id == "race_again" else _road(its, int(plug.get("road", -1)))
 	if not about.is_empty():
 		out.merge({"race_from": spots[about["from"]], "race_to": spots[about["to"]]}, true)
 	if not plug.is_empty():

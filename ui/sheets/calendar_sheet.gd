@@ -223,8 +223,13 @@ static func notes_of(firm: Dictionary) -> Dictionary:
 	var extra: Dictionary = fibre.get("extra", {}) as Dictionary
 	if str(extra.get("state", "none")) == "ordered":
 		_note(out, int(extra.get("day", -1)), "second address")
+	var race: Dictionary = firm.get("race", {}) as Dictionary
+	if str(race.get("state", RaceDay.NONE)) in [RaceDay.TOLD, RaceDay.READY]:
+		_note(out, int(race.get("day", -1)), str((RaceDay.words()["calendar"] as Dictionary)["note"]))
 	_note_places(out, firm)
 	_note_errands(out, firm)
+	for said: Dictionary in (firm.get("rest", {}) as Dictionary).get("marks", []) as Array:
+		_note(out, int(said["day"]), str(said["mark"]))
 	var visit: Dictionary = firm.get("visit", {}) as Dictionary
 	if str(visit.get("state", "none")) != "none":
 		# Once he has gone the day is the one after.
@@ -242,7 +247,7 @@ static func notes_of(firm: Dictionary) -> Dictionary:
 		if things.size() > 2:
 			_note(out, at, "%d parcels come" % things.size())
 			continue
-		_note(out, at, " + ".join(things) + (" come" if things.size() > 1 or things[0].ends_with("s") else " comes"))
+		_note(out, at, " + ".join(things) + (" come" if things.size() > 1 or things[0].ends_with("s") or things[0].begins_with("two ") else " comes"))
 	# What was done with the things that came, after them.
 	for at: int in stopped:
 		for words: String in stopped[at] as PackedStringArray:

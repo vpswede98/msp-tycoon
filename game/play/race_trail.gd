@@ -7,6 +7,7 @@ const NEW_POINT := 0.60          ## metres walked before it is noted where
 const TAUT := 0.60               ## a walk that stays nearer than this to the straight way is no bend: the cable is dragged straight behind the drum
 const AT_THE_GATE := 0.14        ## where the cars come out it lies where it was laid: on the ramp, or beside it
 const LONGEST := 25.0
+const AT_A_FOOT := 2.6          ## this near to where a cable goes up it counts only as far as there
 const BACK := 1.1                ## how close to the cable somebody who walks back along it is
 const PAST_A_BEND := 0.30        ## so near a bend the bit after it is wound in
 const RISES := 1.1               ## metres before the hands that it leaves the ground
@@ -44,9 +45,15 @@ func begin(ways: RaceWays, port_id: String, mouth: Transform3D, spot_id: String,
 	_plug.global_transform = RaceCables.seat(mouth)
 
 
-## How far it is to there, along the ground.
+## How far it is to there, along the ground. Whoever goes in by the door to plug it in walks past where it goes up, and that bit is not laid.
 func metres(to: Vector2) -> float:
-	return RaceWays.long_of(points) + (0.0 if _is_inside and points.size() == 1 else points[-1].distance_to(to))
+	if points.size() == 1 and _is_inside:
+		return 0.0
+	var out: float = RaceWays.long_of(points) + points[-1].distance_to(to)
+	for there: String in RaceWays.FEET:
+		if there != spot and _ways.foot(there, 0).distance_to(to) < AT_A_FOOT:
+			out = minf(out, RaceWays.long_of(way_to(there, 0)))
+	return out
 
 
 ## The one who holds it stands there now.

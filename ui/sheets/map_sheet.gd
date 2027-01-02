@@ -40,7 +40,7 @@ const SHOP_ROAD: Array = [[Vector2(532, 530), Vector2(474, 524), Vector2(398, 52
 ## Off the end of the main street and along the lake.
 const HOME_ROAD: Array = [[Vector2(536, 524), Vector2(590, 532), Vector2(652, 512), Vector2(694, 476)], 5.0, 53]
 ## Over the railway, and into the woods.
-const TRACK_ROAD: Array = [[Vector2(404, 350), Vector2(372, 296), Vector2(322, 236), Vector2(236, 196), Vector2(150, 172), Vector2(100, 132)], 4.0, 59]
+const TRACK_ROAD: Array = [[Vector2(404, 350), Vector2(372, 296), Vector2(318, 240), Vector2(232, 214), Vector2(146, 196), Vector2(106, 166), Vector2(99, 134)], 4.0, 59]
 const RAILWAY: Array[Vector2] = [Vector2(26, 262), Vector2(196, 262), Vector2(318, 206), Vector2(378, 122), Vector2(396, 64)]
 ## Houses along the main street, as many as it took to see which side the shop is on.
 const HOUSES: Array[Rect2] = [Rect2(400, 214, 18, 15), Rect2(490, 196, 20, 17), Rect2(577, 440, 19, 16), Rect2(580, 478, 16, 13), Rect2(478, 356, 18, 15)]

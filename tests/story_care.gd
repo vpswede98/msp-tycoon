@@ -211,6 +211,15 @@ func _today() -> int:
 
 
 func _act(step: String, state: Dictionary) -> void:
+	if preload("res://tests/spring_player.gd").owns(step):
+		for done: String in preload("res://tests/spring_player.gd").act(h, step):
+			if done == preload("res://tests/spring_player.gd").HOME:
+				does(h, EndDayCommand.new())
+				continue
+			_write("  " + done)
+			if done.begins_with("REFUSED"):
+				_problem(done)
+		return
 	if GuideAuction.owns(step) and not Guide.is_idle(step):
 		for done: String in preload("res://tests/auction_player.gd").act(h, step):
 			_write("  " + done)

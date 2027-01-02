@@ -132,10 +132,10 @@ static func waiting(firm: Firm) -> Array[Dictionary]:
 	var tomorrow: int = GameDate.working_day_from(firm.day + 1)
 	var texts: Dictionary = words("calendar")
 	if _can_come(firm):
-		out.append({"day": next(firm, firm.day + 1), "text": str(texts["first"]), "told": true})
+		out.append({"day": next(firm, firm.day + 1), "text": str(texts["first"]), "mark": str(texts["mark"]), "told": true})
 	elif is_on(firm) and not is_over(firm) and not is_last_day(firm):
 		var its: Dictionary = of(firm)
-		out.append({"day": maxi(tomorrow, int(its["day"])), "text": str(texts["first" if int(its["nth"]) == 1 and not bool(its["begun"]) else "again"]), "told": true})
+		out.append({"day": maxi(tomorrow, int(its["day"])), "text": str(texts["first" if int(its["nth"]) == 1 and not bool(its["begun"]) else "again"]), "mark": str(texts["mark"]), "told": true})
 	elif is_on(firm) and firm.day < int(of(firm)["scrap"]):
 		out.append({"day": int(of(firm)["scrap"]), "text": str(texts["scrap"]), "unforeseen": true, "report": true})
 	return out
@@ -357,12 +357,25 @@ static func how_it_is(sim: NetworkSim) -> Dictionary:
 # ---------------------------------------------------------------------------
 # The state for the game, and the save
 
+## What Jocke says about the day after, when something was left there, or "".
+static func _left(sim: NetworkSim) -> String:
+	var its: Dictionary = of(sim.firm)
+	if str(its["stage"]) != WAITING or not bool(its["begun"]):
+		return ""
+	var faults: Array = ShopEnd.faults(sim)
+	var at: int = maxi(GameDate.working_day_from(sim.firm.day + 1), int(its["day"]))
+	var texts: Dictionary = words("left")
+	var what: String = "orders" if not faults.is_empty() and str(faults[0]["id"]) in ["orders", "order"] else "other"
+	return str(texts[what]).format({"date": texts["tomorrow"] if at == sim.firm.day + 1 else str(texts["on"]).format({"date": SpringJob._date(at)})})
+
+
 static func snapshot(sim: NetworkSim) -> Dictionary:
 	var its: Dictionary = of(sim.firm)
 	var out: Dictionary = its.duplicate(true)
 	out["is_today"] = is_today(sim.firm)
 	out["pad"] = ShopEnd.pad(sim) if is_over(sim.firm) else []
 	if not is_today(sim.firm):
+		out["left"] = _left(sim)
 		return out
 	out["end"] = end_of(sim)
 	out["works"] = ShopWork.all(sim)

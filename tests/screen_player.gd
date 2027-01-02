@@ -164,6 +164,16 @@ func _presses(at: Vector2, down: bool) -> void:
 
 ## The head turns the way it does for a mouse, in steps, so it also stops where a mouse would.
 func _turn(right: float, down: float) -> void:
+	# In bed, and in the street that night, the room turns the head itself, by the mouse as a player's hand would.
+	for room: Node in root.find_children("*", "Node3D", true, false):
+		if (room is PhoneNightRoom or room is BedroomRoom) and room.is_processing_input():
+			var per_degree: float = deg_to_rad(1.0) / (0.0022 * float(room.get("sensitivity")))
+			for i: int in 6:
+				var motion := InputEventMouseMotion.new()
+				motion.relative = Vector2(right, down) * per_degree / 6.0
+				Input.parse_input_event(motion)
+				await process_frame
+			return
 	var before := Vector2(float(player.get("_yaw")), float(player.get("_pitch")))
 	if not player.can_look:
 		return

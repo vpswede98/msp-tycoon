@@ -6,6 +6,7 @@ extends Control
 signal sounded(sound: String, db: float)
 signal emptied                          ## the last window has been put away
 signal why_wanted(result: Dictionary)   ## the way of the last ping from a computer
+signal more_wanted(device_id: String, what: String)  ## what a server is set up to do stands on a paper of its own: see GearSlip.DOES
 
 var host: LabHost
 var words: Dictionary = {}
@@ -42,6 +43,9 @@ func _ready() -> void:
 	_router = _with_internet
 	_switch = SwitchSheet.new()
 	_server = ServerSheet.new()
+	_server.set_words(words["server_words"])
+	for what: String in ["serve", "gives"]:
+		_server.add_way(str(GearSlip.DOES[what][0]), str(GearSlip.DOES[what][1])).pressed.connect(func() -> void: more_wanted.emit(_at, what))
 	_note = NoteSheet.new()
 	_note.has_rings = true
 	for sheet: Sheet in [_with_internet, _routed, _switch, _server, _note]:
@@ -286,6 +290,9 @@ func _server_device(id: String) -> Dictionary:
 	device["mask"] = str(device["ports"][port_name]["mask"])
 	if (device["ports"] as Dictionary).size() == 1:
 		device.erase("page_port")
+	var runs: Array = (device["serves"] as Dictionary).get("services", [])
+	var called: Array = (LabSim.facts()["services"] as Array).filter(func(one: Dictionary) -> bool: return runs.has(one["id"])).map(func(one: Dictionary) -> String: return str(one["name"]))
+	device["runs"] = str(words["server_runs"]).format({"what": ", ".join(called)}) if not called.is_empty() else str(words["server_runs_nothing"])
 	return device
 
 

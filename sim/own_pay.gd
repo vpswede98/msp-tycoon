@@ -99,13 +99,22 @@ static func close(firm: Firm, happened: Array[Dictionary]) -> bool:
 		entry["why"] = NOT_PAID
 	elif lent > 0:
 		entry["why"] = LENT
-	elif counted(its) + 1 >= needed() and int(month["in"]) <= int(month["out"]):
+	elif counted(its) + 1 >= needed() and left_of(month) <= 0:
 		entry["why"] = SHORT
 	(its["months"] as Array).append(entry)
 	if counted(its) < needed() or str(entry["why"]) != "":
 		return false
 	its["third"] = firm.day
 	return true
+
+
+## What is left of a month: what comes and goes every month, and what was paid once for a job. What was bought once is taken from those jobs and never from the
+## rest, as the page says itself, so nobody waits a month longer for having bought something. What Jocke lent or got back does not count.
+static func left_of(month: Dictionary) -> int:
+	var once: int = 0
+	for line: Dictionary in month["lines"]:
+		once += int(line["amount"]) if str(line["kind"]) == Firm.ONCE else 0
+	return int(month["in"]) - int(month["out"]) + maxi(0, once)
 
 
 static func _brought(happened: Array[Dictionary]) -> int:

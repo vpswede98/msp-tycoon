@@ -234,9 +234,11 @@ func _draw(one: Dictionary, held: String) -> void:
 	spot.priority = 3
 	node.add_child(spot)
 	var along := PackedVector3Array()
-	for i: int in range(0, line.size(), 3):
-		along.append(line[i])
-	along.append(line[-1])
+	# What goes up to a port is a part of the box it goes to. Only what lies on the field is pointed at as a cable.
+	var lies: PackedVector3Array = ways.laid(points)
+	for i: int in range(0, lies.size(), 3):
+		along.append(lies[i])
+	along.append(lies[-1])
 	spot.along = along
 
 

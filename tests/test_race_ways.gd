@@ -157,6 +157,20 @@ func test_a_drum_is_enough_for_the_long_one() -> void:
 		ways.room.free()
 
 
+## The door is past where the cable goes up. Whoever has enough to get there has enough to plug it in.
+func test_the_steps_in_by_the_door_cost_no_cable() -> void:
+	var ways: Field = _field()
+	var trail: RaceTrail = _trail(ways, "hut")
+	_walks(trail, [Vector2(-8.0, 2.3), Vector2(23.8, 2.3), Vector2(26.0, 3.2)])
+	var there: float = trail.metres(Vector2(26.0, 3.2))
+	for at: Vector2 in [Vector2(26.8, 3.9), Vector2(26.7, 4.6), Vector2(26.4, 5.4)]:
+		trail.follow(Vector3(at.x, 0, at.y))
+		check(trail.metres(at) <= there + 1.2, "%.1f metres at %s, and %.1f outside" % [trail.metres(at), at, there])
+	check(trail.metres(Vector2(32.0, 8.0)) > there + 6.0, "and whoever goes on past it lays more")
+	trail.free()
+	ways.room.free()
+
+
 ## As _walks(), half a metre to the left and to the right now and then.
 func _sways(trail: RaceTrail, points: Array) -> void:
 	var gone: float = 0.0

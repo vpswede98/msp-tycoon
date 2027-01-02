@@ -163,7 +163,7 @@
 		"tyres": "The tyres have gone to the debt collectors. They want more than the tyre place did.",
 		"wedding": "My nephew called. They had counted me in and didn't know if they could.",
 		"hers": "One of the hospital's letters was about {wife}. I opened it on the Sunday. She has to be met on 3 April, at eleven.",
-		"office": "The other one wanted a bill for January. I wrote it that night, and they got it the day before they stopped taking bills for the month. It's paid in April.",
+		"office": "The other one wanted a bill for January. I wrote it that night, and they got it the day before they closed their books, so it's paid already.",
 		"office_closed": "The hospital has my bill for January. They had closed their books, so it's paid in April.",
 		"office_open": "The hospital got a bill from me for January. It took me three evenings. It's paid in April.",
 		"invoice": "The hospital has paid for January.",
@@ -173,7 +173,7 @@
 		"no_copy": "There was no copy this morning."
 	},
 	"book": {"unpaid": "{his_name}, {month}: not paid", "paid": "{his_name}, {month}", "let_go": "{his_name}, {months_text}: crossed out, {sum} kr", "evening": "{his_name}, an evening with his post, 2 hours"},
-	"calendar": {"evening": "the bills that aren't paid", "reminder": "what the reminder brings", "bag": "{his} comes to the office with his post, at {bag_at}", "after": "what became of the post", "solveig": "somebody who has found our bills"},
+	"calendar": {"evening": "the bills that aren't paid", "reminder": "what the reminder brings", "bag": "{his} comes to the office with his post, at {bag_at}", "after": "what became of the post", "mark_bag": "Tomas comes", "solveig": "somebody who has found our bills"},
 	"card": {
 		"way_office": "Go to our office. ",
 		"said": "{his} said half past six, and he's never late.",

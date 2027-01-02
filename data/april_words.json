@@ -84,6 +84,69 @@
 				]
 			}
 		},
+		"goes": {"hired": "{who} can do it.", "alone": "I'll do it myself, in the evenings."},
+		"once": {
+			"homes": "Inger Stavling has paid for the new network in the three homes.",
+			"homes_first": "Inger Stavling has paid for the new network at Sippbacken.",
+			"shop": "Sixten Lagerlund has paid for moving Barometerboden.",
+			"shop_first": "Sixten Lagerlund has paid for moving the page with the clocks."
+		},
+		"meanwhile": {
+			"before": {
+				"homes": "{who} begins at Sippbacken on {begins}, and takes the other two homes after that. You don't have to come along.",
+				"homes_first": "{who} begins at Sippbacken on {begins}. You don't have to come along.",
+				"shop": "{who} begins at Barometerboden on {begins}. You don't have to come along.",
+				"shop_first": "{who} begins at Barometerboden on {begins}. You don't have to come along."
+			},
+			"before_alone": {
+				"homes": "You begin at Sippbacken on {begins}, and take the other two homes after that. Count on spending your evenings there until {done}.",
+				"homes_first": "You begin at Sippbacken on {begins}. Count on spending your evenings there until {done}.",
+				"shop": "You begin at Barometerboden on {begins}. Count on spending your evenings there until {done}.",
+				"shop_first": "You begin at Barometerboden on {begins}. Count on spending your evenings there until {done}."
+			},
+			"alone": {
+				"homes": "You'll be done with the work for Inger Stavling on {done}. There's nothing more you can do there tonight.",
+				"shop": "You'll be done at Barometerboden on {done}. There's nothing more you can do there tonight."
+			},
+			"begins": {
+				"homes": "{who} began at Sippbacken today, and goes on to Kråkvilan and Lindvreten after that. All three should be done by {done}.",
+				"homes_first": "{who} began at Sippbacken today, and should be done by {done}.",
+				"shop": "{who} began at Barometerboden today, and should be done by {done}.",
+				"shop_first": "{who} began at Barometerboden today, and should be done by {done}."
+			},
+			"calls": {
+				"homes": {"2": "krakvilan", "4": "lindvreten"},
+				"homes_first": {},
+				"shop": {"2": "shop"},
+				"shop_first": {"1": "shop"}
+			},
+			"said": {
+				"krakvilan": {
+					"malin": "Malin called from Kråkvilan. \"sippbacken is done. i'm out on the steps, because in there you only hear the dryers\"",
+					"kent_ove": "Kent-Ove called from Kråkvilan. \"Sippbacken is done. Here somebody has painted over one of the sockets, so I'm scraping.\"",
+					"dragan": "Dragan called from Kråkvilan. \"Sippbacken is done. Here they asked me two times if I want soup. The second time I said yes.\"",
+					"marita": "Marita called from Kråkvilan. \"Sippbacken is done. Here the password was on a note on the fridge, so that's the first thing I changed.\""
+				},
+				"lindvreten": {
+					"malin": "Malin called from Lindvreten. \"two are done. the caretaker here carries everything for me, even the things i'm using\"",
+					"kent_ove": "Kent-Ove called from Lindvreten. \"Two are done. The fuse box is still behind the piano.\"",
+					"dragan": "Dragan called from Lindvreten. \"Two are done. Here the cellar is so clean that I took off my shoes.\"",
+					"marita": "Marita called from Lindvreten. \"Two are done. I asked who decides here, and got three names.\""
+				},
+				"shop": {
+					"malin": "Malin called from Barometerboden. \"i've copied everything once. then somebody bought a clock, so now i'm copying again\"",
+					"kent_ove": "Kent-Ove called from Barometerboden. \"The files are copied. I've asked him to read the addresses back to me, and he does it very slowly.\"",
+					"dragan": "Dragan called from Barometerboden. \"The files are copied. Now we wait until nobody buys anything. He says that it never happens.\"",
+					"marita": "Marita called from Barometerboden. \"I've asked him to stop selling for ten minutes. He's thinking about it.\""
+				}
+			},
+			"until": {
+				"homes": "All three should be done by {done}.",
+				"homes_first": "It should be done by {done}.",
+				"shop": "It should be done by {done}.",
+				"shop_first": "It should be done by {done}."
+			}
+		},
 		"pad": {
 			"call": "Put the pad down",
 		"prompt": "Work out the price on the pad",
@@ -135,7 +198,7 @@
 				},
 				"boxes": {
 					"name": "Disks",
-					"known": [{"text": "Two disks for our server cost {disks_kr} kr."}],
+					"known": [{"text": "Two disks for our server cost {disks_kr} kr together."}],
 					"guess": [{"text": "Two, because one of them will break one day."}]
 				},
 				"month": {
@@ -151,14 +214,14 @@
 		"calls": {
 			"homes": {
 				"ask": "What do they do at Rågbacka Data when you write to them?",
-				"price": "It's {once} kronor for putting it in, and then {monthly} a month.",
-				"first": "We can only take Sippbacken. That's {first_once} kronor for putting it in, and then {first_monthly} a month.",
+				"price": "It's {once} kronor for putting it in, and then {monthly} a month. {goes}",
+				"first": "We can only take Sippbacken. That's {first_once} kronor for putting it in, and then {first_monthly} a month. {goes}",
 				"no": "No. We can't take on three homes."
 			},
 			"shop": {
 				"ask": "How did you notice that it had stopped?",
-				"price": "It's {once} kronor for moving it, and then {monthly} a month.",
-				"first": "We can only take the page with the clocks. That's {first_once} kronor for moving it, and then {first_monthly} a month.",
+				"price": "It's {once} kronor for moving it, and then {monthly} a month. {goes}",
+				"first": "We can only take the page with the clocks. That's {first_once} kronor for moving it, and then {first_monthly} a month. {goes}",
 				"no": "No. We can't do it."
 			}
 		},
@@ -173,7 +236,7 @@
 				"no": "Then I know that. Thank you for calling, at least."
 			},
 			"shop": {
-				"hello": "Barometerboden, Lagerlund. You've read it, then. What does it cost?",
+				"hello": "Barometerboden, Lagerlund. You've read my letter, then. What does it cost?",
 				"ask": "Nobody had ordered anything. It was the first quiet Tuesday for years. The second time I was already worried on the Monday.",
 				"price": "{year} kronor for the first year. Yes, that will do. You can begin on {begins}, and I'll call Stockholm and tell them. I wonder how long it takes before they notice.",
 				"first": "Then the clocks come to you, and the barometers stay under the table. {first_once} kronor, and then {first_monthly} a month. You can begin on {begins}.",
@@ -233,6 +296,13 @@
 				"asks": "It's Birgitta at the clinic. We've got four old computers in the store room, and Eva wants everything about the patients gone from them before anybody carries them out. Can somebody of yours come one morning and do that? You'd get {kr} kronor for it.",
 				"yes": {"say": "Yes. Somebody will come one morning, within a week.", "answer": "Good. I'll put them by the door. Then they're in my way, so I won't forget."},
 				"no": {"say": "No, we haven't got time for that this month.", "answer": "Then they stay in the store room. It's locked, anyway."},
+				"done": {
+					"malin": "Malin has emptied the four old computers at the clinic. \"one of them had 212 pictures of a dog. birgitta wanted those\"",
+					"kent_ove": "Kent-Ove has emptied the four old computers at the clinic. \"I wrote over every disk and checked that nothing could be read. Birgitta stood beside me and checked me.\"",
+					"dragan": "Dragan has emptied the four old computers at the clinic. \"The oldest one took until lunch. I did not want to leave it alone.\"",
+					"marita": "Marita has emptied the four old computers at the clinic. \"There's a label on each that says who did it and when. Now they can go.\"",
+					"": "You've emptied the four old computers at the clinic, and Birgitta has had them carried out."
+				},
 				"book": "Kvarnbackens Tandvård, four computers emptied"
 			},
 			"gittan": {
@@ -240,6 +310,13 @@
 				"asks": "It is Gittan. The flower shop on the corner has bought a card machine, and nobody there gets it to work. They have asked me, and I said that I know somebody. It is two hours, they think, and they pay {kr} kronor.",
 				"yes": {"say": "Yes. Somebody will be there within a few days.", "answer": "Good. Then they can stop asking me."},
 				"no": {"say": "No, we haven't got time for that this month.", "answer": "Then they have to go on counting coins. I will tell them."},
+				"done": {
+					"malin": "Malin has been to the flower shop on the corner. \"the cable was in the socket for the phone. they gave me a tulip\"",
+					"kent_ove": "Kent-Ove has been to the flower shop on the corner. \"The cable was in the telephone socket. I moved it twenty centimetres, and then I drank my coffee slowly.\"",
+					"dragan": "Dragan has been to the flower shop on the corner. \"The cable was in the telephone socket. Now it works. I bought flowers with my card, to be sure.\"",
+					"marita": "Marita has been to the flower shop on the corner. \"It was in the telephone socket. I've put tape over that one.\"",
+					"": "You've been to the flower shop on the corner. The card machine was plugged in to the telephone socket, and now it works."
+				},
 				"book": "The flower shop on Storgatan, the card machine"
 			},
 			"micke": {
@@ -247,6 +324,13 @@
 				"asks": "tja, it's micke. the club got six computers from somebody's job. they're all different, and lasse wants the same things on all of them. can you do it? he has {kr} kronor for it, in a tin.",
 				"yes": {"say": "Yes. Bring them to the office.", "answer": "great. they're in my car already. two of them are in bengan's lap."},
 				"no": {"say": "No, we haven't got time for that this month.", "answer": "ok. then they stay different."},
+				"done": {
+					"malin": "Malin has made the six computers for Micke's club the same. \"all six are the same now. one of them sounds like a moped\"",
+					"kent_ove": "Kent-Ove has made the six computers for Micke's club the same. \"Six computers and one list. The list took longest.\"",
+					"dragan": "Dragan has made the six computers for Micke's club the same. \"Lasse asked which one is the best. I said that now there is no best one.\"",
+					"marita": "Marita has made the six computers for Micke's club the same. \"They're the same now. I've written a number on each, so we know which one comes back.\"",
+					"": "You've made the six computers for Micke's club the same, and written a list of what's on them."
+				},
 				"book": "Micke's club, six computers made the same"
 			}
 		}

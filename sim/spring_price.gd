@@ -226,7 +226,10 @@ static func write(sim: NetworkSim, line: String, number: int) -> Dictionary:
 	var its: Dictionary = sim.firm.spring.envelope
 	if FIGURES.has(line):
 		its[line] = number
-	elif number == EMPTY:
+		return {}
+	if line == "month" and int(its["monthly"]) in [EMPTY, int((its["lines"] as Dictionary).get(line, EMPTY))]:
+		its["monthly"] = number            # nobody writes the same number twice: it stands on the last page too, where it can be changed
+	if number == EMPTY:
 		(its["lines"] as Dictionary).erase(line)
 	else:
 		its["lines"][line] = number

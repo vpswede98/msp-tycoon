@@ -140,7 +140,7 @@ func test_whoever_read_the_letter_knows() -> void:
 	tells(h, ["knew", "write_no", "bye"])
 	equal([phone(h)["told"], phone(h)["again_at"]], [["when", "what", "write"], -1], "all of it")
 	act(h, "wait")
-	equal(time(h), "04:26", "and nobody calls again")
+	equal(time(h), "05:00", "and nobody calls again, so they sleep until the morning")
 
 
 ## A time that isn't the man's gives another call at that time.
@@ -155,7 +155,7 @@ func test_a_wrong_time() -> void:
 	tells(h, ["dont_know"])
 	equal(phone(h)["writes"], "yes", "then she writes")
 	act(h, "wait")
-	equal(time(h), "04:26", "and lets the phone be")
+	equal(time(h), "05:00", "and lets the phone be")
 	to_monday(h)
 	equal(PhoneRota.how_it_went(phone(h)), "all_homes", "eleven pages")
 

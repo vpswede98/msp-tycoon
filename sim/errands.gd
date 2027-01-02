@@ -574,7 +574,7 @@ static func snapshot(sim: NetworkSim) -> Dictionary:
 		entry["lost_day"] = lost_day(one) if facts.has("lost_after") else -1
 		entry["lost_when"] = lost_when(sim.firm, one)
 		entry["phone_size"] = cost_of_call(sim, str(one["id"]))
-		entry["if_it_waits"] = str(facts["if_it_waits_each" if str(one["id"]) == "clinic" and sim.firm.clinic.contract != "month" else "if_it_waits"]).format({"day": GameDate.of(lost_day(one))["text"] if facts.has("lost_after") else "", "date": GameDate.short_text(OutWork._bill_day_from(sim.firm, sim.firm.day))})
+		entry["if_it_waits"] = str(facts["if_it_waits_each" if str(one["id"]) == "clinic" and sim.firm.clinic.contract != "month" else "if_it_waits"]).format({"pay": SchoolWork.kr(int(facts.get("pay", 0))), "day": GameDate.of(lost_day(one))["text"] if facts.has("lost_after") else "", "date": GameDate.short_text(OutWork._bill_day_from(sim.firm, sim.firm.day))})
 		entry["over"] = str(facts.get("lost" if str(one["state"]) == LOST else "done", "")) if str(one["state"]) != OPEN else ""
 		if Care.papers().has(str(one["id"])):
 			entry["text"] = str(entry["text"]).format(CareTalk.values(sim))

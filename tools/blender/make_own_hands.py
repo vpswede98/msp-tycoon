@@ -15,6 +15,7 @@ own_hand_edge.glb   A right hand under the edge of something flat, palm up, with
                     and what is held is on +Y.
 own_hand_plug.glb   A right hand with a plug between the thumb and the first finger, without a sleeve. Origin: the middle of the plug,
                     whose cable goes back along -Y.
+own_hand_drum.glb   The same fist round the handle of a cable drum, with an arm that goes on behind the eyes.
 own_hand_bag.glb    A fist round the handles of a plastic bag. Origin: in the fist, where the handles hang.
 
 Mittens and flat facets, as everybody's hands: see "Characters" in docs/ART_DIRECTION.md. The sleeve is a blue work
@@ -131,15 +132,15 @@ def flat(name, side, ahead, bare, seed):
     m.export(os.path.join(people.OUT, name.lower() + ".glb"))
 
 
-def fist():
-    m = kit.Model("Own_Hand_Bag")
+def fist(name="Own_Hand_Bag", **arm):
+    m = kit.Model(name)
     p = m.part("Hand", weighted=False)
     # The handles lie in the bend of the fingers, below the knuckles.
     wrist = Vector((0.012, -0.070, 0.030))
     grip(m, p, "R", wrist, Vector((-0.12, 1.0, -0.16)), (0.22, 0.10, 1.0), (-1, 0, 0), "OwnSkin", wide=1.11, long=0.98, thick=1.15,
          curl=(92.0, 104.0), spread=0.85, knuckle="OwnKnuckle", thumb_curl=9.0)
-    sleeve(m.part("Sleeve", weighted=False), wrist, wrist + Vector((0.075, -0.270, -0.105)), WRIST, 2)
-    m.export(os.path.join(people.OUT, "own_hand_bag.glb"))
+    sleeve(m.part("Sleeve", weighted=False), wrist, wrist + Vector((0.075, -0.270, -0.105)), WRIST, 2, **arm)
+    m.export(os.path.join(people.OUT, name.lower() + ".glb"))
 
 
 def rung():
@@ -166,6 +167,8 @@ def holds(name, wrist, fingers, back, thumb, curl, thumb_curl):
 flat("Own_Hand_Right", 1.0, 0.0, WRIST, 1)
 flat("Own_Hand_Left", -1.0, 0.018, WRIST, 3)
 fist()
+# The drum is carried low, and whoever looks down at it on a wide screen saw where the other sleeve ends. This one goes on past the eyes.
+fist("Own_Hand_Drum", shoulder=(0.06, -0.62, 0.10))
 rung()
 holds("Own_Hand_Beam", (0.010, -0.066, 0.024), (-0.10, 1.0, -0.05), (0.10, 0.0, 1.0), (-1, 0, 0), (76.0, 38.0), 6.0)
 holds("Own_Hand_Edge", (-0.006, -0.058, -0.024), (0.06, 1.0, 0.03), (0.0, 0.0, -1.0), (1, 0, 0), (8.0, 14.0), 4.0)

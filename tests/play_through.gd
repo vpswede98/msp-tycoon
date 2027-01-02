@@ -910,9 +910,26 @@ func line_text() -> String:
 
 
 ## Numbered on from the pictures of the first week.
+## With MSP_RATE set, each picture also says how long the graphics card needs for it. Only worth anything with nothing else running.
 func snap(file_name: String) -> void:
+	if OS.has_environment("MSP_RATE"):
+		await _say_rate(file_name)
 	await shot("%02d_%s" % [shot_number, file_name])
 	shot_number += 1
+
+
+func _say_rate(file_name: String) -> void:
+	var viewport: RID = root.get_viewport_rid()
+	RenderingServer.viewport_set_measure_render_time(viewport, true)
+	for _first: int in 4:
+		await process_frame
+	var card: Array[float] = []
+	for _picture: int in 20:
+		await process_frame
+		card.append(RenderingServer.viewport_get_measured_render_time_gpu(viewport))
+	RenderingServer.viewport_set_measure_render_time(viewport, false)
+	card.sort()
+	print("RATE %s %s %s  graphics card %.2f ms, %d draws" % [file_name, root.size, GameSettings.graphics_preset, card[10], Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)])
 
 
 func until(condition: Callable, seconds: float = 6.0) -> bool:

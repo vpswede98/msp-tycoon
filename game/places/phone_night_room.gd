@@ -285,6 +285,10 @@ func _build_spots() -> void:
 			_spot(_room, "rise", Vector3(0.36, 0.08, -0.48), 0.34, 2.4), _spot(_room, "rise", WINDOW, 0.42, 3.2)]
 	_spots[PhoneNight.UP] = [phone_spot, _spot(_room, "lie_down", Vector3(-0.80, 0.55, -0.55), 0.55, 2.2), _spot(_room, "blind", WINDOW, 0.42, 1.9),
 			_spot(_room, "dress", Vector3(0.98, 0.68, 0.92), 0.34, 2.2)]
+	# All of the bed is the bed, from the pillow to the foot of it, for somebody who looks for it in the dark.
+	var bed: Interactable = _spots[PhoneNight.UP][1]
+	bed.rest_box = AABB(Vector3(-0.55, -0.55, -1.19), Vector3(1.05, 0.65, 2.02))
+	bed.rest_radius = 0.06
 	_spots[PhoneNight.STREET] = [_spot(self, "man", StreetNight.MAN + Vector3(0, 1.62, 0), 0.34, 2.7), _spot(self, "wait", Vector3(4.22, 0.42, 17.28), 0.30, 2.3),
 			_spot(self, "home", Vector3(0.0, 1.1, 3.25), 0.9, 2.8)]
 
@@ -420,6 +424,9 @@ func _sleep() -> void:
 		_end(true)
 		return
 	_do(PhoneNight.WAIT)
+	if bool(_night["over"]) and str(_its["rings"]) == "":
+		_end(true)                         # nobody called any more, so there is nothing to open them for
+		return
 	_stand_there(PhoneNight.BED)
 	await _wait(1.2)
 	_show_all(true)
@@ -606,6 +613,7 @@ func _show_talk(says: Array, you: String, over: bool) -> void:
 		_talks_with = str(says[0]["who"])
 	var is_phone: bool = _talks_with != PhoneNight.MAN
 	_ear_wanted = 1.0 if is_phone else 0.0
+	_hud.set_step(str(_night["task"]), str(_night["where"]), "")
 	_hud.set_prompt("", false)
 	_hud.set_dot(false)
 	Pointer.let_go()

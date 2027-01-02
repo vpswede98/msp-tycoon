@@ -100,6 +100,28 @@ func test_nobody_comes_in_for_nothing() -> void:
 		check(ThirdMonth.is_today(sim(h).firm), "%s: it comes to its end" % [way])
 
 
+## The same for somebody who never picks up the telephone and answers no letter: whoever gives up on him does it without an evening of its own.
+func test_whoever_gives_up_brings_nobody_in() -> void:
+	# From January on only until it is over: what comes after that is the last two.
+	for way: Array in [["letters", "malin"], ["note", "malin"], ["chairs", "malin"], ["shop", "malin"], ["over", "malin"], ["over", "nobody"]]:
+		var from: String = way[0]
+		var who: String = way[1]
+		var h: GameHost = on(from, who)
+		go(h, "garage")
+		for _time: int in 120:
+			if ThirdMonth.is_today(sim(h).firm) or sim(h).firm.day > GameDate.day_of(2009, 7, 25) or (from != "over" and rules(h).stage == SpringJob.OVER):
+				break
+			var before: String = "%s, %s" % [firm(h)["date"]["text"], Guide.step(h.get_state())]
+			var brings: Array = does(h, EndDayCommand.new())["events"]
+			var state: Dictionary = h.get_state()
+			if OwnPay.is_page_new(state):
+				_reads_the_page(h)
+			check(OwnPay.is_page_new(state) or not Guide.is_idle(Guide.step(state)) or brings.any(func(event: Dictionary) -> bool: return event.get("needs_player", false) or str(event["type"]) in EndDayCommand.NEEDS_PLAYER),
+					"from %s, %s: %s has nothing in it, after %s: %s" % [from, who, firm(h)["date"]["text"], before, brings.map(func(event: Dictionary) -> String: return str(event["type"]))])
+			if sim(h).place != NetworkSim.GARAGE:
+				go(h, "garage")
+
+
 func test_the_third_month_is_in_april_when_all_goes_well() -> void:
 	var h: GameHost = came()
 	pays(h)

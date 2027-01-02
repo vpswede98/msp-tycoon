@@ -105,13 +105,20 @@ static func waiting(firm: Firm) -> Array[Dictionary]:
 		out[0]["then"] = -1
 	if not open_call(firm).is_empty():
 		out.append({"day": GameDate.working_day_from(firm.day + 1), "text": str(texts["call"]), "unforeseen": true})
+		if _is_last_try(firm):
+			out[-1]["then"] = -1  # nobody calls that day, so it is no evening of its own
 	elif next_call(firm, firm.day + 1) >= 0:
 		out.append({"day": next_call(firm, firm.day + 1), "text": str(texts["call"]), "unforeseen": true})
 	return out
 
 
+static func _is_last_try(firm: Firm) -> bool:
+	return int(of(firm)["tries"]) + 1 >= int(OtherOne.value("evenings"))
+
+
 static func new_day(sim: NetworkSim, out: Array[Dictionary]) -> void:
 	var firm: Firm = sim.firm
+	_jobs_done(firm, out)
 	if not OtherOne.is_over(firm) or is_over(firm):
 		return
 	var stage: String = str(of(firm).get("stage", NONE))
@@ -125,8 +132,9 @@ static func new_day(sim: NetworkSim, out: Array[Dictionary]) -> void:
 	if not open_call(firm).is_empty():
 		if GameDate.is_working_day(firm.day):
 			open_call(firm)["day"] = firm.day
+			var is_late: bool = _is_last_try(firm)
 			of(firm)["tries"] = int(of(firm)["tries"]) + 1
-			if int(of(firm)["tries"]) >= int(OtherOne.value("evenings")):
+			if is_late:
 				open_call(firm)["answer"] = NO
 			else:
 				out.append(_calls_event(firm))
@@ -207,12 +215,16 @@ static func _pay_of(who: String) -> int:
 	return 0
 
 
-## On the 25th, with the rest of what the hours brought.
-static func money(firm: Firm) -> void:
+## A few days after the yes it is done and paid, and told by whoever went. The player has nobody to tell. Nobody comes in for it.
+static func _jobs_done(firm: Firm, out: Array[Dictionary]) -> void:
 	for one: Dictionary in of(firm).get("calls", []) as Array:
-		if str(one["answer"]) == YES and not bool(one["paid"]):
-			one["paid"] = true
-			firm._write(_pay_of(str(one["who"])), str(words("calls")[one["who"]]["book"]), Firm.IN, str((Staff.file()["book"] as Dictionary)["work"]))
+		if str(one["answer"]) != YES or bool(one["paid"]) or firm.day < GameDate.add_working_days(int(one["day"]), int(value("done_after"))):
+			continue
+		one["paid"] = true
+		var texts: Dictionary = words("calls")[one["who"]]
+		var kr: int = _pay_of(str(one["who"]))
+		firm._write(kr, str(texts["book"]), Firm.IN, str((Staff.file()["book"] as Dictionary)["work"]))
+		out.append({"type": "work_done", "day": firm.day, "amount": kr, "said": texts["done"][firm.staff.hired if firm.staff.works_here() else ""]})
 
 
 # ---------------------------------------------------------------------------

@@ -284,12 +284,24 @@ func _stand_screen() -> void:
 	_monitor.name = "Monitor2"
 	_monitor.device_id = SecondDesk.PC
 	_monitor.screen_pixels = Vector2i(1280, 960)
+	_monitor.border = Vector4(26, 22, 26, 44)          # a tube never fills its glass, and the frame hides the lowest of it
 	_pieces["screen"].get_node("Model").reparent(_monitor, false)
 	_root.add_child(_monitor)
 	_monitor.transform = _at(STANDS["screen"])
 	_monitor.add_to_group("monitor")
 	_keyboard.reparent(_root, false)
 	_keyboard.transform = _at(KEYBOARD)
+	# What the room throws back at whoever sits here: the lamp is behind it, and without this the beige plastic is brown.
+	var back := OmniLight3D.new()
+	back.name = "FromTheRoom"
+	back.light_color = Color(1.0, 0.90, 0.76)
+	back.light_energy = 0.55
+	back.light_specular = 0.0
+	back.omni_range = 1.1
+	back.omni_attenuation = 0.7
+	back.shadow_enabled = false
+	_monitor.add_child(back)
+	back.position = Vector3(0.10, 0.42, 0.72)
 	_monitor.set_powered(false, true)
 	_play._take_screen(_monitor)
 	if (_state["devices"] as Dictionary).has(SecondDesk.PC):
@@ -420,7 +432,9 @@ func _fist() -> Transform3D:
 	var camera: Camera3D = _player.camera()
 	var level := Basis(Vector3.UP, camera.global_basis.get_euler().y)
 	var top: float = {"top": -0.52, "side_a": -0.42, "side_b": -0.42, "bar": -0.41}[_held]
-	return Transform3D(level, camera.global_position + level * Vector3((UNDER_THE_ARM[_held][0] as Vector3).x, top, -0.50))
+	# The elbow is out to the side, clear of the edge of the big one.
+	var out: float = {"top": 20.0, "side_a": 6.0, "side_b": 6.0, "bar": 0.0}[_held]
+	return Transform3D(level * Basis(Vector3.UP, deg_to_rad(out)), camera.global_position + level * Vector3((UNDER_THE_ARM[_held][0] as Vector3).x, top, -0.50))
 
 
 func put_back() -> bool:

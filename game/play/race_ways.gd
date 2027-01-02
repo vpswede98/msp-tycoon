@@ -67,7 +67,17 @@ func down(port: Transform3D, spot: String, lane: int) -> PackedVector3Array:
 			way.append(on_ground(Vector2(-52.72, 27.42)) + Vector3(0, 0.02, 0))
 		"caravan":
 			var n: int = lane % LANES + 1
-			way.append_array([mark("caravan", "CableRail_%d" % n), mark("caravan", "CableIn_%di" % n), mark("caravan", "CableIn_%d" % n)])
+			var sill: Vector3 = mark("caravan", "CableIn_%di" % n)
+			var inwards: Vector3 = (sill - mark("caravan", "CableIn_%d" % n)).normalized()
+			var box: Vector3 = models["caravan"].global_transform.affine_inverse() * port.origin
+			if box.x > 0.3:
+				# From the laptop: round the end of the table to the window, and not by the board with the switch.
+				way.append_array([models["caravan"].global_transform * Vector3(box.x + 0.09, box.y + 0.01, 0.42), sill.lerp(models["caravan"].global_transform * Vector3(box.x, box.y + 0.02, 0.70), 0.5)])
+			else:
+				# A little way from the wall, or the bend at the window takes it out through the sheets beside it.
+				var rail: Vector3 = mark("caravan", "CableRail_%d" % n) + inwards * 0.028
+				way.append_array([rail, rail.lerp(sill, 0.4) + inwards * 0.005, rail.lerp(sill, 0.8) + inwards * 0.025])
+			way.append_array([sill + inwards * 0.012, mark("caravan", "CableIn_%d" % n)])
 			for high: Vector3 in [Vector3(0.545 + 0.055 * lane, 1.10, 1.062), Vector3(0.545 + 0.055 * lane, 0.45, 1.075), Vector3(0.55 + 0.06 * lane, 0.03, 1.20)]:
 				way.append(models["caravan"].global_transform * high)
 		"kiosk":
@@ -79,10 +89,18 @@ func down(port: Transform3D, spot: String, lane: int) -> PackedVector3Array:
 			for low: Vector3 in [Vector3(0.905, 0.40, -0.98), Vector3(0.93, 0.08, -1.00)]:
 				way.append(models["sheet"].global_transform * low)
 		"finish":
+			if out.dot(models["finish"].global_basis.z) < 0.0:
+				# The timing box has its port at the back. The cable goes round the end of it.
+				for by: Vector3 in [Vector3(0.0, 0.818, -0.185), Vector3(0.075, 0.816, -0.10), Vector3(0.085, 0.816, 0.10), Vector3(0.20, 0.816, 0.20)]:
+					way.append(models["finish"].global_transform * by)
 			for low: Vector3 in [Vector3(0.40 + 0.02 * lane, 0.815, 0.245), Vector3(0.42 + 0.02 * lane, 0.70, 0.285), Vector3(0.44 + 0.02 * lane, 0.05, 0.30)]:
 				way.append(models["finish"].global_transform * low)
 	way.append(on_ground(foot(spot, lane)))
-	return CableRun.smooth_path(way, 0.05)
+	var path: PackedVector3Array = CableRun.smooth_path(way, 0.05)
+	if spot != "hut":      # its floor is lower than the grass outside
+		for i: int in path.size():
+			path[i].y = maxf(path[i].y, on_ground(Vector2(path[i].x, path[i].z)).y)
+	return path
 
 
 ## True where the way of a cable is through a wall, and not along the floor and out by the door.

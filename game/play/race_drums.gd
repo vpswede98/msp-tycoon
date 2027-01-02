@@ -6,7 +6,7 @@ extends Node3D
 ## What lies on the field is the host's (RaceRoads). A cable that has only its one end in is nobody's yet, and is here.
 
 const MODEL := "res://assets/models/race_drum.glb"
-const FIST := "res://assets/models/own_hand_bag.glb"
+const FIST := "res://assets/models/own_hand_drum.glb"
 const DRUM := "race_drum"
 const HOLD := Vector3(0.25, -0.80, -0.52)
 const TURNED := -1.15
@@ -15,7 +15,7 @@ const TIPPED := 0.34
 const BY_THE_CARAVAN: Array[Vector3] = [Vector3(22.55, 0, 5.35), Vector3(22.15, 0, 4.72)]
 const LOOKS: Array[float] = [28.0, 71.0]
 const HANDLE_HIGH := 0.39
-const ROLLS_NEAR := 1.0          ## metres: the end of the cable comes along as long as it is this close
+const ROLLS_NEAR := 2.6          ## metres: the end of the cable comes along as long as it is this close. The mouths of the pipe are down in the ditch, and he walks past on the bank
 const ROLL_SPEED := 4.2
 const STARTS_NEAR := 4.0
 
@@ -163,6 +163,11 @@ func put_down(at: Vector3 = Vector3.INF, is_quiet: bool = false) -> void:
 	if not is_quiet:
 		_p._sounds.play_at("cable_drop", drums[i].global_position, -4.0)
 	_p._game._steps._refresh_guide()
+
+
+## The drum in the hand has its cable out behind it, or winds one up.
+func is_trailing() -> bool:
+	return carried != -1 and (trails[carried] != null or not rolling.is_empty())
 
 
 func _in_front() -> Vector3:

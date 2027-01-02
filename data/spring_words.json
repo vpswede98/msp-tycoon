@@ -153,7 +153,8 @@
 		"visit": "Sippbacken, at {at}",
 		"shop": "Barometerboden wants an answer",
 		"open": "Inger Stavling chooses who gets the three homes",
-		"pad": "the price for the three homes"
+		"pad": "the price for the three homes",
+		"mark_chairs": "they come about the job", "mark_visit": "Sippbacken", "mark_shop": "Sixten wants an answer", "mark_open": "Inger chooses"
 	},
 	"mails": {
 		"manager_wrote": {

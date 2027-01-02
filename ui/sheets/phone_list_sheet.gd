@@ -39,6 +39,15 @@ func _init() -> void:
 	_call.focus_mode = Control.FOCUS_NONE
 	_call.pressed.connect(func() -> void: _choose(_on))
 	_board.add_child(_call)
+	# The key in the middle goes up and down in the list: its upper half and its lower.
+	for way: int in [-1, 1]:
+		var key := Button.new()
+		bare(key)
+		key.position = Vector2(186, 366 + (30 if way == 1 else 0))
+		key.size = Vector2(98, 30)
+		key.focus_mode = Control.FOCUS_NONE
+		key.pressed.connect(func() -> void: _mark(clampi(_on + way, 0, _entries.size() - 1)))
+		_board.add_child(key)
 
 
 ## `entries` is [{"id", "name", "about"}], in the order they stand.
@@ -102,8 +111,8 @@ func _draw_phone() -> void:
 		var at := Vector2(side + luck.randf_range(-3, 4), luck.randf_range(360, 740))
 		_board.draw_circle(at, luck.randf_range(1.0, 3.6), Color(BARE, luck.randf_range(0.35, 0.8)))
 	for i: int in 9:
-		_board.draw_circle(Vector2(196 + (i % 5) * 19, 34 + (i / 5) * 11), 3.4, Color("141a16"))
-	_board.draw_string(Paper.ui_font(), Vector2(190, 66), "Lärka 130", HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color("b9beac"))
+		_board.draw_circle(Vector2(196 + (i % 5) * 19, 24 + (i / 5) * 11), 3.4, Color("141a16"))
+	_board.draw_string(Paper.ui_font(), Vector2(190, 56), "Lärka 130", HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color("b9beac"))
 	var frame := StyleBoxFlat.new()
 	frame.set_corner_radius_all(16)
 	frame.bg_color = Color("171c18")

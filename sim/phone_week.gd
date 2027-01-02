@@ -116,7 +116,7 @@ static func waiting(firm: Firm) -> Array[Dictionary]:
 	if not is_on(firm):
 		return []
 	if str(of(firm)["stage"]) == WAITS:
-		return [{"day": maxi(firm.day + 1, int(of(firm)["night_day"])), "text": str(words()["calendar"]["night"]), "told": true}]
+		return [{"day": maxi(firm.day + 1, int(of(firm)["night_day"])), "text": str(words()["calendar"]["night"]), "mark": str(words()["calendar"]["mark"]), "told": true}]
 	return []
 
 

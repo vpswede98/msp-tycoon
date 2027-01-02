@@ -222,7 +222,7 @@ const VINYL_DB := -7.0
 const VOICES: Dictionary[String, Array] = {
 	"eva": ["voice_eva", "voice_eva_phone"], "birgitta": ["voice_birgitta", "voice_birgitta_phone"], "zeb": ["voice_zeb", "voice_zeb_phone"], "gittan": ["voice_gittan", "voice_gittan_phone"],
 	"rolf": ["voice_sawyer", "voice_sawyer_phone"], "tomas": ["voice_tomas", "voice_tomas_phone"], "solveig": ["", "voice_solveig_phone"], "stellan": ["", "voice_stellan_phone"],
-	"agneta": ["voice_agneta", ""], "teacher": ["voice_birgitta", ""], "barbro": ["voice_birgitta", ""], "pupil": ["voice_pupil", ""],
+	"agneta": ["voice_agneta", "voice_agneta_phone"], "teacher": ["voice_birgitta", ""], "barbro": ["voice_birgitta", ""], "pupil": ["voice_pupil", ""],
 	"moa": ["voice_pupil", ""], "linus": ["voice_pupil", ""], "sara": ["voice_pupil", ""], "josef": ["voice_pupil", ""], "erik": ["voice_pupil", ""], "ali": ["voice_pupil", ""],
 	"malin": ["voice_malin", "voice_malin_phone"], "kent_ove": ["voice_kent_ove", "voice_kent_ove_phone"], "dragan": ["voice_dragan", "voice_dragan_phone"], "marita": ["voice_marita", "voice_marita_phone"],
 	"jocke": ["voice_low", "voice_jocke_phone"], "micke": ["voice_high", "voice_phone"],
@@ -314,7 +314,7 @@ func setup(place: String, room: Node3D, bank: SoundBank) -> void:
 	_room = room
 	_bank = bank
 	_rng.randomize()
-	if room.has_signal("door_moved") and place != ShopDay.SITE:      # ClockWallMix has that door
+	if room.has_signal("door_moved") and not place in [ShopDay.SITE, RaceDay.SITE]:      # ClockWallMix and TrackMix have those doors
 		room.connect("door_moved", _on_school_door if place == "school" else _on_yard_door if place == "auction" else _on_home_door if place == "home" else _on_door_moved)
 	if room.has_signal("door_refused"):
 		room.connect("door_refused", func(which: String) -> void:

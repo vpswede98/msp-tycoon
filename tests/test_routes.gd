@@ -15,6 +15,7 @@ static var _joined: String = ""
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_PREDELETE:
 		Routes.forced = -1
+		Roofs.forced = -1
 
 
 ## The garage and the office, each with an R8 and a line, and the two dishes between them with a network of their own. No route yet.
@@ -103,6 +104,7 @@ func _has_key(value: Variant, key: String) -> bool:
 # Nothing is different without them
 
 func test_old_saves_and_states_are_what_they_were() -> void:
+	Roofs.forced = 0  # the day on the roof needs routes, and stands in the calendar by itself. Here it is only about the routes
 	for file: String in DirAccess.get_files_at("res://tests/saves"):
 		if not file.ends_with(".json"):
 			continue
@@ -122,6 +124,7 @@ func test_old_saves_and_states_are_what_they_were() -> void:
 		if written.size() == 4:
 			equal(written[2], written[0], file + ": the same save with the switch on")
 			equal(written[3], written[1], file + ": the same state with the switch on")
+	Roofs.forced = -1
 
 
 func test_shut_it_is_as_if_there_were_none() -> void:
@@ -144,12 +147,12 @@ func test_there_and_back() -> void:
 	for first: String in ["o_router", "router5"]:
 		var h: GameHost = _two()
 		var none: Dictionary = _from_office(h)
-		_stops(none, "HOST_UNREACHABLE", ["Tallnet R5 knows no way to 192.168.1.10", "needs a route"], "no route at all")
+		_stops(none, "HOST_UNREACHABLE", ["Tallnet R5 has no route to 192.168.1.10", "needs a route"], "no route at all")
 		equal(none["no_route"], "o_router", "ours does not know it")
 		if first == "o_router":
 			_route(h, "o_router", GARAGE_NET, G_AIR)
 			var lost: Dictionary = _from_office(h)
-			_stops(lost, "NO_RETURN_ROUTE", ["Tallnet R5 at the garage knows no way back to 192.168.2.0 to 192.168.2.255", "out on the internet", O_AIR, "another router than Tallnet R5 at our office"], "no way back")
+			_stops(lost, "NO_RETURN_ROUTE", ["Tallnet R5 at the garage has no route back to 192.168.2.0 to 192.168.2.255", "out on the internet", O_AIR, "another router than Tallnet R5 at our office"], "no way back")
 			equal([lost["no_route"], lost["fail_device"]], ["router5", "router5"], "the one in the garage does not know it")
 			check(hop_keys(lost["forward"]).has("forward_route") and hop_keys(lost["forward"]).has("air_out") and hop_keys(lost["forward"]).has("air_in"), "it went by the route: " + str(hop_keys(lost["forward"])))
 			_route(h, "router5", OFFICE_NET, O_AIR)
@@ -157,7 +160,7 @@ func test_there_and_back() -> void:
 			_route(h, "router5", OFFICE_NET, O_AIR)
 			equal(_from_office(h)["no_route"], "o_router", "one way is still not told of")
 			var lost: Dictionary = _from_garage(h, "192.168.2.100")
-			_stops(lost, "NO_RETURN_ROUTE", ["Tallnet R5 at our office knows no way back to 192.168.1.0 to 192.168.1.255", G_AIR], "from the garage there is no way back")
+			_stops(lost, "NO_RETURN_ROUTE", ["Tallnet R5 at our office has no route back to 192.168.1.0 to 192.168.1.255", G_AIR], "from the garage there is no way back")
 			equal(lost["no_route"], "o_router", "the one in the office does not know it")
 			_route(h, "o_router", GARAGE_NET, G_AIR)
 		var there: Dictionary = _from_office(h)
@@ -176,7 +179,7 @@ func test_a_connection_is_told_the_same() -> void:
 	h._sim.dev("pc1").listens = [{"proto": "tcp", "port": 445}]
 	_in(h, "office")
 	var lost: Dictionary = connects(h, "o_pc", "192.168.1.10", 445)
-	_stops(lost, "NO_RETURN_ROUTE", ["The connection reached PC-1", "no way back to 192.168.2.0"], "a connection without a way back")
+	_stops(lost, "NO_RETURN_ROUTE", ["The connection reached PC-1", "no route back to 192.168.2.0"], "a connection without a way back")
 	_route(h, "router5", OFFICE_NET, O_AIR)
 	_in(h, "office")
 	equal(connects(h, "o_pc", "192.168.1.10", 445)["code"], "OK", "and with one")
@@ -186,7 +189,7 @@ func test_a_router_without_a_line_drops_the_answer() -> void:
 	var h: GameHost = _two()
 	_route(h, "o_router", GARAGE_NET, G_AIR)
 	_no_line(h, "router5")
-	_stops(_from_office(h), "NO_RETURN_ROUTE", ["no way back to 192.168.2.0", "so it dropped the answer"], "no way at all")
+	_stops(_from_office(h), "NO_RETURN_ROUTE", ["no route back to 192.168.2.0", "so it dropped the answer"], "no way at all")
 
 
 ## There is a route home, and its port has no light. It came there another way, by a second network between the two.

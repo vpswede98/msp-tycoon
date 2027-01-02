@@ -215,3 +215,43 @@ func test_one_choice_home_at_every_point() -> void:
 	var beeped: bool = h._sim.firm._book.any(func(line: Dictionary) -> bool: return str(line["text"]).begins_with("The alarm centre's own fitter"))
 	check(beeped, "whoever does nothing at all pays for it in the end")
 	equal(March.stage(h._sim.firm), "over", "and it is over")
+
+
+func _said_when_quiet(h: GameHost) -> String:
+	var isp: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/isp.json")) as Dictionary
+	return SiteLines.step(h.get_state(), isp, "quiet_garage" if str(h.get_state()["place"]["at"]) == "garage" else "quiet_office", "say")
+
+
+func _card(h: GameHost, events: Array) -> String:
+	var words: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/days.json")) as Dictionary
+	var letters: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/letters.json")) as Dictionary
+	return "\n".join(DayCard.lines(h.get_state(), {"ok": true, "days": 2, "events": events}, words, letters))
+
+
+## The letter of the alarm centre is spoken of at the office that day, until both numbers are let in.
+func test_jocke_speaks_of_the_letter() -> void:
+	var h: GameHost = begun()
+	at_our_desk(h)
+	check(_said_when_quiet(h).contains("Monday 9 March") and _said_when_quiet(h).contains("alarm centre"), _said_when_quiet(h))
+	go(h, "garage")
+	check(not _said_when_quiet(h).contains("alarm centre"), "and not again at home: " + _said_when_quiet(h))
+	at_our_desk(h)
+	roll(h, "all", march(h)["sites"], [OLD, NEW])
+	check(not _said_when_quiet(h).contains("alarm centre"), "it is done: " + _said_when_quiet(h))
+
+
+func test_zeb_has_three_weeks() -> void:
+	for first: int in [2, 0]:
+		var h: GameHost = begun("malin", first)
+		var has_letter: bool = int(state_of(h)["change_day"]) >= 0
+		var card: String = _card(h, [{"type": "march_practice", "day": h._sim.firm.day}])
+		equal(card.contains("The post has come"), has_letter, card)
+		if not has_letter:
+			at_our_desk(h)
+			check(_said_when_quiet(h).contains("Zeb"), "he is given something to do: " + _said_when_quiet(h))
+		var ends: Array = []
+		for _day: int in 30:
+			ends.append_array(h._sim.end_day(h._sim.firm.day + 1).filter(func(event: Dictionary) -> bool: return str(event["type"]).begins_with("march_last")))
+		equal(ends.size(), 1, "his last day is told once")
+		equal(str(GameDate.of(int(ends[0]["day"]))["text"]), "Friday 20 March", "on the day")
+		check(_card(h, ends).contains("Zeb") and not _card(h, ends).contains("{"), _card(h, ends))

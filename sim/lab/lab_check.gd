@@ -10,6 +10,8 @@ extends RefCounted
 
 const WORDS := "res://data/lab_says.json"
 const ORDER: PackedStringArray = ["first", "then", "why"]
+const AGAIN := "again"  # instead of beginning with where to look once more, for what may be just as somebody wants it
+const FIRST := 1000  # what was tried last is told of before the rest, and what has been told to the end and may be meant after it
 const MOST := 5  # said at once
 const TRIED := 12  # networks that say() tries against each other
 
@@ -207,14 +209,43 @@ static func say(sim: LabSim) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var asked: Dictionary = {}
 	for found: Dictionary in findings(sim).slice(0, MOST):
-		var told: int = int(sim.asked.get(found["key"], -1)) + 1
-		if told >= ORDER.size():
-			told = 1  # from where to look, once more
+		var told: int = _next_of(sim, words, found)
 		asked[found["key"]] = told
-		var line: Dictionary = words[found["what"]][ORDER[told]]
-		out.append({"who": line["who"], "text": DeviceNames.fill(str(line["text"]), found["values"] as Dictionary), "about": found["about"], "weight": found["weight"]})
+		out.append(_line_of(words, found, told))
 	sim.asked = asked
 	return out
+
+
+## What the two of them put down when they are asked: the most important, and beside it something from the other one when that matters as well. What
+## they keep to themselves begins from the start when its turn comes.
+static func answer(sim: LabSim) -> Array[Dictionary]:
+	var words: Dictionary = OutWork.read_file(WORDS)
+	var out: Array[Dictionary] = []
+	var asked: Dictionary = {}
+	for found: Dictionary in findings(sim).slice(0, MOST):
+		var told: int = _next_of(sim, words, found)
+		var line: Dictionary = _line_of(words, found, told)
+		if out.is_empty() or (out.size() == 1 and line["who"] != out[0]["who"] and int(found["weight"]) >= 30):
+			out.append(line)
+			asked[found["key"]] = told
+		elif sim.asked.has(found["key"]):
+			asked[found["key"]] = sim.asked[found["key"]]
+	sim.asked = asked
+	return out
+
+
+## Which of its lines comes next: how far it has been told of, and one more.
+static func _next_of(sim: LabSim, words: Dictionary, found: Dictionary) -> int:
+	var told: int = int(sim.asked.get(found["key"], -1)) + 1
+	if (words[found["what"]] as Dictionary).has(AGAIN):
+		return told if told <= ORDER.size() else ORDER.size() - 1
+	return told if told < ORDER.size() else 1  # from where to look, once more
+
+
+static func _line_of(words: Dictionary, found: Dictionary, told: int) -> Dictionary:
+	var line: Dictionary = words[found["what"]][ORDER[told] if told < ORDER.size() else AGAIN]
+	return {"who": line["who"], "text": DeviceNames.fill(str(line["text"]), found["values"] as Dictionary).strip_edges(), "about": found["about"], "weight": found["weight"],
+			"key": found["key"], "values": found["values"]}
 
 
 ## The first thing said of one of the findings, for when nobody has asked. Asking afterwards leads on from it.
@@ -224,8 +255,9 @@ static func first_line(sim: LabSim, found: Dictionary) -> Dictionary:
 	return {"who": line["who"], "text": DeviceNames.fill(str(line["text"]), found["values"] as Dictionary), "about": found["about"], "weight": found["weight"]}
 
 
-## Everything there is to say, the most important first: [{"key", "what": which words, "values", "about", "weight"}].
-static func findings(sim: LabSim) -> Array[Dictionary]:
+## Everything there is to say, the most important first: [{"key", "what": which words, "values", "about", "weight"}]. What was sent last, by hand, and
+## still doesn't get there, is before all else, when `with_tried`.
+static func findings(sim: LabSim, with_tried: bool = true) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var all: PackedStringArray = hosts(sim)
 	if sim.ids().is_empty():
@@ -245,6 +277,8 @@ static func findings(sim: LabSim) -> Array[Dictionary]:
 		if _look_at_host(sim, out, sim.dev(id)):
 			well.append(id)
 	_try(sim, out, well)
+	var tried_key: String = _look_at_tried(sim, out) if with_tried else ""
+	_look_well(sim, out)
 	var is_quiet: bool = out.all(func(found: Dictionary) -> bool: return int(found["weight"]) <= 30 and found["what"] != "ALL_WELL")
 	if all.is_empty() and is_quiet:
 		_add(sim, out, "NO_COMPUTER", [])
@@ -252,16 +286,22 @@ static func findings(sim: LabSim) -> Array[Dictionary]:
 		_add(sim, out, "ALONE", [well[0]], {"device": sim.device_name(well[0])})
 	Wires.remember(sim, kept)
 	sim.hold_rings(false)
-	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["weight"] > b["weight"] if a["weight"] != b["weight"] else str(a["key"]) < str(b["key"]))
+	var words: Dictionary = OutWork.read_file(WORDS)
+	var rank: Dictionary = {}
+	for found: Dictionary in out:
+		var is_over: bool = (words[found["what"]] as Dictionary).has(AGAIN) and int(sim.asked.get(found["key"], -1)) >= ORDER.size() - 1
+		rank[found["key"]] = int(found["weight"]) + (-FIRST if is_over else FIRST if found["key"] == tried_key else 0)
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return rank[a["key"]] > rank[b["key"]] if rank[a["key"]] != rank[b["key"]] else str(a["key"]) < str(b["key"]))
 	return out
 
 
 ## One thing of each kind about the same devices.
-static func _add(sim: LabSim, out: Array[Dictionary], what: String, about: Array, values: Dictionary = {}) -> void:
+static func _add(sim: LabSim, out: Array[Dictionary], what: String, about: Array, values: Dictionary = {}) -> String:
 	var key: String = what + " " + " ".join(about)
 	if out.any(func(found: Dictionary) -> bool: return found["key"] == key):
-		return
+		return key
 	out.append({"key": key, "what": what, "values": values, "about": about.filter(func(id: String) -> bool: return sim.has_device(id)), "weight": int(OutWork.read_file(WORDS)[what]["weight"])})
+	return key
 
 
 ## A device with nothing in any port, a routed port with a cable and no address, and an address in a VLAN that nothing leads to, when somebody has an
@@ -529,8 +569,101 @@ static func _try(sim: LabSim, out: Array[Dictionary], well: Array[String]) -> vo
 		if islands[_box(sim, id)] != islands[_box(sim, ones[0])]:
 			_add(sim, out, "NO_CABLE", [ones[0], id], {"device": sim.device_name(ones[0]), "other": sim.device_name(id)})
 			break
-	if tried > 0 and failed == 0 and out.all(func(found: Dictionary) -> bool: return int(found["weight"]) <= 30):
+	_try_names(sim, out, ones)
+	if tried > 0 and failed == 0:
 		_add(sim, out, "ALL_WELL" if ones.size() <= TRIED else "SOME_WELL", [], {"count": TRIED})
+
+
+## That all is well is only said when nothing else is wrong.
+static func _look_well(_sim: LabSim, out: Array[Dictionary]) -> void:
+	if out.any(func(found: Dictionary) -> bool: return int(found["weight"]) > 30):
+		for at: int in range(out.size() - 1, -1, -1):
+			if out[at]["what"] in ["ALL_WELL", "SOME_WELL"]:
+				out.remove_at(at)
+
+
+## A server here knows a name, and one from each network tries to look it up.
+static func _try_names(sim: LabSim, out: Array[Dictionary], ones: Array[String]) -> void:
+	var called: String = ""
+	for id: String in sim.serves:
+		if called == "" and sim._dev(id) != null and not (sim.serves[id]["names"] as Dictionary).is_empty():
+			called = (sim.serves[id]["names"] as Dictionary).keys()[0]
+	if called == "":
+		return
+	for id: String in ones.slice(0, TRIED):
+		if sim.device_kind(id) != "pc":
+			continue
+		var result: Dictionary = sim.lookup(id, called)
+		if str(result["code"]) != "OK" and not str(result.get("cause", "")) in MEANT:
+			_tell_name(sim, out, result)
+
+
+## What was sent last, when it still doesn't get there. Returns the key of what there is to say of it, or "".
+static func _look_at_tried(sim: LabSim, out: Array[Dictionary]) -> String:
+	if sim.tried.is_empty():
+		return ""
+	var result: Dictionary = sim.again(sim.tried)
+	if result.is_empty() or str(result["code"]) == "OK":
+		return ""
+	if LabNames.CODES.has(str(result["code"])):
+		return _tell_name(sim, out, result)
+	var target: int = Ip.parse(str(result["target"]))
+	var to: String = ""
+	for id: String in hosts(sim):
+		if address_of(sim, id) == target:
+			to = id
+	if to != "" and to != result["from"] and not str(result["code"]) in MEANT and str(sim.ping(to, address_of(sim, result["from"]))["code"]) == "OK":
+		return _one_way(sim, out, result, result["from"], to)
+	var before: int = out.size()
+	var key: String = _tell(sim, out, result, result["from"], sim.device_name(to) if to != "" else str(result["target"]), to, target)
+	if not key.begins_with("OTHER") and key != "":
+		return key
+	# What is wrong there by itself says more than that it stops there. A port that nobody listens on is about nothing else.
+	var got_there: bool = where(result) == to and str(result["code"]) != "NO_RETURN_ROUTE"
+	var fault: String = _fault_at(out, where(result)) if not got_there else ""
+	if fault == "":
+		return key
+	if out.size() > before:
+		out.pop_back()
+	return fault
+
+
+## The worst thing that is known to be wrong with this device by itself, or "".
+static func _fault_at(out: Array[Dictionary], at: String) -> String:
+	var worst: Dictionary = {}
+	for found: Dictionary in out:
+		if found["what"] != "OTHER" and int(found["weight"]) > 55 and (found["about"] as Array).has(at) and int(found["weight"]) > int(worst.get("weight", 0)):
+			worst = found
+	return str(worst.get("key", ""))
+
+
+## Which words of data/lab_says.json go with what LabNames has found.
+const NAMES: Dictionary = {"router": "NAME_ROUTER", "router_lent": "NAME_ROUTER", "none": "NAME_NONE", "none_lent": "NAME_NONE", "no_program": "NAME_NO_PROGRAM", "no_name_server": "NAME_NO_PROGRAM",
+	"unknown": "NAME_UNKNOWN", "unknown_outside": "NAME_UNKNOWN"}
+## What somebody can have set up just so.
+const MEANT: PackedStringArray = ["BLOCKED_BETWEEN_NETWORKS", LabAcl.CODE]
+
+
+## A name that could not be looked up. Returns the key of what there is to say of it.
+static func _tell_name(sim: LabSim, out: Array[Dictionary], result: Dictionary) -> String:
+	var from: String = result["from"]
+	var found: Dictionary = result.get("look_up", {})
+	var kind: String = found.get("kind", "")
+	var values: Dictionary = {"from": sim.device_name(from), "name": result["name"], "dns": "", "know": ""}.merged(found.get("values", {}) as Dictionary, true)
+	values.merge({"plain": result["plain"], "check": result["check"]}, true)
+	var at: String = where(result)
+	if kind in ["again", "again_none"]:
+		# It is told of each that lends once, and this is the one it is about.
+		for i: int in range(out.size() - 1, -1, -1):
+			if out[i]["what"] == "LEASE_CHANGED" and out[i]["values"]["other"] == values["by"]:
+				out.remove_at(i)
+		return _add(sim, out, "LEASE_CHANGED", [from], {"device": sim.device_name(from), "other": values["by"], "address": Ip.to_text(address_of(sim, from))})
+	if NAMES.has(kind):
+		return _add(sim, out, NAMES[kind], [at, from] if at != from else [from], values)
+	if str(result.get("cause", "")) in MEANT:
+		return _add(sim, out, "NAME_APART", [at, from], values)
+	var fault: String = _fault_at(out, at)
+	return fault if fault != "" else _add(sim, out, "NAME_OTHER", [at, from], values)
 
 
 ## The thing on the sheet that this is, or that it is a machine on.
@@ -558,12 +691,13 @@ static func _islands(sim: LabSim) -> Dictionary:
 
 
 ## The first one gets no answer from the other, and the other way round it works. That is what address translation and rules are for.
-static func _one_way(sim: LabSim, out: Array[Dictionary], result: Dictionary, from: String, to: String) -> void:
+static func _one_way(sim: LabSim, out: Array[Dictionary], result: Dictionary, from: String, to: String) -> String:
 	var at: String = where(result)
-	_add(sim, out, "ONE_WAY", [at, from, to].filter(func(id: String) -> bool: return sim.has_device(id)), {"from": sim.device_name(from), "to": sim.device_name(to), "at": sim.device_name(at)})
+	return _add(sim, out, "ONE_WAY", [at, from, to].filter(func(id: String) -> bool: return sim.has_device(id)), {"from": sim.device_name(from), "to": sim.device_name(to), "at": sim.device_name(at)})
 
 
-static func _tell(sim: LabSim, out: Array[Dictionary], result: Dictionary, from: String, to_name: String, to: String, target: int) -> void:
+## Returns the key of what there is to say of it, or "" when something else says it already.
+static func _tell(sim: LabSim, out: Array[Dictionary], result: Dictionary, from: String, to_name: String, to: String, target: int) -> String:
 	var at: String = where(result)
 	var hops: Array = (result["forward"] as Array) + (result.get("back", []) as Array)
 	var last: String = str((hops[-1] as Dictionary)["key"]) if not hops.is_empty() else ""
@@ -580,7 +714,7 @@ static func _tell(sim: LabSim, out: Array[Dictionary], result: Dictionary, from:
 			what = "PORT_SHUT"
 			var bundles: Dictionary = sim.dev(at).bundles
 			if bundles.keys().any(func(port_name: String) -> bool: return LabBundle.differs(sim.dev(at), port_name)):
-				return  # the group has been told of
+				return ""  # the group has been told of
 		"BLOCKED_BETWEEN_NETWORKS":
 			what = "APART"
 		"NO_GATEWAY":
@@ -599,7 +733,7 @@ static func _tell(sim: LabSim, out: Array[Dictionary], result: Dictionary, from:
 				what = "NOBODY"
 				values["asked"] = Ip.to_text(target)
 	if what in ["LOOP", "NOT_KNOWN"] or str(result["code"]) in [LabRings.LOOP, LabRings.NOT_KNOWN]:
-		return  # the ring has been told of
+		return ""  # the ring has been told of
 	if last == LabAcl.CODE:
 		var stop: Dictionary = hops[-1]["barred"]
 		what = "LIST_BACK" if str(result["code"]) == "NO_RETURN_ROUTE" else "LIST" if str(stop["line"]) != "" else "LIST_END"
@@ -609,12 +743,13 @@ static func _tell(sim: LabSim, out: Array[Dictionary], result: Dictionary, from:
 	if what in ["OTHER", "TWO_NETWORKS", "APART", "LIST", "LIST_END", "LIST_BACK"]:
 		key += " %s %s" % [from, to]
 	if out.any(func(found: Dictionary) -> bool: return found["key"] == key):
-		return
+		return key
 	var about: Array = []
 	for id: String in [at, from, to]:
 		if sim.has_device(id) and not about.has(id):
 			about.append(id)
 	out.append({"key": key, "what": what, "values": values, "about": about, "weight": int(OutWork.read_file(WORDS)[what]["weight"])})
+	return key
 
 
 ## True when the two are on the same piece of network.

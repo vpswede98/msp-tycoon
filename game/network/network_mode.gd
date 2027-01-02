@@ -73,6 +73,7 @@ var _stops: Array = []                  ## where the message comes: {"name", "wh
 var _going: Tween
 var _in_hand: ShelfSlip.Picture         ## what is being drawn over from the list
 var _plays: bool = false
+var _view_before: Dictionary = {}       ## how the sheet lay before it was moved clear of the paper Try it: {"zoom", "middle", "moved_to"}
 
 
 ## Go to network mode. The scene that is left is opened again afterwards.
@@ -122,6 +123,7 @@ func _ready() -> void:
 	ospf = OspfSlip.new(_words)
 	add_child(ospf)
 	lists = AclSlip.new(_words)
+	lists.label_of = label_of
 	add_child(lists)
 	tree = TreeSlip.new(_words)
 	add_child(tree)
@@ -172,7 +174,8 @@ func _wire() -> void:
 	helpers.shut.connect(_forget_notes)
 	tries.shut.connect(func() -> void:
 		_forget_try()
-		_lay())
+		_lay()
+		_put_view_back())
 	tries.note_wanted.connect(show_limits)
 	serve.shut.connect(func() -> void: canvas.grab_focus())
 	serve.keep_wanted.connect(func(id: String, services: Array, names: Dictionary) -> void: _keep_serve(LabServeCommand.new(id, services, names)))
@@ -231,6 +234,10 @@ func _wire() -> void:
 			_say(text))
 	windows.sounded.connect(func(sound: String, db: float) -> void: _sounds.play(sound, db))
 	windows.emptied.connect(func() -> void: canvas.grab_focus())
+	windows.more_wanted.connect(func(id: String, what: String) -> void:
+		windows.close()
+		gear.position = canvas.to_screen(canvas.place_of(id)) + Vector2(80, -60)  # beside the server, as when it is asked for there
+		_on_asked("d:" + id, what))
 	windows.why_wanted.connect(func(result: Dictionary) -> void:
 		windows.close()
 		_set_up_try(str(result["from"]), str(result["name"]) if str(result.get("name", "")) != "" else str(result["target"]))
@@ -253,6 +260,7 @@ func _build_top() -> void:
 	_name.name = "SheetName"
 	_name.max_length = 34
 	_name.custom_minimum_size.x = 300.0
+	_name.expand_to_text_length = true  # the whole name is seen
 	_name.tooltip_text = "What this sheet is called"
 	_name.add_theme_font_override("font", Slip.Paper.hand_font())
 	_name.add_theme_font_size_override("font_size", 24)
@@ -439,6 +447,10 @@ func _process(delta: float) -> void:
 			table.show_going(_check.done())
 	if _is_meeting:
 		_met_for += delta
+		# A whole sheet has been opened under them. Once they have been read they lie in the way.
+		if _met_for >= MEETING and (_state["lab"]["places"] as Dictionary).size() > 2:
+			_is_meeting = false
+			helpers.put_away()
 	if _mend > 0.0:
 		_mend -= delta
 		if _mend <= 0.0:
@@ -945,8 +957,18 @@ func _ping_click(id: String) -> void:
 	canvas.loose_from = ""
 	canvas.again()
 	_say("")
-	_set_up_try(from, target)
+	_set_up_try(from, tries.typed() if _is_called(tries.typed(), id) else target)
 	tries.send()
+
+
+## Whether some name server on the sheet says that this name is that device. Then it can stay as it was typed.
+func _is_called(text: String, id: String) -> bool:
+	var sim: LabSim = host.sheet()
+	for server: String in sim.serves:
+		var address: int = int((sim.serves[server]["names"] as Dictionary).get(text.to_lower(), -1))
+		if address >= 0 and (device(id)["ports"] as Dictionary).values().any(func(port: Dictionary) -> bool: return Ip.parse(str(port["ip"])) == address):
+			return true
+	return false
 
 
 ## The address one would write to reach this device: the one on the asker's own network when it has one there, and else the first it has.
@@ -973,13 +995,27 @@ func address_to(from: String, id: String) -> String:
 
 func _set_up_try(from: String, target: String) -> void:
 	_forget_try()
+	if _is_meeting and (_state["lab"]["places"] as Dictionary).size() > 2:
+		_is_meeting = false
+		helpers.put_away()
 	gear.visible = false
 	tries.set_up(from, host.sheet().device_name(from), target)
 	_lay()
 	# Nothing the message may pass lies under the paper with the answer.
 	var free := Rect2(canvas.to_mm(_free_room().position), _free_room().size / canvas.zoom)
 	if canvas.all_keys().any(func(key: String) -> bool: return key.begins_with("d:") and not free.encloses(canvas.area_of(key))):
+		var was: Dictionary = {"zoom": canvas.zoom, "middle": canvas.to_mm(canvas.size * 0.5)}
 		canvas.see_all(_free_room())
+		_view_before = was.merged({"moved_to": [canvas.zoom, canvas.to_screen(Vector2.ZERO)]})
+
+
+## The paper Try it is gone. The sheet lies as it did before, unless somebody has moved it since.
+func _put_view_back() -> void:
+	if not _view_before.is_empty() and _view_before["moved_to"] == [canvas.zoom, canvas.to_screen(Vector2.ZERO)]:
+		canvas.zoom = _view_before["zoom"]
+		canvas.look_at(_view_before["middle"])
+		canvas.redraw()
+	_view_before = {}
 
 
 func _on_send(from: String, target: String, what: Dictionary) -> void:
@@ -1010,6 +1046,10 @@ func _show_result(result: Dictionary) -> void:
 ## Where the message comes, in order. What is not on the sheet, such as a computer out on the internet, is shown where the line goes out.
 func stops_of(result: Dictionary) -> Array:
 	var out: Array = []
+	var looked_up: String = LabNames.looked_up(host.sheet(), result)
+	if looked_up != "":
+		var asker: String = thing_of(str(result["from"]))
+		out.append({"name": host.sheet().device_name(result["from"]), "what": looked_up, "ok": true, "back": false, "cable": -1, "from": "", "on": asker if canvas.has("d:" + asker) else ""})
 	for way: String in ["forward", "back"]:
 		var before: String = ""
 		for hop: Dictionary in result[way]:
@@ -1144,18 +1184,11 @@ func look_at_pair(from: String, to: String) -> void:
 
 ## "What do you think?" Asked again, they go on to where to look, and then to why.
 func ask_helpers() -> void:
-	var found: Array[Dictionary] = LabCheck.findings(host.sheet())
-	var said: Array[Dictionary] = LabCheck.say(host.sheet())
-	var lines: Array = []
+	var said: Array[Dictionary] = LabCheck.answer(host.sheet())
 	_noted = {}
-	for i: int in said.size():
-		if i > 0 and (str(said[i]["who"]) == str(said[0]["who"]) or int(said[i]["weight"]) < 30):
-			continue
-		lines.append(said[i])
-		_noted[str(said[i]["who"])] = found[i]
-		if lines.size() == 2:
-			break
-	_put_down(lines)
+	for line: Dictionary in said:
+		_noted[str(line["who"])] = line
+	_put_down(said)
 
 
 ## The very first time, each of them says in one line who he is and what he can be asked.
@@ -1220,23 +1253,13 @@ func _take_back_mended() -> void:
 
 ## Whether the same question would end in another way than the one that is shown.
 func _is_other_now() -> bool:
-	var sim: LabSim = host.sheet()
-	var from: String = _shown["from"]
-	var to: String = str(_shown.get("name", "")) if str(_shown.get("name", "")) != "" else str(_shown["target"])
-	if not sim.has_device(from):
-		return true
-	var address: int = Ip.parse(to)
-	var now: Dictionary
-	if _shown.has("proto"):
-		now = sim.connect_port(from, address, int(_shown["port"]), _shown["proto"]) if address >= 0 else sim.connect_name(from, to, int(_shown["port"]), _shown["proto"])
-	else:
-		now = sim.lookup(from, to) if _shown.has("lookup") else sim.ping(from, address) if address >= 0 else sim.ping_name(from, to)
-	return now["code"] != _shown["code"] or now["plain"] != _shown["plain"] or LabCheck.where(now) != LabCheck.where(_shown)
+	var now: Dictionary = host.sheet().again(_shown)
+	return now.is_empty() or now["code"] != _shown["code"] or now["plain"] != _shown["plain"] or LabCheck.where(now) != LabCheck.where(_shown)
 
 
 ## When nothing has changed for a moment: something that worked and does not any more is said, once.
 func _look_around() -> void:
-	var found: Array[Dictionary] = LabCheck.findings(host.sheet())
+	var found: Array[Dictionary] = LabCheck.findings(host.sheet(), false)
 	var now: Dictionary = {}
 	for one: Dictionary in found:
 		now[str(one["key"])] = true
