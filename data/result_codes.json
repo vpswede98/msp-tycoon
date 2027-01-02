@@ -302,6 +302,8 @@
 			"plain": "{from} asked {dns} for the address of {name} and no answer came: ping {dns} by its number first, then compare the DNS server on {from} with the ISP's letter.",
 			"text": "{from} asked {dns} what address {name} stands for, and no answer came back. {reason}",
 			"check": "Ping {dns} by its number. If that fails, fix that first. If it answers, compare the DNS server on {from} with the ISP's letter.",
+			"plain_router": "{router} asked its own name server, {upstream}, for the address of {name} and got no answer: look in the trace for the place where it stopped.",
+			"check_router": "Mend the place where the trace stopped, and {router} can answer again. If nothing is broken there, type the name server from the ISP's letter into DNS server on {from}.",
 			"hop": ""
 		},
 		"NAME_NOT_FOUND": {
@@ -514,6 +516,7 @@
 		"NOT_YOUR_ADDRESS": "{isp} has not given {dest} to this connection, so it sent nothing for it down the fibre. The address on the router's internet side has to be the one the ISP gave you.",
 		"NOT_A_NAME_SERVER": "{device} has the address {dns}, but it does not answer questions about names.",
 		"NOT_A_NAME_SERVER_router": "{device} told everybody to ask it about names, but it knows of no name server on the internet to ask itself.",
+		"NAME_SERVERS_IN_A_CIRCLE": "Whatever {device} asks about names only leads back to itself, so nobody gives an answer.",
 		"STOPPED_AT": "It stopped at {device}. {hop}",
 		"WRONG_SENDER": "It came back from {reply_from} instead of {target}, so {from} did not know it was the answer and threw it away. The answer has to go out through the same router the connection came in by."
 	},
@@ -546,6 +549,8 @@
 		"arrive_question": "Got the question.",
 		"arrive_answer": "Got the answer.",
 		"name_known": "Got the question. Answered that {name} is {resolved}.",
+		"router_asks": "Does not know {name} itself, so it asks its own name server, {upstream}.",
+		"name_servers_in_a_circle": "Got the question. Asking its own name server only leads back here, so nobody gives an answer.",
 		"not_a_name_server": "Has the address {dns}, but it does not answer questions about names.",
 		"not_a_name_server_router": "Got the question. It should ask a name server on the internet, but it knows of none, so it has no answer to give.",
 		"wall": "Went through the wall, socket {socket}.",

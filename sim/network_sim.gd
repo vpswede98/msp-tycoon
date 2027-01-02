@@ -1932,7 +1932,7 @@ func ping_name(from_device: String, host_name: String) -> Dictionary:
 	var values: Dictionary = _start_values(from_device, host_name)
 	var asked: Dictionary = _ask(result, values, from_device, host_name)
 	if str(asked["code"]) != "OK":
-		return _finish(result, str(asked["code"]), str(asked["fail_device"]), str(asked["fail_port"]), values, "", true)
+		return _finish(result, str(asked["code"]), str(asked["fail_device"]), str(asked["fail_port"]), values, str(asked["variant"]), true)
 	var address: int = int(asked["address"])
 	result["resolved"] = Ip.to_text(address)
 	result["target"] = Ip.to_text(address)
@@ -1957,7 +1957,7 @@ func connect_name(from_device: String, host_name: String, port: int, proto: Stri
 	var values: Dictionary = _start_values(from_device, host_name)
 	var asked: Dictionary = _ask(result, values, from_device, host_name)
 	if str(asked["code"]) != "OK":
-		return _finish(result, str(asked["code"]), str(asked["fail_device"]), str(asked["fail_port"]), values, "", false)
+		return _finish(result, str(asked["code"]), str(asked["fail_device"]), str(asked["fail_port"]), values, str(asked["variant"]), false)
 	var address: int = int(asked["address"])
 	result["resolved"] = Ip.to_text(address)
 	result["target"] = Ip.to_text(address)
@@ -2041,7 +2041,7 @@ func lookup(from_device: String, host_name: String) -> Dictionary:
 	var values: Dictionary = _start_values(from_device, host_name)
 	var asked: Dictionary = _ask(result, values, from_device, host_name)
 	if str(asked["code"]) != "OK":
-		return _finish(result, str(asked["code"]), str(asked["fail_device"]), str(asked["fail_port"]), values, "", false)
+		return _finish(result, str(asked["code"]), str(asked["fail_device"]), str(asked["fail_port"]), values, str(asked["variant"]), false)
 	result["resolved"] = Ip.to_text(int(asked["address"]))
 	result["code"] = "OK"
 	for key: String in ["title", "text", "check", "plain"]:
@@ -2060,10 +2060,10 @@ func _ping_into(result: Dictionary, from_device: String, target: int) -> Diction
 
 
 ## The question a PC sends before it can ping a name. Fills the result with the trace of
-## the question. Returns {"code", "fail_device", "fail_port", "address"}.
+## the question. Returns {"code", "fail_device", "fail_port", "address", "variant"}.
 func _ask(result: Dictionary, values: Dictionary, from_device: String, host_name: String) -> Dictionary:
 	var source: SimDevice = _devices[from_device] as SimDevice
-	var out: Dictionary = {"code": "OK", "fail_device": "", "fail_port": "", "address": -1}
+	var out: Dictionary = {"code": "OK", "fail_device": "", "fail_port": "", "address": -1, "variant": ""}
 	values["name"] = host_name
 	if source.dns < 0:
 		result["forward"] = [TraceWords._hop(source, "", "", TraceWords._code_text(self, "NO_DNS_SERVER", "hop", values), false, "NO_DNS_SERVER")]
@@ -2071,10 +2071,18 @@ func _ask(result: Dictionary, values: Dictionary, from_device: String, host_name
 		out["fail_device"] = from_device
 		return out
 	values["dns"] = Ip.to_text(source.dns)
-	var question: Dictionary = values.duplicate()
-	question["target"] = Ip.to_text(source.dns)
-	question["dest"] = Ip.to_text(source.dns)
-	var sent: Dictionary = _exchange(result, question, from_device, source.dns, "question", "answer")
+	var asked: Array[String] = []
+	return _ask_at(result, values, from_device, source.dns, asked)
+
+
+## One question to the name server at this address, from a PC or from a router that passes one on. `asked` is the
+## routers that have passed it on already. Returns the same as _ask(), with the variant "router" once one of them has.
+func _ask_at(result: Dictionary, values: Dictionary, asker: String, address: int, asked: Array[String]) -> Dictionary:
+	var out: Dictionary = {"code": "OK", "fail_device": "", "fail_port": "", "address": -1, "variant": "" if asked.is_empty() else "router"}
+	var question: Dictionary = _start_values(asker, Ip.to_text(address))
+	question["name"] = values["name"]
+	question["dns"] = Ip.to_text(address)
+	var sent: Dictionary = _exchange(result, question, asker, address, "question", "answer")
 	if str(sent["code"]) != "OK":
 		values["reason"] = TraceWords._stopped_reason(self, result, question, str(sent["code"]), str(sent["variant"]))
 		result["cause"] = str(sent["code"])
@@ -2083,20 +2091,26 @@ func _ask(result: Dictionary, values: Dictionary, from_device: String, host_name
 		out["fail_port"] = sent["fail_port"]
 		return out
 	var server: SimDevice = _dev(str(sent["answerer"]))
-	var asked_router: String = "_router" if server.kind == "nat_router" and server.site != GARAGE else ""
+	var upstream: int = name_server_of(server) if server.kind == "nat_router" else -1
+	var in_a_circle: bool = upstream >= 0 and (asked.has(server.id) or Walk._owns(self, server, upstream))
+	if upstream >= 0 and not in_a_circle:
+		return _pass_question_on(result, values, server, upstream, asked)
+	var cause: String = "NAME_SERVERS_IN_A_CIRCLE" if in_a_circle else "NOT_A_NAME_SERVER"
+	var asked_router: String = "_router" if server.kind == "nat_router" and server.site != GARAGE and not in_a_circle else ""
 	var forward: Array = result["forward"] as Array
 	var arrival: Dictionary = forward[forward.size() - 1] as Dictionary
 	if not is_name_server(server):
 		values["device"] = server.name
-		values["reason"] = DeviceNames.fill(str(_return_reasons.get("NOT_A_NAME_SERVER" + asked_router, "")), values)
-		TraceWords._rewrite(arrival, "not_a_name_server", DeviceNames.fill(str(_hop_texts.get("not_a_name_server" + asked_router, "")), values), false)
+		question["device"] = server.name
+		values["reason"] = DeviceNames.fill(str(_return_reasons.get(cause + asked_router, "")), question)
+		TraceWords._rewrite(arrival, cause.to_lower(), DeviceNames.fill(str(_hop_texts.get(cause.to_lower() + asked_router, "")), question), false)
 		result["back"] = []
 		result["cables_back"] = []
-		result["cause"] = "NOT_A_NAME_SERVER"
+		result["cause"] = cause
 		out["code"] = "DNS_NO_ANSWER"
 		out["fail_device"] = server.id
 		return out
-	var known: int = address_at(server, host_name.to_lower())
+	var known: int = address_at(server, str(values["name"]).to_lower())
 	if known < 0:
 		TraceWords._rewrite(arrival, "NAME_NOT_FOUND", TraceWords._code_text(self, "NAME_NOT_FOUND", "hop", values), false)
 		out["code"] = "NAME_NOT_FOUND"
@@ -2105,6 +2119,27 @@ func _ask(result: Dictionary, values: Dictionary, from_device: String, host_name
 	out["address"] = known
 	values["resolved"] = Ip.to_text(known)
 	TraceWords._rewrite(arrival, "name_known", DeviceNames.fill(str(_hop_texts.get("name_known", "")), values), true)
+	return out
+
+
+## A router that got a question asks its own name server. Its question goes into the trace after the one it got, and
+## the answer to that one only follows when it has got an answer itself.
+func _pass_question_on(result: Dictionary, values: Dictionary, router: SimDevice, upstream: int, asked: Array[String]) -> Dictionary:
+	values["router"] = router.name
+	values["upstream"] = Ip.to_text(upstream)
+	asked.append(router.id)
+	var before: Dictionary = result.duplicate()
+	(before["forward"] as Array).append(TraceWords._hop(router, "", "", DeviceNames.fill(str(_hop_texts.get("router_asks", "")), values), true, "router_asks"))
+	for key: String in ["forward", "back", "cables_forward", "cables_back"]:
+		result[key] = []
+	result["internet"] = false
+	var out: Dictionary = _ask_at(result, values, router.id, upstream, asked)
+	for key: String in ["forward", "cables_forward"]:
+		result[key] = (before[key] as Array) + (result[key] as Array)
+	if str(out["code"]) != "DNS_NO_ANSWER":
+		for key: String in ["back", "cables_back"]:
+			result[key] = (result[key] as Array) + (before[key] as Array)
+	result["internet"] = bool(result["internet"]) or bool(before["internet"])
 	return out
 
 
