@@ -38,7 +38,7 @@
 	"BAD_ADDRESS_RESERVED": "{value} cannot be given to a device. Pick an address like 192.168.1.10.",
 	"BAD_ADDRESS_NETWORK": "{value} is the address of the network itself with this mask. Pick one from {first} to {last}.",
 	"BAD_ADDRESS_BROADCAST": "{value} is the last address of this network, called the broadcast address, and it means everybody on it. Pick one from {first} to {last}.",
-	"BAD_COUNT": "Type it like ping -c 50 192.168.1.20, with a number from 1 to {most} after -c.",
+	"BAD_COUNT": "Type it like ping -n 50 192.168.1.20, with a number from 1 to {most} after -n or -c.",
 	"BAD_ADDRESS_TARGET": "'{value}' is not an IP address or a name. Type it like this: ping 192.168.1.20",
 	"BAD_MASK_EMPTY": "Type a subnet mask, for example 255.255.255.0.",
 	"BAD_MASK_FORMAT": "{value} is not a subnet mask. Most networks use 255.255.255.0.",

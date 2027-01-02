@@ -1393,7 +1393,7 @@ func _on_command(text: String) -> void:
 			_print_line("")
 			if _features["dns"]:
 				_print_line("   ping <address>   ask another device to answer")
-				_print_line("   ping -c 50 <ip>  ask 50 times, and count")
+				_print_line("   ping -n 50 <ip>  ask 50 times, and count")
 				_print_line("   ping <name>      look the name up, then ask")
 				_print_line("   nslookup <name>  ask which address a name has")
 				_print_line("   ipconfig         show this PC's settings")
@@ -1402,7 +1402,7 @@ func _on_command(text: String) -> void:
 				_print_line("   help             show this list")
 			else:
 				_print_line("   ping <address>   ask another device to answer")
-				_print_line("   ping -c 50 <ip>  ask 50 times, and count")
+				_print_line("   ping -n 50 <ip>  ask 50 times, and count")
 				_print_line("   ipconfig         show this PC's address")
 				_print_line("   ipconfig /renew  ask for an address again")
 				_print_line("   cls              clear this window")
@@ -1430,14 +1430,14 @@ func _print_settings() -> void:
 
 
 ## What was asked for: {"target", "count"}, where count is -1 when nothing was said about it, or {} when it cannot be read.
-## The count may stand before the address or after it, and close to its letter, as on Linux.
+## The count comes after -n or /n, as on Windows, or after -c, as on Linux. It may stand before the address or after it, and close to its letter.
 static func read_ping(words: PackedStringArray) -> Dictionary:
 	var target: String = ""
 	var count: int = -1
 	var at: int = 1
 	while at < words.size():
 		var word: String = words[at]
-		if word.begins_with("-c"):
+		if word.left(2) in ["-n", "/n", "-c"]:
 			var number: String = word.substr(2)
 			if number == "" and at + 1 < words.size():
 				at += 1

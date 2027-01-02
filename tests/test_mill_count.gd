@@ -187,9 +187,38 @@ func test_no_clock_on_the_card() -> void:
 
 func test_how_it_is_typed() -> void:
 	for typed: Array in [["ping 1.2.3.4", "1.2.3.4", -1], ["ping -c 50 1.2.3.4", "1.2.3.4", 50], ["ping -c50 1.2.3.4", "1.2.3.4", 50], ["ping 1.2.3.4 -c 7", "1.2.3.4", 7],
-			["ping -c 0 1.2.3.4", "1.2.3.4", 0], ["ping -c 5 name.example", "name.example", 5]]:
+			["ping -c 0 1.2.3.4", "1.2.3.4", 0], ["ping -c 5 name.example", "name.example", 5],
+			["ping -n 4 1.2.3.4", "1.2.3.4", 4], ["ping -n50 1.2.3.4", "1.2.3.4", 50], ["ping 1.2.3.4 -n 7", "1.2.3.4", 7], ["ping 1.2.3.4 -n7", "1.2.3.4", 7], ["ping -n 0 1.2.3.4", "1.2.3.4", 0],
+			["ping /n 4 1.2.3.4", "1.2.3.4", 4], ["ping /n50 1.2.3.4", "1.2.3.4", 50], ["ping 1.2.3.4 /n 7", "1.2.3.4", 7], ["ping 1.2.3.4 /n7", "1.2.3.4", 7], ["ping /n 0 1.2.3.4", "1.2.3.4", 0]]:
 		equal(PcScreen.read_ping((typed[0] as String).split(" ", false)), {"target": typed[1], "count": typed[2]}, str(typed[0]))
-	for wrong: String in ["ping", "ping -c 50", "ping -c x 1.2.3.4", "ping -c", "ping -n 4 1.2.3.4", "ping 1.2.3.4 1.2.3.5", "ping -c 1.2.3.4"]:
+	for wrong: String in ["ping", "ping -c 50", "ping -c x 1.2.3.4", "ping -c", "ping -t 1.2.3.4", "ping 1.2.3.4 1.2.3.5", "ping -c 1.2.3.4",
+			"ping -n 50", "ping -n x 1.2.3.4", "ping -nx 1.2.3.4", "ping -n", "ping -n 1.2.3.4", "ping 1.2.3.4 -n",
+			"ping /n 50", "ping /n x 1.2.3.4", "ping /nx 1.2.3.4", "ping /n", "ping /n 1.2.3.4", "ping 1.2.3.4 /n"]:
 		equal(PcScreen.read_ping(wrong.split(" ", false)), {}, wrong)
 	equal([PcScreen.lost_percent(50, 50), PcScreen.lost_percent(50, 31), PcScreen.lost_percent(1000, 999), PcScreen.lost_percent(1000, 1), PcScreen.lost_percent(4, 0)], [0, 38, 1, 99, 100], "line 194")
 	check(PcScreen.count_step(50) * 50 <= 13.0 and PcScreen.count_step(4) == PcScreen.PING_STEP, "fifty are no wait")
+
+
+## What help and the refusal show can be typed as it stands there.
+func test_what_is_shown_can_be_typed() -> void:
+	var reply: Dictionary = host().submit(PingCommand.new("pc1", "192.168.1.20", 1, 0))
+	refused(reply, "BAD_COUNT", "none at all", "count")
+	var example: String = str(reply["text"]).trim_prefix("Type it like ").get_slice(",", 0)
+	check(example.begins_with("ping -n "), "the refusal names -n: " + example)
+	equal(PcScreen.read_ping(example.split(" ", false)), {"target": "192.168.1.20", "count": 50}, example)
+	for dns: bool in [false, true]:
+		# Only the parts that the command prompt writes to, since there is no window here.
+		var screen := PcScreen.new()
+		screen._output = RichTextLabel.new()
+		screen._input = LineEdit.new()
+		screen._why = Button.new()
+		for part: Control in [screen._output, screen._input, screen._why]:
+			screen.add_child(part)
+		screen._features["dns"] = dns
+		screen._on_command("help")
+		var shown: Array = Array(screen._lines).filter(func(line: String) -> bool: return line.contains("ping -n "))
+		equal(shown.size(), 1, "help names -n once, with dns %s" % dns)
+		for line: String in shown:
+			var typed: String = line.strip_edges().get_slice("  ", 0).replace("<ip>", "192.168.1.20")
+			equal(PcScreen.read_ping(typed.split(" ", false)), {"target": "192.168.1.20", "count": 50}, typed)
+		screen.free()
