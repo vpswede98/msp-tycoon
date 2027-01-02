@@ -237,7 +237,9 @@ func test_both_ways_and_round_about() -> void:
 	equal([stopped["fail_device"], devices_in(stopped["forward"]), (stopped["cables_forward"] as Array).size()], ["switch8", PackedStringArray(["pc1", "switch", "switch8"]), 2], "that is where it stops")
 	cable(h, "switch/21", "switch8/4")
 	out.plugs["switch8"] = true
-	equal(ping(h, "pc1", "192.168.1.20")["code"], "OK", "two cables between them")
+	equal(ping(h, "pc1", "192.168.1.20")["code"], "LOOP", "two cables between two small switches: it goes round, with power or without")
+	unplug(h, "switch/21")
+	equal(ping(h, "pc1", "192.168.1.20")["code"], "OK", "one cable between them")
 	# There by the router, and back another way: PC-2 has a wide mask and answers straight.
 	pc(h, "pc1", "192.168.1.10", "255.255.255.0", "192.168.1.1")
 	out.plugs["pc2"] = false

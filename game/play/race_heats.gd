@@ -22,6 +22,8 @@ const STARTS_BEFORE := 1.6        ## seconds before it comes out that somebody t
 const SLOW := 7.4                 ## metres a second between the cars that stand and the track
 const HARD := 3.6
 const GETS_GOING := 1.7
+const LOOKS_ROUND := 1.5          ## seconds from when it works again until they drive round to the line
+const TO_THE_LINE := 7.0          ## seconds that takes at least
 const WORD_AFTER := 2.6           ## seconds on the line
 const STORM_AT := 17.5
 const LEAVES_AT := 297.0          ## metres into the round where one of them goes straight on in the final
@@ -48,6 +50,8 @@ var _slip: Dictionary[int, float] = {}
 var _asked: bool = false
 var _early: bool = false
 var _off: float = -1.0            ## seconds since the one in the final left the track, or -1
+var _waited: float = 0.0          ## how long it has worked again
+var _is_out: bool = false        ## he has stopped out there on the grass
 
 
 func setup(play: PlacePlay, room: Node3D, mix: Node3D) -> void:
@@ -78,6 +82,7 @@ func _stand_as_it_is() -> void:
 	_ways.clear()
 	_on_track.clear()
 	_off = -1.0
+	_is_out = false
 	is_now = Is.IDLE
 	for number: int in cars:
 		_park(number)
@@ -147,13 +152,15 @@ func where_he_stopped() -> Vector2:
 
 
 func has_left_the_track() -> bool:
-	return str(_its()["state"]) == RaceDay.FINAL and int(_its()["beat"]) == 1 or str(_its()["state"]) == RaceDay.EVENING
+	return _is_out or str(_its()["state"]) == RaceDay.FINAL and int(_its()["beat"]) == 1 or str(_its()["state"]) == RaceDay.EVENING
 
 
 # ---------------------------------------------------------------------------
 # As it goes
 
 func process(delta: float) -> void:
+	if _is_out and str(_its()["state"]) == RaceDay.FINAL and int(_its()["beat"]) == 0 and bool(_its()["all"]):
+		_ask()
 	var its: Dictionary = _its()
 	var goes: bool = str(its["state"]) in [RaceDay.HEATS, RaceDay.MENDED, RaceDay.FINAL]
 	match is_now:
@@ -177,7 +184,10 @@ func process(delta: float) -> void:
 				_speed[number] = move_toward(_speed.get(number, 0.0), 0.0, 6.5 * delta)
 				_on_track[number] += _speed[number] * delta
 				_at_track(number, delta)
-			if bool(its["all"]) and goes:
+			# They wait for Jocke too. Whoever has just mended it hears what it was before the next one is called out.
+			_waited = _waited + delta if bool(its["all"]) and goes else 0.0
+			if _waited > LOOKS_ROUND and not bool(_p.call("is_explaining", TO_THE_LINE)):
+				_waited = 0.0
 				is_now = Is.ROUND
 		Is.ROUND:
 			_drive_round(delta)
@@ -453,6 +463,7 @@ func _leave_the_track(delta: float) -> void:
 	if t < 1.0:
 		return
 	_off = -1.0
+	_is_out = true      # when something has been unplugged meanwhile this counts from when it works again, and he does not start once more
 	cars[BENGAN].set("mud", 1.0)
 	_awake(BENGAN, false)
 	_ask()

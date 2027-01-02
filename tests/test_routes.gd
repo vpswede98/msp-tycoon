@@ -15,6 +15,7 @@ static var _joined: String = ""
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_PREDELETE:
 		Routes.forced = -1
+		Roofs.forced = -1
 
 
 ## The garage and the office, each with an R8 and a line, and the two dishes between them with a network of their own. No route yet.
@@ -103,6 +104,7 @@ func _has_key(value: Variant, key: String) -> bool:
 # Nothing is different without them
 
 func test_old_saves_and_states_are_what_they_were() -> void:
+	Roofs.forced = 0  # the day on the roof needs routes, and stands in the calendar by itself. Here it is only about the routes
 	for file: String in DirAccess.get_files_at("res://tests/saves"):
 		if not file.ends_with(".json"):
 			continue
@@ -122,6 +124,7 @@ func test_old_saves_and_states_are_what_they_were() -> void:
 		if written.size() == 4:
 			equal(written[2], written[0], file + ": the same save with the switch on")
 			equal(written[3], written[1], file + ": the same state with the switch on")
+	Roofs.forced = -1
 
 
 func test_shut_it_is_as_if_there_were_none() -> void:

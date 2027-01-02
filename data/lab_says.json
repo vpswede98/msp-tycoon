@@ -231,7 +231,7 @@
 		"weight": 87,
 		"first": {"who": "jocke", "text": "{names} tell the others in OSPF that they know the way to everything else, without being sure of it themselves. I can't tell you who is believed."},
 		"then": {"who": "jocke", "text": "Look at the routes on {names}. Which of them has one of its own to everything else, and what does it count as?"},
-		"why": {"who": "jocke", "text": "Let the router that really leads out tell of it, with a route of its own that counts as less than 110. The others hear of it and need nothing more."}
+		"why": {"who": "jocke", "text": "Let the router that really leads out tell of it, with a route of its own that has a distance below 110. The others hear of it and need nothing more."}
 	},
 	"BUNDLE_APART": {
 		"weight": 64,
@@ -289,13 +289,13 @@
 	},
 	"GATEWAY_NOBODY": {
 		"weight": 72,
-		"first": {"who": "zeb", "text": "{device} wants to send everything to {gateway}. i can't find anybody with that address."},
+		"first": {"who": "zeb", "text": "{device} sends everything for other networks to {gateway}. i can't find anybody with that address."},
 		"then": {"who": "jocke", "text": "Look for a router on that network. Its address there and the gateway on {device} have to be the same."},
 		"why": {"who": "jocke", "text": "The gateway is the router's address on that same network, digit for digit. If nobody has it, {device} only reaches its own network."}
 	},
 	"GATEWAY_HOST": {
 		"weight": 72,
-		"first": {"who": "zeb", "text": "{device} gives everything to {other}, and {other} just throws it away. is that rude or is it normal?"},
+		"first": {"who": "zeb", "text": "{device} gives {other} everything that is for other networks, and {other} just throws it away. is that rude or is it normal?"},
 		"then": {"who": "jocke", "text": "Look at the gateway on {device}. {gateway} is {other}, and that is no router."},
 		"why": {"who": "jocke", "text": "An ordinary computer drops what isn't for itself. Only a router passes things on, so the gateway has to be a router's address."}
 	},
@@ -387,7 +387,8 @@
 		"weight": 21,
 		"first": {"who": "jocke", "text": "{from} doesn't reach {to}. {at} has an access list that refuses it."},
 		"then": {"who": "zeb", "text": "it is in list {list}. the line says {line}. somebody has thought about this."},
-		"why": {"who": "jocke", "text": "If that is what you want, leave it. If not, the first line that fits is the one that counts. A line that permits it has to stand above this one."}
+		"why": {"who": "jocke", "text": "If that is what you want, leave it. If not, the first line that fits is the one that counts. A line that permits it has to stand above this one."},
+		"again": {"who": "jocke", "text": "It's as I said: list {list} on {at} refuses it, and nothing is broken."}
 	},
 	"LIST_END": {
 		"weight": 22,
@@ -405,7 +406,45 @@
 		"weight": 20,
 		"first": {"who": "jocke", "text": "{from} and {to} don't reach each other, because {at} has been told to keep them apart."},
 		"then": {"who": "zeb", "text": "{at} is saying no on purpose? to {from}?"},
-		"why": {"who": "jocke", "text": "If that is what you want, leave it. If not, open {at} and look at which networks may reach which."}
+		"why": {"who": "jocke", "text": "If that is what you want, leave it. If not, open {at} and look at which networks may reach which."},
+		"again": {"who": "jocke", "text": "It's as I said: {at} keeps {from} and {to} apart, and nothing is broken."}
+	},
+	"NAME_APART": {
+		"weight": 21,
+		"first": {"who": "jocke", "text": "{from} can't look up {name}. It asks {dns}, and {at} has been told to stop that question."},
+		"then": {"who": "zeb", "text": "so {from} can't use any names at all, because of {at}?"},
+		"why": {"who": "jocke", "text": "If {from} isn't to use names, leave it. If it is, it needs a name server it may reach, or {at} has to let the question through."},
+		"again": {"who": "jocke", "text": "It's as I said: {at} doesn't let {from} ask {dns}. Nothing is broken."}
+	},
+	"NAME_ROUTER": {
+		"weight": 42,
+		"first": {"who": "zeb", "text": "{from} asks {at} where {name} is. and {at} has nobody to ask, so that's where it ends."},
+		"then": {"who": "jocke", "text": "Right-click {at} and choose Its name server. Nothing is typed in there."},
+		"why": {"who": "jocke", "text": "A computer that gets its address from {at} is also told where to ask about names. With nothing typed in, {at} says: ask me. And it knows no names. {know}"}
+	},
+	"NAME_NONE": {
+		"weight": 40,
+		"first": {"who": "zeb", "text": "{from} wants to go to {name}, and doesn't know who to ask where that is."},
+		"then": {"who": "jocke", "text": "Click {from} and look at DNS server in Network settings. It's empty."},
+		"why": {"who": "jocke", "text": "Nothing can be sent to a name. A name server has to turn it into an address first. {know}"}
+	},
+	"NAME_NO_PROGRAM": {
+		"weight": 41,
+		"first": {"who": "zeb", "text": "{from} asks {at} where {name} is, and {at} doesn't even seem to understand the question."},
+		"then": {"who": "jocke", "text": "Look at the DNS server {from} has: {dns}. That is {at}, and no name server runs there."},
+		"why": {"who": "jocke", "text": "An address alone doesn't make a name server. A program has to run there that answers on port 53. {know}"}
+	},
+	"NAME_UNKNOWN": {
+		"weight": 39,
+		"first": {"who": "zeb", "text": "{from} asked {at} where {name} is. {at} did answer. it has never heard of it."},
+		"then": {"who": "jocke", "text": "Compare {name} with the names {at} knows, letter for letter."},
+		"why": {"who": "jocke", "text": "A name server only knows the names somebody has written down there. {know}"}
+	},
+	"NAME_OTHER": {
+		"weight": 43,
+		"first": {"who": "zeb", "text": "{from} asks {dns} where {name} is, and never gets an answer. so nothing is ever sent to {name} itself."},
+		"then": {"who": "jocke", "text": "{check}"},
+		"why": {"who": "jocke", "text": "{plain}"}
 	},
 	"OTHER": {
 		"weight": 55,

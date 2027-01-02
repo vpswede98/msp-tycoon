@@ -230,7 +230,8 @@ func _say_step() -> void:
 		# It is he who calls, so there is nobody in the garage to say it.
 		_game._step_said = ""
 		_game._explained = ""
-		_hud.say(_step_line("say"), 7.0)
+		if _step_line("say") != "":
+			_hud.say(_step_line("say"), 7.0)
 		return
 	var line: String = _step_line("say")
 	if _game._places.play() != null and _game._step_said != "" and _hud.spoken_text() == _game._step_said:

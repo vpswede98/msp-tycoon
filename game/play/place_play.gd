@@ -692,8 +692,9 @@ func marks_for(target: Dictionary) -> Array[Dictionary]:
 
 func _spots(kind: String) -> Array[Interactable]:
 	var out: Array[Interactable] = []
-	for node: Node in room.find_children("*", "", true, false):
-		if node is Interactable and (node as Interactable).kind == kind:
+	# They are all in one group. To look through everything in the room instead takes 2 ms at the track, and this is asked all the time.
+	for node: Node in room.get_tree().get_nodes_in_group("interactable") if room.is_inside_tree() else room.find_children("*", "", true, false):
+		if node is Interactable and (node as Interactable).kind == kind and room.is_ancestor_of(node):
 			out.append(node as Interactable)
 	return out
 

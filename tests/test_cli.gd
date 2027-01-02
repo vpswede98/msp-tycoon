@@ -16,6 +16,11 @@ const WAYS: Dictionary = {
 const FILLED: Dictionary = {"<vlan>": "10", "<vlans>": "1,10", "<word>": "Nora", "<secret>": "Nora 5", "<port>": "FastEthernet0/2", "<ports>": "FastEthernet0/1 - 4"}
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		Rings.forced = -1
+
+
 func _desk(lines: Array = [], words: CliWords = null) -> SwitchDesk:
 	var desk: SwitchDesk = SwitchDesk.new(words)
 	desk.types(lines)
@@ -245,7 +250,8 @@ const HANDS: Array = [
 	["config", "spanning-tree mode rapid-pvst", "% This model does not know \"mode\" here."],
 	["config", "spanning-tree vlan 1 priority 4096", "% This model does not know \"priority\" here."],
 	["config", "spann vlan 1 root primary", "% This model does not know \"root\" here."],
-	["admin", "sh spanning-tree", "% This model does not know \"spanning-tree\" here."],
+	["admin", "sh spanning-tree", "% This model wants one more word."],
+	["admin", "sh spanning-tree vlan 4095", "There is no VLAN 4095."],
 	["vlan", "name Kitchen", ""],
 	["vlan", "name Two Words", 26],
 	["vlan", "name", SHORT],
@@ -280,6 +286,9 @@ const HANDS: Array = [
 
 func test_what_the_hands_know() -> void:
 	check(HANDS.size() >= 40, "forty lines and more")
+	Rings.forced = 0
+	equal(_at("admin").type("sh spanning-tree"), ["% This model does not know \"spanning-tree\" here."] as Array[String], "without rings there is nothing to show")
+	Rings.forced = 1
 	for one: Array in HANDS:
 		var trunk: bool = one[0] == "trunk"
 		var desk: SwitchDesk = _at("port" if trunk else str(one[0]), trunk)

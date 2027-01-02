@@ -125,6 +125,9 @@
 	"names_most": 50,
 	"pools": {"most": 32},
 	"refused": {
+		"BAD_DISTANCE": "The distance is a number from {min} to {max}. The lowest one is used first.",
+		"ROUTE_LIKE_LINE": "The internet line of {device} already has distance 1. Give this route a higher one, such as 10. Then it waits until the line is gone.",
+		"ROUTE_EXISTS": "There is already a route to that network through {via} with distance {distance}. Give this one another distance.",
 		"NO_SECOND_ADDRESS": "The router has only one address on the internet side. Type the second one in on the Internet page first.",
 		"DEVICE_NOT_HERE": "{device} is not on the sheet any more.",
 		"NOT_IN_THE_ROOM": "{device} is not on the sheet any more.",
@@ -326,8 +329,8 @@
 				"check_ospf_id": "Open OSPF on {names} and type a router ID of its own on each. After that there is an answer.",
 				"hop_ospf_id": "It learned the way with OSPF, and {names} use the same router ID. This sheet can't say where it sends it.",
 				"title_ospf_default": "This sheet can't say who has the way out",
-				"plain_ospf_default": "It got as far as {device}. {names} tell the others that they know the way to everything else, and which of them is believed is not certain: let one of them say so, or give each a route of its own that counts as less than 110.",
-				"text_ospf_default": "One of them has no way out itself, or one that counts as more than what OSPF says. Then each waits for what the other does, and makes differ in how they settle it.",
+				"plain_ospf_default": "It got as far as {device}. {names} tell the others that they know the way to everything else, and which of them is believed is not certain: let one of them say so, or give each a route of its own with a distance below 110.",
+				"text_ospf_default": "One of them has no way out itself, or one with a higher distance than OSPF has. Then each waits for what the other does, and makes differ in how they settle it.",
 				"check_ospf_default": "Open {names} and see what each has as its own route to everything else.",
 				"hop_ospf_default": "It learned of a way to everything else with OSPF, and {names} don't settle who has it. This sheet can't say where it sends it."
 			},
@@ -409,7 +412,8 @@
 			},
 			"DNS_NO_ANSWER": {
 				"plain": "{from} asked {dns} for the address of {name} and no answer came: ping {dns} by its number first, then look at whether that is a name server.",
-				"check": "Ping {dns} by its number. If that fails, mend that first. If it answers, see whether {dns} is a name server at all."
+				"check": "Ping {dns} by its number. If that fails, mend that first. If it answers, see whether {dns} is a name server at all.",
+				"check_router": "Mend the place where the trace stopped, and {router} can answer again. If nothing is broken there, type the address of a name server into DNS server on {from}. The one on the internet is 198.51.100.53."
 			},
 			"MACHINE_OFF": {
 				"plain": "{device} is switched off, so nothing there can answer: start it.",
@@ -431,6 +435,69 @@
 				"plain": "It arrived at {device}, but the answer could not get back to {from}. {reason}",
 				"check": "Open {device} and compare its address and mask with those of {from}.",
 				"check_far": "{device} did its part. Follow the answer in the trace and look at the place where it stopped."
+			}
+		},
+		"names": {
+			"found": "Asked {dns}, which is {who}, for the address of {name}. The answer was {address}.",
+			"found_outside": "Asked the name server on the internet, {dns}, for the address of {name}. The answer was {address}.",
+			"know": "{server} knows {name}. The address of {server} is {address}.",
+			"know_outside": "The name server on the internet knows {name}. Its address is {address}.",
+			"nobody": "Nobody on the sheet knows {name} yet. To teach a server the name, click the server, choose Web page and names, and tick Name server.",
+			"again": {
+				"plain": "{from} got its settings from {by} before they were changed. That is why it still asks {dns} about names, and not {now}.",
+				"check": "Click {from} and press Ask again in Network settings. Then it gets the new ones.",
+				"hop": "Got the question, but doesn't look up names itself. It tells computers to ask {now}, and {from} hasn't heard that yet."
+			},
+			"again_none": {
+				"plain": "{from} got its settings from {by} before they were changed. That is why it still asks {dns} about names. {by} has no name server to tell it of now.",
+				"check": "Give {by} the address of a name server to hand out. Then click {from} and press Ask again in Network settings. {know}"
+			},
+			"none": {
+				"plain": "{from} has no name server to ask, so it can't find out which address {name} has.",
+				"check": "Click {from} and type an address into DNS server in Network settings. {know}"
+			},
+			"none_lent": {
+				"plain": "{from} got its settings from {by}, and there was no name server in them. So it has nobody to ask for the address of {name}.",
+				"check": "Right-click {by}, choose The addresses it gives, and type a name server into the range. Then click {from} and press Ask again. {know}"
+			},
+			"router": {
+				"plain": "{from} asks {at} about names, but {at} doesn't know any, and it hasn't been told of a name server.",
+				"check": "Click {from} and type the address of a name server into DNS server. {know}",
+				"hop": "Got the question. It knows no names itself, and no name server is typed in here, so it has no answer to give."
+			},
+			"router_lent": {
+				"plain": "{from} asks {at} about names, but {at} doesn't know any, and it hasn't been told of a name server.",
+				"check": "Right-click {at}, choose Its name server and type in an address. Then click {from} and press Ask again. {know}",
+				"hop": "Got the question. It knows no names itself, and no name server is typed in here, so it has no answer to give."
+			},
+			"only_tells": {
+				"plain": "{from} asks {at} about names, but {at} doesn't look them up. It only tells computers which name server to ask, and that is {now}.",
+				"check": "Click {from} and type {now} into DNS server, in place of {dns}.",
+				"hop": "Got the question, but doesn't look up names itself. It tells computers to ask {now}."
+			},
+			"no_program": {
+				"plain": "{from} asks {at} about names, but no name server runs on {at}.",
+				"check": "If {at} should know names, click it, choose Web page and names, and tick Name server. If not, {from} has to ask somebody else. {know}"
+			},
+			"no_name_server": {
+				"plain": "{from} asks {at} about names, but {at} is no name server.",
+				"check": "{from} has to ask somebody else: change the DNS server in its settings, or at the one it got them from. {know}"
+			},
+			"unknown": {
+				"plain": "{at} answered, but {name} isn't among the names written down there.",
+				"check": "Check the spelling first. If it is right, click {at}, choose Web page and names, and write the name there. {know}"
+			},
+			"unknown_outside": {
+				"plain": "The name server on the internet answered, but it has no address for {name}.",
+				"check": "Check the spelling. A name that only you use has to be looked up at your own name server. {know}"
+			},
+			"stopped": {
+				"plain": "{from} has to ask {dns} for the address of {name} first, and it got no answer. {plain}",
+				"check": "{check}"
+			},
+			"stopped_router": {
+				"plain": "{asker} asks {dns} for the address of {name}, and it got no answer. {plain}",
+				"check": "{check}"
 			}
 		},
 		"return_reasons": {

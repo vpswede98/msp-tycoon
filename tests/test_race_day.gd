@@ -121,6 +121,8 @@ func test_any_of_them_mends_it() -> void:
 			equal(str(race(h)["state"]), "storm" if is_needed else "mended", "road %d, %s" % [index, end])
 			if not is_needed:
 				equal(race_step(h), "race_again", "and they drive again")
+				var told: Dictionary = GuideRace.values(h.get_state(), "race_again")
+				equal([told["race_from"], told["race_to"]], ["the finish line", "the kiosk"], "and it is Zeb's cable that is told about, whichever was pulled out")
 				equal(next(h)[0]["no"], 3, "the third heat")
 				equal(race(h)["state"], "break", "and then the break")
 
@@ -150,6 +152,7 @@ func test_one_road_and_the_final() -> void:
 	equal(race_step(h), "race_stopped", "and there is another cable")
 	var said: Dictionary = GuideRace.values(h.get_state(), "race_stopped")
 	equal([said["race_from"], said["race_to"], said["race_spot"]], ["the caravan", "the finish line", "the kiosk"], "the one that is flat, and where the other one's plug lies")
+	equal(said["race_gone"], "the clock has stopped", "and what that means, in words for people")
 	no(h, NextHeatCommand.new(), "RACE_NOT_WORKING")
 	does(h, PlugRoadCommand.new(race(h)["loose"], "b", "t_kio/7"))
 	equal(race(h)["all"], true, "it goes on")
@@ -210,6 +213,7 @@ func test_the_small_one_back() -> void:
 func test_the_evening() -> void:
 	var h: GameHost = race_at("evening")
 	equal(race_step(h), "race_roll", "there is cable to roll up")
+	equal([GuideRace.values(h.get_state(), "race_roll")["race_left"], GuideRace.values(h.get_state(), "race_roll")["race_kr"]], ["four cables", "1 900"], "how much is left to do and to get")
 	no(h, LayCableCommand.new(HUT, VAN1, "pipe", 90, 0), "RACE_IS_OVER")
 	var money: int = int(firm(h)["money"])
 	var out: Array = race(h)["roads"]

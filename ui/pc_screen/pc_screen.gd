@@ -181,6 +181,7 @@ var _history_at: int = 0
 var _busy: bool = false
 var _counting: bool = false
 var _stop: bool = false
+var _waiting: PackedStringArray = []  # lines that were typed while an answer was still being written
 var _lines: PackedStringArray = PackedStringArray()
 var _bars: Dictionary[String, ColorRect] = {}
 var _titles: Dictionary[String, Label] = {}
@@ -501,6 +502,7 @@ func restart() -> void:
 	_history.clear()
 	_history_at = 0
 	_input.clear()
+	_waiting.clear()
 	_why.visible = false
 	_print_line("Type help to see the commands.")
 	_print_line("")
@@ -1350,6 +1352,10 @@ func _clear_marks() -> void:
 
 func _on_command(text: String) -> void:
 	key_typed.emit(true)
+	if _busy:
+		_waiting.append(text)
+		_input.clear()
+		return
 	var line: String = text.strip_edges()
 	_input.clear()
 	_why.visible = false
@@ -1483,11 +1489,25 @@ func is_busy() -> bool:
 
 func _set_busy(busy: bool) -> void:
 	_busy = busy
-	_input.editable = not busy
 	_prompt_label.text = "" if busy else host_name + ">"
 	# An answer that arrives while another window is in use does not pull the prompt back.
 	if not busy and _active == "console":
 		_input.grab_focus()
+	if not busy:
+		_go_on_typed.call_deferred()
+
+
+## What was typed ahead is done as soon as there is a prompt again, one line at a time. What has no Enter yet stays where it is.
+func _go_on_typed() -> void:
+	if _busy or _waiting.is_empty():
+		return
+	var line: String = _waiting[0]
+	_waiting.remove_at(0)
+	var half: String = _input.text
+	_on_command(line)
+	_input.text = half
+	_input.caret_column = half.length()
+	_go_on_typed.call_deferred()
 
 
 func _print_line(text: String) -> void:

@@ -21,6 +21,8 @@ const SET_PIECES: Array = ["auction/over", "care/night"]
 
 ## Writes everything on the paper to the sawmill, so that the order list still gets in after the update.
 var careful: bool = true
+## Writes down everything that is shown and said, in `lines`.
+var reads: bool = false
 var days: Array[Dictionary] = []
 var to_day: int = 0
 
@@ -103,7 +105,7 @@ func play_to(from: GameHost, last: int) -> void:
 		if int(firm(h)["day"]) >= to_day or bool(firm(h)["rest"]["over"]) and Guide.is_idle(step):
 			return
 		var before: String = JSON.stringify(h.to_save())
-		var goes: bool = Guide.is_idle(step) and not step in ["alone_parts"] or step in ["box_here", "month_page"]
+		var goes: bool = _is_free(step) and not step in ["alone_parts"] or step in ["box_here", "month_page"]
 		if not goes:
 			_note_step(step)
 			_act(step)
@@ -143,13 +145,15 @@ func table() -> PackedStringArray:
 	return out
 
 
-## Nothing is read here, so nothing is written down.
-func _write(_text: String) -> void:
-	pass
+## Nothing is written down unless somebody is going to read it.
+func _write(text: String) -> void:
+	if reads:
+		super(text)
 
 
-func _show(_step_now: String) -> void:
-	pass
+func _show(step_now: String) -> void:
+	if reads:
+		super(step_now)
 
 
 func _go(place: String) -> void:
@@ -185,6 +189,10 @@ func _sleep() -> void:
 	elif Guide.is_idle(_step()):
 		_problem("going home leads nowhere")
 		to_day = 0
+
+
+func _home_from_bed() -> void:
+	_sleep()
 
 
 ## One line for each day at work, also when a job goes on the day after and whoever plays it has gone home by themselves.

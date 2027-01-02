@@ -256,9 +256,12 @@ static func _last_router(sim: NetworkSim, hops: Array) -> NetworkSim.SimDevice:
 
 
 ## What a router is called when it matters which one: "Tallnet R8 at our office", unless it stands in this place itself. Two places can have
-## the same model.
+## the same model. "Clinic's Tallnet R5" says it already.
 static func _said(sim: NetworkSim, device: NetworkSim.SimDevice, from: String) -> String:
-	return device.name if device.site == from else str(sim._net_texts["router_at"]).format({"name": device.name, "place": Sites.called(sim, device.site)})
+	var place: String = Sites.called(sim, device.site)
+	if device.site == from or device.name.to_lower().begins_with(place.trim_prefix("the ").to_lower() + "'s "):
+		return device.name
+	return str(sim._net_texts["router_at"]).format({"name": device.name, "place": place})
 
 
 ## Where a route has carried something to another place, the router it stopped at is called by its place too: there can be one just like it on the

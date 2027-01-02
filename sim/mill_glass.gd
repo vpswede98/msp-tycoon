@@ -349,7 +349,7 @@ static func next_plug(state: Dictionary, here: String) -> Dictionary:
 	if not is_open(state) or step(state) != "":
 		return {}
 	var black: Array = ((state["firm"]["mill"] as Dictionary).get("black_in", []) as Array).map(func(one: Dictionary) -> String: return str(one["spot"]))
-	var sides: Array = Array(SIDES)
+	var sides: Array = Array(SIDES).duplicate()  # the constant itself would change places
 	if sides.has(here):
 		sides.erase(here)
 		sides.push_front(here)

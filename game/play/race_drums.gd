@@ -15,7 +15,7 @@ const TIPPED := 0.34
 const BY_THE_CARAVAN: Array[Vector3] = [Vector3(22.55, 0, 5.35), Vector3(22.15, 0, 4.72)]
 const LOOKS: Array[float] = [28.0, 71.0]
 const HANDLE_HIGH := 0.39
-const ROLLS_NEAR := 1.0          ## metres: the end of the cable comes along as long as it is this close
+const ROLLS_NEAR := 2.6          ## metres: the end of the cable comes along as long as it is this close. The mouths of the pipe are down in the ditch, and he walks past on the bank
 const ROLL_SPEED := 4.2
 const STARTS_NEAR := 4.0
 

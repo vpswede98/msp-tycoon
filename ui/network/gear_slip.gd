@@ -7,7 +7,7 @@ signal name_wanted(key: String, text: String)
 signal asked(key: String, what: String)       ## one of the buttons: see DOES
 
 const DOES: Dictionary = {
-	"open": ["Set it up", "note"], "type": ["Type to it", "pen"], "serve": ["What it answers to", "tick"], "names": ["Its name server", "note"], "gives": ["The addresses it gives", "table"], "own": ["Its own addresses", "table"], "ospf": ["What it tells other routers", "letter"], "lists": ["Its access lists", "note"], "tree": ["Rings and double cables", "ring"], "cable": ["Cable from here", "cable"], "ping": ["Ping from here", "letter"],
+	"open": ["Set it up", "note"], "type": ["Type to it", "pen"], "serve": ["Web page and names", "tick"], "names": ["Its name server", "note"], "gives": ["The addresses it gives", "table"], "own": ["Its own addresses", "table"], "ospf": ["What it tells other routers", "letter"], "lists": ["Its access lists", "note"], "tree": ["Rings and double cables", "ring"], "cable": ["Cable from here", "cable"], "ping": ["Ping from here", "letter"],
 	"copy": ["Copy", "pages"], "remove": ["Remove", "scissors"], "pull": ["Pull it out", "scissors"], "paste": ["Put the copy here", "pages"],
 	"words": ["Write here", "pen"], "all": ["See all of it", "ring"],
 }

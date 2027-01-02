@@ -510,9 +510,9 @@ def race_kiosk():
             for k in range(3):
                 b.box((0.010, 0.003, 0.001), (-0.125 + 0.056 * i + 0.011 * k, -0.07 + 0.062 * j + 0.012 * ((k * 2 + i) % 3), 0.0386), "Coconut", rot=(0, 0, 50 * k + 20 * i), bevel=0.0)
     b.xform = old
-    tx, ty = -0.90, -0.50
+    tx, ty = -0.80, -0.80       # at the front, so that it does not hide the switch in the corner from whoever comes in
     b.box((0.26, 0.19, 0.085), (tx, ty, top + 0.0425), "TinGreen", rot=(0, 0, -6), bevel=0.006)
-    tin = moving(m, "TinLid", (tx - 0.02, ty + 0.097, top + 0.086))
+    tin = moving(m, "TinLid", (tx - 0.02, ty - 0.097, top + 0.086))       # it opens away from him
     tin.box((0.264, 0.194, 0.020), (tx, ty, top + 0.096), "TinGreen", rot=(0, 0, -6), bevel=0.005)
     tin.box((0.09, 0.012, 0.012), (tx, ty, top + 0.113), "Steel", rot=(0, 0, -6), bevel=0.0)
     tin.box((0.11, 0.05, 0.0012), (tx - 0.05, ty - 0.055, top + 0.1068), "MaskTape" if "MaskTape" in race_kit.COLOURS else "TapeMask", rot=(0, 0, -8), bevel=0.0)

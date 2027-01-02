@@ -180,7 +180,7 @@ func test_a_box_brought_along() -> void:
 	refused(h.submit(SwapDeviceCommand.new(order)), "ALREADY_PLACED", "once")
 	refused(h.submit(PlaceDeviceCommand.new(order)), "ALREADY_PLACED", "in one place")
 	refused(h.submit(SwapDeviceCommand.new(999)), "UNKNOWN_ORDER", "no such order")
-	h._sim.place = "garage"
+	does(h, GoCommand.new("garage"))  # the whole way: a router is called by its place only when it stands somewhere else
 	refused(h.submit(ReturnItemCommand.new(order)), "NO_RETURN", "in use at the customer's")
 	reloaded(h)
 
@@ -194,7 +194,7 @@ func test_a_box_put_next_to_the_old_one() -> void:
 	var attics: int = Sites.bring_old_router(h._sim, "clinic")
 	refused(h.submit(SwapDeviceCommand.new(attics)), "NOTHING_TO_SWAP", "the old one is no better")
 	does(h, PlaceDeviceCommand.new(attics))
-	h._sim.place = "garage"
+	does(h, GoCommand.new("garage"))
 	refused(h.submit(ReturnItemCommand.new(attics)), "NO_RETURN", "our own")
 	reloaded(h)
 

@@ -1523,7 +1523,8 @@ func _use(target: Interactable) -> void:
 		_places.play().use(target)
 		return
 	if target.kind == "port":
-		_hands._click_port(target.target)
+		if not _places.race.use(target):       # one of them is only looked at, when Jocke has asked for it
+			_hands._click_port(target.target)
 		return
 	if _gives_it_to(target):
 		_hands._give_cable_away()

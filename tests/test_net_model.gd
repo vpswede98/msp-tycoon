@@ -13,6 +13,12 @@ const VMS: PackedStringArray = ["vm1", "vm2", "vm3"]
 const PREFIXES: Array[int] = [8, 16, 20, 24, 24, 24, 25, 28]
 const TAGS: Array[int] = [0, 10, 20, 30]
 
+## The model knows nothing of rings of cables: in the two big runs they are not counted. What they change has a run of its own, the last one here.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		Rings.forced = -1
+
+
 var _rng := RandomNumberGenerator.new()
 var _colour: Dictionary = {}
 var _steps: Dictionary = {}  # "in port:tag" -> what goes out of the same device for it
@@ -270,6 +276,7 @@ func _model_ping(people: Array[Dictionary], from: String, to: int) -> String:
 
 
 func test_the_engine_agrees_with_another_way_of_working_it_out() -> void:
+	Rings.forced = 0
 	var h: GameHost = at("zeb")
 	buy(h, "s8")
 	new_boxes(h)
@@ -306,6 +313,7 @@ func test_the_engine_agrees_with_another_way_of_working_it_out() -> void:
 
 ## A switch with VLANs that nobody has touched is the old switch, whatever is plugged in.
 func test_untouched_new_boxes_are_the_old_ones() -> void:
+	Rings.forced = 0  # the one thing that is not the same: a switch with settings shuts a port that makes a ring
 	var h: GameHost = at("zeb")
 	buy(h, "s8")
 	var sim: NetworkSim = h._sim
@@ -320,6 +328,49 @@ func test_untouched_new_boxes_are_the_old_ones() -> void:
 		sim._become(sim.dev("switch"), "s24v")
 		sim._become(sim.dev("router5"), "r8")
 		equal(_all_pings(sim), before, "setup %d" % setup)
+
+
+## Counting rings changes nothing where no cable makes one, and where it says that something goes round there is one. Whether there is one is worked out here
+## by joining the boxes cable by cable: a cable between two that are joined already closes a ring.
+func test_rings_are_only_found_where_there_are_some() -> void:
+	var h: GameHost = at("zeb")
+	buy(h, "s8")
+	new_boxes(h)
+	var sim: NetworkSim = h._sim
+	_rng.seed = 9
+	var count: Dictionary = {"open": 0, "ring": 0, "loop": 0}
+	for setup: int in 60:
+		_shuffle(sim, setup % 2 == 0)
+		if setup % 4 > 1:
+			for vlan: int in [1, 10, 20, 30]:
+				_try(sim, SetSpanningTreeCommand.new("switch", vlan, false))
+		var ring: bool = _has_ring(sim)
+		count["ring" if ring else "open"] += 1
+		Rings.forced = 0
+		sim._settle()
+		var without: Array = _all_pings(sim)
+		Rings.forced = 1
+		sim._settle()
+		var with: Array = _all_pings(sim)
+		if not ring:
+			equal(with, without, "setup %d has no ring" % setup)
+		var loops: int = with.filter(func(one: Variant) -> bool: return one is Dictionary and str(one["code"]) == "LOOP").size()
+		check(loops == 0 or ring, "setup %d: nothing can go round" % setup)
+		count["loop"] += 1 if loops > 0 else 0
+	for key: String in count:
+		check(int(count[key]) >= 3, "%s came up often enough: %s" % [key, count])
+
+
+func _has_ring(sim: NetworkSim) -> bool:
+	_colour = {}
+	for cable: Dictionary in sim._cables.values():
+		var ends: Array = [str(cable["a"]).get_slice("/", 0), str(cable["b"]).get_slice("/", 0)]
+		if not ends.all(func(id: String) -> bool: return id in ["switch", "switch8", "router5"]):
+			continue
+		if _find(ends[0]) == _find(ends[1]):
+			return true
+		_join(ends)
+	return false
 
 
 func _all_pings(sim: NetworkSim) -> Array:

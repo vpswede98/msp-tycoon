@@ -28,6 +28,7 @@
 	},
 	"third": {
 		"last_after": 3,
+		"done_after": 3,
 		"visits": 3,
 		"cable_kr": 20,
 		"calls": [

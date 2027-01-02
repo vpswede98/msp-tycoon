@@ -2,7 +2,7 @@ extends "res://tests/screen_test.gd"
 ## Every control of network mode, used in the running mode: right, wrong, twice in a row, and taken back. Run it in a hidden window:
 ## walk.sh <tree> <name> network_smoke [1920x1080]
 
-const HOME := "user://test_network_smoke"
+var HOME: String = "user://test_" + (get_script() as Script).resource_path.get_file().get_basename()   ## each its own, since they are played at the same time
 
 var out: String = ""
 var passed: int = 0
@@ -430,7 +430,7 @@ func _switches_with_addresses() -> void:
 	_type(slip, {"via": "10.0.0.1"})
 	await press("KeepAddress", slip)
 	equal((mode.device(core)["routes"] as Array).size(), 1, "a route")
-	equal(mode.address_to(str(ids[2]), core), "10.0.10.1", "the ping tool knows an address of the switch")
+	check(mode.address_to(str(ids[2]), core) in ["10.0.10.1", "10.0.0.2"], "the ping tool knows an address of the switch")  # that of a VLAN, or of port 24
 	await wait(0.3)
 	await shot("switch_that_routes")
 	await press("Change", slip._routes)
@@ -486,7 +486,7 @@ func _routers_that_talk() -> void:
 	var before: int = things()
 	for at: int in 2:
 		mode.host.submit(LabAddCommand.new("r40", 500 + 500 * at, 1700))
-	mode.host.submit(LabAddCommand.new("pc", 1000, 2100))
+	mode.host.submit(LabAddCommand.new("pc", 1000, 1900))
 	var ids: Array = Array(mode.host.sheet().ids()).slice(-3)
 	mode.host.submit(ConnectCableCommand.new(ids[2] + "/eth0", ids[1] + "/port2"))
 	for at: int in 2:
@@ -861,14 +861,17 @@ func _tools() -> void:
 		equal(held, [pair[1]], "only %s is in the hand" % pair[0])
 		check(mode.said() != "", "and the tape says what it does")
 	var foot: Control = mode.get_node("Foot")
+	mode._say("One line.")  # what the hand does takes two by itself
+	await wait(0.2)
 	var before: float = foot.position.y
 	mode._say("A sentence that is too long for one line, as some of those are that say why something was refused. ".repeat(2))
 	await wait(0.2)
 	check(foot.position.y < before and foot.get_global_rect().end.y <= mode.size.y, "a long sentence takes two lines, upwards")
 	await shot("tools_long_line")
-	mode._say("")
+	mode._say("One line.")
 	await wait(0.2)
 	equal(foot.position.y, before, "and back")
+	mode._say("")
 	var quiet: CheckBox = mode.find_child("Quiet", true, false)
 	quiet.button_pressed = true
 	var kept := ConfigFile.new()

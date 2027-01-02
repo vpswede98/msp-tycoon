@@ -8,6 +8,7 @@ const TALLEST := 380.0                 ## of the lists. More than that is scroll
 signal note_wanted(id: String)
 
 var device_id: String = ""
+var label_of: Callable                  ## what stands beside a socket, as NetworkMode.label_of()
 var act: Callable                      ## takes a command, and returns what the host says to it
 var _words: Dictionary
 var _device: Dictionary = {}
@@ -179,7 +180,7 @@ func _fill_places() -> void:
 		_places.add_child(Slip.words(over, "Small"))
 	var nets: Array = (_device["nets"] as Array).map(func(net: Dictionary) -> Array: return [int(net["id"]), str(net["called"])])
 	if not bool(_device["routed"]):
-		nets.push_front([0, str(_device["ports"][NetworkSim.WAN]["label"])])
+		nets.push_front([0, str(label_of.call(device_id + "/" + NetworkSim.WAN))])
 	for net: Array in nets:
 		_places.add_child(_wide(Slip.words(net[1])))
 		for side: String in LabAcl.SIDES:

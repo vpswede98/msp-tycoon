@@ -4,6 +4,11 @@
 		"change": "the alarm centre gets a new address",
 		"beeps": "the alarm centre doesn't get in"
 	},
+	"meanwhile": {
+		"letter": "The alarm centre has sent us a letter too. Their computers get a new address on {date} at noon, and every home has to let it in before then. The old one can stay until then.",
+		"zeb_shop": "After lunch Zeb goes to Barometerboden. He's going to draw where every cable in the packing room goes, so that the next person there doesn't have to guess.",
+		"zeb_here": "Zeb is going to put a label on both ends of every cable in here. He has asked what to write on the one that doesn't go anywhere."
+	},
 	"reason": "A number we picked. Switch and router need the same.",
 	"reason_apart": "Or anybody who visits can open the medicine list.",
 	"next": {

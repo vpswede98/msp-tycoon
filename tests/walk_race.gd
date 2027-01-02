@@ -100,10 +100,17 @@ func _free_by(spot: Interactable) -> Array[Vector3]:
 			var here: Vector3 = Vector3(there.x, 0, there.z) + Vector3.FORWARD.rotated(Vector3.UP, TAU * float(turn) / 16.0) * far
 			here.y = track().floor_under(here)
 			var eyes: Vector3 = here + Vector3(0, 1.62, 0)
-			if _is_floor(here) and eyes.distance_to(there) < spot.reach and not _is_in_the_way(here, there, near):
+			if _is_floor(here) and eyes.distance_to(there) < spot.reach and not _is_hidden(spot, here, near):
 				free.append(here)
 	free.sort_custom(func(a: Vector3, b: Vector3) -> bool: return a.distance_to(player.global_position) < b.distance_to(player.global_position))
 	return free
+
+
+## The game's own rule: one reaches over a table and not through a wall. A person is looked at, so there nothing stands between.
+func _is_hidden(spot: Interactable, here: Vector3, near: float) -> bool:
+	if spot.kind == "person":
+		return _is_in_the_way(here, _middle_of(spot), near)
+	return track().is_behind_a_wall(spot, here + Vector3(0, 1.62, 0))
 
 
 func turn_to(point: Vector3) -> void:
@@ -215,7 +222,7 @@ func _part_told() -> void:
 		await _yellow_lamp()
 	else:
 		check("the yellow lamp is told", (firm()["seen"] as Dictionary).has(GuideRace.YELLOW), step())
-	await drive("office", Vector3(0.9, 0, 0.2))
+	await drive("office", Vector3(0.0, 0, 2.2))
 	await wait(1.5)
 	_notes()
 	if bool(race()["has_lamp"]):
@@ -336,7 +343,7 @@ func _part_hut() -> void:
 	check("it lies on the other side", track().drums.carried == -1)
 	await wait(0.6)
 	await snap("through")
-	print("        ", _card())
+	check("the card says to pick it up again", _card().contains("Pick up the drum again"), _card())
 	await go([Vector3(4.6, 0, -2.2), Vector3(9.2, 0, -2.2), BY_PIPE_EAST])
 	await turn_to(_drum_at(0))
 	await wait(0.3)
@@ -393,7 +400,7 @@ func _part_kiosk() -> void:
 	await _take_drum(1, BY_DRUMS)
 	await go(Array(TO_DOOR) + into_the_van())
 	await click_from_here("port", "t_van/3", "Plug in the end of the cable")
-	await go(out_of_the_van() + Array(OVER_THE_RAMP) + [Vector3(0.6, 0, 0.2), Vector3(-13.0, 0, 0.2), Vector3(-21.4, 0, 2.2)])
+	await go(out_of_the_van() + Array(OVER_THE_RAMP) + [Vector3(0.6, 0, 0.2), Vector3(-20.6, 0, 0.5), Vector3(-21.6, 0, 2.6), Vector3(-21.4, 0, 5.8)])
 	print("        left on the drum: %.1f" % track().drums.left(1))
 	await go([by("kiosk", 1.0, -1.8), by("kiosk", 0.95, -0.7)])
 	await click_from_here("port", "t_kio/1", "Plug in the other end", "kiosk_switch")
@@ -428,6 +435,7 @@ func _part_plugs() -> void:
 	await now_at("race_times")
 	await _short("t_times/eth0", "t_fin/2", "timing_box")
 	await now_at("race_cards")
+	player.global_position = by("kiosk", 0.95, -0.7)      # from inside, and not through the flap
 	await _short("t_cards/eth0", "t_kio/2", "card_machine")
 	await now_at("race_sheet")
 	_notes()
@@ -536,6 +544,10 @@ func _part_storm() -> void:
 	await snap("plug_in_the_grass")
 	_notes()
 	await now_at("race_again")
+	check("Jocke tells what it was", await until(func() -> bool: return _spoken().begins_with("There, the clock"), 12.0), _spoken())
+	var told: float = float(game.get("_line_ends_at"))
+	check("and nobody talks in the middle of it", not await until(func() -> bool: return not _spoken().begins_with("There, the clock"), told - float(game.call("_now")) - 1.0), _spoken())
+	await snap("told_why")
 	check("they line up again", await _is_heat(RaceHeats.Is.READY, 70.0))
 	await snap("once_more")
 
@@ -614,6 +626,8 @@ func _plug_the_loose_one(picture: String) -> void:
 	check("the plug is in the hand", game.get("_held") != null)
 	match str(plug["spot"]):
 		"kiosk":
+			if player.global_position.x > by("kiosk", 0.0, 0.0).x:
+				await go([Vector3(-15.8, 0, 7.4), Vector3(-18.4, 0, 7.3)])       # round the peg of its rope
 			await go([by("kiosk", 1.0, -2.2), by("kiosk", 0.95, -0.7)])
 		"caravan":
 			await go(into_the_van())
@@ -649,11 +663,40 @@ func _part_final() -> void:
 	await look(Vector3(-4.6, 0, -1.6), Vector3(1.0, 0.8, -14.0))
 	check("somebody wins", await until(func() -> bool: return str(race()["state"]) == RaceDay.EVENING, 150.0), str(race()["state"]))
 	await _is_said("that was the final", 8.0)
+	check("the evening comes", await until(func() -> bool: return bool(track().get("_is_dusk")) and not bool(game.get("_day_busy")), 30.0))
 	await now_at("race_roll")
-	check("the evening comes", await until(func() -> bool: return bool(track().get("_is_dusk")), 20.0))
-	await wait(4.0)
+	await wait(1.0)
 	await snap("evening")
 	_notes()
+
+
+## Something stops working while one of them is on his way out over the grass. He is out of the race all the same, and the others start again without him.
+func _part_off() -> void:
+	var host_here: GameHost = at("final")
+	await _begin(host_here)
+	await look(Vector3(-4.6, 0, -1.6), Vector3(1.0, 0.8, -14.0))
+	var heats: RaceHeats = track().heats
+	check("one leaves the track", await until(func() -> bool: return float(heats.get("_off")) >= 0.0, 90.0))
+	var laptop: int = int(_port("t_laptop/eth0")["cable_id"])
+	(game.get("_host") as GameHost).submit(DisconnectCableCommand.new(laptop))
+	check("the laptop is out", not bool(race()["all"]))
+	check("he stops", await until(func() -> bool: return float(heats.get("_off")) < 0.0, 20.0))
+	await wait(1.0)
+	equal_text("they wait, and nobody has counted it yet", [heats.is_now, int(race()["beat"])], [RaceHeats.Is.HALT, 0])
+	var there: Vector3 = heats.cars[RaceHeats.BENGAN].global_position
+	(game.get("_host") as GameHost).submit(ConnectCableCommand.new("t_laptop/eth0", "t_van/4"))
+	check("now it counts", await until(func() -> bool: return int(race()["beat"]) == 1, 5.0), str(race()["beat"]))
+	if not bool(race()["all"]):
+		await _plug_the_loose_one("after_the_laptop")
+	check("the others start again", await until(func() -> bool: return heats.is_now == RaceHeats.Is.RACE and float(heats.time) < 3.0, 90.0), str(heats.is_now))
+	await wait(3.0)
+	check("without him", not (heats.get("_on_track") as Dictionary).has(RaceHeats.BENGAN) and heats.cars[RaceHeats.BENGAN].global_position.distance_to(there) < 0.5, str(heats.get("_on_track")))
+	await look(Vector3(0.0, 0, -3.0), heats.cars[RaceHeats.BENGAN].global_position + Vector3(0, 0.6, 0))
+	await snap("without_him")
+
+
+func equal_text(what: String, got: Variant, wanted: Variant) -> void:
+	check(what, got == wanted, "%s and not %s" % [str(got), str(wanted)])
 
 
 # ---------------------------------------------------------------------------
@@ -662,6 +705,11 @@ func _part_final() -> void:
 func _part_evening() -> void:
 	await _starts(at("evening"), "race_roll")
 	await snap("evening")
+	await reach(spot_of("port", "t_fin/2"))
+	check("nobody is asked to pull a plug out", not prompt().contains("Pull") and not prompt().contains("Plug in"), prompt())
+	await snap("a_port_in_the_evening")
+	await click_world()
+	check("and it stays in", str(_port("t_fin/2")["peer"]) != "", str(_port("t_fin/2")))
 	await _view("the_field", Vector3(-2.0, 0, 4.0), Vector3(20.0, 0.6, -6.0))
 	var began: int = Time.get_ticks_msec()
 	for turn: int in 6:
@@ -680,6 +728,8 @@ func _part_evening() -> void:
 	await now_at("race_home")
 	_notes()
 	await use_spot("leave", "race_home", "the_car")
+	check("the map is open", places().outing.map.is_open)
+	await _click_map("garage")
 	check("home", await until(func() -> bool: return places().at != "track" and not bool(game.get("_day_busy")), 40.0), places().at)
 	await wait(2.5)
 	await snap("home")
@@ -784,6 +834,41 @@ func _part_wrong() -> void:
 	_notes()
 
 
+## Lasse and Bengan from the front, the side and behind, and everybody from ten metres. By a camera of its own, since nobody gets round Lasse.
+func _part_looks() -> void:
+	await _begin(at("laid"))
+	var eye := Camera3D.new()
+	game.add_child(eye)
+	eye.fov = 60.0
+	eye.environment = player.camera().environment
+	eye.attributes = player.camera().attributes
+	eye.current = true
+	(game.get("_hud") as Control).visible = false
+	for who: String in ["lasse", "bengan"]:
+		var body: Node3D = play().people[who]
+		for view: Array in [["front", 0.0, 2.0, 1.25], ["side", 75.0, 2.0, 1.25], ["behind", 180.0, 2.0, 1.25], ["face", 20.0, 1.0, 1.62], ["hands", -35.0, 1.1, 1.05]]:
+			var middle: Vector3 = body.global_position + Vector3(0, float(view[3]), 0)
+			var far_off: float = minf(float(view[2]), 0.85) if who == "lasse" else float(view[2]) * 0.7      # there is no more room in the kiosk
+			eye.global_position = middle + (body.global_basis.z.rotated(Vector3.UP, deg_to_rad(view[1])) * far_off) + Vector3(0, 0.12, 0)
+			eye.look_at(middle)
+			await wait(0.5)
+			await snap("%s_%s" % [who, view[0]])
+	for who: String in ["bengan", "rolf", "jocke", "micke"]:
+		var far: Node3D = play().people[who]
+		eye.global_position = far.global_position + far.global_basis.z * 10.0 + Vector3(0, 1.7, 0)
+		eye.look_at(far.global_position + Vector3(0, 1.0, 0))
+		await wait(0.3)
+		await snap("far_" + who)
+	for view: Array in [["generator", Vector3(35.0, 1.3, 16.2), Vector3(33.6, 0.3, 14.7)], ["leads", Vector3(36.5, 2.2, 19.5), Vector3(33.5, 0.0, 11.0)], ["lead_to_the_van", Vector3(30.4, 1.6, 9.2), Vector3(27.8, 0.4, 6.7)],
+			["lead_to_the_horse_box", Vector3(41.0, 1.7, 17.4), Vector3(43.8, 0.4, 15.0)]]:
+		eye.global_position = view[1] + Vector3(0, track().ways.height(Vector2(view[1].x, view[1].z)), 0)
+		eye.look_at(view[2] + Vector3(0, track().ways.height(Vector2(view[2].x, view[2].z)), 0))
+		await wait(0.3)
+		await snap(view[0])
+	eye.queue_free()
+	check("looked at", true)
+
+
 func _part_stands() -> void:
 	await _begin(at("heats"))
 	check("they stand on the line", await _is_heat(RaceHeats.Is.READY, 45.0))
@@ -850,16 +935,21 @@ func _measure_driving(level: String, view: String) -> void:
 		await process_frame
 	var took: Array[float] = []
 	var card: Array[float] = []
+	var slow: PackedStringArray = []      # when a picture took twice as long as it should, and how much of that was the game's own work
+	var begun: int = Time.get_ticks_msec()
 	var last: int = Time.get_ticks_usec()
 	for _picture: int in 120:
 		await process_frame
 		var now: int = Time.get_ticks_usec()
 		took.append((now - last) / 1000.0)
 		last = now
+		if took[-1] > 15.0:
+			slow.append("%d: %.1f, process %.1f, physics %.1f" % [Time.get_ticks_msec() - begun, took[-1], Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0, Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0])
 		card.append(RenderingServer.viewport_get_measured_render_time_gpu(viewport))
 	RenderingServer.viewport_set_measure_render_time(viewport, false)
 	took.sort()
 	card.sort()
 	print("RATE %s %s %s  %.0f pictures a second, slowest %.1f ms, graphics card %.2f ms, %d draws, %d triangles, %s" % [root.size, level, view, 1000.0 / took[60], took[-1], card[60],
 			Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME), Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME), "driving" if track().heats.is_driving() else "NOT DRIVING ANY MORE"])
+	print("SLOW ", " / ".join(slow))
 	await snap("rate_%s_%s" % [level, view])

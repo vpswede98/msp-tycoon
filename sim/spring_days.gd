@@ -58,6 +58,10 @@ static func _last_for_letters(its: SpringJob) -> int:
 	return GameDate.add_working_days(its.letters_day, int(SpringJob.value("letters_wait")))
 
 
+static func _last_for_chairs(its: SpringJob) -> int:
+	return mini(GameDate.add_working_days(its.chairs_day, int(SpringJob.value("chairs_wait"))), its.visit_day)
+
+
 ## There is an evening left for one more chair before the home, or before the shop wants to know.
 static func can_marita_come(firm: Firm) -> bool:
 	return firm.spring.stage == SpringJob.CHAIRS and firm.spring.turn == 1 and GameDate.add_working_days(firm.day, int(SpringJob.value("marita_after"))) < firm.spring.visit_day
@@ -144,11 +148,13 @@ static func waiting(firm: Firm) -> Array[Dictionary]:
 			if at >= 0:
 				return [{"day": at, "text": str(words["letters"]), "unforeseen": true}]
 		SpringJob.LETTERS:
-			return [{"day": again, "text": str(words["again"]), "told": true}]
+			var letters: Dictionary = {"day": again, "text": str(words["again"]), "told": true}
+			return [letters if again < _last_for_letters(its) else _given_up(its, letters, its.note == SpringJob.UP)]
 		SpringJob.NOTE:
 			return [{"day": maxi(again, its.chairs_day), "text": str(words["chairs" if its.turn == 1 else "one_more"]), "told": true}]
 		SpringJob.CHAIRS:
-			return [{"day": again, "text": str(words["chairs_again"]), "told": true}]
+			var chairs: Dictionary = {"day": again, "text": str(words["chairs_again"]), "told": true}
+			return [chairs if again < _last_for_chairs(its) else _given_up(its, chairs)]
 		SpringJob.BEFORE:
 			var to_homes: bool = str(its.letters["homes"]["answer"]) == SpringJob.WAIT
 			return [{"day": maxi(again, its.visit_day), "text": str(words["visit" if to_homes else "shop"]).format({"at": str(SpringJob.value("visit")["at"])}), "told": true}]
@@ -159,7 +165,10 @@ static func waiting(firm: Firm) -> Array[Dictionary]:
 		SpringJob.ANSWER:
 			return [{"day": again, "text": str(words["open"]), "told": true}]
 		SpringJob.SHOP:
-			return [{"day": again, "text": str(words["shop"]), "told": true}]
+			var shop: Dictionary = {"day": again, "text": str(words["shop"]), "told": true}
+			if its.tries + 1 >= int(SpringJob.value("calls_most")):
+				shop["then"] = -1  # he has given up by then
+			return [shop]
 		SpringJob.OVER:
 			var later: Array[Dictionary] = HomeDay.waiting(firm)
 			later.append_array(ShopDay.waiting(firm))
@@ -175,6 +184,19 @@ static func waiting(firm: Firm) -> Array[Dictionary]:
 
 # ---------------------------------------------------------------------------
 # What a day brings
+
+## The day somebody stops waiting for an answer brings nothing by itself, so nobody is brought in for it. What it leads to has a day of its own: the
+## three who sit down when the note hangs, or the home that is looked at, or the shop that wants to know. Nothing at all when all have been told no.
+static func _given_up(its: SpringJob, event: Dictionary, has_note: bool = false) -> Dictionary:
+	var words: Dictionary = SpringJob.words("calendar")
+	event["then"] = -1
+	if has_note and its.chairs_day > 0:
+		event.merge({"then": maxi(int(event["day"]), its.chairs_day), "then_text": str(words["chairs"])}, true)
+	elif Array(SpringJob.BOTH).any(func(who: String) -> bool: return str(its.letters[who]["answer"]) == SpringJob.WAIT):
+		var to_homes: bool = str(its.letters["homes"]["answer"]) == SpringJob.WAIT
+		event.merge({"then": maxi(int(event["day"]), its.visit_day), "then_text": str(words["visit" if to_homes else "shop"]).format({"at": str(SpringJob.value("visit")["at"])})}, true)
+	return event
+
 
 static func new_day(sim: NetworkSim) -> Array[Dictionary]:
 	var firm: Firm = sim.firm
@@ -198,7 +220,7 @@ static func new_day(sim: NetworkSim) -> Array[Dictionary]:
 				its.come_to(SpringJob.CHAIRS, firm.day)
 				out.append(_event(firm, "spring_chairs" if its.turn == 1 else "spring_marita"))
 		SpringJob.CHAIRS:
-			if is_work and (firm.day >= GameDate.add_working_days(its.chairs_day, int(SpringJob.value("chairs_wait"))) or firm.day >= its.visit_day):
+			if is_work and firm.day >= _last_for_chairs(its):
 				firm.staff.looking = false
 				its.hired = SpringJob.NOBODY
 				after_chairs(sim)

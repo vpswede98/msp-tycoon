@@ -78,6 +78,72 @@ func built(h: GameHost) -> void:
 	h._sim.after_command("add_rule")
 
 
+## The morning until everything can be copied: whoever is with us makes the machines while the player copies to the disk.
+func copied(h: GameHost) -> void:
+	does(h, ShopDriveCommand.new("table"))
+	works(h, "machines", "ours", "server")
+	works(h, "out")
+	until_free(h)
+	works(h, "ways", "ours")
+	until_free(h)
+	works(h, "fetch", "ours")
+	until_free(h)
+	works(h, "in", "ours")
+	until_free(h)
+
+
+## The same as somebody of ours makes, by the player alone at the server: three machines on a network of their own, the second address, and a door for each.
+func by_hand(h: GameHost) -> void:
+	var gate: String = IspLines._gate(h._sim).id
+	var net: Dictionary = ShopHands._net_for(h._sim, NetworkSim.SERVER)
+	for owner: String in ShopDay.OWNERS:
+		var size: Dictionary = ShopDay.value("machines")[owner]
+		does(h, CreateMachineCommand.new(ShopDay.words("machine_names")[owner], int(size["memory"]), int(size["disk"]), str(size["system"]), Ip.to_text(ShopHands._free_address(h._sim, net)), Ip.to_text(int(net["mask"])),
+				Ip.to_text(int(net["router"])), owner, int(net["tag"]), NetworkSim.SENDER, NetworkSim.SERVER, ShopHands._nic_of(h._sim, NetworkSim.SERVER)))
+		does(h, SetMachinePowerCommand.new(ShopDay.machine_of(h._sim, owner).id, true))
+	_own_net(h, gate, int(net["tag"]))
+	if h._sim.firm.extra_state() == "none":
+		does(h, OrderExtraAddressCommand.new())
+	if h._sim.dev(gate).extra_ip < 0:
+		does(h, SetExtraAddressCommand.new(gate, h._sim.firm.extra_address()))
+	for owner: String in ShopDay.OWNERS:
+		_door(h, gate, owner)
+
+
+func _own_net(h: GameHost, gate: String, tag: int) -> void:
+	var port: String = ShopHands._managed_port(h._sim, NetworkSim.SERVER)
+	if port == "" or tag == 0:
+		return
+	var own: Dictionary = ShopDay.value("own_net")
+	var switch_id: String = h._sim.device_of(port)
+	var to_router: String = ShopHands._port_to(h._sim, switch_id, h._sim.dev(gate), h._sim.port_at(port).vlan)
+	does(h, SetVlanCommand.new(switch_id, tag, str(own["name"])))
+	for through: String in [port, to_router]:
+		var it: NetworkSim.SimPort = h._sim.port_at(through)
+		if not it.trunk or not it.allowed.is_empty() and not it.allowed.has(tag):
+			does(h, SetPortVlanCommand.new(switch_id, h._sim.port_name_of(through), "trunk", it.vlan, (it.allowed if it.trunk else [it.vlan]) + [tag]))
+	does(h, SetRouterNetCommand.new(gate, 0, {"name": str(own["name"]), "ip": str(own["ip"]), "mask": str(own["mask"]), "port": h._sim.port_name_of(h._sim.peer_of(to_router)), "tag": tag}))
+	var nets: Array = h._sim.dev(gate).nets
+	for one: RouterNet in nets.filter(func(each: RouterNet) -> bool: return each.tag == tag):
+		for other: RouterNet in nets:
+			if other != one and (one.reach.has(other.id) or other.reach.has(one.id)):
+				does(h, SetReachCommand.new(gate, one.id, other.id, false))
+				does(h, SetReachCommand.new(gate, other.id, one.id, false))
+
+
+## Let in on the first of our addresses where the port isn't open to everybody already. The list only from the packing room.
+func _door(h: GameHost, gate: String, owner: String) -> void:
+	var is_list: bool = owner == ShopDay.LIST
+	var inside: int = int(ShopDay.value("port"))
+	var port: int = ShopWork.LIST_PORT if is_list else inside
+	for outside_nr: int in range(1, IspLines.own_addresses(h._sim).size() + 1):
+		if h._sim.dev(gate).rules.any(func(rule: Dictionary) -> bool: return int(rule["outside"]) == outside_nr and int(rule["port"]) in [0, port] and str(rule["from"]) == FirewallRule.ANY and str(rule["action"]) == FirewallRule.ALLOW):
+			continue
+		does(h, AddRuleCommand.new(gate, {"from": Ip.to_text(ShopDay.old_address()) if is_list else FirewallRule.ANY, "outside": outside_nr, "proto": "tcp", "port": port,
+				"to_ip": Ip.to_text(h._sim.port_address(ShopDay.machine_of(h._sim, owner).id + "/" + Hosting.PORT)), "to_port": inside}))
+		return
+
+
 func outside(h: GameHost, owner: String) -> String:
 	for address: int in IspLines.own_addresses(h._sim):
 		if ShopClock.answers(h._sim, "net:unknown", address) == ShopDay.machine_of(h._sim, owner).id:

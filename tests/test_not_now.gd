@@ -18,8 +18,16 @@ class Refuses:
 		return super()
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		SpringJob.forced = -1
+		Roofs.forced = -1
+
+
 func _refuse() -> GameHost:
 	var h: GameHost = written()
+	SpringJob.forced = 0  # nor the spring's
+	Roofs.forced = 0
 	Care.forced = 0  # nobody here plays the autumn's evenings
 	does(h, SettleZebCommand.new("not_now"))
 	return h
@@ -37,6 +45,8 @@ func _on(h: GameHost, days: int) -> Array[int]:
 ## Every evening from the answer to the end of the story. The papers are done at once, or left hanging for some days.
 func test_no_long_stretch() -> void:
 	var h: GameHost = zeb_ready(true)
+	SpringJob.forced = 0  # this player knows nothing of the spring
+	Roofs.forced = 0
 	var player := Refuses.new()
 	player.deal = "not_now"
 	player.who = "alone"

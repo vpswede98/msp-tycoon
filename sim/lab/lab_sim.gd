@@ -21,6 +21,7 @@ var ospf: Dictionary = {}  # router -> what it is told of OSPF. See LabOspf
 var lists: Dictionary = {}  # router -> its access lists, and where they stand. See LabAcl
 var fault_word: String = ""  # while a router tells somebody that it can't get something further: what kind of message that is, as in LabAclWords.ICMP
 var asked: Dictionary = {}  # how far LabCheck.say() has come with each thing it has found
+var tried: Dictionary = {}  # what was sent last, by hand: see again()
 var pools: Dictionary = {}  # server, machine or router -> [LabPool]: the ranges it hands out addresses from
 var line_from: Dictionary = {}  # computer -> the line that its address comes from, when it is plugged straight in to one
 var lent: Dictionary = {}  # computer -> the address it was lent. See LabLease
@@ -841,6 +842,26 @@ func connect_port(from_device: String, target: int, port: int, proto: String = "
 	var out: Dictionary = super(_sent_by(from_device), target, port, proto, page_of)
 	hold_rings(false)
 	return out
+
+
+## The same question as the one that `result` came of, as it goes now. {} when whoever asked is gone.
+func again(result: Dictionary) -> Dictionary:
+	var from: String = result["from"]
+	if not has_device(from) and hosting.machine(from) == null:
+		return {}
+	var to: String = str(result["name"]) if str(result.get("name", "")) != "" else str(result["target"])
+	var address: int = Ip.parse(to)
+	if result.has("proto"):
+		return connect_port(from, address, int(result["port"]), result["proto"]) if address >= 0 else connect_name(from, to, int(result["port"]), result["proto"])
+	return lookup(from, to) if result.has("lookup") else ping(from, address) if address >= 0 else ping_name(from, to)
+
+
+## A name that could not be looked up has words of its own here. See LabNames.
+func _finish(result: Dictionary, code: String, fail_device: String, fail_port: String, values: Dictionary, variant: String, is_ping: bool) -> Dictionary:
+	super(result, code, fail_device, fail_port, values, variant, is_ping)
+	if LabNames.CODES.has(code):
+		LabNames.lead_on(self, result)
+	return result
 
 
 ## A routed port has no socket on an internet side.

@@ -45,6 +45,8 @@ func _step_of(h: GameHost, expected: String) -> void:
 	_steps.append(step)
 	for key: String in ["say", "ask", "task", "where"]:
 		var text: String = SiteLines.step(state, _isp(), step, key)
+		if step == GuideRoofs.CALL and key == "say" and text == "":
+			continue      # the phone rings, and the card says so
 		_clean(text, "%s %s" % [step, key], step != "roofs_trace")
 		if BEFORE_THE_STOP.has(step):
 			check(not text.to_lower().contains("route "), "%s %s: nothing has been seen of a route yet: %s" % [step, key, text])
@@ -72,6 +74,19 @@ func _call_from(h: GameHost, label: String) -> void:
 
 
 ## The whole of it as it was meant, from the call to the evening it is done.
+## The two letters of January can come on the day Jocke calls from the roof. The phone rings where the player stands, and the letters lie in the office.
+func test_the_phone_before_the_letters() -> void:
+	with_january = true
+	_kept.clear()
+	var h: GameHost = at("rings")
+	equal(str((firm(h)["spring"] as Dictionary).get("stage", "")), SpringJob.LETTERS, "both came on %s" % firm(h)["date"]["text"])
+	_step_of(h, "roofs_call")
+	_call_from(h, "call")
+	does(h, AnswerRoofsCommand.new(false))
+	equal(Guide.step(h.get_state()), "spring_read", "and then the letters")
+	_kept.clear()  # the other tests here have no letters in them
+
+
 func test_every_step_in_turn() -> void:
 	var h: GameHost = at("rings")
 	_step_of(h, "roofs_call")

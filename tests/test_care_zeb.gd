@@ -79,6 +79,9 @@ func test_the_five_evenings_beside_his_calls() -> void:
 func test_where_the_story_ends() -> void:
 	Care.forced_c2 = 0
 	Auction.forced = 0
+	# This is the end of a story without the winter and the spring. Where the whole one ends is in tests/test_spring_end.gd.
+	Roofs.forced = 0
+	SpringJob.forced = 0
 	var h: GameHost = at(4)
 	check(not bool(EndDayCommand.rest(h._sim, h.get_state())["over"]), "not on the fourth")
 	h = at(5)
@@ -97,6 +100,8 @@ func test_where_the_story_ends() -> void:
 	check(SiteLines.step(h.get_state(), {}, Guide.step(h.get_state()), "task").contains("as far as the story goes"), "and the card says it: " + Guide.step(h.get_state()))
 	Care.forced_c2 = -1
 	Auction.forced = -1
+	Roofs.forced = -1
+	SpringJob.forced = -1
 
 
 ## The calendar gives the day of an evening nobody has spoken of, and not what it is.

@@ -1,6 +1,6 @@
 {
 	"order": ["gittan", "zeb", "tomas", "ingegerd"],
-	"others": {"clinic": "the clinic", "shop_clocks": "the clock shop", "shop_barometers": "the barometer shop", "shop_list": "the shelf list"},
+	"others": {"clinic": "the clinic", "shop_clocks": "the clock shop", "shop_barometers": "the barometer shop", "shop_list": "the stock list"},
 	"unknown_visitor": "net:unknown",
 	"note_days": 4,
 	"move_minutes": 30,

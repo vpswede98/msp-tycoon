@@ -14,6 +14,7 @@ func _notification(what: int) -> void:
 		RaceDay.forced = -1
 		Rings.forced = -1
 		SpringJob.forced = -1
+		Roofs.forced = -1
 		Auction.forced = -1
 		Care.forced = -1
 
@@ -23,6 +24,8 @@ func sim(h: GameHost) -> NetworkSim:
 
 
 func came(first: String = "homes", who: String = "malin", money: int = 28000) -> GameHost:
+	if RaceDay.forced == -1:
+		RaceDay.forced = 0      # Micke calls about it the same evening. Whoever tests that turns it on first
 	var h: GameHost = on("over", who)
 	var its_own: SpringJob = rules(h)
 	if first != "homes":

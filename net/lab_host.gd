@@ -93,6 +93,9 @@ func _carry_out(command: NetCommand) -> Dictionary:
 	var reply: Dictionary = NetCommand.accept()
 	reply.merge(command.apply(_sim), true)
 	_sim.firm.last_try = {}
+	for kind: String in ["ping", "connect", "lookup"]:
+		if reply.has(kind):
+			sheet().tried = (reply[kind] as Dictionary).merged({"lookup": true} if kind == "lookup" else {})
 	return reply
 
 
@@ -201,6 +204,7 @@ func _take(data: Dictionary) -> bool:
 		return false
 	loaded._rng.state = _sim._rng.state
 	loaded.asked = sheet().asked
+	loaded.tried = sheet().tried
 	_sim = loaded
 	return true
 
@@ -211,6 +215,7 @@ func _take(data: Dictionary) -> bool:
 func load_save(data: Dictionary) -> bool:
 	if not _take(data):
 		return false
+	sheet().tried = {}
 	_back.clear()
 	_ahead.clear()
 	_log.clear()

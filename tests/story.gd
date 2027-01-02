@@ -5,6 +5,7 @@ extends "res://tests/case_firm.gd"
 
 const DAY_CARD := "res://game/garage/day_card.gd"
 const TRIES_AT_A_STEP := 12
+const SpringPlayer := preload("res://tests/spring_player.gd")
 
 var h: GameHost
 var lines: PackedStringArray = PackedStringArray()
@@ -103,13 +104,13 @@ func _problem(text: String) -> void:
 func _begin(reply: Dictionary) -> void:
 	var step: String = _step()
 	var date: Dictionary = firm(h)["date"]
-	evenings.append({"day": int(firm(h)["day"]), "days": int(reply.get("days", 0)), "step": step, "idle": Guide.is_idle(step) and not Guide.is_morning_after(h.get_state()) and not Guide.waits_for_stamp(h.get_state())})
+	evenings.append({"day": int(firm(h)["day"]), "days": int(reply.get("days", 0)), "step": step, "idle": _is_free(step) and not Guide.is_morning_after(h.get_state()) and not Guide.waits_for_stamp(h.get_state())})
 	_write("\n=== EVENING %d. %s %d, day %d, %s%s" % [evenings.size(), date["text"], date["year"], firm(h)["day"], GameDate.time_text(int(firm(h)["clock"])),
 			", after %d days" % reply["days"] if int(reply.get("days", 0)) > 1 else ""])
 	# The morning after the night there is a mail to read.
 	# An evening when Zeb has written is not empty, whatever the step is called.
 	var written: bool = reply.has("events") and types(reply).has("zeb_mail")
-	if Guide.is_idle(step) and not written and not Guide.is_morning_after(h.get_state()) and not Guide.waits_for_stamp(h.get_state()):
+	if _is_free(step) and not written and not Guide.is_morning_after(h.get_state()) and not Guide.waits_for_stamp(h.get_state()):
 		_problem("THIS EVENING BEGINS IDLE: " + step)
 	# What he says is said again on a new evening, also when the words are the same.
 	for key: String in _shown.keys():
@@ -127,6 +128,9 @@ func _begin(reply: Dictionary) -> void:
 		for event: Dictionary in reply["events"]:
 			if str(event["type"]) == "stop_done" and not DayCard.is_late(event) and int(firm(h)["day"]) - int(event["day"]) <= 1:
 				_how_it_went(event["what"], "tonight", int(event["back_at"]))
+		var after: String = FriendLines.new(h.get_state(), _friend, _isp, _letters).after_days(reply, false)
+		if after != "":
+			_write("  JOCKE  " + after)
 	_write("  MONEY  %d kr, owed to Jocke %d kr" % [firm(h)["money"], firm(h)["loan"]])
 
 
@@ -155,6 +159,11 @@ func _settle() -> String:
 	return step
 
 
+## Nothing to do at this step but go home. The heats at the gravel pit are watched, and the yellow lamp is told once.
+func _is_free(step: String) -> bool:
+	return Guide.is_idle(step) and not SpringPlayer.owns(step)
+
+
 func _step() -> String:
 	return Guide.step(h.get_state())
 
@@ -168,8 +177,8 @@ func _show(step: String) -> void:
 		var text: String = said.step(step, part[0])
 		if _is_new(step + part[0], text):
 			_write("  %s  %s" % [part[1], text])
-			# When Micke has sat down, nothing more is said.
-			if text == "" and not (step == "stage_end" and part[0] == "say"):
+			# When Micke has sat down, nothing more is said. Neither where the line is there and left empty on purpose.
+			if text == "" and not (part[0] == "say" and (step == "stage_end" or _meant_to_be_silent(step))):
 				_problem("%s has no words for \"%s\"" % [step, part[0]])
 	var brief: String = said.step(step, "where")
 	said.in_full = true
@@ -178,6 +187,11 @@ func _show(step: String) -> void:
 	var note: PackedStringArray = said.note(step)
 	if _is_new("note", " | ".join(note)):
 		_write("  NOTE  " + " | ".join(note).replace("\n", " / "))
+
+
+## A step whose first line is written down as nothing: the telephone rings, or what to do says it all. A line that is missing is no such step.
+func _meant_to_be_silent(step: String) -> bool:
+	return str((SiteLines._data()["steps"] as Dictionary).get(step, {}).get("say", "missing")) == ""
 
 
 func _is_new(key: String, text: String) -> bool:
@@ -216,13 +230,15 @@ func _show_mails() -> void:
 		if not buttons.is_empty() and _is_new("buttons_" + str(mail["id"]), " ".join(buttons)):
 			_write("  BUTTONS under %s's mail  %s" % [mail["from"], " ".join(buttons)])
 			for action: Dictionary in mail["actions"]:
-				_try_button(str(mail["id"]), str(action["id"]))
+				_try_button(str(mail["id"]), str(action["id"]), action.get("command", {}) as Dictionary)
 
 
-func _try_button(mail_id: String, action: String) -> void:
+func _try_button(mail_id: String, action: String, its_own: Dictionary = {}) -> void:
 	var who: String = FirmMail.sender(mail_id)
 	var command: NetCommand
-	if action == "answer":
+	if not its_own.is_empty():
+		command = NetCommand.from_dict(its_own)
+	elif action == "answer":
 		command = AnswerCustomerCommand.new(who)
 	elif action == "try":
 		command = AskCustomerCommand.new(who)
@@ -234,7 +250,7 @@ func _try_button(mail_id: String, action: String) -> void:
 		command = ReachFromMachineCommand.new(str(Guide.machine_of(h.get_state(), who)["id"]), "pc1")
 	elif action == "page":
 		command = ConnectCommand.new("pc1", str(Guide.machine_of(h.get_state(), who)["ip"]), 80)
-	elif action == "why":
+	elif action in ["why", "shop_names"]:  # only opens a page
 		return
 	if command == null:
 		_problem("a button that does nothing: " + action)
