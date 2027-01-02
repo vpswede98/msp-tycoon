@@ -31,6 +31,8 @@ static func step(state: Dictionary, isp: Dictionary, step_id: String, key: Strin
 	var found: Variant = words.get(key, "")
 	if found is Array:
 		found = found[turn(state) % (found as Array).size()]
+	if is_said and step_id in BY_THE_HOUR and not bool((state["firm"].get("rest", {}) as Dictionary).get("over", false)) and GuideSpring.meanwhile(state) != "":
+		found = GuideSpring.meanwhile(state)
 	if step_id in BY_THE_HOUR and is_daytime(state["firm"]):
 		found = str(found).replace("tonight", "today")
 	# He tells that Tomas has rung before anything else, whoever comes next.

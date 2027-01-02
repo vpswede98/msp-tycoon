@@ -2,7 +2,7 @@ extends "res://tests/screen_test.gd"
 ## Two offices with a router each, put together with nothing but the mouse and the keys: put out, joined, set up, tried, broken and mended.
 ## walk.sh <tree> <name> walk_network [1920x1080]
 
-const HOME := "user://test_walk_network"
+var HOME: String = "user://test_" + (get_script() as Script).resource_path.get_file().get_basename()   ## each walk its own, since they are played at the same time
 
 var out: String = ""
 var passed: int = 0

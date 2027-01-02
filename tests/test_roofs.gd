@@ -31,8 +31,10 @@ func test_no_is_an_answer() -> void:
 func test_nobody_picks_up() -> void:
 	var h: GameHost = at("rings")
 	var rung: Array = []
+	var saturday: int = h._sim.firm.roofs.day
 	for _evening: int in 5:
 		rung.append_array((does(h, EndDayCommand.new())["events"] as Array).filter(func(one: Dictionary) -> bool: return str(one["type"]) == "roofs_rings"))
+		check(not int(firm(h)["day"]) in [saturday, saturday + 1], "nobody is brought in on %s, when he does not call" % firm(h)["date"]["text"])
 	equal(rung.size(), 2, "he calls again on Thursday and on Friday")
 	equal(str(roofs(h)["state"]), "no", "and then the Saturday has gone")
 

@@ -2,6 +2,11 @@ extends "res://tests/case.gd"
 ## Every way the host can refuse a command, and what a refusal leaves behind.
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		Rings.forced = -1
+
+
 func _refused(reply: Dictionary, code: String, field: String, label: String) -> void:
 	check(not bool(reply["ok"]), label + ": should be refused")
 	equal(str(reply.get("code", "")), code, label + ": code")
@@ -37,9 +42,31 @@ func test_port_in_use() -> void:
 
 func test_same_device() -> void:
 	var h: GameHost = host()
-	_refused(cable(h, "switch/1", "switch/2"), "SAME_DEVICE", "", "switch to itself")
+	Rings.forced = 0
+	_refused(cable(h, "switch/1", "switch/2"), "SAME_DEVICE", "", "switch to itself, as long as nothing counts rings")
+	Rings.forced = 1
 	_refused(cable(h, "router/eth0", "router/eth1"), "SAME_DEVICE", "", "router to itself")
 	_refused(cable(h, "pc1/eth0", "pc1/eth0"), "SAME_DEVICE", "", "one port twice")
+	_refused(cable(h, "switch/1", "switch/1"), "SAME_DEVICE", "", "one port of the switch twice")
+
+
+## On the first bench too: the cable goes in, and the ping says what it does and which one to pull out.
+func test_a_switch_cabled_to_itself() -> void:
+	Rings.forced = 1
+	var h: GameHost = host()
+	cable(h, "pc1/eth0", "switch/1")
+	cable(h, "pc2/eth0", "switch/2")
+	pc(h, "pc1", "192.168.1.10", "255.255.255.0")
+	pc(h, "pc2", "192.168.1.20", "255.255.255.0")
+	equal(ping(h, "pc1", "192.168.1.20")["code"], "OK", "before")
+	var id: int = int(cable(h, "switch/5", "switch/8").get("cable_id", -1))
+	check(id > 0, "the cable goes in")
+	var result: Dictionary = ping(h, "pc1", "192.168.1.20")
+	equal(result["code"], "LOOP", "nothing else gets through")
+	for words: String in ["port 5", "port 8", "the same box", "pull that cable out"]:
+		check(str(result["plain"]).contains(words), "%s: %s" % [words, result["plain"]])
+	h.submit(DisconnectCableCommand.new(id))
+	equal(ping(h, "pc1", "192.168.1.20")["code"], "OK", "and it is out again")
 
 
 func test_unknown_port() -> void:

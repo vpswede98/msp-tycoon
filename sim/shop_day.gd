@@ -357,12 +357,25 @@ static func how_it_is(sim: NetworkSim) -> Dictionary:
 # ---------------------------------------------------------------------------
 # The state for the game, and the save
 
+## What Jocke says about the day after, when something was left there, or "".
+static func _left(sim: NetworkSim) -> String:
+	var its: Dictionary = of(sim.firm)
+	if str(its["stage"]) != WAITING or not bool(its["begun"]):
+		return ""
+	var faults: Array = ShopEnd.faults(sim)
+	var at: int = maxi(GameDate.working_day_from(sim.firm.day + 1), int(its["day"]))
+	var texts: Dictionary = words("left")
+	var what: String = "orders" if not faults.is_empty() and str(faults[0]["id"]) in ["orders", "order"] else "other"
+	return str(texts[what]).format({"date": texts["tomorrow"] if at == sim.firm.day + 1 else str(texts["on"]).format({"date": SpringJob._date(at)})})
+
+
 static func snapshot(sim: NetworkSim) -> Dictionary:
 	var its: Dictionary = of(sim.firm)
 	var out: Dictionary = its.duplicate(true)
 	out["is_today"] = is_today(sim.firm)
 	out["pad"] = ShopEnd.pad(sim) if is_over(sim.firm) else []
 	if not is_today(sim.firm):
+		out["left"] = _left(sim)
 		return out
 	out["end"] = end_of(sim)
 	out["works"] = ShopWork.all(sim)

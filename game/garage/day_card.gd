@@ -78,6 +78,8 @@ static func lines(state: Dictionary, reply: Dictionary, words: Dictionary, lette
 			key = {"barbro_door": "barbro_there", "barbro_back": "barbro_back_there"}[key]
 		if key in ["errand_warned", "errand_lost"] and (OutWork.read_file(OutWork.CARDS_PATH)["days"] as Dictionary).has("%s_%s" % [key, event["errand"]]):
 			key = "%s_%s" % [key, event["errand"]]
+		if key == "march_practice" and int(((state["firm"]["spring"] as Dictionary)["march"] as Dictionary)["change_day"]) < 0:
+			key = "march_practice_no_post"
 		if key == "rolf_phone" and bool(event["again"]):
 			key = "rolf_phone_again"
 		if is_late(event):

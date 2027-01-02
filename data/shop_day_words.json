@@ -24,9 +24,9 @@
 		"alone": "You're on your own today. When you're at the server, he can do what you tell him over the telephone.",
 		"way": "Click the garage door, then Barometerboden on the map. Or stay here: click the phone, and ask {who} to drive there.",
 		"way_alone": "Click the garage door, then Barometerboden on the map. You can make the machines for him before you go.",
-		"first": "The two web shops and the shelf list are moving to our server.",
+		"first": "The two web shops and the stock list are moving to our server.",
 		"again": "There's something left to do at Barometerboden.",
-		"ask_there": "Click the phone, and ask {who} to do it.",
+		"ask_there": "Click the phone and ask {who} to do it, or drive to Barometerboden and do it yourself.",
 		"ask_ours": "It's done at our server. Call {who} on the telephone on the cupboard, or drive back.",
 		"drive_back": "It's done at our server, so drive back. The way out is the door to the yard.",
 		"done_ours": "Click the phone, call Sixten Lagerlund, and say that it's all for today.",
@@ -52,9 +52,9 @@
 			"computer": "Leave it on for as long as somebody comes to it. The button is on its front."
 		}
 	},
-	"owners": {"shop_clocks": "the clock shop", "shop_barometers": "the barometer shop", "shop_list": "the shelf list"},
-	"owners_long": {"shop_clocks": "Barometerboden, the clocks", "shop_barometers": "Barometerboden, the barometers", "shop_list": "Barometerboden, the shelf list"},
-	"machine_names": {"shop_clocks": "Shop clocks", "shop_barometers": "Shop barometers", "shop_list": "Shop shelf list"},
+	"owners": {"shop_clocks": "the clock shop", "shop_barometers": "the barometer shop", "shop_list": "the stock list"},
+	"owners_long": {"shop_clocks": "Barometerboden, the clocks", "shop_barometers": "Barometerboden, the barometers", "shop_list": "Barometerboden, the stock list"},
+	"machine_names": {"shop_clocks": "Shop clocks", "shop_barometers": "Shop barometers", "shop_list": "Shop stock list"},
 	"lamp_names": {"shop_clocks": "Clock shop", "shop_barometers": "Barometer shop"},
 	"people": {
 		"gittan": "Gittan", "ingegerd": "Ingegerd", "fors": "K. Fors in Åmål", "tomas": "Tomas", "agneta": "Agneta", "birgitta": "Birgitta at the clinic", "lind": "a Mrs Lind in Nora",
@@ -75,8 +75,8 @@
 	},
 	"wishes_head": "What Sixten Lagerlund wants",
 	"wishes": [
-		"Both shops and the shelf list stand on a computer at yours, and people can buy from both by the names they know.",
-		"The shelf list opens here in the packing room, and nowhere else.",
+		"Both shops and the stock list stand on a computer at yours, and people can buy from both by the names they know.",
+		"The stock list opens here in the packing room, and nowhere else.",
 		"None of your other customers can get at my things, and I can't get at theirs.",
 		"Every order is in one place, and only once.",
 		"The printer prints them without the old computer.",
@@ -300,7 +300,7 @@
 		"malin": {"out": "do both shops use the same password? they do, don't they", "machines": "i gave them a password each. i had a feeling"},
 		"kent_ove": {"out": "That kitchen clock on the left had stopped. It only needed to hang straight, so it's going now.", "in": "He's got a clock from the station in Hudiksvall. I've waited under that one."},
 		"dragan": {"out": "The telephone rang and he had string on his hands, so I answered. I have sold two barometers.", "in": "He asked me on the telephone if I want to work Saturdays. I said that I have a job."},
-		"marita": {"out": "His shelf list and the computer disagree about eleven things. I've written them down for him.", "in": "The list has two shelves that are called B. I've asked him which one he means."}
+		"marita": {"out": "His stock list and the computer disagree about eleven things. I've written them down for him.", "in": "The list has two shelves that are called B. I've asked him which one he means."}
 	},
 	"coffee": [
 		"They were my father's, the first ones. He mended them for people who never came back for them.",
@@ -331,20 +331,26 @@
 		"machine_off": "The machine for {which} is off.",
 		"small": "The machine for {which} is too small. It needs {memory} MB of memory and {disk} GB of disk.",
 		"files": "The files are still only on the old computer.",
-		"orders": "Some orders are on the old computer and not at ours. Send what has come in since the last copy.",
-		"order": "One order is on the old computer and not at ours. Send what has come in since the last copy.",
+		"orders": "Some orders came in on the old computer after the copy was made. They have to be copied to our server too.",
+		"order": "One order came in on the old computer after the copy was made. It has to be copied to our server too.",
 		"closed": "The shops aren't open at ours yet.",
 		"name": "The name {name} still leads to the old computer.",
 		"shop": "Whoever goes to {name} doesn't get to {which} at ours.",
-		"list": "The shelf list doesn't open in the packing room.",
-		"list_open": "Anybody on the internet can open the shelf list. Only the packing room should.",
+		"list": "The stock list doesn't open in the packing room.",
+		"list_open": "Anybody on the internet can open the stock list. Only the packing room should.",
 		"apart": "{machine} and {other} can reach each other. They belong to different customers.",
 		"apart_pc": "{machine} can reach {other}, and that one is ours.",
 		"others": "Something of {customer}'s worked this morning and doesn't now.",
 		"twice": "An order is in both places. Somebody has to go through them with Sixten Lagerlund.",
-		"printer": "The printer can't get at the shelf list by itself, so no orders from ours are printed.",
+		"printer": "The printer can't get at the stock list by itself, so no orders from ours are printed.",
 		"notice": "Sixten Lagerlund hasn't seen that we notice when a shop stops.",
 		"computer": "The old computer is still under the table."
+	},
+	"left": {
+		"tomorrow": "tomorrow",
+		"on": "on {date}",
+		"orders": "The shops are on our server now, but some orders are still on the old computer. Sixten Lagerlund expects you {date} at ten.",
+		"other": "There's something left to do at Barometerboden. Sixten Lagerlund expects you {date} at ten."
 	},
 	"leave": {
 		"done": "Then the old computer is gone, and I can still hear the bell. Thank you.",

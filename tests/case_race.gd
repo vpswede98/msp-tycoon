@@ -13,16 +13,20 @@ const VAN3 := "t_van/3"
 const SHORTS: Array = [["t_laptop/eth0", "t_van/4"], ["t_screen/eth0", "t_van/5"], ["t_times/eth0", "t_fin/2"], ["t_cards/eth0", "t_kio/2"]]
 
 
+## The race and nothing else of that spring: two letters, the homes and the antennas have tests of their own, and would stand before it on the card.
 func race_opened() -> void:
 	auction_opened()
 	Auction.forced = 0
+	SpringJob.forced = 0
+	Standard.forced = 0
+	Roofs.forced = 0
 	Rings.forced = 1
 	RaceDay.forced = 1
 
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_PREDELETE:
-		for one: GDScript in [Rings, RaceDay, Auction, Console, Care]:
+		for one: GDScript in [Rings, RaceDay, Auction, Console, Care, SpringJob, Standard, Roofs]:
 			one.forced = -1
 
 

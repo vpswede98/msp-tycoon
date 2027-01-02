@@ -13,6 +13,9 @@ func _play(h: GameHost, deal: String, to_agneta: String = "care", puts_off: Stri
 	player.only_to_the_end = true
 	# The story of the clinic is off here (see story_days.gd), and Zeb goes out with papers only after it has begun.
 	ZebDays.forced = 0
+	# These games end before January 2009, when the letters come and Jocke calls from the roof. The ones that go on into it are in tests/spring_player.gd.
+	SpringJob.forced = 0
+	Roofs.forced = 0
 	player.play_days(h)
 	OutWork.forced = 1
 	MillWork.forced = 1
@@ -46,6 +49,8 @@ func _stays_quiet(h: GameHost, what: String) -> void:
 		equal([bool(firm(h)["rest"]["over"]), Days.tells_the_ending(h.get_state()), Guide.is_idle(now(h))], [true, false, true], at)
 	Care.forced = -1
 	ZebDays.forced = -1
+	SpringJob.forced = -1
+	Roofs.forced = -1
 
 
 func open_papers(state: Dictionary) -> Array:

@@ -213,6 +213,8 @@ func _choices(who: String) -> Array[Dictionary]:
 func _on_talk_ended(_was: String) -> void:
 	if _who == "":
 		return
+	# The race can take a Saturday that was agreed for something else. Jocke hears that.
+	var jocke: String = str(_game._places.talks.answer.get("jocke", "")) if _who == Customers.MICKE else ""
 	_who = ""
 	_game._on_phone = false      # ErrandPlay lets it be heard that it is put down
 	_game._line_ready_at = maxf(_game._line_ready_at, _now() + 0.8)
@@ -222,3 +224,4 @@ func _on_talk_ended(_was: String) -> void:
 	elif _game._places.play() is OfficePlay:
 		(_game._places.play() as OfficePlay).lamp._show_phone()
 	_game._steps._refresh_guide()
+	_game._talk._say_first(jocke)

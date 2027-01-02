@@ -151,6 +151,7 @@ static func new_day(sim: NetworkSim, out: Array[Dictionary]) -> void:
 	if not is_on(firm):
 		_maybe_begin(sim, out)
 		return
+	_last_day(firm, out)
 	var its: Dictionary = of(firm)
 	if str(its["stage"]) == OVER:
 		return
@@ -480,6 +481,25 @@ static func hours_less(firm: Firm) -> int:
 
 ## What the game shows of it. "form" with "can_sign" and what each choice means, "send" who can go along, "homes" how it is in each, "ways" what each way of
 ## sending the change out takes, and "changes" what stands beside the paper on the wall.
+## What Jocke says at the office when the first Monday is done: the letter that nobody has done anything about, or where Zeb goes when there is no paper to go with.
+static func meanwhile(sim: NetworkSim) -> String:
+	var its: Dictionary = of(sim.firm)
+	if sim.firm.day != int(its["day"]) or str(its["stage"]) != PRACTICE:
+		return ""
+	var texts: Dictionary = words("meanwhile")
+	if int(its["change_day"]) < 0:
+		return str(texts["zeb_shop" if sim.firm.spring.first == "shop" else "zeb_here"]) if str(its["finder"]) == Zeb.WHO else ""
+	if (its["sites"] as Array).all(func(site: String) -> bool: return MarchPaper.lets_in(sim, site).has(MarchPaper.new_number())):
+		return ""
+	return str(texts["letter"]).format({"date": SpringJob._date(int(its["change_day"]))})
+
+
+## The last of the three weeks is told on the day, and brings nobody in.
+static func _last_day(firm: Firm, out: Array[Dictionary]) -> void:
+	if str(of(firm)["finder"]) == Zeb.WHO and firm.day == Zeb.day_named(str((value("practice") as Array)[1])):
+		out.append({"type": "march_last_shop" if firm.spring.first == "shop" and int(of(firm)["change_day"]) < 0 else "march_last", "day": firm.day})
+
+
 static func snapshot(sim: NetworkSim) -> Dictionary:
 	var firm: Firm = sim.firm
 	var its: Dictionary = of(firm)
@@ -499,6 +519,7 @@ static func snapshot(sim: NetworkSim) -> Dictionary:
 	out["paper"] = on_paper(firm)
 	out["needs_why"] = not without_why(firm).is_empty()
 	out["changes"] = MarchTalk.changes(firm)
+	out["meanwhile"] = meanwhile(sim)
 	out["friday"] = MarchTalk.friday(sim)
 	out.merge(MarchRoll.snapshot(sim))
 	return out

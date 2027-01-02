@@ -227,7 +227,7 @@ func test_what_there_is_time_for() -> void:
 	go(h, "office")
 	equal([now(h), e(h)["left"]], ["errands_left", 2], "one paper, and room for a drive")
 	for key: String in ["say", "ask"]:
-		check(_said(h, key).contains("Rolf is the only one still waiting, and there's time for him today."), _said(h, key))
+		check(_said(h, key).contains("One paper hangs on the hooks, from Rolf, and there's time for him today."), _said(h, key))
 	check(not _said(h, "task").to_lower().contains("pick a paper"), "with one left there is nothing to pick from")
 
 
@@ -256,7 +256,7 @@ func test_who_is_left() -> void:
 	do_tomas(h)
 	go(h, "office")
 	equal(e(h)["left"], 1, "time for one call")
-	check(_said(h, "say").contains("Birgitta is the only one still waiting. There's time to call her today, but not to drive there."), _said(h, "say"))
+	check(_said(h, "say").contains("One paper hangs on the hooks, from Birgitta. There's time to call her today, but not to drive there."), _said(h, "say"))
 
 
 ## Whatever has been asked on the phone, there is something to say that ends it, and they answer. Rolf ends it himself.

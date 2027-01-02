@@ -89,7 +89,6 @@ static func money(firm: Firm) -> Array[Dictionary]:
 		if at >= 0 and at < firm.day:
 			_month_of(firm, at, out)
 		OtherOne.month(firm, out)
-		ThirdMonth.money(firm)
 	OtherOne.once(firm)
 	return out
 

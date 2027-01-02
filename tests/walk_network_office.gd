@@ -126,7 +126,7 @@ func _break_and_mend() -> void:
 	mode.open_gear("d4")
 	await wait(0.4)
 	check(mode.windows.front_of("d4").screen.terminal() == null or not mode.windows.front_of("d4").screen.terminal().visible, "its settings lie in front, not what is typed to the K24")
-	check(mode.windows.front_of("d4").screen._status.text.contains("no longer answers"), "and the computer says so")
+	check(mode.windows.front_of("d4").screen._status.text.contains("doesn't hear it ask any more"), "and the computer says so")
 	await shot("lent")
 	mode.windows.close()
 	await wait(0.4)

@@ -103,11 +103,27 @@ static func goes_before(state: Dictionary, other: String) -> bool:
 static func while_it_waits(state: Dictionary) -> String:
 	var its: Dictionary = of(state)
 	match str(its.get("stage", "")):
+		SpringJob.BEFORE:
+			return "visit_" if str(its["letters"][SpringJob.HOMES]["answer"]) == SpringJob.WAIT and int(state["firm"]["rest"]["day"]) == int(its["visit_day"]) else ""
 		SpringJob.SENT:
 			return "shut_" if bool(its["envelope"]["shut"]) else ""
 		SpringJob.OVER:
 			return "after_"
 	return ""
+
+
+## What Jocke says on an evening with nothing left to do, when somebody of ours is at work elsewhere or something waits for tomorrow. "" for his ordinary words.
+static func meanwhile(state: Dictionary) -> String:
+	var its: Dictionary = of(state)
+	if its.is_empty():
+		return ""
+	var left: String = str((its.get("shop_day", {}) as Dictionary).get("left", ""))
+	if left != "":
+		return left
+	var march: String = str((its.get("march", {}) as Dictionary).get("meanwhile", ""))
+	if march != "" and str(state["place"]["at"]) == OutWork.OFFICE:
+		return march
+	return str((its.get("other", {}) as Dictionary).get("meanwhile", ""))
 
 
 static func _unread(its: Dictionary) -> Array:

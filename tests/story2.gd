@@ -41,7 +41,7 @@ func play_on(garage: GameHost) -> void:
 			_say("gittan", "yes")
 			_go("garage")
 			continue
-		if Guide.is_idle(step) or step == "box_here":
+		if _is_free(step) or step == "box_here":
 			if GuideSites.is_away(h.get_state()):
 				_go("garage")
 				continue
@@ -108,6 +108,11 @@ func _reload() -> void:
 		equal(JSON.stringify(then["firm"][part]), JSON.stringify(now["firm"][part]), "%s after loading at %s" % [part, _step()])
 	equal([Guide.step(then), then["place"], JSON.stringify(then["devices"])], [_step(), now["place"], JSON.stringify(now["devices"])], "the rest after loading")
 	h = again
+
+
+## The night with the phone is over, and the next day is another day.
+func _home_from_bed() -> void:
+	_go_home()
 
 
 func _go_home() -> bool:
@@ -195,7 +200,7 @@ func _look(device_id: String) -> void:
 	_write("  LOOKS AT  %s: %s" % [device(h, device_id)["name"], does(h, LookCommand.new(device_id))["ip"]])
 
 
-func _try_button(mail_id: String, action: String) -> void:
+func _try_button(mail_id: String, action: String, its_own: Dictionary = {}) -> void:
 	if action == "zeb_answer":
 		# It opens the answers. Each of them can be given.
 		for offer: Dictionary in firm(h)["zeb"]["offers"]:
@@ -205,11 +210,11 @@ func _try_button(mail_id: String, action: String) -> void:
 				_problem("Zeb cannot be answered %s" % offer["id"])
 		return
 	if not action.begins_with("reply:"):
-		super(mail_id, action)
+		super(mail_id, action, its_own)
 		return
 	var copy := GameHost.new(1)
 	copy.load_save(h.to_save())
-	var reply: Dictionary = copy.submit(ReplyMailCommand.new(mail_id, action.trim_prefix("reply:")))
+	var reply: Dictionary = copy.submit(ReplyMailCommand.new(mail_id, action.trim_prefix("reply:")) if its_own.is_empty() else NetCommand.from_dict(its_own))
 	if not bool(reply["ok"]) and str(h.get_state()["place"]["at"]) != "clinic":
 		_problem("the button %s under %s is refused: %s" % [action, mail_id, reply["text"]])
 
@@ -324,6 +329,15 @@ func _on_the_doorstep() -> void:
 
 
 func _act(step: String) -> void:
+	if SpringPlayer.owns(step):
+		for done: String in SpringPlayer.act(h, step):
+			if done == SpringPlayer.HOME:
+				_home_from_bed()
+				continue
+			_write("  " + done)
+			if done.begins_with("REFUSED"):
+				_problem(done)
+		return
 	if GuideAuction.owns(step) and not Guide.is_idle(step):
 		for done: String in preload("res://tests/auction_player.gd").act(h, step):
 			_write("  " + done)

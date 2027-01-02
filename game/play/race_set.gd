@@ -8,6 +8,10 @@ extends RefCounted
 const MODELS := "res://assets/models/"
 const S8_PORTS: PackedStringArray = ["1", "2", "3", "4", "5", "6", "7", "8"]
 const ONE_PORT: PackedStringArray = ["eth0"]
+## Which of the solid boxes in RaceThings.SOLIDS are walls, by number from 1. The others are furniture.
+const WALLS: Dictionary[String, Array] = {"caravan": [1, 2, 3, 4, 5], "kiosk": [1, 2, 3], "sheet": [1, 2, 4, 5]}
+## The bench and the table stand between the aisle and the laptop, so its socket is reached for over them.
+const OVER_THE_TABLE := 1.9
 ## What stands at each place in the room: [the place, the model].
 const STANDS: Dictionary[String, Array] = {
 	"caravan": ["CaravanSpot", "race_caravan"], "kiosk": ["KioskSpot", "race_kiosk"], "sheet": ["HorseBoxSpot", "race_horsebox"],
@@ -17,6 +21,13 @@ const STANDS: Dictionary[String, Array] = {
 const PLANK_AT := Vector2(-2.6, -4.85)
 const BANKS: Array[float] = [-6.60, -3.10]       ## in z, where its two ends rest
 const LEAD := Color("1c1c1e")
+## The two long leads from Jocke's generator, one from each outlet: [over the grass, where it goes in, in the model's own metres].
+const LONG_LEADS: Array[Array] = [
+	["caravan", [Vector2(33.86, 15.24), Vector2(33.42, 15.36), Vector2(32.75, 15.02), Vector2(31.05, 13.95), Vector2(29.45, 11.30), Vector2(28.75, 8.70)], [Vector3(-1.70, 0.0, -1.14), Vector3(-1.69, 0.30, -1.08), Vector3(-1.68, 0.43, -0.96)]],
+	["sheet", [Vector2(34.16, 15.06), Vector2(34.62, 15.13), Vector2(35.70, 14.85), Vector2(38.10, 14.55), Vector2(41.10, 15.50)], [Vector3(1.30, 0.0, -0.50), Vector3(1.10, 0.38, -0.52), Vector3(0.98, 0.475, -0.52), Vector3(0.70, 0.462, -0.46)]],
+]
+const LONG_LEAD := Color("b8501e")
+const LONG_LEAD_THICK := 0.0055
 ## Jocke's car, by the way in, with its back to the field.
 const CAR_AT := Vector2(35.4, 18.2)
 const CAR_TURN := 205.0
@@ -43,6 +54,7 @@ func set_out(in_room: Node3D) -> void:
 	_bring_the_car()
 	_put_in_the_boxes()
 	_shade_inside()
+	_run_the_long_leads()
 
 
 ## The room calls it by the name of the artist's box. The game has it by the name it has in the network.
@@ -86,10 +98,11 @@ func _open_up() -> void:
 	RaceThings.set_open(models["sheet"], "DoorSide", 1.0, solid)
 	RaceThings.set_open(models["kiosk"], "Hatch", 1.0)
 	RaceThings.set_open(models["kiosk"], "TinLid", 1.0)
-	# Nobody reaches a socket through the side of the caravan.
+	# Nobody reaches a socket through the side of the caravan, the back of the kiosk or the sheet on the horse box.
 	var walls: PackedStringArray = room.get_meta("walls", PackedStringArray())
-	for i: int in range(1, 6):
-		walls.append("%s_%d" % [models["caravan"].name, i])
+	for thing: String in WALLS:
+		for i: int in WALLS[thing]:
+			walls.append("%s_%d" % [models[thing].name, i])
 	room.set_meta("walls", walls)
 
 
@@ -168,7 +181,9 @@ func _device(id: String, file: String, ports: PackedStringArray, on: Node3D, fla
 func _put_in_the_boxes() -> void:
 	var on_the_shelf: Node3D = mark("caravan", "SwitchSpot")
 	_device(RaceDay.VAN, "switch8", S8_PORTS, on_the_shelf, 0.12)
-	_lead(_device(RaceDay.LAPTOP, "barbro_laptop", ONE_PORT, mark("caravan", "LaptopSpot"), 0.30), "caravan")
+	var laptop: DeviceView = _device(RaceDay.LAPTOP, "barbro_laptop", ONE_PORT, mark("caravan", "LaptopSpot"), 0.30)
+	(laptop.get_node("Port_eth0") as Interactable).reach = OVER_THE_TABLE
+	_lead(laptop, "caravan")
 	var lid := MonitorScreen.new()
 	lid.name = "MickesLid"
 	lid.device_id = RaceDay.LAPTOP
@@ -232,6 +247,42 @@ func _lead(view: DeviceView, thing: String) -> void:
 	rubber.roughness = 0.7
 	line.material_override = rubber
 	room.add_child(line)
+
+
+## The caravan and the big screen run on the generator. The clock has a car battery of its own.
+func _run_the_long_leads() -> void:
+	var generator: Node3D = (room.call("spot", "Generator") as Node3D).get_node("Model/Generator") as Node3D
+	for i: int in LONG_LEADS.size():
+		var hinge: Vector3 = (generator.find_child("Flap_Pivot_%d" % (i + 1), true, false) as Node3D).position
+		(generator.find_child("Flap_%d" % (i + 1), true, false) as Node3D).transform = Transform3D(Basis.IDENTITY, hinge) * Transform3D(Basis(Vector3.RIGHT, deg_to_rad(-104.0)), Vector3.ZERO) * Transform3D(Basis.IDENTITY, -hinge)
+		var plug: Node3D = _model("power_plug")
+		(generator.find_child("Outlet_%d" % (i + 1), true, false) as Node3D).add_child(plug)
+		var out_of: Node3D = plug.find_child("Cable_Out", true, false) as Node3D
+		var from: Vector3 = out_of.global_position
+		var thing: Node3D = models[LONG_LEADS[i][0]]
+		var ends: Array = (LONG_LEADS[i][2] as Array).map(func(at: Vector3) -> Vector3: return thing.global_transform * at)
+		# Straight down by its own weight, round on the grass, and up again at the other end.
+		var low: Vector3 = _on_grass(from + generator.global_basis.z * 0.05)
+		var bend := PackedVector3Array([from, from.lerp(low, 0.45) + generator.global_basis.z * 0.035, low + Vector3.UP * 0.03])
+		for at: Vector2 in LONG_LEADS[i][1]:
+			bend.append(_on_grass(Vector3(at.x, 0, at.y)))
+		bend.append(_on_grass(ends[0]))
+		bend.append_array(PackedVector3Array(ends.slice(1)))
+		var path := CableRun.smooth_path(bend, 0.12)
+		for j: int in path.size():
+			path[j].y = maxf(path[j].y, _on_grass(path[j]).y)
+			if j > 12 and path[j].distance_to(ends[0]) > 0.35 and path[j].y - _on_grass(path[j]).y < 0.30:
+				path[j].y = _on_grass(path[j]).y
+		var line := MeshInstance3D.new()
+		line.name = "LongLead%d" % (i + 1)
+		line.top_level = true
+		line.mesh = CableRun.build_tube(path, LONG_LEAD_THICK, 6)
+		line.material_override = RaceCables.coat(LONG_LEAD, 0.3, LONG_LEAD_THICK)
+		room.add_child(line)
+
+
+func _on_grass(at: Vector3) -> Vector3:
+	return Vector3(at.x, float(room.call("height_at", at.x, at.z)) + LONG_LEAD_THICK, at.z)
 
 
 ## The start lamp from our window, on the pole where it hung for thirty years.

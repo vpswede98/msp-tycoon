@@ -314,7 +314,7 @@ func setup(place: String, room: Node3D, bank: SoundBank) -> void:
 	_room = room
 	_bank = bank
 	_rng.randomize()
-	if room.has_signal("door_moved") and place != ShopDay.SITE:      # ClockWallMix has that door
+	if room.has_signal("door_moved") and not place in [ShopDay.SITE, RaceDay.SITE]:      # ClockWallMix and TrackMix have those doors
 		room.connect("door_moved", _on_school_door if place == "school" else _on_yard_door if place == "auction" else _on_home_door if place == "home" else _on_door_moved)
 	if room.has_signal("door_refused"):
 		room.connect("door_refused", func(which: String) -> void:

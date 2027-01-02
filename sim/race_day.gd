@@ -440,6 +440,12 @@ static func _ring_ports(sim: NetworkSim) -> Array:
 	return out
 
 
+## "the clock has stopped and the big screen shows nothing new", for whoever saw a car go over a cable.
+static func gone_text(now: Dictionary) -> String:
+	var texts: Dictionary = words()["gone"]
+	return GuideAuction._together(Array(WORKS).filter(func(one: String) -> bool: return not bool(now.get(one, true))).map(func(one: String) -> String: return str(texts[one])))
+
+
 ## "the clock at the finish line and the card machine", for whoever wants to begin and cannot.
 static func missing_text(now: Dictionary) -> String:
 	var names: Dictionary = words()["works"]
