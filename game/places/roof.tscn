@@ -162,7 +162,7 @@ size = Vector3(0.5, 3.2, 2)
 [sub_resource type="BoxShape3D" id="BoxShape3D_vespm"]
 size = Vector3(0.5, 3.2, 2)
 
-[node name="RoofRoom" type="Node3D" unique_id=922905440]
+[node name="RoofRoom" type="Node3D" unique_id=527505023]
 script = ExtResource("1_2hisp")
 environment = ExtResource("2_f6alv")
 materials = Array[ShaderMaterial]([ExtResource("3_5y7of"), ExtResource("4_g6sa7"), ExtResource("5_ew517"), ExtResource("6_sivtl"), ExtResource("7_xk7gw"), ExtResource("8_fjfkw"), ExtResource("9_jpoku")])
@@ -170,270 +170,270 @@ cable_way = PackedVector3Array(-6.3089304, 1.13, -0.1419678, -6.302, 0.99, -0.15
 metadata/environment = ExtResource("2_f6alv")
 metadata/walls = PackedStringArray()
 
-[node name="Town" type="Node3D" parent="." unique_id=1358477290]
+[node name="Town" type="Node3D" parent="." unique_id=1000027067]
 
-[node name="Houses" parent="Town" unique_id=72828399 instance=ExtResource("10_bglif")]
+[node name="Houses" parent="Town" unique_id=1093329491 instance=ExtResource("10_bglif")]
 
-[node name="SnowSkaters" parent="Town/Houses/RoofTown" parent_id_path=PackedInt32Array(72828399, 872652770) index="0" unique_id=994315959]
+[node name="SnowSkaters" parent="Town/Houses/RoofTown" parent_id_path=PackedInt32Array(1093329491, 1861378226) index="0" unique_id=852775260]
 cast_shadow = 0
 custom_aabb = AABB(-128, -12, -32, 164, 6, 112)
 gi_mode = 0
 
-[node name="SnowTown" parent="Town/Houses/RoofTown" parent_id_path=PackedInt32Array(72828399, 872652770) index="1" unique_id=1823899910]
+[node name="SnowTown" parent="Town/Houses/RoofTown" parent_id_path=PackedInt32Array(1093329491, 1861378226) index="1" unique_id=69389144]
 cast_shadow = 0
 gi_mode = 0
 
-[node name="Town" parent="Town/Houses/RoofTown" parent_id_path=PackedInt32Array(72828399, 872652770) index="2" unique_id=156088948]
+[node name="Town" parent="Town/Houses/RoofTown" parent_id_path=PackedInt32Array(1093329491, 1861378226) index="2" unique_id=378759119]
 cast_shadow = 0
 gi_mode = 0
 
-[node name="TownShade" parent="Town/Houses/RoofTown" parent_id_path=PackedInt32Array(72828399, 872652770) index="3" unique_id=2000355928]
+[node name="TownShade" parent="Town/Houses/RoofTown" parent_id_path=PackedInt32Array(1093329491, 1861378226) index="3" unique_id=1023274163]
 cast_shadow = 3
 gi_mode = 0
 
-[node name="TownSmoke" parent="Town/Houses/RoofTown" parent_id_path=PackedInt32Array(72828399, 872652770) index="4" unique_id=828802133]
+[node name="TownSmoke" parent="Town/Houses/RoofTown" parent_id_path=PackedInt32Array(1093329491, 1861378226) index="4" unique_id=2024863713]
 cast_shadow = 0
 gi_mode = 0
 
-[node name="TownTrees" parent="Town/Houses/RoofTown" parent_id_path=PackedInt32Array(72828399, 872652770) index="5" unique_id=2126375532]
+[node name="TownTrees" parent="Town/Houses/RoofTown" parent_id_path=PackedInt32Array(1093329491, 1861378226) index="5" unique_id=1229110730]
 cast_shadow = 0
 gi_mode = 0
 
-[node name="TownWindows" parent="Town/Houses/RoofTown" parent_id_path=PackedInt32Array(72828399, 872652770) index="6" unique_id=1293007631]
+[node name="TownWindows" parent="Town/Houses/RoofTown" parent_id_path=PackedInt32Array(1093329491, 1861378226) index="6" unique_id=490938601]
 cast_shadow = 0
 gi_mode = 0
 
-[node name="TownWood" parent="Town/Houses/RoofTown" parent_id_path=PackedInt32Array(72828399, 872652770) index="7" unique_id=1622127234]
+[node name="TownWood" parent="Town/Houses/RoofTown" parent_id_path=PackedInt32Array(1093329491, 1861378226) index="7" unique_id=1690035236]
 cast_shadow = 0
 gi_mode = 0
 
-[node name="Own" type="Node3D" parent="." unique_id=1321386191]
+[node name="Own" type="Node3D" parent="." unique_id=2074797521]
 
-[node name="House" parent="Own" unique_id=1233301732 instance=ExtResource("11_5jdf6")]
+[node name="House" parent="Own" unique_id=207194942 instance=ExtResource("11_5jdf6")]
 
-[node name="SnowDeck" parent="Own/House/RoofHouse" parent_id_path=PackedInt32Array(1233301732, 78853672) index="0" unique_id=663589685]
+[node name="SnowDeck" parent="Own/House/RoofHouse" parent_id_path=PackedInt32Array(207194942, 112219397) index="0" unique_id=1074853484]
 gi_mode = 0
 
-[node name="SnowLumps" parent="Own/House/RoofHouse" parent_id_path=PackedInt32Array(1233301732, 78853672) index="1" unique_id=1059859075]
+[node name="SnowLumps" parent="Own/House/RoofHouse" parent_id_path=PackedInt32Array(207194942, 112219397) index="1" unique_id=1286096629]
 gi_mode = 0
 
-[node name="SnowOwn" parent="Own/House/RoofHouse" parent_id_path=PackedInt32Array(1233301732, 78853672) index="2" unique_id=1540048145]
+[node name="SnowOwn" parent="Own/House/RoofHouse" parent_id_path=PackedInt32Array(207194942, 112219397) index="2" unique_id=1672923460]
 gi_mode = 0
 
-[node name="Tin" parent="Own/House/RoofHouse" parent_id_path=PackedInt32Array(1233301732, 78853672) index="3" unique_id=842240266]
+[node name="Tin" parent="Own/House/RoofHouse" parent_id_path=PackedInt32Array(207194942, 112219397) index="3" unique_id=770126276]
 gi_mode = 0
 
-[node name="Things" parent="Own" unique_id=972704460 instance=ExtResource("12_rpfr6")]
+[node name="Things" parent="Own" unique_id=548720688 instance=ExtResource("12_rpfr6")]
 
-[node name="Aerial" parent="Own/Things/RoofThings" parent_id_path=PackedInt32Array(972704460, 1171305989) index="0" unique_id=1193883606]
+[node name="Aerial" parent="Own/Things/RoofThings" parent_id_path=PackedInt32Array(548720688, 1101904164) index="0" unique_id=1960050381]
 gi_mode = 0
 
-[node name="Bridge" parent="Own/Things/RoofThings" parent_id_path=PackedInt32Array(972704460, 1171305989) index="1" unique_id=1834259050]
+[node name="Bridge" parent="Own/Things/RoofThings" parent_id_path=PackedInt32Array(548720688, 1101904164) index="1" unique_id=1096895500]
 gi_mode = 0
 
-[node name="Chimney" parent="Own/Things/RoofThings" parent_id_path=PackedInt32Array(972704460, 1171305989) index="2" unique_id=1834285128]
+[node name="Chimney" parent="Own/Things/RoofThings" parent_id_path=PackedInt32Array(548720688, 1101904164) index="2" unique_id=881971600]
 gi_mode = 0
 
-[node name="Hatch" parent="Own/Things/RoofThings" parent_id_path=PackedInt32Array(972704460, 1171305989) index="3" unique_id=444262270]
+[node name="Hatch" parent="Own/Things/RoofThings" parent_id_path=PackedInt32Array(548720688, 1101904164) index="3" unique_id=1881550919]
 gi_mode = 0
 
-[node name="HatchGlow" parent="Own/Things/RoofThings" parent_id_path=PackedInt32Array(972704460, 1171305989) index="4" unique_id=1429766276]
+[node name="HatchGlow" parent="Own/Things/RoofThings" parent_id_path=PackedInt32Array(548720688, 1101904164) index="4" unique_id=2086601678]
 gi_mode = 0
 
-[node name="Ladder" parent="Own/Things/RoofThings" parent_id_path=PackedInt32Array(972704460, 1171305989) index="5" unique_id=342203900]
+[node name="Ladder" parent="Own/Things/RoofThings" parent_id_path=PackedInt32Array(548720688, 1101904164) index="5" unique_id=713658598]
 gi_mode = 0
 
-[node name="Leavings" parent="Own/Things/RoofThings" parent_id_path=PackedInt32Array(972704460, 1171305989) index="6" unique_id=790524896]
+[node name="Leavings" parent="Own/Things/RoofThings" parent_id_path=PackedInt32Array(548720688, 1101904164) index="6" unique_id=980818056]
 gi_mode = 0
 
-[node name="Line" parent="Own/Things/RoofThings" parent_id_path=PackedInt32Array(972704460, 1171305989) index="7" unique_id=361296295]
+[node name="Line" parent="Own/Things/RoofThings" parent_id_path=PackedInt32Array(548720688, 1101904164) index="7" unique_id=955560205]
 gi_mode = 0
 
-[node name="Rail" parent="Own/Things/RoofThings" parent_id_path=PackedInt32Array(972704460, 1171305989) index="8" unique_id=2139862300]
+[node name="Rail" parent="Own/Things/RoofThings" parent_id_path=PackedInt32Array(548720688, 1101904164) index="8" unique_id=1125638587]
 gi_mode = 0
 
-[node name="SnowChimney" parent="Own/Things/RoofThings" parent_id_path=PackedInt32Array(972704460, 1171305989) index="9" unique_id=1540623370]
+[node name="SnowChimney" parent="Own/Things/RoofThings" parent_id_path=PackedInt32Array(548720688, 1101904164) index="9" unique_id=1411002957]
 gi_mode = 0
 
-[node name="SnowHatch" parent="Own/Things/RoofThings" parent_id_path=PackedInt32Array(972704460, 1171305989) index="10" unique_id=581783438]
+[node name="SnowHatch" parent="Own/Things/RoofThings" parent_id_path=PackedInt32Array(548720688, 1101904164) index="10" unique_id=1575857666]
 gi_mode = 0
 
-[node name="SnowRail" parent="Own/Things/RoofThings" parent_id_path=PackedInt32Array(972704460, 1171305989) index="11" unique_id=1983992006]
+[node name="SnowRail" parent="Own/Things/RoofThings" parent_id_path=PackedInt32Array(548720688, 1101904164) index="11" unique_id=1789225467]
 gi_mode = 0
 
-[node name="Work" type="Node3D" parent="." unique_id=650410297]
+[node name="Work" type="Node3D" parent="." unique_id=1332649937]
 
-[node name="Holder" parent="Work" unique_id=1825215409 instance=ExtResource("13_hmlif")]
+[node name="Holder" parent="Work" unique_id=1237617767 instance=ExtResource("13_hmlif")]
 
-[node name="Band1" parent="Work/Holder/RoofHolder" parent_id_path=PackedInt32Array(1825215409, 91227026) index="0" unique_id=1616841956]
+[node name="Band1" parent="Work/Holder/RoofHolder" parent_id_path=PackedInt32Array(1237617767, 1686002541) index="0" unique_id=1697371959]
 gi_mode = 0
 
-[node name="Band2" parent="Work/Holder/RoofHolder" parent_id_path=PackedInt32Array(1825215409, 91227026) index="1" unique_id=717063513]
+[node name="Band2" parent="Work/Holder/RoofHolder" parent_id_path=PackedInt32Array(1237617767, 1686002541) index="1" unique_id=761034822]
 gi_mode = 0
 
-[node name="DishSide" type="Node3D" parent="Work" unique_id=541193944]
+[node name="DishSide" type="Node3D" parent="Work" unique_id=1540941602]
 transform = Transform3D(0.25947294, 0, -0.9657504, 0, 1, 0, 0.9657504, 0, 0.25947294, -6.32, 1.41, -0.12)
 metadata/yaw = -1.3083199
 
-[node name="DishUp" type="Node3D" parent="Work/DishSide" unique_id=766528640]
+[node name="DishUp" type="Node3D" parent="Work/DishSide" unique_id=145035547]
 transform = Transform3D(1, 0, 0, 0, 0.9999941, -0.0034428556, 0, 0.0034428556, 0.9999941, 0, 0, 0)
 metadata/pitch = 0.0034428623
 
-[node name="Dish" parent="Work/DishSide/DishUp" unique_id=1495033518 instance=ExtResource("14_0u60l")]
+[node name="Dish" parent="Work/DishSide/DishUp" unique_id=1699501610 instance=ExtResource("14_0u60l")]
 
-[node name="Notch" type="MeshInstance3D" parent="Work/DishSide/DishUp" unique_id=1614181834]
+[node name="Notch" type="MeshInstance3D" parent="Work/DishSide/DishUp" unique_id=436417623]
 gi_mode = 0
 mesh = SubResource("ArrayMesh_sf0y2")
 
-[node name="BoltUp" type="MeshInstance3D" parent="Work/DishSide/DishUp" unique_id=1805963615]
+[node name="BoltUp" type="MeshInstance3D" parent="Work/DishSide/DishUp" unique_id=1236230012]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0608, 0.006, 0.034)
 gi_mode = 0
 mesh = SubResource("ArrayMesh_ug4tf")
 
-[node name="Sight" type="Marker3D" parent="Work/DishSide/DishUp" unique_id=1478530215]
+[node name="Sight" type="Marker3D" parent="Work/DishSide/DishUp" unique_id=79306909]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.1685, -0.62)
 
-[node name="TapePlug" parent="Work/DishSide/DishUp" unique_id=394594672 instance=ExtResource("15_rwtth")]
+[node name="TapePlug" parent="Work/DishSide/DishUp" unique_id=682033525 instance=ExtResource("15_rwtth")]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -0.116, 0.079)
 
-[node name="Saddle" type="MeshInstance3D" parent="Work/DishSide" unique_id=1899890060]
+[node name="Saddle" type="MeshInstance3D" parent="Work/DishSide" unique_id=1458871852]
 gi_mode = 0
 mesh = SubResource("ArrayMesh_820a4")
 
-[node name="BoltSide" type="MeshInstance3D" parent="Work/DishSide" unique_id=693073641]
+[node name="BoltSide" type="MeshInstance3D" parent="Work/DishSide" unique_id=753907786]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.026, -0.0297)
 gi_mode = 0
 mesh = SubResource("ArrayMesh_4iyh8")
 
-[node name="Cable" type="MeshInstance3D" parent="Work" unique_id=1641279769]
+[node name="Cable" type="MeshInstance3D" parent="Work" unique_id=1512228764]
 script = ExtResource("16_xhsuf")
 points = PackedVector3Array(-6.3089304, 1.13, -0.1419678, -6.302, 0.99, -0.15572, -6.302, 0.89, -0.15572, -6.3089304, 0.77, -0.1419678, -6.302, 0.65, -0.15572, -6.302, 0.55, -0.15572, -6.30875, 0.47, -0.142325, -6.3065, 0.405, -0.14679, -6.285, 0.27, -0.118, -6.2, 0.115, -0.066, -6.02, 0.05, -0.052, -5.6, 0.04, -0.05, -5.25, 0.05, -0.044, -5.11, 0.05, -0.044, -4.496, 0.034, -0.05, -3.7664, 0.027, -0.052, -2.97, 0.05, -0.044, -2.83, 0.05, -0.044, -2.195, 0.03, -0.05, -1.443, 0.031, -0.052, -0.62, 0.05, -0.044, -0.48, 0.05, -0.044, 0.1, 0.03, -0.05, 0.62, 0.026, -0.05, 1.02, 0.028, -0.046, 1.1, -0.045, -0.047, 1.14, -0.085, -0.16, 1.17, -0.095, -0.5, 1.2, -0.055, -0.655, 1.24, -0.01, -0.668, 1.28, -0.008, -0.668, 1.4, -0.046, -0.684, 1.58, -0.05, -0.688, 1.7, -0.008, -0.668, 1.74, -0.01, -0.668, 1.88, -0.028, -0.672, 1.97, -0.018, -0.6695, 2.07, -0.016, -0.6695, 2.13, -0.036, -0.69, 2.19, -0.15, -0.75, 2.235, -0.32, -0.825, 2.262, -0.465, -0.892, 2.273, -0.562, -0.955, 2.277, -0.7, -1.005, 2.28, -1.2, -1.03, 2.27, -1.9, -1.06, 2.24, -2.7, -1.03)
 radius = 0.0031
 colour = Color(0.078431375, 0.08235294, 0.08627451, 1)
 metadata/loose_ends = [1]
 
-[node name="TapeTie1" type="MeshInstance3D" parent="Work/Cable" unique_id=1230562523]
+[node name="TapeTie1" type="MeshInstance3D" parent="Work/Cable" unique_id=1366052900]
 script = ExtResource("16_xhsuf")
 points = PackedVector3Array(-6.3069496, 1.13, -0.14589766, -6.314527, 1.13, -0.1463258, -6.3214073, 1.13, -0.14473744, -6.3269544, 1.13, -0.14108264, -6.3321743, 1.13, -0.13856436, -6.336564, 1.13, -0.13478096, -6.339825, 1.13, -0.12999025, -6.3417354, 1.13, -0.12451873, -6.3421645, 1.13, -0.118739255, -6.341083, 1.13, -0.11304571, -6.3385644, 1.13, -0.107826084, -6.334781, 1.13, -0.10343608, -6.3299904, 1.13, -0.10017489, -6.3245187, 1.13, -0.09826475, -6.3187394, 1.13, -0.097835824, -6.313046, 1.13, -0.09891735, -6.307826, 1.13, -0.10143563, -6.3034363, 1.13, -0.10521904, -6.300175, 1.13, -0.110009745, -6.298265, 1.13, -0.115481265, -6.297836, 1.13, -0.12126073, -6.2989173, 1.13, -0.12695429, -6.2992806, 1.13, -0.1335873, -6.3020973, 1.13, -0.14006227, -6.3069496, 1.13, -0.14589766)
 radius = 0.0013
 colour = Color(0.078431375, 0.08235294, 0.08627451, 1)
 metadata/loose_ends = [0, 1]
 
-[node name="TapeLock1" type="MeshInstance3D" parent="Work/Cable" unique_id=1773234730]
+[node name="TapeLock1" type="MeshInstance3D" parent="Work/Cable" unique_id=248697284]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.334498, 1.13, -0.13975006)
 material_override = ExtResource("17_gbem4")
 mesh = SubResource("BoxMesh_oxdey")
 
-[node name="TapeEnd1" type="MeshInstance3D" parent="Work/Cable" unique_id=1704498685]
+[node name="TapeEnd1" type="MeshInstance3D" parent="Work/Cable" unique_id=1989240113]
 transform = Transform3D(0.9781476, 0.06424825, 0.19773579, 0, 0.95105654, -0.309017, -0.2079117, 0.30226424, 0.9302737, -6.332498, 1.134, -0.15375006)
 material_override = ExtResource("17_gbem4")
 mesh = SubResource("BoxMesh_h5c0u")
 
-[node name="TapeTie2" type="MeshInstance3D" parent="Work/Cable" unique_id=1367445305]
+[node name="TapeTie2" type="MeshInstance3D" parent="Work/Cable" unique_id=950120637]
 script = ExtResource("16_xhsuf")
 points = PackedVector3Array(-6.3069496, 0.77, -0.14589766, -6.314527, 0.77, -0.1463258, -6.3214073, 0.77, -0.14473744, -6.3269544, 0.77, -0.14108264, -6.3321743, 0.77, -0.13856436, -6.336564, 0.77, -0.13478096, -6.339825, 0.77, -0.12999025, -6.3417354, 0.77, -0.12451873, -6.3421645, 0.77, -0.118739255, -6.341083, 0.77, -0.11304571, -6.3385644, 0.77, -0.107826084, -6.334781, 0.77, -0.10343608, -6.3299904, 0.77, -0.10017489, -6.3245187, 0.77, -0.09826475, -6.3187394, 0.77, -0.097835824, -6.313046, 0.77, -0.09891735, -6.307826, 0.77, -0.10143563, -6.3034363, 0.77, -0.10521904, -6.300175, 0.77, -0.110009745, -6.298265, 0.77, -0.115481265, -6.297836, 0.77, -0.12126073, -6.2989173, 0.77, -0.12695429, -6.2992806, 0.77, -0.1335873, -6.3020973, 0.77, -0.14006227, -6.3069496, 0.77, -0.14589766)
 radius = 0.0013
 colour = Color(0.078431375, 0.08235294, 0.08627451, 1)
 metadata/loose_ends = [0, 1]
 
-[node name="TapeLock2" type="MeshInstance3D" parent="Work/Cable" unique_id=222842428]
+[node name="TapeLock2" type="MeshInstance3D" parent="Work/Cable" unique_id=663902442]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.334498, 0.77, -0.13975006)
 material_override = ExtResource("17_gbem4")
 mesh = SubResource("BoxMesh_ycety")
 
-[node name="TapeEnd2" type="MeshInstance3D" parent="Work/Cable" unique_id=1811541535]
+[node name="TapeEnd2" type="MeshInstance3D" parent="Work/Cable" unique_id=944019456]
 transform = Transform3D(0.9781476, 0.014503187, 0.20740524, 0, 0.9975641, -0.06975647, -0.2079117, 0.06823213, 0.97576493, -6.332498, 0.774, -0.15375006)
 material_override = ExtResource("17_gbem4")
 mesh = SubResource("BoxMesh_4x52n")
 
-[node name="TapeTie3" type="MeshInstance3D" parent="Work/Cable" unique_id=216607602]
+[node name="TapeTie3" type="MeshInstance3D" parent="Work/Cable" unique_id=387260460]
 script = ExtResource("16_xhsuf")
 points = PackedVector3Array(-6.3069496, 0.47, -0.14589766, -6.314527, 0.47, -0.1463258, -6.3214073, 0.47, -0.14473744, -6.3269544, 0.47, -0.14108264, -6.3321743, 0.47, -0.13856436, -6.336564, 0.47, -0.13478096, -6.339825, 0.47, -0.12999025, -6.3417354, 0.47, -0.12451873, -6.3421645, 0.47, -0.118739255, -6.341083, 0.47, -0.11304571, -6.3385644, 0.47, -0.107826084, -6.334781, 0.47, -0.10343608, -6.3299904, 0.47, -0.10017489, -6.3245187, 0.47, -0.09826475, -6.3187394, 0.47, -0.097835824, -6.313046, 0.47, -0.09891735, -6.307826, 0.47, -0.10143563, -6.3034363, 0.47, -0.10521904, -6.300175, 0.47, -0.110009745, -6.298265, 0.47, -0.115481265, -6.297836, 0.47, -0.12126073, -6.2989173, 0.47, -0.12695429, -6.2992806, 0.47, -0.1335873, -6.3020973, 0.47, -0.14006227, -6.3069496, 0.47, -0.14589766)
 radius = 0.0013
 colour = Color(0.078431375, 0.08235294, 0.08627451, 1)
 metadata/loose_ends = [0, 1]
 
-[node name="TapeLock3" type="MeshInstance3D" parent="Work/Cable" unique_id=621417980]
+[node name="TapeLock3" type="MeshInstance3D" parent="Work/Cable" unique_id=2079656312]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.334498, 0.47, -0.13975006)
 material_override = ExtResource("17_gbem4")
 mesh = SubResource("BoxMesh_5ef2v")
 
-[node name="TapeEnd3" type="MeshInstance3D" parent="Work/Cable" unique_id=509791313]
+[node name="TapeEnd3" type="MeshInstance3D" parent="Work/Cable" unique_id=1842529780]
 transform = Transform3D(0.9781476, -0.036103487, 0.20475306, 0, 0.9848077, 0.17364818, -0.2079117, -0.16985355, 0.96328735, -6.332498, 0.474, -0.15375006)
 material_override = ExtResource("17_gbem4")
 mesh = SubResource("BoxMesh_2b7lb")
 
-[node name="TapeEdge1" type="MeshInstance3D" parent="Work/Cable" unique_id=384629067]
+[node name="TapeEdge1" type="MeshInstance3D" parent="Work/Cable" unique_id=79497275]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.26, -0.02, -0.6722)
 material_override = ExtResource("17_gbem4")
 mesh = SubResource("BoxMesh_jh05f")
 
-[node name="TapeEdgeEnd1" type="MeshInstance3D" parent="Work/Cable" unique_id=1392734572]
+[node name="TapeEdgeEnd1" type="MeshInstance3D" parent="Work/Cable" unique_id=2086144045]
 transform = Transform3D(0.9702957, 0.0983985, 0.22100665, 0, 0.9135454, -0.40673664, -0.2419219, 0.39465484, 0.8864092, 1.262, 0.004, -0.678)
 material_override = ExtResource("17_gbem4")
 mesh = SubResource("BoxMesh_jv5v8")
 
-[node name="TapeEdge2" type="MeshInstance3D" parent="Work/Cable" unique_id=1388486558]
+[node name="TapeEdge2" type="MeshInstance3D" parent="Work/Cable" unique_id=212444175]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.72, -0.02, -0.6722)
 material_override = ExtResource("17_gbem4")
 mesh = SubResource("BoxMesh_e00s7")
 
-[node name="TapeEdgeEnd2" type="MeshInstance3D" parent="Work/Cable" unique_id=1282725297]
+[node name="TapeEdgeEnd2" type="MeshInstance3D" parent="Work/Cable" unique_id=923002678]
 transform = Transform3D(0.9702957, -0.06668271, 0.23255026, 0, 0.9612617, 0.27563736, -0.2419219, -0.26744974, 0.9327081, 1.722, 0.004, -0.678)
 material_override = ExtResource("17_gbem4")
 mesh = SubResource("BoxMesh_w7sgw")
 
-[node name="TapePost1" type="MeshInstance3D" parent="Work/Cable" unique_id=21693281]
+[node name="TapePost1" type="MeshInstance3D" parent="Work/Cable" unique_id=1611053018]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.18, 0.05, -0.0385)
 material_override = ExtResource("17_gbem4")
 mesh = SubResource("BoxMesh_lcstn")
 
-[node name="TapePostEnd1" type="MeshInstance3D" parent="Work/Cable" unique_id=466256057]
+[node name="TapePostEnd1" type="MeshInstance3D" parent="Work/Cable" unique_id=1236246773]
 transform = Transform3D(0.92718387, -0.37460658, 0, 0.35627204, 0.8818043, 0.309017, -0.115759805, -0.2865156, 0.95105654, -5.1759996, 0.062, -0.050499998)
 material_override = ExtResource("17_gbem4")
 mesh = SubResource("BoxMesh_jkcxi")
 
-[node name="TapePost2" type="MeshInstance3D" parent="Work/Cable" unique_id=598777825]
+[node name="TapePost2" type="MeshInstance3D" parent="Work/Cable" unique_id=1374012517]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 0.05, -0.0385)
 material_override = ExtResource("17_gbem4")
 mesh = SubResource("BoxMesh_5ouxf")
 
-[node name="TapePostEnd2" type="MeshInstance3D" parent="Work/Cable" unique_id=1776827607]
+[node name="TapePostEnd2" type="MeshInstance3D" parent="Work/Cable" unique_id=1957209268]
 transform = Transform3D(0.99254614, -0.12186935, 0, 0.115904644, 0.9439675, 0.309017, -0.0376597, -0.30671364, 0.95105654, -2.8960001, 0.062, -0.050499998)
 material_override = ExtResource("17_gbem4")
 mesh = SubResource("BoxMesh_b6k3y")
 
-[node name="TapePost3" type="MeshInstance3D" parent="Work/Cable" unique_id=1130112638]
+[node name="TapePost3" type="MeshInstance3D" parent="Work/Cable" unique_id=1753223569]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.05, -0.0385)
 material_override = ExtResource("17_gbem4")
 mesh = SubResource("BoxMesh_fvp6n")
 
-[node name="TapePostEnd3" type="MeshInstance3D" parent="Work/Cable" unique_id=411140424]
+[node name="TapePostEnd3" type="MeshInstance3D" parent="Work/Cable" unique_id=1579756872]
 transform = Transform3D(0.99026805, 0.1391731, 0, -0.13236149, 0.9418009, 0.309017, 0.043006856, -0.30600965, 0.95105654, -0.546, 0.062, -0.050499998)
 material_override = ExtResource("17_gbem4")
 mesh = SubResource("BoxMesh_l4ar7")
 
-[node name="TapeLoop" type="MeshInstance3D" parent="Work" unique_id=1673043506]
+[node name="TapeLoop" type="MeshInstance3D" parent="Work" unique_id=119506126]
 script = ExtResource("16_xhsuf")
 points = PackedVector3Array(-6.3089304, 1.33, -0.1419678, -6.3089304, 1.13, -0.1419678)
 radius = 0.0031
 colour = Color(0.078431375, 0.08235294, 0.08627451, 1)
 
-[node name="Rope" type="Node3D" parent="." unique_id=41496558]
+[node name="Rope" type="Node3D" parent="." unique_id=228973331]
 
-[node name="Hook" parent="Rope" unique_id=1077527890 instance=ExtResource("18_mjhus")]
+[node name="Hook" parent="Rope" unique_id=1266488057 instance=ExtResource("18_mjhus")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.16, -0.032)
 
-[node name="Hook" parent="Rope/Hook/RoofHook" parent_id_path=PackedInt32Array(1077527890, 67940961) index="0" unique_id=582275261]
+[node name="Hook" parent="Rope/Hook/RoofHook" parent_id_path=PackedInt32Array(1266488057, 431750388) index="0" unique_id=927868776]
 gi_mode = 0
 
-[node name="Rope" type="MeshInstance3D" parent="Rope" unique_id=1100768880]
+[node name="Rope" type="MeshInstance3D" parent="Rope" unique_id=854016586]
 material_override = ExtResource("8_fjfkw")
 cast_shadow = 0
 
-[node name="Far" type="Node3D" parent="." unique_id=534543749]
+[node name="Far" type="Node3D" parent="." unique_id=1916570943]
 
-[node name="Torch" type="MeshInstance3D" parent="Far" unique_id=73014270]
+[node name="Torch" type="MeshInstance3D" parent="Far" unique_id=316187325]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -469.15634, -0.24000001, 124.232544)
 visible = false
 material_override = SubResource("ShaderMaterial_76mtb")
@@ -442,9 +442,9 @@ custom_aabb = AABB(-6, -6, -6, 12, 12, 12)
 mesh = SubResource("QuadMesh_fpi88")
 metadata/rest = Vector3(-469.15634, -0.24000001, 124.232544)
 
-[node name="Light" type="Node3D" parent="." unique_id=1204865323]
+[node name="Light" type="Node3D" parent="." unique_id=562776716]
 
-[node name="Sun" type="DirectionalLight3D" parent="Light" unique_id=405426810]
+[node name="Sun" type="DirectionalLight3D" parent="Light" unique_id=1704166757]
 shadow_enabled = true
 shadow_bias = 0.03
 shadow_normal_bias = 1.2
@@ -455,7 +455,7 @@ directional_shadow_split_1 = 0.22
 directional_shadow_fade_start = 0.85
 directional_shadow_max_distance = 26.0
 
-[node name="Attic" type="OmniLight3D" parent="Light" unique_id=1911000732]
+[node name="Attic" type="OmniLight3D" parent="Light" unique_id=442433529]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.58, -1.55, -1.12)
 light_color = Color(1, 0.6901961, 0.3882353, 1)
 light_energy = 0.55
@@ -465,23 +465,23 @@ shadow_enabled = true
 omni_range = 3.4
 omni_attenuation = 1.3
 
-[node name="Places" type="Node3D" parent="." unique_id=1601371849]
+[node name="Places" type="Node3D" parent="." unique_id=1425485597]
 
-[node name="StandPlayer" type="Marker3D" parent="Places" unique_id=506245439]
+[node name="StandPlayer" type="Marker3D" parent="Places" unique_id=1311751840]
 transform = Transform3D(0.10452842, 0, 0.9945219, 0, 1, 0, -0.9945219, 0, 0.10452842, 1.7, 0, -0.36)
 
-[node name="StandChimney" type="Marker3D" parent="Places" unique_id=1465583395]
+[node name="StandChimney" type="Marker3D" parent="Places" unique_id=40097246]
 transform = Transform3D(-0.24192187, 0, 0.9702957, 0, 1, 0, -0.9702957, 0, -0.24192187, -5.62, 0, -0.38)
 
-[node name="StandHatch" type="Marker3D" parent="Places" unique_id=1195830970]
+[node name="StandHatch" type="Marker3D" parent="Places" unique_id=2040243326]
 transform = Transform3D(0.9975641, 0, -0.06975647, 0, 1, 0, 0.06975647, 0, 0.9975641, 2.5, 0, -0.34)
 
-[node name="LookGarage" type="Marker3D" parent="Places" unique_id=1768722354]
+[node name="LookGarage" type="Marker3D" parent="Places" unique_id=73600489]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -469.15634, -0.24000001, 124.232544)
 
-[node name="Interactables" type="Node3D" parent="." unique_id=614686755]
+[node name="Interactables" type="Node3D" parent="." unique_id=1843091944]
 
-[node name="UseHatch" type="Node3D" parent="Interactables" unique_id=2068405909]
+[node name="UseHatch" type="Node3D" parent="Interactables" unique_id=710808459]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.55, -0.818, -1.14)
 script = ExtResource("20_3ocsm")
 kind = "hatch"
@@ -489,7 +489,7 @@ target = "roof"
 radius = 0.42
 reach = 3.0
 
-[node name="UseBand1" type="Node3D" parent="Interactables" unique_id=1546410483]
+[node name="UseBand1" type="Node3D" parent="Interactables" unique_id=1932698608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.72, 0.94, 0.01)
 script = ExtResource("20_3ocsm")
 kind = "band"
@@ -498,7 +498,7 @@ radius = 0.17
 reach = 1.9
 enabled = false
 
-[node name="UseBand2" type="Node3D" parent="Interactables" unique_id=821441609]
+[node name="UseBand2" type="Node3D" parent="Interactables" unique_id=1357198022]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.72, 0.6, 0.01)
 script = ExtResource("20_3ocsm")
 kind = "band"
@@ -507,7 +507,7 @@ radius = 0.17
 reach = 1.9
 enabled = false
 
-[node name="UseDish" type="Node3D" parent="Interactables" unique_id=1318700059]
+[node name="UseDish" type="Node3D" parent="Interactables" unique_id=2067713671]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4069176, 1.41, -0.096647434)
 script = ExtResource("20_3ocsm")
 kind = "dish"
@@ -516,7 +516,7 @@ radius = 0.21
 reach = 1.9
 enabled = false
 
-[node name="UseBolts" type="Node3D" parent="Interactables" unique_id=1401763436]
+[node name="UseBolts" type="Node3D" parent="Interactables" unique_id=1266075356]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.271352, 1.41, -0.112361275)
 script = ExtResource("20_3ocsm")
 kind = "bolts"
@@ -525,7 +525,7 @@ reach = 1.7
 priority = 0
 enabled = false
 
-[node name="UseCable" type="Node3D" parent="Interactables" unique_id=2095421920]
+[node name="UseCable" type="Node3D" parent="Interactables" unique_id=367412760]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.31, 1.17, -0.14)
 script = ExtResource("20_3ocsm")
 kind = "cable"
@@ -534,32 +534,32 @@ radius = 0.11
 reach = 1.9
 enabled = false
 
-[node name="Start" type="Marker3D" parent="." unique_id=1319317288]
+[node name="Start" type="Marker3D" parent="." unique_id=116675534]
 transform = Transform3D(0.10452842, 0, 0.9945219, 0, 1, 0, -0.9945219, 0, 0.10452842, 1.7, 0, -0.36)
 
-[node name="Solid" type="StaticBody3D" parent="." unique_id=1548999241]
+[node name="Solid" type="StaticBody3D" parent="." unique_id=1552209822]
 
-[node name="Bridge" type="CollisionShape3D" parent="Solid" unique_id=959162807]
+[node name="Bridge" type="CollisionShape3D" parent="Solid" unique_id=2035820139]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, -0.2, -0.35)
 shape = SubResource("BoxShape3D_35gsx")
 
-[node name="Rail" type="CollisionShape3D" parent="Solid" unique_id=811136526]
+[node name="Rail" type="CollisionShape3D" parent="Solid" unique_id=914369989]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.6, -0.97)
 shape = SubResource("BoxShape3D_7t5wy")
 
-[node name="Ridge" type="CollisionShape3D" parent="Solid" unique_id=328720957]
+[node name="Ridge" type="CollisionShape3D" parent="Solid" unique_id=959843202]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.6, 0.4)
 shape = SubResource("BoxShape3D_4olpb")
 
-[node name="Chimney" type="CollisionShape3D" parent="Solid" unique_id=638542307]
+[node name="Chimney" type="CollisionShape3D" parent="Solid" unique_id=1314625153]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7, 0.65, 0.475)
 shape = SubResource("BoxShape3D_hyswb")
 
-[node name="EndWest" type="CollisionShape3D" parent="Solid" unique_id=1397720494]
+[node name="EndWest" type="CollisionShape3D" parent="Solid" unique_id=1396564314]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.44, 1.6, -0.29999998)
 shape = SubResource("BoxShape3D_414gl")
 
-[node name="EndEast" type="CollisionShape3D" parent="Solid" unique_id=1947088233]
+[node name="EndEast" type="CollisionShape3D" parent="Solid" unique_id=1955996015]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.84, 1.6, -0.29999998)
 shape = SubResource("BoxShape3D_vespm")
 

@@ -830,17 +830,17 @@ func _part_rate() -> void:
 		for view: String in RATE_VIEWS:
 			await _measure_rate(level, view, RATE_VIEWS[view][0], RATE_VIEWS[view][1])
 		await look(by("caravan", -0.74, 0.25), _box(RaceDay.VAN))
-		await _measure(level, "caravan")
+		await _measure_driving(level, "caravan")
 	GameSettings.choose_preset(was)
 
 
 func _measure_rate(level: String, view: String, from: Vector3, point: Vector3) -> void:
 	await look(from, point)
-	await _measure(level, view)
+	await _measure_driving(level, view)
 
 
 ## Only while they drive: a heat that is over is waited out first. The middle of 120 pictures, and the slowest of them.
-func _measure(level: String, view: String) -> void:
+func _measure_driving(level: String, view: String) -> void:
 	check("%s %s: they drive" % [level, view], await until(func() -> bool: return track().heats.is_driving(), 70.0), str(track().heats.is_now))
 	for _settle: int in 40:
 		await process_frame

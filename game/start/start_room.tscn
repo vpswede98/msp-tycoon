@@ -400,135 +400,135 @@ vertical_alignment = 2
 pixel_size = 0.00118
 depth = 0.0004
 
-[node name="StartRoom" type="Node3D" unique_id=437855957]
+[node name="StartRoom" type="Node3D" unique_id=1552947753]
 script = ExtResource("1_tgelv")
 
-[node name="Room" type="Node3D" parent="." unique_id=1916143943]
+[node name="Room" type="Node3D" parent="." unique_id=1807104660]
 
-[node name="Floor" type="MeshInstance3D" parent="Room" unique_id=389963046]
+[node name="Floor" type="MeshInstance3D" parent="Room" unique_id=1422652224]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 material_override = ExtResource("2_12opd")
 mesh = SubResource("BoxMesh_fc2jt")
 
-[node name="Ceiling" type="MeshInstance3D" parent="Room" unique_id=409145380]
+[node name="Ceiling" type="MeshInstance3D" parent="Room" unique_id=995511527]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
 material_override = ExtResource("3_lfg2b")
 mesh = SubResource("BoxMesh_uvdle")
 
-[node name="WallBack" type="MeshInstance3D" parent="Room" unique_id=1155548983]
+[node name="WallBack" type="MeshInstance3D" parent="Room" unique_id=1730989003]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -3.1)
 material_override = ExtResource("4_bugqj")
 mesh = SubResource("BoxMesh_0g65h")
 
-[node name="WallRight" type="MeshInstance3D" parent="Room" unique_id=1284450013]
+[node name="WallRight" type="MeshInstance3D" parent="Room" unique_id=2100619211]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 1.2, 0)
 material_override = ExtResource("4_bugqj")
 mesh = SubResource("BoxMesh_1jpf8")
 
-[node name="WallDoorLeft" type="MeshInstance3D" parent="Room" unique_id=1854289825]
+[node name="WallDoorLeft" type="MeshInstance3D" parent="Room" unique_id=1664962111]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.2, 3.1)
 material_override = ExtResource("4_bugqj")
 mesh = SubResource("BoxMesh_wnxru")
 
-[node name="WallDoorRight" type="MeshInstance3D" parent="Room" unique_id=1569846572]
+[node name="WallDoorRight" type="MeshInstance3D" parent="Room" unique_id=1920189095]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.2, 3.1)
 material_override = ExtResource("4_bugqj")
 mesh = SubResource("BoxMesh_x62jv")
 
-[node name="WallDoorTop" type="MeshInstance3D" parent="Room" unique_id=1055978971]
+[node name="WallDoorTop" type="MeshInstance3D" parent="Room" unique_id=1098528710]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 3.1)
 material_override = ExtResource("4_bugqj")
 mesh = SubResource("BoxMesh_mmo3q")
 
-[node name="DoorBacking" type="MeshInstance3D" parent="Room" unique_id=1065501147]
+[node name="DoorBacking" type="MeshInstance3D" parent="Room" unique_id=141299496]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 3.2)
 material_override = SubResource("StandardMaterial3D_d315l")
 mesh = SubResource("BoxMesh_woq6m")
 
-[node name="WallLeftLow" type="MeshInstance3D" parent="Room" unique_id=167177661]
+[node name="WallLeftLow" type="MeshInstance3D" parent="Room" unique_id=962087143]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 0.625, 0)
 material_override = ExtResource("4_bugqj")
 mesh = SubResource("BoxMesh_g6nkg")
 
-[node name="WallLeftHigh" type="MeshInstance3D" parent="Room" unique_id=112263036]
+[node name="WallLeftHigh" type="MeshInstance3D" parent="Room" unique_id=757179651]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 2.125, 0)
 material_override = ExtResource("4_bugqj")
 mesh = SubResource("BoxMesh_7qa4d")
 
-[node name="WallLeftBack" type="MeshInstance3D" parent="Room" unique_id=279763169]
+[node name="WallLeftBack" type="MeshInstance3D" parent="Room" unique_id=607145238]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 1.55, -2.65)
 material_override = ExtResource("4_bugqj")
 mesh = SubResource("BoxMesh_e3m2k")
 
-[node name="WallLeftFront" type="MeshInstance3D" parent="Room" unique_id=998902913]
+[node name="WallLeftFront" type="MeshInstance3D" parent="Room" unique_id=1383781557]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 1.55, 1.05)
 material_override = ExtResource("4_bugqj")
 mesh = SubResource("BoxMesh_fvrcv")
 
-[node name="Window" parent="Room" unique_id=1762280683 instance=ExtResource("5_14c2c")]
+[node name="Window" parent="Room" unique_id=1929173514 instance=ExtResource("5_14c2c")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.8, 1.25, -1.6)
 
-[node name="Glass" parent="Room/Window/Window" parent_id_path=PackedInt32Array(1762280683, 2073101248) index="0" unique_id=347961794]
+[node name="Glass" parent="Room/Window/Window" parent_id_path=PackedInt32Array(1929173514, 2073101248) index="0" unique_id=347961794]
 material_override = SubResource("ShaderMaterial_7rdh4")
 
-[node name="AdventCandlestick" parent="Room" unique_id=203108801 instance=ExtResource("7_54ltv")]
+[node name="AdventCandlestick" parent="Room" unique_id=444083506 instance=ExtResource("7_54ltv")]
 transform = Transform3D(-0.06975648, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, -0.06975648, -1.812, 1.272, -1.57)
 
-[node name="Bulbs" parent="Room/AdventCandlestick/AdventCandlestick" parent_id_path=PackedInt32Array(203108801, 811903129) index="0" unique_id=944334352]
+[node name="Bulbs" parent="Room/AdventCandlestick/AdventCandlestick" parent_id_path=PackedInt32Array(444083506, 811903129) index="0" unique_id=944334352]
 surface_material_override/0 = SubResource("StandardMaterial3D_oo4f3")
 
-[node name="CandlestickLight" type="OmniLight3D" parent="Room" unique_id=385054440]
+[node name="CandlestickLight" type="OmniLight3D" parent="Room" unique_id=70087003]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7520001, 1.4419999, -1.57)
 light_color = Color(1, 0.70980394, 0.41960785, 1)
 light_energy = 0.28
 omni_range = 1.4
 omni_attenuation = 1.4
 
-[node name="Outside" type="Node3D" parent="." unique_id=1048165186]
+[node name="Outside" type="Node3D" parent="." unique_id=717299072]
 
-[node name="OutsideYard" parent="Outside" unique_id=1183131641 instance=ExtResource("8_5c62d")]
+[node name="OutsideYard" parent="Outside" unique_id=1390708177 instance=ExtResource("8_5c62d")]
 
-[node name="NeighbourWindow" parent="Outside/OutsideYard/OutsideYard" parent_id_path=PackedInt32Array(1183131641, 669214995) index="0" unique_id=406405148]
+[node name="NeighbourWindow" parent="Outside/OutsideYard/OutsideYard" parent_id_path=PackedInt32Array(1390708177, 669214995) index="0" unique_id=406405148]
 layers = 3
 material_override = SubResource("ShaderMaterial_t5xtv")
 cast_shadow = 0
 gi_mode = 0
 
-[node name="SnowOnSill" parent="Outside/OutsideYard/OutsideYard" parent_id_path=PackedInt32Array(1183131641, 669214995) index="1" unique_id=765289666]
+[node name="SnowOnSill" parent="Outside/OutsideYard/OutsideYard" parent_id_path=PackedInt32Array(1390708177, 669214995) index="1" unique_id=765289666]
 layers = 3
 material_override = SubResource("StandardMaterial3D_3h011")
 cast_shadow = 0
 gi_mode = 0
 
-[node name="StreetLightHead" parent="Outside/OutsideYard/OutsideYard" parent_id_path=PackedInt32Array(1183131641, 669214995) index="2" unique_id=1508782219]
+[node name="StreetLightHead" parent="Outside/OutsideYard/OutsideYard" parent_id_path=PackedInt32Array(1390708177, 669214995) index="2" unique_id=1508782219]
 layers = 3
 material_override = SubResource("StandardMaterial3D_57mfo")
 cast_shadow = 0
 gi_mode = 0
 
-[node name="YardGround" parent="Outside/OutsideYard/OutsideYard" parent_id_path=PackedInt32Array(1183131641, 669214995) index="3" unique_id=679329067]
+[node name="YardGround" parent="Outside/OutsideYard/OutsideYard" parent_id_path=PackedInt32Array(1390708177, 669214995) index="3" unique_id=679329067]
 layers = 3
 material_override = SubResource("ShaderMaterial_4gsg8")
 cast_shadow = 0
 gi_mode = 0
 
-[node name="YardNorth" parent="Outside/OutsideYard/OutsideYard" parent_id_path=PackedInt32Array(1183131641, 669214995) index="4" unique_id=2096025974]
+[node name="YardNorth" parent="Outside/OutsideYard/OutsideYard" parent_id_path=PackedInt32Array(1390708177, 669214995) index="4" unique_id=2096025974]
 layers = 3
 material_override = SubResource("ShaderMaterial_4gsg8")
 cast_shadow = 0
 gi_mode = 0
 
-[node name="YardThings" parent="Outside/OutsideYard/OutsideYard" parent_id_path=PackedInt32Array(1183131641, 669214995) index="5" unique_id=1872675503]
+[node name="YardThings" parent="Outside/OutsideYard/OutsideYard" parent_id_path=PackedInt32Array(1390708177, 669214995) index="5" unique_id=1872675503]
 layers = 3
 material_override = SubResource("ShaderMaterial_4gsg8")
 gi_mode = 0
 
-[node name="Snow" type="MeshInstance3D" parent="Outside" unique_id=189005204]
+[node name="Snow" type="MeshInstance3D" parent="Outside" unique_id=1396993197]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, -0.17, -8.4)
 material_override = SubResource("StandardMaterial3D_3h011")
 mesh = SubResource("BoxMesh_rjwpd")
 
-[node name="StreetLight" type="SpotLight3D" parent="Outside" unique_id=1652529862]
+[node name="StreetLight" type="SpotLight3D" parent="Outside" unique_id=1188591657]
 transform = Transform3D(0.5283019, 0.22764277, -0.81797063, 0, 0.9633876, 0.2681126, 0.8490566, -0.14164439, 0.5089595, -10.8, 4.5, 4)
 light_color = Color(1, 0.5411765, 0.16470589, 1)
 light_energy = 0.72
@@ -540,7 +540,7 @@ spot_attenuation = 0.05
 spot_angle = 5.0
 spot_angle_attenuation = 0.6
 
-[node name="DuskLight" type="DirectionalLight3D" parent="Outside" unique_id=868023015]
+[node name="DuskLight" type="DirectionalLight3D" parent="Outside" unique_id=620470903]
 transform = Transform3D(0.29300213, 0.36751315, -0.8826573, 0, 0.9231737, 0.38438302, 0.9561118, -0.11262505, 0.27049187, -8, 4.1, 0.5)
 light_color = Color(0.37254903, 0.5254902, 0.72156864, 1)
 light_energy = 0.32
@@ -548,60 +548,60 @@ light_volumetric_fog_energy = 0.0
 shadow_enabled = true
 directional_shadow_max_distance = 30.0
 
-[node name="StreetLightPool" type="OmniLight3D" parent="Outside" unique_id=336249132]
+[node name="StreetLightPool" type="OmniLight3D" parent="Outside" unique_id=1514667343]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.6, 3.8, 4)
 light_color = Color(1, 0.5411765, 0.16470589, 1)
 light_energy = 0.36
 omni_range = 9.0
 
-[node name="Firm" type="Node3D" parent="." unique_id=1381880960]
+[node name="Firm" type="Node3D" parent="." unique_id=949272641]
 
-[node name="Workbench" parent="Firm" unique_id=561979029 instance=ExtResource("11_5e4cp")]
+[node name="Workbench" parent="Firm" unique_id=501037062 instance=ExtResource("11_5e4cp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 0, -2.675)
 
-[node name="Pc1Monitor" type="Node3D" parent="Firm" unique_id=433531501]
+[node name="Pc1Monitor" type="Node3D" parent="Firm" unique_id=1598540953]
 transform = Transform3D(0.98162717, 0, 0.190809, 0, 1, 0, -0.190809, 0, 0.98162717, -1.06, 0.9, -2.8)
 
-[node name="Model" parent="Firm/Pc1Monitor" unique_id=1011256512 instance=ExtResource("12_ydsx3")]
+[node name="Model" parent="Firm/Pc1Monitor" unique_id=492021865 instance=ExtResource("12_ydsx3")]
 
-[node name="Pc1Keyboard" parent="Firm" unique_id=562858970 instance=ExtResource("13_xcx8a")]
+[node name="Pc1Keyboard" parent="Firm" unique_id=1532957223 instance=ExtResource("13_xcx8a")]
 transform = Transform3D(0.9961947, 0, -0.08715574, 0, 1, 0, 0.08715574, 0, 0.9961947, -1.03, 0.9, -2.53)
 
 [node name="Keyboard" parent="Firm/Pc1Keyboard" index="0" unique_id=277539705]
 surface_material_override/4 = SubResource("StandardMaterial3D_1bi2g")
 
-[node name="Mousepad" parent="Firm" unique_id=921300219 instance=ExtResource("14_ro30b")]
+[node name="Mousepad" parent="Firm" unique_id=1656169118 instance=ExtResource("14_ro30b")]
 transform = Transform3D(0.99254614, 0, 0.12186935, 0, 1, 0, -0.12186935, 0, 0.99254614, -0.655, 0.9, -2.515)
 
-[node name="Pc1Mouse" parent="Firm" unique_id=1131209764 instance=ExtResource("15_0mad1")]
+[node name="Pc1Mouse" parent="Firm" unique_id=1978356609 instance=ExtResource("15_0mad1")]
 transform = Transform3D(0.9702957, 0, -0.2419219, 0, 1, 0, 0.2419219, 0, 0.9702957, -0.64, 0.903, -2.5)
 
-[node name="Pc1" type="Node3D" parent="Firm" unique_id=377764609]
+[node name="Pc1" type="Node3D" parent="Firm" unique_id=1416844912]
 transform = Transform3D(-0.92050487, 0, 0.39073116, 0, 1, 0, -0.39073116, 0, -0.92050487, 0.03, 0.9, -2.71)
 
-[node name="Model" parent="Firm/Pc1" unique_id=908576762 instance=ExtResource("16_0xnu0")]
+[node name="Model" parent="Firm/Pc1" unique_id=847653698 instance=ExtResource("16_0xnu0")]
 
-[node name="Switch" type="Node3D" parent="Firm" unique_id=1632625383]
+[node name="Switch" type="Node3D" parent="Firm" unique_id=1639041657]
 transform = Transform3D(0.9986295, 0, 0.05233596, 0, 1, 0, -0.05233596, 0, 0.9986295, -0.515, 0.9, -2.8)
 
-[node name="Model" parent="Firm/Switch" unique_id=1835759380 instance=ExtResource("17_jd3yd")]
+[node name="Model" parent="Firm/Switch" unique_id=261575922 instance=ExtResource("17_jd3yd")]
 
-[node name="Cable_PowerIn" type="Marker3D" parent="Firm/Switch" unique_id=1910845167]
+[node name="Cable_PowerIn" type="Marker3D" parent="Firm/Switch" unique_id=222251927]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.17, 0.0252, -0.1015)
 
-[node name="ModelV" parent="Firm/Switch" unique_id=390214007 instance=ExtResource("18_fkrns")]
+[node name="ModelV" parent="Firm/Switch" unique_id=2004751514 instance=ExtResource("18_fkrns")]
 visible = false
 
-[node name="RouterShelf" parent="Firm" unique_id=356156128 instance=ExtResource("19_ceiqy")]
+[node name="RouterShelf" parent="Firm" unique_id=2072870404 instance=ExtResource("19_ceiqy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47, 1.52, -3)
 
-[node name="ArmLamp" parent="Firm" unique_id=1319067852 instance=ExtResource("20_qho5v")]
+[node name="ArmLamp" parent="Firm" unique_id=1836572089 instance=ExtResource("20_qho5v")]
 transform = Transform3D(0.83867055, 0, 0.54463905, 0, 1, 0, -0.54463905, 0, 0.83867055, -1.52, 0.9, -2.955)
 
 [node name="ArmLamp" parent="Firm/ArmLamp" index="0" unique_id=770439641]
 surface_material_override/3 = SubResource("StandardMaterial3D_xif7k")
 
-[node name="ArmLampLight" type="SpotLight3D" parent="Firm" unique_id=288931017]
+[node name="ArmLampLight" type="SpotLight3D" parent="Firm" unique_id=8985497]
 transform = Transform3D(0.9811431, 0.055136114, -0.18525138, 0.19328235, -0.27988297, 0.9403762, -5.9604645e-08, -0.9584495, -0.2852621, -1.2725106, 1.1408347, -2.5738997)
 light_color = Color(1, 0.70980394, 0.41960785, 1)
 light_energy = 3.8
@@ -615,66 +615,66 @@ spot_attenuation = 0.6
 spot_angle = 40.0
 spot_angle_attenuation = 0.8
 
-[node name="Mug" parent="Firm" unique_id=87040616 instance=ExtResource("21_ibwkf")]
+[node name="Mug" parent="Firm" unique_id=701443125 instance=ExtResource("21_ibwkf")]
 transform = Transform3D(-0.81915206, 0, -0.5735764, 0, 1, 0, 0.5735764, 0, -0.81915206, -1.668, 0.9, -2.475)
 
-[node name="Thermos" parent="Firm" unique_id=833930317 instance=ExtResource("22_dyxmc")]
+[node name="Thermos" parent="Firm" unique_id=1218726341 instance=ExtResource("22_dyxmc")]
 transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -1.6, 0.9, -2.74)
 
-[node name="JarLidPlugs" parent="Firm" unique_id=1154603413 instance=ExtResource("23_ar0l8")]
+[node name="JarLidPlugs" parent="Firm" unique_id=2084189729 instance=ExtResource("23_ar0l8")]
 transform = Transform3D(0.90630776, 0, 0.42261827, 0, 1, 0, -0.42261827, 0, 0.90630776, -0.5, 0.9, -2.43)
 
-[node name="CoffeeRing" type="MeshInstance3D" parent="Firm" unique_id=1120703531]
+[node name="CoffeeRing" type="MeshInstance3D" parent="Firm" unique_id=936999936]
 transform = Transform3D(1, 0, 0, 0, 0.02, 0, 0, 0, 1, -1.23, 0.9002, -2.36)
 material_override = SubResource("StandardMaterial3D_6opha")
 mesh = SubResource("TorusMesh_kqmlx")
 
-[node name="PowerStrip" parent="Firm" unique_id=1346211347 instance=ExtResource("24_1j7pr")]
+[node name="PowerStrip" parent="Firm" unique_id=1719271069 instance=ExtResource("24_1j7pr")]
 transform = Transform3D(0.99965733, 0.02617695, 0, -0.02617695, 0.99965733, 0, 0, 0, 1, -0.6, 1.13, -3)
 
-[node name="Led_Rocker" parent="Firm/PowerStrip/PowerStrip" parent_id_path=PackedInt32Array(1346211347, 1172262474) index="3" unique_id=1511098701]
+[node name="Led_Rocker" parent="Firm/PowerStrip/PowerStrip" parent_id_path=PackedInt32Array(1719271069, 1172262474) index="3" unique_id=1511098701]
 surface_material_override/0 = SubResource("StandardMaterial3D_8iw3h")
 
-[node name="CableBox" parent="Firm" unique_id=1560824687 instance=ExtResource("25_27eno")]
+[node name="CableBox" parent="Firm" unique_id=1363768913 instance=ExtResource("25_27eno")]
 transform = Transform3D(0.9781476, 0, -0.2079117, 0, 1, 0, 0.2079117, 0, 0.9781476, 0.62, 0, -2.74)
 
-[node name="BoxCables" parent="Firm" unique_id=838245178 instance=ExtResource("26_niwhs")]
+[node name="BoxCables" parent="Firm" unique_id=1428291069 instance=ExtResource("26_niwhs")]
 transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, -0.28, 0.301, -2.66)
 
-[node name="Nail1" type="MeshInstance3D" parent="Firm" unique_id=866973993]
+[node name="Nail1" type="MeshInstance3D" parent="Firm" unique_id=1422824673]
 transform = Transform3D(1, 0, 0, 0, 0.20791166, -0.9781476, 0, 0.9781476, 0.20791166, -0.065, 1.744, -2.978)
 material_override = SubResource("StandardMaterial3D_u14cv")
 mesh = SubResource("CylinderMesh_ropw5")
 
-[node name="PatchCableOnNail1" type="MeshInstance3D" parent="Firm" unique_id=1386156393]
+[node name="PatchCableOnNail1" type="MeshInstance3D" parent="Firm" unique_id=834515085]
 script = ExtResource("27_xow1d")
 points = PackedVector3Array(-0.065, 1.74, -2.9929998, -0.047943965, 1.7157129, -2.9929998, -0.03549061, 1.6494057, -2.9929998, -0.03100055, 1.5589719, -2.9929998, -0.035685457, 1.4688154, -2.9929998, -0.048281077, 1.4032657, -2.9929998, -0.065388404, 1.3800118, -2.9929998, -0.08239092, 1.4053288, -2.9929998, -0.09470038, 1.4723848, -2.9929998, -0.09899501, 1.5630844, -2.9929998, -0.09411587, 1.6529516, -2.9929998, -0.08137962, 1.7177352, -2.9929998, -0.06408616, 1.7399554, -2.9873998, -0.04414878, 1.7149289, -2.9873998, -0.02983823, 1.6505226, -2.9873998, -0.025016312, 1.564117, -2.9873998, -0.030984238, 1.4790289, -2.9873998, -0.046131536, 1.4182203, -2.9873998, -0.06637061, 1.3981004, -2.9873998, -0.08623981, 1.424099, -2.9873998, -0.100377314, 1.4891999, -2.9873998, -0.10496803, 1.5758355, -2.9873998, -0.098773114, 1.6606264, -2.9873998, -0.08346431, 1.7206914, -2.9873998, -0.06289872, 1.7398309, -2.9817998, -0.04013052, 1.7142831, -2.9817998, -0.024073508, 1.6519585, -2.9817998, -0.019060768, 1.5696756, -2.9817998, -0.02644502, 1.4896392, -2.9817998, -0.044233575, 1.4334475, -2.9817998, -0.06762608, 1.4162642, -2.9817998, -0.090309925, 1.4427264, -2.9817998, -0.106163725, 1.505693, -2.9817998, -0.11090922, 1.5881721, -2.9817998, -0.10326584, 1.6679062, -2.9817998, -0.08529617, 1.7233785, -2.9817998, -0.06143851, 1.7396407, -2.9761999, -0.03589461, 1.7137884, -2.9761999, -0.018204987, 1.6537215, -2.9761999, -0.013143294, 1.5756493, -2.9761999, -0.02207546, 1.5006402, -2.9761999, -0.04259108, 1.4489359, -2.9761999, -0.06915389, 1.434489, -2.9761999, -0.094595745, 1.4611981, -2.9761999, -0.112051, 1.5218558, -2.9761999, -0.11680925, 1.600093, -2.9761999, -0.107586436, 1.6747969, -2.9761999, -0.08687141, 1.7258084, -2.9761999, -0.05970665, 1.7393991, -2.9706, -0.031446714, 1.7134578, -2.9706, -0.012241341, 1.6558198, -2.9706, -0.007273227, 1.582039, -2.9706, -0.017883047, 1.5120257, -2.9706, -0.041207675, 1.4646735, -2.9706, -0.07095281, 1.4527605, -2.9706, -0.099091545, 1.4795016, -2.9706, -0.08709154, 1.4295017, -2.9706)
 radius = 0.0027
 colour = Color(0.5411765, 0.56078434, 0.5764706, 1)
 
-[node name="Nail2" type="MeshInstance3D" parent="Firm" unique_id=1618813567]
+[node name="Nail2" type="MeshInstance3D" parent="Firm" unique_id=716048155]
 transform = Transform3D(1, 0, 0, 0, 0.20791166, -0.9781476, 0, 0.9781476, 0.20791166, 0.105, 1.759, -2.978)
 material_override = SubResource("StandardMaterial3D_c5l5u")
 mesh = SubResource("CylinderMesh_8jd43")
 
-[node name="PatchCableOnNail2" type="MeshInstance3D" parent="Firm" unique_id=1142512952]
+[node name="PatchCableOnNail2" type="MeshInstance3D" parent="Firm" unique_id=820826092]
 script = ExtResource("27_xow1d")
 points = PackedVector3Array(0.105, 1.755, -2.9929998, 0.12455795, 1.7341007, -2.9929998, 0.13884175, 1.6770387, -2.9929998, 0.14399949, 1.5992017, -2.9929998, 0.13864028, 1.5215801, -2.9929998, 0.124209374, 1.4651058, -2.9929998, 0.10459829, 1.4450083, -2.9929998, 0.08509554, 1.466707, -2.9929998, 0.07096039, 1.5243508, -2.9929998, 0.06600465, 1.6023947, -2.9929998, 0.07156473, 1.6797929, -2.9929998, 0.086141236, 1.7356734, -2.9929998, 0.10592696, 1.754969, -2.9873998, 0.12836406, 1.7337792, -2.9873998, 0.1445006, 1.6789403, -2.9873998, 0.14998507, 1.6052408, -2.9873998, 0.1433385, 1.532555, -2.9873998, 0.12635323, 1.480484, -2.9873998, 0.10360967, 1.4630697, -2.9873998, 0.08124104, 1.4850082, -2.9873998, 0.065279454, 1.5403833, -2.9873998, 0.060029235, 1.6142623, -2.9873998, 0.066906214, 1.6867222, -2.9873998, 0.084055886, 1.7382227, -2.9873998, 0.107100666, 1.7548838, -2.9817998, 0.1323715, 1.7335973, -2.9817998, 0.1502611, 1.6811378, -2.9817998, 0.15594523, 1.6116521, -2.9817998, 0.14789101, 1.5438783, -2.9817998, 0.12827045, 1.4960927, -2.9817998, 0.10237458, 1.4811816, -2.9817998, 0.0771867, 1.5031662, -2.9817998, 0.059499193, 1.5561178, -2.9817998, 0.054081816, 1.6257571, -2.9817998, 0.062395465, 1.6933045, -2.9817998, 0.08219822, 1.7405447, -2.9817998, 0.108520456, 1.7547556, -2.9761999, 0.13657591, 1.7335652, -2.9761999, 0.15611634, 1.6836376, -2.9761999, 0.1618723, 1.6184366, -2.9761999, 0.15229158, 1.5555449, -2.9761999, 0.12995782, 1.5119222, -2.9761999, 0.100893736, 1.4993325, -2.9761999, 0.07293697, 1.5211707, -2.9761999, 0.05362659, 1.5715477, -2.9761999, 0.048169997, 1.6368785, -2.9761999, 0.058038663, 1.6995453, -2.9761999, 0.08057132, 1.7426488, -2.9761999, 0.110185474, 1.7545962, -2.9706, 0.1409727, 1.7336935, -2.9706, 0.16205925, 1.6864458, -2.9706, 0.16775869, 1.6255945, -2.9706, 0.1565341, 1.5675493, -2.9706, 0.13141239, 1.527963, -2.9706, 0.099168085, 1.517511, -2.9706, 0.068496466, 1.5390116, -2.9706, 0.0476687, 1.586667, -2.9706, 0.04230137, 1.6476259, -2.9706, 0.05384189, 1.7054497, -2.9706, 0.07917813, 1.7445451, -2.9706, 0.11209465, 1.754417, -2.965, 0.14555718, 1.7339919, -2.965, 0.15755717, 1.6839919, -2.965)
 radius = 0.0027
 colour = Color(0.18431373, 0.3647059, 0.6039216, 1)
 
-[node name="Nail3" type="MeshInstance3D" parent="Firm" unique_id=634128140]
+[node name="Nail3" type="MeshInstance3D" parent="Firm" unique_id=1979885149]
 transform = Transform3D(1, 0, 0, 0, 0.20791166, -0.9781476, 0, 0.9781476, 0.20791166, 0.285, 1.739, -2.978)
 material_override = SubResource("StandardMaterial3D_ymvxm")
 mesh = SubResource("CylinderMesh_lcfyh")
 
-[node name="PatchCableOnNail3" type="MeshInstance3D" parent="Firm" unique_id=19560226]
+[node name="PatchCableOnNail3" type="MeshInstance3D" parent="Firm" unique_id=2015251322]
 script = ExtResource("27_xow1d")
 points = PackedVector3Array(0.285, 1.735, -2.9929998, 0.30705953, 1.7080486, -2.9929998, 0.3231737, 1.6344581, -2.9929998, 0.32899952, 1.5340623, -2.9929998, 0.3229668, 1.4339191, -2.9929998, 0.30670154, 1.3610188, -2.9929998, 0.28458738, 1.3350089, -2.9929998, 0.26258442, 1.3628993, -2.9929998, 0.24662277, 1.4371735, -2.9929998, 0.24100435, 1.5378133, -2.9929998, 0.24724337, 1.6376948, -2.9929998, 0.26365834, 1.7098987, -2.9929998, 0.28593773, 1.7349664, -2.9873998, 0.3108746, 1.7074364, -2.9873998, 0.3288379, 1.6358579, -2.9873998, 0.33498627, 1.5395225, -2.9873998, 0.3276626, 1.4443938, -2.9873998, 0.30884075, 1.3761103, -2.9873998, 0.2835935, 1.3530756, -2.9873998, 0.25872532, 1.3814977, -2.9873998, 0.24093851, 1.4537165, -2.9873998, 0.23502693, 1.550268, -2.9873998, 0.2425838, 1.6451302, -2.9873998, 0.26157242, 1.7127364, -2.9873998, 0.28710014, 1.734872, -2.9817998, 0.31487316, 1.7069415, -2.9817998, 0.3345949, 1.6375215, -2.9817998, 0.34095013, 1.5453218, -2.9817998, 0.332226, 1.4551915, -2.9817998, 0.3107738, 1.391422, -2.9817998, 0.28237516, 1.3712001, -2.9817998, 0.25468397, 1.3999758, -2.9817998, 0.23516338, 1.4699938, -2.9817998, 0.22907448, 1.5623832, -2.9817998, 0.2380583, 1.6522436, -2.9817998, 0.2596936, 1.7153565, -2.9817998, 0.28848672, 1.7347262, -2.9761999, 0.31905156, 1.7065724, -2.9761999, 0.34043902, 1.6394542, -2.9761999, 0.34688485, 1.5514611, -2.9761999, 0.33665183, 1.4663084, -2.9761999, 0.3124979, 1.4069458, -2.9761999, 0.2809329, 1.3893726, -2.9761999, 0.25046405, 1.418325, -2.9761999, 0.22930312, 1.4859998, -2.9761999, 0.2231533, 1.5741578, -2.9761999, 0.23367202, 1.659039, -2.9761999, 0.2580244, 1.7177669, -2.9761999, 0.2900968, 1.7345387, -2.9706, 0.32340607, 1.7063379, -2.9706, 0.34636435, 1.6416616, -2.9706, 0.35278407, 1.5579411, -2.9706, 0.34093502, 1.47774, -2.9706, 0.31401068, 1.422674, -2.9706, 0.27926755, 1.4075838, -2.9706, 0.24606939, 1.4365367, -2.9706, 0.22336358, 1.5017294, -2.9706, 0.21726967, 1.5855914, -2.9706, 0.22943006, 1.6655209, -2.9706, 0.25656733, 1.7199757, -2.9706, 0.29192945, 1.734319, -2.965, 0.32793278, 1.7062465, -2.965, 0.35236508, 1.6441488, -2.965, 0.35864154, 1.5647621, -2.965, 0.34507054, 1.4894823, -2.965, 0.31530967, 1.4385983, -2.965, 0.27737993, 1.4258239, -2.965, 0.2415039, 1.4546024, -2.965, 0.2535039, 1.4046024, -2.965)
 radius = 0.0027
 colour = Color(0.7882353, 0.63529414, 0.15294118, 1)
 
-[node name="SwitchTapeText" type="Label3D" parent="Firm" unique_id=291168323]
+[node name="SwitchTapeText" type="Label3D" parent="Firm" unique_id=231989340]
 transform = Transform3D(0.9953962, -0.095845744, -4.1895505e-09, 0, -4.371139e-08, 1, -0.095845744, -0.9953962, -4.351015e-08, -0.62980276, 0.9482, -2.7359037)
 pixel_size = 0.0001125
 shaded = true
@@ -687,7 +687,7 @@ font = SubResource("FontVariation_23o07")
 font_size = 96
 outline_size = 0
 
-[node name="BoxCablesText" type="Label3D" parent="Firm" unique_id=859055727]
+[node name="BoxCablesText" type="Label3D" parent="Firm" unique_id=399256765]
 transform = Transform3D(0.9961969, 0.052208472, 0.06975647, -0.05233596, 0.9986295, 0, -0.06966087, -0.0036507717, 0.9975641, -0.20887353, 0.501, -2.502979)
 pixel_size = 0.00078125
 shaded = true
@@ -700,131 +700,131 @@ font = SubResource("FontVariation_23o07")
 font_size = 96
 outline_size = 0
 
-[node name="KeyboardCable" type="MeshInstance3D" parent="Firm" unique_id=1210980146]
+[node name="KeyboardCable" type="MeshInstance3D" parent="Firm" unique_id=1880135968]
 script = ExtResource("27_xow1d")
 points = PackedVector3Array(-1.0220252, 0.91099995, -2.6211517, -1.0155097, 0.90960145, -2.6341827, -1.0089942, 0.90820295, -2.647214, -1.0020252, 0.90699995, -2.6611516, -0.9962691, 0.90614575, -2.6770115, -0.9909129, 0.9054676, -2.6949697, -0.98361284, 0.90493065, -2.711019, -0.9720252, 0.9045, -2.7211516, -0.96098787, 0.9045, -2.7229977, -0.94733423, 0.9045, -2.7212808, -0.9315318, 0.9045, -2.716674, -0.9140477, 0.9045, -2.7098498, -0.8953494, 0.9045, -2.7014806, -0.87590414, 0.9045, -2.6922388, -0.8561793, 0.9045, -2.6827974, -0.83664215, 0.9045, -2.6738288, -0.8177599, 0.9045, -2.6660056, -0.8, 0.9045, -2.66, -0.78202325, 0.9046851, -2.6552305, -0.7639954, 0.90494126, -2.6510673, -0.74595976, 0.905248, -2.6473446, -0.72795945, 0.90558475, -2.6438975, -0.7100377, 0.9059311, -2.6405602, -0.69223773, 0.9062663, -2.6371675, -0.6746026, 0.90656984, -2.633553, -0.65717566, 0.90682125, -2.6295528, -0.64, 0.907, -2.625, -0.621636, 0.90711915, -2.61954, -0.6031743, 0.9071906, -2.6136842, -0.5847873, 0.90722126, -2.6075182, -0.5666471, 0.90721786, -2.6011262, -0.54892606, 0.9071872, -2.5945935, -0.53179634, 0.90713614, -2.588005, -0.5154302, 0.9070715, -2.5814455, -0.5, 0.907, -2.575, -0.48275265, 0.9068741, -2.5674324, -0.46725592, 0.9066984, -2.5601697, -0.45238286, 0.90650576, -2.5526907, -0.43700653, 0.9063287, -2.5444744, -0.42, 0.9062, -2.535, -0.40485692, 0.9062, -2.5256839, -0.38822988, 0.9062, -2.51432, -0.37059167, 0.9062, -2.5016525, -0.35241494, 0.9062, -2.4884276, -0.3341725, 0.9062, -2.4753895, -0.316337, 0.9062, -2.4632828, -0.2993813, 0.9062, -2.4528522, -0.28377804, 0.9062, -2.444843, -0.27, 0.9062, -2.44, -0.2577068, 0.9154865, -2.4386249, -0.24632302, 0.9275075, -2.440085, -0.23583463, 0.94165474, -2.4436922, -0.22622749, 0.9573201, -2.4487586, -0.2174875, 0.97389555, -2.454595, -0.20960052, 0.9907727, -2.4605136, -0.20255245, 1.0073435, -2.4658256, -0.19632915, 1.023, -2.4698427, -0.19057177, 1.0413352, -2.4735053, -0.18672375, 1.0602379, -2.4769778, -0.1840856, 1.079282, -2.4802403, -0.18195778, 1.0980413, -2.483272, -0.17964086, 1.1160893, -2.486051, -0.1764353, 1.133, -2.4885573, -0.17188199, 1.1527774, -2.4910722, -0.16723736, 1.1719961, -2.493115, -0.16194676, 1.1892166, -2.4949977, -0.15545553, 1.2030001, -2.4970336, -0.14485466, 1.2142195, -2.4999404, -0.1334162, 1.223, -2.5028875)
 radius = 0.0022
 colour = Color(0.62, 0.6, 0.54, 1)
 
-[node name="KeysInPc" parent="Firm/KeyboardCable" unique_id=1276779849 instance=ExtResource("28_8n80k")]
+[node name="KeysInPc" parent="Firm/KeyboardCable" unique_id=171124803 instance=ExtResource("28_8n80k")]
 transform = Transform3D(0.9205048, 0, -0.3907313, 0, 1, 0, 0.3907313, 0, 0.9205048, -0.12130353, 1.223, -2.531423)
 
-[node name="MouseCable" type="MeshInstance3D" parent="Firm" unique_id=97320979]
+[node name="MouseCable" type="MeshInstance3D" parent="Firm" unique_id=1352305512]
 script = ExtResource("27_xow1d")
 points = PackedVector3Array(-0.62463796, 0.9105, -2.5616138, -0.631976, 0.9106008, -2.5805595, -0.6408727, 0.9107687, -2.6004696, -0.646652, 0.91080225, -2.6184514, -0.64463794, 0.9105, -2.6316137, -0.6356507, 0.9098799, -2.6373267, -0.62096876, 0.9089192, -2.6401725, -0.60224533, 0.9077604, -2.6406822, -0.58113354, 0.9065464, -2.639388, -0.5592866, 0.9054198, -2.6368217, -0.53835773, 0.90452343, -2.6335151, -0.52, 0.904, -2.63, -0.50282055, 0.904, -2.625453, -0.48676202, 0.9041518, -2.6195073, -0.4711376, 0.90461725, -2.612476, -0.45526043, 0.90516776, -2.6046724, -0.4384435, 0.9056724, -2.5964093, -0.42, 0.906, -2.588, -0.4041415, 0.9061348, -2.5813746, -0.386932, 0.90623736, -2.574471, -0.36866692, 0.90630955, -2.5672898, -0.34964174, 0.9063531, -2.5598328, -0.3301519, 0.9063697, -2.552101, -0.3104928, 0.906361, -2.544095, -0.29096, 0.90632886, -2.5358167, -0.27184883, 0.906275, -2.5272667, -0.25345483, 0.90620106, -2.5184467, -0.23607339, 0.9061088, -2.5093572, -0.22, 0.906, -2.5, -0.20164348, 0.90515995, -2.4872508, -0.18271059, 0.904, -2.4719472, -0.163969, 0.904, -2.455402, -0.14618638, 0.904, -2.4389281, -0.1301305, 0.904, -2.423838, -0.11656899, 0.904, -2.411445, -0.1062696, 0.904, -2.4030612, -0.1, 0.904, -2.4, -0.09934371, 0.91275215, -2.4052665, -0.10532815, 0.9239532, -2.41828, -0.114646986, 0.9376781, -2.4350042, -0.123993866, 0.9540021, -2.4514034, -0.13006245, 0.97300005, -2.4634411, -0.13186954, 0.98823553, -2.4680967, -0.13301945, 1.00699, -2.4712067, -0.13358057, 1.0284581, -2.4730523, -0.13362129, 1.0518355, -2.4739137, -0.13321, 1.0763171, -2.4740727, -0.13241512, 1.1010982, -2.4738088, -0.13130502, 1.1253737, -2.4734042, -0.1299481, 1.148339, -2.473139, -0.12841272, 1.1691892, -2.4732943, -0.12676734, 1.1871192, -2.4741504, -0.1250803, 1.2013246, -2.4759886, -0.123420015, 1.2110001, -2.4790897, -0.12004903, 1.2187259, -2.4870315, -0.11638685, 1.223, -2.4956589)
 radius = 0.0018
 colour = Color(0.62, 0.6, 0.54, 1)
 
-[node name="MouseInPc" parent="Firm/MouseCable" unique_id=1971105042 instance=ExtResource("29_26xn5")]
+[node name="MouseInPc" parent="Firm/MouseCable" unique_id=843309289 instance=ExtResource("29_26xn5")]
 transform = Transform3D(0.9205048, 0, -0.3907313, 0, 1, 0, 0.3907313, 0, 0.9205048, -0.10427418, 1.223, -2.5241945)
 
-[node name="VgaCable" type="MeshInstance3D" parent="Firm" unique_id=1975922673]
+[node name="VgaCable" type="MeshInstance3D" parent="Firm" unique_id=997019607]
 script = ExtResource("27_xow1d")
 points = PackedVector3Array(-1.1182035, 1.0082258, -2.8111851, -1.1182035, 0.9942258, -2.8131852, -1.1164812, 0.98519486, -2.8211112, -1.1137727, 0.97410315, -2.8344977, -1.1098346, 0.9619943, -2.8512123, -1.1044228, 0.9499118, -2.8691223, -1.0972937, 0.93889916, -2.886096, -1.0882035, 0.93, -2.9, -1.0774227, 0.9234035, -2.910869, -1.0648786, 0.9180203, -2.9208524, -1.0507176, 0.91364443, -2.9299543, -1.0350864, 0.91006976, -2.938177, -1.0181319, 0.9070903, -2.9455245, -1, 0.9045, -2.952, -0.9854391, 0.9045, -2.9561357, -0.96992064, 0.9045, -2.9595144, -0.9535224, 0.9045, -2.9622333, -0.9363221, 0.9045, -2.964391, -0.91839767, 0.9045, -2.9660854, -0.8998268, 0.9045, -2.967414, -0.8806874, 0.9045, -2.9684746, -0.8610572, 0.9045, -2.9693658, -0.841014, 0.9045, -2.970185, -0.82063574, 0.9045, -2.9710305, -0.8, 0.9045, -2.972, -0.78282875, 0.9045, -2.972878, -0.7648324, 0.9045, -2.973781, -0.74611545, 0.9045, -2.9746861, -0.7267824, 0.9045, -2.9755707, -0.706938, 0.9045, -2.9764116, -0.6866868, 0.9045, -2.9771862, -0.6661333, 0.9045, -2.9778717, -0.64538205, 0.9045, -2.978445, -0.6245376, 0.9045, -2.9788837, -0.60370463, 0.9045, -2.9791648, -0.58298767, 0.9045, -2.9792655, -0.5624911, 0.9045, -2.9791627, -0.5423199, 0.9045, -2.9788342, -0.52257824, 0.9045, -2.9782562, -0.5033709, 0.9045, -2.977407, -0.48480228, 0.9045, -2.9762628, -0.46697718, 0.9045, -2.9748015, -0.45, 0.9045, -2.973, -0.4295391, 0.9045, -2.970667, -0.40920013, 0.9045, -2.9684563, -0.38912463, 0.9045, -2.9661922, -0.36945426, 0.9045, -2.9636981, -0.3503306, 0.9045, -2.960798, -0.33189523, 0.9045, -2.9573157, -0.31428987, 0.9045, -2.9530747, -0.29765606, 0.9045, -2.9478989, -0.28213537, 0.9045, -2.941612, -0.26786947, 0.9045, -2.9340377, -0.255, 0.9045, -2.925, -0.24259631, 0.9045, -2.9132524, -0.23179506, 0.9045, -2.8997202, -0.22240508, 0.9045, -2.8847008, -0.21423528, 0.9045, -2.8684914, -0.20709454, 0.9045, -2.8513894, -0.20079176, 0.9045, -2.8336918, -0.1951358, 0.9045, -2.8156962, -0.18993561, 0.9045, -2.7977, -0.185, 0.9045, -2.78, -0.18089958, 0.9045, -2.7629173, -0.17777184, 0.9045, -2.7450922, -0.17545207, 0.9045, -2.7267268, -0.17377552, 0.9045, -2.7080233, -0.17257749, 0.9045, -2.6891832, -0.17169327, 0.9045, -2.6704082, -0.17095813, 0.9045, -2.6519008, -0.17020735, 0.9045, -2.6338623, -0.16927622, 0.9045, -2.6164947, -0.168, 0.9045, -2.6, -0.16657057, 0.9115748, -2.5843349, -0.16516902, 0.9204709, -2.568221, -0.16379839, 0.93094283, -2.551966, -0.16246185, 0.94274515, -2.5358758, -0.16116245, 0.9556327, -2.5202577, -0.15990332, 0.9693597, -2.5054183, -0.15868756, 0.98368096, -2.4916644, -0.1575183, 0.998351, -2.479303, -0.15639858, 1.0131245, -2.4686406, -0.15533157, 1.027756, -2.459984, -0.15432031, 1.0419999, -2.4536402, -0.15334904, 1.0595436, -2.4494052, -0.1526241, 1.0792737, -2.4480512, -0.15203549, 1.1000906, -2.4490385, -0.1514732, 1.1208951, -2.4518278, -0.1508272, 1.1405877, -2.455879, -0.14998753, 1.1580691, -2.4606526, -0.1488442, 1.1722395, -2.4656096, -0.14728715, 1.1819999, -2.4702094, -0.14103545, 1.1919999, -2.4849374)
 radius = 0.0035
 colour = Color(0.05, 0.05, 0.055, 1)
 
-[node name="VgaInScreen" parent="Firm/VgaCable" unique_id=963227166 instance=ExtResource("30_bj42c")]
+[node name="VgaInScreen" parent="Firm/VgaCable" unique_id=422367149 instance=ExtResource("30_bj42c")]
 transform = Transform3D(0.9816272, 0.19008292, 0.016630087, 0, 0.08715567, -0.9961947, -0.19080901, 0.9778918, 0.085554376, -1.1189934, 1.0555451, -2.815249)
 
-[node name="VgaInPc" parent="Firm/VgaCable" unique_id=2020824053 instance=ExtResource("30_bj42c")]
+[node name="VgaInPc" parent="Firm/VgaCable" unique_id=357822160 instance=ExtResource("30_bj42c")]
 transform = Transform3D(-4.0236543e-08, -0.9205048, -0.3907313, 1, -4.371139e-08, 0, -1.7079408e-08, -0.3907313, 0.9205048, -0.12247571, 1.1919999, -2.5286615)
 
-[node name="MonitorPowerCable" type="MeshInstance3D" parent="Firm" unique_id=1670126032]
+[node name="MonitorPowerCable" type="MeshInstance3D" parent="Firm" unique_id=1094112185]
 script = ExtResource("27_xow1d")
 points = PackedVector3Array(-0.7499486, 1.1339265, -2.908, -0.7496598, 1.1176246, -2.8990824, -0.7499486, 1.0989265, -2.894, -0.7505272, 1.0858377, -2.8966596, -0.75117606, 1.070425, -2.9030986, -0.75208014, 1.0534456, -2.9120598, -0.75342447, 1.0356565, -2.922287, -0.755394, 1.0178144, -2.932524, -0.75817376, 1.0006766, -2.9415138, -0.76194865, 0.985, -2.948, -0.76693964, 0.96732426, -2.9530618, -0.77237594, 0.94941664, -2.9570062, -0.7791167, 0.93254685, -2.9598198, -0.7880212, 0.9179847, -2.9614887, -0.79994863, 0.907, -2.962, -0.81416225, 0.9045, -2.9614687, -0.8319377, 0.9045, -2.9600208, -0.8520108, 0.9045, -2.9576838, -0.8731177, 0.9045, -2.9544852, -0.8939942, 0.9045, -2.9504533, -0.91337633, 0.9045, -2.9456158, -0.93, 0.9045, -2.94, -0.94577974, 0.9058806, -2.9327404, -0.96047616, 0.90737957, -2.9242938, -0.9737869, 0.9097381, -2.914977, -0.9854094, 0.9136979, -2.9051068, -0.99504113, 0.92, -2.895, -1.0028481, 0.9310483, -2.8823543, -1.0081874, 0.94587743, -2.8677428, -1.0116233, 0.9620571, -2.853329, -1.0137197, 0.977157, -2.8412766, -1.0150411, 0.9887468, -2.8337493, -1.0150411, 1.0027468, -2.8307493)
 radius = 0.0032
 colour = Color(0.05, 0.05, 0.055, 1)
 
-[node name="PowerInScreen" parent="Firm/MonitorPowerCable" unique_id=1727702646 instance=ExtResource("31_7hwws")]
+[node name="PowerInScreen" parent="Firm/MonitorPowerCable" unique_id=2004506588 instance=ExtResource("31_7hwws")]
 transform = Transform3D(0.9816272, 0.19008292, 0.016630087, 0, 0.08715567, -0.9961947, -0.19080901, 0.9778918, 0.085554376, -1.0159225, 1.0555451, -2.8352838)
 
-[node name="PcPowerCable" type="MeshInstance3D" parent="Firm" unique_id=2066173369]
+[node name="PcPowerCable" type="MeshInstance3D" parent="Firm" unique_id=1562380458]
 script = ExtResource("27_xow1d")
 points = PackedVector3Array(-0.69317263, 1.086424, -2.949, -0.6935155, 1.0723357, -2.9466686, -0.69317263, 1.056424, -2.945, -0.69214845, 1.0424877, -2.944801, -0.6907067, 1.0261315, -2.9451377, -0.688577, 1.0086011, -2.9460733, -0.68548906, 0.991142, -2.9476728, -0.6811726, 0.975, -2.95, -0.6764076, 0.95960605, -2.9535346, -0.67135805, 0.9440664, -2.958242, -0.6648911, 0.92932373, -2.963382, -0.6558736, 0.9163207, -2.9682148, -0.6431726, 0.906, -2.972, -0.63141364, 0.9045, -2.9739656, -0.6169684, 0.9045, -2.975704, -0.6002697, 0.9045, -2.9772034, -0.5817503, 0.9045, -2.9784522, -0.56184316, 0.9045, -2.9794383, -0.5409813, 0.9045, -2.98015, -0.5195975, 0.9045, -2.9805753, -0.49812457, 0.9045, -2.980703, -0.4769955, 0.9045, -2.9805212, -0.45664313, 0.9045, -2.980018, -0.4375003, 0.9045, -2.9791813, -0.42, 0.9045, -2.978, -0.39978403, 0.9045, -2.9766662, -0.37965122, 0.9045, -2.9756622, -0.35985872, 0.9045, -2.9745135, -0.34066364, 0.9045, -2.972746, -0.32232308, 0.9045, -2.9698849, -0.3050942, 0.9045, -2.9654567, -0.28923416, 0.9045, -2.9589863, -0.275, 0.9045, -2.95, -0.26315314, 0.9045, -2.938887, -0.2526257, 0.9045, -2.9254065, -0.24328825, 0.9045, -2.9099782, -0.23501119, 0.9045, -2.8930216, -0.22766508, 0.9045, -2.874956, -0.2211204, 0.9045, -2.8562016, -0.21524768, 0.9045, -2.8371778, -0.20991737, 0.9045, -2.818304, -0.205, 0.9045, -2.8, -0.20138846, 0.9045, -2.783082, -0.19924347, 0.9045, -2.7659416, -0.19819105, 0.9045, -2.7485719, -0.19785722, 0.9045, -2.7309666, -0.19786793, 0.9045, -2.7131186, -0.1978492, 0.9045, -2.695021, -0.19742706, 0.9045, -2.6766667, -0.19622746, 0.9045, -2.6580498, -0.19387645, 0.9045, -2.6391633, -0.19, 0.9045, -2.62, -0.1855007, 0.9067031, -2.603317, -0.17992385, 0.9089108, -2.585168, -0.1734166, 0.9112066, -2.5658493, -0.16612603, 0.9136738, -2.5456605, -0.15819924, 0.9163959, -2.5248985, -0.14978334, 0.919456, -2.5038612, -0.14102541, 0.92293775, -2.482847, -0.13207257, 0.9269244, -2.4621532, -0.123071924, 0.93149936, -2.442078, -0.11417055, 0.93674594, -2.4229193, -0.105515584, 0.9427476, -2.404975, -0.09725409, 0.94958776, -2.3885427, -0.089533195, 0.9573497, -2.3739207, -0.08249999, 0.9661168, -2.3614063, -0.076301575, 0.9759724, -2.3512983, -0.07108506, 0.987, -2.3438935, -0.06666298, 1.000443, -2.339273, -0.062866285, 1.0167505, -2.3373225, -0.05962773, 1.0354159, -2.33774, -0.056880083, 1.055933, -2.340223, -0.054556113, 1.0777953, -2.3444705, -0.05258858, 1.1004964, -2.35018, -0.050910242, 1.12353, -2.3570492, -0.049453877, 1.1463895, -2.3647768, -0.048152238, 1.168569, -2.3730607, -0.046938095, 1.1895615, -2.3815987, -0.045744214, 1.2088609, -2.390089, -0.044503357, 1.2259609, -2.3982296, -0.043148283, 1.240355, -2.4057188, -0.041611765, 1.2515367, -2.412254, -0.039826564, 1.259, -2.4175339, -0.035897605, 1.2648089, -2.42679, -0.03201194, 1.267, -2.435944)
 radius = 0.0034
 colour = Color(0.05, 0.05, 0.055, 1)
 
-[node name="PowerInPc" parent="Firm/PcPowerCable" unique_id=1725563548 instance=ExtResource("31_7hwws")]
+[node name="PowerInPc" parent="Firm/PcPowerCable" unique_id=1490285646 instance=ExtResource("31_7hwws")]
 transform = Transform3D(0.9205048, 0, -0.3907313, 0, 1, 0, 0.3907313, 0, 0.9205048, -0.011303185, 1.267, -2.4847307)
 
-[node name="WallOutlet" parent="Firm" unique_id=707588119 instance=ExtResource("32_6drt4")]
+[node name="WallOutlet" parent="Firm" unique_id=1133935976 instance=ExtResource("32_6drt4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.83, 1.3, -3)
 
-[node name="StripFeed" type="Node3D" parent="Firm" unique_id=1511523020]
+[node name="StripFeed" type="Node3D" parent="Firm" unique_id=623953725]
 
-[node name="PlugInWall" parent="Firm/StripFeed" unique_id=280361676 instance=ExtResource("33_hge2l")]
+[node name="PlugInWall" parent="Firm/StripFeed" unique_id=1713159907 instance=ExtResource("33_hge2l")]
 transform = Transform3D(0.9998477, -0.017452406, 0, 0.017452406, 0.9998477, 0, 0, 0, 1, -0.764, 1.3, -2.9638)
 
-[node name="PlugLies" type="Marker3D" parent="Firm/StripFeed" unique_id=1730145369]
+[node name="PlugLies" type="Marker3D" parent="Firm/StripFeed" unique_id=1507659405]
 transform = Transform3D(-0.08715574, 0.70441604, -0.70441604, 0.9961947, 0.061628412, -0.061628412, 0, -0.70710677, -0.70710677, -0.6652183, 1.1797178, -2.978)
 
-[node name="Cable" type="MeshInstance3D" parent="Firm/StripFeed" unique_id=580837315]
+[node name="Cable" type="MeshInstance3D" parent="Firm/StripFeed" unique_id=1559195776]
 script = ExtResource("27_xow1d")
 points = PackedVector3Array(-0.79475486, 1.1801152, -2.98, -0.7937549, 1.1921152, -2.979, -0.78751135, 1.2014201, -2.978565, -0.7787549, 1.2101152, -2.976, -0.7636524, 1.2169094, -2.9622664, -0.7531972, 1.224007, -2.9498, -0.7568051, 1.2327585, -2.950366, -0.7621972, 1.242007, -2.9528, -0.7631972, 1.254007, -2.9528)
 radius = 0.0036
 colour = Color(0.23529412, 0.11372549, 0.0627451, 1)
 
-[node name="CandleCord" type="Node3D" parent="Firm" unique_id=696858408]
+[node name="CandleCord" type="Node3D" parent="Firm" unique_id=1934061292]
 
-[node name="PlugInWall" parent="Firm/CandleCord" unique_id=1233267952 instance=ExtResource("34_sjnih")]
+[node name="PlugInWall" parent="Firm/CandleCord" unique_id=160700629 instance=ExtResource("34_sjnih")]
 transform = Transform3D(0.9986295, -0.05233596, 0, 0.05233596, 0.9986295, 0, 0, 0, 1, -0.83, 1.3, -2.9638)
 
-[node name="Cable" type="MeshInstance3D" parent="Firm/CandleCord" unique_id=1914122979]
+[node name="Cable" type="MeshInstance3D" parent="Firm/CandleCord" unique_id=1967730598]
 script = ExtResource("27_xow1d")
 points = PackedVector3Array(-1.8482466, 1.278, -1.772966, -1.847188, 1.276375, -1.7832242, -1.8462466, 1.275, -1.794966, -1.8459419, 1.2745, -1.8091666, -1.8459837, 1.2745, -1.8263245, -1.8458456, 1.2745, -1.8440617, -1.845, 1.2745, -1.86, -1.843756, 1.2745, -1.8736472, -1.8419217, 1.2745, -1.8861779, -1.838, 1.2745, -1.9, -1.8313423, 1.2745, -1.916115, -1.8222072, 1.2745, -1.9346981, -1.8116009, 1.2745, -1.9537235, -1.8005297, 1.2745, -1.9711661, -1.79, 1.2745, -1.985, -1.7781125, 1.2754527, -1.9958794, -1.7660725, 1.2764053, -2.0040984, -1.757, 1.2745, -2.01, -1.75, 1.262, -2.015, -1.7533088, 1.2513047, -2.01855, -1.7607987, 1.2384042, -2.02301, -1.768, 1.225, -2.03, -1.772749, 1.2133439, -2.0381954, -1.7774243, 1.2009455, -2.04804, -1.7818253, 1.1883754, -2.0597868, -1.7857509, 1.1762035, -2.0736892, -1.789, 1.165, -2.09, -1.7908001, 1.1575501, -2.1036124, -1.7921432, 1.1503874, -2.1189373, -1.793095, 1.1435186, -2.1357687, -1.7937211, 1.1369509, -2.1539013, -1.794087, 1.1306913, -2.1731296, -1.794259, 1.124747, -2.193248, -1.7943019, 1.1191249, -2.214051, -1.7942818, 1.113832, -2.2353332, -1.7942644, 1.1088756, -2.256889, -1.7943153, 1.1042626, -2.2785132, -1.7945, 1.1, -2.3, -1.7946904, 1.0969775, -2.316968, -1.7948364, 1.0942793, -2.334453, -1.7949421, 1.0918792, -2.352399, -1.795012, 1.0897514, -2.370748, -1.7950497, 1.0878698, -2.3894432, -1.7950596, 1.0862082, -2.4084272, -1.7950456, 1.0847406, -2.4276433, -1.7950119, 1.083441, -2.4470344, -1.7949628, 1.082283, -2.4665432, -1.794902, 1.0812411, -2.4861126, -1.7948339, 1.0802889, -2.5056856, -1.7947626, 1.0794003, -2.525205, -1.7946919, 1.0785494, -2.5446136, -1.7946264, 1.0777099, -2.5638545, -1.7945697, 1.0768558, -2.5828707, -1.7945262, 1.0759614, -2.6016047, -1.7945, 1.075, -2.62, -1.7945449, 1.073989, -2.6395874, -1.7946965, 1.0730745, -2.6596951, -1.7949272, 1.0722477, -2.6801732, -1.7952101, 1.0715001, -2.7008705, -1.795518, 1.0708228, -2.7216372, -1.7958237, 1.0702072, -2.7423222, -1.7961001, 1.0696445, -2.7627754, -1.7963202, 1.0691259, -2.7828467, -1.7964566, 1.0686427, -2.8023849, -1.7964823, 1.0681864, -2.8212397, -1.7963701, 1.0677481, -2.839261, -1.796093, 1.0673189, -2.8562982, -1.7956238, 1.0668904, -2.872201, -1.7949352, 1.0664537, -2.8868182, -1.794, 1.066, -2.9, -1.7923343, 1.0651765, -2.92206, -1.7905742, 1.0644326, -2.94121, -1.787527, 1.0637224, -2.9572551, -1.782, 1.063, -2.97, -1.7702727, 1.0620147, -2.9812064, -1.755, 1.061, -2.988, -1.7391106, 1.0602064, -2.9916372, -1.7207357, 1.0593638, -2.9930725, -1.7, 1.058, -2.994, -1.6858108, 1.0566055, -2.9945974, -1.6708366, 1.0547848, -2.99488, -1.6549575, 1.0527011, -2.994931, -1.6380543, 1.0505179, -2.9948347, -1.6200067, 1.0483977, -2.994675, -1.6006953, 1.046504, -2.9945354, -1.58, 1.045, -2.9945, -1.5648242, 1.044159, -2.9945269, -1.5485504, 1.0433517, -2.9945471, -1.5312918, 1.0425878, -2.9945617, -1.5131626, 1.042, -2.9945707, -1.4942764, 1.042, -2.9945755, -1.474747, 1.042, -2.9945762, -1.454688, 1.042, -2.9945734, -1.4342132, 1.042, -2.9945679, -1.4134365, 1.042, -2.9945602, -1.3924714, 1.042, -2.9945512, -1.371432, 1.042, -2.9945414, -1.3504316, 1.042, -2.9945314, -1.3295844, 1.042, -2.9945219, -1.3090038, 1.042, -2.994513, -1.2888037, 1.042, -2.9945061, -1.2690979, 1.042, -2.9945016, -1.25, 1.042, -2.9945, -1.229701, 1.0429189, -2.9945018, -1.2088858, 1.0436476, -2.9945068, -1.1877055, 1.0442724, -2.9945142, -1.1663109, 1.0448792, -2.9945235, -1.144853, 1.0455543, -2.9945333, -1.1234827, 1.0463836, -2.9945433, -1.1023512, 1.0474534, -2.9945521, -1.081609, 1.0488497, -2.9945598, -1.0614074, 1.0506587, -2.9945648, -1.0418972, 1.0529664, -2.9945667, -1.0232291, 1.055859, -2.9945645, -1.0055546, 1.0594225, -2.9945576, -0.9890243, 1.0637431, -2.994545, -0.97378904, 1.0689069, -2.9945261, -0.96, 1.075, -2.9945, -0.9426628, 1.08573, -2.994893, -0.92755187, 1.098629, -2.9958649, -0.91428447, 1.1129637, -2.9969752, -0.9024783, 1.1280012, -2.997784, -0.89175045, 1.1430085, -2.9978511, -0.8817186, 1.1572524, -2.9967365, -0.872, 1.17, -2.994, -0.85921365, 1.1853837, -2.9865973, -0.84765834, 1.1997755, -2.9763293, -0.83817196, 1.2132952, -2.9660964, -0.83159256, 1.226063, -2.9588, -0.8286129, 1.2403582, -2.9550657, -0.82759255, 1.254063, -2.9528)
 radius = 0.0018
 colour = Color(0.8117647, 0.79607844, 0.74509805, 1)
 
-[node name="PlugInWall" parent="Firm" unique_id=1201075984 instance=ExtResource("35_mfu0m")]
+[node name="PlugInWall" parent="Firm" unique_id=1422895074 instance=ExtResource("35_mfu0m")]
 transform = Transform3D(0.9975641, 0.06975647, 0, -0.06975647, 0.9975641, 0, 0, 0, 1, -0.89599997, 1.3, -2.9638)
 
-[node name="ArmLampCable" type="MeshInstance3D" parent="Firm" unique_id=1938433875]
+[node name="ArmLampCable" type="MeshInstance3D" parent="Firm" unique_id=3616010]
 script = ExtResource("27_xow1d")
 points = PackedVector3Array(-1.5352498, 0.9025, -2.9784827, -1.5392498, 0.912, -2.9844828, -1.5377494, 0.9263066, -2.985946, -1.5327886, 0.9455574, -2.9855366, -1.525, 0.965, -2.985, -1.5178095, 0.9796713, -2.9848669, -1.5094743, 0.9953499, -2.984578, -1.4992341, 1.0106927, -2.9842558, -1.4863293, 1.024357, -2.9840221, -1.47, 1.035, -2.984, -1.4574547, 1.039513, -2.9841406, -1.4427652, 1.042394, -2.9843962, -1.4262086, 1.043864, -2.9847493, -1.4080615, 1.0441432, -2.9851818, -1.3886005, 1.0434526, -2.9856765, -1.3681026, 1.0420127, -2.986215, -1.3468444, 1.0400443, -2.9867806, -1.3251028, 1.0377678, -2.9873552, -1.3031547, 1.0354041, -2.9879208, -1.2812765, 1.0331738, -2.98846, -1.2597451, 1.0312976, -2.9889553, -1.2388375, 1.03, -2.989389, -1.2188301, 1.03, -2.9897428, -1.2, 1.03, -2.99, -1.1788582, 1.0310243, -2.990191, -1.1570644, 1.0317488, -2.9903095, -1.1349423, 1.0323869, -2.9903667, -1.1128157, 1.0331521, -2.9903746, -1.0910084, 1.0342579, -2.9903438, -1.0698441, 1.0359176, -2.9902866, -1.0496466, 1.038345, -2.9902139, -1.0307397, 1.0417535, -2.9901376, -1.0134472, 1.0463564, -2.9900687, -0.9980926, 1.0523674, -2.990019, -0.985, 1.06, -2.99, -0.9714687, 1.0732719, -2.9904852, -0.96138334, 1.0897558, -2.9915528, -0.95371884, 1.1080611, -2.9926205, -0.9474501, 1.1267973, -2.993106, -0.9415522, 1.1445738, -2.9924264, -0.935, 1.16, -2.99, -0.92639524, 1.1753957, -2.9840245, -0.9180387, 1.1893975, -2.9757295, -0.91071504, 1.2022283, -2.9672697, -0.90520877, 1.214112, -2.9608, -0.90113556, 1.2279859, -2.955696, -0.8992088, 1.240112, -2.9528, -0.8992088, 1.254112, -2.9528)
 radius = 0.0028
 colour = Color(0.05, 0.05, 0.055, 1)
 
-[node name="Plug7" parent="Firm" unique_id=1982959574 instance=ExtResource("35_mfu0m")]
+[node name="Plug7" parent="Firm" unique_id=836541625 instance=ExtResource("35_mfu0m")]
 transform = Transform3D(0.997564, 0.06975648, 0, -0.06975648, 0.997564, 0, 0, 0, 1, -0.34408772, 1.1232986, -2.9598)
 
-[node name="InSwitch" parent="Firm" unique_id=1627133022 instance=ExtResource("31_7hwws")]
+[node name="InSwitch" parent="Firm" unique_id=216486361 instance=ExtResource("31_7hwws")]
 transform = Transform3D(-0.9986295, 0, -0.052336045, 0, 1, 0, 0.052336045, 0, -0.9986295, -0.35033572, 0.9252, -2.9062636)
 
-[node name="SwitchPowerCable" type="MeshInstance3D" parent="Firm" unique_id=315329106]
+[node name="SwitchPowerCable" type="MeshInstance3D" parent="Firm" unique_id=875796455]
 script = ExtResource("27_xow1d")
 points = PackedVector3Array(-0.35310954, 0.9252, -2.9591908, -0.35110953, 0.9282, -2.971191, -0.34674156, 0.93909013, -2.9808369, -0.34110954, 0.955, -2.988, -0.33475888, 0.9720479, -2.9901652, -0.32807115, 0.9915918, -2.9891639, -0.3252965, 1.01, -2.985, -0.33003837, 1.0263631, -2.9752648, -0.33881932, 1.0415537, -2.962265, -0.3452965, 1.0554107, -2.9528, -0.3467883, 1.0666955, -2.9500453, -0.3472965, 1.0774107, -2.9488)
 radius = 0.0033
 colour = Color(0.05, 0.05, 0.055, 1)
 
-[node name="Plug8" parent="Firm" unique_id=540706351 instance=ExtResource("34_sjnih")]
+[node name="Plug8" parent="Firm" unique_id=1234466873 instance=ExtResource("34_sjnih")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2861076, 1.1217804, -2.9598)
 
-[node name="RadiatorCable" type="MeshInstance3D" parent="Firm" unique_id=1363117935]
+[node name="RadiatorCable" type="MeshInstance3D" parent="Firm" unique_id=1089240354]
 script = ExtResource("27_xow1d")
 points = PackedVector3Array(-0.2861076, 1.0757804, -2.9488, -0.28564698, 1.0615507, -2.9501448, -0.2851076, 1.0457804, -2.9528, -0.2845356, 1.0328134, -2.9571393, -0.28378862, 1.0180659, -2.9633524, -0.28302768, 1.0022241, -2.9703162, -0.2824137, 0.98597354, -2.9769068, -0.2821076, 0.97, -2.982, -0.28217512, 0.9553266, -2.9853892, -0.2825079, 0.94144326, -2.9878392, -0.2830069, 0.9268965, -2.9896448, -0.28357315, 0.91023326, -2.9911, -0.2841076, 0.89, -2.9925, -0.28434756, 0.87791204, -2.9931898, -0.28457648, 0.8645535, -2.993771, -0.28479737, 0.85001475, -2.9942505, -0.2850132, 0.8343855, -2.9946342, -0.2852269, 0.81775594, -2.994929, -0.28544152, 0.800216, -2.9951415, -0.28565997, 0.7818559, -2.9952784, -0.28588524, 0.76276547, -2.9953456, -0.28612036, 0.74303484, -2.9953504, -0.28636822, 0.722754, -2.9952989, -0.28663185, 0.702013, -2.9951978, -0.28691423, 0.68090194, -2.9950535, -0.2872183, 0.65951073, -2.9948728, -0.28754705, 0.6379294, -2.9946623, -0.2879035, 0.6162481, -2.9944284, -0.28829053, 0.5945568, -2.9941773, -0.2887112, 0.57294554, -2.9939163, -0.28916842, 0.55150425, -2.9936514, -0.28966525, 0.5303231, -2.9933894, -0.29020458, 0.5094921, -2.9931364, -0.29078948, 0.48910117, -2.9929, -0.2914228, 0.46924046, -2.9926856, -0.2921076, 0.45, -2.9925, -0.29262993, 0.4302158, -2.9923365, -0.29278433, 0.40959528, -2.9921875, -0.2926341, 0.38827372, -2.9920483, -0.29224262, 0.36638653, -2.9919143, -0.29167315, 0.34406903, -2.9917803, -0.290989, 0.32145658, -2.9916427, -0.2902535, 0.2986846, -2.9914956, -0.28952995, 0.27588835, -2.9913347, -0.28888163, 0.25320327, -2.9911556, -0.28837192, 0.23076472, -2.990953, -0.28806403, 0.20870802, -2.9907227, -0.28802136, 0.18716851, -2.9904597, -0.2883072, 0.16628164, -2.9901595, -0.28898478, 0.14618267, -2.9898171, -0.2901175, 0.12700701, -2.989428, -0.29176864, 0.10889, -2.9889877, -0.29400152, 0.09196703, -2.988491, -0.2968794, 0.07637341, -2.9879334, -0.30046567, 0.06224456, -2.9873102, -0.30482358, 0.049715795, -2.9866166, -0.31001645, 0.038922496, -2.9858482, -0.3161076, 0.03, -2.985, -0.32888252, 0.01827669, -2.9830782, -0.34306028, 0.011568535, -2.9807632, -0.35895085, 0.008351181, -2.9782763, -0.37686428, 0.0071002226, -2.9758391, -0.39711064, 0.0062912893, -2.973673, -0.42, 0.0044, -2.972, -0.43254784, 0.0044, -2.9714074, -0.44618466, 0.0044, -2.9709566, -0.4608451, 0.0044, -2.9706383, -0.47646385, 0.0044, -2.9704435, -0.49297565, 0.0044, -2.9703617, -0.5103152, 0.0044, -2.9703836, -0.5284171, 0.0044, -2.9705005, -0.5472163, 0.0044, -2.970702, -0.5666471, 0.0044, -2.9709787, -0.58664453, 0.0044, -2.9713213, -0.60714316, 0.0044, -2.9717207, -0.6280777, 0.0044, -2.9721663, -0.6493829, 0.0044, -2.9726496, -0.6709933, 0.0044, -2.9731605, -0.6928438, 0.0044, -2.9736898, -0.71486896, 0.0044, -2.9742277, -0.73700356, 0.0044, -2.9747648, -0.7591822, 0.0044, -2.9752917, -0.7813397, 0.0044, -2.9757988, -0.80341065, 0.0044, -2.9762764, -0.82532984, 0.0044, -2.9767156, -0.8470319, 0.0044, -2.9771059, -0.8684516, 0.0044, -2.9774387, -0.8895235, 0.0044, -2.9777038, -0.9101824, 0.0044, -2.9778922, -0.930363, 0.0044, -2.977994, -0.95, 0.0044, -2.978, -0.9696121, 0.0044, -2.9779372, -0.9894082, 0.0044, -2.9778416, -1.0093614, 0.0044, -2.9777148, -1.0294449, 0.0044, -2.9775586, -1.0496321, 0.0044, -2.977374, -1.0698957, 0.0044, -2.9771638, -1.0902095, 0.0044, -2.9769282, -1.1105464, 0.0044, -2.9766703, -1.1308794, 0.0044, -2.976391, -1.1511822, 0.0044, -2.976092, -1.1714275, 0.0044, -2.975775, -1.1915885, 0.0044, -2.975442, -1.2116389, 0.0044, -2.975094, -1.2315513, 0.0044, -2.9747334, -1.2512993, 0.0044, -2.9743614, -1.270856, 0.0044, -2.9739797, -1.2901944, 0.0044, -2.9735901, -1.3092879, 0.0044, -2.9731941, -1.3281096, 0.0044, -2.9727938, -1.3466328, 0.0044, -2.9723902, -1.3648304, 0.0044, -2.9719856, -1.382676, 0.0044, -2.9715807, -1.4001427, 0.0044, -2.9711785, -1.4172033, 0.0044, -2.97078, -1.4338313, 0.0044, -2.9703865, -1.45, 0.0044, -2.97, -1.4725263, 0.0044, -2.9698372, -1.4949569, 0.0044, -2.970302, -1.5171682, 0.0044, -2.9712026, -1.5390363, 0.0044, -2.9723477, -1.5604377, 0.0044, -2.973545, -1.5812486, 0.0044, -2.9746032, -1.6013454, 0.0044, -2.97533, -1.6206042, 0.0044, -2.9755344, -1.6389015, 0.0044, -2.975024, -1.6561134, 0.0044, -2.9736068, -1.6721163, 0.0044, -2.9710917, -1.6867864, 0.0044, -2.9672866, -1.7, 0.0044, -2.962, -1.7162101, 0.0044, -2.9527974, -1.7299227, 0.0044, -2.9422147, -1.7415476, 0.0044, -2.9299474, -1.7514954, 0.0044, -2.915692, -1.7601761, 0.0044, -2.8991442, -1.768, 0.0044, -2.88, -1.7718987, 0.0044, -2.867573, -1.7750939, 0.0044, -2.853661, -1.7776382, 0.0044, -2.838396, -1.7795835, 0.0044, -2.8219106, -1.7809824, 0.0044, -2.8043365, -1.781887, 0.0044, -2.7858062, -1.7823503, 0.0044, -2.7664518, -1.7824241, 0.0044, -2.7464054, -1.7821609, 0.0044, -2.7257993, -1.7816131, 0.0044, -2.7047658, -1.780833, 0.0044, -2.6834369, -1.779873, 0.0044, -2.6619449, -1.7787855, 0.0044, -2.6404219, -1.7776227, 0.0044, -2.6190004, -1.7764372, 0.0044, -2.5978122, -1.7752812, 0.0044, -2.5769897, -1.7742072, 0.0044, -2.5566652, -1.7732674, 0.0044, -2.5369706, -1.7725141, 0.0044, -2.518038, -1.772, 0.0044, -2.5, -1.7716774, 0.0044, -2.4798584, -1.7715322, 0.0044, -2.4596667, -1.7715008, 0.0044, -2.4394848, -1.77152, 0.0044, -2.4193733, -1.7715268, 0.0044, -2.3993924, -1.7714579, 0.0044, -2.379602, -1.77125, 0.0044, -2.3600621, -1.77084, 0.0044, -2.340834, -1.7701646, 0.0044, -2.3219764, -1.7691606, 0.0044, -2.3035507, -1.7677649, 0.0044, -2.2856166, -1.7659142, 0.0044, -2.268234, -1.7635453, 0.0044, -2.2514637, -1.760595, 0.0044, -2.2353656, -1.757, 0.0044, -2.22, -1.7511005, 0.0044, -2.1998951, -1.7442957, 0.0044, -2.1807504, -1.7366844, 0.0044, -2.162547, -1.7283661, 0.0044, -2.1452668, -1.7194395, 0.0044, -2.1288903, -1.7100035, 0.0044, -2.1133995, -1.7001574, 0.0044, -2.0987756, -1.69, 0.0044, -2.085, -1.6773167, 0.0047309007, -2.0707684, -1.663015, 0.0045137685, -2.0578878, -1.6481138, 0.004540358, -2.0461144, -1.6336317, 0.0056024245, -2.0352042, -1.6205876, 0.00849172, -2.0249138, -1.61, 0.014, -2.015, -1.5998536, 0.026038636, -2.002749, -1.5923123, 0.042036735, -1.991467, -1.5867618, 0.059266463, -1.9813507, -1.5825884, 0.074999996, -1.9725952, -1.5800437, 0.08972193, -1.9659258, -1.5790308, 0.103875436, -1.9605114, -1.5785885, 0.114, -1.9545952, -1.5785885, 0.12, -1.9425952)
 radius = 0.0036
 colour = Color(0.8117647, 0.79607844, 0.74509805, 1)
 
-[node name="WallCalendar" parent="Firm" unique_id=1042856598 instance=ExtResource("36_uqxcd")]
+[node name="WallCalendar" parent="Firm" unique_id=1820341923 instance=ExtResource("36_uqxcd")]
 transform = Transform3D(-4.3700137e-08, 9.916948e-10, 1, 0.022687333, 0.9997426, 0, -0.9997426, 0.022687333, -4.371139e-08, -1.8, 1.745, -2.47)
 script = ExtResource("37_qwgpy")
 
-[node name="Family" type="Node3D" parent="." unique_id=2054144553]
+[node name="Family" type="Node3D" parent="." unique_id=1679548198]
 
-[node name="Radiator" parent="Family" unique_id=573621953 instance=ExtResource("38_iqrjv")]
+[node name="Radiator" parent="Family" unique_id=767838116 instance=ExtResource("38_iqrjv")]
 transform = Transform3D(-0.10452851, 0, 0.9945219, 0, 1, 0, -0.9945219, 0, -0.10452851, -1.52, 0, -1.72)
 
-[node name="Led_Heat" parent="Family/Radiator/Radiator" parent_id_path=PackedInt32Array(573621953, 265020758) index="1" unique_id=1252851433]
+[node name="Led_Heat" parent="Family/Radiator/Radiator" parent_id_path=PackedInt32Array(767838116, 265020758) index="1" unique_id=1252851433]
 surface_material_override/0 = SubResource("StandardMaterial3D_ycjj8")
 
-[node name="BoxBooks" parent="Family" unique_id=1944357594 instance=ExtResource("26_niwhs")]
+[node name="BoxBooks" parent="Family" unique_id=1933903845 instance=ExtResource("26_niwhs")]
 transform = Transform3D(0.9986295, 0, -0.05233596, 0, 1, 0, 0.05233596, 0, 0.9986295, 1.38, 0, -2.74)
 
-[node name="BoxChristmas" parent="Family" unique_id=1610698643 instance=ExtResource("26_niwhs")]
+[node name="BoxChristmas" parent="Family" unique_id=1729665102 instance=ExtResource("26_niwhs")]
 transform = Transform3D(0.98768836, 0, 0.15643448, 0, 1, 0, -0.15643448, 0, 0.98768836, 1.35, 0.342, -2.71)
 
-[node name="BoxBooksText" type="Label3D" parent="Family" unique_id=1461323519]
+[node name="BoxBooksText" type="Label3D" parent="Family" unique_id=519643668]
 transform = Transform3D(0.9980212, -0.034851667, -0.05233596, 0.034899496, 0.99939084, 0, 0.052304078, -0.0018264985, 0.9986295, 1.4314603, 0.2, -2.5754812)
 pixel_size = 0.000625
 shaded = true
@@ -837,7 +837,7 @@ font = SubResource("FontVariation_23o07")
 font_size = 96
 outline_size = 0
 
-[node name="BoxChristmasText" type="Label3D" parent="Family" unique_id=1306509597]
+[node name="BoxChristmasText" type="Label3D" parent="Family" unique_id=1076604073]
 transform = Transform3D(0.9852824, 0.06889766, 0.15643448, -0.06975647, 0.9975641, 0, -0.15605341, -0.010912317, 0.98768836, 1.4345411, 0.542, -2.5597756)
 pixel_size = 0.00072916667
 shaded = true
@@ -850,9 +850,9 @@ font = SubResource("FontVariation_23o07")
 font_size = 96
 outline_size = 0
 
-[node name="Lights" type="Node3D" parent="." unique_id=1478606527]
+[node name="Lights" type="Node3D" parent="." unique_id=1741899331]
 
-[node name="RoomReflections" type="ReflectionProbe" parent="Lights" unique_id=529387168]
+[node name="RoomReflections" type="ReflectionProbe" parent="Lights" unique_id=349764511]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 size = Vector3(3.6, 2.4, 6)
 origin_offset = Vector3(-0.6, 0.1, -1.6)
@@ -860,7 +860,7 @@ box_projection = true
 interior = true
 ambient_mode = 0
 
-[node name="LampThrownBack" type="OmniLight3D" parent="Lights" unique_id=1681576872]
+[node name="LampThrownBack" type="OmniLight3D" parent="Lights" unique_id=1276788458]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.22, 1.36, -2.42)
 light_color = Color(1, 0.72156864, 0.46666667, 1)
 light_energy = 0.23
@@ -869,7 +869,7 @@ light_specular = 0.15
 omni_range = 2.5
 omni_attenuation = 0.9
 
-[node name="LeftOfTheDay" type="OmniLight3D" parent="Lights" unique_id=550974098]
+[node name="LeftOfTheDay" type="OmniLight3D" parent="Lights" unique_id=2349598]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 1.75, -1.55)
 light_color = Color(0.43529412, 0.5764706, 0.7764706, 1)
 light_energy = 0.17
@@ -878,95 +878,95 @@ light_specular = 0.15
 omni_range = 3.6
 omni_attenuation = 0.9
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1419263558]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=952714446]
 environment = SubResource("Environment_r2sh3")
 
-[node name="Things" type="Node3D" parent="." unique_id=1911468431]
+[node name="Things" type="Node3D" parent="." unique_id=1655960333]
 
-[node name="Latest" parent="Things" unique_id=614320957 instance=ExtResource("39_vpv6r")]
+[node name="Latest" parent="Things" unique_id=1478118745 instance=ExtResource("39_vpv6r")]
 transform = Transform3D(-4.360491e-08, -0.9975641, 0.06975647, 1, -4.371139e-08, 0, 3.0491523e-09, 0.06975647, 0.9975641, -1.292, 0.939, -2.508)
 
-[node name="StartBinder" parent="Things/Latest" index="0" unique_id=248659660]
+[node name="StartBinder" parent="Things/Latest" index="0" unique_id=701323252]
 surface_material_override/2 = SubResource("StandardMaterial3D_kwa7q")
 
-[node name="Shelf" type="Node3D" parent="Things" unique_id=384273037]
+[node name="Shelf" type="Node3D" parent="Things" unique_id=881819480]
 
-[node name="Binder1" parent="Things/Shelf" unique_id=1721626524 instance=ExtResource("39_vpv6r")]
+[node name="Binder1" parent="Things/Shelf" unique_id=1010636846 instance=ExtResource("39_vpv6r")]
 transform = Transform3D(0.99939084, 0, 0.034899496, 0, 1, 0, -0.034899496, 0, 0.99939084, -0.7, 1.52, -2.838)
 
-[node name="StartBinder" parent="Things/Shelf/Binder1" index="0" unique_id=248659660]
+[node name="StartBinder" parent="Things/Shelf/Binder1" index="0" unique_id=701323252]
 surface_material_override/2 = SubResource("StandardMaterial3D_s8okf")
 
-[node name="Binder2" parent="Things/Shelf" unique_id=588459681 instance=ExtResource("39_vpv6r")]
+[node name="Binder2" parent="Things/Shelf" unique_id=376001575 instance=ExtResource("39_vpv6r")]
 transform = Transform3D(0.99965733, 0, -0.02617695, 0, 1, 0, 0.02617695, 0, 0.99965733, -0.617, 1.52, -2.838)
 
-[node name="StartBinder" parent="Things/Shelf/Binder2" index="0" unique_id=248659660]
+[node name="StartBinder" parent="Things/Shelf/Binder2" index="0" unique_id=701323252]
 surface_material_override/2 = SubResource("StandardMaterial3D_2fs1s")
 
-[node name="Binder3" parent="Things/Shelf" unique_id=338885948 instance=ExtResource("39_vpv6r")]
+[node name="Binder3" parent="Things/Shelf" unique_id=727809812 instance=ExtResource("39_vpv6r")]
 transform = Transform3D(0.9998477, 0, 0.017452406, 0, 1, 0, -0.017452406, 0, 0.9998477, -0.534, 1.52, -2.838)
 
-[node name="StartBinder" parent="Things/Shelf/Binder3" index="0" unique_id=248659660]
+[node name="StartBinder" parent="Things/Shelf/Binder3" index="0" unique_id=701323252]
 surface_material_override/2 = SubResource("StandardMaterial3D_xsdto")
 
-[node name="Empty" parent="Things" unique_id=1654512812 instance=ExtResource("40_tjewx")]
+[node name="Empty" parent="Things" unique_id=2038725446 instance=ExtResource("40_tjewx")]
 transform = Transform3D(0.9799247, -0.19936793, 0, 0.19936793, 0.9799247, 0, 0, 0, 1, -0.372, 1.5205, -2.842)
 
-[node name="Radio" parent="Things" unique_id=591687809 instance=ExtResource("41_5kdkk")]
+[node name="Radio" parent="Things" unique_id=69490687 instance=ExtResource("41_5kdkk")]
 transform = Transform3D(0.9945219, 0, 0.104528464, 0, 1, 0, -0.104528464, 0, 0.9945219, -0.56, 0.9445, -2.815)
 
-[node name="Pad" parent="Things" unique_id=933835051 instance=ExtResource("42_vqyjo")]
+[node name="Pad" parent="Things" unique_id=247620397 instance=ExtResource("42_vqyjo")]
 transform = Transform3D(0.98162717, 0, -0.190809, 0, 1, 0, 0.190809, 0, 0.98162717, -0.36, 0.9006, -2.5)
 
-[node name="Sign" parent="." unique_id=249730165 instance=ExtResource("43_3g4if")]
+[node name="Sign" parent="." unique_id=742460672 instance=ExtResource("43_3g4if")]
 transform = Transform3D(0.9999619, 0.008726535, 0, -0.008726535, 0.9999619, 0, 0, 0, 1, -1.33, 1.715, -2.9995)
 
-[node name="Letter1" type="MeshInstance3D" parent="Sign" unique_id=1472985649]
+[node name="Letter1" type="MeshInstance3D" parent="Sign" unique_id=462549988]
 transform = Transform3D(0.9999315, -0.011704036, 0, 0.011704036, 0.9999315, 0, 0, 0, 1, -0.352, -0.06976336, 0.0214)
 cast_shadow = 0
 mesh = SubResource("TextMesh_rpnat")
 
-[node name="Letter2" type="MeshInstance3D" parent="Sign" unique_id=497557309]
+[node name="Letter2" type="MeshInstance3D" parent="Sign" unique_id=1706464804]
 transform = Transform3D(0.9999981, 0.001943684, 0, -0.001943684, 0.9999981, 0, 0, 0, 1, -0.24706, -0.06925071, 0.0214)
 cast_shadow = 0
 mesh = SubResource("TextMesh_36jnu")
 
-[node name="Letter3" type="MeshInstance3D" parent="Sign" unique_id=525617993]
+[node name="Letter3" type="MeshInstance3D" parent="Sign" unique_id=1085987140]
 transform = Transform3D(0.99965775, -0.026161306, 0, 0.026161306, 0.99965775, 0, 0, 0, 1, -0.161, -0.06859515, 0.0214)
 cast_shadow = 0
 mesh = SubResource("TextMesh_75id2")
 
-[node name="Letter4" type="MeshInstance3D" parent="Sign" unique_id=1388998302]
+[node name="Letter4" type="MeshInstance3D" parent="Sign" unique_id=870288549]
 transform = Transform3D(0.99989325, -0.014612755, 0, 0.014612755, 0.99989325, 0, 0, 0, 1, -0.07394, -0.06876905, 0.0214)
 cast_shadow = 0
 mesh = SubResource("TextMesh_5u1hx")
 
-[node name="Letter5" type="MeshInstance3D" parent="Sign" unique_id=21798457]
+[node name="Letter5" type="MeshInstance3D" parent="Sign" unique_id=919407996]
 transform = Transform3D(0.9998949, 0.014497687, 0, -0.014497687, 0.9998949, 0, 0, 0, 1, -0.025999999, -0.06894703, 0.0214)
 cast_shadow = 0
 mesh = SubResource("TextMesh_b8akm")
 
-[node name="Letter6" type="MeshInstance3D" parent="Sign" unique_id=1862580964]
+[node name="Letter6" type="MeshInstance3D" parent="Sign" unique_id=13675369]
 transform = Transform3D(0.999815, -0.019233776, 0, 0.019233776, 0.999815, 0, 0, 0, 1, 0.049980003, -0.06839127, 0.0214)
 cast_shadow = 0
 mesh = SubResource("TextMesh_1a8sj")
 
-[node name="Letter7" type="MeshInstance3D" parent="Sign" unique_id=1896223241]
+[node name="Letter7" type="MeshInstance3D" parent="Sign" unique_id=1276363786]
 transform = Transform3D(0.9697809, -0.021255666, 0, 0.020617997, 0.9997741, 0, 0, 0, 1, 0.120060004, -0.06988274, 0.0214)
 cast_shadow = 0
 mesh = SubResource("TextMesh_l6vd7")
 
-[node name="Letter8" type="MeshInstance3D" parent="Sign" unique_id=659994236]
+[node name="Letter8" type="MeshInstance3D" parent="Sign" unique_id=901164810]
 transform = Transform3D(0.899745, -0.023802407, 0, 0.021422166, 0.9997167, 0, 0, 0, 1, 0.1881576, -0.069250785, 0.0214)
 cast_shadow = 0
 mesh = SubResource("TextMesh_g3bq8")
 
-[node name="Letter9" type="MeshInstance3D" parent="Sign" unique_id=2003383963]
+[node name="Letter9" type="MeshInstance3D" parent="Sign" unique_id=735247422]
 transform = Transform3D(0.79987645, 0.017572744, 0, -0.014058195, 0.99984556, 0, 0, 0, 1, 0.25493962, -0.06928236, 0.0214)
 cast_shadow = 0
 mesh = SubResource("TextMesh_s6e4f")
 
-[node name="Letter10" type="MeshInstance3D" parent="Sign" unique_id=2105876237]
+[node name="Letter10" type="MeshInstance3D" parent="Sign" unique_id=371578674]
 transform = Transform3D(0.75999486, 0.0036663886, 0, -0.0027864552, 0.99999326, 0, 0, 0, 1, 0.3135236, -0.069402754, 0.0214)
 cast_shadow = 0
 mesh = SubResource("TextMesh_jujop")
