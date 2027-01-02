@@ -319,3 +319,32 @@ func test_ordered_unpacked_and_sent_back() -> void:
 	check(not (h.get_state()["devices"] as Dictionary).has("server2"), "it is gone")
 	check(not (h.to_save()["server"] as Dictionary).has("second"), "nothing of it is saved")
 	reloaded(h)
+
+
+# ---------------------------------------------------------------------------
+# The two sides of a router
+
+## PC-2 is on the network outside the router, and has the router's outside address as its gateway. PC-1 and the server are inside.
+func test_nobody_outside_gets_in_without_a_rule() -> void:
+	var h: GameHost = host()
+	online(h)
+	server(h)
+	unplug(h, "router5/wan")
+	unplug(h, "pc2/eth0")
+	check(bool(cable(h, "pc2/eth0", "router5/wan")["ok"]), "PC-2 is outside")
+	does(h, SetInternetCommand.new("router5", "fixed", "10.0.0.2", M, "10.0.0.1"))
+	check(bool(pc(h, "pc2", "10.0.0.20", M, "10.0.0.2")["ok"]), "and has an address there")
+	var page_port: int = h._sim.hosting.service_port("page")
+	for result: Dictionary in [ping(h, "pc2", "192.168.1.10"), connects(h, "pc2", "192.168.1.5", page_port)]:
+		equal([result["code"], result["fail_device"], result["fail_port"]], ["BLOCKED_BY_FIREWALL", "router5", "router5/wan"], "stopped at the router")
+		equal([devices_in(result["forward"]), result["back"]], [PackedStringArray(["pc2", "router5"]), []], "and the trace ends there")
+		for text: String in [result["title"], result["plain"], result["text"], result["forward"][-1]["what"]]:
+			check(text.contains("lets nobody in from outside without a rule"), "it says why: " + text)
+		check(str(result["check"]).contains("10.0.0.2 "), "and which address to use: " + str(result["check"]))
+		texts_filled(result, "from outside without a rule")
+	equal(gets(h, "10.0.0.20"), "OK", "the answer to what began inside comes back")
+	allow(h, 8080, "192.168.1.5", {"to_port": page_port})
+	equal(connects(h, "pc2", "10.0.0.2", 8080)["code"], "OK", "what a rule lets in gets there, and is answered")
+	equal(ping(h, "pc2", "192.168.1.10")["code"], "BLOCKED_BY_FIREWALL", "and nothing else does")
+	does(h, SetNatCommand.new("router5", false))
+	equal([ping(h, "pc2", "192.168.1.10")["code"], connects(h, "pc2", "192.168.1.5", page_port)["code"]], ["OK", "OK"], "with NAT off it only passes things on")
