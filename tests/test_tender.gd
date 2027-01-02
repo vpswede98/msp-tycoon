@@ -32,6 +32,15 @@ func test_experience_may_cost_ten_per_cent_more() -> void:
 	_wins(_taken([_bid("low", 1000), _bid("knows", 1100, [WORKSHOPS])]), {}, "low", "nothing preferred")
 
 
+## Whole numbers go round to below zero when they get too large, and then the dearest bid would look like the cheapest.
+func test_a_price_beyond_reason_does_not_win() -> void:
+	for price: int in [92233720368547759, 9223372036854775807]:
+		_wins(_taken([_bid("low", 1000), _bid("knows", price, [WORKSHOPS])]), PREFERS, "low", "a bid of %d" % price)
+	var large: int = 9000000000000000000
+	_wins(_taken([_bid("low", large), _bid("knows", large + 1, [WORKSHOPS])]), PREFERS, "knows", "two such bids, one krona apart")
+	_wins(_taken([_bid("low", large), _bid("knows", large + 1, [WORKSHOPS])]), {"prefers": WORKSHOPS}, "low", "and nothing more accepted")
+
+
 func test_the_cheapest_with_experience_is_compared() -> void:
 	var bids: Array = _taken([_bid("knows_dear", 1090, [WORKSHOPS]), _bid("low", 1000), _bid("knows", 1050, [WORKSHOPS])])
 	_wins(bids, PREFERS, "knows", "two with experience")

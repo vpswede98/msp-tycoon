@@ -47,10 +47,15 @@ static func result(bids: Array, asked: Dictionary) -> Dictionary:
 	var preferred: Array = allowed.filter(func(bid: Dictionary) -> bool: return prefers != "" and _has(bid, prefers))
 	if not preferred.is_empty():
 		var closest: Dictionary = _cheapest(preferred)
-		# In whole numbers, so that exactly so many per cent more is still accepted.
-		if int(closest["price"]) * 100 <= int(best["price"]) * (100 + int(asked.get("percent", 0))):
+		if int(closest["price"]) - int(best["price"]) <= _share(int(best["price"]), int(asked.get("percent", 0))):
 			best = closest
 	return {"winner": str(best["bidder"])}
+
+
+## So many per cent of a price, in whole kronor rounded down. The hundreds are counted by themselves, so that no price is too large for it.
+static func _share(price: int, percent: int) -> int:
+	@warning_ignore("integer_division")
+	return price / 100 * percent + price % 100 * percent / 100
 
 
 static func _has(bid: Dictionary, what: String) -> bool:
