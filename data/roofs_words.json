@@ -55,6 +55,7 @@
 	},
 	"say": {
 		"when": "If you order tonight, we go up on {roofs_date}, at {roofs_time}.",
+		"moved": "We were going up on the roof that Saturday. We'll do that on {roofs_date} instead.",
 		"roofs_swap": "The old router only has room for one network, and the antennas need one of their own. So the new R8 goes in first. It takes over all the settings from the old one.",
 		"roofs_swap_again": "The old router only has room for one network, and the antennas need one of their own. The new R8 takes over all the settings from it.",
 		"roofs_up_jocke": "I put the new R8 in here this morning. You did the same thing once at the clinic, so there was no need to do it again. The attic is unlocked, and the hatch in the roof is open. The steel bands, the antenna and the cable are up there already.",

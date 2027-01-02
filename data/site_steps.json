@@ -1338,7 +1338,7 @@
 			"where": "Micke stands by the caravan with his megaphone."
 		},
 		"race_hut": {
-			"say": "The internet is in the club's hut, up on the slope. It has to come down to the caravan first, the rest hangs on that.",
+			"say": "The internet is in the club's hut, up on the slope. It has to come down to the caravan first. The rest hangs on that.",
 			"ask": "Take a drum, plug its end into the router in the hut, and walk to the caravan with it.",
 			"task": "Lay a cable from the hut to the caravan",
 			"where": "The router is on the shelf in the hut. The cable is by the caravan, on a drum. At the caravan the other end goes in the small switch.",
@@ -1373,7 +1373,7 @@
 			"say": "Lasse's card machine has no network yet.",
 			"ask": "Lay a cable from the caravan to the kiosk.",
 			"task": "Lay a cable to the kiosk",
-			"where": "From the switch in the caravan to the switch under the table in the kiosk.",
+			"where": "From the switch in the caravan to the switch on the table in the kiosk.",
 			"hints": [
 				"If a drum is empty, take the other one. The number on it is what's left.",
 				"The cars drive out between the caravan and the kiosk. Use the pipe or the ramp."
@@ -1433,19 +1433,19 @@
 			]
 		},
 		"race_storm_known": {
-			"say": "So it goes round and round out there, from switch to switch.",
+			"say": "There it is. The switches are joined in a ring, and the same messages go round and round in it.",
 			"ask": "Pull out one of the cables in that ring.",
 			"task": "Break the ring",
 			"where": "One plug is enough, at the caravan, the finish line or the kiosk."
 		},
 		"race_again": {
-			"say": "There. The clock runs again, and they drive heat three once more.",
-			"ask": "Watch, and see that it keeps going.",
+			"say": "There, the clock runs again. This is what happened. Zeb had laid the rest of a drum from {race_from} to {race_to}, and one end lay loose. Bengan plugged it in. Then the switches were joined in a ring, and the same messages went round and round in it until nothing else got through.",
+			"ask": "They drive heat three once more. Watch, and see that it keeps going.",
 			"task": "Watch heat three",
 			"where": "The rope is by the third corner."
 		},
 		"race_both": {
-			"say": "Micke wants both cables to the finish line in. With the small switches it would go round again. There's one with settings in my car, and that one can keep a cable waiting until it's needed.",
+			"say": "Micke wants the cable you pulled out back in, in case a car takes one of the others. With only small switches it would all go round again: they can't tell that they've sent the same message before. The one in my car can have both ways. It keeps one cable waiting until it's needed.",
 			"ask": "Put the switch from my car in the caravan. If you'd rather leave it at one cable, tell Micke to start the final.",
 			"task": "Put in the switch with settings",
 			"where": "The switch lies in the back of Jocke's car. It takes the place of the small one in the caravan."
@@ -1475,13 +1475,13 @@
 			"where": "The caravan door is open, and the rope is by the third corner."
 		},
 		"race_stopped": {
-			"say": "That car went over the cable from {race_from} to {race_to}, and now this doesn't work: {race_missing}. But there's another cable out there.",
+			"say": "That car went over the cable from {race_from} to {race_to}, and now {race_gone}. But there's another cable out there.",
 			"ask": "Plug the other cable in at {race_spot}.",
 			"task": "Use the other cable",
 			"where": "Its plug lies in the grass at {race_spot}."
 		},
 		"race_roll": {
-			"say": "That was that. Now there's only the cable left. {race_left} to roll up.",
+			"say": "That was that. Now we only have to roll up {race_left}.",
 			"ask": "Roll up the cables, one at a time.",
 			"task": "Roll up the cables",
 			"where": "Click the end of a cable, and walk along it."
@@ -1659,7 +1659,7 @@
 		"other_read": {"say": "A letter from {other_name} has come. It's on the desk in the office.", "ask": "Read the letter from {other_name}.", "task": "Read the letter in the office", "where": "{spring_way}The letter is on the desk. Click it to read it."},
 		"other_price": {"say": "{other_kind}", "ask": "Work out what it costs us on the pad, and write two figures: what they pay once, and what they pay each month. Then call {other_name}. If you don't want the job, call and say no.", "task": "Name a price for {other_name}", "where": "Click the pad on the desk. When the two figures are there, click the phone."},
 		"other_call": {"say": "Now {other_name} only has to hear it. You can take all of it, take only part of it, or say no.", "ask": "Call {other_name} and say what it costs.", "task": "Call {other_name}", "where": "Click the phone. If the price has to change, click the pad first."},
-		"race_call": {"say": "That's Micke. He wants something for the club, he's been asking me all week.", "ask": "Answer the phone.", "task": "Answer Micke", "where": "Click the phone, and say yes or no."},
+		"race_call": {"say": "That's Micke. He wants something for the club. He's been asking me all week.", "ask": "Answer the phone.", "task": "Answer Micke", "where": "Click the phone, and say yes or no."},
 		"work_call": {"say": "That's {work_who}. At this time of day it's usually about work.", "ask": "Answer the phone.", "task": "Answer {work_who}", "where": "Click the phone, and say yes or no."},
 		"own_pay": {"say": "{own_big} will pay every month now, so you can be paid as well. You've worked here since we started, and it hasn't cost anybody anything.", "ask": "Decide if you want {own_kr} kr a month, in the cash book. When everybody here has been paid for three months without my lending you any of it, and there's something left after the third, I'll stop calling this a hobby.", "task": "Decide about your own pay", "where": "{own_way}Click the cash book. The line is at the foot of the page, and you can change it on any day."},
 		"own_month": {"say": "{own_month} is added up. It says on the page if it's one of the three months.", "ask": "Read the page for {own_month} in the cash book.", "task": "Read the page for {own_month}", "where": "{own_way}Click the cash book."},

@@ -14,13 +14,16 @@ func roofs_opened() -> void:
 	Care.forced = 0
 	Auction.forced = 0
 	Console.forced = 0
+	SpringJob.forced = 0      # the two letters, the homes and the race have tests of their own, and would stand before it on the card
+	Standard.forced = 0
+	RaceDay.forced = 0
 	Routes.forced = 1
 	Roofs.forced = 1
 
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_PREDELETE:
-		for one: GDScript in [Care, Auction, Console, Routes, Roofs]:
+		for one: GDScript in [Care, Auction, Console, SpringJob, Standard, RaceDay, Routes, Roofs]:
 			one.forced = -1
 
 

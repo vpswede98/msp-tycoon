@@ -11,6 +11,10 @@ const FIRST_OF_CROWD := 5
 ## Zeb sits beside the switch with his own computer, on a chair for camping.
 const ZEB_AT := Vector3(3.30, 0.0, -7.20)
 const ZEB_TURN := -128.0
+## These stand still and only turn the head, as far as it goes. Whoever comes up behind them gets the whole of them. The two from the auction do it themselves.
+const TURN_ROUND: PackedStringArray = ["micke", "jocke", "rolf", "gittan"]
+const TURNS_FROM := 0.75       ## radians the head makes up for
+const TURNS_BACK := 5.0        ## seconds after the last word
 
 
 ## Micke, who has the megaphone in the hand that is free.
@@ -39,6 +43,9 @@ class JockeThere:
 
 var crowd: Array[Node3D] = []
 var _play: PlacePlay
+var _stood: Dictionary[String, float] = {}      ## how each of them stands by themselves
+var _turning: Dictionary[String, float] = {}
+var _since: Dictionary[String, float] = {}      ## seconds since they were talked to
 
 
 func _init(play: PlacePlay) -> void:
@@ -67,6 +74,28 @@ func enter() -> void:
 
 func leave() -> void:
 	crowd.clear()
+
+
+func process(delta: float, talks_to: String) -> void:
+	for who: String in TURN_ROUND:
+		var body: Node3D = _play.people.get(who) as Node3D
+		if body == null or not body.is_inside_tree():
+			continue
+		if not _stood.has(who):
+			_stood[who] = body.global_rotation.y
+		_since[who] = 0.0 if talks_to == who else float(_since.get(who, TURNS_BACK)) + delta
+		var wanted: float = _stood[who]
+		if talks_to == who:
+			var to: Vector3 = _play._player.global_position - body.global_position
+			wanted = atan2(to.x, to.z)
+		elif float(_since[who]) < TURNS_BACK:
+			continue
+		var off: float = angle_difference(body.global_rotation.y, wanted)
+		if absf(off) > (TURNS_FROM if talks_to == who else 0.08):
+			_turning[who] = minf(float(_turning.get(who, 0.0)) + delta * 2.5, 1.0)
+		elif absf(off) < 0.08 or talks_to == who and absf(off) < 0.25:
+			_turning[who] = 0.0
+		body.global_rotation.y += off * (1.0 - exp(-3.6 * float(_turning.get(who, 0.0)) * delta))
 
 
 func _somebody(who: String) -> Node3D:

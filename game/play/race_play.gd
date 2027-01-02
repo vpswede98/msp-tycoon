@@ -14,7 +14,7 @@ const YARD_PACE := 1.85
 const DRUM_PACE := 1.55
 ## An ordinary cable is laid on the ground from here on, and is this long.
 const TRAILS_FROM := 3.2
-const PATCH_LONG := 25.0
+const PATCH_LONG := 30.0         ## from the horse box to the caravan with room to spare: Jocke says that it is enough
 const PLUG_REACH := 5.5           ## metres that a plug can be carried from where its cable lies
 const JOINS_IN := 2.6             ## seconds to put a joint on a cable
 const CARD_AFTER := 7.0           ## seconds from the winner to the evening
@@ -204,6 +204,7 @@ func _on_process(delta: float) -> void:
 	drums.process(delta)
 	if not _game._day_busy:
 		heats.process(delta)
+	folk.process(delta, _game._places.talks.who)
 	_mind_the_cable()
 	_hold_the_big_one(delta)
 	_show_the_time()
@@ -226,7 +227,7 @@ func _let_it_be_evening() -> void:
 		_show_light(true)
 		cables.refresh()
 		_player.place_at((room.call("spot", "PlayerEvening") as Node3D).global_transform))
-	_game._steps._refresh_guide()
+	_game._talk._friend_check()      # the step was held back until now: see in_the_middle_of()
 
 
 func step_sound() -> String:
@@ -272,6 +273,11 @@ func _on_ready(number: int) -> void:
 	_in = []
 	_show_lamp(StartLampView.NO)
 	say_aloud("micke", say("calls.line", {"heat": _heat_name(number)}))
+
+
+## Jocke has something to say that is not read to its end in so many seconds.
+func is_explaining(seconds: float) -> bool:
+	return _game._pending_line != "" or _game._line_ends_at - _now() > seconds
 
 
 func _heat_name(number: int) -> String:
@@ -385,6 +391,9 @@ func click_port(port: String) -> bool:
 	var is_used: bool = int(_game._port_info(port).get("cable_id", -1)) != -1 or not there.is_empty()
 	if port.get_slice("/", 0) == RaceDay.LINE or port == RaceDay.ROUTER + "/wan":
 		_hud.say(say("line_port"), 4.0)
+		return true
+	if stage() == RaceDay.EVENING:
+		_hud.say(say("port_evening"), 4.0)
 		return true
 	if not _held_road.is_empty():
 		if is_used:
@@ -586,7 +595,8 @@ func _show_the_big_one() -> void:
 	var kind: String = str(its().get("big", ""))
 	if kind != "" and not _devices.has(RaceDay.BIG):
 		add_device(out.put_in_the_big_one(kind))
-	if kind != "" and _devices.has(RaceDay.BIG):
+	# On the way home it is out of the network before the room is gone.
+	if kind != "" and _devices.has(RaceDay.BIG) and (_state["devices"] as Dictionary).has(RaceDay.BIG):
 		_devices[RaceDay.BIG].visible = bool(its()["big_in"])
 		for port: String in _devices[RaceDay.BIG].port_names:
 			_devices[RaceDay.BIG].show_port(port, _state["devices"][RaceDay.BIG]["ports"][port])
@@ -703,6 +713,8 @@ func _port_words(port: String) -> Array:
 	var is_used: bool = int(_game._port_info(port).get("cable_id", -1)) != -1 or not there.is_empty()
 	if port.get_slice("/", 0) == RaceDay.LINE or port == RaceDay.ROUTER + "/wan":
 		return [label, false, say("line_port")]
+	if stage() == RaceDay.EVENING:
+		return [label, false, say("port_evening")]
 	if drums.carried != -1:
 		var trail: RaceTrail = drums.trails[drums.carried]
 		if trail != null and trail.port == port:
@@ -753,8 +765,7 @@ func _use(target: Interactable) -> bool:
 				_hud.nudge_prompt()
 		"door":
 			var opens: bool = not bool(room.call("is_door_open", HUT_DOOR))
-			room.call("set_door", HUT_DOOR, opens)
-			_sounds.play_at("shed_door_open" if opens else "shed_door_shut", target.global_position, -4.0)
+			room.call("set_door", HUT_DOOR, opens)      # TrackMix hears it
 		"race_big_goes":
 			if _has_big:
 				_place_big()
@@ -823,6 +834,8 @@ func card_line() -> String:
 		return say("card_rolling", {"metres": maxi(1, ceili(float(drums.rolling["long"]) - float(drums.rolling["gone"])))})
 	if drums.carried != -1 and stage() != RaceDay.EVENING:
 		return _laying_line() if drums.trails[drums.carried] != null else say("card_drum")
+	if stage() != RaceDay.EVENING and LAYS.has(Guide.step(_state)) and drums.trails.any(func(one: RaceTrail) -> bool: return one != null):
+		return say("card_put_down")      # it stands somewhere with its cable out, or has rolled through the pipe
 	return say("big_how") if _has_big else ""
 
 

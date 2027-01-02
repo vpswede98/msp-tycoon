@@ -16,6 +16,13 @@
 		"page": "the club's page",
 		"cards": "the card machine in the kiosk"
 	},
+	"gone": {
+		"times": "the clock has stopped",
+		"sheet": "the big screen shows nothing new",
+		"page": "the club's page gets no more times",
+		"cards": "Lasse's card machine has no contact"
+	},
+	"left": ["no cables", "one cable", "two cables", "three cables", "four cables", "five cables", "six cables"],
 	"spots": {
 		"hut": "the club's hut",
 		"caravan": "the caravan",
@@ -77,7 +84,7 @@
 				],
 				"break": [
 					"one thing. in the final they drive as if there was no monday. last year one of them came out through the rope by the third corner.",
-					"there are two cables to the finish line now. can't we have both? if one gets run over?"
+					"with all the cables in there are two ways to the finish line. can't we have both? if one gets run over?"
 				],
 				"break_plain": [
 					"everybody has had a sausage. do we drive the final?"
@@ -137,7 +144,7 @@
 					"Your cable's flat out there, if that means anything to you."
 				],
 				"storm": [
-					"The card machine says no contact. It worked when Bengan was in here for a coffee, and then he bent down to something under the table and it stopped."
+					"The card machine says no contact. It worked when Bengan was in here for a coffee, and then he did something with the cables on my table and it stopped."
 				],
 				"mended": [
 					"It takes cards again. I've got the last six on paper."
@@ -181,6 +188,7 @@
 					"what was left on the drum i laid over to the kiosk, in case we have to move the box. one end is in the switch here. the other end was just lying in the grass."
 				],
 				"mended": [
+					"i laid that cable in case we had to move the box. with both its ends in there was a way all round, and a small switch can't tell that it has sent the same message before. it just sends it on again.",
 					"this wasn't on the list. i've written it down as fifteen."
 				],
 				"break": [
@@ -204,7 +212,7 @@
 			"name": "Jocke",
 			"says": {
 				"morning": [
-					"The generator's going. I've put it behind the horse box so we don't have to hear it.",
+					"The generator's going. The caravan and the big screen get their power from it, through the two orange leads.",
 					"Take a drum by its handle and walk. The cable lies where you've walked, and the drum shows how much is left."
 				],
 				"heats": [
@@ -311,6 +319,7 @@
 		"road": "The cable from {from} to {to}, {metres} metres",
 		"roll_up": "Roll up the cable from {from} to {to}",
 		"roll_at_end": "Begin at one of its ends.",
+		"port_evening": "Nothing has to be unplugged. Click the end of a cable on the ground, and walk along it.",
 		"rolled": "{metres} metres rolled up.",
 		"past": {
 			"": "",
@@ -329,7 +338,7 @@
 		"hold_plug_how": "Click a free port with it. Right click lays it down.",
 		"plug_down": "The plug lies in the grass, beside what it was in.",
 		"no_further": "The cable isn't longer than that. The plug lies in the grass again.",
-		"patch_end": "An ordinary cable is 25 metres, and that was all of it. Take a drum for a longer way.",
+		"patch_end": "An ordinary cable is 30 metres, and that was all of it. Take a drum for a longer way.",
 		"line_port": "This is the line the internet comes in on. It's in the right port.",
 		"big": "Take the switch out of the car",
 		"big_how": "It goes in the caravan, where the small switch stands. Right click puts it back in the car.",
@@ -340,6 +349,7 @@
 		"door_open": "Open the door",
 		"door_shut": "Shut the door",
 		"card_drum": "Click a port with the drum in your hand, and the end of the cable goes in there.",
+		"card_put_down": "One end of the cable is plugged in. Pick up the drum again and walk on with it.",
 		"card_laying": "{metres} metres left on the drum. The cable lies where you walk. Click a port where it ends.",
 		"card_laying_to": "{metres} metres left on the drum, and {far} in a straight line to {to}. The cable lies where you walk.",
 		"card_rolling": "Walk along the cable. There are {metres} metres of it left on the ground.",

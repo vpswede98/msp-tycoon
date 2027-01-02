@@ -372,8 +372,9 @@ static func _hear_micke(sim: NetworkSim, line: String) -> Dictionary:
 		(its["said"] as Array).append(RINGS)
 		return {"text": str(words("race")["asks"]).format(numbers), "topic": "race"}
 	var is_yes: bool = line == "race_yes"
+	var roof_day: int = RoofDays.day_without_race(sim)
 	_race_said(sim, is_yes)
-	return {"text": str(words("race")["yes" if is_yes else "no"]["answer"]).format(numbers), "topic": line}
+	return {"text": str(words("race")["yes" if is_yes else "no"]["answer"]).format(numbers), "topic": line, "jocke": RoofDays.moved(sim, roof_day) if is_yes else ""}
 
 
 ## What he was told is kept here, whatever the day of the race makes of it. Otherwise he would call for ever.

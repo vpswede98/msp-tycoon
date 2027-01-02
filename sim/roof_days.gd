@@ -73,6 +73,31 @@ static func settle(sim: NetworkSim) -> void:
 	its.day = saturday
 
 
+## The Saturday the roof would have if Micke had not named one on the telephone, or -1 when none is agreed.
+static func day_without_race(sim: NetworkSim) -> int:
+	var firm: Firm = sim.firm
+	if firm.roofs.state != Roofs.ORDERED or not Roofs.missing(sim).is_empty():
+		return -1
+	var its: Dictionary = OtherOne.of(firm)
+	var kept: int = int(its.get("race_day", -1))
+	its.erase("race_day")
+	settle(sim)
+	var out: int = firm.roofs.day
+	if kept >= 0:
+		its["race_day"] = kept
+	settle(sim)
+	return out
+
+
+## What Jocke says when the race has taken the Saturday that was agreed for the roof, or "".
+static func moved(sim: NetworkSim, was: int) -> String:
+	settle(sim)
+	var its: Roofs = sim.firm.roofs
+	if was < 0 or its.day == was:
+		return ""
+	return str(Roofs.words()["say"]["moved"]).format({"roofs_date": GameDate.of(its.day)["text"]})
+
+
 ## For Firm._waiting(). Nobody knows that Jocke is going to be up on a roof. After that the Saturday is agreed, once everything is bought.
 static func waiting(firm: Firm) -> Array[Dictionary]:
 	var its: Roofs = firm.roofs
