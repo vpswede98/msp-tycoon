@@ -9,8 +9,13 @@ const ROOF_STAGES: PackedStringArray = ["rings", "agreed", "saturday", "on_roof"
 const M := "255.255.255.0"
 
 
+## The letters of January want the same evenings. They are off here, except for whoever asks for both.
+var with_january: bool = false
+
+
 func roofs_opened() -> void:
 	opened()
+	SpringJob.forced = 1 if with_january else 0
 	Care.forced = 0
 	Auction.forced = 0
 	Console.forced = 0
@@ -20,7 +25,7 @@ func roofs_opened() -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_PREDELETE:
-		for one: GDScript in [Care, Auction, Console, Routes, Roofs]:
+		for one: GDScript in [Care, Auction, Console, Routes, Roofs, SpringJob]:
 			one.forced = -1
 
 
@@ -49,6 +54,7 @@ func after_the_auction() -> GameHost:
 	Routes.forced = 0
 	Roofs.forced = 0
 	auction_opened()
+	SpringJob.forced = 1 if with_january else 0
 	if not _kept.has("roofs_after_the_auction"):
 		var h: GameHost = at("selling")
 		bids(h, [Auction.DISHES, Auction.POWER_BOXES])

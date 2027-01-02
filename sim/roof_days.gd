@@ -82,7 +82,10 @@ static func waiting(firm: Firm) -> Array[Dictionary]:
 			if not found.is_empty():
 				return [{"day": found["told"], "text": _word("told"), "unforeseen": true}]
 		Roofs.TOLD:
-			return [{"day": firm.day + 1, "text": _word("asked"), "told": true}]
+			# He calls on working days, and gives up when the Saturday is there. Neither a day without him nor that one is an evening of its own.
+			var again: int = GameDate.working_day_from(firm.day + 1)
+			if again < its.day:
+				return [{"day": again, "text": _word("asked"), "told": true}]
 		Roofs.ORDERED:
 			if firm.day < its.day and Array(Roofs.PARTS).all(func(part: String) -> bool: return _is_bought(firm, part)):
 				return [{"day": its.day, "text": _word("going"), "told": true}]

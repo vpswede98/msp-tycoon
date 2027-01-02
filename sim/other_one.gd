@@ -86,11 +86,25 @@ static func waiting(firm: Firm) -> Array[Dictionary]:
 			out.append({"day": at, "text": str(texts["letter"]), "unforeseen": true})
 	elif is_open(firm):
 		out.append({"day": tomorrow, "text": str(texts["again"]).format({"who": words("names")[of(firm)["who"]]}), "told": true})
+		if is_last_try(firm) and not _micke_calls_from(tomorrow):
+			out[-1]["then"] = -1
 	elif str(of(firm)["race"]) == RINGS:
 		out.append({"day": tomorrow, "text": str(texts["race"]), "unforeseen": true})
+		if is_last_try(firm):
+			out[-1]["then"] = -1
 	elif is_taken(firm) and int(of(firm)["done"]) >= firm.day + 1:
 		out.append({"day": int(of(firm)["done"]), "text": str(texts["done"]).format({"who": words("names")[of(firm)["who"]]}), "told": true, "then": -1})
 	return out
+
+
+## The next time would be one too many: whoever waits for an answer gives up that day. It brings nothing, so it is no evening of its own.
+static func is_last_try(firm: Firm) -> bool:
+	return int(of(firm)["tries"]) + 1 >= int(value("evenings"))
+
+
+## Micke asks about the race as soon as the letter has its answer, unless it is too late in April for it.
+static func _micke_calls_from(day: int) -> bool:
+	return RaceDay.is_open() and day <= GameDate.day_of(2009, 4, int(value("race_last")))
 
 
 static func taken(firm: Firm) -> Array[int]:
@@ -118,7 +132,7 @@ static func new_day(sim: NetworkSim, out: Array[Dictionary]) -> void:
 	var its: Dictionary = of(firm)
 	if not GameDate.is_working_day(firm.day) or PhoneWeek.holds(firm, firm.day):
 		return  # whoever tries again waits until the weekend with the phone is over
-	var is_late: bool = int(its["tries"]) + 1 >= int(value("evenings"))
+	var is_late: bool = is_last_try(firm)
 	if is_open(firm):
 		its["tries"] = int(its["tries"]) + 1
 		if is_late:
@@ -360,7 +374,7 @@ static func _decide(sim: NetworkSim, answer: String) -> void:
 	if is_taken(firm):
 		its["done"] = GameDate.add_working_days(firm.day, int((value("done_after") as Dictionary)[_job(its)]))
 		OwnPay._begin(firm)
-	if RaceDay.is_open() and firm.day <= GameDate.day_of(2009, 4, int(value("race_last"))):
+	if _micke_calls_from(firm.day):
 		its["race"] = RINGS
 
 

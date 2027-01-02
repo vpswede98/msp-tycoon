@@ -409,7 +409,8 @@
 			},
 			"DNS_NO_ANSWER": {
 				"plain": "{from} asked {dns} for the address of {name} and no answer came: ping {dns} by its number first, then look at whether that is a name server.",
-				"check": "Ping {dns} by its number. If that fails, mend that first. If it answers, see whether {dns} is a name server at all."
+				"check": "Ping {dns} by its number. If that fails, mend that first. If it answers, see whether {dns} is a name server at all.",
+				"check_router": "Mend the place where the trace stopped, and {router} can answer again. If nothing is broken there, type the address of a name server into DNS server on {from}. The one on the internet is 198.51.100.53."
 			},
 			"MACHINE_OFF": {
 				"plain": "{device} is switched off, so nothing there can answer: start it.",
