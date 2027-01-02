@@ -433,7 +433,12 @@
 			"plain_close": "The router's firewall stopped it at the door: no rule fits. The closest one is for {rule}, but {differs}.",
 			"text_close": "The connection from {from} came to {device} from the internet, at {at}, and wanted {door}. The router stops everything new from outside unless a rule lets it in, and every part of the rule has to fit. The closest rule is for {rule}, but {differs}.",
 			"check_close": "Open the router's From outside page. Change that rule if it was meant for this. If somebody else needs it, copy it and change what is different in the copy.",
-			"hop_close": "Came from outside and wants {door}. The closest rule is for {rule}, but {differs}. Stopped."
+			"hop_close": "Came from outside and wants {door}. The closest rule is for {rule}, but {differs}. Stopped.",
+			"title_unasked": "{device} lets nobody in from outside without a rule",
+			"plain_unasked": "{device} stopped it: {dest} is on its inside, and it lets nobody in from outside without a rule.",
+			"text_unasked": "The {what} came to the INTERNET port of {device} and was for {dest}, which is on the inside. The router lets nobody in from outside without a rule. Only answers to what began inside get through by themselves.",
+			"check_unasked": "If this is meant to be stopped, nothing is wrong. Otherwise add a rule for the port on the From outside page of {device}, and connect to {at} instead of {dest}.",
+			"hop_unasked": "Came from outside and is for {dest}, on the inside. The router lets nobody in from outside without a rule. Stopped."
 		},
 		"MACHINE_TOO_SMALL": {
 			"title": "{device} is too small for the job",

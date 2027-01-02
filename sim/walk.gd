@@ -497,6 +497,12 @@ static func _walk(sim: NetworkSim, start_device: String, source_address: int, de
 					var has_ports: PackedStringArray = sim.net_ports(device, out_net)
 					values["to_net"] = out_net.called()
 					values["port"] = device.lan_label if has_ports.size() != 1 else sim.port_label(device, has_ports[0])
+					if in_port == NetworkSim.WAN and device.nat and let_in.is_empty() and not returning:
+						# It began on the outside, and no rule has let it in.
+						values["at"] = Ip.to_text(wan.ip)
+						out["variant"] = "unasked"
+						hops.append(TraceWords._hop(device, in_port, "", TraceWords._code_text(sim, "BLOCKED_BY_FIREWALL", "hop", values, str(out["variant"])), false, "BLOCKED_BY_FIREWALL"))
+						return _stop(out, "BLOCKED_BY_FIREWALL", device_id, device_id + "/" + in_port)
 					if in_net > 0 and in_net != out_net.id and not (returning and started.has("%s %d %d" % [device_id, out_net.id, in_net])):
 						var between: Dictionary = ReachPorts.stops(sim, sim.net_of(device, in_net), out_net, what, returning, connection)
 						if not between.is_empty():
